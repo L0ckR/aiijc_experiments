@@ -1,0 +1,16 @@
+{
+  "id": "20260907_ocr_abstract_only_ablation_r01",
+  "family": "ensembles",
+  "kind": "ablation",
+  "hypothesis": "Restricting the fixed OCR residual to abstract avoids noise in unrelated defect heads and preserves its signal.",
+  "baseline_id": "20260907_ocr_residual_screen_r01 zero arm",
+  "created_at": "2026-09-07T08:05:00Z",
+  "updated_at": "2026-09-07T08:10:30Z",
+  "state": "rejected",
+  "execution_status": "completed",
+  "decision": "Abstract-only replacement gives +0.017056/+0.016109, mean +0.016582; no promotion.",
+  "protocol": {"data": "same fixed calibration500/screen1021 IDs", "change": "replace only OCR head abstract probability; all remaining probabilities from matched zero arm", "calibration": "quality rule and thresholds refit on calibration only per arm", "metric": "competition score, abstract and quality F1"},
+  "provenance": {"command": "experiments/ensembles/reports/20260907_ocr_abstract_only_ablation_r01/command.txt", "script": "scripts/screen_ocr_abstract_only.py", "device": "CPU"},
+  "artifacts": {"results": "experiments/ensembles/reports/20260907_ocr_abstract_only_ablation_r01/results.json"},
+  "observations": ["No additional model fitting or threshold selection on screen rows."]
+}

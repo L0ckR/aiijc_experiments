@@ -888,6 +888,10 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 
 `20260907_real_ocr_textness_probe_r01/r02`: **historical/completed**. Real Tesseract OCR подтверждён на заранее удвоенной выборке: r02 `character_count` AUC **.725369**, AP **.706155** на96+96, 192/192 calls successful. Продвигается только в split-isolated residual, не прямо в blend. [r01](../experiments/geometry/reports/20260907_real_ocr_textness_probe_r01/experiment.json), [r02](../experiments/geometry/reports/20260907_real_ocr_textness_probe_r02/experiment.json).
 
+`20260907_ocr_residual_screen_r01`: **rejected/completed**. Cached real OCR на3074 fixed rows, matched residual: Δscore +.009740/+.089072, mean +.049406; gate+.15 не пройден. [Карточка](../experiments/siglip/reports/20260907_ocr_residual_screen_r01/experiment.json), [decision](../experiments/siglip/reports/20260907_ocr_residual_screen_r01/decision.json).
+
+`20260907_ocr_abstract_only_ablation_r01`: **rejected/completed**. Замена только abstract-вероятности даёт +.017056/+.016109; OCR не добавляется в blend. [Карточка](../experiments/ensembles/reports/20260907_ocr_abstract_only_ablation_r01/experiment.json), [результаты](../experiments/ensembles/reports/20260907_ocr_abstract_only_ablation_r01/results.json).
+
 ## Геометрия относительно семантических соседей — 2026-09-07
 
 `20260907_relative_geometry_features_r01`: completed CPU cache8964x108, fixed36raw columns, reference5961fold1/2, self0, fold0refs0. [Карточка](../experiments/geometry/reports/20260907_relative_geometry_features_r01/experiment.json).

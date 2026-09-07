@@ -1,0 +1,16 @@
+{
+  "id": "20260907_ocr_residual_screen_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "The replicated real-OCR aggregate features improve abstract prediction as a residual over frozen visual features.",
+  "baseline_id": "20260907_textness_morphology_screen_r01",
+  "created_at": "2026-09-07T08:01:05Z",
+  "updated_at": "2026-09-07T08:10:30Z",
+  "state": "rejected",
+  "execution_status": "completed",
+  "decision": "Matched OCR residual gains +0.009740/+0.089072, mean +0.049406; below the predefined +0.15 gate.",
+  "protocol": {"data": "single19 fixed train1553/calibration500/screen1021 IDs", "features": "four real Tesseract OCR aggregates from each composite six-view render", "preprocessing": "fit standardization on train only after cache", "metric": "competition score and per-target diagnostics after a matched residual control"},
+  "provenance": {"command": "experiments/siglip/reports/20260907_ocr_residual_screen_r01/command.txt", "config": "experiments/siglip/reports/20260907_ocr_residual_screen_r01/config.json", "device": "CPU", "dependency_prefix": "/tmp/ai_challenge_ocr_prefix"},
+  "artifacts": {"features": "experiments/siglip/reports/20260907_ocr_residual_screen_r01/ocr_features.npz", "results": "experiments/siglip/reports/20260907_ocr_residual_screen_r01/results.json", "decision": "experiments/siglip/reports/20260907_ocr_residual_screen_r01/decision.json"},
+  "observations": ["Four-process OCR extraction completed 3074/3074. Both matched seed deltas are positive but below promotion gate."]
+}
