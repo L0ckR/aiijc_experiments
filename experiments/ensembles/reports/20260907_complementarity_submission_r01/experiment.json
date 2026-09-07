@@ -1,17 +1,51 @@
 {
-  "id":"20260907_complementarity_submission_r01",
-  "family":"ensembles",
-  "kind":"ensemble",
-  "hypothesis":"The seven-source same-label C=.1 candidate that was positive in both descriptive cross-calibrated seeds can be materialized for review using full OOF fitting and a fixed calibration recipe that never optimizes thresholds on all OOF labels.",
-  "baseline_id":"20260907_strong_complementarity_r02",
-  "created_at":"2026-09-07T00:10:00+00:00",
-  "updated_at":"2026-09-07T00:25:00+00:00",
-  "state":"historical",
-  "execution_status":"completed",
-  "protocol":{"data":"8964 train OOF rows and 669 test IDs","target":"canonical TARGET_COLUMNS ordering","fit":"11 independent same-label LogisticRegression models on seven clipped-logit OOF sources, C=.1","calibration":"fixed median alpha=.75; deterministic product rule after a 3/3 rule tie; mean six calibration-only threshold vectors from corrected r02","metric":"No test score available; corrected descriptive crosscal 14.479187/14.476178 versus exact stat10-semantics 14.279704/14.309066 baselines; seven-source increment over three-source LR +.148939/+.154858","submission":"local artifact only; no upload","limitation":"Full-refit test sources differ from OOF source identities and calibration transfer is unvalidated; prior three-source all-label OOF calibration stack received LB14.267863 and was rejected."},
-  "provenance":{"script":"scripts/refit_complementarity_submission.py","config":"experiments/ensembles/reports/20260907_complementarity_submission_r01/config.json","command":"experiments/ensembles/reports/20260907_complementarity_submission_r01/command.txt","device":"CPU at most 4 threads"},
-  "artifacts":{"config":"experiments/ensembles/reports/20260907_complementarity_submission_r01/config.json","command":"experiments/ensembles/reports/20260907_complementarity_submission_r01/command.txt","log":"experiments/ensembles/reports/20260907_complementarity_submission_r01/train.log","source_audit":"experiments/ensembles/reports/20260907_complementarity_submission_r01/source_audit.json","calibration":"experiments/ensembles/reports/20260907_complementarity_submission_r01/calibration.json","results":"experiments/ensembles/reports/20260907_complementarity_submission_r01/results.json","probabilities":"experiments/ensembles/reports/20260907_complementarity_submission_r01/probabilities.csv","submission":"experiments/ensembles/reports/20260907_complementarity_submission_r01/submission.csv","models":"experiments/ensembles/models/20260907_complementarity_submission_r01"},
-  "planned_artifacts":{"source_audit":"experiments/ensembles/reports/20260907_complementarity_submission_r01/source_audit.json","calibration":"experiments/ensembles/reports/20260907_complementarity_submission_r01/calibration.json","results":"experiments/ensembles/reports/20260907_complementarity_submission_r01/results.json","probabilities":"experiments/ensembles/reports/20260907_complementarity_submission_r01/probabilities.csv","submission":"experiments/ensembles/reports/20260907_complementarity_submission_r01/submission.csv","models":"experiments/ensembles/models/20260907_complementarity_submission_r01"},
-  "observations":"All seven OOF and test sources passed exact target-order and unique-ID contracts; every test source aligned to the 669 IDs in data/test.csv. C=.1 full-OOF fitting produced 11 model files and a schema-valid local CSV. It changes 144 cells across 128 test objects versus the retained stat10 best. Raw test-minus-OOF probability-mean shifts reach .05807 for SigLIP and .04547 for DINO, so transfer remains uncertain. Existing stat10 best CSV was untouched. r01 crosscal had an invalid fixed baseline because it applied stat to quality; r02 is the controlling result for this export.",
-  "decision":{"status":"candidate_ready_for_review_not_submission","reason":"Materialized local candidate passed source and submission contracts, but no test-label or leaderboard evidence exists. The rejected three-source stack and observed OOF-to-test shifts make review necessary before any promotion."}
+  "id": "20260907_complementarity_submission_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "The seven-source same-label C=.1 candidate that was positive in both descriptive cross-calibrated seeds can be materialized for review using full OOF fitting and a fixed calibration recipe that never optimizes thresholds on all OOF labels.",
+  "baseline_id": "20260907_strong_complementarity_r02",
+  "created_at": "2026-09-07T00:10:00+00:00",
+  "updated_at": "2026-09-07T12:04:51.976040+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "8964 train OOF rows and 669 test IDs",
+    "target": "canonical TARGET_COLUMNS ordering",
+    "fit": "11 independent same-label LogisticRegression models on seven clipped-logit OOF sources, C=.1",
+    "calibration": "fixed median alpha=.75; deterministic product rule after a 3/3 rule tie; mean six calibration-only threshold vectors from corrected r02",
+    "metric": "No test score available; corrected descriptive crosscal 14.479187/14.476178 versus exact stat10-semantics 14.279704/14.309066 baselines; seven-source increment over three-source LR +.148939/+.154858",
+    "submission": "local artifact only; no upload",
+    "limitation": "Full-refit test sources differ from OOF source identities and calibration transfer is unvalidated; prior three-source all-label OOF calibration stack received LB14.267863 and was rejected."
+  },
+  "provenance": {
+    "script": "scripts/refit_complementarity_submission.py",
+    "config": "experiments/ensembles/reports/20260907_complementarity_submission_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_complementarity_submission_r01/command.txt",
+    "device": "CPU at most 4 threads"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_complementarity_submission_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_complementarity_submission_r01/command.txt",
+    "log": "experiments/ensembles/reports/20260907_complementarity_submission_r01/train.log",
+    "source_audit": "experiments/ensembles/reports/20260907_complementarity_submission_r01/source_audit.json",
+    "calibration": "experiments/ensembles/reports/20260907_complementarity_submission_r01/calibration.json",
+    "results": "experiments/ensembles/reports/20260907_complementarity_submission_r01/results.json",
+    "probabilities": "experiments/ensembles/reports/20260907_complementarity_submission_r01/probabilities.csv",
+    "submission": "experiments/ensembles/reports/20260907_complementarity_submission_r01/submission.csv",
+    "models": "experiments/ensembles/models/20260907_complementarity_submission_r01",
+    "named_submission": "experiments/ensembles/reports/20260907_complementarity_submission_r01/submission_stack7.csv"
+  },
+  "planned_artifacts": {
+    "source_audit": "experiments/ensembles/reports/20260907_complementarity_submission_r01/source_audit.json",
+    "calibration": "experiments/ensembles/reports/20260907_complementarity_submission_r01/calibration.json",
+    "results": "experiments/ensembles/reports/20260907_complementarity_submission_r01/results.json",
+    "probabilities": "experiments/ensembles/reports/20260907_complementarity_submission_r01/probabilities.csv",
+    "submission": "experiments/ensembles/reports/20260907_complementarity_submission_r01/submission.csv",
+    "models": "experiments/ensembles/models/20260907_complementarity_submission_r01"
+  },
+  "observations": "All seven OOF and test sources passed exact target-order and unique-ID contracts; every test source aligned to the 669 IDs in data/test.csv. C=.1 full-OOF fitting produced 11 model files and a schema-valid local CSV. It changes 144 cells across 128 test objects versus the retained stat10 best. Raw test-minus-OOF probability-mean shifts reach .05807 for SigLIP and .04547 for DINO, so transfer remains uncertain. Existing stat10 best CSV was untouched. r01 crosscal had an invalid fixed baseline because it applied stat to quality; r02 is the controlling result for this export.",
+  "decision": {
+    "status": "candidate_ready_for_review_not_submission",
+    "reason": "Materialized local candidate passed source and submission contracts, but no test-label or leaderboard evidence exists. The rejected three-source stack and observed OOF-to-test shifts make review necessary before any promotion."
+  }
 }
