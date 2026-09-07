@@ -1,0 +1,53 @@
+{
+  "id": "20260907_vlm_sft_packed_smoke_r02",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "Measure batch8 training and batch16 independent-QA inference before committing to full score run. No classifier score.",
+  "baseline_id": "20260907_vlm_sft_screen_r01",
+  "created_at": "2026-09-07T12:45:29.023908+00:00",
+  "updated_at": "2026-09-07T12:49:35.929840+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "11canonicalTARGET_COLUMNS",
+    "split": "1553train/500cal/1021screen",
+    "fold": 1,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "shared image+definitions prefix;11disjoint textquestion+assistantprefix branches; originalprefix3axisRoPE andindependentbranchpositionreset",
+    "training": "First40train,1warmup+4measuredstepsbatch8;inferencefirst16train;noheldscores",
+    "inference": "batch16independentp1;4Dadditiveprefixcausal+branchselfmask; noKVcache/goldinputtokens",
+    "calibration": "none",
+    "metric": "Finite real gradients; throughput/memory; FP32 packed/unpacked equality <=1e-3"
+  },
+  "provenance": {
+    "command": "PYTHONPATH=/tmp/ai_challenge_vlm_runtime:$PWD .venv/bin/python scripts/vlm_sft_packed.py --config experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r02/config.json --smoke-only",
+    "runtime": "/tmp/ai_challenge_vlm_runtime",
+    "device": "RTX4070TiSUPER16GB",
+    "deadline_seconds": 2700,
+    "commit": "cbfed39b091282df976600f81a23bef28e95ed78",
+    "script_sha256": "d37a9ebbc51df6e1666a3e13b49d857761a42998e34bc3a6f17f50ad1f835d5c"
+  },
+  "artifacts": {
+    "runner": "scripts/vlm_sft_packed.py",
+    "tests": "tests/test_vlm_sft_packed.py",
+    "config": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r02/config.json",
+    "prompt": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/prompt.txt",
+    "command": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r02/command.txt",
+    "results": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r02/smoke_results.json",
+    "preflight": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r02/packing_preflight.json",
+    "log": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r02/train.log"
+  },
+  "observations": [
+    "40train rows/5updates; medianbatch8step 2.6450s, inference16 5.0743s.",
+    "Peak7.998GB includes temporary FP32 preflight, not a standalone training-memory estimate.",
+    "No held score produced."
+  ],
+  "decision": {
+    "status": "throughput_measured",
+    "reason": "Finite real batch8 LoRA steps; FP32 packing pass. Inferencebatch16 slower per object than previousbatch8; choose batch8 for the fixed full run before any score."
+  }
+}

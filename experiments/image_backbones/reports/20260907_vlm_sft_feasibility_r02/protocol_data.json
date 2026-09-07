@@ -1,0 +1,154 @@
+{
+  "purpose": "Data contract for a response-only autoregressive SFT smoke; no training or evaluation is defined here.",
+  "sources": {
+    "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "manifest_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "labels": "data/AIC_data/train.csv",
+    "labels_sha256": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd"
+  },
+  "parts": {
+    "order": [
+      "train",
+      "calibration",
+      "screen"
+    ],
+    "sizes": {
+      "train": 1553,
+      "calibration": 500,
+      "screen": 1021
+    },
+    "total_unique_ids": 3074,
+    "train_only": true
+  },
+  "label_columns_in_csv_order": [
+    "OUTPUT:abstract",
+    "OUTPUT:artifacts",
+    "OUTPUT:intersection",
+    "OUTPUT:lowpoly",
+    "OUTPUT:noisy",
+    "OUTPUT:open",
+    "OUTPUT:partial",
+    "OUTPUT:scale",
+    "OUTPUT:set",
+    "OUTPUT:simple",
+    "OUTPUT:quality"
+  ],
+  "response_targets_canonical": [
+    {
+      "response_key": "abstract",
+      "label_column": "OUTPUT:abstract",
+      "one_means": "defect present"
+    },
+    {
+      "response_key": "artifacts",
+      "label_column": "OUTPUT:artifacts",
+      "one_means": "defect present"
+    },
+    {
+      "response_key": "intersection",
+      "label_column": "OUTPUT:intersection",
+      "one_means": "defect present"
+    },
+    {
+      "response_key": "lowpoly",
+      "label_column": "OUTPUT:lowpoly",
+      "one_means": "defect present"
+    },
+    {
+      "response_key": "noisy",
+      "label_column": "OUTPUT:noisy",
+      "one_means": "defect present"
+    },
+    {
+      "response_key": "open",
+      "label_column": "OUTPUT:open",
+      "one_means": "defect present"
+    },
+    {
+      "response_key": "partial",
+      "label_column": "OUTPUT:partial",
+      "one_means": "defect present"
+    },
+    {
+      "response_key": "scale",
+      "label_column": "OUTPUT:scale",
+      "one_means": "defect present"
+    },
+    {
+      "response_key": "set",
+      "label_column": "OUTPUT:set",
+      "one_means": "defect present"
+    },
+    {
+      "response_key": "simple",
+      "label_column": "OUTPUT:simple",
+      "one_means": "defect present"
+    },
+    {
+      "response_key": "quality_good",
+      "label_column": "OUTPUT:quality",
+      "one_means": "good model with no listed defect"
+    }
+  ],
+  "prompt": "The colors encode surface normals, not texture. All six views show the SAME model. Abstract means text, charts, print supports, Minecraft-like or meaningless forms. Artifacts means broken or distorted surfaces. Intersection means strong penetration between objects. Lowpoly means too few polygons to show the intended smooth detail. Noisy means irregular scan surface noise. Open means hollow or sheet-like surfaces without volume. Partial means geometry is hidden by a wall or visible only from some directions. Scale means too small or badly framed for its details to be distinguishable. Set means unrelated disconnected parts; coherent compositions are allowed. Simple means geometric primitives, flat extrusions or extruded logos. Naturally thin anatomical parts and decorative lettering need object context.\n\nInspect the six normal-map views of one 3D model. Return exactly eleven binary digits separated by single spaces, with no explanation or additional text. The digit order is abstract, artifacts, intersection, lowpoly, noisy, open, partial, scale, set, simple, quality_good. A value of 1 for each defect means that defect is present. A value of 1 for quality_good means the model is good and has none of the listed defects. Format: <0|1> <0|1> <0|1> <0|1> <0|1> <0|1> <0|1> <0|1> <0|1> <0|1> <0|1>",
+  "response_only": {
+    "target_text_order": [
+      "abstract",
+      "artifacts",
+      "intersection",
+      "lowpoly",
+      "noisy",
+      "open",
+      "partial",
+      "scale",
+      "set",
+      "simple",
+      "quality_good"
+    ],
+    "rationale_in_target": false,
+    "assistant_loss_scope": "prefix-masked standard cross-entropy on 22 response tokens: 11 binary digits, 10 forced spaces, then EOS",
+    "inference": "constrain each answer position to digits 0 or 1 and force each intervening space; each next token conditions only on prior predicted response bits, never held labels"
+  },
+  "descriptive_label_contract": {
+    "quality_equals_no_defects_on_fixed_3074": true,
+    "is_metric": false
+  },
+  "deterministic_smoke": {
+    "split": "train",
+    "count": 32,
+    "ids_in_manifest_order": [
+      "000ad3b9-75cf-4b8f-9786-de63f9a8ffa8",
+      "00799efb-779a-4180-ae4f-bc40adcb5603",
+      "009e4a71-e189-4c9b-be9f-b9b166bb83c6",
+      "00d4f18c-90f1-4cec-aef5-5e79e9443e06",
+      "012fd615-aab8-4e37-81bd-4c6af0f41d18",
+      "01353ea3-fa65-4f7b-bb36-f5e595a8ae58",
+      "01795852-cbdb-48ab-a8b9-1c39fe05c790",
+      "017f5f8b-f3b4-4fe1-82e3-f071f1c3789f",
+      "018fa4b0-1945-4e0c-8539-bd29eca15b55",
+      "023dc7e8-59f9-4340-81a2-3cc95bea6e19",
+      "023e45a2-0fd2-4f75-aaa5-185e34b437c0",
+      "0242c848-4d2d-4a4f-8f7f-51707b050bd5",
+      "026328ab-2e2a-4688-86da-1c4827fbfcc6",
+      "0279fe9e-94ee-4964-b6fd-d54dd3ae90a0",
+      "02843e58-f55a-4b76-b9e3-794cbc0a1280",
+      "02dc776b-201d-4244-9be8-bd2db8840caa",
+      "02e25a19-6d18-4e32-a710-2ff1a8724fb1",
+      "0362db56-6155-4dc0-b541-4dc8b476518e",
+      "037aa509-cd32-4f15-95a4-86301ba669cb",
+      "038adbf3-85ad-4c04-b82f-78847434f8c3",
+      "04a566af-04c4-400a-ae44-9c76e731d82e",
+      "04fd1fd6-f1e9-47fb-a098-5932ab219f0e",
+      "050a33fa-4e7a-4d5e-96d4-237e129b8d30",
+      "050b3fa4-abc0-4170-ae7f-4882cd9e3f2a",
+      "05406c12-5963-497f-90dd-f431177fb0b3",
+      "05433e0a-3082-4489-9c4f-462733e7f405",
+      "05797f76-59df-4bc0-bd0b-7f7138822a08",
+      "05e9fa7e-b021-4920-ad58-b696e397ac58",
+      "0609fbcd-10cb-4d1f-8bf6-b01e8e1644b6",
+      "0639f733-378a-489b-9000-575586e9e9ab",
+      "063d4a74-badf-4435-b89c-9880e94cb833",
+      "06b65a92-656d-4348-84e0-b8c7921c308c"
+    ]
+  }
+}

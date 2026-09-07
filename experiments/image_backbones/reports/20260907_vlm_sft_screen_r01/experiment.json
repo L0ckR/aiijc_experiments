@@ -1,0 +1,72 @@
+{
+  "id": "20260907_vlm_sft_screen_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "One full epoch of LoRA text SFT improves label-free autoregressive binary predictions versus exact same base model with adapters disabled.",
+  "baseline_id": "20260907_vlm_sft_feasibility_r02",
+  "created_at": "2026-09-07T12:28:12.358225+00:00",
+  "updated_at": "2026-09-07T12:33:43.316946+00:00",
+  "state": "historical",
+  "execution_status": "interrupted",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "canonical11TARGET_COLUMNS",
+    "split": "fixed1553train/500cal/1021screen",
+    "fold": 1,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "same r02 contact sheet prompt/pixelbudget; visualencoderfrozen; LoRA rank8alpha16 qkv/o languageattention",
+    "calibration": "11separate thresholds optimized oncal500 only; noqualityblend; rawbits andqualityconsistency separate",
+    "metric": "10qualityF1+10weighteddefectF1; perlabelF1/AP",
+    "training": "oneepoch1553rows,777steps, batch2last1, lr1e-4 AdamW .01; fullvocab22responseCE; noHPO/earlystop",
+    "inference": "batch8fullprefixrecompute; detachedvisualfeatures onceperbatch; conditionedonlyonpreviousmodelbits; noKVcache; explicitbatch1fallbackforpadding",
+    "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "manifest_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "baseline_arm": "base, identical frozen checkpoint with adapters disabled",
+    "train_fold": 2,
+    "held_fold": 1
+  },
+  "provenance": {
+    "command": "PYTHONPATH=/tmp/ai_challenge_vlm_runtime:$PWD .venv/bin/python scripts/vlm_sft_screen.py --config experiments/image_backbones/reports/20260907_vlm_sft_screen_r01/config.json",
+    "runtime": "/tmp/ai_challenge_vlm_runtime transformers4.51.3",
+    "GPU": "local RTX4070TiSUPER16GB",
+    "deadline_seconds": 1800,
+    "commit": "cbfed39b091282df976600f81a23bef28e95ed78",
+    "script_sha256": "c8439b07870f1244b2ca5a817a126e53dcbce8883fc95b9f3568707f93374af0",
+    "helper_sha256": "b43ed730c2a5686f5c747ba9138972a5d37f4ea21f858d0c94f06100929a7b29",
+    "execution_check": [
+      {
+        "pid": 689796,
+        "command": [
+          ".venv/bin/python",
+          "scripts/vlm_sft_screen.py",
+          "--config",
+          "experiments/image_backbones/reports/20260907_vlm_sft_screen_r01/config.json"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260907_vlm_sft_screen_r01/config.json",
+    "prompt": "experiments/image_backbones/reports/20260907_vlm_sft_screen_r01/prompt.txt",
+    "command": "experiments/image_backbones/reports/20260907_vlm_sft_screen_r01/command.txt",
+    "runner": "scripts/vlm_sft_screen.py",
+    "tests": "tests/test_vlm_sft_screen.py",
+    "log": "experiments/image_backbones/reports/20260907_vlm_sft_screen_r01/train.log",
+    "progress": "experiments/image_backbones/reports/20260907_vlm_sft_screen_r01/progress.json"
+  },
+  "observations": [
+    "Preparedonly; noGPU ormetrics launched.",
+    "Repeateddevelopment screen; frozenfeaturehead scores not matchedbaseline.",
+    "r02 feasibilitycacheddecoder failed; thisrunnerneverusesKVcache.",
+    "First/last trainbatch reports bitNLL versusformattingNLL withoutchangingCE.",
+    "Calibrated thresholds act on conditional probabilities generated under earlier raw argmax bits. The calibrated vector is not the same as self-consistent autoregressive generation; raw_metrics are saved separately.",
+    "Incomplete base inference only; no SFT updates or held score were produced."
+  ],
+  "decision": {
+    "status": "throughput_stop_before_training",
+    "reason": "Measured uncached autoregressive inference ~0.52sec/object projects >1800sec declared deadline for all3evaluation arms plus2trainepochs. Stopped before any optimizer step or scored evaluation; independent-question packing is a separate protocol."
+  }
+}

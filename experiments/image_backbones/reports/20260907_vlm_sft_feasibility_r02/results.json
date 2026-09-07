@@ -1,0 +1,199 @@
+{
+  "feasibility_only": true,
+  "score": null,
+  "train_rows": 32,
+  "optimizer_steps": 16,
+  "seconds": 16.271066692017484,
+  "step_seconds_median": 0.44376927099074237,
+  "peak_allocated_bytes": 4841499648,
+  "peak_reserved_bytes": 5249171456,
+  "trainable_parameters": 2179072,
+  "adapter_modules": 112,
+  "changed_adapter_tensors": 224,
+  "all_nonadapter_weights_frozen": true,
+  "first_gradient_norm": 3.056701421737671,
+  "first_two_train_rows_ce_before": 0.4654105007648468,
+  "first_two_train_rows_ce_after": 0.15760548412799835,
+  "baseline_smoke_decode": {
+    "bits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "conditional_p_one": [
+      0.5,
+      0.3208213150501251,
+      0.11920291930437088,
+      0.10669060051441193,
+      0.14804719388484955,
+      0.08509904146194458,
+      0.06754669547080994,
+      0.07585817575454712,
+      0.10669060051441193,
+      0.07585817575454712,
+      0.06008664518594742
+    ],
+    "quality_matches_predicted_defects": false
+  },
+  "trained_smoke_decode": {
+    "bits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "conditional_p_one": [
+      0.0534033328294754,
+      0.0534033328294754,
+      0.0534033328294754,
+      0.11920291930437088,
+      0.16451644897460938,
+      0.10669060051441193,
+      0.0534033328294754,
+      0.06008664518594742,
+      0.16451644897460938,
+      0.13296423852443695,
+      0.08509904146194458
+    ],
+    "quality_matches_predicted_defects": false
+  },
+  "cached_vs_full_prefix_max_probability_delta": 0.026606351137161255,
+  "decoder_used": "full_prefix_recompute",
+  "cache_validated": false,
+  "disabled_adapter_vs_baseline_max_probability_delta": 0.0,
+  "steps": [
+    {
+      "step": 1,
+      "loss": 0.4654105007648468,
+      "seconds": 0.8036894899560139,
+      "gradient_norm": 3.056701421737671,
+      "peak_allocated_bytes": 4824472576
+    },
+    {
+      "step": 2,
+      "loss": 0.37550652027130127,
+      "seconds": 0.45139334502164274,
+      "gradient_norm": 2.6773600578308105,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 3,
+      "loss": 0.36599913239479065,
+      "seconds": 0.45589204400312155,
+      "gradient_norm": 2.3458266258239746,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 4,
+      "loss": 0.30262455344200134,
+      "seconds": 0.43468508997466415,
+      "gradient_norm": 1.2353452444076538,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 5,
+      "loss": 0.2875399887561798,
+      "seconds": 0.43580517900409177,
+      "gradient_norm": 1.5931434631347656,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 6,
+      "loss": 0.25529253482818604,
+      "seconds": 0.44818453199695796,
+      "gradient_norm": 0.9368314146995544,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 7,
+      "loss": 0.2531927525997162,
+      "seconds": 0.42268528195563704,
+      "gradient_norm": 1.3804798126220703,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 8,
+      "loss": 0.21909256279468536,
+      "seconds": 0.5680267949937843,
+      "gradient_norm": 0.5847892761230469,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 9,
+      "loss": 0.25351864099502563,
+      "seconds": 0.43475615099305287,
+      "gradient_norm": 0.929025411605835,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 10,
+      "loss": 0.21072758734226227,
+      "seconds": 0.43102612998336554,
+      "gradient_norm": 1.0970604419708252,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 11,
+      "loss": 0.3025435209274292,
+      "seconds": 0.5028302409918979,
+      "gradient_norm": 0.5282869338989258,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 12,
+      "loss": 0.18000787496566772,
+      "seconds": 0.4868921299930662,
+      "gradient_norm": 0.4163345992565155,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 13,
+      "loss": 0.18321117758750916,
+      "seconds": 0.48918642196804285,
+      "gradient_norm": 0.4329680800437927,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 14,
+      "loss": 0.15771141648292542,
+      "seconds": 0.4393540099845268,
+      "gradient_norm": 0.5327214002609253,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 15,
+      "loss": 0.1646883338689804,
+      "seconds": 0.43166624900186434,
+      "gradient_norm": 0.47310957312583923,
+      "peak_allocated_bytes": 4841499648
+    },
+    {
+      "step": 16,
+      "loss": 0.1597519814968109,
+      "seconds": 0.4187770299613476,
+      "gradient_norm": 0.456035852432251,
+      "peak_allocated_bytes": 4841499648
+    }
+  ],
+  "script_sha256": "b43ed730c2a5686f5c747ba9138972a5d37f4ea21f858d0c94f06100929a7b29",
+  "config_sha256": "edf5a9e0dfe05ea45000483ecdb553403ad791c984190e4876ae5ee0dc68b39b",
+  "model_artifact": "experiments/image_backbones/models/20260907_vlm_sft_feasibility_r02/adapter.pt",
+  "model_sha256": "21dc7601a885d8dc2a0293dd43f718075ac307d3d3cdcb657bf69c0a5a9b891d",
+  "torch_version": "2.14.0+cu130",
+  "cuda_device": "NVIDIA GeForce RTX 4070 Ti SUPER"
+}

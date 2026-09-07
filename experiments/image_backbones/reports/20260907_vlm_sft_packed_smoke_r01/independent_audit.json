@@ -1,0 +1,42 @@
+{
+  "audit_status": "pass_with_documentation_correction",
+  "scope": "Independent CPU/unit and artifact review; no GPU execution performed by auditor.",
+  "findings": {
+    "cpu_tests": {
+      "command": "PYTHONPATH=/tmp/ai_challenge_vlm_runtime:$PWD .venv/bin/python -m unittest discover -s tests -p 'test_vlm_sft_packed.py' -v",
+      "result": "3 tests passed",
+      "coverage": "Mask causality and branch position resets; branch isolation; packed/unpacked hidden, loss, and all parameter-gradient agreement with nonzero LoRA A/B gradients."
+    },
+    "real_model_preflight": {
+      "passed": true,
+      "absolute_tolerance": 0.001,
+      "fp32_hidden_max_abs": 0.0001220703125,
+      "fp32_full_vocab_logits_max_abs": 0.00003170967102050781,
+      "bf16_hidden_max_abs_diagnostic_only": 2.0,
+      "bf16_full_vocab_logits_max_abs_diagnostic_only": 0.2588481903076172
+    },
+    "smoke": {
+      "train_rows": 2,
+      "optimizer_steps": 1,
+      "inference_rows": 8,
+      "heldout_rows_used": 0,
+      "finite_nonzero_gradient_norm": 11.913969039916992,
+      "peak_allocated_bytes": 7997524992,
+      "completed_seconds": 7.7595599289634265,
+      "interpretation": "Compute and gradient feasibility only; no predictive metric was produced."
+    },
+    "static_contract": "The installed Qwen2-VL implementation accepts the supplied 4D mask unchanged as an inverted additive mask. The runner uses zero for allowed attention and dtype minimum for blocked attention; prefix rows are causal and each branch sees the prefix and its own causal history only. No fully masked rows exist. Labels are converted to response token targets after input construction and never enter packed input embeddings.",
+    "dtype_restore": "After the FP32 comparison, model.model is explicitly returned to BF16 and LoRA tensors are explicitly returned to FP32 before the optimizer step. The smoke then completed a finite update and inference.",
+    "documentation_issue": "experiment.json still says execution_status=prepared and 'No GPU execution yet' although smoke_results.json and train.log prove completion. Its artifacts section also omits the completed preflight and smoke result files. This does not invalidate the mechanics result but must be corrected before presenting the experiment card as current."
+  },
+  "hashes_sha256": {
+    "scripts/vlm_sft_packed.py": "10b89e46980431943410c4b528a41ee1d3469f886dbc1135ea8f436aa8fec081",
+    "tests/test_vlm_sft_packed.py": "8b138e8acb0081e490e716be937bd9be716881f6cc542ab9267952905db6b908",
+    "config.json": "a4cda65779944046bd65573fd95944dbd7abb9244821529be1c2eddc15cad071",
+    "input_contract.json": "ca30bf8b5455d8ea80a15bf5153e5243f9811b98828fcd16c0d53aa8ebf919f0",
+    "packing_preflight.json": "2ec3a56cdf0a89a76ed81dd2b50d4594cd9c4a282c69223b49a9e085c7efe764",
+    "smoke_results.json": "f1ace55b8653ae96d8db1d18a53698ea28045a8dc83d7f4ba3397d20df7154b1",
+    "train.log": "0021a2c47896c6306ba82e792801f224fe2678aa5b2db01a8da80c529f09b453"
+  },
+  "decision": "Packed mechanics and resource feasibility pass. A full score run may proceed under the declared reused-screen exploratory protocol after updating the stale experiment card. BF16 packed/unpacked equality is not claimed."
+}

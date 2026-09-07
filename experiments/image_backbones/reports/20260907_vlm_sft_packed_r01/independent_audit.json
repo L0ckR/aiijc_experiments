@@ -1,0 +1,542 @@
+{
+  "status": "completed",
+  "split": "first500 calibration; last1021 screen",
+  "arms": {
+    "base": {
+      "sha256": "445e64d596ac8952f7067a782a3363ed99b8e1c70c081de4cb4c4d97da71752c",
+      "score_replay": {
+        "quality_f1": 0.3398876404494382,
+        "artefacts_f1": 0.32955514850979883,
+        "score": 6.694427889592371
+      },
+      "raw_score_replay": {
+        "quality_f1": 0.26677994902293967,
+        "artefacts_f1": 0.0836897246895851,
+        "score": 3.504696737125248
+      },
+      "saved_raw_bits_exact": true,
+      "quality": {
+        "calibration": {
+          "distinct_p_one": 8,
+          "largest_tie_size": 161,
+          "n_tied_values": 6,
+          "n": 500,
+          "positives": 80,
+          "prevalence": 0.16,
+          "p_min": 0.4687906503677368,
+          "p_q10": 0.531209409236908,
+          "p_median": 0.5926666259765625,
+          "p_q90": 0.622459352016449,
+          "p_max": 0.6791787147521973,
+          "threshold": 0.5774215459823608,
+          "predicted_positive": 269,
+          "tp": 66,
+          "fp": 203,
+          "fn": 14,
+          "tn": 217,
+          "raw_predicted_positive_at_0_5": 499,
+          "ap": 0.26155193812731725,
+          "roc_auc": 0.7072916666666667
+        },
+        "screen": {
+          "distinct_p_one": 8,
+          "largest_tie_size": 339,
+          "n_tied_values": 7,
+          "n": 1021,
+          "positives": 157,
+          "prevalence": 0.15377081292850148,
+          "p_min": 0.4687906503677368,
+          "p_q10": 0.531209409236908,
+          "p_median": 0.5926666259765625,
+          "p_q90": 0.622459352016449,
+          "p_max": 0.6791787147521973,
+          "threshold": 0.5774215459823608,
+          "predicted_positive": 555,
+          "tp": 121,
+          "fp": 434,
+          "fn": 36,
+          "tn": 430,
+          "raw_predicted_positive_at_0_5": 1020,
+          "ap": 0.2437336228652569,
+          "roc_auc": 0.6905593890068412
+        }
+      },
+      "prob_quantization_by_label": {
+        "calibration": {
+          "OUTPUT:abstract": {
+            "distinct": 14,
+            "largest_tie": 85,
+            "tied_values": 12
+          },
+          "OUTPUT:artifacts": {
+            "distinct": 14,
+            "largest_tie": 123,
+            "tied_values": 13
+          },
+          "OUTPUT:intersection": {
+            "distinct": 10,
+            "largest_tie": 127,
+            "tied_values": 10
+          },
+          "OUTPUT:lowpoly": {
+            "distinct": 15,
+            "largest_tie": 74,
+            "tied_values": 15
+          },
+          "OUTPUT:noisy": {
+            "distinct": 11,
+            "largest_tie": 129,
+            "tied_values": 9
+          },
+          "OUTPUT:open": {
+            "distinct": 12,
+            "largest_tie": 101,
+            "tied_values": 11
+          },
+          "OUTPUT:partial": {
+            "distinct": 7,
+            "largest_tie": 184,
+            "tied_values": 6
+          },
+          "OUTPUT:scale": {
+            "distinct": 8,
+            "largest_tie": 244,
+            "tied_values": 5
+          },
+          "OUTPUT:set": {
+            "distinct": 11,
+            "largest_tie": 129,
+            "tied_values": 9
+          },
+          "OUTPUT:simple": {
+            "distinct": 6,
+            "largest_tie": 244,
+            "tied_values": 4
+          },
+          "OUTPUT:quality": {
+            "distinct": 8,
+            "largest_tie": 161,
+            "tied_values": 6
+          }
+        },
+        "screen": {
+          "OUTPUT:abstract": {
+            "distinct": 13,
+            "largest_tie": 151,
+            "tied_values": 13
+          },
+          "OUTPUT:artifacts": {
+            "distinct": 17,
+            "largest_tie": 213,
+            "tied_values": 15
+          },
+          "OUTPUT:intersection": {
+            "distinct": 14,
+            "largest_tie": 240,
+            "tied_values": 11
+          },
+          "OUTPUT:lowpoly": {
+            "distinct": 15,
+            "largest_tie": 134,
+            "tied_values": 15
+          },
+          "OUTPUT:noisy": {
+            "distinct": 12,
+            "largest_tie": 240,
+            "tied_values": 11
+          },
+          "OUTPUT:open": {
+            "distinct": 15,
+            "largest_tie": 180,
+            "tied_values": 14
+          },
+          "OUTPUT:partial": {
+            "distinct": 8,
+            "largest_tie": 350,
+            "tied_values": 7
+          },
+          "OUTPUT:scale": {
+            "distinct": 8,
+            "largest_tie": 477,
+            "tied_values": 8
+          },
+          "OUTPUT:set": {
+            "distinct": 11,
+            "largest_tie": 262,
+            "tied_values": 10
+          },
+          "OUTPUT:simple": {
+            "distinct": 6,
+            "largest_tie": 472,
+            "tied_values": 6
+          },
+          "OUTPUT:quality": {
+            "distinct": 8,
+            "largest_tie": 339,
+            "tied_values": 7
+          }
+        }
+      }
+    },
+    "seed42": {
+      "sha256": "91d1bb7a57fd2a8d17cd57563822a582e16a77df9e052d00e166dccbb11c2be3",
+      "score_replay": {
+        "quality_f1": 0.45579567779960706,
+        "artefacts_f1": 0.508698817862298,
+        "score": 9.64494495661905
+      },
+      "raw_score_replay": {
+        "quality_f1": 0.0,
+        "artefacts_f1": 0.2966261169276607,
+        "score": 2.966261169276607
+      },
+      "saved_raw_bits_exact": true,
+      "quality": {
+        "calibration": {
+          "distinct_p_one": 21,
+          "largest_tie_size": 56,
+          "n_tied_values": 20,
+          "n": 500,
+          "positives": 80,
+          "prevalence": 0.16,
+          "p_min": 0.01798621006309986,
+          "p_q10": 0.042087726294994354,
+          "p_median": 0.09534946084022522,
+          "p_q90": 0.14804719388484955,
+          "p_max": 0.22270014882087708,
+          "threshold": 0.1129467636346817,
+          "predicted_positive": 190,
+          "tp": 61,
+          "fp": 129,
+          "fn": 19,
+          "tn": 291,
+          "raw_predicted_positive_at_0_5": 0,
+          "ap": 0.3798690763948619,
+          "roc_auc": 0.7869642857142858
+        },
+        "screen": {
+          "distinct_p_one": 22,
+          "largest_tie_size": 93,
+          "n_tied_values": 20,
+          "n": 1021,
+          "positives": 157,
+          "prevalence": 0.15377081292850148,
+          "p_min": 0.022977370768785477,
+          "p_q10": 0.042087726294994354,
+          "p_median": 0.09534946084022522,
+          "p_q90": 0.16451644897460938,
+          "p_max": 0.24508501589298248,
+          "threshold": 0.1129467636346817,
+          "predicted_positive": 352,
+          "tp": 116,
+          "fp": 236,
+          "fn": 41,
+          "tn": 628,
+          "raw_predicted_positive_at_0_5": 0,
+          "ap": 0.39997228977528365,
+          "roc_auc": 0.8076971278603445
+        }
+      },
+      "prob_quantization_by_label": {
+        "calibration": {
+          "OUTPUT:abstract": {
+            "distinct": 53,
+            "largest_tie": 23,
+            "tied_values": 49
+          },
+          "OUTPUT:artifacts": {
+            "distinct": 36,
+            "largest_tie": 45,
+            "tied_values": 30
+          },
+          "OUTPUT:intersection": {
+            "distinct": 21,
+            "largest_tie": 63,
+            "tied_values": 17
+          },
+          "OUTPUT:lowpoly": {
+            "distinct": 35,
+            "largest_tie": 52,
+            "tied_values": 27
+          },
+          "OUTPUT:noisy": {
+            "distinct": 56,
+            "largest_tie": 26,
+            "tied_values": 53
+          },
+          "OUTPUT:open": {
+            "distinct": 20,
+            "largest_tie": 109,
+            "tied_values": 14
+          },
+          "OUTPUT:partial": {
+            "distinct": 20,
+            "largest_tie": 79,
+            "tied_values": 18
+          },
+          "OUTPUT:scale": {
+            "distinct": 18,
+            "largest_tie": 69,
+            "tied_values": 17
+          },
+          "OUTPUT:set": {
+            "distinct": 21,
+            "largest_tie": 68,
+            "tied_values": 18
+          },
+          "OUTPUT:simple": {
+            "distinct": 28,
+            "largest_tie": 29,
+            "tied_values": 27
+          },
+          "OUTPUT:quality": {
+            "distinct": 21,
+            "largest_tie": 56,
+            "tied_values": 20
+          }
+        },
+        "screen": {
+          "OUTPUT:abstract": {
+            "distinct": 56,
+            "largest_tie": 47,
+            "tied_values": 52
+          },
+          "OUTPUT:artifacts": {
+            "distinct": 37,
+            "largest_tie": 83,
+            "tied_values": 33
+          },
+          "OUTPUT:intersection": {
+            "distinct": 22,
+            "largest_tie": 131,
+            "tied_values": 19
+          },
+          "OUTPUT:lowpoly": {
+            "distinct": 38,
+            "largest_tie": 112,
+            "tied_values": 33
+          },
+          "OUTPUT:noisy": {
+            "distinct": 58,
+            "largest_tie": 50,
+            "tied_values": 57
+          },
+          "OUTPUT:open": {
+            "distinct": 19,
+            "largest_tie": 187,
+            "tied_values": 16
+          },
+          "OUTPUT:partial": {
+            "distinct": 20,
+            "largest_tie": 183,
+            "tied_values": 17
+          },
+          "OUTPUT:scale": {
+            "distinct": 18,
+            "largest_tie": 120,
+            "tied_values": 16
+          },
+          "OUTPUT:set": {
+            "distinct": 20,
+            "largest_tie": 156,
+            "tied_values": 20
+          },
+          "OUTPUT:simple": {
+            "distinct": 32,
+            "largest_tie": 58,
+            "tied_values": 30
+          },
+          "OUTPUT:quality": {
+            "distinct": 22,
+            "largest_tie": 93,
+            "tied_values": 20
+          }
+        }
+      }
+    },
+    "seed43": {
+      "sha256": "cc0821627acd992e9c493774efb74ff6753c6d2f68ba683fce7817e2a69845df",
+      "score_replay": {
+        "quality_f1": 0.4496124031007752,
+        "artefacts_f1": 0.5068018859449417,
+        "score": 9.56414289045717
+      },
+      "raw_score_replay": {
+        "quality_f1": 0.09411764705882353,
+        "artefacts_f1": 0.381688094147414,
+        "score": 4.758057412062375
+      },
+      "saved_raw_bits_exact": true,
+      "quality": {
+        "calibration": {
+          "distinct_p_one": 36,
+          "largest_tie_size": 32,
+          "n_tied_values": 34,
+          "n": 500,
+          "positives": 80,
+          "prevalence": 0.16,
+          "p_min": 0.009708477184176445,
+          "p_q10": 0.037326883524656296,
+          "p_median": 0.11920291930437088,
+          "p_q90": 0.3208213150501251,
+          "p_max": 0.531209409236908,
+          "threshold": 0.15628182888031006,
+          "predicted_positive": 191,
+          "tp": 60,
+          "fp": 131,
+          "fn": 20,
+          "tn": 289,
+          "raw_predicted_positive_at_0_5": 7,
+          "ap": 0.3715552383839092,
+          "roc_auc": 0.7936755952380952
+        },
+        "screen": {
+          "distinct_p_one": 40,
+          "largest_tie_size": 57,
+          "n_tied_values": 34,
+          "n": 1021,
+          "positives": 157,
+          "prevalence": 0.15377081292850148,
+          "p_min": 0.014063626527786255,
+          "p_q10": 0.037326883524656296,
+          "p_median": 0.10669060051441193,
+          "p_q90": 0.3208213150501251,
+          "p_max": 0.6513549089431763,
+          "threshold": 0.15628182888031006,
+          "predicted_positive": 359,
+          "tp": 116,
+          "fp": 243,
+          "fn": 41,
+          "tn": 621,
+          "raw_predicted_positive_at_0_5": 13,
+          "ap": 0.41982843768900235,
+          "roc_auc": 0.811069827789573
+        }
+      },
+      "prob_quantization_by_label": {
+        "calibration": {
+          "OUTPUT:abstract": {
+            "distinct": 66,
+            "largest_tie": 17,
+            "tied_values": 60
+          },
+          "OUTPUT:artifacts": {
+            "distinct": 53,
+            "largest_tie": 29,
+            "tied_values": 43
+          },
+          "OUTPUT:intersection": {
+            "distinct": 35,
+            "largest_tie": 43,
+            "tied_values": 27
+          },
+          "OUTPUT:lowpoly": {
+            "distinct": 43,
+            "largest_tie": 36,
+            "tied_values": 38
+          },
+          "OUTPUT:noisy": {
+            "distinct": 73,
+            "largest_tie": 21,
+            "tied_values": 69
+          },
+          "OUTPUT:open": {
+            "distinct": 27,
+            "largest_tie": 68,
+            "tied_values": 20
+          },
+          "OUTPUT:partial": {
+            "distinct": 29,
+            "largest_tie": 54,
+            "tied_values": 24
+          },
+          "OUTPUT:scale": {
+            "distinct": 30,
+            "largest_tie": 49,
+            "tied_values": 22
+          },
+          "OUTPUT:set": {
+            "distinct": 24,
+            "largest_tie": 57,
+            "tied_values": 23
+          },
+          "OUTPUT:simple": {
+            "distinct": 31,
+            "largest_tie": 34,
+            "tied_values": 30
+          },
+          "OUTPUT:quality": {
+            "distinct": 36,
+            "largest_tie": 32,
+            "tied_values": 34
+          }
+        },
+        "screen": {
+          "OUTPUT:abstract": {
+            "distinct": 68,
+            "largest_tie": 35,
+            "tied_values": 65
+          },
+          "OUTPUT:artifacts": {
+            "distinct": 55,
+            "largest_tie": 53,
+            "tied_values": 51
+          },
+          "OUTPUT:intersection": {
+            "distinct": 35,
+            "largest_tie": 82,
+            "tied_values": 32
+          },
+          "OUTPUT:lowpoly": {
+            "distinct": 46,
+            "largest_tie": 68,
+            "tied_values": 44
+          },
+          "OUTPUT:noisy": {
+            "distinct": 76,
+            "largest_tie": 38,
+            "tied_values": 75
+          },
+          "OUTPUT:open": {
+            "distinct": 28,
+            "largest_tie": 134,
+            "tied_values": 23
+          },
+          "OUTPUT:partial": {
+            "distinct": 29,
+            "largest_tie": 109,
+            "tied_values": 23
+          },
+          "OUTPUT:scale": {
+            "distinct": 27,
+            "largest_tie": 87,
+            "tied_values": 25
+          },
+          "OUTPUT:set": {
+            "distinct": 25,
+            "largest_tie": 117,
+            "tied_values": 24
+          },
+          "OUTPUT:simple": {
+            "distinct": 34,
+            "largest_tie": 58,
+            "tied_values": 32
+          },
+          "OUTPUT:quality": {
+            "distinct": 40,
+            "largest_tie": 57,
+            "tied_values": 34
+          }
+        }
+      }
+    }
+  },
+  "source_audit": {
+    "gold_in_branch_inputs": false,
+    "evidence": "branches are tokenized only from fixed questions and appended to image+definition prefix in packed_hidden; training labels y are converted to target digit IDs only after inputs_for and are passed only to single_token_ce. Evaluation uses the identical fixed branches.",
+    "input_contract_gold_tokens_in_inputs": false,
+    "manifest_ids_exact": true,
+    "labels_exact": true,
+    "columns_exact_TARGET_COLUMNS": true
+  }
+}

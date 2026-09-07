@@ -1,0 +1,9 @@
+{
+  "output":"experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01",
+  "manifest":"experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels":"data/AIC_data/train.csv",
+  "baseline":{"42":"experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz","43":"experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz"},
+  "candidate":{"42":"experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/seed42.npz","43":"experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/seed43.npz"},
+  "seeds":[42,43],
+  "arms":{"semantic_four":{"weight":{"baseline":0.9,"vlm_sft":0.1},"targets":["OUTPUT:abstract","OUTPUT:partial","OUTPUT:set","OUTPUT:simple"]},"all_defects":{"weight":{"baseline":0.9,"vlm_sft":0.1},"targets":["OUTPUT:abstract","OUTPUT:artifacts","OUTPUT:intersection","OUTPUT:lowpoly","OUTPUT:noisy","OUTPUT:open","OUTPUT:partial","OUTPUT:scale","OUTPUT:set","OUTPUT:simple"]}}
+}

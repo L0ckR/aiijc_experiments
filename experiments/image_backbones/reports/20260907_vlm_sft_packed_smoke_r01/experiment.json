@@ -1,0 +1,56 @@
+{
+  "id": "20260907_vlm_sft_packed_smoke_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "Packed independent questions reproduce unshared Qwen forwards in FP32 and permit one real LoRA update within local GPU memory. No classifier score.",
+  "baseline_id": "20260907_vlm_sft_screen_r01",
+  "created_at": "2026-09-07T12:41:07.851416+00:00",
+  "updated_at": "2026-09-07T12:44:30.017206+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "11canonicalTARGET_COLUMNS",
+    "split": "1553train/500cal/1021screen",
+    "fold": 1,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "shared image+definitions prefix;11disjoint textquestion+assistantprefix branches; originalprefix3axisRoPE andindependentbranchpositionreset",
+    "training": "First2 train IDs,1optimizerstep; inferencefirst8train; noheldscore",
+    "inference": "batch8independentp1;4Dadditiveprefixcausal+branchselfmask; noKVcache/goldinputtokens",
+    "calibration": "none",
+    "metric": "FP32 packed/unpacked hidden/logit agreement <=1e-3; finite gradients and measured compute/memory only"
+  },
+  "provenance": {
+    "command": "PYTHONPATH=/tmp/ai_challenge_vlm_runtime:$PWD .venv/bin/python scripts/vlm_sft_packed.py --config experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r01/config.json --smoke-only",
+    "runtime": "/tmp/ai_challenge_vlm_runtime",
+    "device": "RTX4070TiSUPER16GB",
+    "deadline_seconds": 1800,
+    "commit": "cbfed39b091282df976600f81a23bef28e95ed78",
+    "script_sha256": "10b89e46980431943410c4b528a41ee1d3469f886dbc1135ea8f436aa8fec081"
+  },
+  "artifacts": {
+    "runner": "scripts/vlm_sft_packed.py",
+    "tests": "tests/test_vlm_sft_packed.py",
+    "config": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r01/config.json",
+    "prompt": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/prompt.txt",
+    "command": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r01/command.txt",
+    "results": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r01/smoke_results.json",
+    "preflight": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r01/packing_preflight.json",
+    "log": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r01/train.log",
+    "audit": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r01/independent_audit.json",
+    "original_runner": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r01/runner.py"
+  },
+  "observations": [
+    "1update/2trainrows;8inference trainrows. No held score.",
+    "Peak7.998GB includes temporary FP32 audit; training-only peak was not separated. Step 0.8241sec; inferencebatch8 1.5871sec.",
+    "BF16 packed and unpacked outputs differ numerically; only FP32 equivalence is asserted.",
+    "Full screen budget is being fixed from measured throughput before any scored SFT result."
+  ],
+  "decision": {
+    "status": "mechanics_pass",
+    "reason": "Packed versus unpacked realQwen FP32 hidden/logits below1e-3; one finite gradient update and batch8 inference completed. Throughput requires another batch-size resource probe before full screen."
+  }
+}

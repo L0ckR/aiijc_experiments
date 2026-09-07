@@ -1,0 +1,37 @@
+{
+  "id": "20260907_vlm_catboost_expert_complementarity_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "The already-measured direct Qwen4608+geometry CatBoost can provide complementary defect evidence to the fixed frozen-SigLIP baseline when used only at a predeclared 0.1 probability weight.",
+  "baseline_id": "siglip_quality_rank_control selected_42/43",
+  "created_at": "2026-09-07T13:16:07.848110Z",
+  "updated_at": "2026-09-07T13:18:51.338774Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Do not promote: both fixed arms have small positive point deltas, but every conditional bootstrap interval contains zero.",
+  "protocol": {
+    "split": "fixed 1553 train / 500 calibration / 1021 screen from experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "candidate": "qwen4608_plus_geometry CatBoost raw calibration+screen probabilities from the prior paired CPU screen, seeds 42 and 43",
+    "arms": "Only predeclared .9 frozen SigLIP + .1 CatBoost semantic-four (abstract/partial/set/simple) and separately all ten defects.",
+    "calibration": "Only changed defect thresholds are fit on calibration500; no HPO, weight tuning, or label-group selection.",
+    "quality": "Exact saved frozen-SigLIP binary for all rows, required to have zero changed quality decisions.",
+    "metric": "src.metrics.competition_score; 500-draw conditional paired bootstrap and official per-label score contributions.",
+    "evaluation": "Development screen only; the screen is not used to choose protocol parameters."
+  },
+  "provenance": {
+    "script": "scripts/vlm_catboost_expert_complementarity.py",
+    "config": "experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01/command.txt",
+    "device": "CPU, at most 4 threads",
+    "source_experiment": "20260907_vlm_catboost_screen_r01; this is a new complementarity check, not a claim that its within-family screen delta transfers to frozen SigLIP."
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01/results.json",
+    "log": "experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01/train.log",
+    "report": "experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01/README.md",
+    "runner": "scripts/vlm_catboost_expert_complementarity.py"
+  },
+  "observations": "Completed fixed screen diagnostic. semantic-four deltas are +0.016346 (seed42) and +0.057396 (seed43); all-defect deltas are +0.018237 and +0.086477. All four conditional bootstrap intervals include zero. Quality changes are exactly zero. See results.json for source hashes and per-label contributions."
+}

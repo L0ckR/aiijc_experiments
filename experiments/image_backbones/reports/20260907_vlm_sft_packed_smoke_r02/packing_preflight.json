@@ -1,0 +1,13 @@
+{
+  "bf16_diagnostic": {
+    "hidden_max_abs": 2.0,
+    "full_vocab_logits_max_abs": 0.2588481903076172
+  },
+  "fp32_preflight": {
+    "hidden_max_abs": 0.0001220703125,
+    "full_vocab_logits_max_abs": 3.170967102050781e-05
+  },
+  "passed": true,
+  "absolute_tolerance": 0.001,
+  "bf16_note": "diagnostic only; no equality claim across kernel/batch layouts"
+}

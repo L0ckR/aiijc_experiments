@@ -1,0 +1,94 @@
+{
+  "id": "20260907_vlm_sft_packed_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "Efficient exact independent QA SFT removes autoregressive label-order dependence and formatting-loss domination while retaining full-vocabulary text supervision.",
+  "baseline_id": "pretrained_base arm in 20260907_vlm_sft_packed_r01",
+  "created_at": "2026-09-07T12:37:43.107411+00:00",
+  "updated_at": "2026-09-07T13:27:17.769856+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "11canonicalTARGET_COLUMNS",
+    "split": "1553train/500cal/1021screen",
+    "fold": 1,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "shared image+definitions prefix;11disjoint textquestion+assistantprefix branches; originalprefix3axisRoPE andindependentbranchpositionreset",
+    "training": "rank8alpha16qkv/o; oneepoch195steps batch8last1; lr1e-4; fullvocabCE11binarytargets noformatloss; frozenvision/backbone",
+    "inference": "batch8independentp1;4Dadditiveprefixcausal+branchselfmask; noKVcache/goldinputtokens",
+    "calibration": "11independentthresholds cal500only; noqualityblend",
+    "metric": "10qualityF1+10weighteddefectF1, perlabelAP/F1 andrawqualityconsistency",
+    "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "train_fold": 2,
+    "held_fold": 1,
+    "baseline_arm": "base: same pretrained weights, questions and packed inference with adapters disabled",
+    "manifest_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f"
+  },
+  "provenance": {
+    "command": "PYTHONPATH=/tmp/ai_challenge_vlm_runtime:$PWD .venv/bin/python scripts/vlm_sft_packed.py --config experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/config.json",
+    "runtime": "/tmp/ai_challenge_vlm_runtime",
+    "device": "RTX4070TiSUPER16GB",
+    "deadline_seconds": 2700,
+    "script_sha256": "d37a9ebbc51df6e1666a3e13b49d857761a42998e34bc3a6f17f50ad1f835d5c",
+    "helper_sha256": "b43ed730c2a5686f5c747ba9138972a5d37f4ea21f858d0c94f06100929a7b29",
+    "model": "Qwen/Qwen2-VL-2B-Instruct",
+    "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+    "config_sha256": "7b24e273565fbba37d5fb72ade558d93383b4033ba46dc317441000fca97b400",
+    "execution_check": [
+      {
+        "pid": 692511,
+        "command": [
+          ".venv/bin/python",
+          "scripts/vlm_sft_packed.py",
+          "--config",
+          "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/config.json"
+        ]
+      }
+    ],
+    "predecessor": "20260907_vlm_sft_screen_r01: interrupted before training for throughput",
+    "completion_evidence": {
+      "checked_at": "2026-09-07T13:27:17.769856+00:00",
+      "results_complete": true,
+      "process_exit_code": 0,
+      "seconds": 2138.196039158036
+    }
+  },
+  "artifacts": {
+    "runner": "scripts/vlm_sft_packed.py",
+    "tests": "tests/test_vlm_sft_packed.py",
+    "config": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/config.json",
+    "prompt": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/prompt.txt",
+    "command": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/command.txt",
+    "mechanics_smoke": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r02/smoke_results.json",
+    "packing_preflight": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r02/packing_preflight.json",
+    "log": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/train.log",
+    "progress": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/progress.json",
+    "runtime": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/runtime.json",
+    "input_contract": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/input_contract.json",
+    "audit": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/independent_audit.json",
+    "audit_report": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/INDEPENDENT_AUDIT.md",
+    "results": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/results.json",
+    "report": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/README.md",
+    "adapters": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/adapter_manifest.json",
+    "base_predictions": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/base.npz",
+    "seed42_predictions": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/seed42.npz",
+    "seed43_predictions": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/seed43.npz",
+    "train_seed42": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/train_42.json",
+    "train_seed43": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/train_43.json"
+  },
+  "observations": [
+    "The fixed run completed two full1553-row epochs (one per seed), with195 updates each and no HPO.",
+    "Single scores9.644945/9.564143 after cal-only thresholds versus matched base6.694428. Improvement over a weak control does not establish improvement over the best model.",
+    "Independent QA avoids gold inputs and dependence on other predicted defect bits. Eight targeted CPU tests and real-model FP32 packing preflight passed.",
+    "Local recipe differs from VLM3 in base model, training data, task, visual input and parameter adaptation. It is not an exact replication.",
+    "Earlier interrupted autoregressive attempt remains preserved without an SFT score. Six-image input contract is a separate CPU-only unmeasured-model hypothesis."
+  ],
+  "decision": {
+    "status": "do_not_advance_recipe",
+    "reason": "Both SFT single scores9.644945/9.564143 remain weak. Predeclared semantic4 complementarity is near zero; all10 is negative for seed43. Preserve artifacts; no submission or large-gain claim."
+  }
+}

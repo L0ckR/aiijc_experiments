@@ -1,0 +1,52 @@
+{
+  "id": "20260907_vlm_sft_expert_complementarity_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "A response-only VLM SFT expert contributes complementary defect probabilities to frozen SigLIP on a predeclared semantic subset without altering quality decisions.",
+  "baseline_id": "siglip_quality_rank_control",
+  "created_at": null,
+  "updated_at": "2026-09-07T13:29:07.648327+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "split": "fixed 1553 train / 500 calibration / 1021 screen manifest",
+    "baseline": "saved selected_42/43 probabilities, thresholds, alpha and rule replayed exactly",
+    "candidate": "packed VLM SFT seed42/43 probabilities with IDs and columns matching the complete manifest order",
+    "candidate_semantics": "eleven independent packed QA responses share an image prefix; no autoregressive dependency on prior predicted defect bits",
+    "arms": "only .9 frozen SigLIP + .1 VLM for predeclared abstract/partial/set/simple, plus separately all ten defects",
+    "calibration": "thresholds only for changed labels fit on calibration500; quality and untouched labels are exact baseline binaries",
+    "metric": "competition_score and per-label official-score contributions; optional descriptive paired bootstrap500",
+    "quality_contract": "quality binary must remain exact baseline",
+    "gpu": false
+  },
+  "provenance": {
+    "script": "scripts/vlm_sft_expert_complementarity.py",
+    "config": "experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01/command.txt",
+    "device": "CPU at most 4 threads",
+    "timestamp_note": "Exact initial preparation time was not captured; invalid placeholder timestamps removed. The recipe was fixed before packed SFT scores, as recorded in the preparation conversation.",
+    "source_sha256": {
+      "manifest": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+      "labels": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+      "config": "25b7e76bd423c81e59dc3c7e47e5dcee1875a34ff2f99cac15af830fb7537103",
+      "script": "f4e017257ebac458c28473ca5f98f54a52e183bc5a1d26ae4af21cf84c730588",
+      "baseline_42": "8cab72ff600ecae397dd6494f345cc4cef662ec98de39de1054444e3d663726a",
+      "candidate_42": "91d1bb7a57fd2a8d17cd57563822a582e16a77df9e052d00e166dccbb11c2be3",
+      "baseline_43": "3da774ef16cfb306031216a84b3897fe3479e52c91dbdb4f9058241c7088ee2b",
+      "candidate_43": "cc0821627acd992e9c493774efb74ff6753c6d2f68ba683fce7817e2a69845df"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01/results.json",
+    "report": "experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01/README.md",
+    "runner": "scripts/vlm_sft_expert_complementarity.py",
+    "train": "experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01/train.log"
+  },
+  "observations": "Both predeclared seeds and arms evaluated once after files became available. Candidate source is independent packed QA; the prior autoregressive attempt was stopped before training. Fixed .1 weight and label groups were not selected from SFT scores. All four quality binary invariants and source hashes pass.",
+  "decision": {
+    "status": "do_not_advance_recipe",
+    "reason": "Semantic4 deltas +.000933/+.001510 are negligible; all10 deltas -.004538/-.040389 are negative. Quality decisions remain unchanged. No evidence of useful SFT complementarity."
+  }
+}

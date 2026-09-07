@@ -1,0 +1,37 @@
+{
+  "model": "Qwen/Qwen2-VL-2B-Instruct",
+  "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+  "weights": "data/pretrained/qwen2_vl_2b",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "images": "data/AIC_data",
+  "output": "experiments/image_backbones/reports/20260907_vlm_sft_screen_r01",
+  "models": "experiments/image_backbones/models/20260907_vlm_sft_screen_r01",
+  "prompt": "experiments/image_backbones/reports/20260907_vlm_sft_screen_r01/prompt.txt",
+  "min_pixels": 200704,
+  "max_pixels": 301056,
+  "train_rows": 1553,
+  "batch_size": 2,
+  "rank": 8,
+  "alpha": 16,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "cuda_memory_fraction": 0.7,
+  "deadline_seconds": 1800,
+  "loss": "Full-vocabulary response-only next-token CE; all 22 response tokens, no class weighting",
+  "decode": "Greedy constrained 0/1, forced space; defects first and quality last; no gold prefix",
+  "decode_cache": false,
+  "epochs": 1,
+  "seeds": [
+    42,
+    43
+  ],
+  "inference_batch_size": 8
+}

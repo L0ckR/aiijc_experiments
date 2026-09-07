@@ -1,0 +1,63 @@
+{
+  "status": "completed_feasibility_pass_full_prefix_only",
+  "review": "Static contract review plus completed-result consistency; no GPU model reload",
+  "execution": {
+    "train_rows": 32,
+    "optimizer_steps": 16,
+    "seconds": 16.271066692017484,
+    "median_step_seconds": 0.44376927099074237,
+    "peak_allocated_bytes": 4841499648,
+    "peak_reserved_bytes": 5249171456,
+    "trainable_parameters": 2179072,
+    "adapter_modules": 112,
+    "changed_adapter_tensors": 224,
+    "first_gradient_norm": 3.056701421737671,
+    "initial_two_row_ce": 0.4654105007648468,
+    "final_two_row_ce": 0.15760548412799835,
+    "finite_losses_and_gradients": true,
+    "all_nonadapter_weights_frozen": true,
+    "adapter_disabled_restores_full_prefix_baseline_exactly": true,
+    "challenge_score": null
+  },
+  "data_and_loss_contract": {
+    "ids": "First 32 IDs of fixed train1553 only",
+    "columns": "Exact src.config.TARGET_COLUMNS defects first, quality last",
+    "held_labels_in_inputs": false,
+    "response": "11 bits, 10 spaces, EOS",
+    "loss": "Exact causal full-151936-vocabulary CE at 22 response positions only",
+    "prompt_and_padding_ignored": true,
+    "vision_encoder_frozen_and_detached": true,
+    "language_lora_only": true
+  },
+  "decoder": {
+    "runtime_path": "full_prefix_recompute",
+    "gold_prefix": false,
+    "previous_bits": "model-predicted only",
+    "spaces": "forced",
+    "bit_vocabulary": [15, 16],
+    "cached_vs_full_prefix_max_probability_delta": 0.026606351137161255,
+    "cached_bits_match": true,
+    "cache_validated": false,
+    "decision": "Cached decoding remains unapproved and was not used for baseline, trained, or adapter-disabled result comparisons. The r01 fail-fast threshold was correctly preserved rather than weakened after observation."
+  },
+  "cache_algorithm_review": {
+    "causal_sequence": "Each cached update appends predicted digit then forced space together; the returned final hidden state is the space state used to predict the next bit, matching full-prefix causal ordering.",
+    "cache_position": "The code advances physical token cache positions by two per digit/space pair.",
+    "rope_position": "It advances all three language RoPE axes from max(prefill position)+1, consistent with Qwen text positions after multimodal prefill.",
+    "finding": "No definite causal, mask, or off-by-one bug was found statically. The 0.0266 probability difference may arise from BF16/SDPA shape-dependent numerics, but this is not proven and does not validate cache use.",
+    "required_before_cache_use": "Compare cached and full-prefix hidden states/logits step by step in FP32 where feasible, including exact last-token three-axis positions and DynamicCache sequence length. Keep full-prefix decoding for evaluation until the real-model discrepancy is explained."
+  },
+  "interpretation": [
+    "This establishes that rank-8 language-attention LoRA training fits memory and time bounds and changes every adapter tensor with nonzero gradients.",
+    "The loss decrease is measured on two training rows reused before and after adaptation; it is a mechanics check, not generalization evidence.",
+    "The all-zero constrained prediction on the inspected training row violates deterministic quality consistency, illustrating that a later evaluation must score all eleven outputs and predeclare any quality reconciliation."
+  ],
+  "sha256": {
+    "script": "b43ed730c2a5686f5c747ba9138972a5d37f4ea21f858d0c94f06100929a7b29",
+    "config": "edf5a9e0dfe05ea45000483ecdb553403ad791c984190e4876ae5ee0dc68b39b",
+    "input_contract": "d75613fdaf6d8bff099f197e752275534bead1cda33b060a40b741a64ef6eddd",
+    "results": "3bb24172b2afb078734c74f78471a5eb362c1cd27e766f0461ba78149f125279",
+    "adapter": "21dc7601a885d8dc2a0293dd43f718075ac307d3d3cdcb657bf69c0a5a9b891d"
+  },
+  "decision": "PASS feasibility only. Proceeding to a predeclared matched adapter-enabled versus adapter-disabled cal500/screen1021 evaluation is technically justified; no quality claim follows from r02."
+}

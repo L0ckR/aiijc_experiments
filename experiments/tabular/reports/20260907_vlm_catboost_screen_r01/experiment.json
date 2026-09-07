@@ -1,0 +1,56 @@
+{
+  "id": "20260907_vlm_catboost_screen_r01",
+  "family": "tabular",
+  "kind": "single",
+  "hypothesis": "A fixed CPU MultiLogloss CatBoost can exploit direct frozen 4608-dimensional Qwen2-VL semantics jointly with the existing 766-column fullmask geometry more effectively than geometry alone.",
+  "baseline_id": "geometry_only arm in this paired run",
+  "created_at": null,
+  "updated_at": "2026-09-07T13:14:37.684507+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "preserve_signal_no_promotion",
+    "reason": "Direct frozen Qwen vectors improve both fixed CatBoost seeds over geometry-only by +0.775004/+1.238667, but absolute scores12.795797/12.939533 do not establish an improvement over the stronger image models or ensemble."
+  },
+  "protocol": {
+    "targets": "src.config.TARGET_COLUMNS (10 defects then quality), read from data/AIC_data/train.csv",
+    "split": "1553 train / 500 calibration / 1021 screen from siglip_quality_rank_control manifest",
+    "features": "Qwen cache direct 3x1536 flatten, no PCA; paired geometry-only control uses pre-cleaned 766-column g from the single19 SAM package",
+    "fitting": "train rows only; no early stopping or HPO; seeds 42 and 43",
+    "calibration": "same predeclared optimize_quality_blend on calibration only for both arms",
+    "metric": "src.metrics.competition_score: 10*(quality F1 + support-weighted defect F1)",
+    "screen_status": "descriptive heldout screen; it is not used for parameter selection"
+  },
+  "provenance": {
+    "runner": "scripts/vlm_qwen_catboost_screen.py",
+    "command": "timeout 600s env CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/vlm_qwen_catboost_screen.py --config experiments/tabular/reports/20260907_vlm_catboost_screen_r01/config.json",
+    "hardware": "CPU only, CatBoost thread_count=4, CUDA disabled",
+    "prior_art": "Existing Qwen screen reports contain linear/MLP heads; this run specifically tests direct raw Qwen features with CatBoost, with no PCA.",
+    "script_sha256": "6050d8df0021674230393e547c0ff45f0158364ec0a6b2636636b5f5797c53c7",
+    "config_sha256": "995f32e546ec0b6ae405faa3a67da8c3ec0bc609b347c0c3adf906339188cf9b",
+    "source_sha256": {
+      "manifest": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+      "labels": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+      "qwen_features": "a67cd1c546665c1a924a3387c5fa6e996e9db1b9c76a0a8ea255de43bdc9f1ef",
+      "qwen_ids": "296976cdd1f9f196bf0a6abb7bfa3681b98bef83bcc2951f6386eee92f89ee11",
+      "geometry_package": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8"
+    },
+    "timestamp_note": "Original preparation time was not captured. An invalid midnight placeholder has been removed; updated_at is the actual finalization time."
+  },
+  "artifacts": {
+    "config": "experiments/tabular/reports/20260907_vlm_catboost_screen_r01/config.json",
+    "command": "experiments/tabular/reports/20260907_vlm_catboost_screen_r01/command.txt",
+    "runner": "scripts/vlm_qwen_catboost_screen.py",
+    "results": "experiments/tabular/reports/20260907_vlm_catboost_screen_r01/results.json",
+    "predictions": "experiments/tabular/reports/20260907_vlm_catboost_screen_r01/primary_predictions.npz",
+    "models": "experiments/tabular/models/20260907_vlm_catboost_screen_r01",
+    "train": "experiments/tabular/reports/20260907_vlm_catboost_screen_r01/train.log",
+    "report": "experiments/tabular/reports/20260907_vlm_catboost_screen_r01/README.md"
+  },
+  "observations": [
+    "Completed CPU only in199.761seconds with four threads;300fixedtrees per arm and seed; noPCA, earlystopping or HPO.",
+    "1553train/500cal/1021screen; calibration-only optimize_quality_blend, same protocol both arms. Reused development screen; not independent fresh validation.",
+    "Mean paired delta +1.006836 from seeds42/43. This is the effect of adding frozen Qwen features to this geometry CatBoost control, not a gain against the best model.",
+    "Source hashes, prediction hash and exact IDs/labels verified; model files remain in ignored canonical model directory."
+  ]
+}

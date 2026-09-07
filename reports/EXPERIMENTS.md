@@ -2,6 +2,20 @@
 
 ## Результаты текущего цикла (2026-09-07)
 
+[Qwen-CatBoost в blend](../experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01/README.md) completed: semantic4Δ+.016346/+.057396; all10Δ+.018237/+.086477, quality прежний. Все CI включают0; небольшой сигнал сохранён, продвижение не подтверждено.
+
+[CPU CatBoost на новых Qwen-векторах](../experiments/tabular/reports/20260907_vlm_catboost_screen_r01/README.md) completed: geometry12.020793/11.700866 → geometry+4608Qwen12.795797/12.939533, meanΔ+1.006836; fixed300trees,seeds42/43, безPCA. Сильный image baseline этим не превзойдён. [Шесть отдельных VLM views](../experiments/image_backbones/reports/20260907_vlm_multiview_input_probe_r01/README.md):CPU contract8/8,те же384visualtokens;classifier не запускался.
+
+[Аудит точности порогов](../experiments/baseline_and_other/reports/20260907_probability_threshold_exactness_r01/experiment.json):5источников,0calibration flips и0calibration Δscore; clipping не срабатывал. Midpoint-конвенция сохранена.
+
+[SFT-эксперты в blend](../experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01/README.md) completed: semantic4 Δ +0.000933/+0.001510; all10 Δ −0.004538/−0.040389. Quality прежний; полезного дополнения не обнаружено.
+
+[Packed VLM SFT](../experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/README.md) completed за 35.64 мин: base **6.694428**, SFT seeds42/43 **9.644945/9.564143**. Независимый replay и 8 CPU-тестов пройдены. Этот рецепт существенно слабее сильных image-моделей; продвижение не подтверждено.
+
+[VLM autoregressive SFT screen](../experiments/image_backbones/reports/20260907_vlm_sft_screen_r01/experiment.json) остановлен до обучения: measured inference выходит за1800sec budget. Packed независимый QA вариант запущен отдельным экспериментом; прежний запуск не имеет SFT score.
+
+[VLM SFT r02](../experiments/image_backbones/reports/20260907_vlm_sft_feasibility_r02/experiment.json) completed: LoRA rank8,32train/16steps,16.27sec,peak4.84GB. Прирост метрики не измерялся; r01 сохранён как не прошедшая проверка cached decode.
+
 | Проверка | Сопоставимое измерение | Решение |
 |---|---|---|
 | [7-source stack, исправленный контроль](../experiments/ensembles/reports/20260907_strong_complementarity_r02/README.md) | 14.279704/14.309066 → 14.479187/14.476178; +.199483/+.167111 | Два CSV готовы, LB неизвестен; epoch transfer остаётся риском |
@@ -12,7 +26,7 @@
 | [Qwen2-VL conditioning](../experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/README.md) | +.169567/−.083308 к matched zero | Нет устойчивого общего выигрыша |
 | [VLM semantic experts](../experiments/ensembles/reports/20260907_vlm_semantic_experts_r01/README.md) | +.060888/+.027780 к matched zero, quality фиксирован | Сохранить небольшой posthoc сигнал, нужна независимая проверка |
 
-Все локальные GPU/CPU запуски этого цикла завершены. Development screens, полное meta-OOF и LB — разные протоколы.
+Запуски предыдущего цикла из таблицы завершены; отдельная новая VLM SFT проверка описана выше. Development screens, полное meta-OOF и LB — разные протоколы.
 
 `20260907_vlm_semantic_experts_r01`: historical/completed; [карточка](../experiments/ensembles/reports/20260907_vlm_semantic_experts_r01/experiment.json).
 
@@ -65,7 +79,7 @@
 
 `20260907_dino_only_submission_r01`: historical/completed. User-requested single DINOv2 fold1 CSV, saved calibration,669 rows validated. Geometry is inside the DINO head; no external SigLIP/CatBoost blend. [Submission](../experiments/dino/reports/20260907_dino_only_submission_r01/submission_dino_only.csv).
 
-`20260907_neargood_submission_r01`: single SigLIP near-good, без full refit. Пользовательский LB **14.2531559311**, хуже прежнего best на .329915; не продвигать. [LB](../experiments/siglip/reports/20260907_neargood_submission_r01/leaderboard_result.json).
+`20260907_neargood_submission_r01`: single SigLIP near-good, без full refit. Пользовательский LB **14.2531559311**; этот single-сабмит не заменяет лучший ensemble14.583071. Прежний full-refit single SigLIP имел13.943729; сравнение разных протоколов не изолирует эффект weighting. Ветка сохранена для проверки в blend. [LB](../experiments/siglip/reports/20260907_neargood_submission_r01/leaderboard_result.json).
 
 Физические каталоги: [experiments/README.md](../experiments/README.md). Исторические артефакты перенесены по семействам; рабочие пути текущей кампании сохранены.
 
@@ -1004,4 +1018,4 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 [Обзор topology/volume/visibility методов](../experiments/geometry/reports/20260907_defect_methods_review_r01/research_topology_volume_metric_audit.md): для `intersection` приоритетен bounded CGAL exact-predicate self-intersection probe без repair; для `open` generalized winding дополняет уже имеющиеся boundary/welded-topology признаки, но малая проба не дала основания для F1 claim; для `partial` HPR требует более крупного label-blind cache и split-isolated проверки, желательно с фактическими render cameras.
 # Quality-focused fine-tuning 2026-09-07
 
-`20260907_neargood_fold2_r01`: active; last4 blocks SigLIP, quality-only train-normalized factor2 for good/single-defect examples. GPU smoke passed, fixed epoch1/3epoch scheduler. Gain not yet measured. [Card](../experiments/siglip/reports/20260907_neargood_fold2_r01/experiment.json).
+`20260907_neargood_fold2_r01`: historical/completed; last4 blocks SigLIP, quality-only weighting, fixed epoch1/3epoch scheduler. Самостоятельная same-fold калибровка14.524775 против14.533821; позднейший matched blend показывает+.176904, CI включает0 (см.20260907_neargood_blend_comparison_r01). [Card](../experiments/siglip/reports/20260907_neargood_fold2_r01/experiment.json).

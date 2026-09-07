@@ -1,0 +1,50 @@
+{
+  "columns": [
+    "OUTPUT:abstract",
+    "OUTPUT:artifacts",
+    "OUTPUT:intersection",
+    "OUTPUT:lowpoly",
+    "OUTPUT:noisy",
+    "OUTPUT:open",
+    "OUTPUT:partial",
+    "OUTPUT:scale",
+    "OUTPUT:set",
+    "OUTPUT:simple",
+    "OUTPUT:quality"
+  ],
+  "questions": [
+    "Does this object have the abstract defect?",
+    "Does this object have the artifacts defect?",
+    "Does this object have the intersection defect?",
+    "Does this object have the lowpoly defect?",
+    "Does this object have the noisy defect?",
+    "Does this object have the open defect?",
+    "Does this object have the partial defect?",
+    "Does this object have the scale defect?",
+    "Does this object have the set defect?",
+    "Does this object have the simple defect?",
+    "Is this a good model with none of the listed defects?"
+  ],
+  "branch_lengths": [
+    16,
+    16,
+    16,
+    17,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    20
+  ],
+  "digit_ids": [
+    15,
+    16
+  ],
+  "prompt_sha256": "945075702c534d03784379dd53b326f0de1d8535e5a6919dddc548120bc6303c",
+  "manifest_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+  "gold_tokens_in_inputs": false,
+  "supervision": "11 independent next-token binary responses; full-vocabulary CE; no spaces/EOS loss",
+  "attention": "prefix causal; each branch only prefix and self; branch positions reset after prefix"
+}

@@ -1,0 +1,17 @@
+{
+  "output": "experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "baseline": {
+    "42": "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz",
+    "43": "experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz"
+  },
+  "candidate_predictions": "experiments/tabular/reports/20260907_vlm_catboost_screen_r01/primary_predictions.npz",
+  "seeds": [42, 43],
+  "arms": {
+    "semantic_four": {"weight": {"baseline": 0.9, "catboost": 0.1}, "targets": ["OUTPUT:abstract", "OUTPUT:partial", "OUTPUT:set", "OUTPUT:simple"]},
+    "all_defects": {"weight": {"baseline": 0.9, "catboost": 0.1}, "targets": ["OUTPUT:abstract", "OUTPUT:artifacts", "OUTPUT:intersection", "OUTPUT:lowpoly", "OUTPUT:noisy", "OUTPUT:open", "OUTPUT:partial", "OUTPUT:scale", "OUTPUT:set", "OUTPUT:simple"]}
+  },
+  "calibration": "For each fixed arm and seed, optimize_thresholds fits only changed defects on calibration500. Quality and untouched labels replay saved SigLIP binaries exactly.",
+  "bootstrap": {"draws": 500, "kind": "conditional paired screen bootstrap", "seed_formula": "20260907 + model seed"}
+}

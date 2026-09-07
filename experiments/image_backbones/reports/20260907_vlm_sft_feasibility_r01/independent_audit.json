@@ -1,0 +1,50 @@
+{
+  "status": "pass_for_bounded_feasibility_smoke",
+  "review_type": "Static protocol/code audit; no GPU model load or smoke execution",
+  "critical_bugs": [],
+  "contracts": {
+    "target_order": "src.config.TARGET_COLUMNS: ten defects followed by quality",
+    "gold_quality_shortcut_removed": true,
+    "training_rows": "first 32 IDs of fixed 1553-row train partition only",
+    "held_rows_used": false,
+    "optimizer_steps": 16,
+    "batch_size": 2,
+    "one_fixed_pass": true,
+    "response_tokens": "11 bits + 10 spaces + EOS",
+    "prompt_and_padding_masked_from_loss": true,
+    "causal_shift_correct": true,
+    "full_vocabulary_projection_only_at_supervised_positions": true,
+    "vision_features_detached": true,
+    "vision_encoder_eval": true,
+    "language_embeddings_and_base_weights_frozen": true,
+    "lora_scope": "model.layers.*.self_attn q_proj/k_proj/v_proj/o_proj only",
+    "trainable_name_fail_closed": true,
+    "cached_decoder_gold_free": true,
+    "noncached_decoder_gold_free": true,
+    "decoder_forces_separator_and_constrains_each_bit_to_token IDs 0/1": true,
+    "cached_vs_full_prefix_preflight": "same bits and max conditional probability delta <= 0.02 required",
+    "adapter_disabled_restoration": "exact bits and probabilities required",
+    "finite_nonzero_gradient_required": true,
+    "actual_adapter_change_required": true
+  },
+  "api_review": {
+    "runtime": "transformers 4.51.3 Qwen2VLForConditionalGeneration",
+    "multimodal_embeddings": "prepare_inputs reproduces top-level embedding replacement and uses get_rope_index before calling model.model",
+    "cache_positions": "Prefill uses the original three-axis positions; subsequent predicted-bit/space pairs advance both cache_position and three-axis text positions by two.",
+    "sparse_ce": "hidden[:, :-1] is gathered where labels[:, 1:] are supervised, then projected with the complete frozen lm_head weight. This is equivalent to causal full-vocabulary CE at those response positions and avoids prompt-wide vocabulary logits."
+  },
+  "nonblocking_caveats": [
+    "Half of the supervised response positions are forced spaces plus EOS. This is valid standard SFT and useful for a feasibility smoke, but it spends adapter gradient budget on formatting that the constrained evaluator supplies deterministically. A later score experiment should predeclare whether it keeps all 22 tokens or supervises only 11 bit tokens with the same full-vocabulary CE.",
+    "Teacher forcing still lets later defect bits see earlier true defect bits. This is ordinary autoregressive exposure bias; evaluation correctly uses earlier predicted bits only.",
+    "The smoke decoder evaluates only training row zero. It proves mechanics and adapter effect, not held generalization or challenge-score gain.",
+    "No independent base-versus-LoRA screen is part of this feasibility run. A later fixed screen requires adapter-enabled and adapter-disabled constrained decoding on the same cal500/screen1021 without held labels in either prefix."
+  ],
+  "provenance": {
+    "script_sha256": "15b0945e2d9ca1816a469268d1186ac7293bd46a749a92162e23429ac5fe18cb",
+    "config_sha256": "46759d69b2319b64464d703348b21fbf2e1320ad8173ad18964bda06b90478a1",
+    "prompt_sha256": "8342e0d378a065a2093cf9844103706ebe0d05b39bd3dd919e44c641b3edd650",
+    "card_sha256_before_audit": "b2b86790dd963f9fc0727656dd80df7ca7ad25033d1df74eee22c7aa31ec0f6b"
+  },
+  "test_note": "The repository .venv has no pytest executable, so tests/test_vlm_sft.py was not rerun by this auditor. The user-reported loss/gradient equivalence result was not treated as independently executed evidence.",
+  "decision": "No blocking implementation error found. The script is suitable for the declared 32-row, 16-step feasibility smoke. Do not interpret completion, falling train loss, or changed training-row decoding as model-quality evidence."
+}

@@ -16,6 +16,120 @@
   ],
   "experiments": [
     {
+      "id": "20260907_vlm_catboost_expert_complementarity_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01/experiment.json",
+      "decision": "Do not promote: both fixed arms have small positive point deltas, but every conditional bootstrap interval contains zero."
+    },
+    {
+      "id": "20260907_vlm_multiview_input_probe_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_multiview_input_probe_r01/experiment.json"
+    },
+    {
+      "id": "20260907_vlm_catboost_screen_r01",
+      "family": "tabular",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/tabular/reports/20260907_vlm_catboost_screen_r01/experiment.json",
+      "decision": {
+        "status": "preserve_signal_no_promotion",
+        "reason": "Direct frozen Qwen vectors improve both fixed CatBoost seeds over geometry-only by +0.775004/+1.238667, but absolute scores12.795797/12.939533 do not establish an improvement over the stronger image models or ensemble."
+      }
+    },
+    {
+      "id": "20260907_probability_threshold_exactness_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260907_probability_threshold_exactness_r01/experiment.json"
+    },
+    {
+      "id": "20260907_vlm_sft_packed_smoke_r02",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r02/experiment.json"
+    },
+    {
+      "id": "20260907_vlm_sft_packed_smoke_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r01/experiment.json",
+      "decision": {
+        "status": "mechanics_pass",
+        "reason": "Packed versus unpacked realQwen FP32 hidden/logits below1e-3; one finite gradient update and batch8 inference completed. Throughput requires another batch-size resource probe before full screen."
+      }
+    },
+    {
+      "id": "20260907_vlm_sft_packed_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/experiment.json",
+      "decision": {
+        "status": "do_not_advance_recipe",
+        "reason": "Both SFT single scores9.644945/9.564143 remain weak. Predeclared semantic4 complementarity is near zero; all10 is negative for seed43. Preserve artifacts; no submission or large-gain claim."
+      }
+    },
+    {
+      "id": "20260907_vlm_sft_expert_complementarity_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01/experiment.json",
+      "decision": {
+        "status": "do_not_advance_recipe",
+        "reason": "Semantic4 deltas +.000933/+.001510 are negligible; all10 deltas -.004538/-.040389 are negative. Quality decisions remain unchanged. No evidence of useful SFT complementarity."
+      }
+    },
+    {
+      "id": "20260907_vlm_sft_screen_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "interrupted",
+      "report": "experiments/image_backbones/reports/20260907_vlm_sft_screen_r01/experiment.json",
+      "decision": {
+        "status": "throughput_stop_before_training",
+        "reason": "Measured uncached autoregressive inference ~0.52sec/object projects >1800sec declared deadline for all3evaluation arms plus2trainepochs. Stopped before any optimizer step or scored evaluation; independent-question packing is a separate protocol."
+      }
+    },
+    {
+      "id": "20260907_vlm_sft_feasibility_r02",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_sft_feasibility_r02/experiment.json",
+      "retry_of": "20260907_vlm_sft_feasibility_r01",
+      "decision": {
+        "status": "training_feasible",
+        "reason": "16 optimizer steps complete with finite nonzero LoRA gradients, actual adapter updates and exact frozen-base restoration; no heldout score measured."
+      }
+    },
+    {
+      "id": "20260907_vlm_sft_feasibility_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "failed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_sft_feasibility_r01/experiment.json"
+    },
+    {
       "id": "20260907_vlm_linear_screen_r01",
       "family": "image_backbones",
       "kind": "single",
@@ -910,7 +1024,7 @@
       "decision": "Abstract-only OCR replacement mean delta +0.016582; no promotion"
     }
   ],
-  "updated_at": "2026-09-07T12:00:59.802060+00:00",
+  "updated_at": "2026-09-07T13:29:07.648327+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -1043,6 +1157,286 @@
     }
   ],
   "recorded_experiments": [
+    {
+      "id": "20260907_vlm_sft_expert_complementarity_r01",
+      "source": "experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01/results.json",
+      "runs": [
+        {
+          "variant": "semantic_four",
+          "seed": 42,
+          "metric_key": "records[0].metrics.score",
+          "score": 13.626572449384074,
+          "delta_key": "records[0].delta",
+          "delta": 0.0009331001087495849
+        },
+        {
+          "variant": "all_defects",
+          "seed": 42,
+          "metric_key": "records[1].metrics.score",
+          "score": 13.621101147605794,
+          "delta_key": "records[1].delta",
+          "delta": -0.004538201669531006
+        },
+        {
+          "variant": "semantic_four",
+          "seed": 43,
+          "metric_key": "records[2].metrics.score",
+          "score": 13.547639763140724,
+          "delta_key": "records[2].delta",
+          "delta": 0.0015100621574930528
+        },
+        {
+          "variant": "all_defects",
+          "seed": 43,
+          "metric_key": "records[3].metrics.score",
+          "score": 13.505740983581337,
+          "delta_key": "records[3].delta",
+          "delta": -0.040388717401894425
+        }
+      ],
+      "metrics": [],
+      "protocol": "Evaluation on the existing development screen. VLM thresholds are fit only on calibration500 for predeclared changed labels; baseline quality and untouched labels are exact saved-baseline binaries. Conditional bootstrap is descriptive and not model-selection adjusted."
+    },
+    {
+      "id": "20260907_vlm_sft_packed_r01",
+      "source": "experiments/image_backbones/reports/20260907_vlm_sft_packed_r01/results.json",
+      "runs": [
+        {
+          "variant": "base",
+          "seed": null,
+          "metric_key": "runs[0].metrics.score",
+          "score": 6.694427889592371
+        },
+        {
+          "variant": "seed42",
+          "seed": 42,
+          "metric_key": "runs[1].metrics.score",
+          "score": 9.64494495661905
+        },
+        {
+          "variant": "seed43",
+          "seed": 43,
+          "metric_key": "runs[2].metrics.score",
+          "score": 9.56414289045717
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          2138.196039158036
+        ],
+        [
+          "peak_allocated_bytes",
+          6088826368
+        ]
+      ],
+      "protocol": "independent packed QA; full-vocab binary response CE; fixed oneepoch; cal-only thresholds; noqualityblend; reuseddevelopment screen; frozenfeaturehead notmatched"
+    },
+    {
+      "id": "20260907_probability_threshold_exactness_r01",
+      "source": "experiments/baseline_and_other/reports/20260907_probability_threshold_exactness_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "sources[0].calibration_flips",
+          0
+        ],
+        [
+          "sources[1].calibration_flips",
+          0
+        ],
+        [
+          "sources[2].calibration_flips",
+          0
+        ],
+        [
+          "sources[3].calibration_flips",
+          0
+        ],
+        [
+          "sources[4].calibration_flips",
+          0
+        ]
+      ],
+      "protocol": "Diagnostic exact observed threshold comparison versus float32 midpoint and clipping on five saved sources; no training, no gain claim, original calibration retained."
+    },
+    {
+      "id": "20260907_vlm_catboost_expert_complementarity_r01",
+      "source": "experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01/results.json",
+      "runs": [
+        {
+          "variant": "semantic_four",
+          "seed": 42,
+          "metric_key": "records[0].metrics.score",
+          "score": 13.641985182733025,
+          "delta_key": "records[0].delta",
+          "delta": 0.016345833457700465
+        },
+        {
+          "variant": "all_defects",
+          "seed": 42,
+          "metric_key": "records[1].metrics.score",
+          "score": 13.643875931958046,
+          "delta_key": "records[1].delta",
+          "delta": 0.018236582682721547
+        },
+        {
+          "variant": "semantic_four",
+          "seed": 43,
+          "metric_key": "records[2].metrics.score",
+          "score": 13.603525237668205,
+          "delta_key": "records[2].delta",
+          "delta": 0.057395536684973436
+        },
+        {
+          "variant": "all_defects",
+          "seed": 43,
+          "metric_key": "records[3].metrics.score",
+          "score": 13.632607135320853,
+          "delta_key": "records[3].delta",
+          "delta": 0.08647743433762223
+        }
+      ],
+      "metrics": [],
+      "protocol": "Fixed .1 Qwen-CatBoost defect probabilities added to frozen SigLIP; cal500 thresholds; screen1021; two seeds; exact baseline quality. Conditional bootstrap not selection-adjusted."
+    },
+    {
+      "id": "20260907_vlm_multiview_input_probe_r01",
+      "source": "experiments/image_backbones/reports/20260907_vlm_multiview_input_probe_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "rows",
+          8
+        ],
+        [
+          "seconds",
+          1.7981863169698045
+        ],
+        [
+          "same_visual_token_budget",
+          true
+        ]
+      ],
+      "protocol": "CPU input contract for first8 train IDs; no labels, embeddings, model or task score."
+    },
+    {
+      "id": "20260907_vlm_sft_packed_smoke_r02",
+      "source": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r02/smoke_results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "seconds",
+          27.200928169011604
+        ],
+        [
+          "peak_allocated_bytes",
+          7997524992
+        ],
+        [
+          "optimizer_steps",
+          5
+        ],
+        [
+          "train_rows",
+          40
+        ]
+      ],
+      "protocol": "Resource/mechanics-only measurement on fixed train rows; no held-out task score."
+    },
+    {
+      "id": "20260907_vlm_sft_packed_smoke_r01",
+      "source": "experiments/image_backbones/reports/20260907_vlm_sft_packed_smoke_r01/smoke_results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "seconds",
+          7.7595599289634265
+        ],
+        [
+          "peak_allocated_bytes",
+          7997524992
+        ],
+        [
+          "optimizer_steps",
+          1
+        ],
+        [
+          "train_rows",
+          2
+        ]
+      ],
+      "protocol": "Resource/mechanics-only measurement on fixed train rows; no held-out task score."
+    },
+    {
+      "id": "20260907_vlm_sft_feasibility_r02",
+      "source": "experiments/image_backbones/reports/20260907_vlm_sft_feasibility_r02/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "seconds",
+          16.271066692017484
+        ],
+        [
+          "peak_allocated_bytes",
+          4841499648
+        ],
+        [
+          "optimizer_steps",
+          16
+        ],
+        [
+          "train_rows",
+          32
+        ]
+      ],
+      "protocol": "Resource/mechanics-only measurement on fixed train rows; no held-out task score."
+    },
+    {
+      "id": "20260907_vlm_catboost_screen_r01",
+      "source": "experiments/tabular/reports/20260907_vlm_catboost_screen_r01/results.json",
+      "runs": [
+        {
+          "variant": "geometry_only",
+          "seed": 42,
+          "metric_key": "records[0].screen_metrics.score",
+          "score": 12.020792945526534
+        },
+        {
+          "variant": "qwen4608_plus_geometry",
+          "seed": 42,
+          "metric_key": "records[1].screen_metrics.score",
+          "score": 12.79579732879859
+        },
+        {
+          "variant": "geometry_only",
+          "seed": 43,
+          "metric_key": "records[2].screen_metrics.score",
+          "score": 11.70086605673504
+        },
+        {
+          "variant": "qwen4608_plus_geometry",
+          "seed": 43,
+          "metric_key": "records[3].screen_metrics.score",
+          "score": 12.939533405927879
+        }
+      ],
+      "metrics": [
+        [
+          "delta_seed42",
+          0.7750043832720568
+        ],
+        [
+          "delta_seed43",
+          1.2386673491928395
+        ],
+        [
+          "mean_delta",
+          1.0068358662324481
+        ]
+      ],
+      "protocol": "Fixed screen; CatBoost fit only on 1553 train rows; per-arm calibration-only optimize_quality_blend on 500 rows; screen is descriptive and was not used to choose parameters."
+    },
     {
       "id": "20260907_vlm_semantic_features_r01",
       "source": "experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/results.json",

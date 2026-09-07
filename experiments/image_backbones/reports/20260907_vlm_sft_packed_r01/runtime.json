@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-09-07T13:21:27.775589+00:00",
+  "versions": {
+    "torch": "2.14.0+cu130",
+    "transformers": "4.51.3",
+    "tokenizers": "0.21.1",
+    "huggingface_hub": "0.30.2",
+    "accelerate": "1.6.0",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.0",
+    "Pillow": "12.3.0"
+  },
+  "python": "3.12.11 (main, Aug 18 2025, 19:19:11) [Clang 20.1.4 ]",
+  "cuda_runtime": "13.0",
+  "isolation": "Transformers and its tokenizer/Hub/Accelerate dependencies loaded via PYTHONPATH=/tmp/ai_challenge_vlm_runtime; existing project Torch/NumPy/Pandas/Pillow used.",
+  "isolated_runtime_command": ".venv/bin/python -m pip install --no-deps --target /tmp/ai_challenge_vlm_runtime transformers==4.51.3 tokenizers==0.21.1 huggingface-hub==0.30.2 accelerate==1.6.0",
+  "setup_note": "Command reconstructs the isolated overlay against the existing project environment. It is not a full lockfile for a clean OS installation. Model weights are pinned separately in the config and prior feature-extraction weight manifest.",
+  "cpu_validation": {
+    "command": ".venv/bin/python -m unittest discover -s tests -p 'test_vlm_sft*.py'",
+    "tests": 8,
+    "passed": true
+  }
+}

@@ -1,0 +1,55 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.84s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.15it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]
+{"stage": "evaluate", "arm": "base", "rows": 8, "total": 1521, "seconds": 10.07491800095886, "peak_allocated_bytes": 5261101056}
+{"stage": "evaluate", "arm": "base", "rows": 72, "total": 1521, "seconds": 43.64183577900985, "peak_allocated_bytes": 5261101056}
+{"stage": "evaluate", "arm": "base", "rows": 136, "total": 1521, "seconds": 77.36709835199872, "peak_allocated_bytes": 5261101056}
+{"stage": "evaluate", "arm": "base", "rows": 200, "total": 1521, "seconds": 111.11743340297835, "peak_allocated_bytes": 5261101056}
+{"stage": "evaluate", "arm": "base", "rows": 264, "total": 1521, "seconds": 144.88398057495942, "peak_allocated_bytes": 5261101056}
+{"stage": "evaluate", "arm": "base", "rows": 328, "total": 1521, "seconds": 178.6743396819802, "peak_allocated_bytes": 5261101056}
+{"stage": "evaluate", "arm": "base", "rows": 392, "total": 1521, "seconds": 212.37656607799, "peak_allocated_bytes": 5261101056}
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/vlm_sft_screen.py", line 143, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/vlm_sft_screen.py", line 109, in main
+    evaluate('base')
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/vlm_sft_screen.py", line 98, in evaluate
+    else:p,b=decode_full_prefix(model,inputs,digits,separator,check_deadline);del inputs
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/vlm_sft_screen.py", line 36, in decode_full_prefix
+    output=model.model(inputs_embeds=full_embeddings,attention_mask=torch.ones(full_embeddings.shape[:2],dtype=torch.long,device=embeddings.device),position_ids=full_positions,use_cache=False,return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ai_challenge_vlm_runtime/transformers/models/qwen2_vl/modeling_qwen2_vl.py", line 1124, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ai_challenge_vlm_runtime/transformers/models/qwen2_vl/modeling_qwen2_vl.py", line 854, in forward
+    hidden_states, self_attn_weights, present_key_value = self.self_attn(
+                                                          ^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ai_challenge_vlm_runtime/transformers/models/qwen2_vl/modeling_qwen2_vl.py", line 757, in forward
+    value_states = repeat_kv(value_states, self.num_key_value_groups)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ai_challenge_vlm_runtime/transformers/models/qwen2_vl/modeling_qwen2_vl.py", line 481, in repeat_kv
+    hidden_states = hidden_states[:, :, None, :, :].expand(batch, num_key_value_heads, n_rep, slen, head_dim)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

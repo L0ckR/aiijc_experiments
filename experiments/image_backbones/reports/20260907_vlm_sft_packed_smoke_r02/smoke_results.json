@@ -1,0 +1,72 @@
+{
+  "feasibility_only": true,
+  "train_rows": 40,
+  "optimizer_steps": 5,
+  "warmup_steps": 1,
+  "measured_steps": 4,
+  "inference_rows": 16,
+  "step_seconds": 2.6450451420096215,
+  "measured_step_seconds_median": 2.6450451420096215,
+  "step_records": [
+    {
+      "step": 1,
+      "warmup": true,
+      "rows": 8,
+      "seconds": 2.946324215969071,
+      "gradient_norm": 11.402402877807617,
+      "loss": 1.675930380821228
+    },
+    {
+      "step": 2,
+      "warmup": false,
+      "rows": 8,
+      "seconds": 2.6714716679998673,
+      "gradient_norm": 10.537518501281738,
+      "loss": 1.562860369682312
+    },
+    {
+      "step": 3,
+      "warmup": false,
+      "rows": 8,
+      "seconds": 2.6604792220168747,
+      "gradient_norm": 8.6224946975708,
+      "loss": 1.1961448192596436
+    },
+    {
+      "step": 4,
+      "warmup": false,
+      "rows": 8,
+      "seconds": 2.6069569310056977,
+      "gradient_norm": 5.7253737449646,
+      "loss": 0.7846879363059998
+    },
+    {
+      "step": 5,
+      "warmup": false,
+      "rows": 8,
+      "seconds": 2.6296110620023683,
+      "gradient_norm": 3.444425106048584,
+      "loss": 0.5698832869529724
+    }
+  ],
+  "inference_batch_seconds": 5.074344513996039,
+  "gradient_norm": 3.444425106048584,
+  "peak_allocated_bytes": 7997524992,
+  "seconds": 27.200928169011604,
+  "heldout_rows_used": 0,
+  "branch_lengths": [
+    16,
+    16,
+    16,
+    17,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    20
+  ],
+  "projected_full_screen_seconds": 2492.9788254146115,
+  "projection_note": "Training includes preprocessing; inference timing excludes preprocessing. Projection is approximate, not a completion guarantee."
+}
