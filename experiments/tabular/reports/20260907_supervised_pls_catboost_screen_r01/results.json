@@ -1,0 +1,95 @@
+{
+  "rows": {
+    "train": 1553,
+    "calibration": 500,
+    "screen": 1021
+  },
+  "sources": [
+    "data/siglip2_so400m384",
+    "data/dinov2_lreg518_screen"
+  ],
+  "records": [
+    {
+      "reducer": "pca",
+      "components": 11,
+      "metrics": {
+        "quality_f1": 0.651685393258427,
+        "artefacts_f1": 0.6411389431860511,
+        "score": 12.92824336444478
+      },
+      "alpha": 1.0,
+      "rule": "product",
+      "thresholds": [
+        0.22267387807369232,
+        0.11205592751502991,
+        0.0417371429502964,
+        0.2157958447933197,
+        0.3013770878314972,
+        0.06081167981028557,
+        0.23372110724449158,
+        0.23445776104927063,
+        0.21753640472888947,
+        0.237752765417099,
+        0.2599857747554779
+      ],
+      "reducer_details": {
+        "explained_variance_ratio_sum": 0.286050828409244
+      }
+    },
+    {
+      "reducer": "pls",
+      "components": 11,
+      "metrics": {
+        "quality_f1": 0.6214099216710183,
+        "artefacts_f1": 0.6523643503423772,
+        "score": 12.737742720133953
+      },
+      "alpha": 1.0,
+      "rule": "product",
+      "thresholds": [
+        0.16669142246246338,
+        0.20602452754974365,
+        0.0454358272254467,
+        0.2980394661426544,
+        0.25679486989974976,
+        0.07889720797538757,
+        0.35551130771636963,
+        0.17729419469833374,
+        0.26803797483444214,
+        0.3533223867416382,
+        0.10675548762083054
+      ],
+      "reducer_details": {
+        "target_weights": {
+          "OUTPUT:abstract": 0.06431273644388398,
+          "OUTPUT:artifacts": 0.023329129886506934,
+          "OUTPUT:intersection": 0.005674653215636823,
+          "OUTPUT:lowpoly": 0.059583858764186634,
+          "OUTPUT:noisy": 0.13745271122320302,
+          "OUTPUT:open": 0.029319041614123582,
+          "OUTPUT:partial": 0.0201765447667087,
+          "OUTPUT:scale": 0.005674653215636823,
+          "OUTPUT:set": 0.05044136191677175,
+          "OUTPUT:simple": 0.10403530895334175,
+          "OUTPUT:quality": 0.5
+        },
+        "n_iter": [
+          16,
+          5,
+          10,
+          32,
+          14,
+          11,
+          28,
+          19,
+          10,
+          20,
+          21
+        ]
+      }
+    }
+  ],
+  "delta_pls_minus_pca": -0.19050064431082703,
+  "seconds": 42.709910314995795,
+  "note": "Development screen. All reduction and fitting use train rows only; thresholds use calibration rows only."
+}

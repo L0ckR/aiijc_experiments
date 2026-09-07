@@ -514,9 +514,29 @@
       "report": "experiments/siglip/runs/20260907_joint_quality_head_r01/README.md",
       "results": "experiments/siglip/runs/20260907_joint_quality_head_r01/results.json",
       "decision": "best 13.7143; no promotion"
+    },
+    {
+      "id": "20260907_supervised_pls_catboost_screen_r01",
+      "family": "tabular",
+      "kind": "single",
+      "state": "rejected",
+      "execution_status": "completed",
+      "report": "experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01/README.md",
+      "results": "experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01/results.json",
+      "decision": "PLS11 12.737743 versus matched PCA11 12.928243; no promotion"
+    },
+    {
+      "id": "20260907_supervised_mlp_catboost_screen_r01",
+      "family": "tabular",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/README.md",
+      "results": "experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/results.json",
+      "decision": "MLP64 13.109431 beats matched PCA64 by 0.200159 but trails raw CatBoost; no full refit"
     }
   ],
-  "updated_at": "2026-09-07T03:00:00Z",
+  "updated_at": "2026-09-07T07:29:40Z",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -6093,6 +6113,26 @@
         ]
       ],
       "protocol": "Descriptive HPR sampled-point visibility feasibility; 48 fixed nonfold0 rows, no F1 or generalization claim"
+    },
+    {
+      "id": "20260907_supervised_pls_catboost_screen_r01",
+      "source": "experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01/results.json",
+      "runs": [
+        {"variant": "pca11", "seed": 42, "metric_key": "records[0].metrics.score", "score": 12.92824336444478},
+        {"variant": "pls11", "seed": 42, "metric_key": "records[1].metrics.score", "score": 12.737742720133953}
+      ],
+      "metrics": [["delta_pls_minus_pca", -0.19050064431082703]],
+      "protocol": "Train1553/calibration500/screen1021; joint frozen SigLIP+DINO plus geometry; reducers fit train only"
+    },
+    {
+      "id": "20260907_supervised_mlp_catboost_screen_r01",
+      "source": "experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/results.json",
+      "runs": [
+        {"variant": "pca64", "seed": 42, "metric_key": "records[0].metrics.score", "score": 12.909271187826603},
+        {"variant": "mlp64", "seed": 42, "metric_key": "records[1].metrics.score", "score": 13.109430620619428}
+      ],
+      "metrics": [["delta_candidate_minus_pca", 0.2001594327928249]],
+      "protocol": "Train1553/calibration500/screen1021; fixed30epoch metric-weighted MLP bottleneck; CatBoost and calibration isolated"
     }
   ],
   "model_directories": [

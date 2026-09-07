@@ -866,6 +866,12 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 
 `20260907_simple_lowpoly_gate_r02`: **rejected/completed**, exact stat10-block gate,24tinyCPU models; Logistic Δ−.001913/0, CatBoost+.007040/−.003322, no stable improvement. r01 invalid (wrong baseline and calibration leakage); preserved, not used. [Карточка](../experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/experiment.json).
 
+## Supervised reducers перед CatBoost — 2026-09-07
+
+`20260907_supervised_pls_catboost_screen_r01`: **rejected/completed**. Joint frozen SigLIP+DINO, selected geometry, matched11-dimensional reducers: PLS **12.737743** против PCA **12.928243**, Δ−0.190501 на отдельном screen1021 после train1553/calibration500. [Карточка](../experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01/experiment.json), [результаты](../experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01/results.json).
+
+`20260907_supervised_mlp_catboost_screen_r01`: **historical/completed**. Metric-weighted nonlinear bottleneck64 **13.109431** против matched PCA64 **12.909271**, Δ+0.200159; обе половины метрики выросли. Это лучше PCA, но ниже прежнего raw-embedding CatBoost13.274512, поэтому full refit/LB не выбран. [Карточка](../experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/experiment.json), [результаты](../experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/results.json).
+
 ## Геометрия относительно семантических соседей — 2026-09-07
 
 `20260907_relative_geometry_features_r01`: completed CPU cache8964x108, fixed36raw columns, reference5961fold1/2, self0, fold0refs0. [Карточка](../experiments/geometry/reports/20260907_relative_geometry_features_r01/experiment.json).

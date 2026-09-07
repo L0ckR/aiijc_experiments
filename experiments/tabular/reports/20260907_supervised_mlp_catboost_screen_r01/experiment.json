@@ -1,0 +1,39 @@
+{
+  "id": "20260907_supervised_mlp_catboost_screen_r01",
+  "family": "tabular",
+  "kind": "single",
+  "hypothesis": "A metric-weighted nonlinear supervised bottleneck preserves label-relevant joint SigLIP/DINO information better than matched-width PCA before CatBoost.",
+  "baseline_id": "20260907_supervised_pls_catboost_screen_r01",
+  "created_at": "2026-09-07T07:22:28Z",
+  "updated_at": "2026-09-07T07:29:40Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "MLP64 beats matched PCA64 by 0.200159 on the development screen, but remains below raw-embedding CatBoost 13.274512 and is not promoted to full refit.",
+  "protocol": {
+    "data": "AIC_data train.csv and frozen descriptor caches",
+    "target": "11 binary outputs",
+    "split": "feature_screen_v1 train/calibration/screen",
+    "fold": "train from original fold2; calibration and screen from original fold1",
+    "seed": 42,
+    "preprocessing": "six-view mean/max/std pooling; joint SigLIP+DINO standardization; matched 64-component PCA or fixed-epoch supervised MLP bottleneck; selected geometry",
+    "calibration": "quality consistency and thresholds fit on calibration only",
+    "metric": "10 * (quality F1 + support-weighted defect F1)"
+  },
+  "provenance": {
+    "commit": "78c743813de820e6074ee8603951199a28b3405c",
+    "command": "experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/command.txt",
+    "config": "experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/config.json",
+    "device": "GPU bottleneck plus CPU CatBoost",
+    "relevant_uncommitted_code": "scripts/screen_supervised_pls_catboost.py"
+  },
+  "artifacts": {
+    "config": "experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/config.json",
+    "command": "experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/command.txt",
+    "results": "experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/results.json",
+    "models": "experiments/tabular/models/20260907_supervised_mlp_catboost_screen_r01"
+  },
+  "observations": [
+    "The bottleneck is trained on the fit block only for a fixed epoch count; calibration and screen labels do not select its representation.",
+    "This is a reused development screen and cannot establish independent generalization."
+  ]
+}

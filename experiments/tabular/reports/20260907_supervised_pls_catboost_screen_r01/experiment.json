@@ -1,0 +1,39 @@
+{
+  "id": "20260907_supervised_pls_catboost_screen_r01",
+  "family": "tabular",
+  "kind": "single",
+  "hypothesis": "Metric-weighted supervised PLS preserves label-relevant joint SigLIP/DINO directions better than equal-width unsupervised PCA before a CatBoost multilabel head.",
+  "baseline_id": "siglip_pca_catboost",
+  "created_at": "2026-09-07T07:22:28Z",
+  "updated_at": "2026-09-07T07:29:40Z",
+  "state": "rejected",
+  "execution_status": "completed",
+  "decision": "PLS scored 12.737743 versus matched PCA11 12.928243; do not promote this reducer.",
+  "protocol": {
+    "data": "AIC_data train.csv and frozen descriptor caches",
+    "target": "11 binary outputs",
+    "split": "feature_screen_v1 train/calibration/screen",
+    "fold": "train from original fold2; calibration and screen from original fold1",
+    "seed": 42,
+    "preprocessing": "six-view mean/max/std pooling; joint SigLIP+DINO standardization; matched 11-component PCA or metric-weighted PLS; selected geometry",
+    "calibration": "optimize quality consistency and thresholds on calibration only",
+    "metric": "10 * (quality F1 + support-weighted defect F1)"
+  },
+  "provenance": {
+    "commit": "78c743813de820e6074ee8603951199a28b3405c",
+    "command": "experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01/command.txt",
+    "config": "experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01/config.json",
+    "device": "CPU",
+    "relevant_uncommitted_code": "scripts/screen_supervised_pls_catboost.py"
+  },
+  "artifacts": {
+    "config": "experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01/config.json",
+    "command": "experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01/command.txt",
+    "results": "experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01/results.json",
+    "models": "experiments/tabular/models/20260907_supervised_pls_catboost_screen_r01"
+  },
+  "observations": [
+    "This differs from prior PCA128 and raw-embedding CatBoost screens by using a supervised metric-weighted shared projection and a matched equal-width PCA control.",
+    "This reused development screen cannot establish independent generalization or leaderboard gain."
+  ]
+}

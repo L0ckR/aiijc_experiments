@@ -1,0 +1,25 @@
+{
+  "output": "experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01",
+  "models": "experiments/tabular/models/20260907_supervised_pls_catboost_screen_r01",
+  "data": "data/AIC_data",
+  "labels": "data/AIC_data/train.csv",
+  "split_manifest": "experiments/baseline_and_other/reports/feature_screen_v1/manifest.json",
+  "geometry_selection": "experiments/tabular/models/models_stat_v1/selection.json",
+  "caches": [
+    "data/siglip2_so400m384",
+    "data/dinov2_lreg518_screen"
+  ],
+  "reducers": [
+    "pca",
+    "pls"
+  ],
+  "components": 11,
+  "seed": 42,
+  "catboost": {
+    "iterations": 400,
+    "depth": 4,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 5,
+    "threads": 4
+  }
+}
