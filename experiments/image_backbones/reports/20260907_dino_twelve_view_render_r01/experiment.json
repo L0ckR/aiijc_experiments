@@ -1,0 +1,45 @@
+{
+  "id": "20260907_dino_twelve_view_render_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "12 настоящих ракурсов3074мешей,8CPUworkers; первые6общие,16resourceпереиспользуются.",
+  "baseline_id": "20260907_dino_twelve_view_resource_r01",
+  "created_at": "2026-09-07T19:47:59.601287+00:00",
+  "updated_at": "2026-09-07T20:45:04.830254+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "AIC_data fixedscreen3074 (1553train,500cal,1021screen)",
+    "target": "Resource, no labels or challenge score",
+    "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "seed": 42,
+    "fold": null,
+    "preprocessing": "Pinned source+config",
+    "calibration": null,
+    "metric": "No competition score; downstream10F1quality+10supportweightedF1defects"
+  },
+  "provenance": {
+    "commit": "b8cd95f2283d8bdc067211c2a44cd0c311c27841",
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python scripts/render_twelve_view_cache.py --config experiments/image_backbones/reports/20260907_dino_twelve_view_render_r01/config.json",
+    "configuration": "experiments/image_backbones/reports/20260907_dino_twelve_view_render_r01/config.json",
+    "source_sha256": {
+      "scripts/render_twelve_view_cache.py": "305f62a33461b219630ac178381d17b2c285786841efaa3da21b3bf11aaceabf",
+      "src/native_normal_raster.py": "55740a4cf200bed13cbb4d4c70ca4df3a0ec22ba9eead5200c15de265761b243",
+      "src/native_normal_raster.cpp": "f1b52fb75afa8c65d86b156d6e7e4007df67cf42a673a78fb65da92970907764",
+      "scripts/render_twelve_view_probe.py": "42a2d0c20951ceee5349efe98882640e54b47057bb42e5191896fdecc8f32763",
+      "src/normal_shading.py": "6e062fc3ef7bebc25daaf251ba0243bdc7e1e47609d0072a0c7a6ff346fa481e"
+    }
+  },
+  "artifacts": {
+    "runner": "scripts/render_twelve_view_cache.py",
+    "config": "experiments/image_backbones/reports/20260907_dino_twelve_view_render_r01/config.json",
+    "command": "experiments/image_backbones/reports/20260907_dino_twelve_view_render_r01/command.txt",
+    "results": "data/dino_twelve_view_render_screen_r01/complete.json",
+    "render_cache": "data/dino_twelve_view_render_screen_r01",
+    "train_log": "experiments/image_backbones/reports/20260907_dino_twelve_view_render_r01/train.log"
+  },
+  "observations": [
+    "Preregistered before execution. No challenge improvement claim."
+  ],
+  "planned_artifacts": {}
+}

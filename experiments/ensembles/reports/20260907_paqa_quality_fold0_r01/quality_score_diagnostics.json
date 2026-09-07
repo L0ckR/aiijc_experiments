@@ -1,0 +1,51 @@
+{
+  "status": "posthoc_explanatory_diagnostic",
+  "rows": 3003,
+  "definition": "AP on continuous quality score before thresholding. Reconciled scores use the already frozen seed-specific alpha/rule; no fitting or selection was performed.",
+  "records": [
+    {
+      "seed": 42,
+      "baseline_original_recipe": {
+        "alpha": 0.65,
+        "rule": "product"
+      },
+      "candidate_frozen_recipe": {
+        "alpha": 0.6000000000000001,
+        "rule": "product"
+      },
+      "ap": {
+        "baseline_raw_quality": 0.7082405404154014,
+        "baseline_reconciled_quality": 0.7163120847830211,
+        "paqa_head_raw_quality": 0.38335024045773436,
+        "candidate_90sig_10paqa_raw_quality": 0.6978145214316285,
+        "candidate_90sig_10paqa_reconciled_quality": 0.7061718097675597
+      }
+    },
+    {
+      "seed": 43,
+      "baseline_original_recipe": {
+        "alpha": 0.9500000000000001,
+        "rule": "product"
+      },
+      "candidate_frozen_recipe": {
+        "alpha": 0.8,
+        "rule": "max"
+      },
+      "ap": {
+        "baseline_raw_quality": 0.7130653253235777,
+        "baseline_reconciled_quality": 0.7160613170535005,
+        "paqa_head_raw_quality": 0.38335024045773436,
+        "candidate_90sig_10paqa_raw_quality": 0.7015965299810297,
+        "candidate_90sig_10paqa_reconciled_quality": 0.7078804282732455
+      }
+    }
+  ],
+  "source_sha256": {
+    "predictions.npz": "48bcd3f9fb9801fea8a62c19355073dd570f8f9b0e460288764c312e69202a8f",
+    "results.json": "46e3bc3b9d1c77cf928f5a9916c80ca8d1bbf4b9779131267f952c00447bda5a",
+    "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz": "2df1131a7d0e7aa1fd050e053558068cb96553ea01a4497cc0b606be3bc495cd",
+    "selected_42.npz": "8cab72ff600ecae397dd6494f345cc4cef662ec98de39de1054444e3d663726a",
+    "selected_43.npz": "3da774ef16cfb306031216a84b3897fe3479e52c91dbdb4f9058241c7088ee2b",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+  }
+}

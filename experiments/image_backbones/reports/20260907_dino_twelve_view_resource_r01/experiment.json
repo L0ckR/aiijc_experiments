@@ -1,0 +1,52 @@
+{
+  "id": "20260907_dino_twelve_view_resource_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "Twelve real cameras reveal mesh regions missed by six; first verify fast native renderer on16 training meshes.",
+  "baseline_id": "20260907_3d_paqa_runtime_resource_r01",
+  "created_at": "2026-09-07T19:43:08.056330+00:00",
+  "updated_at": "2026-09-07T20:45:04.830254+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "AIC_data vertices/faces, first16 train IDs of fixedscreen, no labels",
+    "target": "Camera/render resource gate only",
+    "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "fold": null,
+    "seed": null,
+    "preprocessing": "Flat face normals encodedRGB then NormalShading fixed light(.4,.6,.7), ambient.2,diffuse.7,white background; individual empty views preserved. slots0:6 canonical axis bases; slots6:12 fixed diagonal directions; one sphere fit and raster settings shared by all12",
+    "calibration": null,
+    "metric": "No challenge score; downstream10F1quality+10supportweightedF1defects",
+    "renderer": "C++ zbuffer matches Pythonreference masks exactly and normalsatol2e-7 on deterministic fixtures; one sphere fit prevents diagonal clipping; no mesh repair."
+  },
+  "provenance": {
+    "commit": "b8cd95f2283d8bdc067211c2a44cd0c311c27841",
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python scripts/render_twelve_view_probe.py --config experiments/image_backbones/reports/20260907_dino_twelve_view_resource_r01/config.json",
+    "source_sha256": {
+      "scripts/render_twelve_view_probe.py": "42a2d0c20951ceee5349efe98882640e54b47057bb42e5191896fdecc8f32763",
+      "src/native_normal_raster.py": "55740a4cf200bed13cbb4d4c70ca4df3a0ec22ba9eead5200c15de265761b243",
+      "src/native_normal_raster.cpp": "f1b52fb75afa8c65d86b156d6e7e4007df67cf42a673a78fb65da92970907764",
+      "src/flat_smooth_raster.py": "b6e9cfa95332c777f1fff96af38b283dd07437ea38b27cf6f997a56e1096d097",
+      "src/normal_shading.py": "6e062fc3ef7bebc25daaf251ba0243bdc7e1e47609d0072a0c7a6ff346fa481e"
+    },
+    "configuration": "experiments/image_backbones/reports/20260907_dino_twelve_view_resource_r01/config.json",
+    "compute": "CPU serial native raster,336pixels; frozenDINOplannednext"
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260907_dino_twelve_view_resource_r01/config.json",
+    "command": "experiments/image_backbones/reports/20260907_dino_twelve_view_resource_r01/command.txt",
+    "runner": "scripts/render_twelve_view_probe.py",
+    "native_reference_tests": "tests/test_native_normal_raster.py",
+    "render_cache": "data/dino_twelve_view_render_resource_r01",
+    "results": "data/dino_twelve_view_render_resource_r01/complete.json",
+    "INDEPENDENT_AUDIT_md": "experiments/image_backbones/reports/20260907_dino_twelve_view_resource_r01/INDEPENDENT_AUDIT.md",
+    "full_render_config_json": "experiments/image_backbones/reports/20260907_dino_twelve_view_resource_r01/full_render_config.json",
+    "extractor_12views_config_json": "experiments/image_backbones/reports/20260907_dino_twelve_view_resource_r01/extractor_12views_config.json"
+  },
+  "planned_artifacts": {},
+  "observations": [
+    "New DINO matched6/12 protocol. Historical CLIP shaded12 exists but differs in model/camera controls and does not establish this contrast.",
+    "16 meshes x12views completed in7.663951774s serial;2.9MiBcompressed; native reference tests PASS. No classifier metric."
+  ]
+}

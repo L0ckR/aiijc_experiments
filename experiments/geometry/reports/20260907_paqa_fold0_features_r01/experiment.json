@@ -1,0 +1,45 @@
+{
+  "id": "20260907_paqa_fold0_features_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Label-blind original-fold0 PAQA features enable frozen quality-head confirmation on additional objects.",
+  "baseline_id": "20260907_3d_paqa_screen_features_r03",
+  "created_at": "2026-09-07T20:39:14.580167+00:00",
+  "updated_at": "2026-09-07T20:48:49.676129+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "rows": 3003,
+    "labels_read": false,
+    "known16_gate": "original r03 references: embedding .003, scores .001, withinprocess1e-5, all absolute rtol0",
+    "cpu_workers": 4,
+    "GPU_workers": 1,
+    "preprocessing": "unchanged deterministic per-ID helper, original backend",
+    "no_training": true,
+    "split": "original fold0 outside fixed3074; known16 resource replay only",
+    "fold": 0,
+    "seed": 123456,
+    "calibration": null,
+    "challenge_score_measured": false
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260907_paqa_fold0_features_r01/config.json",
+    "command": "experiments/geometry/reports/20260907_paqa_fold0_features_r01/command.txt",
+    "features_npz": "experiments/geometry/reports/20260907_paqa_fold0_features_r01/features.npz",
+    "complete_json": "experiments/geometry/reports/20260907_paqa_fold0_features_r01/complete.json",
+    "known16_replay_json": "experiments/geometry/reports/20260907_paqa_fold0_features_r01/known16_replay.json",
+    "artifact_audit_json": "experiments/geometry/reports/20260907_paqa_fold0_features_r01/artifact_audit.json",
+    "train_log": "experiments/geometry/reports/20260907_paqa_fold0_features_r01/train.log"
+  },
+  "provenance": {
+    "runner": "scripts/extract_paqa_fold0_features.py",
+    "source_sha256": "85b128ff1bce33a9fb258d821f27a56124c2939fce9726a561900920b4733f44",
+    "config_sha256": "bf477fcd2776a3caaf92b9b1b356ca1a19eccde5c2cf5fbb2aeafb1c2e8df688",
+    "checkpoint_verification": "Original load_model verifies checkpoint da6f1f24... and official config f0081549... SHA256 before strict load."
+  },
+  "observations": [
+    "3003 fold0 objects, 245.977 seconds, peak 367301632 bytes; original frozen PAQA, four CPU workers and one GPU.",
+    "Known16 embedding maxabs0.001286149 and score0.000177860; within-process3.8147e-6. Approximate numerical reproducibility, not bitexact."
+  ],
+  "decision": "Complete label-blind fold0 cache; known16 passed preregistered approximate numerical gate. No challenge score in this run."
+}

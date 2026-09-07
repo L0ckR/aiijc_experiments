@@ -1,0 +1,55 @@
+{
+  "id": "20260907_surface_boundary_head_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Boundary-loop geometry, local orientation conflicts and area-weighted shell descriptors add signal to a strong frozenSigLIP head.",
+  "baseline_id": null,
+  "created_at": "2026-09-07T20:30:29.489070+00:00",
+  "updated_at": "2026-09-07T20:45:04.830254+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "AIC fixedscreen3074",
+    "target": "11labels",
+    "split": "1553train/500cal/1021screen",
+    "split_source": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "fold": null,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "FrozenSigLIP6×2304 identicalimages; prestandardizedg766 as-is;40surface train-only float64mean/std clipped10; zero40 versusreal40 within identical806dimgeometry heads.",
+    "calibration": "Choose8epochcheckpoint andcalibration using500cal only; screenfinal, no grid",
+    "metric": "10F1quality+10supportweightedF1defects",
+    "matched_control": "Within-run zero40 variant, same initial weights/dropoutseed/order/hyperparams,806dimarchitecture. Original SigLIP is context, not the matched control.",
+    "limitation": "Screen reuseddevelopment; no LB extrapolation.40columns include old controls plusnewstructuralfeatures."
+  },
+  "provenance": {
+    "commit": "b8cd95f2283d8bdc067211c2a44cd0c311c27841",
+    "command": ".venv/bin/python scripts/benchmark_surface_boundary_head.py --config experiments/geometry/reports/20260907_surface_boundary_head_r01/config.json",
+    "configuration": "experiments/geometry/reports/20260907_surface_boundary_head_r01/config.json",
+    "source_sha256": {
+      "scripts/benchmark_surface_boundary_head.py": "8385adea12fadc07477817760a7c75bec85567f7bb6024d2f46b8f1ebc059c19",
+      "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+      "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260907_surface_boundary_head_r01/config.json",
+    "command": "experiments/geometry/reports/20260907_surface_boundary_head_r01/command.txt",
+    "runner": "scripts/benchmark_surface_boundary_head.py",
+    "results_json": "experiments/geometry/reports/20260907_surface_boundary_head_r01/results.json",
+    "predictions_npz": "experiments/geometry/reports/20260907_surface_boundary_head_r01/predictions.npz",
+    "train_log": "experiments/geometry/reports/20260907_surface_boundary_head_r01/train.log",
+    "INDEPENDENT_AUDIT_md": "experiments/geometry/reports/20260907_surface_boundary_head_r01/INDEPENDENT_AUDIT.md",
+    "independent_audit_json": "experiments/geometry/reports/20260907_surface_boundary_head_r01/independent_audit.json",
+    "models": "experiments/geometry/models/20260907_surface_boundary_head_r01",
+    "partial_results_json": "experiments/geometry/reports/20260907_surface_boundary_head_r01/partial_results.json"
+  },
+  "planned_artifacts": {},
+  "observations": [
+    "Runner corrected and independently reviewed before any training. Input hashes fixed after fullsurfacecache completed.",
+    "Retain weak directional feature signal: both score and quality AP changes positive, both conditional CIs cross zero; seed43 near zero. No promotion."
+  ],
+  "decision": "Retain weak directional feature signal: both score and quality AP changes positive, both conditional CIs cross zero; seed43 near zero. No promotion."
+}

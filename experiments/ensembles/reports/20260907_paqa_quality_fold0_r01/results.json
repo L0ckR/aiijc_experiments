@@ -1,0 +1,133 @@
+{
+  "status": "completed",
+  "rows": 3003,
+  "known_gate": {
+    "paqa_raw_max_abs": 0.0,
+    "paqa_binary_exact_both_seeds": true,
+    "full_siglip_known_probability_max_abs": {
+      "42": 3.725290298461914e-08,
+      "43": 5.960464477539063e-08
+    },
+    "full_siglip_screen_binaries_exact": true,
+    "fold0_original_calibration_replay_exact": true
+  },
+  "records": [
+    {
+      "seed": 42,
+      "baseline_metrics": {
+        "quality_f1": 0.6744457409568262,
+        "artefacts_f1": 0.6561082416649727,
+        "score": 13.30553982621799
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.6792009400705052,
+        "artefacts_f1": 0.6561082416649727,
+        "score": 13.353091817354779
+      },
+      "delta": 0.047551991136788985,
+      "quality_f1_delta": 0.004755199113679054,
+      "quality_ap_baseline": 0.7082405404154014,
+      "quality_ap_candidate": 0.6978145214316285,
+      "quality_confusion_baseline": {
+        "tp": 289,
+        "fp": 111,
+        "fn": 168
+      },
+      "quality_confusion_candidate": {
+        "tp": 289,
+        "fp": 105,
+        "fn": 168
+      },
+      "conditional_bootstrap1000_95": [
+        -0.04017608588583292,
+        0.14916383041351938
+      ],
+      "defects_exact": true,
+      "calibration": {
+        "quality_alpha": 0.6000000000000001,
+        "quality_rule": "product",
+        "quality_threshold": 0.4587991237640381,
+        "defect_thresholds": [
+          0.5837017297744751,
+          0.7986293435096741,
+          0.5602213740348816,
+          0.2890447974205017,
+          0.521309494972229,
+          0.5687886476516724,
+          0.5564347505569458,
+          0.3796464502811432,
+          0.659990668296814,
+          0.34920695424079895
+        ]
+      }
+    },
+    {
+      "seed": 43,
+      "baseline_metrics": {
+        "quality_f1": 0.6696730552423901,
+        "artefacts_f1": 0.6623731582280398,
+        "score": 13.320462134704298
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.6791208791208792,
+        "artefacts_f1": 0.6623731582280398,
+        "score": 13.414940373489191
+      },
+      "delta": 0.09447823878489281,
+      "quality_f1_delta": 0.009447823878489081,
+      "quality_ap_baseline": 0.7130653253235777,
+      "quality_ap_candidate": 0.7015965299810297,
+      "quality_confusion_baseline": {
+        "tp": 297,
+        "fp": 133,
+        "fn": 160
+      },
+      "quality_confusion_candidate": {
+        "tp": 309,
+        "fp": 144,
+        "fn": 148
+      },
+      "conditional_bootstrap1000_95": [
+        -0.033693588045623855,
+        0.2341591880887742
+      ],
+      "defects_exact": true,
+      "calibration": {
+        "quality_alpha": 0.8,
+        "quality_rule": "max",
+        "quality_threshold": 0.5460920333862305,
+        "defect_thresholds": [
+          0.4946712553501129,
+          0.5306234359741211,
+          0.6080050468444824,
+          0.2076563835144043,
+          0.39005255699157715,
+          0.3103770613670349,
+          0.751706600189209,
+          0.1969728171825409,
+          0.6480109691619873,
+          0.5752651691436768
+        ]
+      }
+    }
+  ],
+  "source_sha256": {
+    "runner": "84d4948a2bc34f7fcc86a769cb06f197b67d95f6d1a772af95e337e7958b54be",
+    "config": "10a0f2c5e5ba80c02313888be14eb4c448f77fb7c2873ddbc2bfbe60845f941c",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/head.joblib": "67445a8653221f01c7994663a2fec0713a48cc7aabf6054bdc3ea3d0b13e12df",
+    "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz": "f953307b68204d5e27fdff97fe078cf463f5a429c2891860508a83f0f00c0231",
+    "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/probabilities.npz": "9c6abfe8198120eb7f8d6d204375bf4e4e535646d7a3a7364962000f1e096d1d",
+    "experiments/ensembles/reports/20260907_3d_paqa_features_r01/predictions.npz": "38bbda1ac177be50d664742cfea02736a76e1b932163c74068da152f8890284c",
+    "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz": "8cab72ff600ecae397dd6494f345cc4cef662ec98de39de1054444e3d663726a",
+    "experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz": "3da774ef16cfb306031216a84b3897fe3479e52c91dbdb4f9058241c7088ee2b",
+    "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz": "2df1131a7d0e7aa1fd050e053558068cb96553ea01a4497cc0b606be3bc495cd",
+    "experiments/geometry/reports/20260907_paqa_fold0_features_r01/features.npz": "1fa2bda8e4febc39f737cdc9b8274de15f9a3c51c2d93de116e5ce9628a0696c",
+    "src/block_calibration.py": "c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412"
+  },
+  "limitations": [
+    "Original fold0 is reused development data, not independent validation.",
+    "Baseline is the frozen selected SigLIP head, not the stat10 production ensemble."
+  ]
+}

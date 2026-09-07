@@ -2,6 +2,30 @@
 
 ## Результаты текущего цикла (2026-09-07)
 
+Новые проверки PAQA, 12 ракурсов и поверхностной сетки; измеренные дельты относятся к фиксированному development screen, если не указано другое. Лучший сообщённый LB остаётся **14,583071**. Разбор и ограничения — в [ANALYSIS.md](../ANALYSIS.md).
+
+| Эксперимент | Состояние / исполнение | Измерение и решение |
+|---|---|---|
+| [20260907_paqa_quality_fold0_r01](../experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/experiment.json) | historical / completed | Original fold0: Δ +0,047552 / +0,094478; дефекты точные. Оба CI через ноль, raw quality AP ниже. Небольшой положительный рецепт сохранён, без promotion. |
+| [20260907_paqa_fold0_features_r01](../experiments/geometry/reports/20260907_paqa_fold0_features_r01/experiment.json) | historical / completed | PAQA для 3003 дополнительных объектов за 245,98 с, пик 0,342 GiB; фиксированные веса, без меток, replay PASS в заданных допусках. |
+| [20260907_paqa_quality_replay_gate_r01](../experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/experiment.json) | historical / completed | PASS: вероятности известных 1021 объектов, калибровки и бинарные ответы воспроизведены точно; LR-голова сохранена. |
+| [20260907_3d_paqa_features_r01](../experiments/ensembles/reports/20260907_3d_paqa_features_r01/experiment.json) | historical / completed | PAQA518+LR: 10,102831 отдельно. Добавка 10% только в quality: Δ +0,023411 / +0,141700; оба CI через ноль. Сохраняем для проверки переноса. |
+| [20260907_surface_boundary_head_r01](../experiments/geometry/reports/20260907_surface_boundary_head_r01/experiment.json) | historical / completed | Matched zero40 / surface40: Δ +0,107992 / +0,007378; quality AP +0,007730 / +0,003754. Оба CI через ноль; ветка сохранена. |
+| [20260907_dino_twelve_view_experts_r01](../experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/experiment.json) | historical / completed | Posthoc 10% abstract / noisy: пять из шести дельт отрицательны; совместно −0,011933 / −0,004026. Quality сохранён точно. |
+| [20260907_dino_twelve_view_screen_r01](../experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/experiment.json) | historical / completed | Matched DINO 6→12: Δ −0,336685 / +0,180761. Устойчивого общего выигрыша нет; независимый аудит PASS. |
+| [20260907_surface_boundary_features_r01](../experiments/geometry/reports/20260907_surface_boundary_features_r01/experiment.json) | historical / completed | 3074 × 40 признаков, 466,45 с. Конечные значения, raw/welded, train-only описательный анализ. |
+| [20260907_surface_boundary_fast_resource_r02](../experiments/geometry/reports/20260907_surface_boundary_fast_resource_r02/experiment.json) | historical / completed | 16 × 40 за 5,71 с; ускоренная версия побитово совпала с исходной. |
+| [20260907_surface_boundary_resource_r01](../experiments/geometry/reports/20260907_surface_boundary_resource_r01/experiment.json) | historical / completed | 16 × 40 за 19,78 с; контуры границ, ориентация рёбер, доли площади оболочек. Без score. |
+| [20260907_dino_twelve_view_features_r01](../experiments/image_backbones/reports/20260907_dino_twelve_view_features_r01/experiment.json) | historical / completed | 3074 × 12 × 2048, 376,53 с; первые 16 наборов побитово совпали с ресурсной проверкой. |
+| [20260907_dino_twelve_view_features_resource_r01](../experiments/image_backbones/reports/20260907_dino_twelve_view_features_resource_r01/experiment.json) | historical / completed | DINO-L/336: 16 × 12 видов за 2,44 с, пик 1,37 GiB. Без score. |
+| [20260907_dino_twelve_view_render_r01](../experiments/image_backbones/reports/20260907_dino_twelve_view_render_r01/experiment.json) | historical / completed | 36 888 новых рендеров за 310,22 с; шесть основных и шесть диагональных камер. |
+| [20260907_dino_twelve_view_resource_r01](../experiments/image_backbones/reports/20260907_dino_twelve_view_resource_r01/experiment.json) | historical / completed | Рендер 16 мешей за 7,66 с; нативный rasterizer проверен против Python-reference. |
+| [20260907_3d_paqa_screen_features_r03](../experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/experiment.json) | historical / completed | 3074 × (512+6), 598,83 с, пик 0,419 GiB. Явный эмпирический численный допуск; детерминизм не доказан. |
+| [20260907_3d_paqa_native_resource_r02](../experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/experiment.json) | historical / failed | Native sparse convolution и TF32 off не обеспечили межпроцессный допуск 1e-5. Причина дрейфа не установлена. |
+| [20260907_3d_paqa_crossprocess_audit_r01](../experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/experiment.json) | historical / completed | Четыре свежих процесса: входы точные, embeddings расходятся примерно на 0,0012. Диагностика без меток. |
+| [20260907_3d_paqa_screen_features_r01](../experiments/geometry/reports/20260907_3d_paqa_screen_features_r01/experiment.json) | historical / failed | Строгий replay 1e-5 остановил запуск до новых объектов; расхождение 0,00103. Сохранён отдельно от r03. |
+| [20260907_3d_paqa_runtime_resource_r01](../experiments/geometry/reports/20260907_3d_paqa_runtime_resource_r01/experiment.json) | historical / completed | Strict checkpoint load, preprocessing parity; 16 объектов за 17,76 с, пик 245 MiB. Без score. |
+
 [20260907_3d_quality_hf_candidate_audit_r01](../experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01/experiment.json) **historical/completed**: проверены 5 публичных моделей; выбран 3D-PAQA 38.9M для следующего опыта, общий свежий VLM — LFM2.5-VL-3B (12 августа). Без загрузки весов/inference/score.
 
 [20260907_qwen3vl4b_defects_production_fold0_r01](../experiments/ensembles/reports/20260907_qwen3vl4b_defects_production_fold0_r01/experiment.json) **historical/completed**: 10% Qwen3 для abstract/set дали **−.014453/−.010670** к production; обе отдельные метки также отрицательны. Quality точный, новые пороги fit-only, original fold0 development. No promotion.

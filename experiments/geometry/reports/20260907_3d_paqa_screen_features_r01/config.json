@@ -1,0 +1,23 @@
+{
+  "runtime_root": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa",
+  "upstream_path": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/source",
+  "checkpoint_path": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/weights/model.safetensors",
+  "head_config_path": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/weights/config.json",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "manifest_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+  "parts": [
+    "train",
+    "calibration",
+    "screen"
+  ],
+  "device": "cuda",
+  "seed": 123456,
+  "sample_points": 150000,
+  "grid_size": 0.02,
+  "mesh_root": "data/AIC_data/train",
+  "batch_size": 1,
+  "failure_policy": "Stop and report any failed ID; no silent drop or success claim for partial cache.",
+  "gate": "Runtime strict load, finite six outputs and 512 embedding, deterministic same-seed replay within atol1e-5, peak GPU allocation below10GiB.",
+  "output": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r01",
+  "repeat_atol": 1e-05
+}

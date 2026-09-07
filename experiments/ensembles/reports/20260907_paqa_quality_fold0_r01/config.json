@@ -1,0 +1,26 @@
+{
+  "report":"experiments/ensembles/reports/20260907_paqa_quality_fold0_r01",
+  "manifest":"experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels":"data/AIC_data/train.csv",
+  "head":"experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/head.joblib",
+  "known_features":"experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz",
+  "known_probabilities":"experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/probabilities.npz",
+  "known_reference_predictions":"experiments/ensembles/reports/20260907_3d_paqa_features_r01/predictions.npz",
+  "known_siglip":{"42":"experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz","43":"experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz"},
+  "fold0_features":"experiments/geometry/reports/20260907_paqa_fold0_features_r01/features.npz",
+  "full_siglip":"experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz",
+  "seeds":[42,43],"known_atol":0.000001,"known_siglip_atol":0.0000001,"weights":{"siglip":0.9,"paqa":0.1},
+  "input_sha256":{
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json":"6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv":"19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/head.joblib":"67445a8653221f01c7994663a2fec0713a48cc7aabf6054bdc3ea3d0b13e12df",
+    "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz":"f953307b68204d5e27fdff97fe078cf463f5a429c2891860508a83f0f00c0231",
+    "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/probabilities.npz":"9c6abfe8198120eb7f8d6d204375bf4e4e535646d7a3a7364962000f1e096d1d",
+    "experiments/ensembles/reports/20260907_3d_paqa_features_r01/predictions.npz":"38bbda1ac177be50d664742cfea02736a76e1b932163c74068da152f8890284c",
+    "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz":"8cab72ff600ecae397dd6494f345cc4cef662ec98de39de1054444e3d663726a",
+    "experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz":"3da774ef16cfb306031216a84b3897fe3479e52c91dbdb4f9058241c7088ee2b",
+    "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz":"2df1131a7d0e7aa1fd050e053558068cb96553ea01a4497cc0b606be3bc495cd",
+    "experiments/geometry/reports/20260907_paqa_fold0_features_r01/features.npz":"1fa2bda8e4febc39f737cdc9b8274de15f9a3c51c2d93de116e5ce9628a0696c",
+    "src/block_calibration.py":"c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412"
+  }
+}

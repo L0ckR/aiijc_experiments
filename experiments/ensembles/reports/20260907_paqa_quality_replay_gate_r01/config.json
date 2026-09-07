@@ -1,0 +1,25 @@
+{
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "cache": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz",
+  "baseline": {
+    "42": "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz",
+    "43": "experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz"
+  },
+  "output": "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01",
+  "atol": 1e-06,
+  "reference_results": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/results.json",
+  "reference_predictions": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/predictions.npz",
+  "source_hashes": {
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz": "f953307b68204d5e27fdff97fe078cf463f5a429c2891860508a83f0f00c0231",
+    "experiments/ensembles/reports/20260907_3d_paqa_features_r01/results.json": "650090720fe3a320048c7481edff710b24dba24c4e95e0a7f11621ae6ebe351f",
+    "experiments/ensembles/reports/20260907_3d_paqa_features_r01/predictions.npz": "38bbda1ac177be50d664742cfea02736a76e1b932163c74068da152f8890284c",
+    "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz": "8cab72ff600ecae397dd6494f345cc4cef662ec98de39de1054444e3d663726a",
+    "experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz": "3da774ef16cfb306031216a84b3897fe3479e52c91dbdb4f9058241c7088ee2b",
+    "src/block_calibration.py": "c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "scripts/benchmark_3d_paqa_features.py": "f328ffd73383692150c9fb6ddd908887cdf23a71f5b02de0e80700c73a978d99"
+  }
+}

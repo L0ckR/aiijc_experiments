@@ -1,0 +1,48 @@
+{
+  "id": "20260907_3d_paqa_crossprocess_audit_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Диагностика расхождения повторов CUDA: четыре процесса, одинаковые входы, без подбора по меткам.",
+  "baseline_id": "20260907_3d_paqa_screen_features_r01",
+  "created_at": "2026-09-07T19:47:59.601287+00:00",
+  "updated_at": "2026-09-07T20:45:04.830254+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "AIC_data fixedscreen3074 (1553train,500cal,1021screen)",
+    "target": "Resource, no labels or challenge score",
+    "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "seed": 123456,
+    "fold": null,
+    "preprocessing": "Pinned source+config",
+    "calibration": null,
+    "metric": "No competition score; downstream10F1quality+10supportweightedF1defects"
+  },
+  "provenance": {
+    "commit": "b8cd95f2283d8bdc067211c2a44cd0c311c27841",
+    "command": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/venv/bin/python scripts/audit_paqa_crossprocess.py --config experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/config.json",
+    "configuration": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/config.json",
+    "source_sha256": {
+      "scripts/audit_paqa_crossprocess.py": "3361e7dd147177eec3c91ca7e391cda36728596c6364cfc605a8b2fb77d7417b"
+    }
+  },
+  "artifacts": {
+    "runner": "scripts/audit_paqa_crossprocess.py",
+    "config": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/config.json",
+    "command": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/command.txt",
+    "results": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/results.json",
+    "two_a_json": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/two_a.json",
+    "one_b_json": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/one_b.json",
+    "one_a_log": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/one_a.log",
+    "two_a_log": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/two_a.log",
+    "one_b_log": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/one_b.log",
+    "two_b_json": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/two_b.json",
+    "one_a_json": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/one_a.json",
+    "train_log": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/train.log",
+    "two_b_log": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/two_b.log",
+    "DIAGNOSIS_md": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/DIAGNOSIS.md"
+  },
+  "observations": [
+    "Preregistered before execution. No challenge improvement claim."
+  ]
+}

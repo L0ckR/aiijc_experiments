@@ -1,0 +1,28 @@
+{
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "image_cache": "data/siglip2_so400m384",
+  "geometry_package": "reports/single19_sam_package/data.npz",
+  "surface_cache": "experiments/geometry/reports/20260907_surface_boundary_features_r01/features.npz",
+  "labels": "data/AIC_data/train.csv",
+  "output": "experiments/geometry/reports/20260907_surface_boundary_head_r01",
+  "models": "experiments/geometry/models/20260907_surface_boundary_head_r01",
+  "seeds": [
+    42,
+    43
+  ],
+  "epochs": 8,
+  "batch_size": 64,
+  "lr": 0.0005,
+  "weight_decay": 0.01,
+  "width": 256,
+  "threads": 4,
+  "bootstrap": 1000,
+  "input_sha256": {
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "reports/single19_sam_package/data.npz": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+    "experiments/geometry/reports/20260907_surface_boundary_features_r01/features.npz": "f4ee960c4a200c2925afb012181603cb4ba082553c569f63388f63f22cd76b52",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7"
+  }
+}

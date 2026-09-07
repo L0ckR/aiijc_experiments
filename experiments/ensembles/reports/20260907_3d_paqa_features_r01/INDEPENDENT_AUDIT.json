@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "records_verified": 17,
+  "checks": [
+    {
+      "arm": "paqa6_lr",
+      "seed": 42,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 8.751781095787686
+    },
+    {
+      "arm": "paqa518_lr",
+      "seed": 42,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 10.102831420291466
+    },
+    {
+      "arm": "paqa6_cb",
+      "seed": 42,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 8.357838836951423
+    },
+    {
+      "arm": "siglip_control",
+      "seed": 42,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.625639349275325
+    },
+    {
+      "arm": "sig90_paqa6_lr10_quality_only",
+      "seed": 42,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.649050720512783
+    },
+    {
+      "arm": "sig90_paqa6_lr10_defect_only",
+      "seed": 42,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.610068387451129
+    },
+    {
+      "arm": "sig90_paqa518_lr10_quality_only",
+      "seed": 42,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.649050720512783
+    },
+    {
+      "arm": "sig90_paqa518_lr10_defect_only",
+      "seed": 42,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.588820367008784
+    },
+    {
+      "arm": "sig90_paqa6_cb10_quality_only",
+      "seed": 42,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.632442070363759
+    },
+    {
+      "arm": "sig90_paqa6_cb10_defect_only",
+      "seed": 42,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.617447941110786
+    },
+    {
+      "arm": "siglip_control",
+      "seed": 43,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.546129700983231
+    },
+    {
+      "arm": "sig90_paqa6_lr10_quality_only",
+      "seed": 43,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.549189676503428
+    },
+    {
+      "arm": "sig90_paqa6_lr10_defect_only",
+      "seed": 43,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.476854528533293
+    },
+    {
+      "arm": "sig90_paqa518_lr10_quality_only",
+      "seed": 43,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.687830105841531
+    },
+    {
+      "arm": "sig90_paqa518_lr10_defect_only",
+      "seed": 43,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.656680907066669
+    },
+    {
+      "arm": "sig90_paqa6_cb10_quality_only",
+      "seed": 43,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.418083074349534
+    },
+    {
+      "arm": "sig90_paqa6_cb10_defect_only",
+      "seed": 43,
+      "metrics_replay": true,
+      "per_label_f1_ap_replay": true,
+      "score": 13.561234942846365
+    }
+  ],
+  "positive_quality_branch": [
+    {
+      "seed": 42,
+      "score_delta": 0.023411371237457956,
+      "raw_quality_AP_delta": 0.02137026609523829,
+      "conditional_ci": [
+        -0.048589656678126404,
+        0.10150631347526107
+      ],
+      "defects_exact": true
+    },
+    {
+      "seed": 43,
+      "score_delta": 0.14170040485829993,
+      "raw_quality_AP_delta": 0.010260350472544921,
+      "conditional_ci": [
+        -0.07084132946820611,
+        0.3809927763520582
+      ],
+      "defects_exact": true
+    }
+  ],
+  "source_and_config_hashes_match": true,
+  "cache_actual_r03": true,
+  "screen_labels_and_ids_exact": true,
+  "no_model_refitting_in_audit": true,
+  "limitations": [
+    "Only saved prediction metrics replayed; bootstrap draws not recomputed.",
+    "PAQA fitted heads/scalers were not persisted by benchmark; fixed-seed reconstruction plus known3074 parity gate needed before extending.",
+    "Cal500 fit and Screen1021 are disjoint in this recipe but screen is historically reused; seeds share data.",
+    "Upstream Objaverse overlap unknown."
+  ]
+}

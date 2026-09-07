@@ -1,0 +1,53 @@
+{
+  "id": "20260907_dino_twelve_view_screen_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "Сопоставимое6vs12 настоящихракурсов одногоDINO-L: общийcache, одинаковоеобучение, дваseed.",
+  "baseline_id": "20260907_dino_twelve_view_resource_r01",
+  "created_at": "2026-09-07T19:52:21.983463+00:00",
+  "updated_at": "2026-09-07T20:45:04.830254+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "AIC train fixed development split",
+    "target": "11quality/defects",
+    "split": "1553train /500calibration /1021screen; all views grouped by item_id",
+    "split_source": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "fold": null,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "Pinned label-blind frozen features; train-only heads, fixed preprocessing",
+    "calibration": "Only500calibration, no screen-selected weights",
+    "metric": "10*F1quality +10*support-weightedF1defects",
+    "limitations": "The screen has prior development reuse; no LB extrapolation."
+  },
+  "provenance": {
+    "commit": "b8cd95f2283d8bdc067211c2a44cd0c311c27841",
+    "command": ".venv/bin/python scripts/dino_twelve_view_screen.py --config experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/config.json",
+    "configuration": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/config.json",
+    "source_sha256": {
+      "scripts/dino_twelve_view_screen.py": "7095de8134a7a82e86f9c2c5d0f608c50156225880159e5ffb74df8e132915af",
+      "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+      "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+    },
+    "configuration_sha256": "ddc3f17761f2b3557b042045f7dc7aaac7c21c8bff395536c4334fe3283bc8c9"
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/config.json",
+    "command": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/command.txt",
+    "runner": "scripts/dino_twelve_view_screen.py",
+    "results_json": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/results.json",
+    "predictions_npz": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/predictions.npz",
+    "train_log": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/train.log",
+    "INDEPENDENT_AUDIT_md": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/INDEPENDENT_AUDIT.md",
+    "independent_audit_json": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/independent_audit.json",
+    "partial_results_json": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/partial_results.json"
+  },
+  "observations": [
+    "Prepared before any classifier measurements; final cache hashes will be filled after label-blind extraction and before training.",
+    "Matched twelve-minus-six score changes sign across seeds; no stable aggregate gain. Preserve artifacts."
+  ],
+  "decision": "Matched twelve-minus-six score changes sign across seeds; no stable aggregate gain. Preserve artifacts."
+}

@@ -1,0 +1,35 @@
+{
+  "runtime_root": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa",
+  "upstream_path": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/source",
+  "checkpoint_path": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/weights/model.safetensors",
+  "head_config_path": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/weights/config.json",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "manifest_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+  "parts": [
+    "train",
+    "calibration",
+    "screen"
+  ],
+  "device": "cuda",
+  "seed": 123456,
+  "sample_points": 150000,
+  "grid_size": 0.02,
+  "mesh_root": "data/AIC_data/train",
+  "batch_size": 1,
+  "failure_policy": "Stop and report any failed ID; no silent drop or success claim for partial cache.",
+  "gate": "Original backend and pinned weights: known16 from completed r03, embedding atol .003, scores atol .001, withinprocess atol1e-5, rtol0; then same loaded model extracts exactly original fold0 N3003. No labels, no calibration, no scores.",
+  "output": "experiments/geometry/reports/20260907_paqa_fold0_features_r01",
+  "repeat_atol": 1e-05,
+  "embedding_atol": 0.003,
+  "score_atol": 0.001,
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "reference": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz",
+  "cpu_prep_workers": 4,
+  "prefetch": 8,
+  "source_hashes": {
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz": "f953307b68204d5e27fdff97fe078cf463f5a429c2891860508a83f0f00c0231",
+    "src/paqa_features.py": "51454ec62d36462c2f0fbfc7730a68a07a10a7fe2f7c2efec2c586ac16b50552",
+    "scripts/probe_3d_paqa_runtime.py": "197244338e9ad9cafb6eedb0979c1f5fb4947a4e197fb2a772edf986fae91ee2"
+  }
+}

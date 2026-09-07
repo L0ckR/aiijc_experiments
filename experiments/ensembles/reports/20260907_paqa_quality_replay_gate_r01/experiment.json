@@ -1,0 +1,42 @@
+{
+  "id": "20260907_paqa_quality_replay_gate_r01",
+  "family": "ensembles",
+  "kind": "single",
+  "hypothesis": "Fixed deterministic PAQA518 logistic-head reconstruction can reproduce stored known-screen outputs and preserve the positive fixed quality-only blend without new selection.",
+  "baseline_id": "20260907_3d_paqa_features_r01",
+  "created_at": "2026-09-07T20:30:32.065192+00:00",
+  "updated_at": "2026-09-07T20:45:04.830254+00:00",
+  "state": "completed",
+  "execution_status": "completed",
+  "protocol": {
+    "train": 1553,
+    "calibration": 500,
+    "known_screen_reference": 1021,
+    "seed": 42,
+    "features": "original r03 embedding512 plus scores6",
+    "fit": "StandardScaler train only; 11 LR C=.1 balanced liblinear maxiter1000 random_state42",
+    "gate": "rawscreen maxabs<=1e-6; standalone and both Sigqualityblend calibration and binary exact",
+    "new_held_labels": false,
+    "no_accuracy_selection": true
+  },
+  "provenance": {
+    "runner": "scripts/replay_paqa_quality_head.py",
+    "runner_sha256": "89c8661828f1b54e2001fca66546465a0a46ed984e8760d43cff088d4069785d",
+    "config_sha256": "99b801be73dfdfbcb3302e1f8a61f6e45a35c482ee3b76d486c1dca5689ff37e"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/command.txt",
+    "train_log": "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/train.log",
+    "head_joblib": "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/head.joblib",
+    "probabilities_npz": "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/probabilities.npz",
+    "replay_json": "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/replay.json"
+  },
+  "planned_artifacts": [],
+  "observations": [
+    "Executed recorded command, unified session30488 exit0.",
+    "Raw screen1021 parity exact (maxabs0); standalone and both fixed quality-blend calibration and binaries exact.",
+    "No unseen labels read; all3074 predictions and sklearn scaler/models saved."
+  ],
+  "decision": "PASS: raw known-screen probabilities exact; standalone and both quality blends calibration/binary exact. Persisted frozen head for subsequent inference; no new validation score."
+}

@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "rows": 1021,
+  "arms": {
+    "six_seed42": {
+      "quality_f1": 0.6411764705882353,
+      "artefacts_f1": 0.6646032752111541,
+      "score": 13.057797457993896,
+      "quality_ap": 0.7017445536083654,
+      "selected_epoch": 7
+    },
+    "twelve_seed42": {
+      "quality_f1": 0.6136363636363636,
+      "artefacts_f1": 0.6584748465744907,
+      "score": 12.721112102108542,
+      "quality_ap": 0.7034455698838601,
+      "selected_epoch": 7
+    },
+    "six_seed43": {
+      "quality_f1": 0.65625,
+      "artefacts_f1": 0.6542404156089855,
+      "score": 13.104904156089855,
+      "quality_ap": 0.7081755260173137,
+      "selected_epoch": 6
+    },
+    "twelve_seed43": {
+      "quality_f1": 0.6704545454545454,
+      "artefacts_f1": 0.6581119435828392,
+      "score": 13.285664890373848,
+      "quality_ap": 0.6935968046511013,
+      "selected_epoch": 8
+    }
+  },
+  "paired": {
+    "42": {
+      "delta": -0.3366853558853542,
+      "ci95": [
+        -0.9188010692596436,
+        0.23927493095397948
+      ],
+      "quality_ap_delta": 0.0017010162754946823,
+      "changed_cells": 546
+    },
+    "43": {
+      "delta": 0.18076073428399297,
+      "ci95": [
+        -0.21429069042205812,
+        0.5269161701202393
+      ],
+      "quality_ap_delta": -0.01457872136621241,
+      "changed_cells": 500
+    }
+  },
+  "checks": {
+    "same_single_cache_contract": true,
+    "labels_shape_order": true,
+    "metric_replay": true,
+    "per_label_replay": true,
+    "bootstrap_replay": true,
+    "source_hashes_unchanged": true
+  }
+}

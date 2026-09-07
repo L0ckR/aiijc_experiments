@@ -1,0 +1,54 @@
+{
+  "id": "20260907_3d_paqa_features_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "PAQA6scores и512embedding: фиксированные LR/CB heads, затем10%добавка вquality либоdefects SigLIP.",
+  "baseline_id": "siglip_quality_rank_control",
+  "created_at": "2026-09-07T19:52:21.983463+00:00",
+  "updated_at": "2026-09-07T20:45:04.830254+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "AIC train fixed development split",
+    "target": "11quality/defects",
+    "split": "1553train /500calibration /1021screen; all views grouped by item_id",
+    "split_source": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "fold": null,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "Pinned label-blind frozen features; train-only heads, fixed preprocessing",
+    "calibration": "Only500calibration, no screen-selected weights",
+    "metric": "10*F1quality +10*support-weightedF1defects",
+    "limitations": "The screen has prior development reuse; no LB extrapolation.",
+    "feature_source": "Fixed r03 cache SHA f953...0231; approximate cross-process reproducibility explicitly disclosed in source card."
+  },
+  "provenance": {
+    "commit": "b8cd95f2283d8bdc067211c2a44cd0c311c27841",
+    "command": ".venv/bin/python scripts/benchmark_3d_paqa_features.py --config experiments/ensembles/reports/20260907_3d_paqa_features_r01/config.json",
+    "configuration": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/config.json",
+    "source_sha256": {
+      "scripts/benchmark_3d_paqa_features.py": "f328ffd73383692150c9fb6ddd908887cdf23a71f5b02de0e80700c73a978d99",
+      "src/block_calibration.py": "c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412",
+      "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+    },
+    "configuration_sha256": "181c24be62b53e224411a9c0883db0a6fbb5306356690a0b0a712f40635a3350"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/command.txt",
+    "runner": "scripts/benchmark_3d_paqa_features.py",
+    "results_json": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/results.json",
+    "predictions_npz": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/predictions.npz",
+    "train_log": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/train.log",
+    "INDEPENDENT_AUDIT_md": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/INDEPENDENT_AUDIT.md",
+    "README_md": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/README.md",
+    "INDEPENDENT_AUDIT_json": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/INDEPENDENT_AUDIT.json"
+  },
+  "observations": [
+    "Prepared before any classifier measurements; final cache hashes will be filled after label-blind extraction and before training.",
+    "Retain fixed PAQA518 LR quality-only branch for fold0 confirmation; both screen deltas and quality AP positive, both conditional CIs cross zero. No production promotion."
+  ],
+  "decision": "Retain fixed PAQA518 LR quality-only branch for fold0 confirmation; both screen deltas and quality AP positive, both conditional CIs cross zero. No production promotion."
+}

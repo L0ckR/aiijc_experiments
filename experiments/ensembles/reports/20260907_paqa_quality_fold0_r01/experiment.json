@@ -1,0 +1,63 @@
+{
+  "id": "20260907_paqa_quality_fold0_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T20:47:44.207939+00:00",
+  "hypothesis": "A frozen 3D-PAQA representation adds quality-ranking signal to the selected SigLIP head on original fold0 under the fixed 0.9/0.1 quality-only recipe that passed the earlier cal500 screen gate.",
+  "baseline_id": "siglip_quality_rank_control",
+  "protocol": {
+    "evaluation_rows": "original fold0, 3003 reused development rows",
+    "head": "frozen PAQA 518-feature per-label logistic heads from 20260907_paqa_quality_replay_gate_r01",
+    "candidate": "quality source is 0.9*SigLIP+0.1*PAQA for all 11 columns; defect source is exact SigLIP",
+    "calibration": "reuse the frozen seed-specific quality-only block calibration selected on the original 500 calibration rows; no fold0 refit or tuning",
+    "seeds": [
+      42,
+      43
+    ],
+    "metric": "10*F1(quality)+10*support-weighted F1(defects)",
+    "bootstrap": "1000 paired conditional resamples on fold0, no refit",
+    "pre_label_gates": [
+      "PAQA probabilities reproduce the known 3074 cache within 1e-6",
+      "PAQA quality-only screen binaries reproduce the initial screen artifact exactly",
+      "full SigLIP cache maps all known 3074 unique IDs and probabilities agree with selected artifacts within 1e-7",
+      "full-cache screen binaries and original selected-head calibration replay exactly"
+    ],
+    "fold0_alignment": "map unique feature item_id values into the unique 8964-row SigLIP cache; require exact equality to the cache's fold==0 ID set before labels are read",
+    "hyperparameter_search": false
+  },
+  "provenance": {
+    "runner": "scripts/benchmark_paqa_quality_fold0.py",
+    "runner_sha256": "84d4948a2bc34f7fcc86a769cb06f197b67d95f6d1a772af95e337e7958b54be",
+    "config": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/config.json",
+    "config_sha256": "10a0f2c5e5ba80c02313888be14eb4c448f77fb7c2873ddbc2bfbe60845f941c",
+    "input_hashes": "pinned in config.json, including completed fold0 PAQA features SHA256 1fa2bda8e4febc39f737cdc9b8274de15f9a3c51c2d93de116e5ce9628a0696c"
+  },
+  "artifacts": {
+    "command": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/command.txt",
+    "config": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/config.json",
+    "runner": "scripts/benchmark_paqa_quality_fold0.py",
+    "results": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/predictions.npz",
+    "log": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/train.log",
+    "INDEPENDENT_AUDIT_json": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/INDEPENDENT_AUDIT.json",
+    "INDEPENDENT_AUDIT_md": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/INDEPENDENT_AUDIT.md",
+    "README_md": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/README.md",
+    "quality_score_diagnostics": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/quality_score_diagnostics.json",
+    "quality_score_diagnostics_md": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/quality_score_diagnostics.md"
+  },
+  "limitations": [
+    "Original fold0 has been reused for development and is not independent validation.",
+    "The baseline is the frozen selected SigLIP head, not the stat10 production ensemble.",
+    "Fold0 features were produced label-blind; evaluation must still be centrally preregistered before the runner reads fold0 labels."
+  ],
+  "updated_at": "2026-09-07T20:52:12.381668+00:00",
+  "planned_artifacts": {},
+  "decision": "Retain a small positive fixed-quality recipe as development evidence: fold0 score +.047552/+.094478, both conditional CIs cross zero and raw quality AP worsens. No production or LB promotion.",
+  "observations": [
+    "Retain a small positive fixed-quality recipe as development evidence: fold0 score +.047552/+.094478, both conditional CIs cross zero and raw quality AP worsens. No production or LB promotion.",
+    "Independent metric, ID, source, frozen calibration and defect-block audit PASS.",
+    "Posthoc: reconciled quality AP also lower on both seeds (.706172/.707880 vs .716312/.716061); observed F1 gain concerns the frozen decision boundary, not improved aggregate ranking."
+  ]
+}

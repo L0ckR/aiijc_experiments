@@ -1,0 +1,43 @@
+{
+  "status": "failed",
+  "labels_read": false,
+  "rows": 16,
+  "input_hashes_crossprocess_exact": true,
+  "crossprocess_max_abs": {
+    "embedding": 0.0010001659393310547,
+    "scores": 0.00019037723541259766
+  },
+  "withinprocess_max_abs": 3.814697265625e-06,
+  "seconds": 83.90200845099753,
+  "processes": [
+    {
+      "seconds": 20.226358157000504,
+      "peak_bytes": 260497408,
+      "flags": {
+        "matmul_allow_tf32": false,
+        "cudnn_allow_tf32": false,
+        "spconv": {
+          "SPCONV_ALLOW_TF32": "False"
+        }
+      }
+    },
+    {
+      "seconds": 19.245018838031683,
+      "peak_bytes": 260497408,
+      "flags": {
+        "matmul_allow_tf32": false,
+        "cudnn_allow_tf32": false,
+        "spconv": {
+          "SPCONV_ALLOW_TF32": "False"
+        }
+      }
+    }
+  ],
+  "source_sha256": "e3b2f45c64975b59a999e2f25b666ff51c92836584d562e80932b8c123b74e56",
+  "config_sha256": "0d9b181c08aa4cf76721c4319aac3561df6ddb502b6a2f3729dee82e4173c1f0",
+  "dependency_sha256": {
+    "scripts/probe_3d_paqa_runtime.py": "197244338e9ad9cafb6eedb0979c1f5fb4947a4e197fb2a772edf986fae91ee2",
+    "scripts/audit_paqa_crossprocess.py": "3361e7dd147177eec3c91ca7e391cda36728596c6364cfc605a8b2fb77d7417b",
+    "src/paqa_features.py": "51454ec62d36462c2f0fbfc7730a68a07a10a7fe2f7c2efec2c586ac16b50552"
+  }
+}

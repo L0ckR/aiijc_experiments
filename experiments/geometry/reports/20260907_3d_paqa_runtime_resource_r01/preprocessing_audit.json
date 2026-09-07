@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "normalization_byte_exact": true,
+  "grid_fnv_selection_shuffle_byte_exact_same_cloud_rng": true,
+  "surface_sampling_distribution": {
+    "criterion": "two disjoint triangles, area ratio 1:8; each empirical large-face probability within .005 of 8/9 and one another",
+    "n": 200000,
+    "local_probability": 0.88911,
+    "trimesh_probability": 0.88911,
+    "pass": true,
+    "note": "Equivalent distribution is required; pointwise identity is neither expected nor required."
+  },
+  "pathological_mesh_rejection": {
+    "nonfinite": true,
+    "zero_area": true,
+    "huge_overflow": true,
+    "out_of_bounds": true
+  },
+  "source_sha256": {
+    "config": "8d54740d514c05152a25ee49c4cbcec8e9c5b2a2823d6d5f826e4c2cb794eac9",
+    "local": "51454ec62d36462c2f0fbfc7730a68a07a10a7fe2f7c2efec2c586ac16b50552",
+    "pinned_qt_utils": "6fb04913312aa23f576c49cb44bdcabec80cf3cb1fd815fff4bbeb66d3861f2c",
+    "audit_runner": "6b4b9566fb19dc5c972b2ecbd8a49e92c9a71a3d2d14494e0bd63f4d7847c67b"
+  },
+  "limitations": [
+    "This tests untextured NPZ defaults and does not validate UV/material extraction.",
+    "Distribution equivalence is a statistical contract check, not byte identity of sampled points."
+  ]
+}

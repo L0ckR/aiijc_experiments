@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "rows": 1021,
+  "checks": {
+    "metric_replay": true,
+    "bootstrap_replay": true,
+    "quality_exact": true,
+    "nonselected_exact": true,
+    "contribution_sum": true,
+    "hashes_unchanged": true
+  },
+  "records": [
+    {
+      "seed": 42,
+      "arm": "abstract_only",
+      "delta": -0.005418837813202515,
+      "ci95": [
+        -0.03190033403093508,
+        0.015780120501251726
+      ],
+      "changed_cells": 7
+    },
+    {
+      "seed": 42,
+      "arm": "noisy_only",
+      "delta": -0.006514604595846407,
+      "ci95": [
+        -0.028240284864832432,
+        0.01695816392447451
+      ],
+      "changed_cells": 6
+    },
+    {
+      "seed": 42,
+      "arm": "abstract_noisy",
+      "delta": -0.011933442409048922,
+      "ci95": [
+        -0.048009049202011725,
+        0.019147721390336644
+      ],
+      "changed_cells": 13
+    },
+    {
+      "seed": 43,
+      "arm": "abstract_only",
+      "delta": 0.010780678874850125,
+      "ci95": [
+        -0.016396674242285636,
+        0.03673068517867331
+      ],
+      "changed_cells": 12
+    },
+    {
+      "seed": 43,
+      "arm": "noisy_only",
+      "delta": -0.014806516825048632,
+      "ci95": [
+        -0.03189190558262016,
+        -0.0035087556868113267
+      ],
+      "changed_cells": 4
+    },
+    {
+      "seed": 43,
+      "arm": "abstract_noisy",
+      "delta": -0.004025837950203837,
+      "ci95": [
+        -0.036063008646772275,
+        0.027474736136416485
+      ],
+      "changed_cells": 16
+    }
+  ]
+}

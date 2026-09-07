@@ -1,0 +1,51 @@
+{
+  "report": "experiments/ensembles/reports/20260907_3d_paqa_features_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "cache": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz",
+  "cache_sha256": "f953307b68204d5e27fdff97fe078cf463f5a429c2891860508a83f0f00c0231",
+  "seeds": [
+    42,
+    43
+  ],
+  "baseline": {
+    "42": "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz",
+    "43": "experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz"
+  },
+  "baseline_scores": {
+    "42": 13.625639349275325,
+    "43": 13.546129700983231
+  },
+  "fixed_models": {
+    "paqa6_lr": {
+      "features": "scores[6]",
+      "C": 0.1,
+      "class_weight": "balanced",
+      "seed": 42
+    },
+    "paqa518_lr": {
+      "features": "embedding[512]+scores[6]",
+      "C": 0.1,
+      "class_weight": "balanced",
+      "seed": 42
+    },
+    "paqa6_cb": {
+      "features": "scores[6]",
+      "iterations": 400,
+      "depth": 4,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 5,
+      "auto_class_weights": "Balanced",
+      "seed": 42
+    }
+  },
+  "blend": {
+    "siglip": 0.9,
+    "paqa_head": 0.1
+  },
+  "bootstrap": {
+    "draws": 1000,
+    "seed_base": 20260907,
+    "kind": "paired conditional screen, recipes fixed"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "output": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01",
+  "models": "experiments/image_backbones/models/20260907_dino_twelve_view_screen_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "geometry_package": "reports/single19_sam_package/data.npz",
+  "feature_cache": "data/dinov2_lreg336_twelve_native_screen_r01",
+  "seeds": [
+    42,
+    43
+  ],
+  "threads": 4,
+  "input_sha256": {
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "reports/single19_sam_package/data.npz": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+    "data/dinov2_lreg336_twelve_native_screen_r01/complete.json": "b2fbf32908ca3a14b24b59d2af33e104427d257de4526abd5c317181fdc5851a",
+    "data/dinov2_lreg336_twelve_native_screen_r01/ids.csv": "296976cdd1f9f196bf0a6abb7bfa3681b98bef83bcc2951f6386eee92f89ee11",
+    "data/dinov2_lreg336_twelve_native_screen_r01/features.npy": "6cf328ef1ac18993c5e69af82509465d2dd7cf88594bb934708e7b8fac8e1eaa"
+  },
+  "recipe": "FrozenViewHead256,dropout.35,B64,AdamWlr.0005wd.01,cosine8epochs,fixedtrainshuffleperseed,identicalinitbetween6/12,chooseepochoncal500; prestandardizedg766as-is",
+  "bootstrap": "1000pairedconditionaldraws"
+}

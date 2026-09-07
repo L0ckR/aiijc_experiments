@@ -1,0 +1,432 @@
+{
+  "records": [
+    {
+      "seed": 42,
+      "arm": "zero40",
+      "metrics": {
+        "quality_f1": 0.6811594202898551,
+        "artefacts_f1": 0.6558433166898882,
+        "score": 13.370027369797432
+      },
+      "selected_epoch_cal": 8,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6840148698884758,
+          "AP": 0.7443825010670798,
+          "support": 137,
+          "score_contribution": 0.8799064523447999
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.13559322033898305,
+          "AP": 0.2300144506192792,
+          "support": 50,
+          "score_contribution": 0.06365878889154133
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.0,
+          "AP": 0.039566689878096556,
+          "support": 13,
+          "score_contribution": 0.0
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5648414985590778,
+          "AP": 0.6741002657342059,
+          "support": 127,
+          "score_contribution": 0.6735668574366469
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8557046979865772,
+          "AP": 0.9209172028401345,
+          "support": 292,
+          "score_contribution": 2.3461574818035733
+        },
+        "OUTPUT:open": {
+          "f1": 0.27586206896551724,
+          "AP": 0.2261467392934342,
+          "support": 62,
+          "score_contribution": 0.16059575845879878
+        },
+        "OUTPUT:partial": {
+          "f1": 0.6,
+          "AP": 0.6922151333065685,
+          "support": 43,
+          "score_contribution": 0.24225352112676057
+        },
+        "OUTPUT:scale": {
+          "f1": 0.16666666666666666,
+          "AP": 0.1660264448076232,
+          "support": 13,
+          "score_contribution": 0.02034428794992175
+        },
+        "OUTPUT:set": {
+          "f1": 0.6509433962264151,
+          "AP": 0.6962251930503061,
+          "support": 107,
+          "score_contribution": 0.6539994685091681
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7315010570824524,
+          "AP": 0.7853191688908724,
+          "support": 221,
+          "score_contribution": 1.5179505503776711
+        },
+        "OUTPUT:quality": {
+          "f1": 0.6811594202898551,
+          "AP": 0.7521911487165525,
+          "support": 157,
+          "score_contribution": 6.811594202898551
+        }
+      },
+      "quality_confusion": {
+        "tp": 94,
+        "fp": 25,
+        "fn": 63,
+        "tn": 839
+      },
+      "calibration": {
+        "alpha": 1.0,
+        "rule": "product",
+        "thresholds": [
+          0.6976038813591003,
+          0.8293003439903259,
+          0.5810112357139587,
+          0.2581883668899536,
+          0.48193466663360596,
+          0.49837225675582886,
+          0.6482951641082764,
+          0.4242297112941742,
+          0.6139165163040161,
+          0.45212432742118835,
+          0.7466168999671936
+        ],
+        "metrics": {
+          "quality_f1": 0.7552447552447552,
+          "artefacts_f1": 0.6876233274972473,
+          "score": 14.428680827420024
+        }
+      },
+      "checkpoint_sha256": "575e091fc7545bf1d55cce1aafae4a4e3d3e7908576e69bde12998fd6682f6ed"
+    },
+    {
+      "seed": 42,
+      "arm": "surface40",
+      "metrics": {
+        "quality_f1": 0.6884057971014492,
+        "artefacts_f1": 0.6593961796774317,
+        "score": 13.478019767788808
+      },
+      "selected_epoch_cal": 6,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6901408450704225,
+          "AP": 0.7441598291790649,
+          "support": 137,
+          "score_contribution": 0.8877868147854262
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.11594202898550725,
+          "AP": 0.24189431719774698,
+          "support": 50,
+          "score_contribution": 0.05443287745798463
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.0,
+          "AP": 0.037765432093272315,
+          "support": 13,
+          "score_contribution": 0.0
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.6006389776357828,
+          "AP": 0.6780408732317517,
+          "support": 127,
+          "score_contribution": 0.7162549310774123
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8547579298831386,
+          "AP": 0.9190496475412414,
+          "support": 292,
+          "score_contribution": 2.3435616481302954
+        },
+        "OUTPUT:open": {
+          "f1": 0.288135593220339,
+          "AP": 0.21713360702100384,
+          "support": 62,
+          "score_contribution": 0.16774090872921144
+        },
+        "OUTPUT:partial": {
+          "f1": 0.6216216216216216,
+          "AP": 0.6737865960238879,
+          "support": 43,
+          "score_contribution": 0.25098337774394114
+        },
+        "OUTPUT:scale": {
+          "f1": 0.18181818181818182,
+          "AP": 0.1560236590241436,
+          "support": 13,
+          "score_contribution": 0.022193768672641917
+        },
+        "OUTPUT:set": {
+          "f1": 0.641860465116279,
+          "AP": 0.6943497565297305,
+          "support": 107,
+          "score_contribution": 0.6448738945299705
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7258064516129032,
+          "AP": 0.7852174389817728,
+          "support": 221,
+          "score_contribution": 1.506133575647433
+        },
+        "OUTPUT:quality": {
+          "f1": 0.6884057971014492,
+          "AP": 0.7599207502403854,
+          "support": 157,
+          "score_contribution": 6.884057971014492
+        }
+      },
+      "quality_confusion": {
+        "tp": 95,
+        "fp": 24,
+        "fn": 62,
+        "tn": 840
+      },
+      "calibration": {
+        "alpha": 1.0,
+        "rule": "product",
+        "thresholds": [
+          0.6488213539123535,
+          0.45582929253578186,
+          0.4295694828033447,
+          0.339425265789032,
+          0.41663432121276855,
+          0.5530641078948975,
+          0.7188697457313538,
+          0.4533209800720215,
+          0.5699122548103333,
+          0.3123088479042053,
+          0.7131795883178711
+        ],
+        "metrics": {
+          "quality_f1": 0.762589928057554,
+          "artefacts_f1": 0.6883260208000199,
+          "score": 14.50915948857574
+        }
+      },
+      "checkpoint_sha256": "b93f3790ea1f32f883736375edf1acf8d9b05b82d8ed6debcff085e023232cf9"
+    },
+    {
+      "seed": 43,
+      "arm": "zero40",
+      "metrics": {
+        "quality_f1": 0.6971830985915493,
+        "artefacts_f1": 0.6554616475598914,
+        "score": 13.526447461514408
+      },
+      "selected_epoch_cal": 7,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6931407942238267,
+          "AP": 0.7395236742553646,
+          "support": 137,
+          "score_contribution": 0.8916459043067066
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.1643835616438356,
+          "AP": 0.23075787187654867,
+          "support": 50,
+          "score_contribution": 0.07717538105344394
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.0,
+          "AP": 0.044311561731941035,
+          "support": 13,
+          "score_contribution": 0.0
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5152224824355972,
+          "AP": 0.6622109900748546,
+          "support": 127,
+          "score_contribution": 0.6143967630922146
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8576271186440678,
+          "AP": 0.9178122497990023,
+          "support": 292,
+          "score_contribution": 2.351428344075754
+        },
+        "OUTPUT:open": {
+          "f1": 0.2702702702702703,
+          "AP": 0.23899882934685857,
+          "support": 62,
+          "score_contribution": 0.15734043903057987
+        },
+        "OUTPUT:partial": {
+          "f1": 0.6388888888888888,
+          "AP": 0.695158196962709,
+          "support": 43,
+          "score_contribution": 0.25795513823682836
+        },
+        "OUTPUT:scale": {
+          "f1": 0.10526315789473684,
+          "AP": 0.1470865267985121,
+          "support": 13,
+          "score_contribution": 0.012849023968371634
+        },
+        "OUTPUT:set": {
+          "f1": 0.6570048309178744,
+          "AP": 0.7061402341413001,
+          "support": 107,
+          "score_contribution": 0.6600893606404936
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7381443298969073,
+          "AP": 0.7916849718655599,
+          "support": 221,
+          "score_contribution": 1.531736121194521
+        },
+        "OUTPUT:quality": {
+          "f1": 0.6971830985915493,
+          "AP": 0.763025304724538,
+          "support": 157,
+          "score_contribution": 6.971830985915492
+        }
+      },
+      "quality_confusion": {
+        "tp": 99,
+        "fp": 28,
+        "fn": 58,
+        "tn": 836
+      },
+      "calibration": {
+        "alpha": 0.55,
+        "rule": "max",
+        "thresholds": [
+          0.5679451823234558,
+          0.7351187467575073,
+          0.4997163712978363,
+          0.12785610556602478,
+          0.517414927482605,
+          0.6293251514434814,
+          0.7964765429496765,
+          0.6326297521591187,
+          0.7941732406616211,
+          0.49765920639038086,
+          0.5259333252906799
+        ],
+        "metrics": {
+          "quality_f1": 0.762589928057554,
+          "artefacts_f1": 0.6804031844029724,
+          "score": 14.429931124605265
+        }
+      },
+      "checkpoint_sha256": "af909ef31422986fde6537763e8ae71894857837859757768bc6d5cbfc62ecb0"
+    },
+    {
+      "seed": 43,
+      "arm": "surface40",
+      "metrics": {
+        "quality_f1": 0.696551724137931,
+        "artefacts_f1": 0.6568308129277913,
+        "score": 13.533825370657224
+      },
+      "selected_epoch_cal": 6,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6824324324324325,
+          "AP": 0.7440972726170121,
+          "support": 137,
+          "score_contribution": 0.877870828575054
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.2537313432835821,
+          "AP": 0.2366837505466374,
+          "support": 50,
+          "score_contribution": 0.11912269637726859
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.0,
+          "AP": 0.04008861206907834,
+          "support": 13,
+          "score_contribution": 0.0
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.49099099099099097,
+          "AP": 0.6632060207096405,
+          "support": 127,
+          "score_contribution": 0.5855009939516982
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8542372881355932,
+          "AP": 0.9179465251990259,
+          "support": 292,
+          "score_contribution": 2.342134160897589
+        },
+        "OUTPUT:open": {
+          "f1": 0.294478527607362,
+          "AP": 0.22244542657002422,
+          "support": 62,
+          "score_contribution": 0.17143350902963797
+        },
+        "OUTPUT:partial": {
+          "f1": 0.6419753086419753,
+          "AP": 0.6673927807912369,
+          "support": 43,
+          "score_contribution": 0.259201298324929
+        },
+        "OUTPUT:scale": {
+          "f1": 0.10526315789473684,
+          "AP": 0.1349456739361089,
+          "support": 13,
+          "score_contribution": 0.012849023968371634
+        },
+        "OUTPUT:set": {
+          "f1": 0.6666666666666666,
+          "AP": 0.7003853544981097,
+          "support": 107,
+          "score_contribution": 0.6697965571205007
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7375,
+          "AP": 0.7939620613084097,
+          "support": 221,
+          "score_contribution": 1.530399061032864
+        },
+        "OUTPUT:quality": {
+          "f1": 0.696551724137931,
+          "AP": 0.7667793509794638,
+          "support": 157,
+          "score_contribution": 6.96551724137931
+        }
+      },
+      "quality_confusion": {
+        "tp": 101,
+        "fp": 32,
+        "fn": 56,
+        "tn": 832
+      },
+      "calibration": {
+        "alpha": 0.6000000000000001,
+        "rule": "max",
+        "thresholds": [
+          0.44477182626724243,
+          0.25627899169921875,
+          0.3640112578868866,
+          0.10110552608966827,
+          0.4948815405368805,
+          0.3837617337703705,
+          0.6908228993415833,
+          0.5080084800720215,
+          0.6584455966949463,
+          0.51082444190979,
+          0.5407987236976624
+        ],
+        "metrics": {
+          "quality_f1": 0.7808219178082192,
+          "artefacts_f1": 0.6774288288605322,
+          "score": 14.582507466687513
+        }
+      },
+      "checkpoint_sha256": "ce622502cdc71c651f34771eb563483914e118ae385412f7064d5b56ba2b3336"
+    }
+  ]
+}

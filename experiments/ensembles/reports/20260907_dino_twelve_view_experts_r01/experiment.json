@@ -1,0 +1,59 @@
+{
+  "id": "20260907_dino_twelve_view_experts_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Retain DINO12 abstract/noisy as defect-only experts after these labels improved in both same-screen6vs12 fits.",
+  "baseline_id": "siglip_quality_rank_control",
+  "created_at": "2026-09-07T20:19:24.685116+00:00",
+  "updated_at": "2026-09-07T20:45:04.830254+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "AIC fixedscreen",
+    "target": "abstract only, noisy only, orboth; quality/all otherdefects exactSig",
+    "split": "1553headtrain/500cal/1021screen",
+    "split_source": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "fold": null,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "Fixed .9Sig+.1DINO12 forpredeclared2defects only; item/labelalignmenthashpinned",
+    "calibration": "500calibration only via separate block calibration",
+    "metric": "10F1quality+10supportweightedF1defects",
+    "limitation": "Label choices posthoc after same-screen6vs12 results. Development test, no independent gain or promotion claim."
+  },
+  "provenance": {
+    "commit": "b8cd95f2283d8bdc067211c2a44cd0c311c27841",
+    "command": "PYTHONPATH=. .venv/bin/python scripts/benchmark_twelve_view_experts.py --config experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/config.json",
+    "configuration": "experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/config.json",
+    "source_sha256": {
+      "scripts/benchmark_twelve_view_experts.py": "20b903ef7b14f1d32b44f266f33e3f59493a09bb4747d2dc6749de7a9a3138bc",
+      "src/block_calibration.py": "c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412"
+    }
+  },
+  "components": {
+    "siglip": {
+      "42": "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz",
+      "43": "experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz"
+    },
+    "dino": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/predictions.npz"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/command.txt",
+    "runner": "scripts/benchmark_twelve_view_experts.py",
+    "results_json": "experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/results.json",
+    "predictions_npz": "experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/predictions.npz",
+    "train_log": "experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/train.log",
+    "INDEPENDENT_AUDIT_md": "experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/INDEPENDENT_AUDIT.md",
+    "independent_audit_json": "experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/independent_audit.json",
+    "README_md": "experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/README.md"
+  },
+  "planned_artifacts": {},
+  "observations": [
+    "Prepared before specialist calibration/measurement; upstreamscreen reusedforlabelselection explicitly.",
+    "Posthoc abstract/noisy expert blends do not confirm stable gain; 5 of 6 deltas negative. No promotion."
+  ],
+  "decision": "Posthoc abstract/noisy expert blends do not confirm stable gain; 5 of 6 deltas negative. No promotion."
+}

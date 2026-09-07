@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "rows": 1021,
+  "checks": {
+    "metric_f1_ap_contributions_replay": true,
+    "bootstrap_replay": true,
+    "same_initial_state_per_seed": true,
+    "canonical_pair_ids_labels": true,
+    "train_only_scaler_replay": true,
+    "source_hashes_unchanged": true
+  },
+  "records": [
+    {
+      "seed": 42,
+      "arm": "zero40",
+      "score": 13.370027369797432,
+      "quality_f1": 0.6811594202898551,
+      "defects_f1": 0.6558433166898882,
+      "quality_ap": 0.7521911487165525,
+      "epoch": 8
+    },
+    {
+      "seed": 42,
+      "arm": "surface40",
+      "score": 13.478019767788808,
+      "quality_f1": 0.6884057971014492,
+      "defects_f1": 0.6593961796774317,
+      "quality_ap": 0.7599207502403854,
+      "epoch": 6
+    },
+    {
+      "seed": 43,
+      "arm": "zero40",
+      "score": 13.526447461514408,
+      "quality_f1": 0.6971830985915493,
+      "defects_f1": 0.6554616475598914,
+      "quality_ap": 0.763025304724538,
+      "epoch": 7
+    },
+    {
+      "seed": 43,
+      "arm": "surface40",
+      "score": 13.533825370657224,
+      "quality_f1": 0.696551724137931,
+      "defects_f1": 0.6568308129277913,
+      "quality_ap": 0.7667793509794638,
+      "epoch": 6
+    }
+  ]
+}

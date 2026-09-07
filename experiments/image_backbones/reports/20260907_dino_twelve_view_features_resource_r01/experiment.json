@@ -1,0 +1,39 @@
+{
+  "id": "20260907_dino_twelve_view_features_resource_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "FrozenDINO-L336 на192новыхрендерах:16objects×12; resourcegateбезметок.",
+  "baseline_id": "20260907_dino_twelve_view_resource_r01",
+  "created_at": "2026-09-07T19:52:21.983463+00:00",
+  "updated_at": "2026-09-07T20:45:04.830254+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "First16train meshes,192renders",
+    "target": "12×2048feature resource",
+    "split": null,
+    "fold": null,
+    "seed": null,
+    "preprocessing": "Fixedflat-shaded336pixelrenders; offlinepinnedDINO-LReg4, CLS+meanpatch descriptor",
+    "calibration": null,
+    "metric": "No challenge score; finite/memory/time only"
+  },
+  "provenance": {
+    "commit": "b8cd95f2283d8bdc067211c2a44cd0c311c27841",
+    "command": ".venv/bin/python scripts/extract_dino_twelve_views.py --config experiments/image_backbones/reports/20260907_dino_twelve_view_features_resource_r01/config.json",
+    "configuration": "experiments/image_backbones/reports/20260907_dino_twelve_view_features_resource_r01/config.json",
+    "source_sha256": {
+      "scripts/extract_dino_twelve_views.py": "797d8c3ec5c19951b3656d98825d0d4d7264bbfc29eec0f925d914cdf84d3daf"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260907_dino_twelve_view_features_resource_r01/config.json",
+    "command": "experiments/image_backbones/reports/20260907_dino_twelve_view_features_resource_r01/command.txt",
+    "runner": "scripts/extract_dino_twelve_views.py",
+    "results": "data/dinov2_lreg336_twelve_native_resource_r01/complete.json",
+    "train_log": "experiments/image_backbones/reports/20260907_dino_twelve_view_features_resource_r01/train.log"
+  },
+  "observations": [
+    "Prepared before any classifier measurements; final cache hashes will be filled after label-blind extraction and before training."
+  ]
+}

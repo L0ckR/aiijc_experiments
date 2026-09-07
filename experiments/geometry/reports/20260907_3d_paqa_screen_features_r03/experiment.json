@@ -1,0 +1,58 @@
+{
+  "id": "20260907_3d_paqa_screen_features_r03",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Extract original pretrained quality features with measured, explicitly tolerated cross-process floating-point drift; evaluate fixed cache downstream.",
+  "baseline_id": "20260907_3d_paqa_crossprocess_audit_r01",
+  "created_at": "2026-09-07T20:07:39.568920+00:00",
+  "updated_at": "2026-09-07T20:45:04.830254+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "AIC_data train NPZ vertices/faces; no labels read by inference",
+    "target": "Six quality scores and pooled512 embedding",
+    "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "fold": null,
+    "seed": 123456,
+    "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255→1 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
+    "calibration": null,
+    "metric": "No challenge score in feature/resource run; downstream 10*F1quality+10*supportweightedF1defects.",
+    "limitation": "Pretrained Objaverse pseudo-quality targets; source object overlap unknown. No texture/material available in input meshes. Fixed screen is development data used previously.",
+    "numerical_gate": "Known16embedding absolute<=.003,scores<=.001; within-process<=1e-5. Cross-process tolerances chosen from prior label-free diagnostics, not evidence of bitwise reproducibility."
+  },
+  "provenance": {
+    "commit": "b8cd95f2283d8bdc067211c2a44cd0c311c27841",
+    "source_revision": "5d0e3473517051f9d67f7b3326ef3268fe53c030",
+    "hf_model": "JiHyuk-Byun/3D-PAQA-evaluator",
+    "hf_revision": "ca2df252ff6e9d67d99c4b72fd6185dae8df8da4",
+    "command": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/venv/bin/python -u scripts/run_3d_paqa_tolerant_features.py --config experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/config.json > experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/train.log 2>&1",
+    "source_sha256": {
+      "scripts/run_3d_paqa_tolerant_features.py": "2920fb4e32e3024aaa3dbca9a38ef99ecef557decc51eed9190128c17362af65",
+      "scripts/probe_3d_paqa_runtime.py": "197244338e9ad9cafb6eedb0979c1f5fb4947a4e197fb2a772edf986fae91ee2",
+      "src/paqa_features.py": "51454ec62d36462c2f0fbfc7730a68a07a10a7fe2f7c2efec2c586ac16b50552"
+    },
+    "configuration": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/config.json",
+    "dependencies": "Isolated Python3.10/Torch2.1.0cu118/FlashAttention2.5.8/spconv-cu1182.3.8; exact installed versions recorded after setup.",
+    "compute": "RTX4070TiSUPER16GiB; other GPU users present, do not interrupt.",
+    "storage_exception": "Runtime, downloaded source and156MB checkpoint on persistent C drive because ext4 has3GiB free; no root symlinks."
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/config.json",
+    "command": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/command.txt",
+    "runner": "scripts/run_3d_paqa_tolerant_features.py",
+    "results": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/results.json",
+    "features": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz",
+    "known16_replay": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/known16_replay.json",
+    "complete_json": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/complete.json",
+    "README_md": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/README.md",
+    "archive_manifest_json": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/archive_manifest.json",
+    "train_log": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/train.log",
+    "FEATURE_AUDIT_md": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/FEATURE_AUDIT.md"
+  },
+  "planned_artifacts": {},
+  "observations": [
+    "Original r01 backend/weights; Native not retained. Full cache will be fixed by SHA for all downstream comparisons. r01/r02 failed strict gates remain preserved.",
+    "3074×(512+6) allfinite complete598.8316s,peak449763840bytes. Cache fixedSHAf953307b...0231; originalbackend crossprocessapproximate only."
+  ]
+}

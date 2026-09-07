@@ -1,0 +1,61 @@
+{
+  "id": "20260907_3d_paqa_native_resource_r02",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Fix sparse convolution algorithm and FP32 accumulation to test cross-process numerical reproducibility with unchanged pretrained weights.",
+  "baseline_id": "20260907_3d_paqa_crossprocess_audit_r01",
+  "created_at": "2026-09-07T19:58:36.591497+00:00",
+  "updated_at": "2026-09-07T20:45:04.830254+00:00",
+  "state": "historical",
+  "execution_status": "failed",
+  "protocol": {
+    "data": "AIC_data train NPZ vertices/faces; no labels read by inference",
+    "target": "Two-process resource16×2forward Native/fp32, atol1e-5 unchanged",
+    "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "fold": null,
+    "seed": 123456,
+    "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255→1 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
+    "calibration": null,
+    "metric": "No challenge score in feature/resource run; downstream 10*F1quality+10*supportweightedF1defects.",
+    "limitation": "Pretrained Objaverse pseudo-quality targets; source object overlap unknown. No texture/material available in input meshes. Fixed screen is development data used previously.",
+    "sparse_algorithm": "Force Native for allSubMConv3d; fp32_accumTrue; matmul/cudnn/spconvTF32off; originalFlashAttention unchanged"
+  },
+  "provenance": {
+    "commit": "b8cd95f2283d8bdc067211c2a44cd0c311c27841",
+    "source_revision": "5d0e3473517051f9d67f7b3326ef3268fe53c030",
+    "hf_model": "JiHyuk-Byun/3D-PAQA-evaluator",
+    "hf_revision": "ca2df252ff6e9d67d99c4b72fd6185dae8df8da4",
+    "command": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/venv/bin/python scripts/probe_3d_paqa_native.py --config experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/config.json",
+    "source_sha256": {
+      "scripts/probe_3d_paqa_native.py": "e3b2f45c64975b59a999e2f25b666ff51c92836584d562e80932b8c123b74e56",
+      "scripts/probe_3d_paqa_runtime.py": "197244338e9ad9cafb6eedb0979c1f5fb4947a4e197fb2a772edf986fae91ee2",
+      "scripts/audit_paqa_crossprocess.py": "3361e7dd147177eec3c91ca7e391cda36728596c6364cfc605a8b2fb77d7417b",
+      "src/paqa_features.py": "51454ec62d36462c2f0fbfc7730a68a07a10a7fe2f7c2efec2c586ac16b50552"
+    },
+    "configuration": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/config.json",
+    "dependencies": "Isolated Python3.10/Torch2.1.0cu118/FlashAttention2.5.8/spconv-cu1182.3.8; exact installed versions recorded after setup.",
+    "compute": "RTX4070TiSUPER16GiB; other GPU users present, do not interrupt.",
+    "storage_exception": "Runtime, downloaded source and156MB checkpoint on persistent C drive because ext4 has3GiB free; no root symlinks."
+  },
+  "artifacts": {
+    "runner": "scripts/probe_3d_paqa_native.py",
+    "config": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/config.json",
+    "command": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/command.txt",
+    "results": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/results.json",
+    "failure": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/failure.json",
+    "native_b_json": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/native_b.json",
+    "native_a_log": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/native_a.log",
+    "train_log": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/train.log",
+    "native_b_log": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/native_b.log",
+    "native_a_json": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/native_a.json",
+    "DIAGNOSIS_md": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/DIAGNOSIS.md"
+  },
+  "planned_artifacts": {
+    "predictions": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/smoke_outputs.npz"
+  },
+  "observations": [
+    "Inputs are exact across four original processes; numerical source operator not yet proven. This new recipe tests the sparse algorithm hypothesis; no tolerance relaxation or labels.",
+    "Native/fp32/TF32off did not eliminate cross-process drift; input exact, embeddingmax.001000166,scoresmax.000190377. This does not identify the responsible operator."
+  ]
+}

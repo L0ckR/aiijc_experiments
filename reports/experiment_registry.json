@@ -1677,9 +1677,187 @@
         "status": "candidate_selected_not_evaluated",
         "reason": "Public, task-specific 3D quality weights verified; runtime and challenge performance unmeasured."
       }
+    },
+    {
+      "id": "20260907_3d_paqa_runtime_resource_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_3d_paqa_runtime_resource_r01/experiment.json",
+      "registered_at": "2026-09-07T19:30:48.944227+00:00"
+    },
+    {
+      "id": "20260907_3d_paqa_screen_features_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "failed",
+      "report": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r01/experiment.json",
+      "registered_at": "2026-09-07T19:30:48.944227+00:00"
+    },
+    {
+      "id": "20260907_dino_twelve_view_resource_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_dino_twelve_view_resource_r01/experiment.json",
+      "registered_at": "2026-09-07T19:43:08.056330+00:00"
+    },
+    {
+      "id": "20260907_3d_paqa_crossprocess_audit_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/experiment.json",
+      "registered_at": "2026-09-07T19:47:59.601287+00:00"
+    },
+    {
+      "id": "20260907_dino_twelve_view_render_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_dino_twelve_view_render_r01/experiment.json",
+      "registered_at": "2026-09-07T19:47:59.601287+00:00"
+    },
+    {
+      "id": "20260907_3d_paqa_features_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/experiment.json",
+      "registered_at": "2026-09-07T19:52:21.983463+00:00",
+      "decision": "Retain fixed PAQA518 LR quality-only branch for fold0 confirmation; both screen deltas and quality AP positive, both conditional CIs cross zero. No production promotion."
+    },
+    {
+      "id": "20260907_dino_twelve_view_features_resource_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_dino_twelve_view_features_resource_r01/experiment.json",
+      "registered_at": "2026-09-07T19:52:21.983463+00:00"
+    },
+    {
+      "id": "20260907_dino_twelve_view_screen_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/experiment.json",
+      "registered_at": "2026-09-07T19:52:21.983463+00:00",
+      "decision": "Matched twelve-minus-six score changes sign across seeds; no stable aggregate gain. Preserve artifacts."
+    },
+    {
+      "id": "20260907_dino_twelve_view_features_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_dino_twelve_view_features_r01/experiment.json",
+      "registered_at": "2026-09-07T19:56:21.791671+00:00"
+    },
+    {
+      "id": "20260907_3d_paqa_native_resource_r02",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "failed",
+      "report": "experiments/geometry/reports/20260907_3d_paqa_native_resource_r02/experiment.json",
+      "registered_at": "2026-09-07T19:58:36.591497+00:00"
+    },
+    {
+      "id": "20260907_3d_paqa_screen_features_r03",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/experiment.json",
+      "registered_at": "2026-09-07T20:07:39.568920+00:00"
+    },
+    {
+      "id": "20260907_surface_boundary_resource_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_surface_boundary_resource_r01/experiment.json",
+      "registered_at": "2026-09-07T20:07:39.568920+00:00"
+    },
+    {
+      "id": "20260907_surface_boundary_fast_resource_r02",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_surface_boundary_fast_resource_r02/experiment.json",
+      "registered_at": "2026-09-07T20:15:14.889163+00:00"
+    },
+    {
+      "id": "20260907_dino_twelve_view_experts_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/experiment.json",
+      "registered_at": "2026-09-07T20:19:24.685116+00:00",
+      "decision": "Posthoc abstract/noisy expert blends do not confirm stable gain; 5 of 6 deltas negative. No promotion."
+    },
+    {
+      "id": "20260907_surface_boundary_features_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_surface_boundary_features_r01/experiment.json",
+      "registered_at": "2026-09-07T20:19:24.685116+00:00"
+    },
+    {
+      "id": "20260907_surface_boundary_head_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_surface_boundary_head_r01/experiment.json",
+      "registered_at": "2026-09-07T20:30:29.489070+00:00",
+      "decision": "Retain weak directional feature signal: both score and quality AP changes positive, both conditional CIs cross zero; seed43 near zero. No promotion."
+    },
+    {
+      "id": "20260907_paqa_quality_replay_gate_r01",
+      "family": "ensembles",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/experiment.json",
+      "registered_at": "2026-09-07T20:37:09.819717+00:00",
+      "decision": "PASS: raw known-screen probabilities exact; standalone and both quality blends calibration/binary exact. Persisted frozen head for subsequent inference; no new validation score."
+    },
+    {
+      "id": "20260907_paqa_fold0_features_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_paqa_fold0_features_r01/experiment.json",
+      "registered_at": "2026-09-07T20:41:53.858638+00:00",
+      "decision": "Complete label-blind fold0 cache; known16 passed preregistered approximate numerical gate. No challenge score in this run."
+    },
+    {
+      "id": "20260907_paqa_quality_fold0_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/experiment.json",
+      "registered_at": "2026-09-07T20:49:44.594521+00:00",
+      "decision": "Retain a small positive fixed-quality recipe as development evidence: fold0 score +.047552/+.094478, both conditional CIs cross zero and raw quality AP worsens. No production or LB promotion."
     }
   ],
-  "updated_at": "2026-09-07T18:53:26.282984+00:00",
+  "updated_at": "2026-09-07T20:52:12.381668+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -11396,6 +11574,616 @@
         ]
       ],
       "limitation": "Availability and input audit only, no challenge score."
+    },
+    {
+      "id": "20260907_3d_paqa_runtime_resource_r01",
+      "source": "experiments/geometry/reports/20260907_3d_paqa_runtime_resource_r01/results.json",
+      "protocol": {
+        "data": "AIC_data train NPZ vertices/faces; no labels read by inference",
+        "target": "Label-blind pretrained representation resource gate",
+        "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+        "fold": null,
+        "seed": 123456,
+        "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255→1 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
+        "calibration": null,
+        "metric": "No challenge score in feature/resource run; downstream 10*F1quality+10*supportweightedF1defects.",
+        "limitation": "Pretrained Objaverse pseudo-quality targets; source object overlap unknown. No texture/material available in input meshes. Fixed screen is development data used previously."
+      },
+      "metrics": [
+        [
+          "rows",
+          16
+        ],
+        [
+          "seconds",
+          17.757375160988886
+        ],
+        [
+          "peak_bytes",
+          257020928
+        ]
+      ]
+    },
+    {
+      "id": "20260907_dino_twelve_view_resource_r01",
+      "source": "data/dino_twelve_view_render_resource_r01/complete.json",
+      "protocol": {
+        "data": "AIC_data vertices/faces, first16 train IDs of fixedscreen, no labels",
+        "target": "Camera/render resource gate only",
+        "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+        "fold": null,
+        "seed": null,
+        "preprocessing": "Flat face normals encodedRGB then NormalShading fixed light(.4,.6,.7), ambient.2,diffuse.7,white background; individual empty views preserved. slots0:6 canonical axis bases; slots6:12 fixed diagonal directions; one sphere fit and raster settings shared by all12",
+        "calibration": null,
+        "metric": "No challenge score; downstream10F1quality+10supportweightedF1defects",
+        "renderer": "C++ zbuffer matches Pythonreference masks exactly and normalsatol2e-7 on deterministic fixtures; one sphere fit prevents diagonal clipping; no mesh repair."
+      },
+      "metrics": [
+        [
+          "seconds",
+          7.663951774011366
+        ]
+      ]
+    },
+    {
+      "id": "20260907_dino_twelve_view_features_resource_r01",
+      "source": "data/dinov2_lreg336_twelve_native_resource_r01/complete.json",
+      "protocol": {
+        "data": "First16train meshes,192renders",
+        "target": "12×2048feature resource",
+        "split": null,
+        "fold": null,
+        "seed": null,
+        "preprocessing": "Fixedflat-shaded336pixelrenders; offlinepinnedDINO-LReg4, CLS+meanpatch descriptor",
+        "calibration": null,
+        "metric": "No challenge score; finite/memory/time only"
+      },
+      "metrics": [
+        [
+          "elapsed_seconds",
+          2.4438073799829
+        ],
+        [
+          "peak_cuda_bytes",
+          1469173760
+        ]
+      ]
+    },
+    {
+      "id": "20260907_dino_twelve_view_render_r01",
+      "source": "data/dino_twelve_view_render_screen_r01/complete.json",
+      "protocol": {
+        "data": "AIC_data fixedscreen3074 (1553train,500cal,1021screen)",
+        "target": "Resource, no labels or challenge score",
+        "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "seed": 42,
+        "fold": null,
+        "preprocessing": "Pinned source+config",
+        "calibration": null,
+        "metric": "No competition score; downstream10F1quality+10supportweightedF1defects"
+      },
+      "metrics": [
+        [
+          "seconds",
+          310.2199676830205
+        ]
+      ]
+    },
+    {
+      "id": "20260907_3d_paqa_crossprocess_audit_r01",
+      "source": "experiments/geometry/reports/20260907_3d_paqa_crossprocess_audit_r01/results.json",
+      "protocol": {
+        "data": "AIC_data fixedscreen3074 (1553train,500cal,1021screen)",
+        "target": "Resource, no labels or challenge score",
+        "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "seed": 123456,
+        "fold": null,
+        "preprocessing": "Pinned source+config",
+        "calibration": null,
+        "metric": "No competition score; downstream10F1quality+10supportweightedF1defects"
+      },
+      "metrics": []
+    },
+    {
+      "id": "20260907_dino_twelve_view_features_r01",
+      "source": "data/dinov2_lreg336_twelve_native_screen_r01/complete.json",
+      "protocol": {
+        "data": "3074fixedscreen meshes,36888renders",
+        "target": "3074×12×2048frozenDINO-Lfeatures",
+        "split": null,
+        "fold": null,
+        "seed": null,
+        "preprocessing": "Fixedflat-shaded336pixelrenders; offlinepinnedDINO-LReg4, CLS+meanpatch descriptor",
+        "calibration": null,
+        "metric": "No challenge score; finite/memory/time only"
+      },
+      "metrics": [
+        [
+          "elapsed_seconds",
+          376.53165588498814
+        ],
+        [
+          "peak_cuda_bytes",
+          1469173760
+        ],
+        [
+          "done",
+          3074
+        ]
+      ]
+    },
+    {
+      "id": "20260907_surface_boundary_resource_r01",
+      "source": "experiments/geometry/reports/20260907_surface_boundary_resource_r01/complete.json",
+      "protocol": {
+        "data": "First16fixedtrain meshes, no labels",
+        "target": "40surface diagnostics resource",
+        "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "fold": null,
+        "seed": null,
+        "preprocessing": "20raw+20exact-coordinate-welded; no mesh modification in model input; proxy diameter uses bboxspan above512loopvertices",
+        "calibration": null,
+        "metric": "No challenge score; runtime/finite/schema only",
+        "limitation": "Surface diagnostics are not CFD volume-cell metrics; subset of40columns repeats existing controls; only new loop/edge-structure families hypothesized to add signal."
+      },
+      "metrics": [
+        [
+          "rows",
+          16
+        ],
+        [
+          "columns",
+          40
+        ],
+        [
+          "seconds",
+          19.78346678201342
+        ]
+      ]
+    },
+    {
+      "id": "20260907_surface_boundary_fast_resource_r02",
+      "source": "experiments/geometry/reports/20260907_surface_boundary_fast_resource_r02/complete.json",
+      "protocol": {
+        "data": "3074fixedscreen training/calibration/screen meshes, no labels",
+        "target": "3074×40 surface diagnostics",
+        "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "fold": null,
+        "seed": null,
+        "preprocessing": "20raw+20exact-coordinate-welded; no mesh modification in model input; proxy diameter uses bboxspan above512loopvertices",
+        "calibration": null,
+        "metric": "No challenge score; runtime/finite/schema only",
+        "limitation": "Surface diagnostics are not CFD volume-cell metrics; subset of40columns repeats existing controls; only new loop/edge-structure families hypothesized to add signal."
+      },
+      "metrics": [
+        [
+          "rows",
+          16
+        ],
+        [
+          "columns",
+          40
+        ],
+        [
+          "seconds",
+          5.7131608100025915
+        ]
+      ]
+    },
+    {
+      "id": "20260907_3d_paqa_screen_features_r03",
+      "source": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/results.json",
+      "protocol": {
+        "data": "AIC_data train NPZ vertices/faces; no labels read by inference",
+        "target": "Six quality scores and pooled512 embedding",
+        "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+        "fold": null,
+        "seed": 123456,
+        "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255→1 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
+        "calibration": null,
+        "metric": "No challenge score in feature/resource run; downstream 10*F1quality+10*supportweightedF1defects.",
+        "limitation": "Pretrained Objaverse pseudo-quality targets; source object overlap unknown. No texture/material available in input meshes. Fixed screen is development data used previously.",
+        "numerical_gate": "Known16embedding absolute<=.003,scores<=.001; within-process<=1e-5. Cross-process tolerances chosen from prior label-free diagnostics, not evidence of bitwise reproducibility."
+      },
+      "metrics": [
+        [
+          "rows",
+          3074
+        ],
+        [
+          "seconds",
+          598.8316223850125
+        ],
+        [
+          "peak_bytes",
+          449763840
+        ]
+      ]
+    },
+    {
+      "id": "20260907_surface_boundary_features_r01",
+      "source": "experiments/geometry/reports/20260907_surface_boundary_features_r01/complete.json",
+      "protocol": {
+        "data": "3074fixedscreen training/calibration/screen meshes, no labels",
+        "target": "3074×40 surface diagnostics",
+        "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "fold": null,
+        "seed": null,
+        "preprocessing": "20raw+20exact-coordinate-welded; no mesh modification in model input; proxy diameter uses bboxspan above512loopvertices",
+        "calibration": null,
+        "metric": "No challenge score; runtime/finite/schema only",
+        "limitation": "Surface diagnostics are not CFD volume-cell metrics; subset of40columns repeats existing controls; only new loop/edge-structure families hypothesized to add signal."
+      },
+      "metrics": [
+        [
+          "rows",
+          3074
+        ],
+        [
+          "columns",
+          40
+        ],
+        [
+          "seconds",
+          466.451403839048
+        ],
+        [
+          "largest_child_maxrss_kib",
+          6275372
+        ]
+      ]
+    },
+    {
+      "id": "20260907_3d_paqa_features_r01",
+      "source": "experiments/ensembles/reports/20260907_3d_paqa_features_r01/results.json",
+      "protocol": {
+        "data": "AIC train fixed development split",
+        "target": "11quality/defects",
+        "split": "1553train /500calibration /1021screen; all views grouped by item_id",
+        "split_source": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "fold": null,
+        "seed": [
+          42,
+          43
+        ],
+        "preprocessing": "Pinned label-blind frozen features; train-only heads, fixed preprocessing",
+        "calibration": "Only500calibration, no screen-selected weights",
+        "metric": "10*F1quality +10*support-weightedF1defects",
+        "limitations": "The screen has prior development reuse; no LB extrapolation.",
+        "feature_source": "Fixed r03 cache SHA f953...0231; approximate cross-process reproducibility explicitly disclosed in source card."
+      },
+      "metrics": [
+        [
+          "records[0].metrics.score",
+          8.751781095787686
+        ],
+        [
+          "records[1].metrics.score",
+          10.102831420291466
+        ],
+        [
+          "records[2].metrics.score",
+          8.357838836951423
+        ],
+        [
+          "records[3].metrics.score",
+          13.625639349275325
+        ],
+        [
+          "records[4].metrics.score",
+          13.649050720512783
+        ],
+        [
+          "records[5].metrics.score",
+          13.610068387451129
+        ],
+        [
+          "records[6].metrics.score",
+          13.649050720512783
+        ],
+        [
+          "records[7].metrics.score",
+          13.588820367008784
+        ],
+        [
+          "records[8].metrics.score",
+          13.632442070363759
+        ],
+        [
+          "records[9].metrics.score",
+          13.617447941110786
+        ],
+        [
+          "records[10].metrics.score",
+          13.546129700983231
+        ],
+        [
+          "records[11].metrics.score",
+          13.549189676503428
+        ],
+        [
+          "records[12].metrics.score",
+          13.476854528533293
+        ],
+        [
+          "records[13].metrics.score",
+          13.687830105841531
+        ],
+        [
+          "records[14].metrics.score",
+          13.656680907066669
+        ],
+        [
+          "records[15].metrics.score",
+          13.418083074349534
+        ],
+        [
+          "records[16].metrics.score",
+          13.561234942846365
+        ]
+      ]
+    },
+    {
+      "id": "20260907_dino_twelve_view_screen_r01",
+      "source": "experiments/image_backbones/reports/20260907_dino_twelve_view_screen_r01/results.json",
+      "protocol": {
+        "data": "AIC train fixed development split",
+        "target": "11quality/defects",
+        "split": "1553train /500calibration /1021screen; all views grouped by item_id",
+        "split_source": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "fold": null,
+        "seed": [
+          42,
+          43
+        ],
+        "preprocessing": "Pinned label-blind frozen features; train-only heads, fixed preprocessing",
+        "calibration": "Only500calibration, no screen-selected weights",
+        "metric": "10*F1quality +10*support-weightedF1defects",
+        "limitations": "The screen has prior development reuse; no LB extrapolation."
+      },
+      "metrics": [
+        [
+          "records[0].metrics.score",
+          13.057797457993896
+        ],
+        [
+          "records[1].metrics.score",
+          12.721112102108542
+        ],
+        [
+          "records[2].metrics.score",
+          13.104904156089855
+        ],
+        [
+          "records[3].metrics.score",
+          13.285664890373848
+        ]
+      ]
+    },
+    {
+      "id": "20260907_dino_twelve_view_experts_r01",
+      "source": "experiments/ensembles/reports/20260907_dino_twelve_view_experts_r01/results.json",
+      "protocol": {
+        "data": "AIC fixedscreen",
+        "target": "abstract only, noisy only, orboth; quality/all otherdefects exactSig",
+        "split": "1553headtrain/500cal/1021screen",
+        "split_source": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "fold": null,
+        "seed": [
+          42,
+          43
+        ],
+        "preprocessing": "Fixed .9Sig+.1DINO12 forpredeclared2defects only; item/labelalignmenthashpinned",
+        "calibration": "500calibration only via separate block calibration",
+        "metric": "10F1quality+10supportweightedF1defects",
+        "limitation": "Label choices posthoc after same-screen6vs12 results. Development test, no independent gain or promotion claim."
+      },
+      "metrics": [
+        [
+          "records[0].metrics.score",
+          13.625639349275325
+        ],
+        [
+          "records[1].metrics.score",
+          13.620220511462122
+        ],
+        [
+          "records[2].metrics.score",
+          13.619124744679478
+        ],
+        [
+          "records[3].metrics.score",
+          13.613705906866276
+        ],
+        [
+          "records[4].metrics.score",
+          13.546129700983231
+        ],
+        [
+          "records[5].metrics.score",
+          13.556910379858081
+        ],
+        [
+          "records[6].metrics.score",
+          13.531323184158182
+        ],
+        [
+          "records[7].metrics.score",
+          13.542103863033027
+        ]
+      ]
+    },
+    {
+      "id": "20260907_surface_boundary_head_r01",
+      "source": "experiments/geometry/reports/20260907_surface_boundary_head_r01/results.json",
+      "protocol": {
+        "data": "AIC fixedscreen3074",
+        "target": "11labels",
+        "split": "1553train/500cal/1021screen",
+        "split_source": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "fold": null,
+        "seed": [
+          42,
+          43
+        ],
+        "preprocessing": "FrozenSigLIP6×2304 identicalimages; prestandardizedg766 as-is;40surface train-only float64mean/std clipped10; zero40 versusreal40 within identical806dimgeometry heads.",
+        "calibration": "Choose8epochcheckpoint andcalibration using500cal only; screenfinal, no grid",
+        "metric": "10F1quality+10supportweightedF1defects",
+        "matched_control": "Within-run zero40 variant, same initial weights/dropoutseed/order/hyperparams,806dimarchitecture. Original SigLIP is context, not the matched control.",
+        "limitation": "Screen reuseddevelopment; no LB extrapolation.40columns include old controls plusnewstructuralfeatures."
+      },
+      "metrics": [
+        [
+          "records[0].metrics.score",
+          13.370027369797432
+        ],
+        [
+          "records[1].metrics.score",
+          13.478019767788808
+        ],
+        [
+          "records[2].metrics.score",
+          13.526447461514408
+        ],
+        [
+          "records[3].metrics.score",
+          13.533825370657224
+        ]
+      ]
+    },
+    {
+      "id": "20260907_paqa_quality_replay_gate_r01",
+      "source": "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/replay.json",
+      "protocol": {
+        "train": 1553,
+        "calibration": 500,
+        "known_screen_reference": 1021,
+        "seed": 42,
+        "features": "original r03 embedding512 plus scores6",
+        "fit": "StandardScaler train only; 11 LR C=.1 balanced liblinear maxiter1000 random_state42",
+        "gate": "rawscreen maxabs<=1e-6; standalone and both Sigqualityblend calibration and binary exact",
+        "new_held_labels": false,
+        "no_accuracy_selection": true
+      },
+      "metrics": [
+        [
+          "rows",
+          3074
+        ],
+        [
+          "raw_reference_rows",
+          1021
+        ],
+        [
+          "raw_max_abs",
+          0.0
+        ],
+        [
+          "seconds",
+          1.776224119006656
+        ]
+      ]
+    },
+    {
+      "id": "20260907_paqa_fold0_features_r01",
+      "source": "experiments/geometry/reports/20260907_paqa_fold0_features_r01/complete.json",
+      "protocol": {
+        "rows": 3003,
+        "labels_read": false,
+        "known16_gate": "original r03 references: embedding .003, scores .001, withinprocess1e-5, all absolute rtol0",
+        "cpu_workers": 4,
+        "GPU_workers": 1,
+        "preprocessing": "unchanged deterministic per-ID helper, original backend",
+        "no_training": true,
+        "split": "original fold0 outside fixed3074; known16 resource replay only",
+        "fold": 0,
+        "seed": 123456,
+        "calibration": null,
+        "challenge_score_measured": false
+      },
+      "metrics": [
+        [
+          "rows",
+          3003
+        ],
+        [
+          "seconds",
+          245.9772595280083
+        ],
+        [
+          "peak_bytes",
+          367301632
+        ]
+      ]
+    },
+    {
+      "id": "20260907_paqa_quality_fold0_r01",
+      "source": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/results.json",
+      "protocol": {
+        "evaluation_rows": "original fold0, 3003 reused development rows",
+        "head": "frozen PAQA 518-feature per-label logistic heads from 20260907_paqa_quality_replay_gate_r01",
+        "candidate": "quality source is 0.9*SigLIP+0.1*PAQA for all 11 columns; defect source is exact SigLIP",
+        "calibration": "reuse the frozen seed-specific quality-only block calibration selected on the original 500 calibration rows; no fold0 refit or tuning",
+        "seeds": [
+          42,
+          43
+        ],
+        "metric": "10*F1(quality)+10*support-weighted F1(defects)",
+        "bootstrap": "1000 paired conditional resamples on fold0, no refit",
+        "pre_label_gates": [
+          "PAQA probabilities reproduce the known 3074 cache within 1e-6",
+          "PAQA quality-only screen binaries reproduce the initial screen artifact exactly",
+          "full SigLIP cache maps all known 3074 unique IDs and probabilities agree with selected artifacts within 1e-7",
+          "full-cache screen binaries and original selected-head calibration replay exactly"
+        ],
+        "fold0_alignment": "map unique feature item_id values into the unique 8964-row SigLIP cache; require exact equality to the cache's fold==0 ID set before labels are read",
+        "hyperparameter_search": false
+      },
+      "metrics": [
+        [
+          "records[0].baseline_metrics.score",
+          13.30553982621799
+        ],
+        [
+          "records[0].candidate_metrics.score",
+          13.353091817354779
+        ],
+        [
+          "records[0].delta",
+          0.047551991136788985
+        ],
+        [
+          "records[0].quality_ap_baseline",
+          0.7082405404154014
+        ],
+        [
+          "records[0].quality_ap_candidate",
+          0.6978145214316285
+        ],
+        [
+          "records[1].baseline_metrics.score",
+          13.320462134704298
+        ],
+        [
+          "records[1].candidate_metrics.score",
+          13.414940373489191
+        ],
+        [
+          "records[1].delta",
+          0.09447823878489281
+        ],
+        [
+          "records[1].quality_ap_baseline",
+          0.7130653253235777
+        ],
+        [
+          "records[1].quality_ap_candidate",
+          0.7015965299810297
+        ]
+      ]
     }
   ],
   "model_directories": [
@@ -11778,7 +12566,7 @@
   ],
   "coverage": {
     "scope": "reports/*/results.json excluding packages, reports/*comparison.json, root models* directories, plus curated current and ensemble records",
-    "result_records": 342,
+    "result_records": 359,
     "model_directories": 49,
     "limitations": "Logs-only runs and nested custom schemas remain referenced through artifact inventory; no claim that each artifact is an experiment."
   },
