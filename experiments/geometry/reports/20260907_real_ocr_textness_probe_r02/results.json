@@ -1,0 +1,42 @@
+{
+  "status": "completed_real_ocr_probe",
+  "selected": {
+    "abstract": 96,
+    "nonabstract": 96
+  },
+  "completed": 192,
+  "failures": 0,
+  "best": {
+    "feature": "character_count",
+    "oriented_auc": 0.7253689236111112,
+    "direction": 1,
+    "oriented_ap": 0.7061550595069612
+  },
+  "all_features": [
+    {
+      "feature": "word_count",
+      "oriented_auc": 0.6319986979166666,
+      "direction": 1,
+      "oriented_ap": 0.6107782944705006
+    },
+    {
+      "feature": "character_count",
+      "oriented_auc": 0.7253689236111112,
+      "direction": 1,
+      "oriented_ap": 0.7061550595069612
+    },
+    {
+      "feature": "mean_confidence",
+      "oriented_auc": 0.629123263888889,
+      "direction": 1,
+      "oriented_ap": 0.6795076959032735
+    },
+    {
+      "feature": "word_area",
+      "oriented_auc": 0.6908637152777778,
+      "direction": -1,
+      "oriented_ap": 0.6365488710483131
+    }
+  ],
+  "limitations": "Small label-stratified descriptive OCR gate; no trained head, F1, challenge score, or semantic-prompt claim."
+}

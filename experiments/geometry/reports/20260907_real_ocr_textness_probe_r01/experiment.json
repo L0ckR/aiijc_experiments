@@ -1,0 +1,16 @@
+{
+  "id": "20260907_real_ocr_textness_probe_r01",
+  "family": "geometry",
+  "kind": "diagnostic",
+  "hypothesis": "Real English OCR text detections in renders provide an abstract/textness signal beyond morphology proxies.",
+  "baseline_id": "20260907_textness_morphology_screen_r01",
+  "created_at": "2026-09-07T07:57:10Z",
+  "updated_at": "2026-09-07T08:01:05Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Real OCR has a useful small-sample abstract signal (best AUC 0.736111/AP 0.722463); require predefined doubled replication before a model screen.",
+  "protocol": {"data": "96 original renders outside fold0", "target": "48 abstract versus 48 nonabstract deterministic rows", "method": "Tesseract 5 English sparse-text TSV, psm11", "metric": "univariate oriented ROC AUC and AP only"},
+  "provenance": {"command": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r01/command.txt", "config": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r01/config.json", "device": "CPU", "dependency_prefix": "/tmp/ai_challenge_ocr_prefix"},
+  "artifacts": {"results": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r01/results.json", "per_render": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r01/per_render.csv", "report": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r01/README.md"},
+  "observations": ["Tesseract binary version 5.3.4 starts from a local unpacked prefix without system installation."]
+}

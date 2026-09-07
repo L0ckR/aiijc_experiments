@@ -1,0 +1,16 @@
+{
+  "id": "20260907_real_ocr_textness_probe_r02",
+  "family": "geometry",
+  "kind": "diagnostic",
+  "hypothesis": "The r01 real-OCR abstract signal persists after doubling the deterministic sample.",
+  "baseline_id": "20260907_real_ocr_textness_probe_r01",
+  "created_at": "2026-09-07T07:57:10Z",
+  "updated_at": "2026-09-07T08:01:05Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "GO to a split-isolated OCR residual screen: character count retains AUC 0.725369/AP 0.706155 on 96+96 renders, with no extraction failures.",
+  "protocol": {"data": "192 original renders outside fold0", "target": "96 abstract versus 96 nonabstract deterministic rows", "method": "same Tesseract 5 English sparse-text TSV psm11", "metric": "univariate oriented ROC AUC and AP only"},
+  "provenance": {"command": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r02/command.txt", "config": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r02/config.json", "device": "CPU", "dependency_prefix": "/tmp/ai_challenge_ocr_prefix"},
+  "artifacts": {"results": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r02/results.json", "per_render": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r02/per_render.csv", "report": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r02/README.md"},
+  "observations": ["Predefined replication of r01; no model selection or score measurement."]
+}

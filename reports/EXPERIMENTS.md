@@ -886,6 +886,8 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 
 `20260907_exact_cgal_intersection_probe_r01`: **historical/completed**. Exact CGAL smoke прошёл; на raw data completed 11/12, один mesh invalid/duplicate face. Raw pair counts positive24–7460 и negative0–23083 перекрываются, поэтому count не продвигается как одиночный feature. [Карточка](../experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/experiment.json), [результаты](../experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/results.json).
 
+`20260907_real_ocr_textness_probe_r01/r02`: **historical/completed**. Real Tesseract OCR подтверждён на заранее удвоенной выборке: r02 `character_count` AUC **.725369**, AP **.706155** на96+96, 192/192 calls successful. Продвигается только в split-isolated residual, не прямо в blend. [r01](../experiments/geometry/reports/20260907_real_ocr_textness_probe_r01/experiment.json), [r02](../experiments/geometry/reports/20260907_real_ocr_textness_probe_r02/experiment.json).
+
 ## Геометрия относительно семантических соседей — 2026-09-07
 
 `20260907_relative_geometry_features_r01`: completed CPU cache8964x108, fixed36raw columns, reference5961fold1/2, self0, fold0refs0. [Карточка](../experiments/geometry/reports/20260907_relative_geometry_features_r01/experiment.json).
