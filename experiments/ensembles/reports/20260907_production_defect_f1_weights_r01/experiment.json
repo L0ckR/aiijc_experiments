@@ -1,0 +1,144 @@
+{
+  "id": "20260907_production_defect_f1_weights_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T16:52:41.457202+00:00",
+  "hypothesis": "Learn per-defect convex weights and thresholds using fitting-part F1 on a predeclared coarse grid, and evaluate on the held part with production quality fixed.",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "components": [
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv",
+    "siglip_text_defect_holdout_r01/text_p42/43"
+  ],
+  "protocol": {
+    "output": "experiments/ensembles/reports/20260907_production_defect_f1_weights_r01",
+    "labels": "data/AIC_data/train.csv",
+    "folds": "experiments/baseline_and_other/models/models/folds.csv",
+    "production": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+    "expected_production_score": 14.389712622909837,
+    "validation_source_config": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/config.json",
+    "sources": [
+      "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+      "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+      "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+    ],
+    "text_predictions": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz",
+    "seeds": [
+      42,
+      43
+    ],
+    "text_labels": [
+      "OUTPUT:set",
+      "OUTPUT:noisy",
+      "OUTPUT:partial"
+    ],
+    "bootstrap_draws": 500,
+    "bootstrap_seed": 20260907,
+    "optimizer": {
+      "method": "fixedcoarsesimplexgrid",
+      "objective": "jointfitlabelF1usingoptimize_thresholds observedbreakpointsandits.001/.999bounds",
+      "step": 0.1,
+      "three_grid_points": 66,
+      "four_grid_points": 286,
+      "include_exact_baseline": true,
+      "B_includes_A_weights_text0": true,
+      "tie": "F1within1e-12:closestL1baseline(rounded12decimalsfordistanceties),thenlexicographicweights",
+      "refinement": false
+    },
+    "splits": "calibration_splits3MultilabelStratifiedKFold2026",
+    "quality": "savedproductionbinaryexact",
+    "hyperparameter_search": false
+  },
+  "provenance": {
+    "source_sha256": {
+      "scripts/production_defect_f1_weights.py": "5574a1c97e6f0f2ee3fb8246d9e75d5fba4fae445bc93ee369577eb57ecc8aa2",
+      "tests/test_production_f1_weights.py": "567f53a3980c3efd8401bf52cfcb32ada03bf778939fe6c7573b0da1f43aedc9",
+      "experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/config.json": "e7321e30d731a19c49003294e3a99fdebbd83bef91c2ee9faefd756a91e90ca3"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/command.txt",
+    "runner": "scripts/production_defect_f1_weights.py",
+    "log": "experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/train.log",
+    "results": "experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/splits.npz"
+  },
+  "observations": [
+    "Actual production zero replay and quality binaries exact for all arms.",
+    "All predeclared F1-grid arms decrease pooled held score; no candidate promoted.",
+    "48 fit-only weight/threshold records and nine partition metrics saved. Reused fold0 development, not independent confirmation; no refinement, test export or leaderboard action."
+  ],
+  "updated_at": "2026-09-07T17:03:31.030251+00:00",
+  "execution_evidence": {
+    "stage": "fixed_F1_grid_crossfit",
+    "launch_observed_utc": "2026-09-07T16:55:01.382551+00:00",
+    "exit_code": 0,
+    "seconds": 11.105028452991974,
+    "completion_observed_utc": "2026-09-07T16:58:13.895095+00:00",
+    "results_written_utc": "2026-09-07T16:55:12.636852+00:00",
+    "source_config_unchanged": true
+  },
+  "metrics": {
+    "baseline": {
+      "quality_f1": 0.7285291214215203,
+      "artefacts_f1": 0.7104421408694632,
+      "score": 14.389712622909837
+    },
+    "records": [
+      {
+        "arm": "simplex3",
+        "seed": null,
+        "metrics": {
+          "quality_f1": 0.7285291214215203,
+          "artefacts_f1": 0.7041068173634295,
+          "score": 14.326359387849497
+        },
+        "delta": -0.0633532350603403,
+        "quality_exact": true,
+        "paired_bootstrap95": [
+          -0.11837216850925372,
+          -0.01915441759463897
+        ]
+      },
+      {
+        "arm": "simplex4_text",
+        "seed": 42,
+        "metrics": {
+          "quality_f1": 0.7285291214215203,
+          "artefacts_f1": 0.7045003425236012,
+          "score": 14.330294639451214
+        },
+        "delta": -0.059417983458622814,
+        "quality_exact": true,
+        "paired_bootstrap95": [
+          -0.11201434597519064,
+          -0.012258621165357014
+        ]
+      },
+      {
+        "arm": "simplex4_text",
+        "seed": 43,
+        "metrics": {
+          "quality_f1": 0.7285291214215203,
+          "artefacts_f1": 0.7049615357339097,
+          "score": 14.3349065715543
+        },
+        "delta": -0.05480605135553773,
+        "quality_exact": true,
+        "paired_bootstrap95": [
+          -0.105282235952357,
+          -0.013170305560621296
+        ]
+      }
+    ]
+  },
+  "decision": {
+    "status": "not_promoted",
+    "reason": "The complete evaluated recipes have negative score deltas against the exactly replayed production reference; no leaderboard gain is established."
+  }
+}

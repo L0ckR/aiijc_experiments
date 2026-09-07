@@ -1,0 +1,53 @@
+{
+  "output": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "production": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+  "expected_production_score": 14.389712622909837,
+  "validation_source_config": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/config.json",
+  "sources": [
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+  ],
+  "text_predictions": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz",
+  "seeds": [
+    42,
+    43
+  ],
+  "text_labels": [
+    "OUTPUT:set",
+    "OUTPUT:noisy",
+    "OUTPUT:partial"
+  ],
+  "bootstrap_draws": 500,
+  "bootstrap_seed": 20260907,
+  "optimizer": {
+    "method": "SLSQP",
+    "objective": "unweighted Bernoulli logloss on convexrawprobabilitymix",
+    "maxiter": 1000,
+    "ftol": 1e-10,
+    "bounds": [
+      0,
+      1
+    ],
+    "constraint": "sumweights1",
+    "initial3": [
+      0.45,
+      0.45,
+      0.1
+    ],
+    "initial4": [
+      0.45,
+      0.45,
+      0.1,
+      0
+    ],
+    "probability_epsilon": 1e-07,
+    "regularization": 0,
+    "gradient": "Exactclippedobjectivechainrule: active(raw>eps andraw<1-eps); boundaryderivative0 convention"
+  },
+  "splits": "calibration_splits3MultilabelStratifiedKFold2026",
+  "quality": "savedproductionbinaryexact",
+  "hyperparameter_search": false
+}

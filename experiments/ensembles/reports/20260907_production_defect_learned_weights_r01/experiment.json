@@ -1,0 +1,101 @@
+{
+  "id": "20260907_production_defect_learned_weights_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T16:42:46.276643+00:00",
+  "hypothesis": "Convex learned rawprobabilityweights versus actualfixedproduction, then incrementaltext for3fixedlabels",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "components": [
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv",
+    "20260907_siglip_aligned_text_prior_screen_r01"
+  ],
+  "protocol": {
+    "output": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01",
+    "labels": "data/AIC_data/train.csv",
+    "folds": "experiments/baseline_and_other/models/models/folds.csv",
+    "production": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+    "expected_production_score": 14.389712622909837,
+    "validation_source_config": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/config.json",
+    "sources": [
+      "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+      "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+      "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+    ],
+    "text_predictions": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz",
+    "seeds": [
+      42,
+      43
+    ],
+    "text_labels": [
+      "OUTPUT:set",
+      "OUTPUT:noisy",
+      "OUTPUT:partial"
+    ],
+    "bootstrap_draws": 500,
+    "bootstrap_seed": 20260907,
+    "optimizer": {
+      "method": "SLSQP",
+      "objective": "unweighted Bernoulli logloss on convexrawprobabilitymix",
+      "maxiter": 1000,
+      "ftol": 1e-10,
+      "bounds": [
+        0,
+        1
+      ],
+      "constraint": "sumweights1",
+      "initial3": [
+        0.45,
+        0.45,
+        0.1
+      ],
+      "initial4": [
+        0.45,
+        0.45,
+        0.1,
+        0
+      ],
+      "probability_epsilon": 1e-07,
+      "regularization": 0,
+      "gradient": "Exactclippedobjectivechainrule: active(raw>eps andraw<1-eps); boundaryderivative0 convention"
+    },
+    "splits": "calibration_splits3MultilabelStratifiedKFold2026",
+    "quality": "savedproductionbinaryexact",
+    "hyperparameter_search": false
+  },
+  "provenance": {
+    "source_sha256": {
+      "scripts/production_defect_learned_weights.py": "a329b6596e5f4759aaf84ec90cb0fe01c940b48ebd4e011942d3176828a37347",
+      "tests/test_production_simplex_weights.py": "7fa7718a27d557954cbd8bc3d20815dbc2250193596cc28648234c063edd31f1",
+      "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01/config.json": "03014983a95b76114df086ef71ea78f85ac81cb6e06002dc0466b4e48ee298c2"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01/command.txt",
+    "runner": "scripts/production_defect_learned_weights.py",
+    "log": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01/train.log",
+    "results": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01/splits.npz",
+    "readme": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01/README.md"
+  },
+  "observations": [
+    "Productionzero replayexact;qualityexactallarms.",
+    "Simplex3Δ−.0343274;text42Δ−.0314273;text43Δ−.0485998. No positive improvement.",
+    "All48convexfitsconverged;weights/thresholds/fitheldIDs saved; no tuning after results."
+  ],
+  "updated_at": "2026-09-07T17:03:31.030251+00:00",
+  "execution_evidence": {
+    "unified_session": 11325,
+    "stage": "fixed_crossfit_simplex",
+    "launch_observed_utc": "2026-09-07T16:48:07.351952+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 9.946803936967626,
+    "completion_observed_utc": "2026-09-07T16:49:40.254136+00:00"
+  },
+  "decision": "Do not promote: all learnedweightarms belowactualproduction,conditionalCIs includezero."
+}

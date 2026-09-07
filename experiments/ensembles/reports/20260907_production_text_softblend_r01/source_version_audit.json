@@ -1,0 +1,185 @@
+{
+  "status": "pass_no_proven_stale_source_error",
+  "production_recipe": {
+    "defects_weights": [
+      0.45,
+      0.45,
+      0.1
+    ],
+    "quality_source": "unchanged binary decisions from the .5 SigLIP + .5 DINO reference",
+    "meaning": "These are ensemble coefficients over raw probabilities. They do not identify checkpoint age or training recipe."
+  },
+  "source_contracts": [
+    {
+      "family": "siglip",
+      "validation_path": "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+      "test_path": "outputs/full_refit/siglip/result/probabilities.csv",
+      "manifest_path": "outputs/full_refit/siglip/result/complete.json",
+      "validation_rows": 3003,
+      "validation_unique_ids": true,
+      "validation_ids_exact_fold0": true,
+      "test_rows": 669,
+      "test_unique_ids": true,
+      "probability_columns_exact_target_order": true,
+      "finite_unit_interval": true,
+      "full_refit": true,
+      "training_rows": 8964,
+      "sha256": {
+        "validation": "5f41e72ef0a1f4f7048e61f3a75eb8319f4e7610503c46f6139b973754e4a249",
+        "test": "3b9d2b757334e141c7ca25dd290c1de9242fdd2378ce06dd2bea8a7ecf05e709",
+        "manifest": "8b81f02d436993370003c9b140cc863b8f29dae795a8c1ec25885f266c4478b5"
+      }
+    },
+    {
+      "family": "dino",
+      "validation_path": "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+      "test_path": "outputs/full_refit/dino/result/probabilities.csv",
+      "manifest_path": "outputs/full_refit/dino/result/complete.json",
+      "validation_rows": 3003,
+      "validation_unique_ids": true,
+      "validation_ids_exact_fold0": true,
+      "test_rows": 669,
+      "test_unique_ids": true,
+      "probability_columns_exact_target_order": true,
+      "finite_unit_interval": true,
+      "full_refit": true,
+      "training_rows": 8964,
+      "sha256": {
+        "validation": "7d9bb4dba119922fbed7142fb90c499cf61b564fa4c6c2d408c10c6c5334bc44",
+        "test": "77768214869e77bd4428721c548a980c1a57fd507e57d69da9f110a58df61cb9",
+        "manifest": "d1248b8f0104acc701cacbe9ca64a40923345a0ffffb6eff7267ba4583ea9e2c"
+      }
+    },
+    {
+      "family": "stat",
+      "validation_path": "experiments/tabular/models/models_stat_v1/oof_geometry.csv",
+      "test_path": "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv",
+      "manifest_path": "experiments/tabular/models/models_stat_v1/full_train/manifest.json",
+      "validation_rows": 8964,
+      "validation_unique_ids": true,
+      "validation_ids_exact_fold0": false,
+      "test_rows": 669,
+      "test_unique_ids": true,
+      "probability_columns_exact_target_order": true,
+      "finite_unit_interval": true,
+      "full_refit": true,
+      "training_rows": 8964,
+      "sha256": {
+        "validation": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+        "test": "0fff0d7bfc5d7b11396cd4dc0df21c8a0f6dd749fe00aee6e12b7d4cd2932250",
+        "manifest": "864180b173720bc8077a7fdd361c193efc85b387dfa05c1d78089f7f399291f8"
+      },
+      "validation_contains_fold0_ids": true,
+      "validation_ids_exact_fold0_note": "False only because this OOF file contains all 8964 IDs; exporter selects the exact 3003 fold0 subset."
+    }
+  ],
+  "common_test_id_set_669": true,
+  "label_semantics": {
+    "source_order": [
+      "OUTPUT:abstract",
+      "OUTPUT:artifacts",
+      "OUTPUT:intersection",
+      "OUTPUT:lowpoly",
+      "OUTPUT:noisy",
+      "OUTPUT:open",
+      "OUTPUT:partial",
+      "OUTPUT:scale",
+      "OUTPUT:set",
+      "OUTPUT:simple",
+      "OUTPUT:quality"
+    ],
+    "quality_positive": "good (binary 1)",
+    "defects": "first ten TARGET_COLUMNS; binary 1 means defect present"
+  },
+  "version_findings": {
+    "siglip": "Production validation is old fold0 SigLIP BCE fine-tune OOF. Production test is its full-data refit family with SigLIP normalization .5/.5 and fine_epochs=1. The selected-epoch audit shows fold0 selected epoch1 matches this full refit; later fold1/2 selected epoch2 models are different and are not silently used here.",
+    "dino": "Production validation is old fold0 DINOv2-B336 fine-tune OOF. Production test is the matching full-data refit family with fine_epochs=3. Selected-epoch audit shows DINO fine epoch3 matches folds0/1/2. Later \u201cnew DINO\u201d fold1/2 models are separate 2/3-data checkpoints and are not the production test source.",
+    "stat": "OOF and test are both models_stat_v1 with final_iterations=800; test manifest records a full refit on 8964 rows. Feature selection was performed before the OOF report, so its local OOF is not nested, but this is documented lineage rather than a stale-file substitution.",
+    "limits": "The two image complete.json files prove family/config and 8964-row refit, but do not store model checkpoint hashes. Exact checkpoint-byte identity cannot be proven from these manifests alone; recipe matching is supported by embedded config and the independent selected-epoch audit."
+  },
+  "lb_lineage": {
+    "production_reference": {
+      "name": "full_refit_stat10_defects_only",
+      "score": 14.583071180279628,
+      "meaning": "Best recorded user LB; old full-refit SigLIP/DINO raw sources, stat10 only for defects, original .5/.5 quality decisions."
+    },
+    "old_siglip_new_dino_fixed_blend": {
+      "score": 14.581879364343585,
+      "delta_vs_reference": -0.0011918159360426728,
+      "meaning": "Replacing only old full-refit DINO with mean newer fold1/2 DINO under frozen blend/calibration was essentially tied but slightly lower; those newer models train on 2/3 data, so this does not prove either DINO family universally better."
+    },
+    "old_siglip_new_dino_fixed_stack": {
+      "score": 14.209515669285453,
+      "meaning": "The same DINO replacement inside the failed learned stack was worse; stack context/calibration differs, so it does not diagnose stale production weights."
+    },
+    "siglip_single": {
+      "score": 13.943729471551295,
+      "meaning": "Old production SigLIP full-refit alone. Later near-good single-fold SigLIP scored 14.253156, but it is a 2/3-data fold model with its own calibration and does not establish a matched full-refit replacement."
+    }
+  },
+  "conclusion": "No proven stale-source error was found. The production recipe intentionally freezes old, hashed full-refit sources and coefficients, and its exact CSV is the best recorded LB. There are newer model families, but available LB counterfactuals do not demonstrate a matched superior replacement. The plausible avoidable loss is fixed global coefficients, not an evidenced accidental file/version mix-up.",
+  "recommended_validation": "Use the already established disjoint outer fit/cal/held protocol on the same fold0 OOF rows to compare fixed .45/.45/.10 defects and .5/.5 quality against learned per-label three-source weights. Fit weights on outer-fit only; select each threshold and any quality rule on outer-cal only while accounting for outside confusion; evaluate once on outer-held. Repeat fixed predeclared splits/seeds, report direct paired deltas and conditional intervals, and require the learned rule to beat the fixed control across splits before test export. This overlaps existing three-source LR/cross-calibration work (for example strong_complementarity_r02) and must be framed as a controlled re-evaluation, not a new method or pristine validation. Preserve exact OOF\u2194test family mapping when transferring weights.",
+  "retrospective_candidates": [
+    {
+      "id": "20260907_stat10_defects_only_r01",
+      "lb": 14.583071180279628,
+      "verified_bug": null,
+      "classification": "intentional_reference",
+      "limitations": [
+        "fixed global weights",
+        "reused fold0 development",
+        "stat feature selection not nested"
+      ]
+    },
+    {
+      "id": "20260907_old_siglip_new_dino_ablation_r01",
+      "lb": 14.581879364343585,
+      "verified_bug": null,
+      "classification": "test_counterfactual",
+      "limitations": [
+        "new DINO mean of two 2/3-data models",
+        "old thresholds frozen after probability change"
+      ]
+    },
+    {
+      "id": "20260907_fullrefit_stat_pair_r01",
+      "lb": 14.517882132039732,
+      "verified_bug": null,
+      "classification": "negative_ablation",
+      "limitations": [
+        "stat10 included quality; defects-only variant was stronger"
+      ]
+    },
+    {
+      "id": "20260907_strong_stack_logistic_refit_r01",
+      "lb": 14.267863462242612,
+      "verified_bug": null,
+      "classification": "rejected_transfer",
+      "limitations": [
+        "calibration on all8964 meta-OOF labels without independent final evaluation",
+        "SigLIP OOF selected epochs 1/2/2 versus test full-refit epoch1"
+      ]
+    },
+    {
+      "id": "20260907_old_siglip_new_dino_stack_r01",
+      "lb": 14.209515669285453,
+      "verified_bug": null,
+      "classification": "rejected_counterfactual",
+      "limitations": [
+        "new probabilities through old logistic models and thresholds",
+        "new models trained on 2/3 data",
+        "weak parent stack"
+      ]
+    },
+    {
+      "id": "20260907_neargood_submission_r01",
+      "lb": 14.25315593108785,
+      "verified_bug": null,
+      "classification": "single_fold_submission",
+      "limitations": [
+        "fold2 checkpoint trained on folds0/1",
+        "not full refit or matched ensemble comparison"
+      ]
+    }
+  ]
+}

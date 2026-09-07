@@ -1,0 +1,35 @@
+{
+  "status": "pass_with_inherited_validation_limits",
+  "runner_sha256": "a329b6596e5f4759aaf84ec90cb0fe01c940b48ebd4e011942d3176828a37347",
+  "config_sha256": "03014983a95b76114df086ef71ea78f85ac81cb6e06002dc0466b4e48ee298c2",
+  "checks": {
+    "source_list_exactly_matches_registered_fullrefit_stat_pair_validation_sources": true,
+    "fit_and_held_disjoint_each_partition": true,
+    "each_row_held_exactly_once": true,
+    "weights_fit_on_partition_fit_only": true,
+    "thresholds_fit_on_same_partition_fit_only": true,
+    "held_labels_not_used_for_fit_or_threshold": true,
+    "actual_production_binary_zero_replay_required_before_candidates": true,
+    "production_score_replay_required": true,
+    "quality_binary_preserved_exactly": true,
+    "text_arm_changes_only_set_noisy_partial_relative_to_simplex3": true,
+    "input_ids_columns_ranges_and_hash_stability_guarded": true,
+    "no_test_export_or_gpu_training": true,
+    "objective_gradient_matches_clipping": true,
+    "four_cpu_unit_tests_pass": true
+  },
+  "arm_interpretation": {
+    "simplex3": "Cross-fitted per-label convex BCE weights over the exact three production OOF sources for all ten defects; quality is the saved production binary.",
+    "simplex4_text": "For set/noisy/partial only, refits four-source convex weights by adding one frozen text model to simplex3's source set; all other simplex3 decisions and production quality remain exact. Seeds 42/43 are paired model instances on the same rows."
+  },
+  "material_limits": [
+    "The comparator is exact saved production binary, but candidate raw weights optimize BCE rather than the competition F1. Fit-only threshold optimization makes the held comparison valid; BCE is a fixed surrogate, not a claim of metric-optimal weights.",
+    "The same fit partition is used for both simplex weight fitting and threshold fitting. This is valid training-side use, though it offers no nested calibration within fit; only the held third estimates the combined procedure.",
+    "The source OOF histories are not pristine: image checkpoint epochs were selected using validation-fold metrics, and stat feature selection is not nested. The experiment inherits this optimism even though its own held labels are excluded correctly.",
+    "The three text labels were selected post hoc from the earlier screen1021. The held fold0 rows were not used by those text heads or that label selection, but fold0 has informed other project choices.",
+    "Pooled cross-fitted rows and paired bootstrap quantify this fixed procedure on reused fold0. They do not include source training, checkpoint-selection, text-label-selection, or optimizer uncertainty.",
+    "Any later test transfer must preserve exact OOF-to-test model-family mapping. In particular, do not silently replace old full-refit SigLIP/DINO with newer fold checkpoints."
+  ],
+  "non_blocking_numeric_note": "Resolved before execution: bce_objective_gradient now masks clipped rows consistently with the clipped objective. Four CPU unittests pass, including interior and clipped finite-difference checks.",
+  "decision": "No material runner bug found before execution. Proceed only as a reused-fold descriptive cross-fit comparison, and retain the exact production replay gate as mandatory."
+}

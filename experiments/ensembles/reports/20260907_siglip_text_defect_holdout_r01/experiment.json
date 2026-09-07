@@ -2,8 +2,8 @@
   "id": "20260907_siglip_text_defect_holdout_r01",
   "family": "ensembles",
   "kind": "ensemble",
-  "state": "active",
-  "execution_status": "running",
+  "state": "historical",
+  "execution_status": "completed",
   "created_at": "2026-09-07T16:11:10.492867+00:00",
   "hypothesis": "The previously selected set (.25), noisy (1), and partial (1) experts improve fixed defect predictions outside the original 3074 IDs while leaving quality unchanged.",
   "baseline_id": "20260907_siglip_text_defect_experts_r01",
@@ -51,21 +51,32 @@
     "prediction_gates": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/prediction_gates.json",
     "predictions": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz",
     "predict_log": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predict.log",
-    "evaluate_log": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/evaluate.log"
+    "evaluate_log": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/evaluate.log",
+    "results": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/results.json",
+    "production_splices": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/production_splice_predictions.npz",
+    "readme": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/README.md"
   },
   "observations": [
-    "Both original heads exactly replayed on known3074 in separate r03; text features and heads passed independent known-only replay.",
-    "Prepared before any extended prediction/label evaluation. Failed original gate remains recorded; first config replacement occurs before preregistration and execution.",
-    "Fixed candidate choices are post-hoc on old screen; no further threshold or weight tuning is allowed on the new evaluation."
+    "Allpredictionreplaygatespassedbeforeunseenlabels;source/configfixed.",
+    "Primaryfold0sethas tinypositivebothseeds;otherfixedexpertsmixed. Secondary5890overlapsfold0 anddoesnotprovideindependentconfirmation.",
+    "Actualproductionfold0delta set−.044705/−.040013,noisy−.069190/−.064270,partial−.000348/−.007560,union−.114243/−.111843. Qualitybinaryexact.",
+    "No candidatepromotion; no recalibration,HPO,modeltraining,testexportorLBupload.",
+    "Conclusion narrowed after user review: a fixed binary replacement through a weaker historical model cannot rule out learned probability blending into the production model."
   ],
-  "updated_at": "2026-09-07T16:32:13.526689+00:00",
-  "execution_stage": "evaluate_fixed_bootstrap",
+  "updated_at": "2026-09-07T17:05:43.791031+00:00",
+  "execution_stage": "fixed_holdout_evaluation_completed",
   "execution_evidence": {
     "unified_session": 31540,
     "predict_exit_code": 0,
     "predict_log_birth_utc": "2026-09-07T16:30:39.551019399+00:00",
     "predictions_birth_utc": "2026-09-07T16:30:46.814838330+00:00",
     "evaluate_log_birth_utc": "2026-09-07T16:30:55.774590505+00:00",
-    "last_tool_poll": "running"
-  }
+    "last_tool_poll": "running",
+    "evaluate_exit_code": 0,
+    "result_file_mtime_utc": "2026-09-07T16:34:16.811071+00:00",
+    "prediction_file_mtime_utc": "2026-09-07T16:30:47.186829+00:00",
+    "evaluation_elapsed_seconds_observed": 201.036481,
+    "prediction_before_evaluation": true
+  },
+  "decision": "Do not promote the fixed binary replacement recipe: each production splice is negative at both seeds. This does not evaluate a newly calibrated soft blend into production raw probabilities."
 }

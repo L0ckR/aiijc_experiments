@@ -1,0 +1,29 @@
+{
+  "status": "pass_with_inherited_validation_limits",
+  "runner_sha256": "5574a1c97e6f0f2ee3fb8246d9e75d5fba4fae445bc93ee369577eb57ecc8aa2",
+  "checks": {
+    "actual_production_binary_and_score_zero_replay_mandatory": true,
+    "three_disjoint_crossfit_partitions_and_held_coverage_once": true,
+    "fitter_accepts_fit_arrays_only": true,
+    "weights_and_threshold_selected_on_fit_only": true,
+    "held_labels_used_only_for_final_metrics": true,
+    "simplex3_includes_exact_fixed_baseline_candidate": true,
+    "simplex4_includes_exact_fixed_baseline_and_selected_simplex3_plus_text0": true,
+    "tie_break_is_predeclared_f1_then_l1_to_baseline_then_lexicographic": true,
+    "quality_is_exact_saved_production_binary": true,
+    "text_arm_changes_only_set_noisy_partial_relative_to_simplex3": true,
+    "source_ids_columns_ranges_and_hash_stability_guarded": true
+  },
+  "material_limits": [
+    "The coarse 0.1 grid is a fixed estimator definition. It may miss intermediate weights but this is not held-driven HPO.",
+    "Weights and thresholds are jointly selected on the same fit two-thirds. The held third honestly evaluates that combined fitting procedure; there is no separate inner calibration estimate.",
+    "The text labels set/noisy/partial are inherited post-hoc choices from an earlier development screen.",
+    "Source OOF checkpoint/feature-selection histories are not fully nested, so this remains descriptive reused-fold validation.",
+    "Seeds 42 and 43 share the same held rows and are not independent datasets. Bootstrap intervals are conditional on saved sources and the fixed procedure."
+  ],
+  "non_blocking_notes": [
+    "candidate_count is correctly saved from the deduplicated grid; exact counts may be below nominal 67/288 only if an added baseline or A-plus-text0 vector duplicates a coarse-grid point.",
+    "The fit objective uses the repository optimize_thresholds convention, including its existing clipping/breakpoint behavior, consistently for candidate selection and held transfer."
+  ],
+  "decision": "No material pre-run bug found. Suitable as a fixed cross-fitted F1-surrogate contrast against exact production, with the stated reused-data limits."
+}

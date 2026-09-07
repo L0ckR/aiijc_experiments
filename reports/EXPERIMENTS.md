@@ -2,7 +2,15 @@
 
 ## Результаты текущего цикла (2026-09-07)
 
-[Расширенная проверка трёх defect experts](../experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/experiment.json) **active/running**: fixed set .25 / noisy 1 / partial 1, singles+union, quality exact. Primary fold0 3003; secondary 5890 с пересечением; отдельный comparator — фактический stat10 fold0. Предсказания 8964 сохранены до labels, оба replay gate прошли; evaluate выполняется.
+[Аудит старых источников и кандидатов](../experiments/ensembles/reports/20260907_production_text_softblend_r01/source_version_audit.md), [12 веток экспертов](../experiments/ensembles/reports/20260907_production_text_softblend_r01/retrospective_expert_audit.md): доказанной случайной stale-source ошибки нет. Старые DINO counterfactuals переносили прежнюю калибровку/метамодель; контроль strong_complementarity_r01 исправлен в r02. Defects-only Stack7 файл проверен: 121 defect-ячейка, quality exact. [Независимая проверка новых весов](../experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/audit.md) прошла.
+
+[Веса по конкурсному F1](../experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/experiment.json) **historical/completed**: zero replay и quality exact; learned simplex3 Δ−.063353, с text42/43 −.059418/−.054806. Все три условных CI ниже 0; сетка не уточнялась. 48 наборов коэффициентов и порогов сохранены.
+
+[Обучаемые веса для каждого дефекта](../experiments/ensembles/reports/20260907_production_defect_learned_weights_r01/experiment.json) **historical/completed**: новые per-label BCE weights + thresholds fit-only; simplex3 Δ−.034327, с text42/43 −.031427/−.048600. Quality exact, zero replay PASS, все CI включают 0. Четыре synthetic теста включают проверку градиента.
+
+[Добавка text probabilities к production](../experiments/ensembles/reports/20260907_production_text_softblend_r01/experiment.json) **historical/completed**: zero production replay exact; три метки вместе .10 дают −.016127/−.004010, .25 дают −.020410/−.027654. Set отдельно с .10 даёт +.005380 на обоих seeds, CI включают 0; ветка сохраняется для проверки.
+
+[Расширенная проверка трёх defect experts](../experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/experiment.json) **historical/completed**: quality exact. Set к отдельной голове +.003059/+.006365; production binary replacements все отрицательны, union −.114243/−.111843. Вывод относится к фиксированной замене, не к заново обученному probability blend. Независимый audit PASS.
 
 [Точное восстановление голов, r03](../experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/experiment.json) **historical/completed, PASS**: исходный training loop восстановил probabilities и binaries обоих seeds точно, maxabs 0. Checkpoints сохранены после gate; новые labels не читались.
 

@@ -1,0 +1,13 @@
+{
+  "run_id":"20260907_production_text_softblend_r01",
+  "output":"experiments/ensembles/reports/20260907_production_text_softblend_r01",
+  "labels":"data/AIC_data/train.csv",
+  "folds":"experiments/baseline_and_other/models/models/folds.csv",
+  "calibration_source":"scripts/evaluate_image_candidate.py::calibration_splits(y), MultilabelStratifiedKFold(3,shuffle=True,random_state=2026)",
+  "production_sources":["experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv","experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv","experiments/tabular/models/models_stat_v1/oof_geometry.csv"],
+  "production_weights":[0.45,0.45,0.10],
+  "production_bins":"experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+  "text_predictions":"experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz",
+  "selected_labels":["OUTPUT:set","OUTPUT:noisy","OUTPUT:partial"],
+  "seeds":[42,43], "weights":[0.10,0.25], "bootstrap_draws":1000, "bootstrap_seed":20260907
+}

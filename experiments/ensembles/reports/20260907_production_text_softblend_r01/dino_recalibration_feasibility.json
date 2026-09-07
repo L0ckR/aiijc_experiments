@@ -1,0 +1,36 @@
+{
+  "scope": "Read-only artifact and provenance audit. No labels were loaded, no metrics were calculated, and no model or calibration was fitted.",
+  "finding": "A complete 8964-row DINO OOF file exists. It is not merely a test-only fold1/2 bagging candidate. Its fold0 rows are an older historical producer; folds1 and2 are later reconstructed runs. The three OOF partitions are exactly assembled from their declared producers.",
+  "full_oof": {
+    "dino": {
+      "path": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv",
+      "sha256": "03388b967e712adfa4e82c7c05ad607b0430ba4b40a47ffa78be32e8a7c77f13",
+      "rows": 8964,
+      "fold_sources": [
+        {"fold": 0, "path": "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv", "rows": 3003, "sha256": "7d9bb4dba119922fbed7142fb90c499cf61b564fa4c6c2d408c10c6c5334bc44", "exact_in_assembled_oof": true},
+        {"fold": 1, "path": "experiments/dino/models/20260907_dino_full_oof_fold1_s42_r01/finetune/oof_image_fold_1.csv", "rows": 2965, "sha256": "cbcdd02d70b10c686ce18842edfba930a8f750646899ea39268dc4f1087f134f", "exact_in_assembled_oof": true},
+        {"fold": 2, "path": "experiments/dino/models/20260907_dino_full_oof_fold2_s42_r01/finetune/oof_image_fold_2.csv", "rows": 2996, "sha256": "e7406eab6d53999b06f122043fe4a7ab18aa1cd4ada35bf7cf0bb9be96ee7601", "exact_in_assembled_oof": true}
+      ]
+    },
+    "siglip": {"path": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv", "sha256": "59bb1838d306469ff0f0ea3f7274e09adc0e3069b2094dec24fc7b611f74d2d5", "rows": 8964, "note": "also assembled from fold-specific producers, not one globally identical training execution"},
+    "stat": {"path": "experiments/tabular/models/models_stat_v1/oof_geometry.csv", "sha256": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2", "rows": 8964}
+  },
+  "version_assessment": {
+    "new_dino_fold1_fold2": "Both later runs document the 40-epoch BCE frozen head plus three-epoch last4 DINOv2 recipe, seed42, grad_scale65536, batch1/accumulation8. Their own OOF checkpoints are real held-fold predictions.",
+    "fold0": "The older models_dinov2_finetune config records the same 3 epoch, last4, batch1/accumulation8 shape and omitted grad_scale, whose current runner default is 65536. It does not retain a pinned historical source hash or complete command, so exact code-version identity with fold1/2 cannot be claimed.",
+    "test_candidate": "probabilities_mean_fold12.csv is an arithmetic mean of the new fold1/2 test predictions only. It has no matching fold0 prediction from the same two-model test ensemble and must not be calibrated with old fold0 OOF, old meta weights, or old thresholds."
+  },
+  "invalid_repairs": [
+    "Do not reuse experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01 meta-models or calibration with the fold1/2 DINO test mean.",
+    "Do not tune on fold0 using DINO fold1/2 OOF, because both checkpoints trained on fold0 rows.",
+    "Do not present an evaluation from this mixed historical/reconstructed OOF as a clean same-version confirmation."
+  ],
+  "correct_repair_protocol": {
+    "precondition": "Register a new CPU-only ensemble experiment before any labels/metrics are read.",
+    "inputs": ["full oof_siglip.csv", "full oof_dino.csv", "full oof_geometry.csv", "the declared folds.csv and labels"],
+    "evaluation": "Use outer fold 0/1/2. For each outer held fold, fit per-label blend/meta parameters and thresholds only on the other two outer folds, then predict and score the held fold. Report each outer fold and pooled OOF; call it development evidence because base checkpoint epoch selection used held-fold labels.",
+    "deployment": "Only after a fixed recipe is chosen, produce test predictions from components whose test-time construction is declared before test inference. A true same-recipe full-refit DINO is preferable. If using the existing fold1/2 mean instead, report the train-distribution mismatch and do not call it the same model as the OOF source.",
+    "calibration": "Fit final thresholds/calibration on the complete OOF only after the recipe is frozen; never carry old stack calibration into replacement DINO probabilities."
+  },
+  "sources": {"folds": "experiments/baseline_and_other/models/models/folds.csv", "queue": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/config.json", "test_inference": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/results.json", "old_stack_counterfactual": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/results.json"}
+}

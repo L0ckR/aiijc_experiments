@@ -1,0 +1,271 @@
+{
+  "status": "superseded_incorrect_target_path",
+  "coverage_count": 12,
+  "coverage": [
+    "20260907_vlm_semantic_experts_r01",
+    "20260907_vlm_catboost_expert_complementarity_r01",
+    "20260907_vlm_sft_expert_complementarity_r01",
+    "20260907_trellis_defect_experts_r01",
+    "20260907_frozen_siglip_qwen_quality_blend_r01",
+    "20260907_seed_mean_bagging_quality_dense_r01",
+    "20260907_strong_complementarity_r01",
+    "20260907_strong_complementarity_r02",
+    "20260907_complementarity_submission_r01_wholesale",
+    "20260907_complementarity_submission_r01_defects_only",
+    "20260907_neargood_blend_comparison_r01",
+    "20260907_neargood_fixed_blend_submission_r01"
+  ],
+  "classification_rule": "A fixed weight is not a bug. verified bugs require source/code evidence; protocol limitations describe valid but restricted estimands or transfer risks.",
+  "entries": [
+    {
+      "id": "20260907_vlm_semantic_experts_r01",
+      "control": "Two matched controls: conditioned-zero and the same metric-weighted FrozenViewHead baseline (13.325875/13.619748), not production stat10 and not historical BCE.",
+      "weights": "Column replacement, effectively candidate weight 1 for posthoc AP-selected subsets.",
+      "thresholds": "Candidate thresholds refit on calibration500 only; untouched binaries and quality frozen.",
+      "identity": "3074-ID conditioned/zero/baseline NPZ family only; no test export or OOF\u2192test claim.",
+      "bugs": [],
+      "limits": [
+        "Four labels and reported subsets selected after prior screen AP inspection",
+        "Controls are substantially weaker/different from actual production; deltas cannot be added to production",
+        "Screen1021 reused; descriptive only"
+      ],
+      "scope": "Evidence for complementarity within the VLM head ablation, not production gain."
+    },
+    {
+      "id": "20260907_vlm_catboost_expert_complementarity_r01",
+      "control": "Historical selected frozen-SigLIP BCE seeds42/43, exact replay; weaker single-model control than production stat10.",
+      "weights": "Fixed predeclared .9 baseline/.1 CatBoost for semantic4 or all10.",
+      "thresholds": "Only changed defect thresholds refit on calibration500; quality and untouched binaries exact.",
+      "identity": "Candidate is prior Qwen4608+geometry CatBoost on the same 3074 manifest; no test/full-refit export.",
+      "bugs": [],
+      "limits": [
+        "Development screen only",
+        "Conditional intervals all cross zero",
+        "Source model/feature selection history is inherited; no OOF\u2192test validation"
+      ],
+      "scope": "Small fixed complementarity signal versus single SigLIP only."
+    },
+    {
+      "id": "20260907_vlm_sft_expert_complementarity_r01",
+      "control": "Historical selected frozen-SigLIP BCE seeds42/43, exact replay; not production stat10.",
+      "weights": "Fixed predeclared .9 SigLIP/.1 packed-SFT for semantic4 or all10.",
+      "thresholds": "Changed labels refit on calibration500 only; quality/untouched exact.",
+      "identity": "Packed-QA SFT predictions align to complete 3074 manifest; no compatible production test inference claimed.",
+      "bugs": [],
+      "limits": [
+        "Development screen reused",
+        "Semantic4 effect negligible; all10 negative",
+        "Single-model baseline limits production interpretation"
+      ],
+      "scope": "Rejects these fixed SFT expert recipes; does not reject all VLM use."
+    },
+    {
+      "id": "20260907_trellis_defect_experts_r01",
+      "control": "Matched TRELLIS zero-feature head, not historical SigLIP and not production.",
+      "weights": "Hard column replacement for simple/scale.",
+      "thresholds": "Replacement thresholds fit calibration500; all other zero-head decisions frozen.",
+      "identity": "TRELLIS versus zero NPZs aligned within 3074 only; no test path.",
+      "bugs": [],
+      "limits": [
+        "simple/scale chosen posthoc from screen AP",
+        "Weak/method-specific zero control",
+        "No fold0, test, or production comparator"
+      ],
+      "scope": "Descriptive decomposition of TRELLIS conditioning only."
+    },
+    {
+      "id": "20260907_frozen_siglip_qwen_quality_blend_r01",
+      "control": "Historical selected frozen-SigLIP BCE seeds42/43 with ten defects exact; not production ensemble.",
+      "weights": "Two fixed predeclared quality weights .9/.1 and .8/.2.",
+      "thresholds": "Each recipe receives calibration500-only optimize_quality_blend; screen excluded.",
+      "identity": "Same 3074 manifest; Qwen quality CatBoost has no audited matching full-refit test source here.",
+      "bugs": [],
+      "limits": [
+        "Signs reverse across seeds; all intervals include zero",
+        "Single-model comparator",
+        "Calibration transfer to production/test unmeasured"
+      ],
+      "scope": "Weak quality-ranking complementarity, no selected production recipe."
+    },
+    {
+      "id": "20260907_seed_mean_bagging_quality_dense_r01",
+      "control": "Mean raw selected SigLIP seeds for Qwen arms; mean dense-zero seeds for dense arm. Both are matched arm controls, neither is production stat10.",
+      "weights": "Raw seed mean before calibration; fixed Qwen .1/.2. Dense top8 versus zero is a separate learned-head contrast.",
+      "thresholds": "Every mean raw control/candidate independently calibrated on calibration500.",
+      "identity": "Saved 3074 predictions only; no test/full-refit identity claim.",
+      "bugs": [],
+      "limits": [
+        "Three candidates lower screen score despite AP increases",
+        "Seed averaging reduces two instances on one dataset, not independent replication",
+        "Dense and SigLIP controls must not be compared across arms"
+      ],
+      "scope": "Valid variance-reduction diagnostic within each matched pair."
+    },
+    {
+      "id": "20260907_strong_complementarity_r01",
+      "control": "Purported .45/.45/.10 baseline applied stat to all 11 labels, unlike actual production semantics.",
+      "weights": "Seven-source same-label LogisticRegression C=.03/.1; comparison to fixed blend.",
+      "thresholds": "Fit/cal/held disjoint; thresholds and quality rule on inner calibration only.",
+      "identity": "Seven heterogeneous 8964 OOF sources; test export not part of r01.",
+      "bugs": [
+        "Verified comparator semantics bug: stat was mixed into quality, so r01 baseline is not stat10-defects-only production."
+      ],
+      "limits": [
+        "Component OOF histories not nested",
+        "Cannot support promotion or exact production delta"
+      ],
+      "scope": "Superseded; use r02 only."
+    },
+    {
+      "id": "20260907_strong_complementarity_r02",
+      "control": "Correct actual semantics: defects .45/.45/.10, quality .5/.5; also matched three-source LR control.",
+      "weights": "Learned same-label LogisticRegression C=.1 for 3 and 7 sources.",
+      "thresholds": "Outer fit, inner calibration, outer held; calibration-only thresholds/quality.",
+      "identity": "All OOF IDs/columns exact, but heterogeneous checkpoint/selection histories.",
+      "bugs": [],
+      "limits": [
+        "Descriptive cross-calibration because base histories are not nested",
+        "No direct test/LB evidence",
+        "Conditional CI excludes zero only within frozen artifacts"
+      ],
+      "scope": "Valid evidence that legacy four sources add to matched 3-source LR locally."
+    },
+    {
+      "id": "20260907_complementarity_submission_r01_wholesale",
+      "control": "Actual stat10 best used only as binary difference comparator; no test labels.",
+      "weights": "Eleven full-OOF seven-source same-label LR C=.1 models.",
+      "thresholds": "Transfers mean of six calibration-only thresholds, median alpha .75, lexical product tie; no all8964 threshold fit.",
+      "identity": "All OOF/test IDs and columns pass, but SigLIP OOF epochs1/2/2 transfer to full-refit epoch1; material mean shifts up to .0581 SigLIP/.0455 DINO.",
+      "bugs": [],
+      "limits": [
+        "OOF\u2192test estimator and SigLIP epoch-mixture mismatch",
+        "Aggregated absolute-threshold transfer unvalidated",
+        "No LB result"
+      ],
+      "scope": "Reviewable wholesale local CSV only."
+    },
+    {
+      "id": "20260907_complementarity_submission_r01_defects_only",
+      "control": "Would preserve exact production stat10 quality and replace ten defect columns.",
+      "weights": "Same learned seven-source LR defect outputs as wholesale candidate.",
+      "thresholds": "Same transferred calibration-only defect thresholds.",
+      "identity": "Same heterogeneous OOF\u2192test sources as wholesale.",
+      "bugs": [
+        "Artifact/status mismatch: audit recommends and counts a 121-cell defects-only variant, but it was not materialized. submission.csv and submission_stack7.csv are byte-identical wholesale 11-label files."
+      ],
+      "limits": [
+        "No CSV, LB result, or independent test validation exists for the proposed defects-only variant"
+      ],
+      "scope": "A specified counterfactual, not an available submitted candidate."
+    },
+    {
+      "id": "20260907_neargood_blend_comparison_r01",
+      "control": "Matched old queue SigLIP fold2 inside same fixed DINO/stat recipe; stronger comparison than standalone SigLIP, but not actual production test.",
+      "weights": "Fixed defects .45/.45/.10 and quality .5/.5.",
+      "thresholds": "Each arm independently calibrated on complementary two partitions; held partition excluded.",
+      "identity": "Same 2996 fold2 IDs, but old SigLIP uses epoch2 and near-good uses epoch1.",
+      "bugs": [],
+      "limits": [
+        "One of three held deltas negative; CI crosses zero",
+        "Epoch/training recipe difference prevents causal attribution to one design change",
+        "Fold2 development only"
+      ],
+      "scope": "Positive but unstable full source-replacement evidence."
+    },
+    {
+      "id": "20260907_neargood_fixed_blend_submission_r01",
+      "control": "Existing stat10 LB CSV only for changed-cell reference; no labeled candidate comparison.",
+      "weights": "Fixed .45 near-good/.45 old DINO/.10 stat defects and .5/.5 quality.",
+      "thresholds": "Fit once on all2996 fold2 OOF labels for inference; no in-sample score presented as validation.",
+      "identity": "Near-good test is a single fold2 checkpoint; DINO/stat test are 8964 full refits. OOF sources use corresponding fold2 rows but estimator training sizes differ.",
+      "bugs": [],
+      "limits": [
+        "Calibration has no independent final evaluation",
+        "Single-fold near-good mixed with full-refit partners",
+        "Historical comparison CI crosses zero; no LB upload"
+      ],
+      "scope": "Schema-valid exploratory export, not evidence of improvement."
+    }
+  ],
+  "source_hashes": {
+    "20260907_vlm_semantic_experts_r01": {
+      "experiment.json": "8f48a22ae2016dad22190e70d1f9a9005d063e948390fc69345a34990d869339",
+      "results.json": "1f9c696b6f082a50e11e31bd053a0dc2753310db22d5b5900d562d55b8354061",
+      "README.md": "da2d67e690a6b6e1775d75b851c6492475bae9de180c67959290c63ef83ae751"
+    },
+    "20260907_vlm_catboost_expert_complementarity_r01": {
+      "experiment.json": "c5f2bc8b2b76436c2a52cfcc7b75a452d3d25651c3f2713d8d85df84d5107628",
+      "config.json": "a939afe6a2a708380c7af4166814883d8c5f7a42c59b408965457d06a6bd35ea",
+      "results.json": "9d57bc9357fe2e8c806659652f7232f5737ec04b114436b639b3006831872450",
+      "README.md": "4622a4612a0e9d1e01f05193cff30557511d69d89b34160080bfea5f43777de9"
+    },
+    "20260907_vlm_sft_expert_complementarity_r01": {
+      "experiment.json": "1d15863b1c313bc62f177b73434139c35a598ba08084b7095269526e16ff6061",
+      "config.json": "25b7e76bd423c81e59dc3c7e47e5dcee1875a34ff2f99cac15af830fb7537103",
+      "results.json": "2dcdfb4a03a8d101ca7d6a0552a77572a6cf2eddae58ac3d957e40e6cf05bc89",
+      "README.md": "757b4f512550defffea92c8adcdc6eaa7276274398dee7d45118c5cd3ce9119e"
+    },
+    "20260907_trellis_defect_experts_r01": {
+      "experiment.json": "ae065eb7f1462d8a38843d48439136d6805e20d1b1de988506f186819f0d0c97",
+      "results.json": "ecb2e0b6c5671bcbfe9ae0da71a12620d7ae79136fa032af2477b1aa2b31c98d",
+      "README.md": "f2b60ec712a13cd5fac2afcb0253780ed656ba2bf8ad80ba424edcdb9d5e0b0a"
+    },
+    "20260907_frozen_siglip_qwen_quality_blend_r01": {
+      "experiment.json": "7116468a89640e5e644b565da2892ecdd83777d480d2c5a7cdc58b85651f1b9a",
+      "config.json": "5e9cb698d8aeba20777efa415902825e903cf9b8c4e476a16a4f0f1a098da26d",
+      "results.json": "50388a2c27474f58f3228a8812233e496c9ac02d3aec217da9c43d50fd444276",
+      "README.md": "c2d19ccd010beb699c0ba816df48e40b19b78df8a31acd86d71d50d47c578299"
+    },
+    "20260907_seed_mean_bagging_quality_dense_r01": {
+      "experiment.json": "3ef7b308d708a26a86e27193a41e78a193348eb80450943814be4618d653f4e6",
+      "config.json": "0e20c7b8aee5bf4f023f123412c9b33f990867bcbd74fae5136490fb030eda6d",
+      "results.json": "2954d4a0bfa3a7b49a1319378940b5791c66c732524db5b4eda3a2f5600dd6fd",
+      "README.md": "cbf340e671bb07bce2d578452a3cd539d220d4c0d20a6809afbdcc9ca167eb74"
+    },
+    "20260907_strong_complementarity_r01": {
+      "experiment.json": "437ea7962252ba74b14afda9e8ced94728f7bae15a95ecc3cb17392ef8860fa0",
+      "config.json": "096a847a39f09735ff3f70ccc00be136de45f41ea092bb7432bca3e5c40a1617",
+      "results.json": "28f3b62afa71973e48e428e698e237f513296e8b7203a5ccbb618e6763307b7c",
+      "README.md": "9d0c8e12c1bb52558b57d0a53118ef935c8aabe1cddee2a7cabf586c36eae604"
+    },
+    "20260907_strong_complementarity_r02": {
+      "experiment.json": "62404a805e4dfc1d07873e999f99475389e1b469cb251f801e6a7e3ef1152c17",
+      "config.json": "7f34624bdfe459ca12b614fb917d381f88817c645d815366429dc7a9f9ce8c9f",
+      "results.json": "1ddf05698923091a89053cd162d86d1d0cbcd7a3c0b9f1203ca1024f8752b701",
+      "README.md": "2c30a8f3a5111688bf728d90235611717c1ec3d2ffdd8dc85f958fe0af96e18c"
+    },
+    "20260907_complementarity_submission_r01_wholesale": {
+      "experiment.json": "933629f4468c02f92984b815e254daf50f0175ce67569f1b025c7f02f86edf5c",
+      "config.json": "f2b87a238bf023bcd36fe0687ac8c46bfc60947b4a2f2d440420c536e47def55",
+      "results.json": "8fbcfa351bee505338c7265312a5daf2a270be0e8ebb708f2b0a3cc845ee7fcf",
+      "README.md": "0354f04baf9885ea407eb5f628ac78346272c45935480be95b060dd8872c4294"
+    },
+    "20260907_complementarity_submission_r01_defects_only": {
+      "experiment.json": "933629f4468c02f92984b815e254daf50f0175ce67569f1b025c7f02f86edf5c",
+      "config.json": "f2b87a238bf023bcd36fe0687ac8c46bfc60947b4a2f2d440420c536e47def55",
+      "results.json": "8fbcfa351bee505338c7265312a5daf2a270be0e8ebb708f2b0a3cc845ee7fcf",
+      "README.md": "0354f04baf9885ea407eb5f628ac78346272c45935480be95b060dd8872c4294"
+    },
+    "20260907_neargood_blend_comparison_r01": {
+      "experiment.json": "d40c062c4b5a268c8ce2b2ddc4033de19b5c48a342f22c13e35d9924d00a4310",
+      "config.json": "6b7e829e9e136938a9b3016fdbbbc7eba39ff0899b42b3363100508eb9d524d9",
+      "results.json": "0865cae978dcc39703a548ae63f2e0e62d05a5c91b3386cb51dcec7bd3b0a80f",
+      "README.md": "e70bdd36970f69b3b0d75b86aecb8ae1449fcf4d4450a3787fc6830788d50a8a"
+    },
+    "20260907_neargood_fixed_blend_submission_r01": {
+      "experiment.json": "c71f02e4ec9a0972a8a9d0008aff1b2e95827e30cc6503a5104223994153a49c",
+      "config.json": "270afb70135abdf800cf708356eb5602b16411840063ece3529a8ff71868e9d2",
+      "results.json": "ce806bd541e28eb0b64108c903594d2c4707e13df211fb1c0be99136d0e42b5b",
+      "README.md": "bedd624c1cb252292f8e7c13ace71db63ba6c9d21058bfd2c20fb662ab562427"
+    }
+  },
+  "cross_cutting_findings": [
+    "Most feature-expert reports compare against matched single-model or zero-feature controls, not actual stat10 production. Their deltas cannot be treated as production increments.",
+    "Calibration500-only threshold refits are generally implemented correctly in the 3074 screens; the main weakness is reused-screen/posthoc label selection and absent compatible test inference.",
+    "r01 strong complementarity has a verified wrong production-control formula and is superseded by r02.",
+    "The seven-source export has a real OOF\u2192test SigLIP epoch-mixture mismatch and probability shifts, but no ID/column bug.",
+    "The proposed seven-source defects-only artifact is not present: both named CSVs are byte-identical wholesale outputs.",
+    "Near-good comparison calibration is held-separated; its export calibration is fit on all fold2 solely for inference and must not be scored as validation."
+  ],
+  "superseded_reason": "Auditor inspected wholesale-run aliases submission.csv and submission_stack7.csv and incorrectly inferred the defects-only artifact was absent. The canonical artifact is in separate experiment 20260907_complementarity_defects_submission_r01. Root caught the wrong target path."
+}

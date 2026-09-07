@@ -1,0 +1,69 @@
+{
+  "id": "20260907_production_text_softblend_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "A small fixed raw-probability blend of frozen text experts into the actual .45 SigLIP + .45 DINO + .10 statistical fold-0 production recipe may preserve production quality and improve only the pre-fixed set/noisy/partial defect decisions.",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "created_at": "2026-09-07T16:43:07.347633+00:00",
+  "updated_at": "2026-09-07T17:03:31.030251+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "The all-three fixed raw soft-blend loses for both seeds at both weights. Set alone is slightly positive, while noisy is negative; no fixed whole-expert recipe is supported."
+  },
+  "protocol": {
+    "data": "fold0 only, 3003 ID-aligned train rows; raw production probabilities are .45 SigLIP + .45 DINO + .10 stat from fullrefit_stat_pair validation_sources",
+    "zero_gate": "on each calibration_splits(y) partition, optimize only ten defect thresholds on the other two parts; all ten defects plus frozen quality must exactly replay stat10_defects_only crossfit bins, otherwise stop",
+    "text": "frozen label-free text_p_42/43 from siglip_text_defect_holdout predictions, injected only into pre-fixed OUTPUT:set, OUTPUT:noisy, OUTPUT:partial columns",
+    "arms": "all three labels together and each label alone, at fixed expert weights .10 primary and .25 secondary; no weight selection or HPO",
+    "quality": "binary quality is copied exactly from saved production bins for every arm; quality raw value is never blended or recalibrated",
+    "evaluation": "three-part fit-only threshold crossfit, score/per-label AP/F1/support/contribution and 1000 conditional paired bootstrap; custom weighted-count bootstrap must exactly match src.metrics competition_score in deterministic parity checks",
+    "limitation": "reused fold0 exploratory evidence after prior negative replacement; same rows and model seeds are not independent validation datasets"
+  },
+  "provenance": {
+    "command": "experiments/ensembles/reports/20260907_production_text_softblend_r01/command.txt",
+    "runner": "scripts/production_text_softblend.py",
+    "device": "CPU four threads; cached probabilities only",
+    "source_hashes": {
+      "runner": "d9877d66d27e7030773d309b204dc701f59ba8ea0d24649c82c75685ce7528a4",
+      "config_before_card_hash": "6f009c856a07d105a9b2ea6c6c45f3dd186cde2218a855efce4dc15ceeb8c357",
+      "command": "5a9d03793ff72b8ecbb557822d4c0b4fad83810cf67f46db894d27bcce941b45",
+      "metrics": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+      "export_stat_blend_pair": "b9313b31bee377e6c48721d44901b1b4804eb69f2a325409034249d84c13ec2c",
+      "evaluate_image_candidate": "53804853a74e16888e8028745ad0050aa401e9bd88b01e9924e88b1aadde5d83"
+    },
+    "preregistered_source_sha256": {
+      "scripts/production_text_softblend.py": "d9877d66d27e7030773d309b204dc701f59ba8ea0d24649c82c75685ce7528a4",
+      "experiments/ensembles/reports/20260907_production_text_softblend_r01/config.json": "6f009c856a07d105a9b2ea6c6c45f3dd186cde2218a855efce4dc15ceeb8c357"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_production_text_softblend_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_production_text_softblend_r01/command.txt",
+    "runner": "scripts/production_text_softblend.py",
+    "results": "experiments/ensembles/reports/20260907_production_text_softblend_r01/results.json",
+    "raw_probabilities": "experiments/ensembles/reports/20260907_production_text_softblend_r01/raw_probabilities.npz",
+    "crossfit_binaries": "experiments/ensembles/reports/20260907_production_text_softblend_r01/crossfit_binaries.npz"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260907_production_text_softblend_r01/results.json",
+    "raw_probabilities": "experiments/ensembles/reports/20260907_production_text_softblend_r01/raw_probabilities.npz",
+    "crossfit_binaries": "experiments/ensembles/reports/20260907_production_text_softblend_r01/crossfit_binaries.npz"
+  },
+  "observations": [
+    "Zero-weight replay passed exactly: all 10 defect bins and quality equal stat10_defects_only bins; score 14.389712622909837.",
+    "All-three deltas are -.016127/-.004010 at .10 and -.020410/-.027654 at .25 for seeds42/43. Set alone is +.005380/+.005380 at .10 and -.000977/+.007177 at .25, while noisy is negative at both weights.",
+    "Prior fixed replacement of selected text defects was negative against actual production. This predeclared raw soft-blend is also reused fold0 evidence, not independent validation or an LB estimate."
+  ],
+  "retained_label_candidates": [
+    {
+      "label": "OUTPUT:set",
+      "expert_weight": 0.1,
+      "score_delta_seed42": 0.005379728563118746,
+      "score_delta_seed43": 0.005379728563118746,
+      "evidence": "Same positive point delta for both saved text seeds on reused production fold0; conditional intervals include zero. These are not independent datasets.",
+      "next_step": "Preserve for further fold or independent validation; no promotion based on the reused screen alone."
+    }
+  ]
+}

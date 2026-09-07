@@ -1388,13 +1388,13 @@
       "id": "20260907_siglip_selected_unseen_replay_gate_r02",
       "family": "siglip",
       "kind": "single",
-      "state": "prepared",
-      "execution_status": "prepared",
+      "state": "historical",
+      "execution_status": "completed",
       "report": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/experiment.json",
       "registered_at": "2026-09-07T16:25:07.737752+00:00",
       "decision": {
-        "status": "pending",
-        "reason": "Awaiting central preregistration before the known-3074 batching diagnostic."
+        "status": "not_promoted",
+        "reason": "Historical contiguous batch64 changes the saved-warm output by only 2.98e-08 from split49 and leaves the 0.0022197962 raw mismatch; batching is not the cause, so r03 performs the literal fresh reconstruction."
       }
     },
     {
@@ -1414,13 +1414,50 @@
       "id": "20260907_siglip_text_defect_holdout_r01",
       "family": "ensembles",
       "kind": "ensemble",
-      "state": "active",
-      "execution_status": "running",
+      "state": "historical",
+      "execution_status": "completed",
       "report": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/experiment.json",
-      "registered_at": "2026-09-07T16:30:20.477783+00:00"
+      "registered_at": "2026-09-07T16:30:20.477783+00:00",
+      "decision": "Do not promote the fixed binary replacement recipe: each production splice is negative at both seeds. This does not evaluate a newly calibrated soft blend into production raw probabilities."
+    },
+    {
+      "id": "20260907_production_text_softblend_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_production_text_softblend_r01/experiment.json",
+      "registered_at": "2026-09-07T16:46:01.196845+00:00",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "The all-three fixed raw soft-blend loses for both seeds at both weights. Set alone is slightly positive, while noisy is negative; no fixed whole-expert recipe is supported."
+      }
+    },
+    {
+      "id": "20260907_production_defect_learned_weights_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01/experiment.json",
+      "registered_at": "2026-09-07T16:47:40.537451+00:00",
+      "decision": "Do not promote: all learnedweightarms belowactualproduction,conditionalCIs includezero."
+    },
+    {
+      "id": "20260907_production_defect_f1_weights_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/experiment.json",
+      "registered_at": "2026-09-07T16:54:36.076423+00:00",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "The complete evaluated recipes have negative score deltas against the exactly replayed production reference; no leaderboard gain is established."
+      }
     }
   ],
-  "updated_at": "2026-09-07T16:33:31.449997+00:00",
+  "updated_at": "2026-09-07T17:05:43.791031+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -9796,6 +9833,515 @@
         [
           "rows[1].raw_probability_max_abs_delta",
           0.0
+        ]
+      ]
+    },
+    {
+      "id": "20260907_siglip_text_defect_holdout_r01",
+      "source": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/results.json",
+      "protocol": {
+        "primary": "originalfold0N3003",
+        "secondary": "all5890outside3074 overlapsprimary",
+        "fixed_experts": {
+          "set": 0.25,
+          "noisy": 1.0,
+          "partial": 1.0
+        },
+        "arms": [
+          "baseline",
+          "set",
+          "noisy",
+          "partial",
+          "union"
+        ],
+        "thresholds": "Reusecompletedexpertblend025set andreplace100noisy/partial;no recalibration",
+        "prediction_before_labels": true,
+        "gates": "semantic3074<=1e-6,baseline3074p<=1e-6+binaryexact,text1521p<=1e-6+binaryexact",
+        "bootstrap": "1000pairedconditionalrowresamples pergroup/model;groups/seedsnotindependent",
+        "training": false,
+        "HPO": false,
+        "note": "Fold0notpristineinhistoricalproject,butunseenbycurrentheadsandselection.",
+        "secondary_production_comparator": "Actualsavedstat10fold0N3003binaryreference14.389712622909837;spliceonlyfixedexpertlabelbits;qualityandothercolumnsexact;no calibration",
+        "decision_interpretation": "A positive delta at both seeds on the primary group is a retained candidate, not proof from two independent datasets. Conditional bootstrap intervals excluding zero strengthen local evidence but do not establish LB improvement. Production changes require evidence against the actual production comparator; do not infer it from gains against the individual baseline."
+      },
+      "runs": [
+        {
+          "group": "primary_fold0",
+          "seed": 42,
+          "variant": "baseline",
+          "metric_key": "records[0].metrics.score",
+          "score": 13.30553982621799
+        },
+        {
+          "group": "primary_fold0",
+          "seed": 42,
+          "variant": "set",
+          "metric_key": "records[1].metrics.score",
+          "score": 13.308598955660344
+        },
+        {
+          "group": "primary_fold0",
+          "seed": 42,
+          "variant": "noisy",
+          "metric_key": "records[2].metrics.score",
+          "score": 13.281571670994389
+        },
+        {
+          "group": "primary_fold0",
+          "seed": 42,
+          "variant": "partial",
+          "metric_key": "records[3].metrics.score",
+          "score": 13.30876134894079
+        },
+        {
+          "group": "primary_fold0",
+          "seed": 42,
+          "variant": "union",
+          "metric_key": "records[4].metrics.score",
+          "score": 13.287852323159544
+        },
+        {
+          "group": "primary_fold0",
+          "seed": 43,
+          "variant": "baseline",
+          "metric_key": "records[5].metrics.score",
+          "score": 13.320462134704298
+        },
+        {
+          "group": "primary_fold0",
+          "seed": 43,
+          "variant": "set",
+          "metric_key": "records[6].metrics.score",
+          "score": 13.32682670418694
+        },
+        {
+          "group": "primary_fold0",
+          "seed": 43,
+          "variant": "noisy",
+          "metric_key": "records[7].metrics.score",
+          "score": 13.347819654894963
+        },
+        {
+          "group": "primary_fold0",
+          "seed": 43,
+          "variant": "partial",
+          "metric_key": "records[8].metrics.score",
+          "score": 13.310163129797967
+        },
+        {
+          "group": "primary_fold0",
+          "seed": 43,
+          "variant": "union",
+          "metric_key": "records[9].metrics.score",
+          "score": 13.343885219471275
+        },
+        {
+          "group": "secondary_unseen5890",
+          "seed": 42,
+          "variant": "baseline",
+          "metric_key": "records[10].metrics.score",
+          "score": 13.29970328124558
+        },
+        {
+          "group": "secondary_unseen5890",
+          "seed": 42,
+          "variant": "set",
+          "metric_key": "records[11].metrics.score",
+          "score": 13.299077290704622
+        },
+        {
+          "group": "secondary_unseen5890",
+          "seed": 42,
+          "variant": "noisy",
+          "metric_key": "records[12].metrics.score",
+          "score": 13.2934482262757
+        },
+        {
+          "group": "secondary_unseen5890",
+          "seed": 42,
+          "variant": "partial",
+          "metric_key": "records[13].metrics.score",
+          "score": 13.305067948247544
+        },
+        {
+          "group": "secondary_unseen5890",
+          "seed": 42,
+          "variant": "union",
+          "metric_key": "records[14].metrics.score",
+          "score": 13.298186902736704
+        },
+        {
+          "group": "secondary_unseen5890",
+          "seed": 43,
+          "variant": "baseline",
+          "metric_key": "records[15].metrics.score",
+          "score": 13.36681732416559
+        },
+        {
+          "group": "secondary_unseen5890",
+          "seed": 43,
+          "variant": "set",
+          "metric_key": "records[16].metrics.score",
+          "score": 13.371190274198057
+        },
+        {
+          "group": "secondary_unseen5890",
+          "seed": 43,
+          "variant": "noisy",
+          "metric_key": "records[17].metrics.score",
+          "score": 13.386626819984551
+        },
+        {
+          "group": "secondary_unseen5890",
+          "seed": 43,
+          "variant": "partial",
+          "metric_key": "records[18].metrics.score",
+          "score": 13.359658037030574
+        },
+        {
+          "group": "secondary_unseen5890",
+          "seed": 43,
+          "variant": "union",
+          "metric_key": "records[19].metrics.score",
+          "score": 13.383840482882
+        },
+        {
+          "group": "secondary_production_fold0",
+          "seed": 42,
+          "variant": "set",
+          "metric_key": "secondary_production_records[0].metrics.score",
+          "score": 14.34500787232273
+        },
+        {
+          "group": "secondary_production_fold0",
+          "seed": 42,
+          "variant": "noisy",
+          "metric_key": "secondary_production_records[1].metrics.score",
+          "score": 14.320522223297402
+        },
+        {
+          "group": "secondary_production_fold0",
+          "seed": 42,
+          "variant": "partial",
+          "metric_key": "secondary_production_records[2].metrics.score",
+          "score": 14.389364306599923
+        },
+        {
+          "group": "secondary_production_fold0",
+          "seed": 42,
+          "variant": "union",
+          "metric_key": "secondary_production_records[3].metrics.score",
+          "score": 14.275469156400389
+        },
+        {
+          "group": "secondary_production_fold0",
+          "seed": 43,
+          "variant": "set",
+          "metric_key": "secondary_production_records[4].metrics.score",
+          "score": 14.349699556158802
+        },
+        {
+          "group": "secondary_production_fold0",
+          "seed": 43,
+          "variant": "noisy",
+          "metric_key": "secondary_production_records[5].metrics.score",
+          "score": 14.325442344115862
+        },
+        {
+          "group": "secondary_production_fold0",
+          "seed": 43,
+          "variant": "partial",
+          "metric_key": "secondary_production_records[6].metrics.score",
+          "score": 14.382152515483146
+        },
+        {
+          "group": "secondary_production_fold0",
+          "seed": 43,
+          "variant": "union",
+          "metric_key": "secondary_production_records[7].metrics.score",
+          "score": 14.277869169938139
+        }
+      ]
+    },
+    {
+      "id": "20260907_production_text_softblend_r01",
+      "source": "experiments/ensembles/reports/20260907_production_text_softblend_r01/results.json",
+      "protocol": {
+        "data": "fold0 only, 3003 ID-aligned train rows; raw production probabilities are .45 SigLIP + .45 DINO + .10 stat from fullrefit_stat_pair validation_sources",
+        "zero_gate": "on each calibration_splits(y) partition, optimize only ten defect thresholds on the other two parts; all ten defects plus frozen quality must exactly replay stat10_defects_only crossfit bins, otherwise stop",
+        "text": "frozen label-free text_p_42/43 from siglip_text_defect_holdout predictions, injected only into pre-fixed OUTPUT:set, OUTPUT:noisy, OUTPUT:partial columns",
+        "arms": "all three labels together and each label alone, at fixed expert weights .10 primary and .25 secondary; no weight selection or HPO",
+        "quality": "binary quality is copied exactly from saved production bins for every arm; quality raw value is never blended or recalibrated",
+        "evaluation": "three-part fit-only threshold crossfit, score/per-label AP/F1/support/contribution and 1000 conditional paired bootstrap; custom weighted-count bootstrap must exactly match src.metrics competition_score in deterministic parity checks",
+        "limitation": "reused fold0 exploratory evidence after prior negative replacement; same rows and model seeds are not independent validation datasets"
+      },
+      "runs": [
+        {
+          "variant": "all_three",
+          "seed": 42,
+          "weight": 0.1,
+          "metric_key": "records[0].metrics.score",
+          "score": 14.373585615139337
+        },
+        {
+          "variant": "OUTPUT:set",
+          "seed": 42,
+          "weight": 0.1,
+          "metric_key": "records[1].metrics.score",
+          "score": 14.395092351472956
+        },
+        {
+          "variant": "OUTPUT:noisy",
+          "seed": 42,
+          "weight": 0.1,
+          "metric_key": "records[2].metrics.score",
+          "score": 14.367271787281462
+        },
+        {
+          "variant": "OUTPUT:partial",
+          "seed": 42,
+          "weight": 0.1,
+          "metric_key": "records[3].metrics.score",
+          "score": 14.39064672220459
+        },
+        {
+          "variant": "all_three",
+          "seed": 42,
+          "weight": 0.25,
+          "metric_key": "records[4].metrics.score",
+          "score": 14.369302669414703
+        },
+        {
+          "variant": "OUTPUT:set",
+          "seed": 42,
+          "weight": 0.25,
+          "metric_key": "records[5].metrics.score",
+          "score": 14.388735650157605
+        },
+        {
+          "variant": "OUTPUT:noisy",
+          "seed": 42,
+          "weight": 0.25,
+          "metric_key": "records[6].metrics.score",
+          "score": 14.372899681831424
+        },
+        {
+          "variant": "OUTPUT:partial",
+          "seed": 42,
+          "weight": 0.25,
+          "metric_key": "records[7].metrics.score",
+          "score": 14.387092583245344
+        },
+        {
+          "variant": "all_three",
+          "seed": 43,
+          "weight": 0.1,
+          "metric_key": "records[8].metrics.score",
+          "score": 14.385702760164119
+        },
+        {
+          "variant": "OUTPUT:set",
+          "seed": 43,
+          "weight": 0.1,
+          "metric_key": "records[9].metrics.score",
+          "score": 14.395092351472956
+        },
+        {
+          "variant": "OUTPUT:noisy",
+          "seed": 43,
+          "weight": 0.1,
+          "metric_key": "records[10].metrics.score",
+          "score": 14.38577069868801
+        },
+        {
+          "variant": "OUTPUT:partial",
+          "seed": 43,
+          "weight": 0.1,
+          "metric_key": "records[11].metrics.score",
+          "score": 14.384264955822823
+        },
+        {
+          "variant": "all_three",
+          "seed": 43,
+          "weight": 0.25,
+          "metric_key": "records[12].metrics.score",
+          "score": 14.362058871740187
+        },
+        {
+          "variant": "OUTPUT:set",
+          "seed": 43,
+          "weight": 0.25,
+          "metric_key": "records[13].metrics.score",
+          "score": 14.396889240016781
+        },
+        {
+          "variant": "OUTPUT:noisy",
+          "seed": 43,
+          "weight": 0.25,
+          "metric_key": "records[14].metrics.score",
+          "score": 14.35763917117525
+        },
+        {
+          "variant": "OUTPUT:partial",
+          "seed": 43,
+          "weight": 0.25,
+          "metric_key": "records[15].metrics.score",
+          "score": 14.386955706367823
+        }
+      ]
+    },
+    {
+      "id": "20260907_production_defect_learned_weights_r01",
+      "source": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01/results.json",
+      "protocol": {
+        "output": "experiments/ensembles/reports/20260907_production_defect_learned_weights_r01",
+        "labels": "data/AIC_data/train.csv",
+        "folds": "experiments/baseline_and_other/models/models/folds.csv",
+        "production": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+        "expected_production_score": 14.389712622909837,
+        "validation_source_config": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/config.json",
+        "sources": [
+          "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+          "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+          "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+        ],
+        "text_predictions": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz",
+        "seeds": [
+          42,
+          43
+        ],
+        "text_labels": [
+          "OUTPUT:set",
+          "OUTPUT:noisy",
+          "OUTPUT:partial"
+        ],
+        "bootstrap_draws": 500,
+        "bootstrap_seed": 20260907,
+        "optimizer": {
+          "method": "SLSQP",
+          "objective": "unweighted Bernoulli logloss on convexrawprobabilitymix",
+          "maxiter": 1000,
+          "ftol": 1e-10,
+          "bounds": [
+            0,
+            1
+          ],
+          "constraint": "sumweights1",
+          "initial3": [
+            0.45,
+            0.45,
+            0.1
+          ],
+          "initial4": [
+            0.45,
+            0.45,
+            0.1,
+            0
+          ],
+          "probability_epsilon": 1e-07,
+          "regularization": 0,
+          "gradient": "Exactclippedobjectivechainrule: active(raw>eps andraw<1-eps); boundaryderivative0 convention"
+        },
+        "splits": "calibration_splits3MultilabelStratifiedKFold2026",
+        "quality": "savedproductionbinaryexact",
+        "hyperparameter_search": false
+      },
+      "runs": [
+        {
+          "variant": "simplex3",
+          "seed": null,
+          "weight": null,
+          "metric_key": "records[0].metrics.score",
+          "score": 14.355385234145908
+        },
+        {
+          "variant": "simplex4_text",
+          "seed": 42,
+          "weight": null,
+          "metric_key": "records[1].metrics.score",
+          "score": 14.358285289096631
+        },
+        {
+          "variant": "simplex4_text",
+          "seed": 43,
+          "weight": null,
+          "metric_key": "records[2].metrics.score",
+          "score": 14.341112780454296
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          9.946803936967626
+        ]
+      ]
+    },
+    {
+      "id": "20260907_production_defect_f1_weights_r01",
+      "source": "experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/results.json",
+      "protocol": {
+        "output": "experiments/ensembles/reports/20260907_production_defect_f1_weights_r01",
+        "labels": "data/AIC_data/train.csv",
+        "folds": "experiments/baseline_and_other/models/models/folds.csv",
+        "production": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+        "expected_production_score": 14.389712622909837,
+        "validation_source_config": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/config.json",
+        "sources": [
+          "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+          "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+          "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+        ],
+        "text_predictions": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz",
+        "seeds": [
+          42,
+          43
+        ],
+        "text_labels": [
+          "OUTPUT:set",
+          "OUTPUT:noisy",
+          "OUTPUT:partial"
+        ],
+        "bootstrap_draws": 500,
+        "bootstrap_seed": 20260907,
+        "optimizer": {
+          "method": "fixedcoarsesimplexgrid",
+          "objective": "jointfitlabelF1usingoptimize_thresholds observedbreakpointsandits.001/.999bounds",
+          "step": 0.1,
+          "three_grid_points": 66,
+          "four_grid_points": 286,
+          "include_exact_baseline": true,
+          "B_includes_A_weights_text0": true,
+          "tie": "F1within1e-12:closestL1baseline(rounded12decimalsfordistanceties),thenlexicographicweights",
+          "refinement": false
+        },
+        "splits": "calibration_splits3MultilabelStratifiedKFold2026",
+        "quality": "savedproductionbinaryexact",
+        "hyperparameter_search": false
+      },
+      "runs": [
+        {
+          "variant": "simplex3",
+          "seed": null,
+          "metric_key": "records[0].metrics.score",
+          "score": 14.326359387849497
+        },
+        {
+          "variant": "simplex4_text",
+          "seed": 42,
+          "metric_key": "records[1].metrics.score",
+          "score": 14.330294639451214
+        },
+        {
+          "variant": "simplex4_text",
+          "seed": 43,
+          "metric_key": "records[2].metrics.score",
+          "score": 14.3349065715543
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          11.105028452991974
         ]
       ]
     }
