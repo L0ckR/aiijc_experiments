@@ -1,0 +1,34 @@
+{
+  "id": "20260907_flat_smooth_lowpoly_probe_r03",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Face-count-matched non-lowpoly controls determine whether the reverse flat/smooth direction in r02 is caused only by selecting low-face good objects.",
+  "baseline_id": "20260907_flat_smooth_lowpoly_probe_r02",
+  "created_at": "2026-09-07T07:29:40Z",
+  "updated_at": "2026-09-07T07:49:42Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "GO only to a larger split-isolated lowpoly screen: a face-count-matched feature reaches oriented AUC 0.751736 and AP 0.793467. No model-score or blend claim yet.",
+  "protocol": {
+    "data": "48 original-fold1/2 raw meshes with <=5000 faces",
+    "target": "lowpoly versus non-lowpoly descriptive separation",
+    "split": "24 deterministic positives, 24 unique nearest log-face-count negatives; fold0 excluded",
+    "preprocessing": "same welded six-view flat/smooth renderer as r02",
+    "calibration": "none",
+    "metric": "univariate oriented ROC AUC and AP only"
+  },
+  "provenance": {
+    "command": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/command.txt",
+    "config": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/config.json",
+    "device": "CPU",
+    "relevant_uncommitted_code": ["src/flat_smooth_raster.py", "scripts/flat_smooth_lowpoly_probe.py"]
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/config.json",
+    "command": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/command.txt",
+    "results": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/results.json",
+    "features": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/features.csv",
+    "report": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/README.md"
+  },
+  "observations": ["Small descriptive robustness check only; no classifier or score claim."]
+}

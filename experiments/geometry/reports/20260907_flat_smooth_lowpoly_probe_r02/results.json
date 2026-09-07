@@ -1,0 +1,113 @@
+{
+  "status": "completed_descriptive_probe",
+  "rows": 48,
+  "class_counts": {
+    "lowpoly": 24,
+    "good": 24
+  },
+  "selection": "non-fold0, <= 5000 faces, SHA256 deterministic within label strata",
+  "image_size": 64,
+  "views": 6,
+  "weld_tolerance": 1e-06,
+  "feature_dimensions": 15,
+  "best_univariate": {
+    "column": 14,
+    "roc_auc": 0.734375,
+    "direction": -1,
+    "average_precision_oriented": 0.7444117196467682
+  },
+  "all_univariate": [
+    {
+      "column": 0,
+      "roc_auc": 0.546875,
+      "direction": -1,
+      "average_precision_oriented": 0.5749950702798163
+    },
+    {
+      "column": 1,
+      "roc_auc": 0.515625,
+      "direction": -1,
+      "average_precision_oriented": 0.5246938726309777
+    },
+    {
+      "column": 2,
+      "roc_auc": 0.5659722222222222,
+      "direction": -1,
+      "average_precision_oriented": 0.6339504418096383
+    },
+    {
+      "column": 3,
+      "roc_auc": 0.5104166666666666,
+      "direction": -1,
+      "average_precision_oriented": 0.550462469280341
+    },
+    {
+      "column": 4,
+      "roc_auc": 0.5364583333333333,
+      "direction": -1,
+      "average_precision_oriented": 0.5978937016535435
+    },
+    {
+      "column": 5,
+      "roc_auc": 0.6111111111111112,
+      "direction": -1,
+      "average_precision_oriented": 0.6420347127282018
+    },
+    {
+      "column": 6,
+      "roc_auc": 0.5920138888888888,
+      "direction": -1,
+      "average_precision_oriented": 0.58082710672766
+    },
+    {
+      "column": 7,
+      "roc_auc": 0.6024305555555556,
+      "direction": -1,
+      "average_precision_oriented": 0.7086939584054157
+    },
+    {
+      "column": 8,
+      "roc_auc": 0.5850694444444444,
+      "direction": 1,
+      "average_precision_oriented": 0.6262199047096267
+    },
+    {
+      "column": 9,
+      "roc_auc": 0.6215277777777778,
+      "direction": -1,
+      "average_precision_oriented": 0.6543522589236522
+    },
+    {
+      "column": 10,
+      "roc_auc": 0.7222222222222223,
+      "direction": -1,
+      "average_precision_oriented": 0.7786278287443997
+    },
+    {
+      "column": 11,
+      "roc_auc": 0.6909722222222222,
+      "direction": -1,
+      "average_precision_oriented": 0.7298060357676563
+    },
+    {
+      "column": 12,
+      "roc_auc": 0.6440972222222222,
+      "direction": -1,
+      "average_precision_oriented": 0.717457460084661
+    },
+    {
+      "column": 13,
+      "roc_auc": 0.5434027777777779,
+      "direction": 1,
+      "average_precision_oriented": 0.6530594821376672
+    },
+    {
+      "column": 14,
+      "roc_auc": 0.734375,
+      "direction": -1,
+      "average_precision_oriented": 0.7444117196467682
+    }
+  ],
+  "seconds": 28.305491231993074,
+  "limitations": "Label-stratified small descriptive probe; no classifier F1, independent validation, semantic matching or LB claim."
+}

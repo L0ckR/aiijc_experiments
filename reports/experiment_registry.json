@@ -534,9 +534,89 @@
       "report": "experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/README.md",
       "results": "experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/results.json",
       "decision": "MLP64 13.109431 beats matched PCA64 by 0.200159 but trails raw CatBoost; no full refit"
+    },
+    {
+      "id": "20260907_render_view_anomaly_partialscale_r01",
+      "family": "tabular",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/tabular/reports/20260907_render_view_anomaly_partialscale_r01/experiment.json",
+      "results": "experiments/tabular/reports/20260907_render_view_anomaly_partialscale_r01/results.json",
+      "decision": "Feature-only partial/scale signal; advanced once to independent stack integration"
+    },
+    {
+      "id": "20260907_render_anomaly_current_stack_partialscale_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "rejected",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_render_anomaly_current_stack_partialscale_r01/experiment.json",
+      "results": "experiments/ensembles/reports/20260907_render_anomaly_current_stack_partialscale_r01/results.json",
+      "decision": "Current-stack score delta -0.210649/-0.214790; do not blend"
+    },
+    {
+      "id": "20260907_textness_morphology_screen_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "rejected",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/README.md",
+      "results": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/results.json",
+      "decision": "Morphology proxy mean score delta -0.059724; no OCR claim"
+    },
+    {
+      "id": "20260907_flat_smooth_lowpoly_probe_r01",
+      "family": "geometry",
+      "kind": "diagnostic",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/README.md",
+      "results": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/results.json",
+      "decision": "Raw-index smoothing reverse direction; welded follow-up required"
+    },
+    {
+      "id": "20260907_flat_smooth_lowpoly_probe_r02",
+      "family": "geometry",
+      "kind": "diagnostic",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r02/README.md",
+      "results": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r02/results.json",
+      "decision": "Welding helps separation but quality-good control remains confounded"
+    },
+    {
+      "id": "20260907_flat_smooth_lowpoly_probe_r03",
+      "family": "geometry",
+      "kind": "diagnostic",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/README.md",
+      "results": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/results.json",
+      "decision": "Face-matched AUC 0.751736/AP 0.793467; advance only to split-isolated expert"
+    },
+    {
+      "id": "20260907_flat_smooth_lowpoly_probe_r04",
+      "family": "geometry",
+      "kind": "diagnostic",
+      "state": "rejected",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r04/README.md",
+      "results": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r04/results.json",
+      "decision": "Expanded face-matched gate AUC 0.661296/AP 0.576163; r03 did not replicate"
+    },
+    {
+      "id": "20260907_exact_cgal_intersection_probe_r01",
+      "family": "geometry",
+      "kind": "diagnostic",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/README.md",
+      "results": "experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/results.json",
+      "decision": "Exact primitive feasible; raw pair count overlaps labels and needs a validity-aware feature bank"
     }
   ],
-  "updated_at": "2026-09-07T07:29:40Z",
+  "updated_at": "2026-09-07T07:57:10Z",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -6133,6 +6213,62 @@
       ],
       "metrics": [["delta_candidate_minus_pca", 0.2001594327928249]],
       "protocol": "Train1553/calibration500/screen1021; fixed30epoch metric-weighted MLP bottleneck; CatBoost and calibration isolated"
+    },
+    {
+      "id": "20260907_render_view_anomaly_partialscale_r01",
+      "source": "experiments/tabular/reports/20260907_render_view_anomaly_partialscale_r01/results.json",
+      "runs": [],
+      "metrics": [["partial_f1_control", 0.08051391862955032], ["partial_f1_anomaly", 0.18270799347471453], ["scale_f1_control", 0.023591665747988093], ["scale_f1_anomaly", 0.11224489795918367]],
+      "protocol": "Three-fold split-isolated weak-learner feature screen; no challenge-score claim"
+    },
+    {
+      "id": "20260907_render_anomaly_current_stack_partialscale_r01",
+      "source": "experiments/ensembles/reports/20260907_render_anomaly_current_stack_partialscale_r01/results.json",
+      "runs": [{"variant": "candidate", "seed": 42, "metric_key": "results[0].candidate.score", "score": 13.691323366848916}, {"variant": "candidate", "seed": 43, "metric_key": "results[1].candidate.score", "score": 14.18267541659217}],
+      "metrics": [["delta_seed42", -0.2106494892285653], ["delta_seed43", -0.21478988672286015]],
+      "protocol": "Frozen current-stack baseline; replace partial/scale only through split-isolated HGB"
+    },
+    {
+      "id": "20260907_textness_morphology_screen_r01",
+      "source": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/results.json",
+      "runs": [{"variant": "morphology", "seed": 42, "metric_key": "runs[1].metrics.score", "score": 13.304446}, {"variant": "morphology", "seed": 43, "metric_key": "runs[3].metrics.score", "score": 13.566462}],
+      "metrics": [["mean_delta", -0.05972448288006049]],
+      "protocol": "Matched frozen-SigLIP residual screen, 52 fixed morphology proxy features; no OCR"
+    },
+    {
+      "id": "20260907_flat_smooth_lowpoly_probe_r01",
+      "source": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/results.json",
+      "runs": [],
+      "metrics": [["best_oriented_auc", 0.6944444444444444], ["best_oriented_ap", 0.6221245723946095]],
+      "protocol": "48-row descriptive flat/smooth normal diagnostic; nonfold0, lowpoly versus quality-good"
+    },
+    {
+      "id": "20260907_flat_smooth_lowpoly_probe_r02",
+      "source": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r02/results.json",
+      "runs": [],
+      "metrics": [["best_oriented_auc", 0.734375], ["best_oriented_ap", 0.7444117196467682]],
+      "protocol": "Same 48 rows, coincident-position welding before smooth normals"
+    },
+    {
+      "id": "20260907_flat_smooth_lowpoly_probe_r03",
+      "source": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/results.json",
+      "runs": [],
+      "metrics": [["best_oriented_auc", 0.7517361111111112], ["best_oriented_ap", 0.7934666359753166]],
+      "protocol": "48-row descriptive diagnostic, face-count-matched non-lowpoly controls; no F1/score claim"
+    },
+    {
+      "id": "20260907_flat_smooth_lowpoly_probe_r04",
+      "source": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r04/results.json",
+      "runs": [],
+      "metrics": [["best_oriented_auc", 0.6612955729166667], ["best_oriented_ap", 0.5761627672357936]],
+      "protocol": "192-row descriptive replication, face-count-matched non-lowpoly controls; r03 effect not retained"
+    },
+    {
+      "id": "20260907_exact_cgal_intersection_probe_r01",
+      "source": "experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/results.json",
+      "runs": [],
+      "metrics": [["completed_meshes", 11], ["failed_meshes", 1]],
+      "protocol": "Exact CGAL self-intersection feasibility, 6 intersection/6 control raw meshes, <=5000 feature-derived faces"
     }
   ],
   "model_directories": [

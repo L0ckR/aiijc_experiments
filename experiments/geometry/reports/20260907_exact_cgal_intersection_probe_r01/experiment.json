@@ -1,0 +1,31 @@
+{
+  "id": "20260907_exact_cgal_intersection_probe_r01",
+  "family": "geometry",
+  "kind": "diagnostic",
+  "hypothesis": "CGAL exact triangle-pair predicates can run locally and expose an intersection signal that sampled proxies miss.",
+  "baseline_id": "siglip_intersection_screen",
+  "created_at": "2026-09-07T07:53:25Z",
+  "updated_at": "2026-09-07T07:57:10Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Exact CGAL is locally feasible, but raw pair count is not promoted: counts overlap strongly between labels and one raw mesh has an invalid or duplicate face.",
+  "protocol": {
+    "data": "12 deterministic raw meshes outside fold0, <=5000 faces",
+    "target": "6 intersection positives and 6 nonintersection controls",
+    "method": "CGAL Polygon Mesh Processing self_intersections over all triangle pairs",
+    "metric": "coverage and exact pair counts only"
+  },
+  "provenance": {
+    "command": "experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/command.txt",
+    "config": "experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/config.json",
+    "device": "CPU",
+    "code": ["src/cgal_self_intersections.cpp", "scripts/screen_cgal_self_intersections.py"],
+    "dependency_prefix": "/tmp/ai_challenge_cgal_prefix"
+  },
+  "artifacts": {
+    "results": "experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/results.json",
+    "per_mesh": "experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/per_mesh.csv",
+    "report": "experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/README.md"
+  },
+  "observations": ["Exact predicate smoke passed on synthetic disjoint and crossing meshes before data execution."]
+}

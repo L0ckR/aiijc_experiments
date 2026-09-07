@@ -1,0 +1,23 @@
+{
+  "id": "20260907_render_view_anomaly_partialscale_r01",
+  "family": "tabular",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "hypothesis": "New inter-view centroid/margin/fragmentation discrepancies add partial/scale signal beyond equal-width zero control.",
+  "protocol": {
+    "data": "data/AIC_data/train_stat_v1.csv",
+    "labels": "data/AIC_data/train.csv",
+    "folds": "experiments/baseline_and_other/models/models/folds.csv",
+    "outer_folds": 3,
+    "inner_fit_calibration": ".75/.25 seed42",
+    "models": "HGB max_iter120 leaf15 L2=10",
+    "control": "equal-width zeroed derived block"
+  },
+  "artifacts": {
+    "results": "experiments/tabular/reports/20260907_render_view_anomaly_partialscale_r01/results.json",
+    "config": "experiments/tabular/reports/20260907_render_view_anomaly_partialscale_r01/config.json",
+    "script": "scripts/render_view_anomaly_screen.py"
+  },
+  "decision": "GO for an independent integration gate: both labels improve against matched control, but this is feature-screen evidence only."
+}

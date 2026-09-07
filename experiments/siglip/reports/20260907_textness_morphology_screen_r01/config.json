@@ -1,0 +1,29 @@
+{
+  "arms": [
+    "zero",
+    "morphology"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "epochs": 8,
+  "batch": 64,
+  "learning_rate": 0.0005,
+  "weight_decay": 0.01,
+  "threads": 2,
+  "device": "cpu",
+  "train": 1553,
+  "calibration": 500,
+  "screen": 1021,
+  "resize": 96,
+  "feature_count": 52,
+  "advance": "mean score delta >= .15 and positive both seeds; quality AP nondecreasing both",
+  "selection": "fixed final epoch; no screen selection; all 11 output logits may change",
+  "source_hashes": {
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/screen_textness_morphology.py": "62cf8e1fc6497f77dec3e23636caa79a31fda5302348780254683e526651634c",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+  },
+  "split_manifest_sha256": "944494873b33a826ffb068e0d549c75f17fefd6717bec3471f331305fd9fbccb"
+}

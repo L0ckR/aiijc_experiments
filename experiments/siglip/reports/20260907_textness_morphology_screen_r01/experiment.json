@@ -1,0 +1,81 @@
+{
+  "id": "20260907_textness_morphology_screen_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Fixed morphology weak signals for text, diagrams and supports improve frozen SigLIP + geometry relative to an identical zero-feature residual control.",
+  "baseline_id": "zero arm of this run; single19_metric_rank_control historical reference",
+  "created_at": "2026-09-07T07:42:16.485658+00:00",
+  "updated_at": "2026-09-07T07:45:05.665352+00:00",
+  "state": "rejected",
+  "execution_status": "completed",
+  "decision": {
+    "advance": false,
+    "reason": "Both seed total-score deltas negative; mean -0.05972448288006049."
+  },
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "all 11 targets, motivated by abstract/simple",
+    "split": "single19_metric_rank_control manifest exact ids",
+    "fold": "train2, calibration1, screen1; fold0 excluded",
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "6 tiles resized96; 13 mask morphology stats pooled mean/std/min/max; new features standardized on train only; existing package geometry is train-only",
+    "calibration": "optimize_quality_blend on500 calibration rows only",
+    "metric": "src/metrics.py competition_score; 10*(quality binary F1 + support-weighted 10-defect F1)",
+    "selection": "8 fixed final epochs; one predefined morphology recipe; reused screen",
+    "geometry_preprocessing_evidence": "scripts/single19_sam_gate.py:57-60"
+  },
+  "provenance": {
+    "commit": "fb3bc5d8ff715569b68ffe9892f70df50b3e536e",
+    "command": ".venv/bin/python scripts/screen_textness_morphology.py --output experiments/siglip/reports/20260907_textness_morphology_screen_r01 --models experiments/siglip/models/20260907_textness_morphology_screen_r01",
+    "code_sha256": "62cf8e1fc6497f77dec3e23636caa79a31fda5302348780254683e526651634c",
+    "cpu": "2 threads",
+    "gpu": null,
+    "dependencies": {
+      "numpy": "2.5.2",
+      "scipy": "1.18.1",
+      "torch": "2.14.0+cu130",
+      "PIL": "12.3.0",
+      "sklearn": "1.9.0"
+    },
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "exit_code": 0,
+    "package_data_sha256": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8"
+  },
+  "artifacts": {
+    "command": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/command.txt",
+    "config": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/config.json",
+    "log": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/train.log",
+    "feature_names": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/feature_names.json",
+    "duplicate_audit": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/attention_duplicate_audit.md",
+    "results": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/results.json",
+    "decision": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/decision.json",
+    "features": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/features.npz",
+    "target_details": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/target_details.json",
+    "models": "experiments/siglip/models/20260907_textness_morphology_screen_r01",
+    "predictions": [
+      "experiments/siglip/reports/20260907_textness_morphology_screen_r01/zero_42.npz",
+      "experiments/siglip/reports/20260907_textness_morphology_screen_r01/morphology_42.npz",
+      "experiments/siglip/reports/20260907_textness_morphology_screen_r01/zero_43.npz",
+      "experiments/siglip/reports/20260907_textness_morphology_screen_r01/morphology_43.npz"
+    ],
+    "report": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/README.md"
+  },
+  "observations": [
+    "Existing FrozenViewHead already contains target-specific six-view attention; proposed report P0 attention is duplicate.",
+    "Text tower and tokenizer are absent from available timm SigLIP image snapshot; this run does not test semantic prompts.",
+    "No OCR dependencies available; features measure morphology only, not character recognition.",
+    "52 morphology features extracted on3074 six-view renders; complete CPU run123.32seconds.",
+    "Score: seed42 13.3186231176 ->13.3044460398; seed43 13.6717338108 ->13.5664619229.",
+    "Quality AP improved slightly both seeds, but competition score declined both; no promotion.",
+    "Both targeted tests passed by direct Python invocation; pytest module absent."
+  ],
+  "execution_evidence": {
+    "pid": 639831,
+    "command": "screen_textness_morphology.py",
+    "started_local": "2026-09-07 10:42:30",
+    "verified_by": "ps -eo pid,lstart,args"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "20260907_flat_smooth_lowpoly_probe_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Projected flat-versus-area-weighted-smooth normal differences expose visible faceting for lowpoly beyond face count.",
+  "baseline_id": "20260907_normal_structure_head_r01",
+  "created_at": "2026-09-07T07:29:40Z",
+  "updated_at": "2026-09-07T07:49:42Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Do not promote the raw-index smoothing recipe: the strongest feature has reverse direction (AUC 0.694444). Test coincident-position welding next.",
+  "protocol": {
+    "data": "48 deterministic original-fold1/2 raw meshes with <=5000 faces",
+    "target": "lowpoly versus quality=1 descriptive separation",
+    "split": "24 positives and 24 good controls selected by SHA256 within fixed strata; fold0 excluded",
+    "preprocessing": "six canonical orthographic 64px views, shared z-buffer, face normals versus area-weighted vertex normals",
+    "calibration": "none",
+    "metric": "univariate oriented ROC AUC and AP only"
+  },
+  "provenance": {
+    "command": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/command.txt",
+    "config": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/config.json",
+    "device": "CPU",
+    "relevant_uncommitted_code": ["src/flat_smooth_raster.py", "scripts/flat_smooth_lowpoly_probe.py"]
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/config.json",
+    "command": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/command.txt",
+    "results": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/results.json",
+    "features": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/features.csv",
+    "report": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/README.md"
+  },
+  "observations": [
+    "This is a first data gate, not a trained expert or score claim.",
+    "The good control does not fully match semantic category, so a positive result still requires a larger split-isolated expert."
+  ]
+}

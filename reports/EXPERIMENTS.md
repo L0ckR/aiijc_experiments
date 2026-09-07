@@ -872,6 +872,20 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 
 `20260907_supervised_mlp_catboost_screen_r01`: **historical/completed**. Metric-weighted nonlinear bottleneck64 **13.109431** против matched PCA64 **12.909271**, Δ+0.200159; обе половины метрики выросли. Это лучше PCA, но ниже прежнего raw-embedding CatBoost13.274512, поэтому full refit/LB не выбран. [Карточка](../experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/experiment.json), [результаты](../experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/results.json).
 
+## Быстрые проверки методов из отчёта — 2026-09-07
+
+`20260907_render_view_anomaly_partialscale_r01`: **historical/completed**. Новый centroid/margin/fragmentation блок улучшил отдельный split-isolated feature screen для partial (.080514→.182708) и scale (.023592→.112245), поэтому был передан в независимую интеграцию. [Карточка](../experiments/tabular/reports/20260907_render_view_anomaly_partialscale_r01/experiment.json), [результаты](../experiments/tabular/reports/20260907_render_view_anomaly_partialscale_r01/results.json).
+
+`20260907_render_anomaly_current_stack_partialscale_r01`: **rejected/completed**. В текущем сильном стеке тот же блок дал Δscore **−.210649/−.214790** на seeds42/43; fallback-контроль нулевого изменения прошёл. [Карточка](../experiments/ensembles/reports/20260907_render_anomaly_current_stack_partialscale_r01/experiment.json), [результаты](../experiments/ensembles/reports/20260907_render_anomaly_current_stack_partialscale_r01/results.json).
+
+`20260907_textness_morphology_screen_r01`: **rejected/completed**. 52 morphology proxy features для textness/diagram/supports дали Δscore **−.014177/−.105272** (mean −.059724); это не OCR. Label-specific attention уже реализован в baseline, а historical query-head был хуже. [Карточка](../experiments/siglip/reports/20260907_textness_morphology_screen_r01/experiment.json), [аудит attention](../experiments/siglip/reports/20260907_textness_morphology_screen_r01/attention_duplicate_audit.md).
+
+`20260907_flat_smooth_lowpoly_probe_r01` / `r02` / `r03`: **historical/completed**. r01 raw-index normals дал reverse AUC .694444; r02 welded normals — reverse AUC .734375; face-count-matched r03 дал expected-direction AUC **.751736**, AP **.793467**. Это маленький descriptive gate, поэтому запланирован только расширенный split-isolated expert. [r01](../experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/experiment.json), [r02](../experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r02/experiment.json), [r03](../experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/experiment.json).
+
+`20260907_flat_smooth_lowpoly_probe_r04`: **rejected/completed**. Expanded 96+96 face-matched gate не подтвердил r03: best AUC **.661296**, AP **.576163**. Обученный lowpoly expert не запускается. [Карточка](../experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r04/experiment.json), [результаты](../experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r04/results.json).
+
+`20260907_exact_cgal_intersection_probe_r01`: **historical/completed**. Exact CGAL smoke прошёл; на raw data completed 11/12, один mesh invalid/duplicate face. Raw pair counts positive24–7460 и negative0–23083 перекрываются, поэтому count не продвигается как одиночный feature. [Карточка](../experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/experiment.json), [результаты](../experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/results.json).
+
 ## Геометрия относительно семантических соседей — 2026-09-07
 
 `20260907_relative_geometry_features_r01`: completed CPU cache8964x108, fixed36raw columns, reference5961fold1/2, self0, fold0refs0. [Карточка](../experiments/geometry/reports/20260907_relative_geometry_features_r01/experiment.json).

@@ -1,0 +1,31 @@
+{
+  "id": "20260907_flat_smooth_lowpoly_probe_r04",
+  "family": "geometry",
+  "kind": "diagnostic",
+  "hypothesis": "The welded flat-versus-smooth normal difference retains lowpoly separation on a larger face-count-matched sample.",
+  "baseline_id": "20260907_flat_smooth_lowpoly_probe_r03",
+  "created_at": "2026-09-07T07:49:42Z",
+  "updated_at": "2026-09-07T07:53:25Z",
+  "state": "rejected",
+  "execution_status": "completed",
+  "decision": "Do not build an expert from this recipe: the expanded 96+96 gate falls to best AUC 0.661296 and AP 0.576163, so r03 was not stable.",
+  "protocol": {
+    "data": "192 original-fold1/2 raw meshes with <=5000 faces",
+    "target": "lowpoly versus face-count-matched non-lowpoly descriptive separation",
+    "split": "96 deterministic positives, 96 unique nearest-log-face-count negatives; fold0 excluded",
+    "preprocessing": "six canonical orthographic 64px views; coincident positions welded at 1e-6 before area-weighted smooth normals",
+    "metric": "univariate oriented ROC AUC and AP only"
+  },
+  "provenance": {
+    "command": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r04/command.txt",
+    "config": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r04/config.json",
+    "device": "CPU",
+    "code": ["src/flat_smooth_raster.py", "scripts/flat_smooth_lowpoly_probe.py"]
+  },
+  "artifacts": {
+    "results": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r04/results.json",
+    "features": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r04/features.csv",
+    "report": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r04/README.md"
+  },
+  "observations": ["Expanded descriptive gate only; a successful outcome still requires a fold-isolated trained expert."]
+}
