@@ -1,0 +1,45 @@
+{
+  "run_id": "20260907_siglip_full_oof_diagnostics_r01",
+  "output": "experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "oof": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv",
+  "assembly_sources": [
+    {"fold": 0, "path": "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv"},
+    {"fold": 1, "path": "models_research/single19_siglip_bce_fold1/oof_image_fold_1.csv"},
+    {"fold": 2, "path": "experiments/siglip/models/20260907_siglip_full_oof_fold2_s42_r01/finetune/oof_image_fold_2.csv"}
+  ],
+  "source_protocols": [
+    {
+      "fold": 0,
+      "head_config": "experiments/siglip/models/models_siglip2_so400m_bce/config.json",
+      "finetune_config": "experiments/siglip/models/models_siglip2_finetune/config.json",
+      "head": "attention, BCE, seed42, 40 epochs, CUDA, own-fold validation-selected checkpoint",
+      "finetune": "BCE, 3 epochs, last4 blocks, batch1, accumulation8, workers2, default grad_scale65536, own-fold validation-selected checkpoint"
+    },
+    {
+      "fold": 1,
+      "head_config": "experiments/siglip/models/models_siglip2_bce_fold1_v1/config.json",
+      "finetune_config": "models_research/single19_siglip_bce_fold1/config.json",
+      "head": "attention, BCE, seed42, 40 epochs, CPU, own-fold validation-selected checkpoint",
+      "finetune": "BCE, 3 epochs, last4 blocks, batch1, accumulation8, workers2, grad_scale1024, own-fold validation-selected checkpoint"
+    },
+    {
+      "fold": 2,
+      "head_config": "experiments/siglip/models/20260907_siglip_full_oof_fold2_s42_r01/head/config.json",
+      "finetune_config": "experiments/siglip/models/20260907_siglip_full_oof_fold2_s42_r01/finetune/config.json",
+      "head": "attention, BCE, seed42, 40 epochs, CUDA, own-fold validation-selected checkpoint",
+      "finetune": "BCE, 3 epochs, last4 blocks, batch1, accumulation8, workers2, grad_scale1024, own-fold validation-selected checkpoint"
+    }
+  ],
+  "protocol_heterogeneity": [
+    "fold0 fine-tune used default grad_scale65536, folds1/2 used 1024",
+    "fold1 frozen head config records CPU while folds0/2 record CUDA",
+    "all three heads and fine-tune checkpoints were selected on their own held fold, so model selection is not nested"
+  ],
+  "storage_provenance": "fold1 artifacts remain in models_research while folds0/2 use canonical experiment paths; this path difference is not scientific protocol heterogeneity",
+  "calibration_seed": 2026,
+  "calibration_parts": 3,
+  "cpu_threads": 2,
+  "gpu": false
+}

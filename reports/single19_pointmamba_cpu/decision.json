@@ -1,0 +1,44 @@
+{
+  "decision": "GO_BOUNDED_CPU_REFERENCE_ONLY",
+  "native_pretrained_contract": "NO_GO",
+  "gpu": "NO_GO",
+  "full_cache": "NO_GO",
+  "tests": {
+    "command": ".venv/bin/python -m unittest discover -s tests -p test_single19_pointmamba_cpu.py",
+    "passed": 4
+  },
+  "processed": 8,
+  "deterministic_variants": 32,
+  "seconds": 14.783492370013846,
+  "peak_rss_mib": 576.05859375,
+  "summary": {
+    "metric": {
+      "mean_removed": 1.0,
+      "max_removed": 8,
+      "max_depth": 14,
+      "hash_changed": 1
+    },
+    "bbox_unit": {
+      "mean_removed": 0.0,
+      "max_removed": 0,
+      "max_depth": 7,
+      "hash_changed": 0
+    }
+  },
+  "scope": "Pinned Hilbert helper plus independent deterministic NumPy FPS/KNN; no native equivalence claim",
+  "provenance_gate": "NO_GO until exact original-to-conversion mapping and numerical validation",
+  "limitations": [
+    "fixed-first FPS and stable CPU tie break not proven native-equivalent",
+    "shared Pointcept Hilbert implementation means no strict source-code ancestry independence",
+    "near-origin threshold may discard defect surface points",
+    "8 train meshes <=100k faces are not full-domain proof",
+    "checkpoint not downloaded or loaded; no GPU timing/memory/backward"
+  ],
+  "source_hashes": {
+    "src/single19_pointmamba_cpu.py": "c848f6b4386fb0aaf5f704a0b5d3abb8a41138c52845a49f69d134e1ec501f59",
+    "scripts/single19_pointmamba_cpu_audit.py": "b6fd333aeee1c6eba59e2e26f4525592af61fd19c8334fd2f15a4738c3a68f7b",
+    "tests/test_single19_pointmamba_cpu.py": "616529d7f1e07ab15178aa6e018abbddb222da5c50e0d865528fb1329bf5254a",
+    "reports/single19_pointmamba_candidate/metadata/converted_hilbert.py": "55f3993f83ac5f8add4826597d848db94843f46593574b5b8df21ceb3fa737e8",
+    "reports/single19_pointmamba_candidate/metadata/converted_model.py": "79fcd17b6bdb6503ea4080c45e3e0c6e6f9ffa3c0c84bc209fe9cc7a29b770e4"
+  }
+}

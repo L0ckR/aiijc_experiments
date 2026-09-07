@@ -1,0 +1,36 @@
+{
+  "method": "Visual-only Linear256to4 primitive geometry regression, SmoothL1 beta1; primary 11-logit inference unchanged",
+  "coefficient": 0.1,
+  "primitive_columns": [
+    "log_faces",
+    "adjacent_normal_cos_std",
+    "boundary_edge_ratio",
+    "log_components"
+  ],
+  "primitive_source_sha256": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+  "target_transform": "median imputation, mean/std train-only, std floor1e-6, clip[-5,5]",
+  "arms": [
+    "zero",
+    "aux"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "epochs": 8,
+  "batch": 64,
+  "lr": 0.0005,
+  "weight_decay": 0.01,
+  "train": 1553,
+  "calibration": 500,
+  "screen": 1021,
+  "package_manifest_sha256": "96e219374e1330883317f7f6137bfdff641117cd0882cfaa06e88258d03f7d62",
+  "source_sha256": {
+    "scripts/single19_visual_geometry_aux.py": "10861f366074ac4cc28f65ca93b1d8ce218ab9baac73ef72ff286f04e71dec4c",
+    "src/single19_visual_geometry_aux.py": "19ed7bd5f2279f5e91f1b5e8518d01b4ae6b3359101fe7d662866c3189423ddf",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+  },
+  "advance": "mean score delta>=.15, both seeds positive and quality AP nondeclining both",
+  "selection": "One recipe; final epoch only; identical auxiliary allocation/execution, zero-loss control; reused development screen, no threshold selection on screen."
+}

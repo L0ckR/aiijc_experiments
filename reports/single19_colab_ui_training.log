@@ -1,0 +1,167 @@
+FAST_BOOTSTRAP_DISPATCHED 2991
+{"stage": "installing_with_png_downloads", "time": 1788709392.2869895, "png_workers": 16, "early_rows": 2}
+Collecting timm==1.0.29
+  Downloading timm-1.0.29-py3-none-any.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.7/43.7 kB 2.6 MB/s eta 0:00:00
+Requirement already satisfied: pandas in /usr/local/lib/python3.13/dist-packages (2.2.3)
+Requirement already satisfied: scipy in /usr/local/lib/python3.13/dist-packages (1.16.3)
+Requirement already satisfied: scikit-learn in /usr/local/lib/python3.13/dist-packages (1.6.1)
+Collecting iterative-stratification
+  Downloading iterative_stratification-0.1.9-py3-none-any.whl.metadata (1.3 kB)
+Requirement already satisfied: requests in /usr/local/lib/python3.13/dist-packages (2.32.4)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.13/dist-packages (4.67.3)
+Requirement already satisfied: torch in /usr/local/lib/python3.13/dist-packages (from timm==1.0.29) (2.11.0+cu128)
+Requirement already satisfied: torchvision in /usr/local/lib/python3.13/dist-packages (from timm==1.0.29) (0.26.0+cu128)
+Requirement already satisfied: pyyaml in /usr/local/lib/python3.13/dist-packages (from timm==1.0.29) (6.0.3)
+Requirement already satisfied: huggingface_hub in /usr/local/lib/python3.13/dist-packages (from timm==1.0.29) (1.28.0)
+Requirement already satisfied: safetensors in /usr/local/lib/python3.13/dist-packages (from timm==1.0.29) (0.8.0)
+Requirement already satisfied: numpy>=1.26.0 in /usr/local/lib/python3.13/dist-packages (from pandas) (2.1.3)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.13/dist-packages (from pandas) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.13/dist-packages (from pandas) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.13/dist-packages (from pandas) (2026.3)
+Requirement already satisfied: joblib>=1.2.0 in /usr/local/lib/python3.13/dist-packages (from scikit-learn) (1.5.3)
+Requirement already satisfied: threadpoolctl>=3.1.0 in /usr/local/lib/python3.13/dist-packages (from scikit-learn) (3.6.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests) (3.4.9)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.13/dist-packages (from requests) (3.19)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.13/dist-packages (from requests) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.13/dist-packages (from requests) (2026.7.22)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.13/dist-packages (from python-dateutil>=2.8.2->pandas) (1.17.0)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub->timm==1.0.29) (8.5.0)
+Requirement already satisfied: filelock>=3.10.0 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub->timm==1.0.29) (3.32.4)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub->timm==1.0.29) (2025.3.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.5.2 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub->timm==1.0.29) (1.6.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub->timm==1.0.29) (0.28.1)
+Requirement already satisfied: packaging>=20.9 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub->timm==1.0.29) (26.3)
+Requirement already satisfied: typing-extensions>=4.1.0 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub->timm==1.0.29) (4.16.0)
+Requirement already satisfied: setuptools<82 in /usr/local/lib/python3.13/dist-packages (from torch->timm==1.0.29) (75.2.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch->timm==1.0.29) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch->timm==1.0.29) (3.6.1)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch->timm==1.0.29) (3.1.6)
+Requirement already satisfied: cuda-toolkit==12.8.1 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (12.8.1)
+Requirement already satisfied: cuda-bindings<13,>=12.9.4 in /usr/local/lib/python3.13/dist-packages (from torch->timm==1.0.29) (12.9.7)
+Requirement already satisfied: nvidia-cudnn-cu12==9.19.0.56 in /usr/local/lib/python3.13/dist-packages (from torch->timm==1.0.29) (9.19.0.56)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.13/dist-packages (from torch->timm==1.0.29) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.28.9 in /usr/local/lib/python3.13/dist-packages (from torch->timm==1.0.29) (2.28.9)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch->timm==1.0.29) (3.4.5)
+Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.13/dist-packages (from torch->timm==1.0.29) (3.6.0)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (12.8.4.1)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (12.8.90)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (11.3.3.83)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (1.13.1.3)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (12.8.90)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (12.5.8.93)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (12.8.93)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (12.8.93)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch->timm==1.0.29) (12.8.90)
+Requirement already satisfied: pillow!=8.3.*,>=5.3.0 in /usr/local/lib/python3.13/dist-packages (from torchvision->timm==1.0.29) (11.3.0)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings<13,>=12.9.4->torch->timm==1.0.29) (1.7.0)
+Requirement already satisfied: anyio in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface_hub->timm==1.0.29) (4.14.2)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface_hub->timm==1.0.29) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*->httpx<1,>=0.23.0->huggingface_hub->timm==1.0.29) (0.16.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy>=1.13.3->torch->timm==1.0.29) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2->torch->timm==1.0.29) (3.0.3)
+Downloading timm-1.0.29-py3-none-any.whl (2.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.6/2.6 MB 52.4 MB/s eta 0:00:00
+Downloading iterative_stratification-0.1.9-py3-none-any.whl (8.5 kB)
+Installing collected packages: iterative-stratification, timm
+  Attempting uninstall: timm
+    Found existing installation: timm 1.0.28
+    Uninstalling timm-1.0.28:
+      Successfully uninstalled timm-1.0.28
+Successfully installed iterative-stratification-0.1.9 timm-1.0.29
+{"stage": "fetching_exact_weights", "time": 1788709398.4787614, "revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9"}
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.27it/s]PNG 100 8964
+PNG 200 8964
+PNG 300 8964
+PNG 400 8964
+
+Fetching 2 files: 100%|██████████| 2/2 [00:49<00:00, 29.11s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:49<00:00, 24.79s/it]
+{"stage": "early_gradient_preflight", "time": 1788709449.4423704, "rows": 2, "benchmark": false}
+PNG 500 8964
+PNG 600 8964
+EARLY_PREFLIGHT_NOT_BENCHMARK {"ids": ["000ad3b9-75cf-4b8f-9786-de63f9a8ffa8", "0012e069-5caf-44fd-85e4-9a38f6eefd2e"], "revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9", "epochs": 3, "steps_per_epoch": 2}
+PNG 700 8964
+TRAINABLE 62080529
+epoch=1 step=2/2 loss=0.04956 seconds=3.0
+BACKBONE_UPDATE_MAX 1.0251998901367188e-05
+SMOKE_OK peak_bytes 2787348992
+epoch=2 step=2/2 loss=0.02470 seconds=0.7
+BACKBONE_UPDATE_MAX 7.62939453125e-06
+SMOKE_OK peak_bytes 3291920896
+epoch=3 step=2/2 loss=0.03042 seconds=0.7
+BACKBONE_UPDATE_MAX 2.5033950805664062e-06
+SMOKE_OK peak_bytes 3291920896
+FINISHED early_smoke
+PNG 800 8964
+{"stage": "gradient_preflight_passed_waiting_pngs", "time": 1788709486.5705328}
+PNG 900 8964
+PNG 1000 8964
+PNG 1100 8964
+PNG 1200 8964
+PNG 1300 8964
+PNG 1400 8964
+PNG 1500 8964
+PNG 1600 8964
+PNG 1700 8964
+PNG 1800 8964
+PNG 1900 8964
+PNG 2000 8964
+PNG 2100 8964
+PNG 2200 8964
+PNG 2300 8964
+PNG 2400 8964
+PNG 2500 8964
+PNG 2600 8964
+PNG 2700 8964
+PNG 2800 8964
+PNG 2900 8964
+PNG 3000 8964
+PNG 3100 8964
+PNG 3200 8964
+PNG 3300 8964
+PNG 3400 8964
+PNG 3500 8964
+PNG 3600 8964
+PNG 3700 8964
+PNG 3800 8964
+PNG 3900 8964
+PNG 4000 8964
+PNG 4100 8964
+PNG 4200 8964
+PNG 4300 8964
+PNG 4400 8964
+PNG 4500 8964
+PNG 4600 8964
+PNG 4700 8964
+PNG 4800 8964
+PNG 4900 8964
+PNG 5000 8964
+PNG 5100 8964
+PNG 5200 8964
+PNG 5300 8964
+PNG 5400 8964
+PNG 5500 8964
+PNG 5600 8964
+PNG 5700 8964
+PNG 5800 8964
+PNG 5900 8964
+PNG 6000 8964
+PNG 6100 8964
+PNG 6200 8964
+PNG 6300 8964
+PNG 6400 8964
+PNG 6500 8964
+PNG 6600 8964
+PNG 6700 8964
+PNG 6800 8964
+PNG 6900 8964
+PNG 7000 8964
+PNG 7100 8964
+PNG 7200 8964
+PNG 7300 8964

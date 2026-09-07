@@ -1,0 +1,92 @@
+{
+  "item_id": "0d8053f9-d6b6-4581-96fb-76614ea5859c",
+  "batch_ids": [
+    "0b671dd7-ee49-464b-920b-5a73857b471c",
+    "0b7d54e9-a282-4f28-90d9-77f7403cd238",
+    "0cd69e3c-e1d6-443c-908e-afb242e8beb5",
+    "0d8053f9-d6b6-4581-96fb-76614ea5859c"
+  ],
+  "original_tf32_flags": [
+    false,
+    true
+  ],
+  "note": "One-object diagnostic with original batch-of-four context. No reference predictions, model weights or thresholds changed.",
+  "families": {
+    "models": {
+      "original": {
+        "probabilities": {
+          "OUTPUT:abstract": 0.2550492584705353,
+          "OUTPUT:artifacts": 0.03219415247440338,
+          "OUTPUT:intersection": 0.1835552603006363,
+          "OUTPUT:lowpoly": 0.1159932091832161,
+          "OUTPUT:noisy": 0.020498182624578476,
+          "OUTPUT:open": 0.27530378103256226,
+          "OUTPUT:partial": 0.34487661719322205,
+          "OUTPUT:scale": 0.11950170993804932,
+          "OUTPUT:set": 0.21363674104213715,
+          "OUTPUT:simple": 0.7455723881721497,
+          "OUTPUT:quality": 0.002753886627033353
+        },
+        "max_abs_vs_wsl": 1.1827850365797588e-08,
+        "max_abs_vs_colab": 0.0002099896993636996,
+        "intersection_vs_colab": -0.0002099896993636996
+      },
+      "tf32_off": {
+        "probabilities": {
+          "OUTPUT:abstract": 0.25490856170654297,
+          "OUTPUT:artifacts": 0.03223823383450508,
+          "OUTPUT:intersection": 0.18376512825489044,
+          "OUTPUT:lowpoly": 0.11599936336278915,
+          "OUTPUT:noisy": 0.02051522396504879,
+          "OUTPUT:open": 0.2754136621952057,
+          "OUTPUT:partial": 0.34502503275871277,
+          "OUTPUT:scale": 0.11958084255456924,
+          "OUTPUT:set": 0.2136640101671219,
+          "OUTPUT:simple": 0.7456377148628235,
+          "OUTPUT:quality": 0.002756105037406087
+        },
+        "max_abs_vs_wsl": 0.00020986825489044403,
+        "max_abs_vs_colab": 1.4724128721832486e-07,
+        "intersection_vs_colab": -1.2174510954920947e-07
+      }
+    },
+    "models_runA": {
+      "original": {
+        "probabilities": {
+          "OUTPUT:abstract": 0.09569185972213745,
+          "OUTPUT:artifacts": 0.15478843450546265,
+          "OUTPUT:intersection": 0.31811484694480896,
+          "OUTPUT:lowpoly": 0.35461607575416565,
+          "OUTPUT:noisy": 0.09127664566040039,
+          "OUTPUT:open": 0.39901813864707947,
+          "OUTPUT:partial": 0.6394801139831543,
+          "OUTPUT:scale": 0.2751324474811554,
+          "OUTPUT:set": 0.12954546511173248,
+          "OUTPUT:simple": 0.591228187084198,
+          "OUTPUT:quality": 0.14010857045650482
+        },
+        "max_abs_vs_wsl": 1.3983154301122624e-08,
+        "max_abs_vs_colab": 5.396566040039019e-05,
+        "intersection_vs_colab": -1.2393055191017854e-05
+      },
+      "tf32_off": {
+        "probabilities": {
+          "OUTPUT:abstract": 0.09568729996681213,
+          "OUTPUT:artifacts": 0.15477968752384186,
+          "OUTPUT:intersection": 0.3181271553039551,
+          "OUTPUT:lowpoly": 0.35464009642601013,
+          "OUTPUT:noisy": 0.09122267365455627,
+          "OUTPUT:open": 0.3990046977996826,
+          "OUTPUT:partial": 0.6394777894020081,
+          "OUTPUT:scale": 0.2750857174396515,
+          "OUTPUT:set": 0.12953712046146393,
+          "OUTPUT:simple": 0.5912413597106934,
+          "OUTPUT:quality": 0.1401120275259018
+        },
+        "max_abs_vs_wsl": 5.397234544372853e-05,
+        "max_abs_vs_colab": 8.940200801887954e-08,
+        "intersection_vs_colab": -8.469604489969029e-08
+      }
+    }
+  }
+}

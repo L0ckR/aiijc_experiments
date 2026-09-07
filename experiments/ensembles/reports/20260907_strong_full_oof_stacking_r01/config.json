@@ -1,0 +1,26 @@
+{
+  "output": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01",
+  "models": "experiments/ensembles/models/20260907_strong_full_oof_stacking_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "sources": [
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "methods": [
+    "logistic_same_label",
+    "logistic_cross_label",
+    "catboost_cross_label"
+  ],
+  "config_note": "Logistic C.1 with fit-only scaler; CatBoost per label depth3 250 trees .03 L2=10 threads2; defaults fixed before evaluation",
+  "source_names": [
+    "siglip",
+    "dino",
+    "stat"
+  ]
+}

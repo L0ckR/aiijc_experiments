@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "priority": "next_after_EVA_only",
+  "remote_calls": false,
+  "watcher": false,
+  "checkpoint": {
+    "path": "checkpoint/ss_enc_conv3d_16l8_fp16.safetensors",
+    "bytes": 119068016,
+    "sha256": "107874eeaa0feb82f51b19db5da7db534fb7e7f19e5a122b9ff1bc2e258bfc6d"
+  },
+  "source": {
+    "path": "source/encoder.py",
+    "sha256": "3893ab80d8a74e59584a579a2b36e7c86315582557dbbc0d3d06bf71fd6e40f4",
+    "upstream_commit": "442aa1e1afb9014e80681d3bf604e8d728a86ee7"
+  },
+  "input": {
+    "path": "input/occupancy.npz",
+    "sha256": "cbfe8a643e95551c95ea484eb051c88339232a15bf93f8196bd2a5160869dff3",
+    "shape": [64, 64, 64],
+    "dtype": "uint8"
+  },
+  "execution_gate": {
+    "runner": {
+      "path": "run_colab_smoke.py",
+      "sha256": "2e3e75b1c412412ff5f9988efb795fe2cf05816bafe3440665e37f30041e07c4"
+    },
+    "device": "T4 only",
+    "minimum_free_gib": 4.5,
+    "kernel_deadline_seconds": 300,
+    "command": "timeout 300s python run_colab_smoke.py"
+  },
+  "prohibited": ["decoder", "full_cache", "training", "watcher", "remote_dispatch"]
+}

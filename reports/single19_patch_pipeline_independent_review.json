@@ -1,0 +1,18 @@
+{
+  "observed_at": 1788718260.9392066,
+  "pid": 472153,
+  "status_snapshot": {
+    "stage": "waiting_pool_only_terminal",
+    "time": 1788718242.7915308,
+    "pid": 472153
+  },
+  "claim_owner": "472153",
+  "prerequisite_identity_matches": true,
+  "prerequisite_cmd_matches": true,
+  "all_source_hashes_match": true,
+  "untracked_live_child_lock_reacquired": true,
+  "child_still_live": true,
+  "status": "blocked_on_spawn_tracking_signal_window",
+  "finding": "Handled SIGTERM/SIGINT after Popen but before track_child enters finally release with self.child=None. Explicit LOCK_UN unlocks shared file description while inherited child remains alive. Independent CPU reproduction reacquired the lease with child still alive.",
+  "fix": "Make spawning/tracking atomic against handled signals (pthread_sigmask around Popen plus track_child), or introduce fail-closed spawning state before Popen and never explicit LOCK_UN when child ownership may be unknown; add regression test before rearm."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "20260907_simple_lowpoly_gate_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "A learned gate can retain uniquely correct stat decisions for simple/lowpoly without accepting unconditional stat replacement errors.",
+  "baseline_id": "20260907_current_full_stacking_fold0_r01",
+  "created_at": "2026-09-06T23:14:35Z",
+  "updated_at": "2026-09-06T23:18:00Z",
+  "state": "failed",
+  "execution_status": "completed",
+  "decision": "INVALID: held-label supports entered the calibration objective and baseline gate-feature thresholds differed between calibration and held. Preserve fitted models only for corrected r02 recalibration; do not use r01 scores.",
+  "protocol": {
+    "data": "current fold0 OOF block; 3003 rows",
+    "targets": ["OUTPUT:lowpoly", "OUTPUT:simple"],
+    "gate_label": "internally cross-fitted inside fit; this part remains valid",
+    "invalidity": "calibration objective used full-fold supports and baseline gate feature used unmatched threshold recipes"
+  },
+  "provenance": {
+    "command": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r01/command.txt",
+    "configuration": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r01/config.json",
+    "script": "scripts/simple_lowpoly_gate.py",
+    "device": "CPU",
+    "script_sha256": "fb94c1c32bb73e812a130596ec53acceaaa2624ea09e0c12cf36c69a737ddd19"
+  },
+  "artifacts": {
+    "invalid_results": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r01/results.json",
+    "models_reused_by_r02": "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01",
+    "corrected_run": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/experiment.json"
+  },
+  "observations": {
+    "measured": "Invalidated; retained only for provenance.",
+    "limitations": "Do not cite r01 metrics.",
+    "next_step": "Use r02 corrected recalibration without refitting."
+  }
+}

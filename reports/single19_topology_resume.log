@@ -1,0 +1,31 @@
+{"resumed_verified_rows": 278, "salvaged_rows": 2, "regular": 2764, "serial_oversized": 32}
+{"done": 300, "rows": 3074, "total_extraction_seconds": 117.2699509029917}
+{"done": 400, "rows": 3074, "total_extraction_seconds": 161.51263666898012}
+{"done": 500, "rows": 3074, "total_extraction_seconds": 194.89247829696978}
+{"done": 600, "rows": 3074, "total_extraction_seconds": 233.40660351497354}
+{"done": 700, "rows": 3074, "total_extraction_seconds": 264.5799899149861}
+{"done": 800, "rows": 3074, "total_extraction_seconds": 294.6173781339894}
+{"done": 900, "rows": 3074, "total_extraction_seconds": 327.0695906759938}
+{"done": 1000, "rows": 3074, "total_extraction_seconds": 361.5300608529942}
+{"done": 1100, "rows": 3074, "total_extraction_seconds": 408.59858925896697}
+{"done": 1200, "rows": 3074, "total_extraction_seconds": 432.53668929298874}
+{"done": 1300, "rows": 3074, "total_extraction_seconds": 460.93465929396916}
+{"done": 1400, "rows": 3074, "total_extraction_seconds": 488.0470190499909}
+{"done": 1500, "rows": 3074, "total_extraction_seconds": 536.855914256972}
+{"done": 1600, "rows": 3074, "total_extraction_seconds": 570.7373689889791}
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_topology_resume.py", line 72, in <module>
+    for f in ready:del pending[f];commit(f.result())
+                                         ^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_topology_resume.py", line 51, in extract
+    if process.returncode or not r['ok']:raise RuntimeError('worker_failed:'+item+':'+r.get('error','exit'))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: worker_failed:2246ab44-0920-467a-b057-c8ac96b3a3db:ValueError:nonmanifold_budget_exceeded

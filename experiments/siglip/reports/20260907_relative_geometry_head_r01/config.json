@@ -1,0 +1,21 @@
+{
+  "report": "experiments/siglip/reports/20260907_relative_geometry_head_r01",
+  "models": "experiments/siglip/models/20260907_relative_geometry_head_r01",
+  "cache": "data/siglip2_so400m384",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "selection": "experiments/tabular/models/models_stat_v1/selection.json",
+  "relative_features": "experiments/geometry/reports/20260907_relative_geometry_features_r01/features.npz",
+  "baseline": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/predictions.npz",
+  "splits": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/splits.npz",
+  "seeds": [
+    42,
+    43
+  ],
+  "epochs": 8,
+  "threads": 2,
+  "variants": [
+    "zero_relative_control",
+    "relative_geometry"
+  ]
+}

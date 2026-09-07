@@ -1,0 +1,8 @@
+{
+  "status": "failed_before_predictions",
+  "error": "held baseline recipe mismatch",
+  "cause": "The attempted no-refit correction exposed that r01 gate labels used .5 SigLIP + .5 DINO instead of the exact .45 SigLIP + .45 DINO + .10 stat defect block baseline.",
+  "attempt_script_sha256": "26ae1dfc8623ff0bb2991e1b5b397151d7b757ae261127f6ab00cb578c89e1e3",
+  "outputs_created": false,
+  "resolution": "Refit the same 24 bounded CPU gate models with exact-block internally cross-fitted gate labels in r02."
+}

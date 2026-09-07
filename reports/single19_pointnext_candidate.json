@@ -1,0 +1,57 @@
+{
+  "status": "one_fallback_selected_metadata_only",
+  "model_id": "torch-pointcloud/pointnext-sm-c64.modelnet40.openpoints",
+  "revision": "90cdcfcb5caf9140d423eafa33902d0fcecd334a",
+  "weight_file": "model.safetensors",
+  "weight_sha256": "9379baa767b7120e55fe8a7b35228f15a57c1c8a5b392dd951bfbec41a328c7b",
+  "weight_bytes": 18172424,
+  "explicit_weight_license": "mit",
+  "publisher": "torch-pointcloud conversion, not original-author release",
+  "upstream": "guochengqian/PointNeXt MIT",
+  "upstream_hf_status": 401,
+  "conversion_card_sha256": "ac4a58d33d4ed8a2383be070335df52a43f40b846a49db3d2536d0cc2ea7dd04",
+  "local_source_sha256": {
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/models/pointnext.py": "0140264928f75958f9fc75619e52181487be038bcac10b835bc43e1fdb435f3b",
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/layers/pointnext_blocks.py": "031936733e141f2bfe7ce8e0a00355187893c085b58eadaf6062c046f1c34956",
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/layers/pointnet2_blocks.py": "c81991290785b03f74582e990763afa6c94ea5b1d4d0de784c93262b4223811c",
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/layers/pools.py": "8b0198559162c96cfef0c108c6de73b51e4c6c4632069aed02ee7d66a6537885",
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/utils/cluster.py": "4013c68bc101d370cdde38ba896c81012d8577e16d303c4bf12996d3c85c9e7e",
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/models/_registry.py": "f3f47a5705184466e63859dff811b1bfea539108fb716772f7966716527da44e"
+  },
+  "cpu_feasibility": {
+    "model": "pointnext-sm-c64.modelnet40.openpoints",
+    "pretrained": false,
+    "parameters": 4528808,
+    "weight_grad_adam_gib": 0.06748449802398682,
+    "feature_shape": [
+      2,
+      1024
+    ],
+    "input_points_per_item": 1024,
+    "batch": 2,
+    "version": "0.0.1",
+    "stem_grad_finite_nonzero": true,
+    "input_grad_finite_nonzero": true,
+    "seconds": 1.676719575014431,
+    "reference_grouping_substitution": true,
+    "original_torch_cluster_available": false,
+    "original_torch_scatter_available": false,
+    "strict_pretrained_verified": false,
+    "GPU": false,
+    "weights_downloaded": false,
+    "limitation": "Actual torch_cluster and torch_scatter dependencies missing. Reference FPS/ball query validates architecture and gradients only; native radius truncation/CUDA ties need later equivalence.",
+    "transform": "Compose(\n  CopyItems(keys=('pos',), allow_missing_keys=False, names=('origin_pos',)),\n  FarthestPointSample(keys=('pos', 'normal'), allow_missing_keys=False, pos_key='pos', num_samples=1024, ratio=None, random_start=False, dst_index_key='index')\n)"
+  },
+  "GPU": false,
+  "weights_downloaded": false,
+  "full_gate_started": false,
+  "blocked_native_ops": [
+    "torch_cluster",
+    "torch_scatter"
+  ],
+  "future_smoke_cap_gib": 3.5,
+  "future_required_free_gib": 4.5,
+  "future_lease": "reports/single19_gpu_start.lease",
+  "future_batch": 4,
+  "future_accumulation": 4
+}

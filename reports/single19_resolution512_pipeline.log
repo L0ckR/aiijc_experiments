@@ -1,0 +1,210 @@
+{"stage": "waiting_free_gpu", "time": 1788714823.9129007, "pipeline_pid": 457429, "free_bytes": 1256194048, "required_bytes": 6442450944}
+{"stage": "gpu_smoke", "time": 1788717800.7729409, "pipeline_pid": 457429, "free_bytes": 6523191296}
+CHILD 470647 reports/single19_resolution512_cuda_smoke.log
+TRAINABLE 77318881
+epoch=1 step=2/2 loss=0.13212 seconds=58.4
+BACKBONE_UPDATE_MAX 1.0251998901367188e-05
+POOL_SMOKE {"epoch": 1, "pool_parameter_updates": {"latent": 9.998446330428123e-06, "q.weight": 9.984010830521584e-06, "q.bias": 1.0132789611816406e-05, "kv.weight": 1.0013580322265625e-05, "kv.bias": 1.0132789611816406e-05, "proj.weight": 1.0028481483459473e-05, "proj.bias": 1.1444091796875e-05, "norm.weight": 1.0251998901367188e-05, "norm.bias": 1.0251998901367188e-05, "mlp.fc1.weight": 1.0028481483459473e-05, "mlp.fc1.bias": 1.0251998901367188e-05, "mlp.fc2.weight": 1.0028481483459473e-05, "mlp.fc2.bias": 1.0251998901367188e-05}, "frozen_parameters_checked": 279, "scheduler_horizon": 3, "executed_epoch_budget": 1, "peak_bytes": 3394674688, "reserved_bytes": 3667918848}
+SMOKE_OK peak_bytes 3394674688
+FINISHED reports/single19_resolution512_cuda_smoke
+{"stage": "training_resolution512", "time": 1788717891.540067, "pipeline_pid": 457429, "free_bytes": 7197425664}
+CHILD 471176 reports/single19_siglip_resolution512_fold1.log
+TRAINABLE 77318881
+epoch=1 step=100/5999 loss=0.27925 seconds=167.6
+epoch=1 step=200/5999 loss=0.30580 seconds=292.3
+epoch=1 step=300/5999 loss=0.31359 seconds=358.6
+epoch=1 step=400/5999 loss=0.29500 seconds=415.4
+epoch=1 step=500/5999 loss=0.30048 seconds=482.4
+epoch=1 step=600/5999 loss=0.28716 seconds=552.7
+epoch=1 step=700/5999 loss=0.29190 seconds=625.4
+epoch=1 step=800/5999 loss=0.29433 seconds=699.6
+epoch=1 step=900/5999 loss=0.29631 seconds=752.2
+epoch=1 step=1000/5999 loss=0.29546 seconds=799.4
+epoch=1 step=1100/5999 loss=0.29159 seconds=846.7
+epoch=1 step=1200/5999 loss=0.28110 seconds=894.1
+epoch=1 step=1300/5999 loss=0.28176 seconds=941.8
+epoch=1 step=1400/5999 loss=0.28815 seconds=989.2
+epoch=1 step=1500/5999 loss=0.29047 seconds=1036.6
+epoch=1 step=1600/5999 loss=0.29331 seconds=1084.2
+epoch=1 step=1700/5999 loss=0.29465 seconds=1131.7
+epoch=1 step=1800/5999 loss=0.29578 seconds=1179.3
+epoch=1 step=1900/5999 loss=0.29428 seconds=1226.6
+epoch=1 step=2000/5999 loss=0.29451 seconds=1274.3
+epoch=1 step=2100/5999 loss=0.29753 seconds=1322.0
+epoch=1 step=2200/5999 loss=0.29425 seconds=1369.5
+epoch=1 step=2300/5999 loss=0.29564 seconds=1417.4
+epoch=1 step=2400/5999 loss=0.29484 seconds=1465.0
+epoch=1 step=2500/5999 loss=0.29368 seconds=1511.7
+epoch=1 step=2600/5999 loss=0.29171 seconds=1559.2
+epoch=1 step=2700/5999 loss=0.29084 seconds=1604.9
+epoch=1 step=2800/5999 loss=0.29124 seconds=1649.2
+epoch=1 step=2900/5999 loss=0.28946 seconds=1692.4
+epoch=1 step=3000/5999 loss=0.29111 seconds=1734.4
+epoch=1 step=3100/5999 loss=0.28898 seconds=1776.4
+epoch=1 step=3200/5999 loss=0.29087 seconds=1819.9
+epoch=1 step=3300/5999 loss=0.29473 seconds=1863.3
+epoch=1 step=3400/5999 loss=0.29150 seconds=1906.6
+epoch=1 step=3500/5999 loss=0.29312 seconds=1949.9
+epoch=1 step=3600/5999 loss=0.29273 seconds=1993.3
+epoch=1 step=3700/5999 loss=0.29245 seconds=2036.6
+epoch=1 step=3800/5999 loss=0.29238 seconds=2079.9
+epoch=1 step=3900/5999 loss=0.29482 seconds=2123.4
+epoch=1 step=4000/5999 loss=0.29605 seconds=2166.8
+epoch=1 step=4100/5999 loss=0.29616 seconds=2210.1
+epoch=1 step=4200/5999 loss=0.29537 seconds=2253.4
+epoch=1 step=4300/5999 loss=0.29548 seconds=2294.8
+epoch=1 step=4400/5999 loss=0.29656 seconds=2311.8
+epoch=1 step=4500/5999 loss=0.29540 seconds=2328.7
+epoch=1 step=4600/5999 loss=0.29465 seconds=2345.7
+epoch=1 step=4700/5999 loss=0.29474 seconds=2363.4
+epoch=1 step=4800/5999 loss=0.29512 seconds=2402.8
+epoch=1 step=4900/5999 loss=0.29354 seconds=2445.7
+epoch=1 step=5000/5999 loss=0.29241 seconds=2488.6
+epoch=1 step=5100/5999 loss=0.29224 seconds=2531.5
+epoch=1 step=5200/5999 loss=0.29102 seconds=2574.3
+epoch=1 step=5300/5999 loss=0.29203 seconds=2617.0
+epoch=1 step=5400/5999 loss=0.29190 seconds=2659.8
+epoch=1 step=5500/5999 loss=0.29106 seconds=2702.6
+epoch=1 step=5600/5999 loss=0.29270 seconds=2745.4
+epoch=1 step=5700/5999 loss=0.29251 seconds=2788.3
+epoch=1 step=5800/5999 loss=0.29214 seconds=2831.2
+epoch=1 step=5900/5999 loss=0.29084 seconds=2874.0
+epoch=1 step=5999/5999 loss=0.29347 seconds=2916.5
+VALID {'epoch': 1, 'metrics': {'quality_f1': 0.7533039647577092, 'artefacts_f1': 0.7035812865855473, 'score': 14.568852513432567}}
+FINISHED models_research/single19_siglip_resolution512_fold1
+{"stage": "paired_audit", "time": 1788721769.945841, "pipeline_pid": 457429}
+CHILD 491573 reports/single19_resolution512_fold1/versus_pool_last4.log
+{
+  "rows": 2965,
+  "fold": 1,
+  "paths": {
+    "baseline": "reports/single19_pool_fold1_independent/oof_image_fold_1.csv",
+    "candidate": "reports/single19_resolution512_fold1/oof_image_fold_1.csv"
+  },
+  "results": {
+    "baseline": {
+      "cross_calibrated": {
+        "quality_f1": 0.7437837837837837,
+        "artefacts_f1": 0.6939817535463193,
+        "score": 14.37765537330103
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7534685165421559,
+        "artefacts_f1": 0.7049180619336616,
+        "score": 14.583865784758174
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7625570776255708,
+        "OUTPUT:artifacts": 0.3153846153846154,
+        "OUTPUT:intersection": 0.1037037037037037,
+        "OUTPUT:lowpoly": 0.647887323943662,
+        "OUTPUT:noisy": 0.8554979850316637,
+        "OUTPUT:open": 0.34558823529411764,
+        "OUTPUT:partial": 0.6228373702422145,
+        "OUTPUT:scale": 0.2616822429906542,
+        "OUTPUT:set": 0.646875,
+        "OUTPUT:simple": 0.7424023154848046,
+        "OUTPUT:quality": 0.7437837837837837
+      }
+    },
+    "candidate": {
+      "cross_calibrated": {
+        "quality_f1": 0.7469879518072289,
+        "artefacts_f1": 0.6916837746943741,
+        "score": 14.386717265016031
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7533039647577092,
+        "artefacts_f1": 0.7035812865855473,
+        "score": 14.568852513432567
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.764774044032445,
+        "OUTPUT:artifacts": 0.30711610486891383,
+        "OUTPUT:intersection": 0.13008130081300814,
+        "OUTPUT:lowpoly": 0.6507537688442211,
+        "OUTPUT:noisy": 0.8546712802768166,
+        "OUTPUT:open": 0.32,
+        "OUTPUT:partial": 0.5912408759124088,
+        "OUTPUT:scale": 0.25263157894736843,
+        "OUTPUT:set": 0.6460587326120556,
+        "OUTPUT:simple": 0.7440890125173852,
+        "OUTPUT:quality": 0.7469879518072289
+      }
+    }
+  },
+  "delta": 0.00906189171500138,
+  "paired_bootstrap_95": [
+    -0.15621484042676878,
+    0.1602164614282592
+  ],
+  "note": "Individual models, no blending. Same original validation IDs. Within-fold calibration for fold>=0; original-fold calibration for full OOF. Checkpoint/feature selection already used validation labels: not nested or independent validation."
+}
+CHILD 491579 reports/single19_resolution512_fold1/versus_metric_last4.log
+{
+  "rows": 2965,
+  "fold": 1,
+  "paths": {
+    "baseline": "reports/single19_metric_fold1_epoch1/oof_image_fold_1.csv",
+    "candidate": "reports/single19_resolution512_fold1/oof_image_fold_1.csv"
+  },
+  "results": {
+    "baseline": {
+      "cross_calibrated": {
+        "quality_f1": 0.7326086956521739,
+        "artefacts_f1": 0.6906781775015242,
+        "score": 14.23286873153698
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7488888888888889,
+        "artefacts_f1": 0.704786292106107,
+        "score": 14.536751809949958
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7505773672055427,
+        "OUTPUT:artifacts": 0.32,
+        "OUTPUT:intersection": 0.1037037037037037,
+        "OUTPUT:lowpoly": 0.6314363143631436,
+        "OUTPUT:noisy": 0.855031267765776,
+        "OUTPUT:open": 0.34649122807017546,
+        "OUTPUT:partial": 0.6041666666666666,
+        "OUTPUT:scale": 0.27450980392156865,
+        "OUTPUT:set": 0.6507936507936508,
+        "OUTPUT:simple": 0.7436823104693141,
+        "OUTPUT:quality": 0.7326086956521739
+      }
+    },
+    "candidate": {
+      "cross_calibrated": {
+        "quality_f1": 0.7469879518072289,
+        "artefacts_f1": 0.6916837746943741,
+        "score": 14.386717265016031
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7533039647577092,
+        "artefacts_f1": 0.7035812865855473,
+        "score": 14.568852513432567
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.764774044032445,
+        "OUTPUT:artifacts": 0.30711610486891383,
+        "OUTPUT:intersection": 0.13008130081300814,
+        "OUTPUT:lowpoly": 0.6507537688442211,
+        "OUTPUT:noisy": 0.8546712802768166,
+        "OUTPUT:open": 0.32,
+        "OUTPUT:partial": 0.5912408759124088,
+        "OUTPUT:scale": 0.25263157894736843,
+        "OUTPUT:set": 0.6460587326120556,
+        "OUTPUT:simple": 0.7440890125173852,
+        "OUTPUT:quality": 0.7469879518072289
+      }
+    }
+  },
+  "delta": 0.15384853347905114,
+  "paired_bootstrap_95": [
+    -0.020105624666466412,
+    0.3214439977492013
+  ],
+  "note": "Individual models, no blending. Same original validation IDs. Within-fold calibration for fold>=0; original-fold calibration for full OOF. Checkpoint/feature selection already used validation labels: not nested or independent validation."
+}
+{"stage": "complete", "time": 1788721782.3732123, "pipeline_pid": 457429, "exitcode": 0, "audit": "reports/single19_resolution512_fold1"}

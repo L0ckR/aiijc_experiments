@@ -1,0 +1,26 @@
+/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+{
+  "model": "pointnext-sm-c64.modelnet40.openpoints",
+  "pretrained": false,
+  "parameters": 4528808,
+  "weight_grad_adam_gib": 0.06748449802398682,
+  "feature_shape": [
+    2,
+    1024
+  ],
+  "input_points_per_item": 1024,
+  "batch": 2,
+  "version": "0.0.1",
+  "stem_grad_finite_nonzero": true,
+  "input_grad_finite_nonzero": true,
+  "seconds": 1.676719575014431,
+  "reference_grouping_substitution": true,
+  "original_torch_cluster_available": false,
+  "original_torch_scatter_available": false,
+  "strict_pretrained_verified": false,
+  "GPU": false,
+  "weights_downloaded": false,
+  "limitation": "Actual torch_cluster and torch_scatter dependencies missing. Reference FPS/ball query validates architecture and gradients only; native radius truncation/CUDA ties need later equivalence.",
+  "transform": "Compose(\n  CopyItems(keys=('pos',), allow_missing_keys=False, names=('origin_pos',)),\n  FarthestPointSample(keys=('pos', 'normal'), allow_missing_keys=False, pos_key='pos', num_samples=1024, ratio=None, random_start=False, dst_index_key='index')\n)"
+}

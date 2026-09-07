@@ -1,0 +1,12 @@
+{"stage": "waiting_live_extraction", "time": 1788710977.7839527, "waiter_pid": 438369, "extraction_pid": 436127}
+{"stage": "pending_or_failed", "time": 1788711127.7971308, "waiter_pid": 438369, "extraction_pid": 436127, "error": "Resume extraction failed; inspect data/single19_topology_compact/resume_failed.json"}
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_topology_gate.py", line 165, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_topology_gate.py", line 121, in main
+    wait_for_review(Path(args.cache),Path(args.wait_review),args.extraction_pid,Path('reports/single19_topology_gate_waiter.json'))
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_topology_gate.py", line 105, in wait_for_review
+    if failure.exists():raise RuntimeError('Resume extraction failed; inspect '+str(failure))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Resume extraction failed; inspect data/single19_topology_compact/resume_failed.json

@@ -1,0 +1,11 @@
+REMOTE_AUTH_CLEANUP_UNCONFIRMED; preinstalled 120-second watchdog remains responsible
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_drive_attach.py", line 121, in <module>
+    main()
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_drive_attach.py", line 106, in main
+    ready = run(['colab', 'exec', '-s', args.session, '-f', str(prepare), '--timeout', '30'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_drive_attach.py", line 84, in run
+    raise RuntimeError(safe[-2000:])
+RuntimeError: [colab] Session 'single19-aug' appears to be lost (404/401). Cleaning up.
+

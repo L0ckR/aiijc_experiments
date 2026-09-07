@@ -1,0 +1,118 @@
+{
+  "source": "models_research/single19_siglip_last1_fold1",
+  "sha256": {
+    "config.json": "95879607595d16725853e48295b8c514a458beaffdefcfd2e4ca734f7a501bc3",
+    "history.json": "01e87c155186d83d2cacb166750b6e9aa58dca97fc67f406faa46649c03bbc20",
+    "oof_image_fold_1.csv": "a8f1c75cdda703ab2553efb32d18384008f2ba8c33b74f7230bf15cea37c3ae7"
+  },
+  "source_head_sha256": "3bd8da852797d84611c00a3da89f33392f156391d8fc9fcefdfca4cf24576999",
+  "epochs_executed": 1,
+  "scheduler_horizon": 3,
+  "config_differences": {
+    "metric": {
+      "gpu_memory_gib": [
+        null,
+        4.5
+      ],
+      "unfreeze_blocks": [
+        4,
+        1
+      ],
+      "output": [
+        "models_research/single19_siglip_metric_fold1",
+        "models_research/single19_siglip_last1_fold1"
+      ],
+      "stop_after_epochs": [
+        null,
+        1
+      ]
+    },
+    "pool": {
+      "unfreeze_pool": [
+        true,
+        false
+      ],
+      "unfreeze_blocks": [
+        4,
+        1
+      ],
+      "output": [
+        "models_research/single19_siglip_pool_fold1",
+        "models_research/single19_siglip_last1_fold1"
+      ]
+    }
+  },
+  "quality_ap": {
+    "metric": 0.8344835378909142,
+    "pool": 0.8361914803412722,
+    "last1": 0.8287283122727012
+  },
+  "metrics": {
+    "cross_calibrated": {
+      "quality_f1": 0.7430406852248393,
+      "artefacts_f1": 0.6910771192345728,
+      "score": 14.34117804459412
+    },
+    "same_rows_tuned": {
+      "quality_f1": 0.7497314715359829,
+      "artefacts_f1": 0.7050179613635075,
+      "score": 14.547494328994903
+    },
+    "per_label_f1": {
+      "OUTPUT:abstract": 0.7578947368421053,
+      "OUTPUT:artifacts": 0.3359375,
+      "OUTPUT:intersection": 0.1206896551724138,
+      "OUTPUT:lowpoly": 0.6494464944649446,
+      "OUTPUT:noisy": 0.8581081081081081,
+      "OUTPUT:open": 0.3514018691588785,
+      "OUTPUT:partial": 0.5993031358885017,
+      "OUTPUT:scale": 0.25,
+      "OUTPUT:set": 0.6275752773375595,
+      "OUTPUT:simple": 0.7343199436222692,
+      "OUTPUT:quality": 0.7430406852248393
+    }
+  },
+  "comparisons": {
+    "metric": {
+      "delta": 0.10830931305713953,
+      "ci95": [
+        -0.06999930028896605,
+        0.2654773450462175
+      ],
+      "per_label_f1_delta": {
+        "OUTPUT:abstract": 0.007317369636562598,
+        "OUTPUT:artifacts": 0.015937499999999993,
+        "OUTPUT:intersection": 0.016985951468710098,
+        "OUTPUT:lowpoly": 0.018010180101801,
+        "OUTPUT:noisy": 0.003076840342332132,
+        "OUTPUT:open": 0.004910641088703038,
+        "OUTPUT:partial": -0.004863530778164926,
+        "OUTPUT:scale": -0.02450980392156865,
+        "OUTPUT:set": -0.023218373456091346,
+        "OUTPUT:simple": -0.009362366847044945,
+        "OUTPUT:quality": 0.010431989572665445
+      }
+    },
+    "pool": {
+      "delta": -0.03647732870691023,
+      "ci95": [
+        -0.21269224700319528,
+        0.12810223174545057
+      ],
+      "per_label_f1_delta": {
+        "OUTPUT:abstract": -0.004662340783465502,
+        "OUTPUT:artifacts": 0.020552884615384626,
+        "OUTPUT:intersection": 0.016985951468710098,
+        "OUTPUT:lowpoly": 0.0015591705212826268,
+        "OUTPUT:noisy": 0.0026101230764443706,
+        "OUTPUT:open": 0.005813633864760859,
+        "OUTPUT:partial": -0.023534234353712824,
+        "OUTPUT:scale": -0.01168224299065418,
+        "OUTPUT:set": -0.01929972266244051,
+        "OUTPUT:simple": -0.008082371862535465,
+        "OUTPUT:quality": -0.0007430985589443884
+      }
+    }
+  },
+  "note": "Primary causal contrast last1 vs last4 metric, both pool frozen. Last1 vs last4+pool changes two modules and is model ranking only. Metric epoch1 snapshot has no config: use completed run config after exact equality of best epoch1 OOF hashes. Immutable samefold development OOF, conditional paired200bootstrap."
+}

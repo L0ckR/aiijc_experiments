@@ -1,0 +1,21 @@
+{
+  "run_id": "20260907_winding_probe_r01",
+  "output_dir": "experiments/geometry/reports/20260907_winding_probe_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "existing_features": "data/AIC_data/train_features.csv",
+  "mesh_dir": "data/AIC_data/train",
+  "folds_used": [1, 2],
+  "rows_per_fold_class": 8,
+  "max_faces": 20000,
+  "query_grid": 4,
+  "existing_comparators": [
+    "boundary_edge_ratio",
+    "nonmanifold_edge_ratio",
+    "winding_consistency",
+    "signed_volume_abs"
+  ],
+  "threads": 1,
+  "gpu": false,
+  "remeshing": false
+}

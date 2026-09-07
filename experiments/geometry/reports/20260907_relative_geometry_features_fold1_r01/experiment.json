@@ -1,0 +1,52 @@
+{
+  "id": "20260907_relative_geometry_features_fold1_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Exact fixed relative-geometry replication with original fold1 held, for independent frozen-head comparison; no column or parameter tuning.",
+  "baseline_id": "20260907_relative_geometry_features_r01",
+  "created_at": "2026-09-06T23:38:55.914094+00:00",
+  "updated_at": "2026-09-06T23:38:55.914094+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "GO_FEATURE_CONTRACT",
+    "reason": "Finite label-free cache and reference isolation verified; model utility untested."
+  },
+  "protocol": {
+    "dataset": "AIC train8964",
+    "target": "No labels accessed",
+    "split": "original fold1 held; reference originalfold0/2 only; exact self exclusion",
+    "split_source": "experiments/baseline_and_other/models/models/folds.csv",
+    "fold": 1,
+    "seed": null,
+    "preprocessing": "config.json lists exact36columns and three relative transforms",
+    "calibration": null,
+    "metric": "contract correctness, determinism spot check, time/RSS; no predictive score"
+  },
+  "provenance": {
+    "commit": null,
+    "code_sha256": "941bfbd4b2ca6adb18d1cc2944b6ef725d5ee95a1490f0e7d5a33b523a8757a7",
+    "command": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/command.txt",
+    "configuration": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/config.json",
+    "cpu_threads": 2,
+    "gpu": false,
+    "source_hashes": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/results.json"
+  },
+  "artifacts": {
+    "cache": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/features.npz",
+    "results": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/results.json",
+    "readme": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/README.md",
+    "column_audit": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/column_audit.csv",
+    "test": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/test_build.py",
+    "source": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/build.py",
+    "config": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/config.json",
+    "command": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/command.txt",
+    "replication_checks": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/replication_checks.json",
+    "verification_source": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/verify_replication.py"
+  },
+  "observations": [
+    "8964x108 finite; 5999 references,2965 held; self0/fold1reference0; missing0 and zeroIQR0.",
+    "Three tests and independent reference-statistic verification passed; same IDs/columns as fold0.",
+    "Original fold0 cache checksum unchanged. No labels read/training/GPU/central edits."
+  ]
+}

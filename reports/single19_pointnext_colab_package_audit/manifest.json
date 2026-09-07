@@ -1,0 +1,34 @@
+{
+  "decision": "NO_GO_PACKAGE_PLAN_MISMATCH",
+  "audit_type": "read_only_archive_and_source_audit",
+  "archive": {
+    "path": "reports/single19_pointnext_colab_package.tar.gz",
+    "bytes": 17369666,
+    "sha256": "8931a22ec54902b0bfb7484cdb6a1535585e5481afa38845059a525c6fa173d1",
+    "recorded_preparation_sha256_match": true,
+    "executed": false
+  },
+  "aligned": {
+    "checkpoint_pin": "model.safetensors SHA256 9379baa767b7120e55fe8a7b35228f15a57c1c8a5b392dd951bfbec41a328c7b",
+    "strict_load": "gate.py requires exactly 96 tensors and strict=True",
+    "native_equivalence": "CPU/CUDA FPS, radius and scatter checks plus pretrained embedding comparison are mandatory before training",
+    "input_head_protocol": "1024 XYZ plus six train-only normalized raw geometry scalars to 1030->256->11 head",
+    "split_and_seeds": "1553/500/1021 and seeds 42/43 are encoded",
+    "memory": "T4 free >=4.5GiB and per-process cap 3.5GiB are encoded"
+  },
+  "gaps": [
+    {
+      "id": "missing_noisy_advance_ap",
+      "evidence": "gate.py computes ap[[2,3,5]], omitting noisy index 4",
+      "plan_requirement": "positive mean AP change for open/intersection/noisy/lowpoly",
+      "required_fix": "encode all four explicit label indices in the advance predicate and record each delta"
+    },
+    {
+      "id": "missing_shared_lease_and_priority",
+      "evidence": "gate.py checks nvidia-smi but contains no reports/single19_gpu_start.lease acquisition or priority field",
+      "plan_requirement": "future smoke uses shared lease; current scheduling priority must be explicit",
+      "required_fix": "fail closed unless an independently validated lease is acquired and package priority permits execution"
+    }
+  ],
+  "recommendation": "Do not dispatch or patch this archive in place. Build and independently audit a replacement package."
+}

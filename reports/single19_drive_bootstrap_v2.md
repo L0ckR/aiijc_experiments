@@ -1,0 +1,21 @@
+# Next-job Drive bootstrap: ready for separately authorized execution
+
+The cache can be reused without another **upload from this workstation** of3.5GB. A new Colab VM still has to read approximately3.534GB from Drive into its local disk; durable Drive storage does not make fresh VM files local. No remote call/write, Colab call, GPU work or large duplicate extraction occurred in this task.
+
+Evidence already present: reports/single19_drive_v2_independent_audit.json records successful remote addon byte/SHA verification, matching remote base archive sizes and full local restoration of9045files/8964images. That earlier independent audit took108.72seconds including its read-only remote work. It did not re-download all base archives; current remote base contents must still be verified when staging. Repeating its3.6GB extraction adds no useful evidence.
+
+New bounded local metadata smoke succeeded:20archive references,8964image rows, exact pinned addon READY/SHA plus base READY identity. Report explicitly says base archive SHA was not re-read in this metadata-only smoke. Three small temporary-directory tests pass: absent/incomplete READY rejected; corrupted addon rejected before base access; atomic copy resumes valid files and preserves old valid bytes after a failed checksum. Files: single19_drive_bootstrap_v2_smoke.log and single19_drive_bootstrap_v2_tests.log.
+
+`scripts/single19_drive_bootstrap_v2.py` pins the exact verified additive READY bytes, manifest SHA, base manifest SHA and embedded restore-code SHA. It requires base READY row/archive/manifest identity. It copies archives once from an already-mounted Drive to a separate local staging directory, verifies each SHA and size before atomic publication, then uses the previously pinned restore implementation on local disk. No authentication or mounting, package install, code update, head substitution or training dispatch occurs. Missing READY, missing/short/corrupt archives, changed manifest, unexpected restore code or job.pid cause failure. Copies resume at verified archive boundaries; interrupted partial files are never treated as completed. Stage and output CLI paths must be separate dedicated `/content/single19_*` roots. Overall deadline defaults1800seconds.
+
+After mounting Drive through the already authorized mechanism and staging this small trusted bootstrap script, exact command:
+
+```bash
+python /content/single19_drive_bootstrap_v2.py --base /content/drive/MyDrive/ai_challenge_main_stage/cache_v1 --addon /content/drive/MyDrive/ai_challenge_main_stage/cache_addon_v2_40678d0df9c6 --stage /content/single19_drive_local_v2 --output /content/single19_restored --deadline-seconds 1800
+```
+
+Required fresh local capacity is approximately7.27GB:3.534GB staged archives +3.599GB extracted files +128MiB reserve. Capacity check remains conservative on resume. Estimated transfer-only time is674seconds at5MiB/s,169seconds at20MiB/s,67seconds at50MiB/s; add local hash/extraction time. These are arithmetic estimates, not Colab measurements. FUSE/API stalls can still trigger the deadline. The script emits one verified archive progress record per shard, avoiding the previous silent restore.
+
+The original executable bundle remains fold0/config-specific. The additive fold1 head is `heads/fold_1_frozen.pt`; current sources are isolated under `snapshots/current/`. The next job must explicitly select its agreed fold/head/config after restoration. Pretrained encoder weights are not included because measured Drive free space was only246.5MB; restoring this cache alone does not remove HF download time or replace the independent dependency/pinned-weight prefetch.
+
+Independent review follow-up: interrupted read/copy/deadline could previously leave an orphan `.download-*` file (existing destination remained safe). `copy_verified` now uses try/finally and removes its own temporary file on every exit. The regression test injects a copy timeout and verifies both zero orphan temporaries and byte-for-byte preservation of the previous destination. **4tests PASS** after this fix. Current bootstrap/test hashes are recorded in single19_drive_bootstrap_v2_preparation.json. This small bootstrap is not a member of the immutable Drive addon; no remote or addon hashes were changed.

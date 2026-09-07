@@ -1,0 +1,130 @@
+{
+  "schema": "single19.pointsam.t4.package-v2-independent-reaudit.v1",
+  "status": "pass",
+  "scope": "Independent fail-closed, local-only audit of the prepared Point-SAM-v2 T4 smoke package after canonical-path and signed-priority remediation.",
+  "package_path": "reports/single19_pointsam_t4_smoke_package_v2",
+  "campaign_path_exception": true,
+  "preparation_status": "PREPARED_NOT_DISPATCHED",
+  "execution": {
+    "gpu_used": false,
+    "colab_used": false,
+    "network_used": false,
+    "remote_mutation": false,
+    "experiment_started": false
+  },
+  "pins": {
+    "manifest_sha256": "7328e6527fdd4fd916b67ab792293b4498729fae4477a4f904fdc9be1d6a20db",
+    "runner_sha256": "746f383e750a40b5bcafcdaf55ea861adf2510763398f5825ad5e1c034e84a02",
+    "runtime_pins_sha256": "e342ebeeb3172941e3258b801ebd9f2a3fca2df4f043fc76435058e5c643805b",
+    "readme_sha256": "a302c29bc2341bef2f5758d99197ee6716ffc8ce47f63cade8c274b08acf0cbb",
+    "raw_fixture_sha256": "af4af160bfb64ad117369c184594f2bd1426e89ad665a0975ecfdff4801f8363",
+    "trusted_public_key_sha256": "d79ab214b912126d610b4b483163d04256bd0c48111422b01c749faafe9bf5cd",
+    "previous_failed_audit_sha256": "fbd2c166dfbfe2986d2442b97c88c5b3a689fdc86c2fed01f9db3d70058f7f37"
+  },
+  "checks": {
+    "package_inventory": {
+      "status": "pass",
+      "detail": "All 10 non-manifest files exactly match manifest.package_sha256; inventory rejects missing, extra, absolute, parent-traversal, and symlink entries."
+    },
+    "canonical_lease_and_proof_paths": {
+      "status": "pass",
+      "canonical_lease": "/content/reports/single19_gpu_start.lease",
+      "canonical_proof": "/content/reports/single19_gpu_priority.proof.json",
+      "canonical_signature": "/content/reports/single19_gpu_priority.proof.ed25519",
+      "executable_negative_cases": {
+        "alternate_same_basename": "rejected before lock",
+        "relative_basename_only": "rejected before lock",
+        "canonical_lease_symlink": "rejected before lock",
+        "proof_symlink": "rejected before signature verification",
+        "signature_symlink": "rejected before signature verification"
+      },
+      "detail": "Literal Path equality is required for all three canonical paths; the lease, proof, and signature must be regular non-symlink files, then the lease is locked with exclusive nonblocking flock."
+    },
+    "signed_priority_binding": {
+      "status": "pass",
+      "algorithm": "Ed25519",
+      "key_validation": "openssl parsed the pinned package key as ED25519",
+      "signature_scope": "exact proof bytes",
+      "binding_fields": [
+        "schema=single19.gpu.priority.v2",
+        "exact ordered identity/status/artifact_sha256 binding",
+        "next_candidate=Point-SAM-v2",
+        "exact secure_provenance object"
+      ],
+      "fabricated_proof_negative_case": "A structurally correct self-declared JSON plus fabricated detached signature was rejected by openssl verification against the pinned key.",
+      "detail": "A JSON document cannot advance the queue without a valid signature from the report-pinned public key. This audits the verifier contract; it does not assert that a current signed release proof exists or that predecessors are presently complete."
+    },
+    "source_and_native_pins": {
+      "status": "pass",
+      "pointsam_commit": "25f4fd9675479f3c951e830771595855ff7ed466",
+      "torkit3d_commit": "235ecf60497271136f5552cb45bb7cf75ab1cb09",
+      "apex_commit": "a7de60e57f0534266841e1733262601ad76aaa74",
+      "detail": "Runner requires clean exact commits, hashes the five pinned semantic/config source files, builds exactly two native wheels with --no-deps/--no-build-isolation, installs only those wheels with --no-index/--no-deps, imports torkit3d._C and Apex FusedLayerNorm, runs FPS/repeat/index and fused-layer-norm numerical checks, and records wheel SHA-256 values."
+    },
+    "strict_encoder_contract": {
+      "status": "pass",
+      "checkpoint_component": "pc_encoder.",
+      "strict_tensor_count": 484,
+      "load": "PointCloudEncoder state subset only; load_state_dict(..., strict=True)",
+      "construction": "PointCloudEncoder(PatchEmbed(6, 512, 1024, 256), eva02_large_patch14_448, 256)",
+      "forward_gate": {
+        "shape": [1, 1024, 256],
+        "finite": true,
+        "repeat_exact": true,
+        "inference_passes": 2
+      },
+      "detail": "The executable path directly imports pc_sam.model.pc_encoder and does not import or instantiate PointCloudSAM or the model builder."
+    },
+    "source_faithful_grouping": {
+      "status": "pass",
+      "selected": [1024, 256],
+      "rejected_readme_override": [512, 64],
+      "detail": "The source config must match its pinned hash and contain num_patches: 1024 and patch_size: 256 before encoder construction."
+    },
+    "raw_fixture": {
+      "status": "pass",
+      "source_identity": "bitwise identical to data/AIC_data/train/76c12ae0-9528-4dea-9f11-d21dba9c3a2b.npz",
+      "vertices_shape": [1858, 3],
+      "faces_shape": [3712, 3],
+      "face_index_range": [0, 1857],
+      "adapter": "deterministic area-weighted 10000-point surface sample, seed 20260907, XYZ plus neutral RGB=0.4",
+      "detail": "Fixture contains only vertices/faces, finite vertices, and valid face indices."
+    },
+    "prohibited_operations": {
+      "status": "pass",
+      "detail": "Static AST/source audit found no training, optimizer, backward, feature/dataset cache, PointCloudSAM/model-builder import, prompt/mask encoder construction, or decoder construction. The result explicitly records decoder_constructed=false."
+    },
+    "timeout_memory_and_device_gates": {
+      "status": "pass",
+      "device": "T4",
+      "minimum_free_gib": 11,
+      "maximum_peak_allocated_gib": 12,
+      "internal_alarm_seconds": 285,
+      "required_external_timeout_seconds": 300,
+      "detail": "README gives the exact timeout 300s invocation; runner enforces the shorter alarm, device/free-memory gate, and measured peak allocation cap."
+    },
+    "fail_closed_order": {
+      "status": "pass",
+      "detail": "Package verification precedes canonical priority/lease verification and lock acquisition; runtime installation, source checkout, and checkpoint download occur only after the lock is held."
+    },
+    "inert_mode": {
+      "status": "pass",
+      "observed_stdout": "PREPARED_NOT_DISPATCHED"
+    },
+    "author_tests": {
+      "status": "pass",
+      "detail": "Both functions in tests/test_single19_pointsam_t4_package_v2.py passed when invoked locally with bytecode disabled."
+    }
+  },
+  "limitations": [
+    "No GPU/native build/checkpoint download/strict checkpoint load/forward was executed by this audit; those remain runtime gates for the future authorized T4 smoke.",
+    "No current signed priority proof was supplied or validated positively; the package is prepared and cannot run until the canonical signed proof and free canonical lease exist."
+  ],
+  "decision": {
+    "package_contract": "PASS",
+    "remediation_of_previous_failures": "PASS",
+    "ready_to_wait_for_authorized_priority": true,
+    "authorized_to_start_now": false,
+    "quality_claim": "none"
+  }
+}

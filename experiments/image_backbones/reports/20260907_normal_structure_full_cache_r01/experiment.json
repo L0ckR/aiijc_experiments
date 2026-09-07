@@ -1,0 +1,57 @@
+{
+  "id": "20260907_normal_structure_full_cache_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "Materialize the frozen 66-feature normal-structure schema for all 8964 train objects so later split-isolated experiments can use one immutable label-free cache.",
+  "baseline_id": "20260907_normal_structure_diagnostic_r01",
+  "created_at": "2026-09-07T00:00:00Z",
+  "updated_at": "2026-09-07T00:19:04.005665+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "GO_CACHE_CONTRACT",
+    "reason": "Independent audit PASS8964x66, all PNG/chunk hashes and exact20PNG deterministic recomputation verified; downstream head rejected separately."
+  },
+  "protocol": {
+    "dataset": "8964 train PNG composites; train.csv parsed with usecols=[item_id] only",
+    "features": "exact pinned object_features implementation from 20260907_normal_structure_diagnostic_r01",
+    "shape": [
+      8964,
+      66
+    ],
+    "views": "six exact 3x2 crops per original PNG, asserted by pinned implementation",
+    "resume": "atomic 64-row chunks with canonical row index, item_id, feature vector and PNG SHA256; live run.lock prevents concurrent writers",
+    "labels": "not read and not stored",
+    "training": false,
+    "gpu": false,
+    "cpu_threads": 2
+  },
+  "provenance": {
+    "script": "scripts/normal_structure_full_cache.py",
+    "script_sha256": "3a9ce852737b0de3729b48d25bdd8d0bef8eb7eed02b8b88e8f99ce642c04aeb",
+    "feature_source": "scripts/normal_structure_diagnostic.py",
+    "feature_source_sha256": "4c925313855849a5d7820ad9d2f084e6b8dffc232f9d91d40c46a451a9bbe2bd",
+    "schema_source": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/schema.json",
+    "schema_source_sha256": "2c102704456d31266c22eaf5504c498f1f85d5a03fc19b6fecd7d16c92423c96",
+    "config": "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/config.json",
+    "command": "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/command.txt",
+    "benchmark": "20 PNG in 1.760159 seconds; linear 8964-row projection 788.903 seconds",
+    "pid": 577423,
+    "launch_verification": "PID 577423, SID 577423, Rsl at 21 seconds with 192/8964 rows chunked"
+  },
+  "artifacts": {
+    "benchmark": "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/benchmark.json",
+    "status": "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/status.json",
+    "log": "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/extraction.log",
+    "chunks": "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/chunks",
+    "features": "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/features.npz",
+    "results": "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/results.json",
+    "independent_audit": "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/independent_audit.json",
+    "README": "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/README.md"
+  },
+  "observations": {
+    "status_note": "Initial nohup PID 577015 was terminated by its tool-shell process group before writing a chunk. The authoritative clean restart is PID 577423 in its own session; status, cmdline and chunk progress were checked after 21 seconds.",
+    "limitations": "Frozen high_residual_density divides high-residual pixels by the entire 128x128 frame and is occupancy-confounded (diagnostic sample correlation with foreground_fraction about 0.880109). Its q75 component is a within-view percentile threshold, not an absolute roughness threshold. Cache extraction preserves the frozen definition; later modeling must control occupancy.",
+    "completion": "Complete; independent PASS. This labels-free cache is valid as an artifact; normal head gain did not replicate."
+  }
+}

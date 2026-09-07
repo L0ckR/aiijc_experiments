@@ -1,0 +1,153 @@
+{
+  "checkpoint": {
+    "bytes": 1244245632,
+    "component_prefix": "pc_encoder.",
+    "sha256": "bfe0aa4fee2d3c08251271e597954e6a2d26209d003c724d0ff049f578410ab2",
+    "strict_tensor_count": 484,
+    "url": "https://huggingface.co/yuchen0187/Point-SAM/resolve/fb2cd5cd8047e3681491d82fc41b880a9a914fc8/model.safetensors"
+  },
+  "colab": false,
+  "executed": false,
+  "gates": {
+    "device": "T4",
+    "external_timeout_seconds": 300,
+    "finite": true,
+    "free_gib": 11,
+    "internal_timeout_seconds": 285,
+    "max_peak_gib": 12,
+    "repeat_exact": true,
+    "shape": [
+      1,
+      1024,
+      256
+    ]
+  },
+  "gpu": false,
+  "grouping": {
+    "policy": "source config hash and literals only; any ambiguity fails closed",
+    "rejected_readme_override": [
+      512,
+      64
+    ],
+    "selected_source_config": "configs/model/default.yaml",
+    "source_faithful": [
+      1024,
+      256
+    ]
+  },
+  "input": {
+    "channels": "XYZ+neutral RGB=0.4",
+    "fixture": "input_raw_mesh.npz",
+    "raw_mesh_sha256": "af4af160bfb64ad117369c184594f2bd1426e89ad665a0975ecfdff4801f8363",
+    "rng_seed": 20260907,
+    "sample_count": 10000
+  },
+  "lease": {
+    "lock": "fcntl exclusive nonblocking",
+    "path_policy": "literal canonical path only; no basename, symlink, or alternate path",
+    "required_path": "/content/reports/single19_gpu_start.lease"
+  },
+  "package_sha256": {
+    "README.md": "a302c29bc2341bef2f5758d99197ee6716ffc8ce47f63cade8c274b08acf0cbb",
+    "input_raw_mesh.npz": "af4af160bfb64ad117369c184594f2bd1426e89ad665a0975ecfdff4801f8363",
+    "run_smoke.py": "746f383e750a40b5bcafcdaf55ea861adf2510763398f5825ad5e1c034e84a02",
+    "runtime_pins.json": "e342ebeeb3172941e3258b801ebd9f2a3fca2df4f043fc76435058e5c643805b",
+    "source_pins/configs__model__default.yaml": "49423fa7f8450b51351495a36b358a28466470f20b4a5dc397ba828d23020ebc",
+    "source_pins/pc_sam__model__build.py": "920aec29c2d9818f2c0be2c7314506bce1c290df43a7f2d2509b35b92bbd9c1d",
+    "source_pins/pc_sam__model__common.py": "d535745f1f38fa8ffded6abbed9ac2742bb0a78e2352e2f01421dd8e92f63c0c",
+    "source_pins/pc_sam__model__pc_encoder.py": "9fd45c4634e78dd8c472e340cf288067a8939ad2cc5b7a641d36023dee27e521",
+    "source_pins/torkit3d__sample_farthest_points.py": "fad3f3b98cac02add26d0f5839833c60f94728869aa63251f0ff065de2c3c03f",
+    "trusted_priority_ed25519_public.pem": "d79ab214b912126d610b4b483163d04256bd0c48111422b01c749faafe9bf5cd"
+  },
+  "package_version": 2,
+  "priority": [
+    "Giant",
+    "EVA",
+    "TRELLIS",
+    "TripoSG",
+    "PointNeXt-v2",
+    "Point-SAM-v2"
+  ],
+  "prohibited": [
+    "decoder",
+    "PointCloudSAM",
+    "prompt_or_mask_encoder",
+    "full_checkpoint_load",
+    "full_cache",
+    "training",
+    "GPU_now",
+    "Colab_now",
+    "watcher",
+    "remote_now"
+  ],
+  "runtime_pins_file": "runtime_pins.json",
+  "secure_provenance": {
+    "algorithm": "Ed25519",
+    "canonical_proof_path": "/content/reports/single19_gpu_priority.proof.json",
+    "canonical_signature_path": "/content/reports/single19_gpu_priority.proof.ed25519",
+    "issuer": "single19-release-authority",
+    "key_id": "single19-release-authority-2026-09",
+    "public_key_file": "trusted_priority_ed25519_public.pem",
+    "public_key_sha256": "d79ab214b912126d610b4b483163d04256bd0c48111422b01c749faafe9bf5cd",
+    "signature_scope": "exact proof bytes"
+  },
+  "source_pins": {
+    "apex": {
+      "commit": "a7de60e57f0534266841e1733262601ad76aaa74",
+      "relative_path": "third_party/apex",
+      "wheel_artifact": {
+        "policy": "locally build exactly one wheel after clean commit verification; install only that wheel; record SHA-256 in result.json",
+        "required_symbol": "apex.normalization.FusedLayerNorm"
+      }
+    },
+    "pointsam": {
+      "commit": "25f4fd9675479f3c951e830771595855ff7ed466",
+      "source_sha256": {
+        "configs/model/default.yaml": "49423fa7f8450b51351495a36b358a28466470f20b4a5dc397ba828d23020ebc",
+        "pc_sam/model/build.py": "920aec29c2d9818f2c0be2c7314506bce1c290df43a7f2d2509b35b92bbd9c1d",
+        "pc_sam/model/common.py": "d535745f1f38fa8ffded6abbed9ac2742bb0a78e2352e2f01421dd8e92f63c0c",
+        "pc_sam/model/pc_encoder.py": "9fd45c4634e78dd8c472e340cf288067a8939ad2cc5b7a641d36023dee27e521"
+      },
+      "url": "https://github.com/zyc00/Point-SAM.git"
+    },
+    "torkit3d": {
+      "commit": "235ecf60497271136f5552cb45bb7cf75ab1cb09",
+      "relative_path": "third_party/torkit3d",
+      "semantic_file": "third_party/torkit3d/torkit3d/ops/sample_farthest_points.py",
+      "semantic_sha256": "fad3f3b98cac02add26d0f5839833c60f94728869aa63251f0ff065de2c3c03f",
+      "wheel_artifact": {
+        "compiled_extension": "torkit3d._C",
+        "policy": "locally build exactly one wheel after clean commit verification; install only that wheel; record SHA-256 in result.json"
+      }
+    }
+  },
+  "status": "PREPARED_NOT_DISPATCHED",
+  "trusted_priority_binding": [
+    {
+      "artifact_sha256": "c7de1244d9f03b7bee2c48cd262ddb9f102f2b26de617d3b0f2328225f9acb54",
+      "identity": "Giant",
+      "status": "COMPLETE"
+    },
+    {
+      "artifact_sha256": "a7c9f78b7fa896f1fbd03374db0485a5be56e4636bd1fa298fd38b25080e9968",
+      "identity": "EVA",
+      "status": "COMPLETE"
+    },
+    {
+      "artifact_sha256": "47d07067b19d2f5f583b08fd3e1d420bd491f07a200c63dea1ce082df4657377",
+      "identity": "TRELLIS",
+      "status": "COMPLETE"
+    },
+    {
+      "artifact_sha256": "7a65a9135965c878e54c0188d345700ea4f61e5face15d118ee67551e619ec11",
+      "identity": "TripoSG",
+      "status": "COMPLETE"
+    },
+    {
+      "artifact_sha256": "4276cfda645cfa708d2064ec48a479de83ed2477801c4b02278fbe26a2e20267",
+      "identity": "PointNeXt-v2",
+      "status": "COMPLETE"
+    }
+  ],
+  "watcher": false
+}

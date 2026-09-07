@@ -1,0 +1,22 @@
+REMOTE_AUTH_REMOVED
+
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_drive_attach.py", line 121, in <module>
+    main()
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_drive_attach.py", line 106, in main
+    ready = run(['colab', 'exec', '-s', args.session, '-f', str(prepare), '--timeout', '30'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_drive_attach.py", line 79, in run
+    result = subprocess.run(command, capture_output=True, text=True, timeout=90)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['colab', 'exec', '-s', 'single19-reuse', '-f', '/tmp/single19-drive-access-juh_21an/prepare.py', '--timeout', '30']' timed out after 90 seconds

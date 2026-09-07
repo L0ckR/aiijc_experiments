@@ -1,0 +1,22 @@
+{
+  "status": "predeclared_before_training",
+  "cache": "data/single19_topology_compact",
+  "prerequisites": ["complete.json complete=true for all 3074 rows", "all cache and source-manifest hashes verified", "independent metric_audit coverage/hash/split PASS"],
+  "split": {"train": 1553, "calibration": 500, "screen": 1021, "training_fold": 2, "calibration_screen_fold": 1},
+  "arms": ["zero", "noedges", "adjacency"],
+  "seeds": [42, 43],
+  "epochs": 8,
+  "batch_size": 64,
+  "cpu_threads": 2,
+  "loss": "metric BCE with train-only sqrt positive weights",
+  "optimizer": {"name": "AdamW", "lr": 0.0005, "weight_decay": 0.01, "clip_grad_norm": 5},
+  "scheduler": "CosineAnnealingLR T_max=8",
+  "architecture": "unchanged FrozenViewHead plus 10-to-32 node MLP, one degree-normalized graph-message layer, masked mean/max pooling, 64-wide patch projection, eleven label queries; one jointly learned eleven-logit model",
+  "zero_semantics": "exactly zero local contribution, identical allocated architecture and initialization; inactive local parameters mean this is added-input plus active-capacity comparison",
+  "noedges_semantics": "same node features, masks and BFS patch membership; only explicit adjacency removed; active-capacity comparator",
+  "advancement": "adjacency minus zero mean score >=0.15, both seeds strictly positive, quality AP not lower on either seed",
+  "separate_evidence": "adjacency minus noedges reports explicit message-passing benefit conditional on BFS patch membership",
+  "calibration": "fixed final epoch, standard quality blend/threshold fit using calibration rows only",
+  "predictions": "save calibration and screen probabilities, labels, IDs, thresholds, quality alpha/rule for every arm and seed",
+  "caveat": "reused development screen, historical fold1 feature selection; not pristine holdout"
+}

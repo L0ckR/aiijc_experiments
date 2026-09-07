@@ -1,0 +1,54 @@
+{
+  "status": "pass",
+  "audited_at": "2026-09-06T23:36:00Z",
+  "scope": "read-only audit of saved run; no training or calibration search beyond exact deterministic reconstruction",
+  "checks": {
+    "all_recorded_source_sha256_match": true,
+    "script_sha256_matches_results": true,
+    "config_sha256_matches_results": true,
+    "query_ids_equal_current_baseline_ids": true,
+    "query_ids_are_3003_unique_original_fold0_rows": true,
+    "gradient_train_ids_are_exactly_5961_fold1_or_fold2_rows": true,
+    "query_fold0_excluded_from_gradient_train": true,
+    "relative_reference_ids_equal_gradient_train_id_set": true,
+    "query_fold0_excluded_from_relative_references_and_neighbor_ids": true,
+    "self_neighbors_excluded_for_all_8964_rows": true,
+    "relative_features_finite_8964_by_108": true,
+    "preprocessing_fit_only": true,
+    "preprocessing_evidence": "FeatureCleaner, raw median, combined mean/std and positive weights are fit or computed on fold!=0 indices only; the relative cache records reference-only median/IQR and references folds1/2 only.",
+    "zero_control_same_input_width_and_parameter_shapes": true,
+    "zero_control_channels": 108,
+    "total_geometry_width_each_variant": 516,
+    "checkpoint_count": 4,
+    "checkpoint_metadata_seeds": [42, 43],
+    "checkpoint_metadata_epochs": 8,
+    "history_exactly_8_epochs_per_seed_variant": true,
+    "checkpoint_selection": "none; saved final epoch 8 only",
+    "labels_and_item_order_match_train_csv_and_current_baseline": true,
+    "all_12_calibration_recipes_recomputed_exactly": true,
+    "calibration_uses_saved_y_cal_only_and_applies_to_disjoint_held": true,
+    "each_query_row_held_exactly_once_per_seed_variant": true,
+    "saved_predictions_reconstructed_exactly": true,
+    "pooled_scores_recomputed_with_tolerance": 1e-12
+  },
+  "recomputed": {
+    "seed42": {
+      "zero_relative_control_score": 13.951589633836665,
+      "relative_geometry_score": 13.920507375218447,
+      "relative_minus_control": -0.031082258618218006,
+      "conditional_bootstrap95": [-0.22571579945006692, 0.1475130750122915]
+    },
+    "seed43": {
+      "zero_relative_control_score": 13.764032228101602,
+      "relative_geometry_score": 13.891732937151534,
+      "relative_minus_control": 0.12770070904993247,
+      "conditional_bootstrap95": [-0.0688887495641238, 0.32432386142975905]
+    }
+  },
+  "comparison_interpretation": {
+    "primary": "relative_geometry versus the same-width zero-relative model is matched in architecture, fit data, epochs, seed and calibration protocol; each arm nevertheless has its own cal-fitted alpha/rule/threshold, so the measured delta includes the arm-specific calibration outcome.",
+    "strong_baseline": "The saved current baseline uses a different underlying raw model stack. Its seed-specific predictions use the same outer cal/held partition protocol, so the reported comparison is a useful same-protocol diagnostic, but it is not a matched raw-model ablation and cannot replace the zero-relative control.",
+    "development_limit": "Base feature selection, fold0 calibration and model hypotheses reuse development data; this is not independent validation or an LB estimate."
+  },
+  "decision": "NO-GO: relative-minus-control changes sign (-0.031082 seed42, +0.127701 seed43), and both conditional paired intervals include zero."
+}

@@ -1,0 +1,109 @@
+{
+  "run_id": "20260907_blend_selection_fold0_r01",
+  "protocol": "cached OOF only; no fitting of model weights",
+  "data": "data/AIC_data/train.csv",
+  "fold": 0,
+  "expected_rows": 3003,
+  "baseline": {
+    "name": "old_siglip_finetune_plus_dino_finetune_50_50",
+    "sources": [
+      "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+      "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv"
+    ],
+    "weights": [
+      0.5,
+      0.5
+    ]
+  },
+  "candidates": [
+    {
+      "name": "replace_old_siglip_finetune_with_siglip_metric",
+      "sources": [
+        "experiments/siglip/models/models_siglip2_metric_finetune_v1/oof_image_fold_0.csv",
+        "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "replace_siglip_with_normal_reflection_epoch1",
+      "sources": [
+        "outputs/single19_colab_ui_snapshots/20260906T165113_653107Z/oof_image_fold_0.csv",
+        "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_stat",
+      "sources": [
+        "__baseline__",
+        "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+      ],
+      "weights": [
+        0.9,
+        0.1
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_old_convnext_runb",
+      "sources": [
+        "__baseline__",
+        "experiments/ensembles/models/models_runB/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.9,
+        0.1
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_shaded_clip",
+      "sources": [
+        "__baseline__",
+        "experiments/clip/models/models_clip_shaded12_finetune/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.9,
+        0.1
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_convnext_large",
+      "sources": [
+        "__baseline__",
+        "models_research/convnext_large_fold0/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.9,
+        0.1
+      ]
+    },
+    {
+      "name": "replace_dino_finetune_with_dino_allblocks",
+      "sources": [
+        "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+        "experiments/dino/models/models_dinov2_allblocks/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "calibration": {
+    "method": "evaluate_image_candidate.calibration_splits(y, fold_ids=None)",
+    "folds": 3,
+    "random_state": 2026,
+    "fit_alpha_rule_thresholds_on": "each fit partition only"
+  },
+  "bootstrap": {
+    "replicates": 500,
+    "seed": 20260907,
+    "conditional_on": "fixed cached probabilities and cross-fit calibration outputs"
+  },
+  "purpose": "exploratory ranking only; no leaderboard or independent-generalization claim"
+}

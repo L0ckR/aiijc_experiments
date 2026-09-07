@@ -1,0 +1,58 @@
+{
+  "status": "pass",
+  "ids_labels_and_source_alignment": true,
+  "saved_splits_exactly_reconstructed": 18,
+  "calibration_recipes_exactly_reconstructed": 30,
+  "saved_predictions_exactly_reconstructed": [
+    "baseline_s42",
+    "logistic_same_label_s42",
+    "logistic_cross_label_s42",
+    "catboost_cross_label_s42",
+    "baseline_s43",
+    "logistic_same_label_s43",
+    "logistic_cross_label_s43",
+    "catboost_cross_label_s43"
+  ],
+  "pooled_scores_and_deltas_tolerance": 1e-12,
+  "bootstrap_intervals_tolerance": 1e-12,
+  "recomputed": {
+    "baseline_s42": {
+      "score": 14.267553980376846,
+      "delta": 0.0
+    },
+    "logistic_same_label_s42": {
+      "score": 14.306162347191794,
+      "delta": 0.03860836681494817
+    },
+    "logistic_cross_label_s42": {
+      "score": 14.268051444115224,
+      "delta": 0.0004974637383785563
+    },
+    "catboost_cross_label_s42": {
+      "score": 14.306593522406072,
+      "delta": 0.03903954202922577
+    },
+    "baseline_s43": {
+      "score": 14.280893903264806,
+      "delta": 0.0
+    },
+    "logistic_same_label_s43": {
+      "score": 14.33408539724937,
+      "delta": 0.053191493984563465
+    },
+    "logistic_cross_label_s43": {
+      "score": 14.277621347375273,
+      "delta": -0.003272555889532569
+    },
+    "catboost_cross_label_s43": {
+      "score": 14.290082692060773,
+      "delta": 0.009188788795967184
+    }
+  },
+  "model_file_count": 198,
+  "model_manifest_sha256": "f20d98d96bb231af3ac145f81e09fe3b93028f7863b2e8d3a7602d282b1ce269",
+  "source_hashes_match": true,
+  "baseline_contract": "defects 0.45 SigLIP + 0.45 DINO + 0.10 stat; quality 0.50 SigLIP + 0.50 DINO calibrated with its old 0.50/0.50 defect context",
+  "leakage_finding": "Runner fit/cal/held use is disjoint and calibration uses ycal only. Base OOF original-fold training overlaps these new outer partitions and own-fold checkpoint selection is not nested.",
+  "scientific_status": "development screen only; not nested stack generalization, independent validation, or an LB estimate"
+}

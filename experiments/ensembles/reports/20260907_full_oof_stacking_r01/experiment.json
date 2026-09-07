@@ -1,0 +1,45 @@
+{
+  "id": "20260907_full_oof_stacking_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Full 11-label nonlinear stacking may use cross-label and disagreement evidence beyond the fixed historical blend.",
+  "baseline_id": "historical_fixed_four_source_blend",
+  "created_at": "2026-09-06T22:37:24Z",
+  "updated_at": "2026-09-06T22:44:00Z",
+  "state": "rejected",
+  "execution_status": "completed",
+  "decision": "NO-GO: after correcting the historical source order, CatBoost is negative in both seeds (-0.062572/-0.016416) and both paired intervals include zero; logistic is strongly worse. The positional historical reference in results.json is invalid and baseline_correction.json is authoritative for references and deltas.",
+  "protocol": {
+    "data": "data/AIC_data/train.csv; five full OOF sources; 8964 rows",
+    "target": "all 11 labels",
+    "outer": "three original folds",
+    "inner": "disjoint 70/30 meta-fit/calibration split inside outer-train, quality-stratified seeds 42 and 43",
+    "models": "per-target LogisticRegression C=0.1 with fit-only StandardScaler and per-target CatBoost depth 3, 300 iterations, learning rate 0.03, L2=10, threads=2",
+    "calibration": "alpha, quality rule and all thresholds selected only on calibration rows; matched fixed historical reference calibrated on the same rows",
+    "metric": "10 * quality F1 + 10 * support-weighted defect F1",
+    "caveat": "Every saved base prediction is OOF for its row, but base fitting, checkpoint selection and stat-feature selection were not nested inside this stacking experiment."
+  },
+  "provenance": {
+    "command": "experiments/ensembles/reports/20260907_full_oof_stacking_r01/command.txt",
+    "configuration": "experiments/ensembles/reports/20260907_full_oof_stacking_r01/config.json",
+    "script": "scripts/full_oof_stacking.py",
+    "correction_script": "scripts/audit_full_oof_stacking_baseline.py",
+    "device": "CPU",
+    "executed_stacking_script_sha256": "3f44496de9da919c618c2c59c588cb9faa0198cd42839657e54143676ce97240",
+    "current_corrected_stacking_script_sha256": "21049dcaccd7dda6581d156c443eb3b73719f316d1ac0f003bca84913c36bcf2",
+    "correction_script_sha256": "d663afa57debf47b1a681c883015464a314b9634d25a618a4affd49683797991"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_full_oof_stacking_r01/config.json",
+    "results_with_invalid_positional_reference": "experiments/ensembles/reports/20260907_full_oof_stacking_r01/results.json",
+    "authoritative_baseline_correction": "experiments/ensembles/reports/20260907_full_oof_stacking_r01/baseline_correction.json",
+    "predictions": "experiments/ensembles/reports/20260907_full_oof_stacking_r01/raw_held_predictions.npz",
+    "models": "experiments/ensembles/models/20260907_full_oof_stacking_r01",
+    "manifest": "experiments/ensembles/reports/20260907_full_oof_stacking_r01/manifest.json"
+  },
+  "observations": {
+    "measured": "Corrected CatBoost deltas are -0.062572443 (seed 42) and -0.016415954 (seed 43); logistic deltas are -1.933094354 and -2.414576340.",
+    "limitations": "Development-only reused OOF evidence; no independent validation or leaderboard estimate.",
+    "next_step": "Do not advance this legacy stacking recipe."
+  }
+}

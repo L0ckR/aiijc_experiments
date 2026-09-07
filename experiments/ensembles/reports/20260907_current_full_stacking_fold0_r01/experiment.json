@@ -1,0 +1,52 @@
+{
+  "id": "20260907_current_full_stacking_fold0_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Train meta-models for all eleven labels on separate current source probabilities; compare nonlinear and cross-label stacking with same-label logistic and exact block blend",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "created_at": "2026-09-06T22:38:22.474488+00:00",
+  "updated_at": "2026-09-06T22:41:54.367568+00:00",
+  "state": "rejected",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data",
+    "fold": 0,
+    "rows": 3003,
+    "seed": [
+      42,
+      43
+    ],
+    "split": "3 outer multilabel partitions; train split70%meta-fit/30%cal",
+    "target": "all11 targets",
+    "metric": "10*F1quality +10*weightedF1defects",
+    "calibration": "fit-only alpha/rule/thresholds on cal, evaluated outer held; baseline defect-stat10 and oldquality calibrated separately",
+    "preprocessing": "source logits and source-wise mean/std/min/max, no truth defect features"
+  },
+  "components": [
+    "SigLIP old finetune",
+    "DINO finetune",
+    "stat OOF"
+  ],
+  "provenance": {
+    "command": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/command.txt",
+    "configuration": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/config.json",
+    "script": "scripts/current_full_stacking.py",
+    "device": "CPU",
+    "commit": null
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/predictions.npz",
+    "raw": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/raw_probabilities.npz",
+    "splits": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/splits.npz",
+    "summary": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/comparison_summary.json",
+    "models": "experiments/ensembles/models/20260907_current_full_stacking_fold0_r01",
+    "log": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/train.log"
+  },
+  "observations": [
+    "Base predictors exclude fold0 from fitting; checkpoints/feature selection reused development labels. This is all-target stacking on3003 rows, not full8964 OOF. Full8964 study uses different legacy sources separately."
+  ],
+  "decision": "No robust improvement over same-protocol block blend; all three methods have nonpositive seed or conditional CI including zero."
+}

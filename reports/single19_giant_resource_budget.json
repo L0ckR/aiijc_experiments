@@ -1,0 +1,27 @@
+{
+  "official_giant_full_snapshot_bytes": 9309518159,
+  "official_so400m_full_snapshot_bytes": 3426218649,
+  "budget_components_bytes": {
+    "drive_archives_and_restore": 7133749890,
+    "minimal_hf_weights_and_configs": 6367747932,
+    "compact_fp16_descriptors": 198310144,
+    "four_adapter_checkpoints_reserve": 2000000000,
+    "largest_download_temp_reserve": 4654687240,
+    "package_environment_reserve": 2000000000,
+    "safety_free_reserve": 5000000000
+  },
+  "required_free_bytes_before_fresh_stage": 27354495206,
+  "local_free_bytes": 38587121664,
+  "local_budget_pass": true,
+  "historical_colab_disk_free_bytes": 64656142336,
+  "historical_colab_source": "reports/single19_colab_runtime_06.log,2026-09-06 16:45:09+03:00",
+  "current_colab_disk_verified": false,
+  "current_colab_launch_permitted": false,
+  "fail_closed_conditions": [
+    "Fresh target filesystem free bytes >= required budget or measured incremental remaining budget",
+    "Giant/SO400M exact revisions plus safetensors sizes/SHA256 verified",
+    "timm architecture meta instantiation and pinned dependency versions verified in target runtime",
+    "At least12GiB GPU free and actual two-step smoke <=11GiB allocator cap; not checked in CPU audit",
+    "Matching verified Drive v2 completion accepted by newly pinned runner package"
+  ]
+}

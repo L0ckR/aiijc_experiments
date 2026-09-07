@@ -1,0 +1,827 @@
+{
+  "cached_image_backbones": [
+    {
+      "path": "data/clip_l224_screen",
+      "backbone": "vit_large_patch14_clip_224.openai",
+      "size": 224,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        2048
+      ],
+      "complete_marker": "data/clip_l224_screen/train_complete.json"
+    },
+    {
+      "path": "data/clip_l224_shaded_expanded",
+      "backbone": "vit_large_patch14_clip_224.openai",
+      "size": 224,
+      "views": 6,
+      "normal_shading": true,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        5961,
+        6,
+        2048
+      ],
+      "complete_marker": "data/clip_l224_shaded_expanded/train_complete.json"
+    },
+    {
+      "path": "data/clip_l224_shaded_full",
+      "backbone": "vit_large_patch14_clip_224.openai",
+      "size": 224,
+      "views": 6,
+      "normal_shading": true,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        8964,
+        6,
+        2048
+      ],
+      "complete_marker": "data/clip_l224_shaded_full/train_complete.json"
+    },
+    {
+      "path": "data/clip_l224_shaded_screen",
+      "backbone": "vit_large_patch14_clip_224.openai",
+      "size": 224,
+      "views": 6,
+      "normal_shading": true,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        2048
+      ],
+      "complete_marker": "data/clip_l224_shaded_screen/train_complete.json"
+    },
+    {
+      "path": "data/convnext_l384_screen",
+      "backbone": "convnext_large.fb_in22k_ft_in1k_384",
+      "size": 384,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        3072
+      ],
+      "complete_marker": "data/convnext_l384_screen/train_complete.json"
+    },
+    {
+      "path": "data/dino_b336_patchmax_screen",
+      "backbone": "vit_base_patch14_dinov2.lvd142m",
+      "size": 336,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "max",
+      "shape": [
+        3074,
+        6,
+        1536
+      ],
+      "complete_marker": "data/dino_b336_patchmax_screen/train_complete.json"
+    },
+    {
+      "path": "data/dinov2_b336",
+      "backbone": "vit_base_patch14_dinov2.lvd142m",
+      "size": 336,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        8964,
+        6,
+        1536
+      ],
+      "complete_marker": "data/dinov2_b336/train_complete.json"
+    },
+    {
+      "path": "data/dinov2_b518",
+      "backbone": "vit_base_patch14_dinov2.lvd142m",
+      "size": 518,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        8964,
+        6,
+        1536
+      ],
+      "complete_marker": "data/dinov2_b518/train_complete.json"
+    },
+    {
+      "path": "data/dinov2_crop_screen",
+      "backbone": "vit_base_patch14_dinov2.lvd142m",
+      "size": 336,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": true,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        1536
+      ],
+      "complete_marker": "data/dinov2_crop_screen/train_complete.json"
+    },
+    {
+      "path": "data/dinov2_giant336_screen",
+      "backbone": "vit_giant_patch14_dinov2.lvd142m",
+      "size": 336,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        3072
+      ],
+      "complete_marker": "data/dinov2_giant336_screen/train_complete.json"
+    },
+    {
+      "path": "data/dinov2_lreg336_multilayer_screen",
+      "backbone": "vit_large_patch14_reg4_dinov2.lvd142m",
+      "size": 336,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 4,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        8192
+      ],
+      "complete_marker": "data/dinov2_lreg336_multilayer_screen/train_complete.json"
+    },
+    {
+      "path": "data/dinov2_lreg336_patchstd_screen",
+      "backbone": "vit_large_patch14_reg4_dinov2.lvd142m",
+      "size": 336,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "std",
+      "shape": [
+        3074,
+        6,
+        2048
+      ],
+      "complete_marker": "data/dinov2_lreg336_patchstd_screen/train_complete.json"
+    },
+    {
+      "path": "data/dinov2_lreg336_screen",
+      "backbone": "vit_large_patch14_reg4_dinov2.lvd142m",
+      "size": 336,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        2048
+      ],
+      "complete_marker": "data/dinov2_lreg336_screen/train_complete.json"
+    },
+    {
+      "path": "data/dinov2_lreg518_screen",
+      "backbone": "vit_large_patch14_reg4_dinov2.lvd142m",
+      "size": 518,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        2048
+      ],
+      "complete_marker": "data/dinov2_lreg518_screen/train_complete.json"
+    },
+    {
+      "path": "data/dinov3_l256_screen",
+      "backbone": "vit_large_patch16_dinov3.lvd1689m",
+      "size": 256,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        2048
+      ],
+      "complete_marker": "data/dinov3_l256_screen/train_complete.json"
+    },
+    {
+      "path": "data/dinov3_l384",
+      "backbone": "vit_large_patch16_dinov3.lvd1689m",
+      "size": 384,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        8964,
+        6,
+        2048
+      ],
+      "complete_marker": "data/dinov3_l384/train_complete.json"
+    },
+    {
+      "path": "data/dinov3_l384_screen",
+      "backbone": "vit_large_patch16_dinov3.lvd1689m",
+      "size": 384,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        2048
+      ],
+      "complete_marker": "data/dinov3_l384_screen/train_complete.json"
+    },
+    {
+      "path": "data/dinov3_multilayer_screen",
+      "backbone": "vit_large_patch16_dinov3.lvd1689m",
+      "size": 384,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 4,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        8192
+      ],
+      "complete_marker": null
+    },
+    {
+      "path": "data/sam_b512_screen",
+      "backbone": "samvit_base_patch16.sa1b",
+      "size": 512,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        512
+      ],
+      "complete_marker": "data/sam_b512_screen/train_complete.json"
+    },
+    {
+      "path": "data/siglip2_detailtiles_screen",
+      "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+      "size": 384,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        4608
+      ],
+      "complete_marker": "data/siglip2_detailtiles_screen/train_complete.json"
+    },
+    {
+      "path": "data/siglip2_detailtiles_zero_control",
+      "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+      "size": 384,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        4608
+      ],
+      "complete_marker": "data/siglip2_detailtiles_zero_control/train_complete.json"
+    },
+    {
+      "path": "data/siglip2_so400m384",
+      "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+      "size": 384,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        8964,
+        6,
+        2304
+      ],
+      "complete_marker": "data/siglip2_so400m384/train_complete.json"
+    },
+    {
+      "path": "data/siglip_shading_screen",
+      "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+      "size": 384,
+      "views": 6,
+      "normal_shading": true,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        2304
+      ],
+      "complete_marker": "data/siglip_shading_screen/train_complete.json"
+    },
+    {
+      "path": "data/single19_domain_masked224",
+      "backbone": "vit_base_patch14_dinov2.lvd142m",
+      "size": 224,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        1536
+      ],
+      "complete_marker": "data/single19_domain_masked224/train_complete.json"
+    },
+    {
+      "path": "data/single19_domain_original224",
+      "backbone": "vit_base_patch14_dinov2.lvd142m",
+      "size": 224,
+      "views": 6,
+      "normal_shading": false,
+      "foreground_crop": false,
+      "last_blocks": 1,
+      "patch_pooling": "mean",
+      "shape": [
+        3074,
+        6,
+        1536
+      ],
+      "complete_marker": "data/single19_domain_original224/train_complete.json"
+    }
+  ],
+  "completed_full_fold_report_scores": [
+    {
+      "report": "reports/dinov2_stat_bce_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_dinov2_stat_bce/oof_image_fold_0.csv",
+      "crosscal": 13.7172732525152,
+      "same_rows": 13.960617511727076
+    },
+    {
+      "report": "reports/dinov2_resolution_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_dinov2_b518_bce/oof_image_fold_0.csv",
+      "crosscal": 13.881447848700631,
+      "same_rows": 14.08754417296533
+    },
+    {
+      "report": "reports/dino_geonorm_full_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_dinov2_geonorm_bce/oof_image_fold_0.csv",
+      "crosscal": 13.833644609058906,
+      "same_rows": 14.07189830451368
+    },
+    {
+      "report": "reports/dinov2_finetune_final_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_dinov2_finetune/oof_image_fold_0.csv",
+      "crosscal": 14.081486693002908,
+      "same_rows": 14.250477292540635
+    },
+    {
+      "report": "reports/dinov2_allblocks_final_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_dinov2_allblocks/oof_image_fold_0.csv",
+      "crosscal": 13.954739450028146,
+      "same_rows": 14.293259462879899
+    },
+    {
+      "report": "reports/siglip2_bce_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_siglip2_so400m_bce/oof_image_fold_0.csv",
+      "crosscal": 13.79819924422145,
+      "same_rows": 14.234943079167532
+    },
+    {
+      "report": "reports/siglip2_finetune_final_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_siglip2_finetune/oof_image_fold_0.csv",
+      "crosscal": 14.163814641651179,
+      "same_rows": 14.382989568790535
+    },
+    {
+      "report": "reports/siglip_fullblocks_final_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_siglip2_fullblocks/oof_image_fold_0.csv",
+      "crosscal": 13.884279669013715,
+      "same_rows": 14.256828779336036
+    },
+    {
+      "report": "reports/siglip2_metric_finetune_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_siglip2_metric_finetune_v1/oof_image_fold_0.csv",
+      "crosscal": 14.288069684233648,
+      "same_rows": 14.464499929321878
+    },
+    {
+      "report": "reports/clip_shaded_head_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_clip_shaded_bce/oof_image_fold_0.csv",
+      "crosscal": 13.869380180462203,
+      "same_rows": 14.095835264566801
+    },
+    {
+      "report": "reports/clip_shaded12_final_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_clip_shaded12_finetune/oof_image_fold_0.csv",
+      "crosscal": 14.159690688292015,
+      "same_rows": 14.301517095673724
+    },
+    {
+      "report": "reports/single19_convnext_large_comparison.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_research/convnext_large_fold0/oof_image_fold_0.csv",
+      "crosscal": 13.968868995983366,
+      "same_rows": 14.231264853425113
+    },
+    {
+      "report": "reports/dinov3_frozen_vs_siglip.json",
+      "fold": 0,
+      "rows": 3003,
+      "candidate_path": "models_dinov3_bce/oof_image_fold_0.csv",
+      "crosscal": 13.819197057027285,
+      "same_rows": 14.009976609087298
+    },
+    {
+      "report": "reports/single19_siglip_pool_fold1_comparison.json",
+      "fold": 1,
+      "rows": 2965,
+      "candidate_path": "models_research/single19_siglip_pool_fold1/oof_image_fold_1.csv",
+      "crosscal": 14.37765537330103,
+      "same_rows": 14.583865784758174
+    },
+    {
+      "report": "reports/single19_bce_fold1_final/comparison.json",
+      "fold": 1,
+      "rows": 2965,
+      "candidate_path": "reports/single19_bce_fold1_final/oof_image_fold_1.csv",
+      "crosscal": 14.221908961904495,
+      "same_rows": 14.41220155225778
+    },
+    {
+      "report": "reports/single19_metric_fold1_final/comparison.json",
+      "fold": 1,
+      "rows": 2965,
+      "candidate_path": "reports/single19_metric_fold1_final/oof_image_fold_1.csv",
+      "crosscal": 14.23286873153698,
+      "same_rows": 14.536751809949958
+    }
+  ],
+  "legacy_same_protocol_cpu_reaudit": [
+    {
+      "path": "models/oof_image_fold_0.csv",
+      "backbone": "convnext_tiny.fb_in22k_ft_in1k",
+      "size": 224,
+      "views": 6,
+      "fold": 0,
+      "rows": 3003,
+      "evaluation": "same shared within-fold crosscal as compare_single_models; final stored OOF possibly legacy TTA",
+      "metrics": {
+        "cross_calibrated": {
+          "quality_f1": 0.6899902818270165,
+          "artefacts_f1": 0.6835088336866946,
+          "score": 13.734991155137111
+        },
+        "same_rows_tuned": {
+          "quality_f1": 0.7036669970267592,
+          "artefacts_f1": 0.6969422622451061,
+          "score": 14.006092592718653
+        },
+        "per_label_f1": {
+          "OUTPUT:abstract": 0.7645631067961165,
+          "OUTPUT:artifacts": 0.31756756756756754,
+          "OUTPUT:intersection": 0.1282051282051282,
+          "OUTPUT:lowpoly": 0.6311360448807855,
+          "OUTPUT:noisy": 0.8310657596371882,
+          "OUTPUT:open": 0.3269230769230769,
+          "OUTPUT:partial": 0.551440329218107,
+          "OUTPUT:scale": 0.43478260869565216,
+          "OUTPUT:set": 0.6530014641288433,
+          "OUTPUT:simple": 0.7362962962962963,
+          "OUTPUT:quality": 0.6899902818270165
+        }
+      }
+    },
+    {
+      "path": "models_v8/oof_image_fold_0.csv",
+      "backbone": "convnext_tiny.fb_in22k_ft_in1k",
+      "size": 224,
+      "views": 6,
+      "fold": 0,
+      "rows": 3003,
+      "evaluation": "same shared within-fold crosscal as compare_single_models; final stored OOF possibly legacy TTA",
+      "metrics": {
+        "cross_calibrated": {
+          "quality_f1": 0.6734902763561924,
+          "artefacts_f1": 0.6742869601661186,
+          "score": 13.477772365223109
+        },
+        "same_rows_tuned": {
+          "quality_f1": 0.6894409937888198,
+          "artefacts_f1": 0.6856054910562185,
+          "score": 13.750464848450383
+        },
+        "per_label_f1": {
+          "OUTPUT:abstract": 0.7670250896057348,
+          "OUTPUT:artifacts": 0.36065573770491804,
+          "OUTPUT:intersection": 0.17204301075268819,
+          "OUTPUT:lowpoly": 0.6440251572327044,
+          "OUTPUT:noisy": 0.8298940323480201,
+          "OUTPUT:open": 0.288961038961039,
+          "OUTPUT:partial": 0.5739130434782609,
+          "OUTPUT:scale": 0.37333333333333335,
+          "OUTPUT:set": 0.6427503736920778,
+          "OUTPUT:simple": 0.6871428571428572,
+          "OUTPUT:quality": 0.6734902763561924
+        }
+      }
+    },
+    {
+      "path": "models_runA/oof_image_fold_0.csv",
+      "backbone": "convnext_small.fb_in22k_ft_in1k",
+      "size": 320,
+      "views": 6,
+      "fold": 0,
+      "rows": 3003,
+      "evaluation": "same shared within-fold crosscal as compare_single_models; final stored OOF possibly legacy TTA",
+      "metrics": {
+        "cross_calibrated": {
+          "quality_f1": 0.7088353413654619,
+          "artefacts_f1": 0.6895835679249812,
+          "score": 13.984189092904431
+        },
+        "same_rows_tuned": {
+          "quality_f1": 0.7263581488933601,
+          "artefacts_f1": 0.70190812244898,
+          "score": 14.282662713423402
+        },
+        "per_label_f1": {
+          "OUTPUT:abstract": 0.7759815242494227,
+          "OUTPUT:artifacts": 0.35638297872340424,
+          "OUTPUT:intersection": 0.07751937984496124,
+          "OUTPUT:lowpoly": 0.6368563685636857,
+          "OUTPUT:noisy": 0.847151720248167,
+          "OUTPUT:open": 0.3316831683168317,
+          "OUTPUT:partial": 0.504,
+          "OUTPUT:scale": 0.41935483870967744,
+          "OUTPUT:set": 0.6578073089700996,
+          "OUTPUT:simple": 0.7344309234073013,
+          "OUTPUT:quality": 0.7088353413654619
+        }
+      }
+    },
+    {
+      "path": "models_effnet/oof_image_fold_0.csv",
+      "backbone": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "size": 320,
+      "views": 6,
+      "fold": 0,
+      "rows": 3003,
+      "evaluation": "same shared within-fold crosscal as compare_single_models; final stored OOF possibly legacy TTA",
+      "metrics": {
+        "cross_calibrated": {
+          "quality_f1": 0.6829268292682927,
+          "artefacts_f1": 0.68668038800272,
+          "score": 13.696072172710128
+        },
+        "same_rows_tuned": {
+          "quality_f1": 0.698477157360406,
+          "artefacts_f1": 0.695648092449123,
+          "score": 13.941252498095288
+        },
+        "per_label_f1": {
+          "OUTPUT:abstract": 0.7742690058479532,
+          "OUTPUT:artifacts": 0.3509933774834437,
+          "OUTPUT:intersection": 0.09655172413793103,
+          "OUTPUT:lowpoly": 0.6265389876880985,
+          "OUTPUT:noisy": 0.8480189237137788,
+          "OUTPUT:open": 0.31794871794871793,
+          "OUTPUT:partial": 0.5847457627118644,
+          "OUTPUT:scale": 0.3076923076923077,
+          "OUTPUT:set": 0.622286541244573,
+          "OUTPUT:simple": 0.7380073800738007,
+          "OUTPUT:quality": 0.6829268292682927
+        }
+      }
+    }
+  ],
+  "compact_frozen_screens": [
+    {
+      "report": "reports/dinov2_lreg336_screen_v1/results.json",
+      "protocol": "1553train500cal1021screen; NOT full-fold crosscal",
+      "selected_scores": {
+        "42": 13.33799654141107,
+        "43": 13.28505217204405
+      }
+    },
+    {
+      "report": "reports/dinov2_lreg518_screen_v1/results.json",
+      "protocol": "1553train500cal1021screen; NOT full-fold crosscal",
+      "selected_scores": {
+        "42": 13.25648220844283,
+        "43": 13.491898495790602
+      }
+    },
+    {
+      "report": "reports/dinov2_giant_screen/results.json",
+      "protocol": "1553train500cal1021screen; NOT full-fold crosscal",
+      "selected_scores": {
+        "42": 13.222182834103444,
+        "43": 13.220043025442438
+      }
+    },
+    {
+      "report": "reports/sam_b512_screen_v1/results.json",
+      "protocol": "1553train500cal1021screen; NOT full-fold crosscal",
+      "selected_scores": {
+        "42": 11.658818920957383,
+        "43": 11.905100574717258
+      }
+    },
+    {
+      "report": "reports/convnext_l384_screen_v1/results.json",
+      "protocol": "1553train500cal1021screen; NOT full-fold crosscal",
+      "selected_scores": {
+        "42": 12.287612994078039,
+        "43": 12.527009651416101
+      }
+    },
+    {
+      "report": "reports/dinov3_screen_v1/results.json",
+      "protocol": "1553train500cal1021screen; NOT full-fold crosscal",
+      "selected_scores": {
+        "42": 13.287190470434213,
+        "43": 13.016412364975336
+      }
+    },
+    {
+      "report": "reports/dinov3_384_screen_v1/results.json",
+      "protocol": "1553train500cal1021screen; NOT full-fold crosscal",
+      "selected_scores": {
+        "42": 13.471348331069986,
+        "43": 13.631834225462246
+      }
+    },
+    {
+      "report": "reports/clip_l224_head/results.json",
+      "protocol": "1553train500cal1021screen; NOT full-fold crosscal",
+      "selected_scores": {
+        "42": 13.340504925328268,
+        "43": 13.502058960623462
+      }
+    },
+    {
+      "report": "reports/clip_l224_shaded_head/results.json",
+      "protocol": "1553train500cal1021screen; NOT full-fold crosscal",
+      "selected_scores": {
+        "42": 13.718538206758218,
+        "43": 13.768254587006147
+      }
+    },
+    {
+      "report": "reports/siglip_shading_screen/results.json",
+      "protocol": "1553train500cal1021screen; NOT full-fold crosscal",
+      "selected_scores": {
+        "42": 13.589689653791666,
+        "43": 13.873811772381881
+      }
+    }
+  ],
+  "not_completed_or_excluded": {
+    "dinov3_finetune": "config only; interrupted during first validation; no history/OOF; weights excluded by current pretrained policy",
+    "pool_only": "queued pipeline; not touched by registry audit",
+    "pool_fold0_and_last1": "in-progress experiments; not treated as completed"
+  },
+  "note": "No prediction ensembles included. Original folds and compact screen scores are separate protocols. Only missing legacy fold0 crosscal metrics recomputed CPU from saved probabilities.",
+  "clip4_same_protocol_cpu_reaudit": {
+    "path": "models_clip_shaded_finetune/oof_image_fold_0.csv",
+    "fold": 0,
+    "rows": 3003,
+    "backbone": "vit_large_patch14_clip_224.openai",
+    "size": 224,
+    "views": 6,
+    "normal_shading": true,
+    "unfreeze_blocks": 4,
+    "metrics": {
+      "cross_calibrated": {
+        "quality_f1": 0.6895119418483905,
+        "artefacts_f1": 0.6904127447864146,
+        "score": 13.79924686634805
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7043390514631686,
+        "artefacts_f1": 0.6978846245853552,
+        "score": 14.022236760485235
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7937649880095923,
+        "OUTPUT:artifacts": 0.33986928104575165,
+        "OUTPUT:intersection": 0.09848484848484848,
+        "OUTPUT:lowpoly": 0.6411764705882353,
+        "OUTPUT:noisy": 0.8262108262108262,
+        "OUTPUT:open": 0.32020997375328086,
+        "OUTPUT:partial": 0.5579399141630901,
+        "OUTPUT:scale": 0.37383177570093457,
+        "OUTPUT:set": 0.6848137535816619,
+        "OUTPUT:simple": 0.7372708757637475,
+        "OUTPUT:quality": 0.6895119418483905
+      }
+    }
+  },
+  "three_dimensional_completed": [
+    {
+      "model": "DGCNN",
+      "source": "models_dgcnn_finetune_gate/history.json",
+      "trained": true,
+      "same_rows_score": 7.547846907387871,
+      "crosscal_available": false
+    },
+    {
+      "model": "MeshNet-like centroid neighborhoods",
+      "source": "models_meshnet_gate/history.json",
+      "trained": true,
+      "same_rows_score": 8.176787596863948,
+      "crosscal_available": false
+    },
+    {
+      "model": "OpenShape PointBERT",
+      "cache": "data/openshape_screen",
+      "frozen": true,
+      "rows": 3074,
+      "full_encoder": true,
+      "fine_tuned": false
+    },
+    {
+      "model": "PointMAE local stem only",
+      "cache": "data/point_patch_screen",
+      "frozen": true,
+      "rows": 3074,
+      "full_encoder": false,
+      "fine_tuned": false
+    }
+  ]
+}

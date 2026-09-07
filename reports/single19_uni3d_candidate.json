@@ -1,0 +1,58 @@
+{
+  "status": "research_candidate_conditional_not_ready",
+  "selected_model": "BAAI/Uni3D",
+  "weight_path": "modelzoo/uni3d-l-no-lvis/model.pt",
+  "revision": "3d8233b76aa350d72f6213ecd2123c2026b42355",
+  "weight_sha256": "b3bbdb3eb51426c6cdf7d7d43460c7cb7dabdcfef5bd390655796791883c0268",
+  "weight_bytes": 614861649,
+  "source_repository": "baaivision/Uni3D",
+  "source_revision": "64e03c3c42c196e8cb5ed03857810af9fc9ac39c",
+  "downloaded_metadata_bytes": 25353,
+  "metadata_sha256": {
+    "LICENSE": "2b59e660d9c993fa155c68fdc4386bb0b1abb6eebcdb4771f41842c50ecc320e",
+    "github.json": "cb4b62c7159c3b306aae9dd2bcc2a0e86641675797eaa3f95dc5129681d3a5bc",
+    "hf.json": "c7f71b83cbba79089dfeafb2bea25ee8f7d34b9671073ece83612cb14102972c",
+    "models_point_encoder.py": "3967a6b84b44314a81c75093bd36a3950eebb3eb96a782b2c6078234eebc6c39",
+    "models_uni3d.py": "84079c2ea38b22ca1d24e111cc2173aee97e066fbd993df9985e7d7c6429eb18",
+    "requirements.txt": "d3f9873c76fc212fc32680211195f0f4dd8734f06b6dcb27105ab83696c00622",
+    "scripts_inference.sh": "45ac6f019add1fea526a19805946c23b70bf500be9f71c4b236c6b4aee4c9fb8"
+  },
+  "code_license": "MIT",
+  "weight_license": "No explicit weight grant/card metadata established; previous local audit already records this",
+  "gated": false,
+  "GPU_used": false,
+  "weights_downloaded": false,
+  "checkpoint_strict_load_verified": false,
+  "cpu_probe": {
+    "model": "BAAI/Uni3D:modelzoo/uni3d-l-no-lvis/model.pt",
+    "timm_version": "1.0.29",
+    "meta_output_shape": [
+      1,
+      1024
+    ],
+    "registered_parameters": 307350312,
+    "estimated_used_parameters": 304671552,
+    "fp32_weight_grad_adam_bytes": 4874744832,
+    "all_registered_fp32_adam_gib": 4.57987654209137,
+    "stem_cpu_output_shape": [
+      1,
+      8,
+      512
+    ],
+    "stem_input_grad_finite_nonzero": true,
+    "stem_projection_grad_finite_nonzero": true,
+    "seconds": 0.5398878779960796,
+    "GPU": false,
+    "weights_downloaded": false,
+    "limitations": [
+      "Meta grouping stub checks architecture shape only; real FPS extension and strict checkpoint loading not tested.",
+      "visual patch_embed/head/2D positional tensors are registered but bypassed by official point forward; do not accidentally optimize unused parameters."
+    ]
+  },
+  "future_memory_cap_gib": 10,
+  "future_free_required_gib": 11,
+  "future_batch": 1,
+  "future_accumulation": 16,
+  "future_lease": "reports/single19_gpu_start.lease",
+  "no_arm": true
+}

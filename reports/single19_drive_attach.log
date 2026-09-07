@@ -1,0 +1,14 @@
+AUTH_READY_WITH_CLEANUP
+
+[colab] Uploaded '/tmp/single19-drive-access-qtwrp80u/drive_access.conf' to '/content/single19_tools/drive_auth_93fb24275fc14d38b1afe8fa07ed3825/drive_access.conf'
+
+[0;31m---------------------------------------------------------------------------[0m[0;31mRuntimeError[0m                              Traceback (most recent call last)[0;32m/tmp/ipykernel_686/181910731.py[0m in [0;36m<cell line: 0>[0;34m()[0m
+[1;32m     20[0m   [0;32mfor[0m [0mattempt[0m [0;32min[0m [0mrange[0m[0;34m([0m[0;36m25[0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     21[0m    [0;32mif[0m [0mos[0m[0;34m.[0m[0mpath[0m[0;34m.[0m[0mismount[0m[0;34m([0m[0mmount[0m[0;34m)[0m[0;34m:[0m[0;32mbreak[0m[0;34m[0m[0;34m[0m[0m
+[0;32m---> 22[0;31m    [0;32mif[0m [0mprocess[0m[0;34m.[0m[0mpoll[0m[0;34m([0m[0;34m)[0m [0;32mis[0m [0;32mnot[0m [0;32mNone[0m[0;34m:[0m[0;32mraise[0m [0mRuntimeError[0m[0;34m([0m[0;34m'Read-only mount process exited; inspect sanitized mount log'[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m     23[0m    [0mtime[0m[0;34m.[0m[0msleep[0m[0;34m([0m[0;36m1[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     24[0m   [0;32mif[0m [0;32mnot[0m [0mos[0m[0;34m.[0m[0mpath[0m[0;34m.[0m[0mismount[0m[0;34m([0m[0mmount[0m[0;34m)[0m[0;34m:[0m[0;32mraise[0m [0mRuntimeError[0m[0;34m([0m[0;34m'Read-only mount did not become ready in 25 seconds'[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;31mRuntimeError[0m: Read-only mount process exited; inspect sanitized mount log
+
+REMOTE_AUTH_REMOVED
+

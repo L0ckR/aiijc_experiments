@@ -1,0 +1,14 @@
+{
+  "cache": "data/siglip2_so400m384",
+  "k": 20,
+  "temperature": 0.07,
+  "metrics": {
+    "quality_f1": 0.6170798898071626,
+    "artefacts_f1": 0.5926225262703545,
+    "score": 12.09702416077517
+  },
+  "seconds": 0.7476354160025949,
+  "manifest": "reports/feature_screen_v1/manifest.json",
+  "source": "https://github.com/facebookresearch/dinov2/blob/main/dinov2/eval/knn.py",
+  "note": "Adaptation: average six normalized pooled descriptors; multilabel weighted votes. Thresholds use calibration only; development screen, not final validation."
+}

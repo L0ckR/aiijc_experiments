@@ -1,0 +1,86 @@
+{
+  "status": "completed",
+  "test_rows": 669,
+  "targets": [
+    "OUTPUT:abstract",
+    "OUTPUT:artifacts",
+    "OUTPUT:intersection",
+    "OUTPUT:lowpoly",
+    "OUTPUT:noisy",
+    "OUTPUT:open",
+    "OUTPUT:partial",
+    "OUTPUT:scale",
+    "OUTPUT:set",
+    "OUTPUT:simple",
+    "OUTPUT:quality"
+  ],
+  "folds": [
+    1,
+    2
+  ],
+  "averaging": "arithmetic mean raw fold1/fold2 probabilities; no calibration",
+  "held_preflight": [
+    {
+      "fold": 1,
+      "checkpoint": "experiments/dino/models/20260907_dino_full_oof_fold1_s42_r01/finetune/fold_1.pt",
+      "checkpoint_sha256": "0ef4cd210f765872cd9e70565432a2e1ebeb9e7184a148d0e9c815f1f86b6031",
+      "ownheld_ids": [
+        "0012e069-5caf-44fd-85e4-9a38f6eefd2e",
+        "224a5ad9-d831-4f6f-9efa-4531020568eb",
+        "468bc3d1-a05c-4c28-bf47-3b127633e83f",
+        "6c719265-4fa6-4fa8-8d0b-3562e4221ebe",
+        "8f86438e-1235-49f5-9aed-c2de2348b175",
+        "b45689c0-79ef-4e8e-ba3a-41f8ad4919c8",
+        "d9dad354-f75e-4690-b898-84be499a246b",
+        "fffa25b8-ee90-438d-996d-71a5a9f9166f"
+      ],
+      "ownheld_max_abs_error": 2.2933197008079276e-08,
+      "tolerance": 0.0001,
+      "preprocessing": "saved statcolumns/median/mean/std, cache_transform raw6views bicubic, batch1, noTTA, same autocast/TF32"
+    },
+    {
+      "fold": 2,
+      "checkpoint": "experiments/dino/models/20260907_dino_full_oof_fold2_s42_r01/finetune/fold_2.pt",
+      "checkpoint_sha256": "96bc38332f689f7efc7b8910cc8422f2504782c350720b5ac0f0cccc1858a4ce",
+      "ownheld_ids": [
+        "000ad3b9-75cf-4b8f-9786-de63f9a8ffa8",
+        "24d63911-7f0e-46b9-8322-ccf8283b12a8",
+        "4a2619ad-33d8-46d3-844b-df035f40a57b",
+        "6f252261-93ea-4f88-8286-e9da5e657c0c",
+        "939f050d-3856-4826-bb61-fef4e92e0bc8",
+        "b6e3c1cb-39c8-4701-bf68-e6cb3b448255",
+        "dbe601f3-c29c-4250-88e5-5f2a5f9a9e20",
+        "ffe9ce49-00b3-4df8-b238-d784e72df8fb"
+      ],
+      "ownheld_max_abs_error": 2.9280853297564136e-08,
+      "tolerance": 0.0001,
+      "preprocessing": "saved statcolumns/median/mean/std, cache_transform raw6views bicubic, batch1, noTTA, same autocast/TF32"
+    }
+  ],
+  "seconds": 31.33006321900757,
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "gpu_peak_allocated_mib": 430.40869140625,
+  "training": false,
+  "siglip_modified": false,
+  "source_sha256": {
+    "experiments/dino/models/20260907_dino_full_oof_fold1_s42_r01/finetune/fold_1.pt": "0ef4cd210f765872cd9e70565432a2e1ebeb9e7184a148d0e9c815f1f86b6031",
+    "experiments/dino/models/20260907_dino_full_oof_fold2_s42_r01/finetune/fold_2.pt": "96bc38332f689f7efc7b8910cc8422f2504782c350720b5ac0f0cccc1858a4ce",
+    "data/dinov2_b336/config.json": "a8be79d7b4b929c9ecbacab145f9551e67f6b5701db7dda8e55de5153d0ddf0f",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/config.json": "b86a3531ce4133eb0ffa6103a3e9c201a12e502be0c31db4ca15c24a647b08ee",
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/infer_dino_fold12_test.py": "56bb6fa452515fedf56aa85f23e3fd115d66a57f29424b603e21878f594b5555",
+    "src/dino_stat_net.py": "6c6d2dbe9e33fe8d4a678b9dc91405c2afef91c955b249ff2bf53b7984019f5e",
+    "src/data.py": "cc6bf6260eca85860c8919224adc9754bfe912eba457d8d387f66c5909d0fdce",
+    "scripts/finetune_dinov2.py": "c4c4f5a5878e8be51593e58eccfd03142dfb9e24645cf2ba4dc0076c459fceaf",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "data/AIC_data/test_features.csv": "aa955158c392dbf66c2b119689e5eef6c0807625ea7a2906ecb1fac974e307a5",
+    "data/AIC_data/test_stat_v1.csv": "c5823062a7c663e3292be13defcbba8c9ce01f5f2692377665c65dbfaa93a031"
+  },
+  "output_sha256": {
+    "probabilities_mean_fold12.csv": "79b5a2f6f308eaafc9cff26388cd7102dbea62fe19099c989b01d53e4302145f",
+    "probabilities_fold2.csv": "4af51b20399abe71b0f2ed45ac0c3c04712fe83c8c1c1e305fdc08af2a0e9800",
+    "probabilities_fold1.csv": "53265378f5bcb2227c0bbb2b157fd870fea33af9c788b039470920085c93218e"
+  }
+}

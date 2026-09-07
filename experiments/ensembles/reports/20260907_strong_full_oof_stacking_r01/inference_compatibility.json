@@ -1,0 +1,116 @@
+{
+  "status": "SCHEMA_GO_SIGLIP_FINE_EPOCH_HETEROGENEITY",
+  "component_order": [
+    "siglip",
+    "dino",
+    "stat"
+  ],
+  "components": [
+    {
+      "name": "siglip",
+      "probabilities": "outputs/full_refit/siglip/result/probabilities.csv",
+      "sha256": "3b9d2b757334e141c7ca25dd290c1de9242fdd2378ce06dd2bea8a7ecf05e709",
+      "manifest": "outputs/full_refit/siglip/result/complete.json",
+      "manifest_sha256": "8b81f02d436993370003c9b140cc863b8f29dae795a8c1ec25885f266c4478b5",
+      "rows": 669,
+      "target_columns": [
+        "p_OUTPUT:abstract",
+        "p_OUTPUT:artifacts",
+        "p_OUTPUT:intersection",
+        "p_OUTPUT:lowpoly",
+        "p_OUTPUT:noisy",
+        "p_OUTPUT:open",
+        "p_OUTPUT:partial",
+        "p_OUTPUT:scale",
+        "p_OUTPUT:set",
+        "p_OUTPUT:simple",
+        "p_OUTPUT:quality"
+      ],
+      "ids_same_order_as_test": true,
+      "finite_unit_interval": true,
+      "training_protocol": {
+        "seed": 42,
+        "head_epochs": 3,
+        "head_schedule_epochs": 40,
+        "fine_epochs": 1,
+        "fine_schedule_epochs": 3,
+        "unfreeze_blocks": 4,
+        "training_rows": 8964
+      }
+    },
+    {
+      "name": "dino",
+      "probabilities": "outputs/full_refit/dino/result/probabilities.csv",
+      "sha256": "77768214869e77bd4428721c548a980c1a57fd507e57d69da9f110a58df61cb9",
+      "manifest": "outputs/full_refit/dino/result/complete.json",
+      "manifest_sha256": "d1248b8f0104acc701cacbe9ca64a40923345a0ffffb6eff7267ba4583ea9e2c",
+      "rows": 669,
+      "target_columns": [
+        "p_OUTPUT:abstract",
+        "p_OUTPUT:artifacts",
+        "p_OUTPUT:intersection",
+        "p_OUTPUT:lowpoly",
+        "p_OUTPUT:noisy",
+        "p_OUTPUT:open",
+        "p_OUTPUT:partial",
+        "p_OUTPUT:scale",
+        "p_OUTPUT:set",
+        "p_OUTPUT:simple",
+        "p_OUTPUT:quality"
+      ],
+      "ids_same_order_as_test": true,
+      "finite_unit_interval": true,
+      "training_protocol": {
+        "seed": 42,
+        "head_epochs": 3,
+        "head_schedule_epochs": 40,
+        "fine_epochs": 3,
+        "fine_schedule_epochs": 3,
+        "unfreeze_blocks": 4,
+        "training_rows": 8964
+      }
+    },
+    {
+      "name": "stat",
+      "probabilities": "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv",
+      "sha256": "0fff0d7bfc5d7b11396cd4dc0df21c8a0f6dd749fe00aee6e12b7d4cd2932250",
+      "manifest": "experiments/tabular/models/models_stat_v1/full_train/manifest.json",
+      "manifest_sha256": "864180b173720bc8077a7fdd361c193efc85b387dfa05c1d78089f7f399291f8",
+      "rows": 669,
+      "target_columns": [
+        "p_OUTPUT:abstract",
+        "p_OUTPUT:artifacts",
+        "p_OUTPUT:intersection",
+        "p_OUTPUT:lowpoly",
+        "p_OUTPUT:noisy",
+        "p_OUTPUT:open",
+        "p_OUTPUT:partial",
+        "p_OUTPUT:scale",
+        "p_OUTPUT:set",
+        "p_OUTPUT:simple",
+        "p_OUTPUT:quality"
+      ],
+      "ids_same_order_as_test": true,
+      "finite_unit_interval": true,
+      "training_protocol": {
+        "seed": 42,
+        "iterations": 800,
+        "training_rows": 8964
+      }
+    }
+  ],
+  "test_ids_source": "data/test.csv",
+  "test_ids_sha256": "c23b571db3251f83858e1336a27d60bca14fdc2ed27144987b8f300226232001",
+  "selected_epoch_audit": "/home/lockr/projects/ai_challenge_main_stage/experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/selected_epoch_audit.json",
+  "source_epoch_mismatch": [
+    "All SigLIP/DINO OOF heads selected epoch3 from40; matches full-refit head3 and40 schedule. No head epoch mismatch.",
+    "DINO fine selected3/3/3, matching full-refit fine3. SigLIP fine selected1/2/2; full-refit fine1 matchesfold0, differsfolds1/2 only.",
+    "Stat manifest800 iterations seed42 full8964; complete OOF training-recipe equivalence not audited here."
+  ],
+  "decision": "Schema GO. No blanket budget mismatch: exact selected epochs verified in selected_epoch_audit.json. Exploratory refit may use existing test outputs with explicit SigLIP fine-tune epoch heterogeneity; no independent matched-protocol performance claim.",
+  "limits": [
+    "Probability marginal shifts on trainOOF versus test are confounded with test population and cannot alone diagnose calibration error.",
+    "OOF own-fold checkpoint/global feature selection already limit pristine heldout evidence."
+  ],
+  "script_sha256": "07cc5f977482c3083a959370f37ae4590ffd021119a4f717f0531730ed82a70e"
+}

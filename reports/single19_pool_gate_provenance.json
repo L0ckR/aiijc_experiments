@@ -1,0 +1,81 @@
+{
+  "source_artifacts": {
+    "source_head": {
+      "path": "models_siglip2_bce_fold1_v1/fold_1.pt",
+      "sha256": "3bd8da852797d84611c00a3da89f33392f156391d8fc9fcefdfca4cf24576999"
+    },
+    "metric_epoch1_predictions": {
+      "path": "reports/single19_metric_fold1_epoch1/oof_image_fold_1.csv",
+      "sha256": "69ada7b0e94d33a2163810eb016d48779437c1ac4bfead828dc9fc3e3fea51ac"
+    },
+    "metric_epoch1_snapshot": {
+      "path": "reports/single19_metric_fold1_epoch1/snapshot.json",
+      "sha256": "78a7d0b056ca2c23d176c2f827672a188861427691923911d8f3949b583211c8"
+    },
+    "model_source": {
+      "path": "src/dino_stat_net.py",
+      "sha256": "6c6d2dbe9e33fe8d4a678b9dc91405c2afef91c955b249ff2bf53b7984019f5e"
+    },
+    "training_source": {
+      "path": "scripts/finetune_dinov2.py",
+      "sha256": "8248a8deb653b3271c97f265d68cfb50048a86da2f82fdb4332369f741b95694"
+    }
+  },
+  "cached_hf_revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+  "offline_weights": true,
+  "session": 57319,
+  "candidate_output": "models_research/single19_siglip_pool_fold1",
+  "comparator_output": "reports/single19_siglip_pool_fold1_comparison.json",
+  "pretraining_head_fold": 1,
+  "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+  "scheduler_horizon_epochs": 3,
+  "executed_epochs": 1,
+  "unfreeze_blocks": 4,
+  "unfreeze_pretrained_pool": true,
+  "normal_flip": false,
+  "gradient_checkpointing": false,
+  "gpu_allocator_cap_gib": 4.5,
+  "batch_size": 1,
+  "accumulation": 8,
+  "loss": "metric",
+  "grad_scale": 1024,
+  "workers": 2,
+  "learning_rates": {
+    "backbone": 1e-05,
+    "head": 5e-05
+  },
+  "snapshot_baseline_cross_calibrated": 14.23286873153698,
+  "pool_parameters": 15238352,
+  "nogc_smoke": {
+    "epoch": 1,
+    "pool_parameter_updates": {
+      "latent": 9.998679161071777e-06,
+      "q.weight": 9.983195923268795e-06,
+      "q.bias": 1.0132789611816406e-05,
+      "kv.weight": 1.0013580322265625e-05,
+      "kv.bias": 1.0132789611816406e-05,
+      "proj.weight": 1.0028481483459473e-05,
+      "proj.bias": 1.1444091796875e-05,
+      "norm.weight": 1.0251998901367188e-05,
+      "norm.bias": 1.0251998901367188e-05,
+      "mlp.fc1.weight": 1.0028481483459473e-05,
+      "mlp.fc1.bias": 1.0251998901367188e-05,
+      "mlp.fc2.weight": 1.0028481483459473e-05,
+      "mlp.fc2.bias": 1.0251998901367188e-05
+    },
+    "frozen_parameters_checked": 279,
+    "scheduler_horizon": 3,
+    "executed_epoch_budget": 1,
+    "peak_bytes": 3002984960,
+    "reserved_bytes": 3240099840
+  },
+  "status": "Training running, no validation score yet. Comparator will run automatically on successful training exit0.",
+  "training_pid": 416205,
+  "initial_progress": {
+    "epoch": 1,
+    "step": 100,
+    "total_steps": 5999,
+    "seconds": 41.8,
+    "loss": 0.26347
+  }
+}

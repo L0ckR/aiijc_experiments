@@ -1,0 +1,37 @@
+{
+  "observed_at": 1788719570.6146197,
+  "method": "read-only fresh assignments and Contents, no kernel",
+  "pids_terminal": {
+    "477420": true,
+    "428781": true
+  },
+  "assignment": {
+    "session": "single19-ui",
+    "server_assignments": 1,
+    "same_endpoint": true,
+    "accelerator": "T4",
+    "variant": "GPU",
+    "proxy_url_matches_saved": true,
+    "proxy_token_matches_saved": false,
+    "proxy_expires_in_seconds": 3600,
+    "creation_metadata_available": false
+  },
+  "endpoint_sha256": "ed52a163afad161962b417b3c1459ae915ae82faa96d35faa7acce6acdf4dd3d",
+  "previous_complete": {
+    "ok": false,
+    "error": "transport_connection_error"
+  },
+  "directory_status": {
+    "/content/single19_giant_transfer": 404,
+    "/content/single19_giant_compact": 404,
+    "/content/single19_giant_compact_result": 404
+  },
+  "source_finding": "FreshProxyError originates from resolver before runtime construction or execute_code, so this failed wrapper did not execute even the read-only preflight. Watcher log has no stage-create/upload/dispatch transition.",
+  "rearm_policy": "Manual rearm may be safe only after terminal old exec/watcher, authoritative old complete exit0, same endpoint/T4, and absent all3 dedicated directories; fresh exclusive claim and source review required. Do not treat uncertain network checks as absent directories.",
+  "complete_retry": {
+    "observed_at": 1788719609.1137834,
+    "ok": false,
+    "error": "transport_connection_error"
+  },
+  "rearm_preconditions_verified": false
+}

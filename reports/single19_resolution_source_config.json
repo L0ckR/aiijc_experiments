@@ -1,0 +1,23 @@
+{
+  "data": "data/AIC_data",
+  "output": "data/siglip2_so400m384",
+  "size": 384,
+  "batch_size": 1,
+  "workers": 2,
+  "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+  "limit": null,
+  "descriptor": "CLS (or pretrained pooling without CLS) concatenated with mean patch tokens, each of six views",
+  "mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "weights_frozen": true,
+  "no_labels_used": true,
+  "seed": 42
+}

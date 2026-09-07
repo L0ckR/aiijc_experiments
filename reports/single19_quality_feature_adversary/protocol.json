@@ -1,0 +1,27 @@
+{
+  "method": "quality-directed worst-direction frozen-feature perturbation; geometry unperturbed; one joint classifier",
+  "radius_standardized_rms": 0.05,
+  "arms": [
+    "zero",
+    "adversarial"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "epochs": 8,
+  "batch": 64,
+  "lr": 0.0005,
+  "train": 1553,
+  "calibration": 500,
+  "screen": 1021,
+  "package_manifest_sha256": "96e219374e1330883317f7f6137bfdff641117cd0882cfaa06e88258d03f7d62",
+  "source_sha256": {
+    "scripts/single19_quality_feature_adversary.py": "ec161e3a3f795e6ff5ec48e314038df4a0c61e505a15a416fe2b199804e814a0",
+    "src/single19_quality_feature_adversary.py": "f5d04f26b75b89c567cac452bc71d3a5f3678c0251d95b571f629bb5141e6ffd",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+  },
+  "advance": "mean score delta>=.15, both seeds positive and quality AP nondeclining both",
+  "selection": "No radius or seed sweep; final epoch only; exact same architecture/init/order/dropout RNG; two forward passes botharms. Reused development screen."
+}

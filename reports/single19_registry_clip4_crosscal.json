@@ -1,0 +1,35 @@
+{
+  "path": "models_clip_shaded_finetune/oof_image_fold_0.csv",
+  "fold": 0,
+  "rows": 3003,
+  "backbone": "vit_large_patch14_clip_224.openai",
+  "size": 224,
+  "views": 6,
+  "normal_shading": true,
+  "unfreeze_blocks": 4,
+  "metrics": {
+    "cross_calibrated": {
+      "quality_f1": 0.6895119418483905,
+      "artefacts_f1": 0.6904127447864146,
+      "score": 13.79924686634805
+    },
+    "same_rows_tuned": {
+      "quality_f1": 0.7043390514631686,
+      "artefacts_f1": 0.6978846245853552,
+      "score": 14.022236760485235
+    },
+    "per_label_f1": {
+      "OUTPUT:abstract": 0.7937649880095923,
+      "OUTPUT:artifacts": 0.33986928104575165,
+      "OUTPUT:intersection": 0.09848484848484848,
+      "OUTPUT:lowpoly": 0.6411764705882353,
+      "OUTPUT:noisy": 0.8262108262108262,
+      "OUTPUT:open": 0.32020997375328086,
+      "OUTPUT:partial": 0.5579399141630901,
+      "OUTPUT:scale": 0.37383177570093457,
+      "OUTPUT:set": 0.6848137535816619,
+      "OUTPUT:simple": 0.7372708757637475,
+      "OUTPUT:quality": 0.6895119418483905
+    }
+  }
+}

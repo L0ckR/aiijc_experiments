@@ -1,0 +1,74 @@
+{
+  "pairs": [
+    {
+      "seed": 42,
+      "control": 13.325875148188402,
+      "candidate": 12.913827670937962,
+      "delta": -0.41204747725043944,
+      "quality_ap_delta": 0.002155256800973171
+    },
+    {
+      "seed": 43,
+      "control": 13.6197483379381,
+      "candidate": 13.673998816833324,
+      "delta": 0.05425047889522361,
+      "quality_ap_delta": 0.0012840575362533801
+    }
+  ],
+  "mean_delta": -0.17889849917760792,
+  "negative_stratum_prevalence": {
+    "train": {
+      "negative_rows": 1319,
+      "hard_negative_rows": 907,
+      "hard_fraction_of_negatives": 0.6876421531463229
+    },
+    "calibration": {
+      "negative_rows": 420,
+      "hard_negative_rows": 299,
+      "hard_fraction_of_negatives": 0.7119047619047619
+    },
+    "screen": {
+      "negative_rows": 864,
+      "hard_negative_rows": 610,
+      "hard_fraction_of_negatives": 0.7060185185185185
+    },
+    "fold0": {
+      "negative_rows": 2546,
+      "hard_negative_rows": 1775,
+      "hard_fraction_of_negatives": 0.697172034564022
+    }
+  },
+  "weight_fit": {
+    "1.0": {
+      "factor": 1.0,
+      "train_rows": 1553,
+      "negative_rows": 1319,
+      "hard_negative_rows": 907,
+      "negative_raw_mean": 1.0,
+      "negative_weight_sum": 1319.0,
+      "positive_weight_sum": 234.0,
+      "hard_columns": [
+        9,
+        3,
+        4
+      ]
+    },
+    "2.0": {
+      "factor": 2.0,
+      "train_rows": 1553,
+      "negative_rows": 1319,
+      "hard_negative_rows": 907,
+      "negative_raw_mean": 1.6876420974731445,
+      "negative_weight_sum": 1319.0,
+      "positive_weight_sum": 234.0,
+      "hard_columns": [
+        9,
+        3,
+        4
+      ]
+    }
+  },
+  "decision": "Reject promotion: no consistent score benefit. No GPU experiment or additional factor/threshold sweep.",
+  "review": "Independent cpu_experiments review PASS; four unit tests PASS. Historical controls exactly reproduced.",
+  "caveat": "Hypothesis originated from fold0 false-positive audit and reused development screen; neither is pristine holdout. Historical feature selection already used fold1."
+}

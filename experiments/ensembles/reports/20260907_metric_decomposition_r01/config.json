@@ -1,0 +1,17 @@
+{
+  "run_id": "20260907_metric_decomposition_r01",
+  "source_results": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/results.json",
+  "source_results_sha256": "d6aa10bf5419bf33f21ea490de8424c7bb4316ead25184e17ad5fe60093a4010",
+  "source_predictions": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/results_predictions.npz",
+  "source_predictions_sha256": "27a48a8ab1a051b50389d93b1e04ee3488c8f68397a6ede9497965e14f94ce20",
+  "labels": "data/AIC_data/train.csv",
+  "labels_sha256": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "folds_sha256": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+  "evaluation_fold": 0,
+  "expected_rows": 3003,
+  "quality_definition": "quality=1 iff all ten defect labels are 0",
+  "metric": "10 * F1(quality) + 10 * sum_j(support_j * F1_j) / sum_j(support_j), for the ten defect labels",
+  "zero_division": 0,
+  "forcing_diagnostic": "Replace only predicted quality with 1 iff all ten predicted defects are 0; keep defect predictions unchanged; measure score, confusion, and contradiction deltas without promotion recommendation."
+}

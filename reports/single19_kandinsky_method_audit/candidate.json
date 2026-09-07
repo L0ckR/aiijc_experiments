@@ -1,0 +1,70 @@
+{
+  "decision": "GO_BOUNDED_ENCODER_ONLY_FEASIBILITY_NOT_GPU_OR_TRAINING_READY",
+  "selected_candidate": "TRELLIS SparseStructureEncoder ss_enc_conv3d_16l8_fp16",
+  "model_id": "microsoft/TRELLIS-image-large",
+  "revision": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
+  "checkpoint": "ckpts/ss_enc_conv3d_16l8_fp16.safetensors",
+  "checkpoint_bytes": 119068016,
+  "checkpoint_sha256": "107874eeaa0feb82f51b19db5da7db534fb7e7f19e5a122b9ff1bc2e258bfc6d",
+  "weights_license": "MIT explicitly applies to TRELLIS models, not inferred only from source LICENSE",
+  "license_sources": [
+    "https://github.com/microsoft/TRELLIS#%EF%B8%8F-license",
+    "https://huggingface.co/microsoft/TRELLIS-image-large"
+  ],
+  "download_probe_http": 206,
+  "header_probe_bytes": 65536,
+  "full_weights_downloaded": false,
+  "tensors": 74,
+  "elements": 59298192,
+  "tensor_dtypes": [
+    "F16",
+    "F32"
+  ],
+  "input": "B1x64x64x64 binary triangle-surface voxel occupancy within[-.5,.5]^3",
+  "output": "deterministic posterior mean B8x16x16x16; no sampling",
+  "needs_dinov2": false,
+  "needs_dit_flow_decoder": false,
+  "needs_gaussian_renderer": false,
+  "needs_spconv_for_selected_dense_encoder": false,
+  "T4_estimates": {
+    "checkpoint_mib": 113.55210876464844,
+    "fp32_parameters_grad_adam_gib_upper": 0.8836119174957275,
+    "largest_single_32channel64cubed_fp16_activation_mib": 16.0,
+    "actual_peak_measured": false,
+    "proposed_smoke_batch": 1,
+    "proposed_allocator_cap_gib": 3.5,
+    "proposed_free_required_gib": 4.5
+  },
+  "source_commit": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+  "source_sha256": {
+    "trellis/models/sparse_structure_vae.py": {
+      "http_status": 200,
+      "sha256": "d32e4490b2f5356b72229ee7c8fb25702238b4f0877c49f1cae15ddc9ca615bc",
+      "bytes": 9886
+    },
+    "dataset_toolkits/voxelize.py": {
+      "http_status": 200,
+      "sha256": "15eee74a5c812803c1fabbfe92b3f5e18c3378b41a7c7842980d2628804a89dc",
+      "bytes": 4159
+    },
+    "trellis/datasets/sparse_structure.py": {
+      "http_status": 200,
+      "sha256": "99c2f34e6d278475c0b98170a49bb1a8b2a75badeda605319a4e21448639674c",
+      "bytes": 4153
+    },
+    "trellis/models/__init__.py": {
+      "http_status": 200,
+      "sha256": "afb0321d3b8212be4efdebe16bc80f317135e2c106de3d044896df1d8f46f9ab",
+      "bytes": 3173
+    }
+  },
+  "next_gate": "CPU32trainmesh occupancy/preprocessing/coverage first; strict checkpoint load and forward only after separately permitted119MBdownload; no prediction-label repair; no fullcache until time/RSS verified",
+  "alternative_rejected": {
+    "name": "3DShape2VecSet",
+    "reason": "Official README academic-research-only statement and no unambiguous permissive specificweight license verified; do not infer model license solely from MITcodebadge"
+  },
+  "GPU": false,
+  "Colab": false,
+  "lease": false,
+  "training": false
+}

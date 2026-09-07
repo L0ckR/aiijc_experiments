@@ -1,0 +1,90 @@
+{
+  "session": "single19-ui",
+  "root": "/content/single19_aug",
+  "observed_at": "2026-09-06T18:29:06.578340+00:00",
+  "method": "read-only Contents API, no kernel execution",
+  "files": {
+    "job_status.json": {
+      "ok": true,
+      "last_modified": "2026-09-06T18:28:21.004410Z",
+      "data": {
+        "stage": "complete",
+        "time": 1788719301.0049946,
+        "exitcode": 0
+      }
+    },
+    "job.log": {
+      "ok": true,
+      "last_modified": "2026-09-06T18:28:21.005410Z",
+      "tail": [
+        "epoch=3 step=4900/5961 loss=0.12761 seconds=1782.3",
+        "epoch=3 step=5000/5961 loss=0.12860 seconds=1818.8",
+        "epoch=3 step=5100/5961 loss=0.12768 seconds=1855.3",
+        "epoch=3 step=5200/5961 loss=0.12814 seconds=1891.8",
+        "epoch=3 step=5300/5961 loss=0.12834 seconds=1928.2",
+        "epoch=3 step=5400/5961 loss=0.12866 seconds=1964.8",
+        "epoch=3 step=5500/5961 loss=0.12836 seconds=2001.4",
+        "epoch=3 step=5600/5961 loss=0.12884 seconds=2038.0",
+        "epoch=3 step=5700/5961 loss=0.12909 seconds=2074.5",
+        "epoch=3 step=5800/5961 loss=0.12877 seconds=2110.9",
+        "epoch=3 step=5900/5961 loss=0.12854 seconds=2147.3",
+        "epoch=3 step=5961/5961 loss=0.12864 seconds=2169.5",
+        "VALID {'epoch': 3, 'metrics': {'quality_f1': 0.7304890738813735, 'artefacts_f1': 0.710817022057328, 'score': 14.413060959387014}}",
+        "FINISHED result",
+        "{\"stage\": \"complete\", \"time\": 1788719301.0049946, \"exitcode\": 0}"
+      ]
+    },
+    "result/history.json": {
+      "ok": true,
+      "last_modified": "2026-09-06T18:28:15.945845Z",
+      "data": [
+        {
+          "epoch": 1,
+          "metrics": {
+            "quality_f1": 0.7390396659707724,
+            "artefacts_f1": 0.7094623717802866,
+            "score": 14.48502037751059
+          }
+        },
+        {
+          "epoch": 2,
+          "metrics": {
+            "quality_f1": 0.7394789579158316,
+            "artefacts_f1": 0.7129791078734179,
+            "score": 14.524580657892496
+          }
+        },
+        {
+          "epoch": 3,
+          "metrics": {
+            "quality_f1": 0.7304890738813735,
+            "artefacts_f1": 0.710817022057328,
+            "score": 14.413060959387014
+          }
+        }
+      ]
+    },
+    "complete.json": {
+      "ok": true,
+      "last_modified": "2026-09-06T18:28:21.004410Z",
+      "data": {
+        "stage": "complete",
+        "exitcode": 0,
+        "full_refit": false,
+        "revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9"
+      }
+    }
+  },
+  "note": "Transport errors do not establish VM or worker termination; file PID is not liveness proof.",
+  "proxy_diagnostics": {
+    "session": "single19-ui",
+    "server_assignments": 1,
+    "same_endpoint": true,
+    "accelerator": "T4",
+    "variant": "GPU",
+    "proxy_url_matches_saved": true,
+    "proxy_token_matches_saved": false,
+    "proxy_expires_in_seconds": 3600,
+    "creation_metadata_available": false
+  }
+}

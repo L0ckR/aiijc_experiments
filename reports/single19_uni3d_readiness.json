@@ -1,0 +1,67 @@
+{
+  "status": "blocked_weight_license_and_checkpoint_verification",
+  "model": "BAAI/Uni3D",
+  "revision": "3d8233b76aa350d72f6213ecd2123c2026b42355",
+  "weight_path": "modelzoo/uni3d-l-no-lvis/model.pt",
+  "weight_sha256": "b3bbdb3eb51426c6cdf7d7d43460c7cb7dabdcfef5bd390655796791883c0268",
+  "weight_bytes": 614861649,
+  "source_revision": "64e03c3c42c196e8cb5ed03857810af9fc9ac39c",
+  "pointnet2_source": {
+    "repo": "erikwijmans/Pointnet2_PyTorch",
+    "revision": "b5ceb6d9ca0467ea34beb81023f96ee82228f626"
+  },
+  "architecture": {
+    "pc_model": "eva02_large_patch14_448",
+    "pc_feat_dim": 1024,
+    "pc_encoder_dim": 512,
+    "embed_dim": 1024,
+    "npoints": 10000,
+    "num_group": 512,
+    "group_size": 64,
+    "patch_dropout": 0.0,
+    "drop_path_rate": 0.0,
+    "pretrained": false,
+    "pretrained_pc": "",
+    "timm_version": "1.0.29",
+    "upstream_documented_timm": "0.9.7"
+  },
+  "expected_key_schema_sha256": "134f3a5c53317e2aa1e1c2ad281801f8d42461437c13fbb01da6210f67cb63ad",
+  "expected_key_count": 493,
+  "strict_actual_checkpoint_pass": false,
+  "public_index_files": [],
+  "license_evidence": {
+    "code": "MIT pinned GitHub LICENSE",
+    "weights": "No explicit license/cardData in official HF metadata; not inferred from code",
+    "pointnet2": "UNLICENSE at separately pinned upstream commit"
+  },
+  "cpu_group_tests_passed": 5,
+  "checkpoint_structure_tests_passed": 2,
+  "real_cpu_group_objects": 3,
+  "CUDA_equivalence_verified": false,
+  "no_GPU": true,
+  "no_weight_download": true,
+  "no_arm": true,
+  "metadata_sha256": {
+    "LICENSE": "2b59e660d9c993fa155c68fdc4386bb0b1abb6eebcdb4771f41842c50ecc320e",
+    "github.json": "cb4b62c7159c3b306aae9dd2bcc2a0e86641675797eaa3f95dc5129681d3a5bc",
+    "hf.json": "c7f71b83cbba79089dfeafb2bea25ee8f7d34b9671073ece83612cb14102972c",
+    "main.py": "cba7caeac73f346cf97d62c47afbed7d9554125b8e50043cecbbcc064d843062",
+    "models_point_encoder.py": "3967a6b84b44314a81c75093bd36a3950eebb3eb96a782b2c6078234eebc6c39",
+    "models_uni3d.py": "84079c2ea38b22ca1d24e111cc2173aee97e066fbd993df9985e7d7c6429eb18",
+    "pointnet2_UNLICENSE": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+    "pointnet2_pointnet2_ops_lib_pointnet2_ops__ext-src_include_cuda_utils.h": "de26c10e6748e61da7f6516863f2a20d923ccd78e539efdfe18db8a0aeb0a288",
+    "pointnet2_pointnet2_ops_lib_pointnet2_ops__ext-src_src_sampling_gpu.cu": "a1ec92aabdb6e4ab3ad0b982ebb28fa79b1b1fc95e3accbfaa511ef9bc317fe4",
+    "pointnet2_revision.json": "ab89fdc1a8f5b231d91b273ab7ec96c480549e73f4024a5c3b155846e5ee4e48",
+    "requirements.txt": "d3f9873c76fc212fc32680211195f0f4dd8734f06b6dcb27105ab83696c00622",
+    "scripts_inference.sh": "45ac6f019add1fea526a19805946c23b70bf500be9f71c4b236c6b4aee4c9fb8",
+    "utils_params.py": "781a5177dda070450762547869bc8e9451dd81b6a122d1ef2c2507843acb14cc"
+  },
+  "own_source_sha256": {
+    "src/single19_uni3d_grouping.py": "428183a8c7ee9f253565a9be043d27ea957bdc0e110d44eb14a107b818942e5a",
+    "src/single19_uni3d_checkpoint.py": "3e94e124dcdba110ba0f6a7e04aac9bd28cd1f8226cc1a38ef57e76616a3fe4a",
+    "scripts/single19_uni3d_cpu_probe.py": "8731901517779d228a50f7eb10318c6e616072303108a649dd3fdbbb9883e7c6",
+    "scripts/single19_uni3d_grouping_probe.py": "010cba835b2ecf96fab8c07723ebb9dacb7dbfa403a4c4800ea7ea24ff1a802c",
+    "tests/test_single19_uni3d_grouping.py": "58581eaad5e1bdb8a6a2536e617951bb08546cae0986e55fe410f94d54fc7018",
+    "tests/test_single19_uni3d_checkpoint.py": "57656ec9ef8293f94d150e89e032c9f79b21ae7339839e3e73050e91c3ec2f1b"
+  }
+}

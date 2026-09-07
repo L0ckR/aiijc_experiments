@@ -1,0 +1,3150 @@
+{
+  "source": "meta-constructed expected architecture only; not checkpoint metadata",
+  "timm_version": "1.0.29",
+  "keys": {
+    "logit_scale": {
+      "shape": [],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.cls_token": {
+      "shape": [
+        1,
+        1,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.cls_pos": {
+      "shape": [
+        1,
+        1,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.first_conv.0.weight": {
+      "shape": [
+        128,
+        6,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.first_conv.0.bias": {
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.first_conv.1.weight": {
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.first_conv.1.bias": {
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.first_conv.1.running_mean": {
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.first_conv.1.running_var": {
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.first_conv.1.num_batches_tracked": {
+      "shape": [],
+      "dtype": "torch.int64"
+    },
+    "point_encoder.encoder.first_conv.3.weight": {
+      "shape": [
+        256,
+        128,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.first_conv.3.bias": {
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.second_conv.0.weight": {
+      "shape": [
+        512,
+        512,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.second_conv.0.bias": {
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.second_conv.1.weight": {
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.second_conv.1.bias": {
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.second_conv.1.running_mean": {
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.second_conv.1.running_var": {
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.second_conv.1.num_batches_tracked": {
+      "shape": [],
+      "dtype": "torch.int64"
+    },
+    "point_encoder.encoder.second_conv.3.weight": {
+      "shape": [
+        512,
+        512,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder.second_conv.3.bias": {
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder2trans.weight": {
+      "shape": [
+        1024,
+        512
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.encoder2trans.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.trans2embed.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.trans2embed.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.pos_embed.0.weight": {
+      "shape": [
+        128,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.pos_embed.0.bias": {
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.pos_embed.2.weight": {
+      "shape": [
+        1024,
+        128
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.pos_embed.2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.cls_token": {
+      "shape": [
+        1,
+        1,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.pos_embed": {
+      "shape": [
+        1,
+        1025,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.patch_embed.proj.weight": {
+      "shape": [
+        1024,
+        3,
+        14,
+        14
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.patch_embed.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.0.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.1.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.2.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.3.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.4.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.5.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.6.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.7.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.8.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.9.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.10.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.11.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.12.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.13.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.14.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.15.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.16.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.17.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.18.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.19.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.20.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.21.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.22.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.norm1.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.norm1.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.attn.q_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.attn.q_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.attn.k_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.attn.v_proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.attn.v_proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.attn.proj.weight": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.attn.proj.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.norm2.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.norm2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.mlp.fc1_g.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.mlp.fc1_g.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.mlp.fc1_x.weight": {
+      "shape": [
+        2730,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.mlp.fc1_x.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.mlp.norm.weight": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.mlp.norm.bias": {
+      "shape": [
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.mlp.fc2.weight": {
+      "shape": [
+        1024,
+        2730
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.blocks.23.mlp.fc2.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.fc_norm.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.fc_norm.bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.head.weight": {
+      "shape": [
+        1000,
+        1024
+      ],
+      "dtype": "torch.float32"
+    },
+    "point_encoder.visual.head.bias": {
+      "shape": [
+        1000
+      ],
+      "dtype": "torch.float32"
+    }
+  }
+}

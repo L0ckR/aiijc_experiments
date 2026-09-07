@@ -1,0 +1,42 @@
+{
+  "id": "20260907_old_siglip_new_dino_stack_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Isolate new DINO fold1/2 test predictions in learned stacking while keeping old SigLIP/meta-model/calibration fixed",
+  "baseline_id": "20260907_strong_stack_logistic_refit_r01",
+  "created_at": "2026-09-07T00:32:34.475873+00:00",
+  "updated_at": "2026-09-07T00:41:31.191964+00:00",
+  "state": "rejected",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "669test",
+    "training": false,
+    "components": "oldfullrefitSigLIP + meannewDINO folds1/2 + unchangedstat",
+    "metamodel": "same11trainedsame-labelLogistic; no refit",
+    "calibration": "oldstackrecipe unchanged",
+    "control": "exact replay of failedoldstack14.267863 before replacement",
+    "metric": "no local or LB score without newtestlabels"
+  },
+  "provenance": {
+    "script": "scripts/replay_stack_dino_replacement.py",
+    "script_sha256": "93124cdd8ccf30bad8495ca8cd56c7897dec914c047e80122092ffd5dcdae7f6",
+    "device": "CPU2"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/results.json",
+    "submission": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/submission.csv",
+    "probabilities": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/probabilities.csv",
+    "audit": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/model_identity_audit.json",
+    "leaderboard_result": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/leaderboard_result.json"
+  },
+  "limitations": [
+    "New DINO models each trained on2/3data; average2models vsoldfullrefit8964 is an inference ablation, not a matched-validation gain.",
+    "Old SigLIP test bytes unchanged in both previous best andfailedstack; degradation attribution toSigLIP unsupported."
+  ],
+  "decision": {
+    "status": "REJECTED_BY_LEADERBOARD",
+    "reason": "LB 14.209515669285453; delta vsoldstack -0.05834779295715897, vsbest -0.3735555109941746. NewDINO does not rescue fixedstack."
+  }
+}

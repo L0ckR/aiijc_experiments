@@ -1,0 +1,29 @@
+{
+  "status": "pass_for_bounded_development_run",
+  "audited_at": "2026-09-07T00:20:00Z",
+  "script_sha256": "a8a8d32fc032b8d06f4e31291c36e82f82b67085f3556d5b0efd7f67e0ebee99",
+  "checks": {
+    "static_compile": true,
+    "full_8964_labels_used_without_fold0_filter": true,
+    "all_sources_exact_8964_unique_id_sets": true,
+    "all_sources_exact_named_target_columns_in_canonical_order": true,
+    "all_source_probabilities_finite_and_bounded": true,
+    "source_order": ["siglip", "dino", "stat"],
+    "source_order_matches_config_paths": true,
+    "defect_baseline": "0.45*siglip + 0.45*dino + 0.10*stat",
+    "quality_baseline": "0.50*siglip + 0.50*dino, calibrated with the old 0.50/0.50 raw defect context",
+    "baseline_calibration_uses_y_cal_only": true,
+    "candidate_calibration_uses_y_cal_only": true,
+    "calibration_supports_are_cal_only": true,
+    "outer_meta_train_and_held_disjoint": true,
+    "inner_fit_cal_and_outer_held_disjoint": true,
+    "fit_only_standard_scaler_for_logistic": true,
+    "all_11_targets_trained_for_every_method": true,
+    "held_coverage_asserted_exactly_once_per_seed": true,
+    "cpu_threads_bounded_to_2_and_cuda_hidden": true,
+    "raw_cal_and_held_probabilities_saved_for_replay": true,
+    "split_indices_and_binary_predictions_saved": true
+  },
+  "scientific_limit": "No direct label leakage is present in this runner. However, each base OOF model was trained on two original folds that overlap the new outer fit/cal/held partitions, and base checkpoints were selected on their own original held fold. Therefore the outer stack result is a development screen, not nested stack generalization or independent validation.",
+  "launch_decision": "PASS for the explicitly bounded CPU development run; no promotion decision may rely on this result alone."
+}

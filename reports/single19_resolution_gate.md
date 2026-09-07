@@ -1,0 +1,17 @@
+# Prepared true512 SigLIP gate — no GPU launch
+
+The candidate changes full-frame image resolution384→512 relative to immutable `reports/single19_pool_fold1_independent` (crosscal14.37765537330103). All six organizer views remain intact. Same fold1, seed42, pretrained weights, warm-start head, metric loss, last4 blocks+norm+pretrained pool, batch1/accumulation8, workers2, one epoch with cosine horizon3. No flip, shading, crop, checkpointing, or threshold sweep. The necessary deterministic pretrained positional interpolation is part of this resolution treatment.
+
+` scripts/single19_resolution_finetune.py ` is a frozen copy of the original trainer plus the opt-in `--image-size`. The default inherits cache size exactly. This staging avoids changing the original trainer/model hashes protected by the queued pool-only pipeline. `single19_resolution_cli.patch` is the minimal optional later migration; do not apply while its source guard is active.
+
+Five CPU tests pass: default transform/config equality, preserved full-frame raw normal colors and white background, invalid size rejection, real pinned positional embeddings interpolated576→1024 tokens with bicubic/antialias and zero prefix tokens, full SigLIP meta output6×1024×1152 and11logits, plus narrow real CPU512 forward. Twelve actual512×512 views from two fold2 training objects also preserve every input pixel within float rounding (2e-7); hashes and IDs recorded in protocol. No validation images inspected.
+
+The installed timm builder uses checkpoint_filter_fn and loads position embeddings by grid interpolation when dimensions differ. The resized positions remain frozen; image/geometry feature dimensions and head initialization are unchanged. Cached HF main ref5269a45a3c4b03a8efae511eac9bcacdf4bf55e9 must be checked before an offline launch: SigLIP is not registered in the repository-wide PINNED_REVISIONS map, so offline mode alone does not guarantee that revision.
+
+GPU smoke remains pending: require at least6GiB genuinely free, fresh output, unchanged protected source hashes and matching cached revision. Exact2step smoke command and subsequent proposed full command are in `single19_resolution_protocol.json`. Cap5GiB; no GC. Expected3.5–5GiB is an estimate, compared with actual384 pool+last4 smoke2.797GiB. Patch tokens increase1.778×, dense attention elements3.160×; actual fused-attention allocator peak must be measured. Smoke must show finite nonzero backbone and pool gradients, actual updates, unchanged frozen parameters, and finite loss. A failed cap rejects the current launch; do not silently add GC.
+
+After a separately approved full run, compare saved final-epoch predictions with the immutable384 pool+last4 predictions using the same full-fold crosscal splits and paired bootstrap, and report qualityAP delta. Keep scores on the reused development fold explicitly separate from pristine holdout or LB claims. No full training or smoke was launched during preparation.
+
+## Authorized queue update
+
+Parent subsequently authorized smoke→full→paired audit after free-memory and smoke conditions. Watcher PID457429/session36944 is queued in `reports/single19_resolution512_status.json`; logs/provenance share that prefix. Both isolated trainer and watcher enforce revision programmatically. Exact trainer hashes were refreshed after the guard edit and before queue. The earlier preparation-only statement records the prior state; current full-run authorization is in `single19_resolution_protocol.json`.

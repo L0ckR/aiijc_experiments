@@ -1,0 +1,74 @@
+TRAINABLE 51437009
+epoch=1 step=100/5961 loss=0.19658 seconds=10.9
+epoch=1 step=200/5961 loss=0.19575 seconds=19.8
+epoch=1 step=300/5961 loss=0.18867 seconds=28.7
+epoch=1 step=400/5961 loss=0.19367 seconds=37.7
+epoch=1 step=500/5961 loss=0.17623 seconds=46.6
+epoch=1 step=600/5961 loss=0.17677 seconds=55.5
+epoch=1 step=700/5961 loss=0.17552 seconds=64.5
+epoch=1 step=800/5961 loss=0.17356 seconds=73.4
+epoch=1 step=900/5961 loss=0.17803 seconds=82.5
+epoch=1 step=1000/5961 loss=0.17745 seconds=91.4
+epoch=1 step=1100/5961 loss=0.17830 seconds=100.4
+epoch=1 step=1200/5961 loss=0.18064 seconds=109.2
+epoch=1 step=1300/5961 loss=0.17957 seconds=118.2
+epoch=1 step=1400/5961 loss=0.18156 seconds=127.2
+epoch=1 step=1500/5961 loss=0.18360 seconds=136.2
+epoch=1 step=1600/5961 loss=0.17927 seconds=145.2
+epoch=1 step=1700/5961 loss=0.17905 seconds=154.2
+epoch=1 step=1800/5961 loss=0.17891 seconds=163.2
+epoch=1 step=1900/5961 loss=0.17719 seconds=172.1
+epoch=1 step=2000/5961 loss=0.17742 seconds=181.2
+epoch=1 step=2100/5961 loss=0.17884 seconds=190.2
+epoch=1 step=2200/5961 loss=0.17738 seconds=199.1
+epoch=1 step=2300/5961 loss=0.17688 seconds=208.0
+epoch=1 step=2400/5961 loss=0.17575 seconds=216.9
+epoch=1 step=2500/5961 loss=0.17587 seconds=225.9
+epoch=1 step=2600/5961 loss=0.17473 seconds=234.8
+epoch=1 step=2700/5961 loss=0.17466 seconds=243.7
+epoch=1 step=2800/5961 loss=0.17271 seconds=252.6
+epoch=1 step=2900/5961 loss=0.17175 seconds=261.6
+epoch=1 step=3000/5961 loss=0.17379 seconds=270.5
+epoch=1 step=3100/5961 loss=0.17288 seconds=280.1
+epoch=1 step=3200/5961 loss=0.17175 seconds=289.1
+epoch=1 step=3300/5961 loss=0.17120 seconds=298.3
+epoch=1 step=3400/5961 loss=0.17113 seconds=307.7
+epoch=1 step=3500/5961 loss=0.17071 seconds=316.7
+epoch=1 step=3600/5961 loss=0.17071 seconds=325.7
+epoch=1 step=3700/5961 loss=0.17078 seconds=334.7
+epoch=1 step=3800/5961 loss=0.17210 seconds=343.5
+epoch=1 step=3900/5961 loss=0.17164 seconds=352.5
+epoch=1 step=4000/5961 loss=0.17180 seconds=361.4
+epoch=1 step=4100/5961 loss=0.17195 seconds=370.3
+epoch=1 step=4200/5961 loss=0.17155 seconds=379.2
+epoch=1 step=4300/5961 loss=0.17110 seconds=388.1
+epoch=1 step=4400/5961 loss=0.17028 seconds=397.0
+epoch=1 step=4500/5961 loss=0.16980 seconds=405.8
+epoch=1 step=4600/5961 loss=0.16977 seconds=414.8
+epoch=1 step=4700/5961 loss=0.16955 seconds=423.9
+epoch=1 step=4800/5961 loss=0.17020 seconds=433.0
+epoch=1 step=4900/5961 loss=0.16951 seconds=441.8
+epoch=1 step=5000/5961 loss=0.16951 seconds=450.8
+epoch=1 step=5100/5961 loss=0.17022 seconds=459.7
+epoch=1 step=5200/5961 loss=0.17076 seconds=468.6
+epoch=1 step=5300/5961 loss=0.17003 seconds=478.0
+epoch=1 step=5400/5961 loss=0.16949 seconds=486.9
+epoch=1 step=5500/5961 loss=0.16884 seconds=496.0
+epoch=1 step=5600/5961 loss=0.16907 seconds=505.8
+epoch=1 step=5700/5961 loss=0.16831 seconds=527.9
+epoch=1 step=5800/5961 loss=0.16841 seconds=550.0
+epoch=1 step=5900/5961 loss=0.16807 seconds=572.1
+epoch=1 step=5961/5961 loss=0.16809 seconds=585.7
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/finetune_dinov2.py", line 110, in <module>
+    
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/finetune_dinov2.py", line 95, in main
+    print('SMOKE_OK peak_bytes',torch.cuda.max_memory_allocated() if device.type=='cuda' else 0,flush=True);continue
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/train.py", line 40, in infer
+    predictions.append(torch.sigmoid(logits).float().cpu().numpy())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,14 @@
+{"stage": "waiting_current_completion_and_review", "time": 1788717501.4537416, "pid": 469686, "local_exec_live": true, "authoritative_complete": false, "matching_review": true}
+{"stage": "failed", "time": 1788718830.916148, "pid": 469686, "error_type": "FreshProxyError", "reason": "assignments_connection_error"}
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_giant_colab_watch.py", line 114, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_giant_colab_watch.py", line 73, in main
+    proxy=check_assignment();record=fetch_file(http,proxy,'/content/single19_aug/complete.json')
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_giant_colab_watch.py", line 45, in check_assignment
+    proxy,diagnostics=resolve_fresh_proxy(args.session)
+                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_colab_fresh_proxy.py", line 69, in resolve_fresh_proxy
+    raise FreshProxyError(code) from None
+single19_colab_fresh_proxy.FreshProxyError: assignments_connection_error

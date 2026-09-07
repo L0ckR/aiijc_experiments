@@ -1,0 +1,37 @@
+{
+  "cache": "data/dinov3_l384_screen",
+  "runs": [
+    {
+      "C": 0.01,
+      "metrics": {
+        "quality_f1": 0.6395348837209303,
+        "artefacts_f1": 0.6232544676221439,
+        "score": 12.627893513430742
+      },
+      "max_iterations": 30,
+      "seconds": 2.2986081169801764
+    },
+    {
+      "C": 0.1,
+      "metrics": {
+        "quality_f1": 0.6352357320099256,
+        "artefacts_f1": 0.6092100053166308,
+        "score": 12.444457373265564
+      },
+      "max_iterations": 60,
+      "seconds": 2.6160915959917475
+    },
+    {
+      "C": 1.0,
+      "metrics": {
+        "quality_f1": 0.5982905982905983,
+        "artefacts_f1": 0.5723638224612875,
+        "score": 11.706544207518856
+      },
+      "max_iterations": 111,
+      "seconds": 3.1592842959798872
+    }
+  ],
+  "pca_variance_retained": 0.6158217191696167,
+  "note": "All transforms fit on train only. Thresholds fit on calibration. Reused development screening, not independent validation. C sweep is model selection, not evidence of final score."
+}

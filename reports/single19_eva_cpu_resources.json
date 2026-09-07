@@ -1,0 +1,49 @@
+{
+  "timm": "1.0.29",
+  "models": {
+    "so400m": {
+      "parameters_no_classifier": 428496320,
+      "trainable_backbone_parameters": 76198672,
+      "fp32_frozen_weight_plus_trainable_weight_grad_adam_gib": 2.4478597044944763,
+      "layers": 27,
+      "embedding_width": 1152,
+      "patch_size": [
+        16,
+        16
+      ],
+      "tokens": 784,
+      "global_pool": "map",
+      "image_size": [
+        448,
+        448
+      ]
+    },
+    "eva_l": {
+      "parameters_no_classifier": 304055232,
+      "trainable_backbone_parameters": 50401952,
+      "fp32_frozen_weight_plus_trainable_weight_grad_adam_gib": 1.6959797143936157,
+      "layers": 24,
+      "embedding_width": 1024,
+      "patch_size": [
+        14,
+        14
+      ],
+      "tokens": 1025,
+      "global_pool": "avg",
+      "image_size": [
+        448,
+        448
+      ]
+    }
+  },
+  "CPU_meta_only": true,
+  "GPU_peak_measured": false,
+  "estimated_GPU_peak_gib": [
+    4,
+    7
+  ],
+  "future_real_cap_gib": 7,
+  "future_required_free_gib": 8,
+  "note": "Estimate includes frozen weights+last4 Adam, but activation/workspace size only estimated;6views/batch1, noGC. Both real smokes must pass beforefull.",
+  "tests_passed": 7
+}

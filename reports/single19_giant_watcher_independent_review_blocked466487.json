@@ -1,0 +1,17 @@
+{
+  "watcher_pid": 466487,
+  "watcher_exists": false,
+  "captured_pid_identity_matches": true,
+  "local_assignment_endpoint_hash_matches": true,
+  "pinned_source_mismatches": [],
+  "network_calls": 0,
+  "review_status": "blocked_before_dispatch",
+  "blocker": "Fresh proxy from check_assignment discarded by CLI child; normal SDK resolve_session uses stale saved session, may sync/prune and invoke credential loader. Need explicitly read-only fresh-proxy child wrapper and reviewed rearm.",
+  "positive_checks": [
+    "Completion stagecomplete+exit0 AND capturedPIDterminal AND matching reviewed package required",
+    "Source/archive checks before every CLI command",
+    "Fresh remote27.354GBdisk/12GiBGPU preflight; runner rechecks beforetraining",
+    "Exclusive local and remote claims; no timeout retry; unknown child retained for inspection"
+  ],
+  "watcher_terminal_explanation": "Root confirmed intentional stop after blocker review while authoritative_complete=false; controlled claim removal. Reviewer did not stop or rearm."
+}

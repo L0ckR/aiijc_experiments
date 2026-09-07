@@ -1,0 +1,47 @@
+{
+  "id": "20260907_single_model_common_crosscal_r01",
+  "family": "analysis",
+  "kind": "single",
+  "hypothesis": "Compare saved single-model predictions under fixedcommon cross-calibration without alpha/rule grid.",
+  "baseline_id": "siglip_metric_fold0",
+  "created_at": "2026-09-07T01:10:18.203767+00:00",
+  "updated_at": "2026-09-07T01:10:18.203767+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "NO_GO_19_OR_REFLECTION_PROMOTION",
+    "reason": "No score>19; reflection paired delta negative and CI spans0. Acrossfold ranking invalid."
+  },
+  "protocol": {
+    "dataset": "AIC savedfold0/1/2 predictions",
+    "target": "all11",
+    "fold": [
+      0,
+      1,
+      2
+    ],
+    "seed": 2026,
+    "preprocessing": "rawprobabilities,alpha1",
+    "calibration": "3parts peroriginalfold; calonly optimize_thresholds",
+    "metric": "competition_score and perlabelF1; paired500bootstrap onlysamefoldcomparison"
+  },
+  "provenance": {
+    "commit": null,
+    "script": "experiments/analysis/reports/20260907_single_model_common_crosscal_r01/run.py",
+    "script_sha256": "e47b5b27ec55ad8f69eb91efc4d6a9eace0f01dd7ceae1c582003a0f63944674",
+    "command": "experiments/analysis/reports/20260907_single_model_common_crosscal_r01/command.txt",
+    "cpu_threads": 2,
+    "gpu": false
+  },
+  "artifacts": {
+    "results": "experiments/analysis/reports/20260907_single_model_common_crosscal_r01/results.json",
+    "predictions": "experiments/analysis/reports/20260907_single_model_common_crosscal_r01/predictions.npz",
+    "readme": "experiments/analysis/reports/20260907_single_model_common_crosscal_r01/README.md",
+    "command": "experiments/analysis/reports/20260907_single_model_common_crosscal_r01/command.txt",
+    "source": "experiments/analysis/reports/20260907_single_model_common_crosscal_r01/run.py"
+  },
+  "observations": [
+    "Reflectionfold1 unavailable.",
+    "Explicit user-requested analysis family; central docs root-owned."
+  ]
+}

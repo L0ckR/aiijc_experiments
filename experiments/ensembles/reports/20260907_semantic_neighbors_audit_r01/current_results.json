@@ -1,0 +1,1167 @@
+{
+  "baseline_source": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/predictions.npz",
+  "baseline_sha256": "7d2593693a422ddd57495a97e8348ef2f7c49be776b63a290dd2ed15b9c54821",
+  "diagnostic_only": true,
+  "encoders": {
+    "siglip": {
+      "quality_fraction_predicts_quality": {
+        "1": {
+          "n": 3003,
+          "positive_prevalence": 0.1521811521811522,
+          "auroc": 0.677156082996282,
+          "average_precision": 0.2905642288771146
+        },
+        "5": {
+          "n": 3003,
+          "positive_prevalence": 0.1521811521811522,
+          "auroc": 0.8431864631695833,
+          "average_precision": 0.4946258053967938
+        },
+        "15": {
+          "n": 3003,
+          "positive_prevalence": 0.1521811521811522,
+          "auroc": 0.8905319366543993,
+          "average_precision": 0.5629672585483099
+        }
+      },
+      "seeds": {
+        "42": {
+          "groups": {
+            "quality_FP": {
+              "n": 136,
+              "nn1_cosine": 0.9315717833823531,
+              "quality_knn1_positive_fraction": 0.4411764705882353,
+              "quality_knn1_agreement": 0.5588235294117647,
+              "quality_knn5_positive_fraction": 0.40294117647058825,
+              "quality_knn5_agreement": 0.5970588235294116,
+              "quality_knn15_positive_fraction": 0.37058823529411766,
+              "quality_knn15_agreement": 0.6294117647058824,
+              "lowpoly_knn1_positive_fraction": 0.19852941176470587,
+              "lowpoly_knn1_agreement": 0.6029411764705882,
+              "lowpoly_knn5_positive_fraction": 0.2,
+              "lowpoly_knn5_agreement": 0.6073529411764707,
+              "lowpoly_knn15_positive_fraction": 0.20147058823529407,
+              "lowpoly_knn15_agreement": 0.6362745098039215,
+              "simple_knn1_positive_fraction": 0.11764705882352941,
+              "simple_knn1_agreement": 0.75,
+              "simple_knn5_positive_fraction": 0.1323529411764706,
+              "simple_knn5_agreement": 0.7382352941176471,
+              "simple_knn15_positive_fraction": 0.1318627450980392,
+              "simple_knn15_agreement": 0.7406862745098041
+            },
+            "quality_TN": {
+              "n": 2410,
+              "nn1_cosine": 0.9374984656970953,
+              "quality_knn1_positive_fraction": 0.07468879668049792,
+              "quality_knn1_agreement": 0.9253112033195021,
+              "quality_knn5_positive_fraction": 0.06929460580912863,
+              "quality_knn5_agreement": 0.9307053941908714,
+              "quality_knn15_positive_fraction": 0.07535269709543567,
+              "quality_knn15_agreement": 0.9246473029045643,
+              "lowpoly_knn1_positive_fraction": 0.10954356846473029,
+              "lowpoly_knn1_agreement": 0.8680497925311204,
+              "lowpoly_knn5_positive_fraction": 0.11435684647302906,
+              "lowpoly_knn5_agreement": 0.8575933609958505,
+              "lowpoly_knn15_positive_fraction": 0.11372060857538033,
+              "lowpoly_knn15_agreement": 0.8504287690179806,
+              "simple_knn1_positive_fraction": 0.23941908713692947,
+              "simple_knn1_agreement": 0.8273858921161825,
+              "simple_knn5_positive_fraction": 0.23004149377593364,
+              "simple_knn5_agreement": 0.8209958506224067,
+              "simple_knn15_positive_fraction": 0.22760719225449513,
+              "simple_knn15_agreement": 0.8141355463347164
+            },
+            "quality_FN": {
+              "n": 147,
+              "nn1_cosine": 0.9332302644217687,
+              "quality_knn1_positive_fraction": 0.22448979591836735,
+              "quality_knn1_agreement": 0.22448979591836735,
+              "quality_knn5_positive_fraction": 0.2653061224489796,
+              "quality_knn5_agreement": 0.2653061224489796,
+              "quality_knn15_positive_fraction": 0.2589569160997732,
+              "quality_knn15_agreement": 0.2589569160997732,
+              "lowpoly_knn1_positive_fraction": 0.2108843537414966,
+              "lowpoly_knn1_agreement": 0.7891156462585034,
+              "lowpoly_knn5_positive_fraction": 0.19183673469387758,
+              "lowpoly_knn5_agreement": 0.8081632653061225,
+              "lowpoly_knn15_positive_fraction": 0.19274376417233557,
+              "lowpoly_knn15_agreement": 0.8072562358276645,
+              "simple_knn1_positive_fraction": 0.20408163265306123,
+              "simple_knn1_agreement": 0.7959183673469388,
+              "simple_knn5_positive_fraction": 0.15918367346938775,
+              "simple_knn5_agreement": 0.8408163265306122,
+              "simple_knn15_positive_fraction": 0.16553287981859408,
+              "simple_knn15_agreement": 0.8344671201814058
+            },
+            "quality_TP": {
+              "n": 310,
+              "nn1_cosine": 0.9286166738064517,
+              "quality_knn1_positive_fraction": 0.5548387096774193,
+              "quality_knn1_agreement": 0.5548387096774193,
+              "quality_knn5_positive_fraction": 0.5045161290322581,
+              "quality_knn5_agreement": 0.5045161290322581,
+              "quality_knn15_positive_fraction": 0.46774193548387094,
+              "quality_knn15_agreement": 0.46774193548387094,
+              "lowpoly_knn1_positive_fraction": 0.19032258064516128,
+              "lowpoly_knn1_agreement": 0.8096774193548387,
+              "lowpoly_knn5_positive_fraction": 0.19483870967741937,
+              "lowpoly_knn5_agreement": 0.8051612903225807,
+              "lowpoly_knn15_positive_fraction": 0.20623655913978492,
+              "lowpoly_knn15_agreement": 0.793763440860215,
+              "simple_knn1_positive_fraction": 0.09032258064516129,
+              "simple_knn1_agreement": 0.9096774193548387,
+              "simple_knn5_positive_fraction": 0.08580645161290323,
+              "simple_knn5_agreement": 0.9141935483870967,
+              "simple_knn15_positive_fraction": 0.0954838709677419,
+              "simple_knn15_agreement": 0.9045161290322582
+            },
+            "lowpoly_positive_quality_error": {
+              "n": 45,
+              "nn1_cosine": 0.9309804859999999,
+              "quality_knn1_positive_fraction": 0.5111111111111111,
+              "quality_knn1_agreement": 0.4888888888888889,
+              "quality_knn5_positive_fraction": 0.448888888888889,
+              "quality_knn5_agreement": 0.551111111111111,
+              "quality_knn15_positive_fraction": 0.40296296296296297,
+              "quality_knn15_agreement": 0.597037037037037,
+              "lowpoly_knn1_positive_fraction": 0.2,
+              "lowpoly_knn1_agreement": 0.2,
+              "lowpoly_knn5_positive_fraction": 0.2088888888888889,
+              "lowpoly_knn5_agreement": 0.2088888888888889,
+              "lowpoly_knn15_positive_fraction": 0.2548148148148148,
+              "lowpoly_knn15_agreement": 0.2548148148148148,
+              "simple_knn1_positive_fraction": 0.022222222222222223,
+              "simple_knn1_agreement": 0.9333333333333333,
+              "simple_knn5_positive_fraction": 0.07111111111111111,
+              "simple_knn5_agreement": 0.8844444444444444,
+              "simple_knn15_positive_fraction": 0.07407407407407404,
+              "simple_knn15_agreement": 0.8844444444444443
+            },
+            "lowpoly_positive_quality_correct": {
+              "n": 324,
+              "nn1_cosine": 0.9290698822530864,
+              "quality_knn1_positive_fraction": 0.15123456790123457,
+              "quality_knn1_agreement": 0.8487654320987654,
+              "quality_knn5_positive_fraction": 0.13333333333333333,
+              "quality_knn5_agreement": 0.8666666666666667,
+              "quality_knn15_positive_fraction": 0.14382716049382716,
+              "quality_knn15_agreement": 0.856172839506173,
+              "lowpoly_knn1_positive_fraction": 0.4166666666666667,
+              "lowpoly_knn1_agreement": 0.4166666666666667,
+              "lowpoly_knn5_positive_fraction": 0.395679012345679,
+              "lowpoly_knn5_agreement": 0.395679012345679,
+              "lowpoly_knn15_positive_fraction": 0.36666666666666664,
+              "lowpoly_knn15_agreement": 0.36666666666666664,
+              "simple_knn1_positive_fraction": 0.08024691358024691,
+              "simple_knn1_agreement": 0.8950617283950617,
+              "simple_knn5_positive_fraction": 0.09320987654320988,
+              "simple_knn5_agreement": 0.8858024691358025,
+              "simple_knn15_positive_fraction": 0.08827160493827159,
+              "simple_knn15_agreement": 0.8858024691358025
+            },
+            "simple_positive_quality_error": {
+              "n": 38,
+              "nn1_cosine": 0.9351306760526316,
+              "quality_knn1_positive_fraction": 0.47368421052631576,
+              "quality_knn1_agreement": 0.5263157894736842,
+              "quality_knn5_positive_fraction": 0.3947368421052631,
+              "quality_knn5_agreement": 0.6052631578947368,
+              "quality_knn15_positive_fraction": 0.3701754385964912,
+              "quality_knn15_agreement": 0.6298245614035088,
+              "lowpoly_knn1_positive_fraction": 0.21052631578947367,
+              "lowpoly_knn1_agreement": 0.7894736842105263,
+              "lowpoly_knn5_positive_fraction": 0.17894736842105263,
+              "lowpoly_knn5_agreement": 0.8,
+              "lowpoly_knn15_positive_fraction": 0.15614035087719294,
+              "lowpoly_knn15_agreement": 0.8228070175438598,
+              "simple_knn1_positive_fraction": 0.2631578947368421,
+              "simple_knn1_agreement": 0.2631578947368421,
+              "simple_knn5_positive_fraction": 0.26842105263157895,
+              "simple_knn5_agreement": 0.26842105263157895,
+              "simple_knn15_positive_fraction": 0.2719298245614034,
+              "simple_knn15_agreement": 0.2719298245614034
+            },
+            "simple_positive_quality_correct": {
+              "n": 605,
+              "nn1_cosine": 0.9328874090082645,
+              "quality_knn1_positive_fraction": 0.07933884297520662,
+              "quality_knn1_agreement": 0.9206611570247933,
+              "quality_knn5_positive_fraction": 0.0806611570247934,
+              "quality_knn5_agreement": 0.9193388429752065,
+              "quality_knn15_positive_fraction": 0.08539944903581266,
+              "quality_knn15_agreement": 0.9146005509641874,
+              "lowpoly_knn1_positive_fraction": 0.049586776859504134,
+              "lowpoly_knn1_agreement": 0.9206611570247933,
+              "lowpoly_knn5_positive_fraction": 0.0512396694214876,
+              "lowpoly_knn5_agreement": 0.9176859504132232,
+              "lowpoly_knn15_positive_fraction": 0.05531680440771348,
+              "lowpoly_knn15_agreement": 0.9147107438016531,
+              "simple_knn1_positive_fraction": 0.6330578512396694,
+              "simple_knn1_agreement": 0.6330578512396694,
+              "simple_knn5_positive_fraction": 0.6016528925619835,
+              "simple_knn5_agreement": 0.6016528925619835,
+              "simple_knn15_positive_fraction": 0.5831404958677685,
+              "simple_knn15_agreement": 0.5831404958677685
+            }
+          },
+          "error_predictors": {
+            "1": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.05341712490180676,
+                "auroc": 0.6832438369538688,
+                "average_precision": 0.14014486391571554
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.32166301969365424,
+                "auroc": 0.665174456879526,
+                "average_precision": 0.42303611034911
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09423909423909424,
+                "auroc": 0.6341236229474122,
+                "average_precision": 0.15626133699469735
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2557,
+                "positive_prevalence": 0.057489245209229566,
+                "auroc": 0.5749004996189347,
+                "average_precision": 0.07936360551149794
+              },
+              "error_within_predicted_quality_1": {
+                "n": 446,
+                "positive_prevalence": 0.30493273542600896,
+                "auroc": 0.5568311195445921,
+                "average_precision": 0.33298984067035303
+              }
+            },
+            "5": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.05341712490180676,
+                "auroc": 0.8602880156211863,
+                "average_precision": 0.30848919374343964
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.32166301969365424,
+                "auroc": 0.741321044546851,
+                "average_precision": 0.5127267715187784
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09423909423909424,
+                "auroc": 0.8024358241529828,
+                "average_precision": 0.27669686743364574
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2557,
+                "positive_prevalence": 0.057489245209229566,
+                "auroc": 0.7652637818612923,
+                "average_precision": 0.1696020985541175
+              },
+              "error_within_predicted_quality_1": {
+                "n": 446,
+                "positive_prevalence": 0.30493273542600896,
+                "auroc": 0.60396110056926,
+                "average_precision": 0.3712871970310593
+              }
+            },
+            "15": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.05341712490180676,
+                "auroc": 0.9087182694654625,
+                "average_precision": 0.3546029782262614
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.32166301969365424,
+                "auroc": 0.7767829712530172,
+                "average_precision": 0.605756029215162
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09423909423909424,
+                "auroc": 0.8443937071294949,
+                "average_precision": 0.32638597400419495
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2557,
+                "positive_prevalence": 0.057489245209229566,
+                "auroc": 0.8308408840714709,
+                "average_precision": 0.20130846503294653
+              },
+              "error_within_predicted_quality_1": {
+                "n": 446,
+                "positive_prevalence": 0.30493273542600896,
+                "auroc": 0.6334796015180265,
+                "average_precision": 0.4173249928358974
+              }
+            }
+          }
+        },
+        "43": {
+          "groups": {
+            "quality_FP": {
+              "n": 192,
+              "nn1_cosine": 0.9295299538541667,
+              "quality_knn1_positive_fraction": 0.3802083333333333,
+              "quality_knn1_agreement": 0.6197916666666666,
+              "quality_knn5_positive_fraction": 0.3614583333333334,
+              "quality_knn5_agreement": 0.6385416666666667,
+              "quality_knn15_positive_fraction": 0.34131944444444445,
+              "quality_knn15_agreement": 0.6586805555555556,
+              "lowpoly_knn1_positive_fraction": 0.21354166666666666,
+              "lowpoly_knn1_agreement": 0.6302083333333334,
+              "lowpoly_knn5_positive_fraction": 0.20729166666666665,
+              "lowpoly_knn5_agreement": 0.6364583333333333,
+              "lowpoly_knn15_positive_fraction": 0.20416666666666664,
+              "lowpoly_knn15_agreement": 0.6555555555555556,
+              "simple_knn1_positive_fraction": 0.15625,
+              "simple_knn1_agreement": 0.7604166666666666,
+              "simple_knn5_positive_fraction": 0.15520833333333336,
+              "simple_knn5_agreement": 0.7385416666666668,
+              "simple_knn15_positive_fraction": 0.1534722222222222,
+              "simple_knn15_agreement": 0.7409722222222221
+            },
+            "quality_TN": {
+              "n": 2354,
+              "nn1_cosine": 0.9378059956372133,
+              "quality_knn1_positive_fraction": 0.07094307561597281,
+              "quality_knn1_agreement": 0.9290569243840272,
+              "quality_knn5_positive_fraction": 0.0647408666100255,
+              "quality_knn5_agreement": 0.9352591333899745,
+              "quality_knn15_positive_fraction": 0.07071651090342677,
+              "quality_knn15_agreement": 0.9292834890965734,
+              "lowpoly_knn1_positive_fraction": 0.10620220900594732,
+              "lowpoly_knn1_agreement": 0.8721325403568394,
+              "lowpoly_knn5_positive_fraction": 0.11172472387425658,
+              "lowpoly_knn5_agreement": 0.8611724723874256,
+              "lowpoly_knn15_positive_fraction": 0.1114131973945058,
+              "lowpoly_knn15_agreement": 0.8539507221750212,
+              "simple_knn1_positive_fraction": 0.23916737468139337,
+              "simple_knn1_agreement": 0.8283772302463891,
+              "simple_knn5_positive_fraction": 0.23050127442650803,
+              "simple_knn5_agreement": 0.8229396771452846,
+              "simple_knn15_positive_fraction": 0.22812234494477485,
+              "simple_knn15_agreement": 0.8158595298782214
+            },
+            "quality_FN": {
+              "n": 81,
+              "nn1_cosine": 0.9354866008641975,
+              "quality_knn1_positive_fraction": 0.16049382716049382,
+              "quality_knn1_agreement": 0.16049382716049382,
+              "quality_knn5_positive_fraction": 0.21975308641975305,
+              "quality_knn5_agreement": 0.21975308641975305,
+              "quality_knn15_positive_fraction": 0.21481481481481476,
+              "quality_knn15_agreement": 0.21481481481481476,
+              "lowpoly_knn1_positive_fraction": 0.1728395061728395,
+              "lowpoly_knn1_agreement": 0.8271604938271605,
+              "lowpoly_knn5_positive_fraction": 0.18271604938271604,
+              "lowpoly_knn5_agreement": 0.8172839506172838,
+              "lowpoly_knn15_positive_fraction": 0.18600823045267487,
+              "lowpoly_knn15_agreement": 0.8139917695473251,
+              "simple_knn1_positive_fraction": 0.2222222222222222,
+              "simple_knn1_agreement": 0.7777777777777778,
+              "simple_knn5_positive_fraction": 0.1654320987654321,
+              "simple_knn5_agreement": 0.834567901234568,
+              "simple_knn15_positive_fraction": 0.17530864197530863,
+              "simple_knn15_agreement": 0.8246913580246913
+            },
+            "quality_TP": {
+              "n": 376,
+              "nn1_cosine": 0.9289404337234042,
+              "quality_knn1_positive_fraction": 0.5106382978723404,
+              "quality_knn1_agreement": 0.5106382978723404,
+              "quality_knn5_positive_fraction": 0.47234042553191485,
+              "quality_knn5_agreement": 0.47234042553191485,
+              "quality_knn15_positive_fraction": 0.4406028368794326,
+              "quality_knn15_agreement": 0.4406028368794326,
+              "lowpoly_knn1_positive_fraction": 0.20212765957446807,
+              "lowpoly_knn1_agreement": 0.7978723404255319,
+              "lowpoly_knn5_positive_fraction": 0.19627659574468084,
+              "lowpoly_knn5_agreement": 0.8037234042553191,
+              "lowpoly_knn15_positive_fraction": 0.20531914893617018,
+              "lowpoly_knn15_agreement": 0.7946808510638298,
+              "simple_knn1_positive_fraction": 0.10638297872340426,
+              "simple_knn1_agreement": 0.8936170212765957,
+              "simple_knn5_positive_fraction": 0.0973404255319149,
+              "simple_knn5_agreement": 0.9026595744680851,
+              "simple_knn15_positive_fraction": 0.10567375886524819,
+              "simple_knn15_agreement": 0.8943262411347518
+            },
+            "lowpoly_positive_quality_error": {
+              "n": 58,
+              "nn1_cosine": 0.9309828689655172,
+              "quality_knn1_positive_fraction": 0.4482758620689655,
+              "quality_knn1_agreement": 0.5517241379310345,
+              "quality_knn5_positive_fraction": 0.403448275862069,
+              "quality_knn5_agreement": 0.596551724137931,
+              "quality_knn15_positive_fraction": 0.3816091954022988,
+              "quality_knn15_agreement": 0.6183908045977011,
+              "lowpoly_knn1_positive_fraction": 0.2413793103448276,
+              "lowpoly_knn1_agreement": 0.2413793103448276,
+              "lowpoly_knn5_positive_fraction": 0.24137931034482757,
+              "lowpoly_knn5_agreement": 0.24137931034482757,
+              "lowpoly_knn15_positive_fraction": 0.267816091954023,
+              "lowpoly_knn15_agreement": 0.267816091954023,
+              "simple_knn1_positive_fraction": 0.06896551724137931,
+              "simple_knn1_agreement": 0.9137931034482759,
+              "simple_knn5_positive_fraction": 0.06896551724137931,
+              "simple_knn5_agreement": 0.8862068965517241,
+              "simple_knn15_positive_fraction": 0.07586206896551721,
+              "simple_knn15_agreement": 0.8793103448275861
+            },
+            "lowpoly_positive_quality_correct": {
+              "n": 311,
+              "nn1_cosine": 0.9289895733762058,
+              "quality_knn1_positive_fraction": 0.14790996784565916,
+              "quality_knn1_agreement": 0.8520900321543409,
+              "quality_knn5_positive_fraction": 0.12861736334405144,
+              "quality_knn5_agreement": 0.8713826366559485,
+              "quality_knn15_positive_fraction": 0.13697749196141476,
+              "quality_knn15_agreement": 0.8630225080385852,
+              "lowpoly_knn1_positive_fraction": 0.4180064308681672,
+              "lowpoly_knn1_agreement": 0.4180064308681672,
+              "lowpoly_knn5_positive_fraction": 0.397427652733119,
+              "lowpoly_knn5_agreement": 0.397427652733119,
+              "lowpoly_knn15_positive_fraction": 0.36891747052518753,
+              "lowpoly_knn15_agreement": 0.36891747052518753,
+              "simple_knn1_positive_fraction": 0.07395498392282958,
+              "simple_knn1_agreement": 0.8971061093247589,
+              "simple_knn5_positive_fraction": 0.09453376205787781,
+              "simple_knn5_agreement": 0.8855305466237942,
+              "simple_knn15_positive_fraction": 0.0885316184351554,
+              "simple_knn15_agreement": 0.8868167202572346
+            },
+            "simple_positive_quality_error": {
+              "n": 56,
+              "nn1_cosine": 0.9291701132142857,
+              "quality_knn1_positive_fraction": 0.3392857142857143,
+              "quality_knn1_agreement": 0.6607142857142857,
+              "quality_knn5_positive_fraction": 0.3678571428571429,
+              "quality_knn5_agreement": 0.6321428571428571,
+              "quality_knn15_positive_fraction": 0.33690476190476193,
+              "quality_knn15_agreement": 0.6630952380952381,
+              "lowpoly_knn1_positive_fraction": 0.19642857142857142,
+              "lowpoly_knn1_agreement": 0.7857142857142857,
+              "lowpoly_knn5_positive_fraction": 0.16071428571428573,
+              "lowpoly_knn5_agreement": 0.8142857142857143,
+              "lowpoly_knn15_positive_fraction": 0.14880952380952378,
+              "lowpoly_knn15_agreement": 0.8261904761904761,
+              "simple_knn1_positive_fraction": 0.35714285714285715,
+              "simple_knn1_agreement": 0.35714285714285715,
+              "simple_knn5_positive_fraction": 0.31785714285714295,
+              "simple_knn5_agreement": 0.31785714285714295,
+              "simple_knn15_positive_fraction": 0.3190476190476191,
+              "simple_knn15_agreement": 0.3190476190476191
+            },
+            "simple_positive_quality_correct": {
+              "n": 587,
+              "nn1_cosine": 0.9333872603066439,
+              "quality_knn1_positive_fraction": 0.08006814310051108,
+              "quality_knn1_agreement": 0.919931856899489,
+              "quality_knn5_positive_fraction": 0.07359454855195911,
+              "quality_knn5_agreement": 0.9264054514480408,
+              "quality_knn15_positive_fraction": 0.07984099943214082,
+              "quality_knn15_agreement": 0.9201590005678592,
+              "lowpoly_knn1_positive_fraction": 0.04599659284497445,
+              "lowpoly_knn1_agreement": 0.9250425894378195,
+              "lowpoly_knn5_positive_fraction": 0.04906303236797274,
+              "lowpoly_knn5_agreement": 0.919931856899489,
+              "lowpoly_knn15_positive_fraction": 0.052924474730266874,
+              "lowpoly_knn15_agreement": 0.917206132879046,
+              "simple_knn1_positive_fraction": 0.6354344122657581,
+              "simple_knn1_agreement": 0.6354344122657581,
+              "simple_knn5_positive_fraction": 0.6071550255536626,
+              "simple_knn5_agreement": 0.6071550255536626,
+              "simple_knn15_positive_fraction": 0.5881885292447473,
+              "simple_knn15_agreement": 0.5881885292447473
+            }
+          },
+          "error_predictors": {
+            "1": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.07541241162608013,
+                "auroc": 0.6546326288586802,
+                "average_precision": 0.1623866856779698
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.1772428884026258,
+                "auroc": 0.6750722353559233,
+                "average_precision": 0.2549798012153146
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09090909090909091,
+                "auroc": 0.6774725274725275,
+                "average_precision": 0.1790941977277381
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2435,
+                "positive_prevalence": 0.03326488706365503,
+                "auroc": 0.5447753757722605,
+                "average_precision": 0.03951729887922754
+              },
+              "error_within_predicted_quality_1": {
+                "n": 568,
+                "positive_prevalence": 0.3380281690140845,
+                "auroc": 0.5652149822695035,
+                "average_precision": 0.37193765591347866
+              }
+            },
+            "5": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.07541241162608013,
+                "auroc": 0.8455200368167659,
+                "average_precision": 0.3402133089738331
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.1772428884026258,
+                "auroc": 0.7576175466246388,
+                "average_precision": 0.3446401220392846
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09090909090909091,
+                "auroc": 0.832852983402434,
+                "average_precision": 0.3189899917521902
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2435,
+                "positive_prevalence": 0.03326488706365503,
+                "auroc": 0.7261503928170595,
+                "average_precision": 0.08756911259548217
+              },
+              "error_within_predicted_quality_1": {
+                "n": 568,
+                "positive_prevalence": 0.3380281690140845,
+                "auroc": 0.6151720412234043,
+                "average_precision": 0.41419228722545026
+              }
+            },
+            "15": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.07541241162608013,
+                "auroc": 0.8984197996318324,
+                "average_precision": 0.4023652919311142
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.1772428884026258,
+                "auroc": 0.8017139479905437,
+                "average_precision": 0.43810262935925476
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09090909090909091,
+                "auroc": 0.8706040601644998,
+                "average_precision": 0.37107278159995377
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2435,
+                "positive_prevalence": 0.03326488706365503,
+                "auroc": 0.8061665460419355,
+                "average_precision": 0.10116843871220377
+              },
+              "error_within_predicted_quality_1": {
+                "n": 568,
+                "positive_prevalence": 0.3380281690140845,
+                "auroc": 0.6374529033687942,
+                "average_precision": 0.44561877941183586
+              }
+            }
+          }
+        }
+      }
+    },
+    "dino": {
+      "quality_fraction_predicts_quality": {
+        "1": {
+          "n": 3003,
+          "positive_prevalence": 0.1521811521811522,
+          "auroc": 0.666215163959083,
+          "average_precision": 0.27852353386194784
+        },
+        "5": {
+          "n": 3003,
+          "positive_prevalence": 0.1521811521811522,
+          "auroc": 0.8299559441076318,
+          "average_precision": 0.45707315709595103
+        },
+        "15": {
+          "n": 3003,
+          "positive_prevalence": 0.1521811521811522,
+          "auroc": 0.8769013392097442,
+          "average_precision": 0.5375665100413379
+        }
+      },
+      "seeds": {
+        "42": {
+          "groups": {
+            "quality_FP": {
+              "n": 136,
+              "nn1_cosine": 0.7985288350735293,
+              "quality_knn1_positive_fraction": 0.4264705882352941,
+              "quality_knn1_agreement": 0.5735294117647058,
+              "quality_knn5_positive_fraction": 0.386764705882353,
+              "quality_knn5_agreement": 0.613235294117647,
+              "quality_knn15_positive_fraction": 0.35784313725490197,
+              "quality_knn15_agreement": 0.6421568627450981,
+              "lowpoly_knn1_positive_fraction": 0.19117647058823528,
+              "lowpoly_knn1_agreement": 0.5955882352941176,
+              "lowpoly_knn5_positive_fraction": 0.19558823529411765,
+              "lowpoly_knn5_agreement": 0.6235294117647059,
+              "lowpoly_knn15_positive_fraction": 0.1906862745098039,
+              "lowpoly_knn15_agreement": 0.6401960784313725,
+              "simple_knn1_positive_fraction": 0.16176470588235295,
+              "simple_knn1_agreement": 0.7647058823529411,
+              "simple_knn5_positive_fraction": 0.18676470588235294,
+              "simple_knn5_agreement": 0.7308823529411764,
+              "simple_knn15_positive_fraction": 0.18627450980392155,
+              "simple_knn15_agreement": 0.723529411764706
+            },
+            "quality_TN": {
+              "n": 2410,
+              "nn1_cosine": 0.8159976469253112,
+              "quality_knn1_positive_fraction": 0.07551867219917012,
+              "quality_knn1_agreement": 0.9244813278008299,
+              "quality_knn5_positive_fraction": 0.07784232365145229,
+              "quality_knn5_agreement": 0.9221576763485477,
+              "quality_knn15_positive_fraction": 0.08544951590594743,
+              "quality_knn15_agreement": 0.9145504840940527,
+              "lowpoly_knn1_positive_fraction": 0.1053941908713693,
+              "lowpoly_knn1_agreement": 0.8589211618257261,
+              "lowpoly_knn5_positive_fraction": 0.10946058091286305,
+              "lowpoly_knn5_agreement": 0.8536929460580913,
+              "lowpoly_knn15_positive_fraction": 0.10835408022130011,
+              "lowpoly_knn15_agreement": 0.8473305670816044,
+              "simple_knn1_positive_fraction": 0.24688796680497926,
+              "simple_knn1_agreement": 0.8315352697095436,
+              "simple_knn5_positive_fraction": 0.24946058091286308,
+              "simple_knn5_agreement": 0.815850622406639,
+              "simple_knn15_positive_fraction": 0.25385892116182573,
+              "simple_knn15_agreement": 0.8037621023513141
+            },
+            "quality_FN": {
+              "n": 147,
+              "nn1_cosine": 0.8019741884353742,
+              "quality_knn1_positive_fraction": 0.2653061224489796,
+              "quality_knn1_agreement": 0.2653061224489796,
+              "quality_knn5_positive_fraction": 0.24761904761904757,
+              "quality_knn5_agreement": 0.24761904761904757,
+              "quality_knn15_positive_fraction": 0.2530612244897959,
+              "quality_knn15_agreement": 0.2530612244897959,
+              "lowpoly_knn1_positive_fraction": 0.17006802721088435,
+              "lowpoly_knn1_agreement": 0.8299319727891157,
+              "lowpoly_knn5_positive_fraction": 0.17551020408163262,
+              "lowpoly_knn5_agreement": 0.8244897959183672,
+              "lowpoly_knn15_positive_fraction": 0.17414965986394554,
+              "lowpoly_knn15_agreement": 0.8258503401360544,
+              "simple_knn1_positive_fraction": 0.25170068027210885,
+              "simple_knn1_agreement": 0.7482993197278912,
+              "simple_knn5_positive_fraction": 0.2394557823129252,
+              "simple_knn5_agreement": 0.7605442176870747,
+              "simple_knn15_positive_fraction": 0.21995464852607707,
+              "simple_knn15_agreement": 0.780045351473923
+            },
+            "quality_TP": {
+              "n": 310,
+              "nn1_cosine": 0.798654731451613,
+              "quality_knn1_positive_fraction": 0.5032258064516129,
+              "quality_knn1_agreement": 0.5032258064516129,
+              "quality_knn5_positive_fraction": 0.4812903225806452,
+              "quality_knn5_agreement": 0.4812903225806452,
+              "quality_knn15_positive_fraction": 0.4524731182795698,
+              "quality_knn15_agreement": 0.4524731182795698,
+              "lowpoly_knn1_positive_fraction": 0.19032258064516128,
+              "lowpoly_knn1_agreement": 0.8096774193548387,
+              "lowpoly_knn5_positive_fraction": 0.1961290322580645,
+              "lowpoly_knn5_agreement": 0.8038709677419353,
+              "lowpoly_knn15_positive_fraction": 0.19720430107526876,
+              "lowpoly_knn15_agreement": 0.8027956989247312,
+              "simple_knn1_positive_fraction": 0.13225806451612904,
+              "simple_knn1_agreement": 0.867741935483871,
+              "simple_knn5_positive_fraction": 0.1464516129032258,
+              "simple_knn5_agreement": 0.853548387096774,
+              "simple_knn15_positive_fraction": 0.15268817204301074,
+              "simple_knn15_agreement": 0.8473118279569893
+            },
+            "lowpoly_positive_quality_error": {
+              "n": 45,
+              "nn1_cosine": 0.7897032828888888,
+              "quality_knn1_positive_fraction": 0.5111111111111111,
+              "quality_knn1_agreement": 0.4888888888888889,
+              "quality_knn5_positive_fraction": 0.431111111111111,
+              "quality_knn5_agreement": 0.568888888888889,
+              "quality_knn15_positive_fraction": 0.3896296296296296,
+              "quality_knn15_agreement": 0.6103703703703705,
+              "lowpoly_knn1_positive_fraction": 0.17777777777777778,
+              "lowpoly_knn1_agreement": 0.17777777777777778,
+              "lowpoly_knn5_positive_fraction": 0.22666666666666666,
+              "lowpoly_knn5_agreement": 0.22666666666666666,
+              "lowpoly_knn15_positive_fraction": 0.24444444444444435,
+              "lowpoly_knn15_agreement": 0.24444444444444435,
+              "simple_knn1_positive_fraction": 0.1111111111111111,
+              "simple_knn1_agreement": 0.8444444444444444,
+              "simple_knn5_positive_fraction": 0.12000000000000001,
+              "simple_knn5_agreement": 0.8355555555555556,
+              "simple_knn15_positive_fraction": 0.12296296296296295,
+              "simple_knn15_agreement": 0.8385185185185186
+            },
+            "lowpoly_positive_quality_correct": {
+              "n": 324,
+              "nn1_cosine": 0.7896220400308642,
+              "quality_knn1_positive_fraction": 0.18209876543209877,
+              "quality_knn1_agreement": 0.8179012345679012,
+              "quality_knn5_positive_fraction": 0.17777777777777776,
+              "quality_knn5_agreement": 0.8222222222222222,
+              "quality_knn15_positive_fraction": 0.1839506172839506,
+              "quality_knn15_agreement": 0.8160493827160493,
+              "lowpoly_knn1_positive_fraction": 0.36728395061728397,
+              "lowpoly_knn1_agreement": 0.36728395061728397,
+              "lowpoly_knn5_positive_fraction": 0.36296296296296293,
+              "lowpoly_knn5_agreement": 0.36296296296296293,
+              "lowpoly_knn15_positive_fraction": 0.33518518518518514,
+              "lowpoly_knn15_agreement": 0.33518518518518514,
+              "simple_knn1_positive_fraction": 0.09567901234567901,
+              "simple_knn1_agreement": 0.8672839506172839,
+              "simple_knn5_positive_fraction": 0.10617283950617283,
+              "simple_knn5_agreement": 0.8666666666666665,
+              "simple_knn15_positive_fraction": 0.11995884773662549,
+              "simple_knn15_agreement": 0.859053497942387
+            },
+            "simple_positive_quality_error": {
+              "n": 38,
+              "nn1_cosine": 0.8303904936842106,
+              "quality_knn1_positive_fraction": 0.2894736842105263,
+              "quality_knn1_agreement": 0.7105263157894737,
+              "quality_knn5_positive_fraction": 0.3263157894736842,
+              "quality_knn5_agreement": 0.6736842105263159,
+              "quality_knn15_positive_fraction": 0.29824561403508776,
+              "quality_knn15_agreement": 0.7017543859649125,
+              "lowpoly_knn1_positive_fraction": 0.13157894736842105,
+              "lowpoly_knn1_agreement": 0.8157894736842105,
+              "lowpoly_knn5_positive_fraction": 0.13157894736842107,
+              "lowpoly_knn5_agreement": 0.8263157894736842,
+              "lowpoly_knn15_positive_fraction": 0.12807017543859647,
+              "lowpoly_knn15_agreement": 0.8438596491228071,
+              "simple_knn1_positive_fraction": 0.3684210526315789,
+              "simple_knn1_agreement": 0.3684210526315789,
+              "simple_knn5_positive_fraction": 0.35263157894736846,
+              "simple_knn5_agreement": 0.35263157894736846,
+              "simple_knn15_positive_fraction": 0.3385964912280702,
+              "simple_knn15_agreement": 0.3385964912280702
+            },
+            "simple_positive_quality_correct": {
+              "n": 605,
+              "nn1_cosine": 0.8773616229256198,
+              "quality_knn1_positive_fraction": 0.05289256198347107,
+              "quality_knn1_agreement": 0.947107438016529,
+              "quality_knn5_positive_fraction": 0.05553719008264463,
+              "quality_knn5_agreement": 0.9444628099173555,
+              "quality_knn15_positive_fraction": 0.06104683195592285,
+              "quality_knn15_agreement": 0.938953168044077,
+              "lowpoly_knn1_positive_fraction": 0.03801652892561983,
+              "lowpoly_knn1_agreement": 0.9223140495867769,
+              "lowpoly_knn5_positive_fraction": 0.04760330578512397,
+              "lowpoly_knn5_agreement": 0.9226446280991736,
+              "lowpoly_knn15_positive_fraction": 0.04793388429752064,
+              "lowpoly_knn15_agreement": 0.9212121212121213,
+              "simple_knn1_positive_fraction": 0.656198347107438,
+              "simple_knn1_agreement": 0.656198347107438,
+              "simple_knn5_positive_fraction": 0.6300826446280993,
+              "simple_knn5_agreement": 0.6300826446280993,
+              "simple_knn15_positive_fraction": 0.6147658402203857,
+              "simple_knn15_agreement": 0.6147658402203857
+            }
+          },
+          "error_predictors": {
+            "1": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.05341712490180676,
+                "auroc": 0.675475958018062,
+                "average_precision": 0.13370001771329112
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.32166301969365424,
+                "auroc": 0.6189598420013166,
+                "average_precision": 0.3881900798470624
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09423909423909424,
+                "auroc": 0.644949075036375,
+                "average_precision": 0.1620573593287889
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2557,
+                "positive_prevalence": 0.057489245209229566,
+                "auroc": 0.5948937251249048,
+                "average_precision": 0.0890557239712467
+              },
+              "error_within_predicted_quality_1": {
+                "n": 446,
+                "positive_prevalence": 0.30493273542600896,
+                "auroc": 0.5383776091081593,
+                "average_precision": 0.322869386659875
+              }
+            },
+            "5": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.05341712490180676,
+                "auroc": 0.8461343666097144,
+                "average_precision": 0.26772123786563723
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.32166301969365424,
+                "auroc": 0.7446675444371297,
+                "average_precision": 0.5266659690344018
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09423909423909424,
+                "auroc": 0.7863295053003534,
+                "average_precision": 0.26317997976058577
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2557,
+                "positive_prevalence": 0.057489245209229566,
+                "auroc": 0.7390464899652808,
+                "average_precision": 0.14116467397144614
+              },
+              "error_within_predicted_quality_1": {
+                "n": 446,
+                "positive_prevalence": 0.30493273542600896,
+                "auroc": 0.6009250474383302,
+                "average_precision": 0.37208807831329094
+              }
+            },
+            "15": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.05341712490180676,
+                "auroc": 0.8814956065413717,
+                "average_precision": 0.3290381636511437
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.32166301969365424,
+                "auroc": 0.775817423743691,
+                "average_precision": 0.5860290665442891
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09423909423909424,
+                "auroc": 0.833715703595926,
+                "average_precision": 0.3202043930523815
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2557,
+                "positive_prevalence": 0.057489245209229566,
+                "auroc": 0.8119880317272137,
+                "average_precision": 0.1791134069757995
+              },
+              "error_within_predicted_quality_1": {
+                "n": 446,
+                "positive_prevalence": 0.30493273542600896,
+                "auroc": 0.635483870967742,
+                "average_precision": 0.4210985541474122
+              }
+            }
+          }
+        },
+        "43": {
+          "groups": {
+            "quality_FP": {
+              "n": 192,
+              "nn1_cosine": 0.7973071430729167,
+              "quality_knn1_positive_fraction": 0.3541666666666667,
+              "quality_knn1_agreement": 0.6458333333333334,
+              "quality_knn5_positive_fraction": 0.3510416666666667,
+              "quality_knn5_agreement": 0.6489583333333333,
+              "quality_knn15_positive_fraction": 0.3315972222222222,
+              "quality_knn15_agreement": 0.6684027777777777,
+              "lowpoly_knn1_positive_fraction": 0.17708333333333334,
+              "lowpoly_knn1_agreement": 0.6354166666666666,
+              "lowpoly_knn5_positive_fraction": 0.196875,
+              "lowpoly_knn5_agreement": 0.6447916666666668,
+              "lowpoly_knn15_positive_fraction": 0.19201388888888885,
+              "lowpoly_knn15_agreement": 0.654513888888889,
+              "simple_knn1_positive_fraction": 0.203125,
+              "simple_knn1_agreement": 0.7760416666666666,
+              "simple_knn5_positive_fraction": 0.203125,
+              "simple_knn5_agreement": 0.740625,
+              "simple_knn15_positive_fraction": 0.2069444444444444,
+              "simple_knn15_agreement": 0.7298611111111111
+            },
+            "quality_TN": {
+              "n": 2354,
+              "nn1_cosine": 0.8165128628674596,
+              "quality_knn1_positive_fraction": 0.07306711979609176,
+              "quality_knn1_agreement": 0.9269328802039083,
+              "quality_knn5_positive_fraction": 0.0734069668649108,
+              "quality_knn5_agreement": 0.9265930331350891,
+              "quality_knn15_positive_fraction": 0.08111016709147548,
+              "quality_knn15_agreement": 0.9188898329085244,
+              "lowpoly_knn1_positive_fraction": 0.10450297366185217,
+              "lowpoly_knn1_agreement": 0.8619371282922684,
+              "lowpoly_knn5_positive_fraction": 0.10730671197960917,
+              "lowpoly_knn5_agreement": 0.8574341546304164,
+              "lowpoly_knn15_positive_fraction": 0.10628717077315207,
+              "lowpoly_knn15_agreement": 0.8510903426791278,
+              "simple_knn1_positive_fraction": 0.24553950722175022,
+              "simple_knn1_agreement": 0.8322005097706032,
+              "simple_knn5_positive_fraction": 0.2496176720475786,
+              "simple_knn5_agreement": 0.8170773152081564,
+              "simple_knn15_positive_fraction": 0.2537807986406117,
+              "simple_knn15_agreement": 0.8051543472104219
+            },
+            "quality_FN": {
+              "n": 81,
+              "nn1_cosine": 0.8030396216049385,
+              "quality_knn1_positive_fraction": 0.20987654320987653,
+              "quality_knn1_agreement": 0.20987654320987653,
+              "quality_knn5_positive_fraction": 0.19753086419753085,
+              "quality_knn5_agreement": 0.19753086419753085,
+              "quality_knn15_positive_fraction": 0.225514403292181,
+              "quality_knn15_agreement": 0.225514403292181,
+              "lowpoly_knn1_positive_fraction": 0.09876543209876543,
+              "lowpoly_knn1_agreement": 0.9012345679012346,
+              "lowpoly_knn5_positive_fraction": 0.14074074074074075,
+              "lowpoly_knn5_agreement": 0.8592592592592592,
+              "lowpoly_knn15_positive_fraction": 0.1481481481481481,
+              "lowpoly_knn15_agreement": 0.8518518518518516,
+              "simple_knn1_positive_fraction": 0.2716049382716049,
+              "simple_knn1_agreement": 0.7283950617283951,
+              "simple_knn5_positive_fraction": 0.2765432098765433,
+              "simple_knn5_agreement": 0.7234567901234568,
+              "simple_knn15_positive_fraction": 0.23621399176954733,
+              "simple_knn15_agreement": 0.7637860082304526
+            },
+            "quality_TP": {
+              "n": 376,
+              "nn1_cosine": 0.7990078805851066,
+              "quality_knn1_positive_fraction": 0.4734042553191489,
+              "quality_knn1_agreement": 0.4734042553191489,
+              "quality_knn5_positive_fraction": 0.4510638297872341,
+              "quality_knn5_agreement": 0.4510638297872341,
+              "quality_knn15_positive_fraction": 0.4234042553191489,
+              "quality_knn15_agreement": 0.4234042553191489,
+              "lowpoly_knn1_positive_fraction": 0.20212765957446807,
+              "lowpoly_knn1_agreement": 0.7978723404255319,
+              "lowpoly_knn5_positive_fraction": 0.19999999999999998,
+              "lowpoly_knn5_agreement": 0.7999999999999999,
+              "lowpoly_knn15_positive_fraction": 0.19875886524822692,
+              "lowpoly_knn15_agreement": 0.801241134751773,
+              "simple_knn1_positive_fraction": 0.14893617021276595,
+              "simple_knn1_agreement": 0.851063829787234,
+              "simple_knn5_positive_fraction": 0.1547872340425532,
+              "simple_knn5_agreement": 0.8452127659574467,
+              "simple_knn15_positive_fraction": 0.16099290780141842,
+              "simple_knn15_agreement": 0.8390070921985816
+            },
+            "lowpoly_positive_quality_error": {
+              "n": 58,
+              "nn1_cosine": 0.792385559137931,
+              "quality_knn1_positive_fraction": 0.43103448275862066,
+              "quality_knn1_agreement": 0.5689655172413793,
+              "quality_knn5_positive_fraction": 0.393103448275862,
+              "quality_knn5_agreement": 0.606896551724138,
+              "quality_knn15_positive_fraction": 0.364367816091954,
+              "quality_knn15_agreement": 0.6356321839080459,
+              "lowpoly_knn1_positive_fraction": 0.1896551724137931,
+              "lowpoly_knn1_agreement": 0.1896551724137931,
+              "lowpoly_knn5_positive_fraction": 0.2379310344827586,
+              "lowpoly_knn5_agreement": 0.2379310344827586,
+              "lowpoly_knn15_positive_fraction": 0.24597701149425283,
+              "lowpoly_knn15_agreement": 0.24597701149425283,
+              "simple_knn1_positive_fraction": 0.1206896551724138,
+              "simple_knn1_agreement": 0.8275862068965517,
+              "simple_knn5_positive_fraction": 0.1206896551724138,
+              "simple_knn5_agreement": 0.8344827586206895,
+              "simple_knn15_positive_fraction": 0.13563218390804596,
+              "simple_knn15_agreement": 0.8287356321839082
+            },
+            "lowpoly_positive_quality_correct": {
+              "n": 311,
+              "nn1_cosine": 0.7891184124437299,
+              "quality_knn1_positive_fraction": 0.1832797427652733,
+              "quality_knn1_agreement": 0.8167202572347267,
+              "quality_knn5_positive_fraction": 0.1742765273311897,
+              "quality_knn5_agreement": 0.8257234726688102,
+              "quality_knn15_positive_fraction": 0.18006430868167198,
+              "quality_knn15_agreement": 0.819935691318328,
+              "lowpoly_knn1_positive_fraction": 0.3729903536977492,
+              "lowpoly_knn1_agreement": 0.3729903536977492,
+              "lowpoly_knn5_positive_fraction": 0.3665594855305466,
+              "lowpoly_knn5_agreement": 0.3665594855305466,
+              "lowpoly_knn15_positive_fraction": 0.33869239013933544,
+              "lowpoly_knn15_agreement": 0.33869239013933544,
+              "simple_knn1_positive_fraction": 0.0932475884244373,
+              "simple_knn1_agreement": 0.8713826366559485,
+              "simple_knn5_positive_fraction": 0.10546623794212218,
+              "simple_knn5_agreement": 0.8681672025723473,
+              "simple_knn15_positive_fraction": 0.11747052518756698,
+              "simple_knn15_agreement": 0.8617363344051447
+            },
+            "simple_positive_quality_error": {
+              "n": 56,
+              "nn1_cosine": 0.8197929876785714,
+              "quality_knn1_positive_fraction": 0.25,
+              "quality_knn1_agreement": 0.75,
+              "quality_knn5_positive_fraction": 0.2857142857142857,
+              "quality_knn5_agreement": 0.7142857142857143,
+              "quality_knn15_positive_fraction": 0.2714285714285714,
+              "quality_knn15_agreement": 0.7285714285714285,
+              "lowpoly_knn1_positive_fraction": 0.07142857142857142,
+              "lowpoly_knn1_agreement": 0.875,
+              "lowpoly_knn5_positive_fraction": 0.1285714285714286,
+              "lowpoly_knn5_agreement": 0.8321428571428571,
+              "lowpoly_knn15_positive_fraction": 0.12499999999999997,
+              "lowpoly_knn15_agreement": 0.8452380952380955,
+              "simple_knn1_positive_fraction": 0.4642857142857143,
+              "simple_knn1_agreement": 0.4642857142857143,
+              "simple_knn5_positive_fraction": 0.4035714285714286,
+              "simple_knn5_agreement": 0.4035714285714286,
+              "simple_knn15_positive_fraction": 0.3916666666666666,
+              "simple_knn15_agreement": 0.3916666666666666
+            },
+            "simple_positive_quality_correct": {
+              "n": 587,
+              "nn1_cosine": 0.8798129698807498,
+              "quality_knn1_positive_fraction": 0.049403747870528106,
+              "quality_knn1_agreement": 0.9505962521294719,
+              "quality_knn5_positive_fraction": 0.05110732538330495,
+              "quality_knn5_agreement": 0.9488926746166949,
+              "quality_knn15_positive_fraction": 0.05633162975582055,
+              "quality_knn15_agreement": 0.9436683702441796,
+              "lowpoly_knn1_positive_fraction": 0.04088586030664395,
+              "lowpoly_knn1_agreement": 0.919931856899489,
+              "lowpoly_knn5_positive_fraction": 0.04531516183986371,
+              "lowpoly_knn5_agreement": 0.9250425894378195,
+              "lowpoly_knn15_positive_fraction": 0.045769449176604186,
+              "lowpoly_knn15_agreement": 0.9234525837592276,
+              "simple_knn1_positive_fraction": 0.65587734241908,
+              "simple_knn1_agreement": 0.65587734241908,
+              "simple_knn5_positive_fraction": 0.6337308347529813,
+              "simple_knn5_agreement": 0.6337308347529813,
+              "simple_knn15_positive_fraction": 0.6181714934696195,
+              "simple_knn15_agreement": 0.6181714934696195
+            }
+          },
+          "error_predictors": {
+            "1": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.07541241162608013,
+                "auroc": 0.6405497734352875,
+                "average_precision": 0.14905107139739898
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.1772428884026258,
+                "auroc": 0.6317638560546361,
+                "average_precision": 0.2302063813469652
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09090909090909091,
+                "auroc": 0.6904761904761906,
+                "average_precision": 0.1864691081912217
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2435,
+                "positive_prevalence": 0.03326488706365503,
+                "auroc": 0.5684047117068924,
+                "average_precision": 0.045161151866351244
+              },
+              "error_within_predicted_quality_1": {
+                "n": 568,
+                "positive_prevalence": 0.3380281690140845,
+                "auroc": 0.5596187943262412,
+                "average_precision": 0.3684243139999417
+              }
+            },
+            "5": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.07541241162608013,
+                "auroc": 0.831095343033135,
+                "average_precision": 0.301276802131859
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.1772428884026258,
+                "auroc": 0.7662201208300498,
+                "average_precision": 0.3654695364271177
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09090909090909091,
+                "auroc": 0.8193669578284963,
+                "average_precision": 0.3049232333497146
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2435,
+                "positive_prevalence": 0.03326488706365503,
+                "auroc": 0.69032484764572,
+                "average_precision": 0.06749528325904328
+              },
+              "error_within_predicted_quality_1": {
+                "n": 568,
+                "positive_prevalence": 0.3380281690140845,
+                "auroc": 0.60662538785461,
+                "average_precision": 0.4084315301267844
+              }
+            },
+            "15": {
+              "error_within_true_quality_0": {
+                "n": 2546,
+                "positive_prevalence": 0.07541241162608013,
+                "auroc": 0.8726016001132824,
+                "average_precision": 0.3762671538251847
+              },
+              "error_within_true_quality_1": {
+                "n": 457,
+                "positive_prevalence": 0.1772428884026258,
+                "auroc": 0.7709154189650643,
+                "average_precision": 0.40805542285624513
+              },
+              "error_from_baseline_neighbor_disagreement": {
+                "n": 3003,
+                "positive_prevalence": 0.09090909090909091,
+                "auroc": 0.8638234781091924,
+                "average_precision": 0.37311448701824673
+              },
+              "error_within_predicted_quality_0": {
+                "n": 2435,
+                "positive_prevalence": 0.03326488706365503,
+                "auroc": 0.7855711843250786,
+                "average_precision": 0.10058812629495036
+              },
+              "error_within_predicted_quality_1": {
+                "n": 568,
+                "positive_prevalence": 0.3380281690140845,
+                "auroc": 0.633269614361702,
+                "average_precision": 0.4483615843949843
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

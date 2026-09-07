@@ -1,0 +1,74 @@
+{
+  "verdict": "no_concrete_training_bug_found_spikes_consistent_with_single_hard_quality_positive",
+  "observed_at": 1788723184.892334,
+  "package_all_hashes_match": true,
+  "source_sha256": "c6de2e58b63acfab49611b6933ce11181e8466f56df3db219ac08451c4b44209",
+  "synthetic_checks": {
+    "status": "pass_no_scaling_bug",
+    "source_sha256": "c6de2e58b63acfab49611b6933ce11181e8466f56df3db219ac08451c4b44209",
+    "worker0_vs2_order_bit_exact": {
+      "42": {
+        "step600_index": 104,
+        "order_sha256": "f104b1d76b377888ab2fac5e69ee18d88c92230a911e5968561c9fc33f34ec69"
+      },
+      "43": {
+        "step600_index": 104,
+        "order_sha256": "7b9450961a3db64b95d2c87166892d77377b880377dd6ec74343eebf6178ec25"
+      }
+    },
+    "accumulation_windows": {
+      "full8": 194,
+      "tail1": 1,
+      "total_optimizer_opportunities": 195,
+      "max_double_gradient_error": 2.220446049250313e-16
+    },
+    "synthetic_hard_quality_positive": {
+      "quality_logit": -4,
+      "defect_logits": -8,
+      "weighted_loss": 4.770082473754883,
+      "quality_positive_multiplier": 1.1870923042297363
+    },
+    "CPU_only": true,
+    "producer_actions": false
+  },
+  "spikes": [
+    {
+      "model": "so400m",
+      "seed": 42,
+      "step": 600,
+      "total": 1553,
+      "loss": 4.707341194152832,
+      "train_index": 104,
+      "item_id": "13b75df0-8107-47b0-b4b7-cae04766c6f8",
+      "quality_label": 1,
+      "positive_defect_indices": []
+    },
+    {
+      "model": "so400m",
+      "seed": 43,
+      "step": 600,
+      "total": 1553,
+      "loss": 2.4689149856567383,
+      "train_index": 104,
+      "item_id": "13b75df0-8107-47b0-b4b7-cae04766c6f8",
+      "quality_label": 1,
+      "positive_defect_indices": []
+    }
+  ],
+  "protocol_review": {
+    "batch_and_logging": "batch1 represents one object with6views. Printed TRAIN loss is its unscaled weighted BCE, sampled every50objects, not8object mean or epoch average.",
+    "accumulation": "loss divided by actual window, unscale once perwindow then clipnorm5/scalerstep/update/zero.1553objects ->195optimizeropportunities, lastwindow1.",
+    "weights": "Trainonly1553frequencies. Quality0.5, defectweights sum0.5 proportionaltosupport; independentpositiveweights sqrtneg/pos clamped.75..6; qualitypositive2.3741846. Warmhead and fineuseidenticalmetricBCE.",
+    "AMP": "Backbone only autocast fp16, descriptors fp16quantized then fp32, head/BCE outsideautocast fp32. GradScalerinit1024; consistent standardunscale/clip/step order.",
+    "contract": "Frozen pretrained encoder exceptlast4blocks/finalnorm/attentionpool; headtrainable. Backboneeval disablesdropout but retainsgradients, botharms same. Smoke verifies actualblock/poolupdates andallfrozenparameterhashes.",
+    "seed": "Independent generator pertrainloader seed42/43; reset RNG afterwidthdependentconstruction, matchedhead copiesall equalshapedstate tensors fromsame2304reference. Native unequalinputprojection shapes remain different, intended architecturetreatment.",
+    "selection": "Fixed8headwarmepochs +1fineepoch/horizon3, no bestepochselection. Train1553fold2; calibration500onlythreshold/rule; screen1021fold1score. Savefinaladapter and probabilities perseed; no screen-selected checkpoints.14artifactmanifestbeforecomplete."
+  },
+  "limitations": [
+    "No gradient/scaler telemetry: finite loggedloss alone cannot rule out skipped AMP updates; audit does not assert195successfulsteps.",
+    "Mapping step600 toitem104 assumes same PyTorch CPU RandomSampler behavior locally/cloud; localworkers0vs2exact andsamepinnedsource confirmed, actualremoteitem IDs notlogged.",
+    "No saved perlabel logits atspike: cannot prove exactlossdecomposition orcallitlabelnoise. Syntheticexample provesreportedmagnitudepossiblewithoutscalingbug.",
+    "Repeated development screen and historicalgeometryselection prevent pristinegeneralizationclaim."
+  ],
+  "recommendation": "Continue existing matchedrun; do not changeLR/weights midexperiment or infer benchmark fromtrainloss. Future independentlyversioned instrumentation may log8objectmean,quality/defectcomponents andscalerskippedsteps. No new training/GPU/remote calls by auditor."
+}

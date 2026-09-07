@@ -1,0 +1,97 @@
+{
+  "scope": "bounded CPU raw adapter + source KNNGrouper with explicit non-native reference FPS",
+  "raw_adapter": "GO",
+  "reference_grouping": "GO",
+  "native_encoder": "NO-GO",
+  "pretrained_model": "NO-GO",
+  "gpu": "NO-GO",
+  "full_dataset_cache": "NO-GO",
+  "tests_passed": 5,
+  "test_command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv/bin/python -m unittest discover -s tests -p 'test_single19_pointsam_cpu.py'",
+  "processed_train_meshes": 8,
+  "face_budget": 100000,
+  "points": 10000,
+  "coverage": {
+    "open": 2,
+    "intersection": 2,
+    "noisy": 5
+  },
+  "deterministic_adapter": true,
+  "deterministic_groupings": 16,
+  "repeats": 2,
+  "raw_arrays_unchanged": true,
+  "native_equivalence": false,
+  "checkpoint_training_grouping_known": false,
+  "selected_next_config_grouping": [
+    1024,
+    256
+  ],
+  "readme_override": [
+    512,
+    64
+  ],
+  "seconds": 11.851702322019264,
+  "process_peak_rss_mib": 813.2265625,
+  "dependencies": {
+    "torch": "2.14.0+cu130",
+    "timm": "1.0.29",
+    "cuda_devices_hidden": true,
+    "cuda_initialized_before": false,
+    "torkit3d": {
+      "find_spec": false,
+      "version": null
+    },
+    "apex": {
+      "find_spec": false,
+      "version": null
+    },
+    "torch_cluster": {
+      "find_spec": false,
+      "version": null
+    },
+    "installed_eva_has_sdpa": true,
+    "installed_eva_has_dense_branch": true,
+    "cuda_initialized_after": false
+  },
+  "analytic_t4": {
+    "measured_gpu_peak": false,
+    "encoder_elements": 306413480,
+    "fp32_adam_baseline_gib": 4.565916657447815,
+    "config_fp16_group_hidden_mib": 256,
+    "readme_fp16_group_hidden_mib": 32,
+    "config_fp16_attention_per_layer_mib": 32,
+    "readme_fp16_attention_per_layer_mib": 8,
+    "future_cap_gib": 10,
+    "future_free_required_gib": 11,
+    "efficient_sdpa_required": true
+  },
+  "remaining": [
+    "torkit3d CUDA FPS and Apex unavailable",
+    "Native FPS/KNN tie semantics unverified",
+    "484 tensor pretrained strict load/forward/gradient untested",
+    "Neutral RGB domain adapter untested for prediction quality",
+    "Greater-than100k-face meshes unsupported in bounded adapter",
+    "Actual T4 efficient backend and peak unmeasured"
+  ],
+  "actions": {
+    "full_checkpoint_download": false,
+    "any_checkpoint_read_this_step": false,
+    "gpu_init": false,
+    "colab": false,
+    "active_jobs_modified": false,
+    "dependency_install": false
+  },
+  "score_above_19_evidence": false,
+  "source_hashes": {
+    "src/single19_pointsam_cpu.py": "94bf863a565c063f7d65e86e0aed37bc9d43ef9854663b94ed4337a44c89c845",
+    "scripts/single19_pointsam_cpu_audit.py": "5c90e58c662307cfa635565a483120b7c0c15f21f7cefc184b853a63ff4a4ae2",
+    "tests/test_single19_pointsam_cpu.py": "4386933ec4103a809b2a086175dc239dde8806ca49353464d0ead84adae6b884",
+    "reports/single19_pointsam_candidate/metadata/pc_sam__model__common.py": "d535745f1f38fa8ffded6abbed9ac2742bb0a78e2352e2f01421dd8e92f63c0c"
+  },
+  "evidence_sha256": {
+    "README.md": "c0c690be747fdef7ce83c7af7ea73e8fe912ec35ac801314e541bb672684a0d5",
+    "installed_eva_attention.py.txt": "9f1bb68654f156327d998fd2591894b5f8177998709d1d20adfd8339e2df9c83",
+    "audit.json": "55789f138dc378d99924e69a0a696ddea4558b020b18445b71e827c17499dbd4",
+    "installed_eva_factory.py.txt": "57661d4cd700dc942868cc11bbaf29501720b1e6e88041bd916dad8180c60a25"
+  }
+}

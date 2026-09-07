@@ -1,0 +1,25 @@
+{
+  "quality_ap": {
+    "baseline": 0.8344835378909142,
+    "candidate": 0.8361914803412722
+  },
+  "quality_ap_delta": 0.001707942450357991,
+  "crosscal": {
+    "quality_f1": 0.7437837837837837,
+    "artefacts_f1": 0.6939817535463193,
+    "score": 14.37765537330103
+  },
+  "delta": 0.14478664176404976,
+  "paired_bootstrap_95": [
+    0.02720734957430957,
+    0.2756897436017657
+  ],
+  "original_comparison_exactly_reproduced": true,
+  "sha256": {
+    "history.json": "f16380eb3e4936cb05777ae78b6e6c522d905466b82c3fb7d07c8860754f4b45",
+    "oof_image_fold_1.csv": "e975348b8ee2c84da77c4eae637768d911cf7397cb552b41b294b62baa6a11b4",
+    "comparison.json": "1a8d9b44ee057d407c254446024ec558c54d075cfaab31abb9d63867cbfd2956",
+    "config.json": "2d8927cb6bf61c60aa84abcb044482495a0a59bcc487791d20de91efa3123ed9"
+  },
+  "replication_criterion": "Fold0 must reproduce positive matched-epoch score delta and nondecreasing quality AP under the same one-epoch/three-epoch scheduler recipe. Report each fold and paired uncertainty; one positive fold1 CI is insufficient for independent replication. Do not compare fold0 absolute score to fold1 or select best fold0 checkpoint."
+}

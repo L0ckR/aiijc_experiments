@@ -1,0 +1,37 @@
+======================================================================
+FAIL: test_camera_on_point_rejected (test_hpr_visibility_probe.HPRContract.test_camera_on_point_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/tests/test_hpr_visibility_probe.py", line 27, in test_camera_on_point_rejected
+    fn = self.method()
+         ^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/tests/test_hpr_visibility_probe.py", line 8, in method
+    self.assertIsNotNone(importlib.util.find_spec('scripts.hpr_visibility_probe'), 'HPR implementation missing')
+AssertionError: unexpectedly None : HPR implementation missing
+
+======================================================================
+FAIL: test_hidden_concentric_surface (test_hpr_visibility_probe.HPRContract.test_hidden_concentric_surface)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/tests/test_hpr_visibility_probe.py", line 13, in test_hidden_concentric_surface
+    fn = self.method()
+         ^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/tests/test_hpr_visibility_probe.py", line 8, in method
+    self.assertIsNotNone(importlib.util.find_spec('scripts.hpr_visibility_probe'), 'HPR implementation missing')
+AssertionError: unexpectedly None : HPR implementation missing
+
+======================================================================
+FAIL: test_translation_scale_invariance (test_hpr_visibility_probe.HPRContract.test_translation_scale_invariance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/tests/test_hpr_visibility_probe.py", line 22, in test_translation_scale_invariance
+    fn = self.method()
+         ^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/tests/test_hpr_visibility_probe.py", line 8, in method
+    self.assertIsNotNone(importlib.util.find_spec('scripts.hpr_visibility_probe'), 'HPR implementation missing')
+AssertionError: unexpectedly None : HPR implementation missing
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)

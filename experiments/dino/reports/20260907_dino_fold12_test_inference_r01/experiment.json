@@ -1,0 +1,53 @@
+{
+  "id": "20260907_dino_fold12_test_inference_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Produce verified test probabilities from new DINO fold1/2 checkpoints for oldSigLIP/newDINO ablation. No new model training.",
+  "baseline_id": "20260907_strong_full_oof_queue_r01",
+  "created_at": "2026-09-07T00:32:37.247812+00:00",
+  "updated_at": "2026-09-07T00:34:44.186284+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC669test +8ownheld/foldpreflight",
+    "target": "11rawprobabilities",
+    "fold": [
+      1,
+      2
+    ],
+    "seed": 42,
+    "preprocessing": "checkpointscaler+cache_transform,raw6views336,batch1,noTTA",
+    "calibration": "none",
+    "metric": "Ownheld maxabs probability replay<=1e-4; no new classification score"
+  },
+  "provenance": {
+    "script": "scripts/infer_dino_fold12_test.py",
+    "config": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/config.json",
+    "command": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/command.txt",
+    "device": "GPU with>8GiBfree,50%allocatorcap",
+    "script_sha256": "56bb6fa452515fedf56aa85f23e3fd115d66a57f29424b603e21878f594b5555"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/config.json",
+    "command": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/command.txt",
+    "results": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/results.json",
+    "gpu_preflight": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/gpu_preflight.json",
+    "held_preflight": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/held_preflight.json",
+    "independent_output_audit": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/independent_output_audit.json",
+    "probabilities_fold1": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/probabilities_fold1.csv",
+    "probabilities_fold2": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/probabilities_fold2.csv",
+    "probabilities_mean_fold12": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/probabilities_mean_fold12.csv",
+    "inference": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/inference.log",
+    "README": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/README.md",
+    "manifest": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/manifest.json"
+  },
+  "observations": [
+    "669testrows/fold; ownheld8eachfold errors2.2933e-8/2.9281e-8.",
+    "31.33sGPU inference only; weights not fitted, SigLIP unchanged.",
+    "Mean raw probabilities available for rootoldSig/newDINO ablations."
+  ],
+  "decision": {
+    "status": "GO_INFERENCE_ARTIFACTS",
+    "reason": "Strict checkpoint loading, own-held replay and output contracts passed; no claim of predictive improvement."
+  }
+}

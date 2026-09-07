@@ -1,0 +1,69 @@
+{
+  "candidate": "FCGF ResUNetBN2C 3DMatch .025 32D",
+  "decision": "GO_BOUNDED_CPU_FEASIBILITY",
+  "pretrained_gpu": "NO_GO",
+  "full_cache": "NO_GO",
+  "source_revision": "499813ea35f57d885cbc3458cd74fc57dae860c7",
+  "weight_revision": "a373c872980bdc2795394a56e7c30e27935867de",
+  "weight_repo": "chrischoy/FCGF",
+  "weight": {
+    "rfilename": "2019-08-19_06-17-41.pth",
+    "blobId": "286104f8f66cbbaba59581ef827b22c379072469",
+    "size": 70138542,
+    "lfs": {
+      "sha256": "a23cfd3d33b5aef2bd2518a51d16acb5a78e554ea89c0d32f052f99b86178e32",
+      "size": 70138542,
+      "pointerSize": 133
+    }
+  },
+  "source_license": "MIT",
+  "weight_license": "MIT author model card",
+  "weight_body_bytes_read": 0,
+  "author_provenance": true,
+  "independence": "Sparse convolutional residual UNet; no excluded pretrained backbone family",
+  "input": {
+    "xyz": "floor(XYZ/.025) sparse unique occupancy",
+    "features": "constant ones Nx1",
+    "normal_rgb": false,
+    "output": "normalized 32D dense descriptors; classification adaptation untested"
+  },
+  "analytic_memory": {
+    "conv_kernel_elements": 8755936,
+    "bn_affine_elements": 4416,
+    "final_bias": 32,
+    "parameters_source_assuming_ME_default_conv_bias_false": 8760384,
+    "fp32_weights_gib": 0.03263497352600098,
+    "fp32_adam_parameter_lower_bound_gib": 0.1305398941040039,
+    "batch1_10k_voxels_256channels_fp32_mib": 9.765625,
+    "parameters_verified_against_checkpoint": false,
+    "dependencies": {
+      "MinkowskiEngine": false,
+      "warpconvnet": false,
+      "torch_scatter": false,
+      "open3d": false
+    }
+  },
+  "t4_execution_measured": false,
+  "blockers": [
+    "MinkowskiEngine/WarpConvNet native backend unavailable locally",
+    "current WarpConvNet sm75/license/parity unverified",
+    "checkpoint config and keys not read",
+    "raw voxel scale/collision impact untested",
+    "no AIC classification evidence"
+  ],
+  "metadata_sha256": {
+    "metadata/analytic_memory.json": "baaa9042ef7b2ae5c4ae9f3d6e869ac4f03510c58df5468e02f93eb574015689",
+    "metadata/hf_README.md": "688e867b47655fedcb449a8c9e08f2e5a2516b64df0d29fcd546c08c560b965e",
+    "metadata/hf_api.json": "7c8c35bf97074b0b3db5824bd14dde90e78ea04be187cff9896a9f0cdd892605",
+    "metadata/source_LICENSE": "bb84e3b71a49b98b600fb84c59a36e7ed8914cb8427c5800a7567ab23ca944a1",
+    "metadata/source_README.md": "7f04057e5f5c569a017d67eb8f588dbefa5b24df851c52df684cded428ca9cf6",
+    "metadata/source_commit.json": "731d75dd745f1ec2860d7b97f57066657e5939adc7dc338a2fc04eb708041635",
+    "metadata/source_demo.py": "5673166083d5c23a384a7a8d11887d56101acce4694ba0ce0acb3b6b4b996748",
+    "metadata/source_model__common.py": "177f4ac51a652150b68846feb4d09ae8f30e434e10706d498cd81becebe8ef96",
+    "metadata/source_model__residual_block.py": "b22ab15dffbbc6761629d4de3d4d7fefadd778890df36f94a0a14f4b4cb97b23",
+    "metadata/source_model__resunet.py": "298f189afd7592911d401fd3d5ce8d459200e42f484ef45bded7d54eea0041ab",
+    "metadata/source_util__misc.py": "449f4471c8c6fb73375dba5ca1f13c29e62273be665b1aab9aaceb1f1e1a9dfe",
+    "metadata/source_wcn__convert_me_to_wcn.py": "ff503bbe53ace42a15265d0520f7ff5204efe55356f948be0eb16ebb7ccc61ca",
+    "metadata/weight_head.json": "5b42fbadd5f7b39947f81be2495a5c8f160a2c85a56f684c09c2115e49a1c4b2"
+  }
+}

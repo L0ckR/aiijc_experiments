@@ -1,0 +1,12 @@
+Wrote outputs/reproduced_models.csv: 669 rows, positive rates={'abstract': 0.146, 'artifacts': 0.049, 'intersection': 0.015, 'lowpoly': 0.121, 'noisy': 0.284, 'open': 0.073, 'partial': 0.037, 'scale': 0.015, 'set': 0.117, 'simple': 0.232, 'quality': 0.185}
+Wrote outputs/reproduced_models_runA.csv: 669 rows, positive rates={'abstract': 0.151, 'artifacts': 0.054, 'intersection': 0.079, 'lowpoly': 0.099, 'noisy': 0.266, 'open': 0.097, 'partial': 0.042, 'scale': 0.007, 'set': 0.076, 'simple': 0.293, 'quality': 0.17}
+Wrote outputs/reproduced_models_runB.csv: 669 rows, positive rates={'abstract': 0.152, 'artifacts': 0.067, 'intersection': 0.036, 'lowpoly': 0.115, 'noisy': 0.294, 'open': 0.126, 'partial': 0.043, 'scale': 0.016, 'set': 0.117, 'simple': 0.251, 'quality': 0.179}
+Wrote outputs/submission_reproduced.csv: 669 rows
+VALID: 669 rows; rates={'abstract': 0.151, 'artifacts': 0.0673, 'intersection': 0.0149, 'lowpoly': 0.1151, 'noisy': 0.2975, 'open': 0.0747, 'partial': 0.0359, 'scale': 0.0179, 'set': 0.1076, 'simple': 0.2302, 'quality': 0.1868}
+Traceback (most recent call last):
+  File "/content/ai_challenge_solution/scripts/reproduce_final.py", line 39, in <module>
+    main()
+    ~~~~^^
+  File "/content/ai_challenge_solution/scripts/reproduce_final.py", line 34, in main
+    raise RuntimeError("Predictions differ from the packaged reference; investigate before submitting.")
+RuntimeError: Predictions differ from the packaged reference; investigate before submitting.

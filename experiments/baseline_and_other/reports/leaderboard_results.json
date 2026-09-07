@@ -1,0 +1,111 @@
+{
+  "source": "User-reported platform results; CSV identities verified locally by SHA-256",
+  "results": [
+    {
+      "name": "stat_full_catboost",
+      "submission": "models_stat_v1/full_train/submission.csv",
+      "submission_sha256": "33fd5d4e1bd73b37c56ff4e6fb5f1e31757544f4acfea176ca95c846b2272ebc",
+      "leaderboard_score": 12.030957417009947,
+      "local_cross_calibrated_score": 12.6836805068515,
+      "kind": "single full-refit CatBoost"
+    },
+    {
+      "name": "submissions_fine",
+      "submission": "archive/submissions_2026-09-05/submissions_fine.csv",
+      "submission_sha256": "fb150b1dc34a9dffb29f5fc03592a95e5d1678fc78040d8d6af8edaeb05dc084",
+      "leaderboard_score": 14.123550120628177,
+      "local_oof_score": 14.129229648855507,
+      "kind": "earlier image/geometry blend"
+    },
+    {
+      "name": "colab_final_submission",
+      "submission": "outputs/colab_final_submission.csv",
+      "submission_sha256": "c2927f42c3c22cd5ccbb8505be84cd2396cc31ea3461b08afde8a285ffd9b122",
+      "leaderboard_score": 14.447325115332152,
+      "local_oof_score": 14.535634963033335,
+      "kind": "four-source image/geometry ensemble; byte-identical to outputs/fp32_replay/submission.csv"
+    },
+    {
+      "name": "full_refit_single_latest",
+      "submission": "output/spreadsheet/full_refit/submission_single.csv",
+      "submission_sha256": "ce3cc4f94439b9bec2013356e86bdb7ff1d06109f28554a7f7887d789a604a53",
+      "leaderboard_score": 13.943729471551295,
+      "platform_reported_at": "2026-09-06T15:49:00+03:00",
+      "kind": "full-refit single backbone (siglip); export via export_full_refit_pair.py"
+    },
+    {
+      "name": "full_refit_blend_latest",
+      "submission": "output/spreadsheet/full_refit/submission_blend.csv",
+      "submission_sha256": "d0b2383581d988b07ce1dfc8152bdbde6b91b186e5823559c303d59c0bf044e0",
+      "leaderboard_score": 14.577609820295931,
+      "platform_reported_at": "2026-09-06T15:49:00+03:00",
+      "kind": "full-refit 0.5 blend (siglip + dino), calibrated on fold0"
+    },
+    {
+      "name": "full_refit_stat10_all",
+      "experiment_id": "20260907_fullrefit_stat_pair_r01",
+      "submission": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/submission_stat10.csv",
+      "submission_sha256": "5023ad661becb463f095ec0dd426f9b7f76b1907ea578e84cec83a293eeb6536",
+      "leaderboard_score": 14.517882132039732,
+      "platform_reported_at": "2026-09-07T01:05:00+03:00",
+      "timestamp_note": "User supplied 07.09.2026 01:05; interpreted in project timezone Europe/Moscow",
+      "source": "User-reported platform score; local CSV SHA256 verified",
+      "local_cross_calibrated_score": 14.409455959533723,
+      "delta_vs_previous_best_lb": -0.05972768825619923,
+      "kind": "full-refit ensemble; stat10 all outputs"
+    },
+    {
+      "name": "full_refit_stat10_defects_only",
+      "experiment_id": "20260907_stat10_defects_only_r01",
+      "submission": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv",
+      "submission_sha256": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+      "leaderboard_score": 14.583071180279628,
+      "platform_reported_at": "2026-09-07T01:05:00+03:00",
+      "timestamp_note": "User supplied 07.09.2026 01:05; interpreted in project timezone Europe/Moscow",
+      "source": "User-reported platform score; local CSV SHA256 verified",
+      "local_cross_calibrated_score": 14.389712622909837,
+      "delta_vs_previous_best_lb": 0.005461359983696568,
+      "kind": "full-refit ensemble; stat10 defects with unchanged baseline quality"
+    },
+    {
+      "name": "strong_full_oof_same_label_logistic_refit",
+      "experiment_id": "20260907_strong_stack_logistic_refit_r01",
+      "submission": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/submission.csv",
+      "submission_sha256": "ff8f52b273d713dd9a1e9b01396ee8f6e2f0445f5b1ae0ac3809787603f097c3",
+      "leaderboard_score": 14.267863462242612,
+      "platform_reported_at": "2026-09-07T03:27:00+03:00",
+      "source": "User-reported platform score; associated with candidate supplied immediately before report; local CSV SHA256 verified",
+      "delta_vs_previous_best_lb": -0.31520771803701564,
+      "kind": "Full8964 OOF learned same-label logistic stacking; separate full-metaOOF calibration"
+    },
+    {
+      "name": "old_siglip_new_dino_fixed_blend",
+      "experiment_id": "20260907_old_siglip_new_dino_ablation_r01",
+      "submission": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/candidate_old_siglip_new_dino.csv",
+      "submission_sha256": "921051b40fd500475b1189f3550b4f61f0e6bd0292102a6df7b2ac87b1082565",
+      "leaderboard_score": 14.581879364343585,
+      "platform_reported_at": "2026-09-07T03:37:00+03:00",
+      "source": "User-reported result for named candidate; local CSV SHA256 verified",
+      "delta_vs_previous_best_lb": -0.0011918159360426728,
+      "kind": "Old SigLIP/stat/fixed bestblend calibration; only DINO replaced by mean newfold1/2 test predictions"
+    },
+    {
+      "name": "old_siglip_new_dino_fixed_stack",
+      "experiment_id": "20260907_old_siglip_new_dino_stack_r01",
+      "submission": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/submission.csv",
+      "submission_sha256": "d9da5fe65b4560b38f6f18194ec6509c3eb7ca1d6bb08be48f73007fad7d1e06",
+      "leaderboard_score": 14.209515669285453,
+      "platform_reported_at": "2026-09-07T03:39:00+03:00",
+      "source": "User-reported score with explicit candidate path; local hash verified",
+      "delta_vs_previous_best_lb": -0.3735555109941746,
+      "delta_vs_old_dino_stack_lb": -0.05834779295715897,
+      "kind": "Old SigLIP and fixed trained logistic stack/calibration; DINO replaced by meanfold1/2 test predictions"
+    }
+  ],
+  "best_recorded": {
+    "name": "full_refit_stat10_defects_only",
+    "leaderboard_score": 14.583071180279628,
+    "submission": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv"
+  },
+  "updated_at": "2026-09-07T00:41:31.191964+00:00"
+}

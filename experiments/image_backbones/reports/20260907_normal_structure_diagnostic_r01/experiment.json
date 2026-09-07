@@ -1,0 +1,44 @@
+{
+  "id": "20260907_normal_structure_diagnostic_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "Directional and spatially coherent multiscale normal residuals expose morphology not represented by existing horizontal mean gradient and local mean roughness statistics.",
+  "baseline_id": "descriptive_existing_render_gradient_and_local_roughness_controls",
+  "created_at": "2026-09-06T23:45:00Z",
+  "updated_at": "2026-09-06T23:45:00Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Diagnostic signal observed, with no model promotion claim. A future test must freeze this schema and evaluate it with split-isolated fitting and calibration.",
+  "protocol": {
+    "dataset": "100 deterministic train objects: 25 each quality/lowpoly/noisy/other",
+    "targeted_cases": "good/lowpoly name-trophy pair and noisy snowman/non-noisy badge pair",
+    "images": "original six-view PNG composites, exact 3x2 crops",
+    "features": "66 prespecified foreground-only directional, multiscale and spatial-coherence summaries",
+    "controls": "render gradient mean scales1/2/4 and local PCA roughness mean k8/24/64",
+    "analysis": "all-feature group SMD plus residual SMD after label-free linear removal of six controls",
+    "labels": "used only for fixed stratified sampling and descriptive group summaries",
+    "training": false,
+    "feature_selection": false,
+    "metric": null
+  },
+  "provenance": {
+    "script": "scripts/normal_structure_diagnostic.py",
+    "config": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/config.json",
+    "command": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/command.txt",
+    "cpu_threads": 2,
+    "gpu": false,
+    "implementation_note": "train.log preserves one serialization-only failed pass before the authoritative deterministic rerun"
+  },
+  "artifacts": {
+    "results": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/results.json",
+    "features": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/features.csv",
+    "schema": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/schema.json",
+    "readme": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/README.md",
+    "log": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/train.log",
+    "manifest": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/manifest.json"
+  },
+  "observations": {
+    "strongest_prespecified_family_observation": "Noisy-vs-other scale4 high-residual density residual SMD 1.184 and lag1 coherence residual SMD 1.044, versus maximum absolute existing-control SMD 0.315.",
+    "limitation": "Small balanced and partly targeted descriptive sample, 66 correlated new features, no multiplicity correction, held score, classifier, or F1 claim."
+  }
+}

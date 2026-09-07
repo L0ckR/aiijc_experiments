@@ -1,0 +1,55 @@
+{
+  "candidate": "PointMamba ScanObjectNN PB_T50_RS converted checkpoint",
+  "decision": "GO_CPU_FEASIBILITY_ONLY",
+  "pretrained_gpu": "NO_GO",
+  "full_cache": "NO_GO",
+  "source_revision": "80858e096e33ff7470640fe1f2132e5c1e667074",
+  "conversion_revision": "fa60453593f79a968c9b766a924ad965d38a89a3",
+  "weight_revision": "01261f49e7e59dcf0a5af5d84d8de17f2e303ed1",
+  "weight_repo": "torch-pointcloud/point-mamba-base.scanobjectnn-augmentedrot-scale75.dingkang-liang",
+  "weight": {
+    "rfilename": "model.safetensors",
+    "blobId": "fec80b983f0a937c4cf984be0ee7f597757e9cf2",
+    "size": 49192660,
+    "lfs": {
+      "sha256": "d46e03b4e9c74020fe749457323ece274bf6fc0017adb5f600889097b8c51773",
+      "size": 49192660,
+      "pointerSize": 133
+    }
+  },
+  "code_license": "Apache-2.0",
+  "weight_card_license": "Apache-2.0",
+  "provenance": "Third-party conversion; original-to-converted numerical equivalence unverified",
+  "independence": "Separate SSM weights/backbone; shared PointMAE/BERT patch code and Pointcept Hilbert utility, not strict source ancestry independence",
+  "float_tensor_elements": 12293647,
+  "fp32_adam_parameter_lower_bound_gib": 0.18318961560726166,
+  "t4_peak_measured": false,
+  "blockers": [
+    "native CUDA extension/build validation absent",
+    "source checkpoint equivalence not established",
+    "raw scale and near-origin deletion domain impact",
+    "no AIC pretrained experiment or >19 evidence"
+  ],
+  "checkpoint_body_loaded": false,
+  "weight_prefix_bytes": 65536,
+  "metadata_sha256": {
+    "metadata/conversion_LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "metadata/conversion_commit.json": "6396d480c0291526c67ef43e4694e5947a526600c87665a9e9ee362349a6dd4c",
+    "metadata/conversion_tree.json": "0e0faa92d5ed6f8478515b6bc33b945b4256ab7f4a9d692913308d26ba0a683d",
+    "metadata/converted_hilbert.py": "55f3993f83ac5f8add4826597d848db94843f46593574b5b8df21ceb3fa737e8",
+    "metadata/converted_model.py": "79fcd17b6bdb6503ea4080c45e3e0c6e6f9ffa3c0c84bc209fe9cc7a29b770e4",
+    "metadata/dependencies.json": "f9ac4d883bdb0d095b52b69dfe494be496bb1b15ecee066b94c4b360835e84d9",
+    "metadata/hf_README.md": "0dabe69c5778ff965e3780ad5b1e9c38883bf31cd7539414c1d34c14d2e1ebf5",
+    "metadata/hf_api.json": "2d5ce13519d5fca04741f313abd94d29d60c5c3d6394e8cf3afadb2106ea2a18",
+    "metadata/mamba_README.md": "1e17df8e2177e3fd6d64fdd1ca4119c866b707330e14b1ca1c510ae1e0d29af2",
+    "metadata/safetensors_header.json": "fac025b7c060533589a9a3c42159421818e8b2358bf95aaab707253c0cc58b9c",
+    "metadata/source_LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "metadata/source_README.md": "2b1d8c3d76eabb4bd469bd481ffd8e01d0fba6cba355073c172c4a7f12534168",
+    "metadata/source_commit.json": "de56822bde78e448dc65a78713c2b0aa66de63eeb85127cf826974623366526e",
+    "metadata/source_tree.json": "2717f729cdb09cd088934b7f9eea76b88caed2c11e05883be800c072c055889e",
+    "metadata/up_config.yaml": "48a47d34ae1fcda164a8660cc66b15bc4bfa4cf2cf64e7c27438772049cb47a0",
+    "metadata/up_model.py": "f2a6af92942427c71178596da8d01324c80a1865abca0faebc7ca0c03286ad04",
+    "metadata/up_usage.md": "6eb3acd09a5af07b0b31d7f8da5908f04cb7017f10b682c65377937302e28e50",
+    "metadata/weight_probe.json": "1bb1101d0c0466b5edd413cdfb89ff06c9ec2062683db48b5994ce976d3692a3"
+  }
+}

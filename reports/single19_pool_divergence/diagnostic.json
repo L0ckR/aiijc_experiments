@@ -1,0 +1,1320 @@
+{
+  "0": {
+    "rows": 3003,
+    "control_caveat": "historical best-of3 vs candidate epoch1; exact epoch1 replay pending",
+    "files": {
+      "models_siglip2_metric_finetune_v1/oof_image_fold_0.csv": "b72ebcc3c579bcb2c631bbcdc042b31ea3d5fb0881973c852cd0ae781bd91ac3",
+      "reports/single19_pool_fold0_preliminary_independent/oof_image_fold_0.csv": "330475ff6c6c43c960abfe5bb0105447c6da480c9f4d34d55c940d3773738f63"
+    },
+    "prevalence": {
+      "validation": [
+        0.13253413253413254,
+        0.04828504828504829,
+        0.011655011655011656,
+        0.12287712287712288,
+        0.2827172827172827,
+        0.06027306027306027,
+        0.04195804195804196,
+        0.011988011988011988,
+        0.1038961038961039,
+        0.2141192141192141,
+        0.1521811521811522
+      ],
+      "training": [
+        0.13353464183861768,
+        0.0486495554437175,
+        0.012078510317060896,
+        0.12380473074987418,
+        0.2851870491528267,
+        0.06089582284851535,
+        0.04193927193423922,
+        0.01191075322932394,
+        0.1046804227478611,
+        0.21573561482972656,
+        0.15349773527931554
+      ]
+    },
+    "models": [
+      {
+        "model": "baseline",
+        "metrics": {
+          "quality_f1": 0.7251585623678647,
+          "artefacts_f1": 0.7036484060555002,
+          "score": 14.288069684233648
+        },
+        "per_label": [
+          {
+            "label": "OUTPUT:abstract",
+            "ap": 0.8014066911876273,
+            "f1": 0.7630057803468208,
+            "mean_probability": 0.17881281643260527,
+            "logit_mean": -3.710766694063639,
+            "positive_logit_mean": 2.5817986093941667,
+            "negative_logit_mean": -4.672164387259879,
+            "predicted_positive_rate": 0.15551115551115552,
+            "fp": 137,
+            "fn": 68
+          },
+          {
+            "label": "OUTPUT:artifacts",
+            "ap": 0.31853581773265627,
+            "f1": 0.38461538461538464,
+            "mean_probability": 0.08217708762673326,
+            "logit_mean": -4.286150794078867,
+            "positive_logit_mean": -1.0094923174919537,
+            "negative_logit_mean": -4.452391339601996,
+            "predicted_positive_rate": 0.06426906426906427,
+            "fp": 128,
+            "fn": 80
+          },
+          {
+            "label": "OUTPUT:intersection",
+            "ap": 0.07619461328635678,
+            "f1": 0.10218978102189781,
+            "mean_probability": 0.01951179065148152,
+            "logit_mean": -5.929041791296969,
+            "positive_logit_mean": -2.794214216476703,
+            "negative_logit_mean": -5.966009097603811,
+            "predicted_positive_rate": 0.03396603396603397,
+            "fp": 95,
+            "fn": 28
+          },
+          {
+            "label": "OUTPUT:lowpoly",
+            "ap": 0.7394846268803833,
+            "f1": 0.6624843161856964,
+            "mean_probability": 0.17772260203614385,
+            "logit_mean": -3.1074759796573526,
+            "positive_logit_mean": 1.8587584313163479,
+            "negative_logit_mean": -3.80320130146802,
+            "predicted_positive_rate": 0.14252414252414253,
+            "fp": 164,
+            "fn": 105
+          },
+          {
+            "label": "OUTPUT:noisy",
+            "ap": 0.9273533923154222,
+            "f1": 0.8539192399049881,
+            "mean_probability": 0.27989932905357545,
+            "logit_mean": -2.7006577643422736,
+            "positive_logit_mean": 2.8210910486542837,
+            "negative_logit_mean": -4.877057366122254,
+            "predicted_positive_rate": 0.2780552780552781,
+            "fp": 116,
+            "fn": 130
+          },
+          {
+            "label": "OUTPUT:open",
+            "ap": 0.2813683140756985,
+            "f1": 0.35858585858585856,
+            "mean_probability": 0.1069383927942391,
+            "logit_mean": -3.1413215875696068,
+            "positive_logit_mean": -1.0513123028309097,
+            "negative_logit_mean": -3.2753725020053635,
+            "predicted_positive_rate": 0.0715950715950716,
+            "fp": 144,
+            "fn": 110
+          },
+          {
+            "label": "OUTPUT:partial",
+            "ap": 0.6574698298606857,
+            "f1": 0.5630252100840336,
+            "mean_probability": 0.07432039092277655,
+            "logit_mean": -5.004646962960095,
+            "positive_logit_mean": 1.0593536713716316,
+            "negative_logit_mean": -5.270223633076812,
+            "predicted_positive_rate": 0.037296037296037296,
+            "fp": 45,
+            "fn": 59
+          },
+          {
+            "label": "OUTPUT:scale",
+            "ap": 0.34389209458942127,
+            "f1": 0.3877551020408163,
+            "mean_probability": 0.03440636284841892,
+            "logit_mean": -5.392114752613545,
+            "positive_logit_mean": -0.5603512442564419,
+            "negative_logit_mean": -5.450740801248819,
+            "predicted_positive_rate": 0.020646020646020648,
+            "fp": 43,
+            "fn": 17
+          },
+          {
+            "label": "OUTPUT:set",
+            "ap": 0.7499884938746558,
+            "f1": 0.6770670826833073,
+            "mean_probability": 0.18881678463731133,
+            "logit_mean": -2.8650553003216173,
+            "positive_logit_mean": 2.565826895215523,
+            "negative_logit_mean": -3.4947228012534595,
+            "predicted_positive_rate": 0.10955710955710955,
+            "fp": 112,
+            "fn": 95
+          },
+          {
+            "label": "OUTPUT:simple",
+            "ap": 0.8287250896220585,
+            "f1": 0.7520723436322532,
+            "mean_probability": 0.24821740546211618,
+            "logit_mean": -2.800518815518878,
+            "positive_logit_mean": 1.895522018663927,
+            "negative_logit_mean": -4.079990958052583,
+            "predicted_positive_rate": 0.22777222777222778,
+            "fp": 185,
+            "fn": 144
+          },
+          {
+            "label": "OUTPUT:quality",
+            "ap": 0.7927298223054972,
+            "f1": 0.7251585623678647,
+            "mean_probability": 0.15914861354869617,
+            "logit_mean": -5.38178440054435,
+            "positive_logit_mean": 1.9584230626794799,
+            "negative_logit_mean": -6.699331458947058,
+            "predicted_positive_rate": 0.16283716283716285,
+            "fp": 146,
+            "fn": 114
+          }
+        ],
+        "calibration": [
+          {
+            "alpha": 0.25,
+            "rule": "product",
+            "thresholds": [
+              0.5502288341522217,
+              0.410671204328537,
+              0.15980325639247894,
+              0.5550841093063354,
+              0.540355384349823,
+              0.37859535217285156,
+              0.6048427224159241,
+              0.3813186585903168,
+              0.7941043376922607,
+              0.5219166278839111,
+              0.24193598330020905
+            ],
+            "fit_rows": 1995,
+            "eval_rows": 1008
+          },
+          {
+            "alpha": 0.9,
+            "rule": "product",
+            "thresholds": [
+              0.5712953209877014,
+              0.41132205724716187,
+              0.08186499029397964,
+              0.5509632229804993,
+              0.5148026347160339,
+              0.3784920871257782,
+              0.8585555553436279,
+              0.41958823800086975,
+              0.7204338908195496,
+              0.5411115288734436,
+              0.39054954051971436
+            ],
+            "fit_rows": 1995,
+            "eval_rows": 1008
+          },
+          {
+            "alpha": 1.0,
+            "rule": "product",
+            "thresholds": [
+              0.6307730078697205,
+              0.4102012515068054,
+              0.16966824233531952,
+              0.616775393486023,
+              0.3792405426502228,
+              0.43934258818626404,
+              0.6674132347106934,
+              0.3811768889427185,
+              0.7596778869628906,
+              0.5125250220298767,
+              0.4244614541530609
+            ],
+            "fit_rows": 2016,
+            "eval_rows": 987
+          }
+        ]
+      },
+      {
+        "model": "pool",
+        "metrics": {
+          "quality_f1": 0.7048458149779736,
+          "artefacts_f1": 0.6947415811925141,
+          "score": 13.995873961704877
+        },
+        "per_label": [
+          {
+            "label": "OUTPUT:abstract",
+            "ap": 0.801794673065698,
+            "f1": 0.7711670480549199,
+            "mean_probability": 0.19512288937001532,
+            "logit_mean": -3.3463866840104526,
+            "positive_logit_mean": 2.718323031345471,
+            "negative_logit_mean": -4.272971891961185,
+            "predicted_positive_rate": 0.1585081585081585,
+            "fp": 139,
+            "fn": 61
+          },
+          {
+            "label": "OUTPUT:artifacts",
+            "ap": 0.283919021084465,
+            "f1": 0.34146341463414637,
+            "mean_probability": 0.1218013303886913,
+            "logit_mean": -3.2126005809084024,
+            "positive_logit_mean": -0.6158552657961629,
+            "negative_logit_mean": -3.3443458820600025,
+            "predicted_positive_rate": 0.060939060939060936,
+            "fp": 127,
+            "fn": 89
+          },
+          {
+            "label": "OUTPUT:intersection",
+            "ap": 0.06855699495677199,
+            "f1": 0.13333333333333333,
+            "mean_probability": 0.051804392246609064,
+            "logit_mean": -4.824311102310065,
+            "positive_logit_mean": -1.554195458622462,
+            "negative_logit_mean": -4.862873786787513,
+            "predicted_positive_rate": 0.07326007326007326,
+            "fp": 203,
+            "fn": 18
+          },
+          {
+            "label": "OUTPUT:lowpoly",
+            "ap": 0.7294066208067659,
+            "f1": 0.6541822721598003,
+            "mean_probability": 0.11559331505371628,
+            "logit_mean": -3.910084958881921,
+            "positive_logit_mean": 0.33657460856471266,
+            "negative_logit_mean": -4.5050042376927815,
+            "predicted_positive_rate": 0.14385614385614387,
+            "fp": 170,
+            "fn": 107
+          },
+          {
+            "label": "OUTPUT:noisy",
+            "ap": 0.9272411141771572,
+            "f1": 0.847457627118644,
+            "mean_probability": 0.3563065621796703,
+            "logit_mean": -1.2275142507495411,
+            "positive_logit_mean": 3.598389880736483,
+            "negative_logit_mean": -3.1296463805692416,
+            "predicted_positive_rate": 0.28704628704628704,
+            "fp": 137,
+            "fn": 124
+          },
+          {
+            "label": "OUTPUT:open",
+            "ap": 0.28565529844857557,
+            "f1": 0.3006535947712418,
+            "mean_probability": 0.16124749425607723,
+            "logit_mean": -2.344663840576619,
+            "positive_logit_mean": -0.49528561365823975,
+            "negative_logit_mean": -2.4632809415944172,
+            "predicted_positive_rate": 0.09257409257409258,
+            "fp": 209,
+            "fn": 112
+          },
+          {
+            "label": "OUTPUT:partial",
+            "ap": 0.6539212002078963,
+            "f1": 0.56,
+            "mean_probability": 0.07393085908898302,
+            "logit_mean": -4.769229195181036,
+            "positive_logit_mean": 1.0481967503828953,
+            "negative_logit_mean": -5.024006973818872,
+            "predicted_positive_rate": 0.03296703296703297,
+            "fp": 36,
+            "fn": 63
+          },
+          {
+            "label": "OUTPUT:scale",
+            "ap": 0.3439896510385141,
+            "f1": 0.30927835051546393,
+            "mean_probability": 0.04471922648971695,
+            "logit_mean": -4.829151988385359,
+            "positive_logit_mean": -0.34380105758049423,
+            "negative_logit_mean": -4.883574851044265,
+            "predicted_positive_rate": 0.020313020313020312,
+            "fp": 46,
+            "fn": 21
+          },
+          {
+            "label": "OUTPUT:set",
+            "ap": 0.7467537527606786,
+            "f1": 0.6809160305343511,
+            "mean_probability": 0.12646443795682716,
+            "logit_mean": -3.802069923097677,
+            "positive_logit_mean": 1.4516164564469454,
+            "negative_logit_mean": -4.411192981595604,
+            "predicted_positive_rate": 0.11421911421911422,
+            "fp": 120,
+            "fn": 89
+          },
+          {
+            "label": "OUTPUT:simple",
+            "ap": 0.8262581595110379,
+            "f1": 0.744920993227991,
+            "mean_probability": 0.2886888632626673,
+            "logit_mean": -2.0978562095044717,
+            "positive_logit_mean": 1.972170024684221,
+            "negative_logit_mean": -3.2067658995821535,
+            "predicted_positive_rate": 0.22843822843822845,
+            "fp": 191,
+            "fn": 148
+          },
+          {
+            "label": "OUTPUT:quality",
+            "ap": 0.7912751667968906,
+            "f1": 0.7048458149779736,
+            "mean_probability": 0.16891768221016734,
+            "logit_mean": -4.692012447649547,
+            "positive_logit_mean": 1.6364370126107988,
+            "negative_logit_mean": -5.827951726258729,
+            "predicted_positive_rate": 0.15018315018315018,
+            "fp": 131,
+            "fn": 137
+          }
+        ],
+        "calibration": [
+          {
+            "alpha": 1.0,
+            "rule": "product",
+            "thresholds": [
+              0.5946983098983765,
+              0.5511031746864319,
+              0.2466905266046524,
+              0.23021484911441803,
+              0.8058049082756042,
+              0.5271275043487549,
+              0.702227771282196,
+              0.5425703525543213,
+              0.4294746220111847,
+              0.62098228931427,
+              0.47408491373062134
+            ],
+            "fit_rows": 1995,
+            "eval_rows": 1008
+          },
+          {
+            "alpha": 0.5,
+            "rule": "product",
+            "thresholds": [
+              0.7562073469161987,
+              0.4906299114227295,
+              0.18571823835372925,
+              0.21329739689826965,
+              0.7615599632263184,
+              0.35253453254699707,
+              0.9086170792579651,
+              0.508345901966095,
+              0.3960959017276764,
+              0.6157514452934265,
+              0.4287358820438385
+            ],
+            "fit_rows": 1995,
+            "eval_rows": 1008
+          },
+          {
+            "alpha": 0.75,
+            "rule": "max",
+            "thresholds": [
+              0.5945039987564087,
+              0.5141535401344299,
+              0.2466905266046524,
+              0.24679811298847198,
+              0.6917637586593628,
+              0.5527781248092651,
+              0.695504903793335,
+              0.41697072982788086,
+              0.4967775046825409,
+              0.5866195559501648,
+              0.42563527822494507
+            ],
+            "fit_rows": 2016,
+            "eval_rows": 987
+          }
+        ]
+      }
+    ],
+    "delta": [
+      {
+        "label": "OUTPUT:abstract",
+        "ap": 0.00038798187807065343,
+        "f1": 0.008161267708099107,
+        "logit_mean": 0.36438001005318643,
+        "positive_logit_mean": 0.1365244219513042,
+        "negative_logit_mean": 0.39919249529869383,
+        "mean_probability": 0.016310072937410047,
+        "predicted_positive_rate": 0.002997002997002979,
+        "fp": 2,
+        "fn": -7,
+        "probability_rank_correlation": 0.9585715313472485,
+        "mean_abs_logit_change": 0.7157815740395043,
+        "threshold_deltas": [
+          0.044469475746154785,
+          0.18491202592849731,
+          -0.03626900911331177
+        ]
+      },
+      {
+        "label": "OUTPUT:artifacts",
+        "ap": -0.034616796648191284,
+        "f1": -0.04315196998123827,
+        "logit_mean": 1.0735502131704644,
+        "positive_logit_mean": 0.3936370516957908,
+        "negative_logit_mean": 1.1080454575419934,
+        "mean_probability": 0.03962424276195804,
+        "predicted_positive_rate": -0.003330003330003335,
+        "fp": -1,
+        "fn": 9,
+        "probability_rank_correlation": 0.937453317238742,
+        "mean_abs_logit_change": 1.1889773775004229,
+        "threshold_deltas": [
+          0.1404319703578949,
+          0.07930785417556763,
+          0.10395228862762451
+        ]
+      },
+      {
+        "label": "OUTPUT:intersection",
+        "ap": -0.007637618329584789,
+        "f1": 0.03114355231143552,
+        "logit_mean": 1.104730688986904,
+        "positive_logit_mean": 1.240018757854241,
+        "negative_logit_mean": 1.103135310816298,
+        "mean_probability": 0.03229260159512755,
+        "predicted_positive_rate": 0.039294039294039296,
+        "fp": 108,
+        "fn": -10,
+        "probability_rank_correlation": 0.9092797172319834,
+        "mean_abs_logit_change": 1.2551931580905669,
+        "threshold_deltas": [
+          0.08688727021217346,
+          0.1038532480597496,
+          0.07702228426933289
+        ]
+      },
+      {
+        "label": "OUTPUT:lowpoly",
+        "ap": -0.010078006073617418,
+        "f1": -0.008302044025896071,
+        "logit_mean": -0.8026089792245683,
+        "positive_logit_mean": -1.5221838227516353,
+        "negative_logit_mean": -0.7018029362247615,
+        "mean_probability": -0.06212928698242756,
+        "predicted_positive_rate": 0.0013320013320013424,
+        "fp": 6,
+        "fn": 2,
+        "probability_rank_correlation": 0.9551370912589486,
+        "mean_abs_logit_change": 0.9061320752824977,
+        "threshold_deltas": [
+          -0.3248692601919174,
+          -0.3376658260822296,
+          -0.36997728049755096
+        ]
+      },
+      {
+        "label": "OUTPUT:noisy",
+        "ap": -0.00011227813826508726,
+        "f1": -0.006461612786344051,
+        "logit_mean": 1.4731435135927324,
+        "positive_logit_mean": 0.7772988320821992,
+        "negative_logit_mean": 1.7474109855530124,
+        "mean_probability": 0.07640723312609488,
+        "predicted_positive_rate": 0.008991008991008964,
+        "fp": 21,
+        "fn": -6,
+        "probability_rank_correlation": 0.9847540916694736,
+        "mean_abs_logit_change": 1.4822618108593237,
+        "threshold_deltas": [
+          0.26544952392578125,
+          0.24675732851028442,
+          0.31252321600914
+        ]
+      },
+      {
+        "label": "OUTPUT:open",
+        "ap": 0.004286984372877056,
+        "f1": -0.05793226381461675,
+        "logit_mean": 0.7966577469929876,
+        "positive_logit_mean": 0.55602668917267,
+        "negative_logit_mean": 0.8120915604109462,
+        "mean_probability": 0.054309101461838136,
+        "predicted_positive_rate": 0.020979020979020976,
+        "fp": 65,
+        "fn": 2,
+        "probability_rank_correlation": 0.9260551198638033,
+        "mean_abs_logit_change": 0.8627510324978597,
+        "threshold_deltas": [
+          0.14853215217590332,
+          -0.025957554578781128,
+          0.1134355366230011
+        ]
+      },
+      {
+        "label": "OUTPUT:partial",
+        "ap": -0.003548629652789348,
+        "f1": -0.0030252100840335583,
+        "logit_mean": 0.23541776777905898,
+        "positive_logit_mean": -0.01115692098873633,
+        "negative_logit_mean": 0.24621665925794023,
+        "mean_probability": -0.00038953183379353273,
+        "predicted_positive_rate": -0.004329004329004328,
+        "fp": -9,
+        "fn": 4,
+        "probability_rank_correlation": 0.9340872307663095,
+        "mean_abs_logit_change": 0.7463536786479253,
+        "threshold_deltas": [
+          0.09738504886627197,
+          0.05006152391433716,
+          0.0280916690826416
+        ]
+      },
+      {
+        "label": "OUTPUT:scale",
+        "ap": 9.755644909281713e-05,
+        "f1": -0.07847675152535238,
+        "logit_mean": 0.5629627642281863,
+        "positive_logit_mean": 0.21655018667594766,
+        "negative_logit_mean": 0.5671659502045543,
+        "mean_probability": 0.010312863641298027,
+        "predicted_positive_rate": -0.0003330003330003356,
+        "fp": 3,
+        "fn": 4,
+        "probability_rank_correlation": 0.9162064364926559,
+        "mean_abs_logit_change": 0.8003769009558981,
+        "threshold_deltas": [
+          0.16125169396400452,
+          0.08875766396522522,
+          0.035793840885162354
+        ]
+      },
+      {
+        "label": "OUTPUT:set",
+        "ap": -0.0032347411139772575,
+        "f1": 0.003848947851043838,
+        "logit_mean": -0.9370146227760596,
+        "positive_logit_mean": -1.1142104387685776,
+        "negative_logit_mean": -0.9164701803421442,
+        "mean_probability": -0.06235234668048417,
+        "predicted_positive_rate": 0.004662004662004671,
+        "fp": 8,
+        "fn": -6,
+        "probability_rank_correlation": 0.9316592304649088,
+        "mean_abs_logit_change": 1.0335209104185827,
+        "threshold_deltas": [
+          -0.36462971568107605,
+          -0.32433798909187317,
+          -0.26290038228034973
+        ]
+      },
+      {
+        "label": "OUTPUT:simple",
+        "ap": -0.0024669301110206154,
+        "f1": -0.00715135040426218,
+        "logit_mean": 0.7026626060144063,
+        "positive_logit_mean": 0.07664800602029409,
+        "negative_logit_mean": 0.8732250584704291,
+        "mean_probability": 0.040471457800551114,
+        "predicted_positive_rate": 0.0006660006660006712,
+        "fp": 6,
+        "fn": 4,
+        "probability_rank_correlation": 0.9751672349452256,
+        "mean_abs_logit_change": 0.9130254006239624,
+        "threshold_deltas": [
+          0.09906566143035889,
+          0.07463991641998291,
+          0.07409453392028809
+        ]
+      },
+      {
+        "label": "OUTPUT:quality",
+        "ap": -0.0014546555086065727,
+        "f1": -0.020312747389891084,
+        "logit_mean": 0.6897719528948034,
+        "positive_logit_mean": -0.3219860500686811,
+        "negative_logit_mean": 0.8713797326883288,
+        "mean_probability": 0.009769068661471175,
+        "predicted_positive_rate": -0.01265401265401267,
+        "fp": -15,
+        "fn": 23,
+        "probability_rank_correlation": 0.9548326070309503,
+        "mean_abs_logit_change": 1.2205375447467233,
+        "threshold_deltas": [
+          0.2321489304304123,
+          0.038186341524124146,
+          0.0011738240718841553
+        ]
+      }
+    ],
+    "score_delta": -0.2921957225287706
+  },
+  "1": {
+    "rows": 2965,
+    "control_caveat": "matched epoch1/horizon3",
+    "files": {
+      "reports/single19_metric_fold1_epoch1/oof_image_fold_1.csv": "69ada7b0e94d33a2163810eb016d48779437c1ac4bfead828dc9fc3e3fea51ac",
+      "reports/single19_pool_fold1_independent/oof_image_fold_1.csv": "e975348b8ee2c84da77c4eae637768d911cf7397cb552b41b294b62baa6a11b4"
+    },
+    "prevalence": {
+      "validation": [
+        0.1342327150084317,
+        0.048903878583473864,
+        0.012141652613827993,
+        0.12445193929173694,
+        0.2866779089376054,
+        0.06138279932546374,
+        0.04215851602023609,
+        0.012141652613827993,
+        0.10522765598650928,
+        0.21686340640809443,
+        0.15446880269814503
+      ],
+      "training": [
+        0.13268878146357727,
+        0.048341390231705285,
+        0.011835305884314052,
+        0.12302050341723621,
+        0.28321386897816303,
+        0.060343390565094183,
+        0.041840306717786296,
+        0.011835305884314052,
+        0.10401733622270379,
+        0.2143690615102517,
+        0.15235872645440907
+      ]
+    },
+    "models": [
+      {
+        "model": "baseline",
+        "metrics": {
+          "quality_f1": 0.7326086956521739,
+          "artefacts_f1": 0.6906781775015242,
+          "score": 14.23286873153698
+        },
+        "per_label": [
+          {
+            "label": "OUTPUT:abstract",
+            "ap": 0.8019281248737135,
+            "f1": 0.7505773672055427,
+            "mean_probability": 0.15645955087545194,
+            "logit_mean": -3.9281761471190904,
+            "positive_logit_mean": 1.7303728823918207,
+            "negative_logit_mean": -4.805504746162855,
+            "predicted_positive_rate": 0.1578414839797639,
+            "fp": 143,
+            "fn": 73
+          },
+          {
+            "label": "OUTPUT:artifacts",
+            "ap": 0.3305869817212244,
+            "f1": 0.32,
+            "mean_probability": 0.12049934324442496,
+            "logit_mean": -3.2974329289567477,
+            "positive_logit_mean": -0.352357431285931,
+            "negative_logit_mean": -3.4488641158937225,
+            "predicted_positive_rate": 0.03541315345699832,
+            "fp": 65,
+            "fn": 105
+          },
+          {
+            "label": "OUTPUT:intersection",
+            "ap": 0.06105568849803208,
+            "f1": 0.1037037037037037,
+            "mean_probability": 0.03318623958101484,
+            "logit_mean": -5.5425602933480445,
+            "positive_logit_mean": -2.452234058227775,
+            "negative_logit_mean": -5.580543135432145,
+            "predicted_positive_rate": 0.03338954468802698,
+            "fp": 92,
+            "fn": 29
+          },
+          {
+            "label": "OUTPUT:lowpoly",
+            "ap": 0.7223249027673627,
+            "f1": 0.6314363143631436,
+            "mean_probability": 0.17105802708482967,
+            "logit_mean": -3.201053244700096,
+            "positive_logit_mean": 1.3979513218386266,
+            "negative_logit_mean": -3.8547638321626496,
+            "predicted_positive_rate": 0.12445193929173694,
+            "fp": 136,
+            "fn": 136
+          },
+          {
+            "label": "OUTPUT:noisy",
+            "ap": 0.9317882268603798,
+            "f1": 0.855031267765776,
+            "mean_probability": 0.32569592120037105,
+            "logit_mean": -1.644537035347389,
+            "positive_logit_mean": 3.745200050172315,
+            "negative_logit_mean": -3.8106252257453788,
+            "predicted_positive_rate": 0.30657672849915685,
+            "fp": 157,
+            "fn": 98
+          },
+          {
+            "label": "OUTPUT:open",
+            "ap": 0.3110540559380756,
+            "f1": 0.34649122807017546,
+            "mean_probability": 0.15036036658195953,
+            "logit_mean": -2.4726267748604314,
+            "positive_logit_mean": -0.5307832759092778,
+            "negative_logit_mean": -2.5996176181263713,
+            "predicted_positive_rate": 0.0924114671163575,
+            "fp": 195,
+            "fn": 103
+          },
+          {
+            "label": "OUTPUT:partial",
+            "ap": 0.6440706414960087,
+            "f1": 0.6041666666666666,
+            "mean_probability": 0.06745909713567251,
+            "logit_mean": -4.93737031060544,
+            "positive_logit_mean": 0.794262971927138,
+            "negative_logit_mean": -5.189642902266204,
+            "predicted_positive_rate": 0.05497470489038786,
+            "fp": 76,
+            "fn": 38
+          },
+          {
+            "label": "OUTPUT:scale",
+            "ap": 0.2216030573255066,
+            "f1": 0.27450980392156865,
+            "mean_probability": 0.03163508804148803,
+            "logit_mean": -5.876573897632599,
+            "positive_logit_mean": -1.0127297524618848,
+            "negative_logit_mean": -5.936354843083655,
+            "predicted_positive_rate": 0.022259696458684655,
+            "fp": 52,
+            "fn": 22
+          },
+          {
+            "label": "OUTPUT:set",
+            "ap": 0.7253553795301534,
+            "f1": 0.6507936507936508,
+            "mean_probability": 0.1416686803561288,
+            "logit_mean": -3.9032914408118806,
+            "positive_logit_mean": 1.379523314629213,
+            "negative_logit_mean": -4.524564793129115,
+            "predicted_positive_rate": 0.10725126475548061,
+            "fp": 113,
+            "fn": 107
+          },
+          {
+            "label": "OUTPUT:simple",
+            "ap": 0.8103458073105189,
+            "f1": 0.7436823104693141,
+            "mean_probability": 0.22581602766346037,
+            "logit_mean": -2.894749744658968,
+            "positive_logit_mean": 1.25210544601141,
+            "negative_logit_mean": -4.043082168259767,
+            "predicted_positive_rate": 0.2502529510961214,
+            "fp": 227,
+            "fn": 128
+          },
+          {
+            "label": "OUTPUT:quality",
+            "ap": 0.8344835378909142,
+            "f1": 0.7326086956521739,
+            "mean_probability": 0.22625511248181723,
+            "logit_mean": -4.070218398951535,
+            "positive_logit_mean": 3.0847690815485915,
+            "negative_logit_mean": -5.377352130929618,
+            "predicted_positive_rate": 0.15581787521079257,
+            "fp": 125,
+            "fn": 121
+          }
+        ],
+        "calibration": [
+          {
+            "alpha": 0.9500000000000001,
+            "rule": "product",
+            "thresholds": [
+              0.5309974551200867,
+              0.5913625359535217,
+              0.17162148654460907,
+              0.6392531991004944,
+              0.5957037210464478,
+              0.38880085945129395,
+              0.45609498023986816,
+              0.6360548734664917,
+              0.5748672485351562,
+              0.3516579866409302,
+              0.8456684947013855
+            ],
+            "fit_rows": 1973,
+            "eval_rows": 992
+          },
+          {
+            "alpha": 0.75,
+            "rule": "max",
+            "thresholds": [
+              0.3517931401729584,
+              0.7397996783256531,
+              0.3266329765319824,
+              0.6985672116279602,
+              0.4797556698322296,
+              0.566527783870697,
+              0.45884960889816284,
+              0.3347017168998718,
+              0.6480587124824524,
+              0.38147154450416565,
+              0.7602835297584534
+            ],
+            "fit_rows": 1973,
+            "eval_rows": 992
+          },
+          {
+            "alpha": 0.45,
+            "rule": "product",
+            "thresholds": [
+              0.3371140658855438,
+              0.6121941208839417,
+              0.30001401901245117,
+              0.4655793309211731,
+              0.6287345290184021,
+              0.3988993167877197,
+              0.41744542121887207,
+              0.3395843803882599,
+              0.5739166736602783,
+              0.3566141426563263,
+              0.5114753842353821
+            ],
+            "fit_rows": 1984,
+            "eval_rows": 981
+          }
+        ]
+      },
+      {
+        "model": "pool",
+        "metrics": {
+          "quality_f1": 0.7437837837837837,
+          "artefacts_f1": 0.6939817535463193,
+          "score": 14.37765537330103
+        },
+        "per_label": [
+          {
+            "label": "OUTPUT:abstract",
+            "ap": 0.7976822011350609,
+            "f1": 0.7625570776255708,
+            "mean_probability": 0.1536459040214344,
+            "logit_mean": -3.9159939411300075,
+            "positive_logit_mean": 1.6227785595518553,
+            "negative_logit_mean": -4.774751812291434,
+            "predicted_positive_rate": 0.1612141652613828,
+            "fp": 144,
+            "fn": 64
+          },
+          {
+            "label": "OUTPUT:artifacts",
+            "ap": 0.33088021750191215,
+            "f1": 0.3153846153846154,
+            "mean_probability": 0.11811311096170994,
+            "logit_mean": -3.338215112360232,
+            "positive_logit_mean": -0.38093238519920125,
+            "negative_logit_mean": -3.4902739759908523,
+            "predicted_positive_rate": 0.0387858347386172,
+            "fp": 74,
+            "fn": 104
+          },
+          {
+            "label": "OUTPUT:intersection",
+            "ap": 0.059132460626971285,
+            "f1": 0.1037037037037037,
+            "mean_probability": 0.03144575653662057,
+            "logit_mean": -5.563179794503904,
+            "positive_logit_mean": -2.5181140812798954,
+            "negative_logit_mean": -5.6006063447517915,
+            "predicted_positive_rate": 0.03338954468802698,
+            "fp": 92,
+            "fn": 29
+          },
+          {
+            "label": "OUTPUT:lowpoly",
+            "ap": 0.7204522410683162,
+            "f1": 0.647887323943662,
+            "mean_probability": 0.17424380365951567,
+            "logit_mean": -3.1283063531202973,
+            "positive_logit_mean": 1.4511411365574634,
+            "negative_logit_mean": -3.7792370633248784,
+            "predicted_positive_rate": 0.11500843170320404,
+            "fp": 111,
+            "fn": 139
+          },
+          {
+            "label": "OUTPUT:noisy",
+            "ap": 0.9322882362057318,
+            "f1": 0.8554979850316637,
+            "mean_probability": 0.3216382329807386,
+            "logit_mean": -1.7400058956338849,
+            "positive_logit_mean": 3.685183889528824,
+            "negative_logit_mean": -3.920342215912042,
+            "predicted_positive_rate": 0.2991568296795953,
+            "fp": 144,
+            "fn": 107
+          },
+          {
+            "label": "OUTPUT:open",
+            "ap": 0.31182482766539044,
+            "f1": 0.34558823529411764,
+            "mean_probability": 0.15038431224546372,
+            "logit_mean": -2.4615742559572005,
+            "positive_logit_mean": -0.5330141544605207,
+            "negative_logit_mean": -2.587696404168626,
+            "predicted_positive_rate": 0.12209106239460371,
+            "fp": 268,
+            "fn": 88
+          },
+          {
+            "label": "OUTPUT:partial",
+            "ap": 0.638450534604518,
+            "f1": 0.6228373702422145,
+            "mean_probability": 0.06527827292127554,
+            "logit_mean": -4.986582440939907,
+            "positive_logit_mean": 0.7120614973167424,
+            "negative_logit_mean": -5.237403036813879,
+            "predicted_positive_rate": 0.055311973018549745,
+            "fp": 74,
+            "fn": 35
+          },
+          {
+            "label": "OUTPUT:scale",
+            "ap": 0.2166806999246323,
+            "f1": 0.2616822429906542,
+            "mean_probability": 0.03132468749823811,
+            "logit_mean": -5.859608120997289,
+            "positive_logit_mean": -1.056433867731692,
+            "negative_logit_mean": -5.918643379828824,
+            "predicted_positive_rate": 0.023946037099494097,
+            "fp": 57,
+            "fn": 22
+          },
+          {
+            "label": "OUTPUT:set",
+            "ap": 0.7238399934056549,
+            "f1": 0.646875,
+            "mean_probability": 0.1472910152563555,
+            "logit_mean": -3.80341825146556,
+            "positive_logit_mean": 1.4988325202743527,
+            "negative_logit_mean": -4.426977332047111,
+            "predicted_positive_rate": 0.11062394603709949,
+            "fp": 121,
+            "fn": 105
+          },
+          {
+            "label": "OUTPUT:simple",
+            "ap": 0.8104935858820351,
+            "f1": 0.7424023154848046,
+            "mean_probability": 0.22227591243899494,
+            "logit_mean": -2.9024562357547534,
+            "positive_logit_mean": 1.1872323228781834,
+            "negative_logit_mean": -4.034958278476966,
+            "predicted_positive_rate": 0.24924114671163575,
+            "fp": 226,
+            "fn": 130
+          },
+          {
+            "label": "OUTPUT:quality",
+            "ap": 0.8361914803412722,
+            "f1": 0.7437837837837837,
+            "mean_probability": 0.22815366351012273,
+            "logit_mean": -4.038452946231991,
+            "positive_logit_mean": 3.0920784741102985,
+            "negative_logit_mean": -5.341118837941911,
+            "predicted_positive_rate": 0.15750421585160201,
+            "fp": 123,
+            "fn": 114
+          }
+        ],
+        "calibration": [
+          {
+            "alpha": 0.75,
+            "rule": "max",
+            "thresholds": [
+              0.3618312478065491,
+              0.5711199045181274,
+              0.16092488169670105,
+              0.6470575928688049,
+              0.5987695455551147,
+              0.345451682806015,
+              0.4110803008079529,
+              0.6116859912872314,
+              0.6041898727416992,
+              0.344857394695282,
+              0.7966172099113464
+            ],
+            "fit_rows": 1973,
+            "eval_rows": 992
+          },
+          {
+            "alpha": 0.8500000000000001,
+            "rule": "product",
+            "thresholds": [
+              0.35238081216812134,
+              0.7438068985939026,
+              0.288343608379364,
+              0.709282636642456,
+              0.462227463722229,
+              0.345451682806015,
+              0.4101932644844055,
+              0.3267113268375397,
+              0.6108588576316833,
+              0.3638552725315094,
+              0.7557516098022461
+            ],
+            "fit_rows": 1973,
+            "eval_rows": 992
+          },
+          {
+            "alpha": 0.9500000000000001,
+            "rule": "product",
+            "thresholds": [
+              0.3632151782512665,
+              0.5702284574508667,
+              0.30575066804885864,
+              0.6296801567077637,
+              0.7004982233047485,
+              0.40264996886253357,
+              0.4110803008079529,
+              0.33320295810699463,
+              0.5756990313529968,
+              0.34180790185928345,
+              0.8089442253112793
+            ],
+            "fit_rows": 1984,
+            "eval_rows": 981
+          }
+        ]
+      }
+    ],
+    "delta": [
+      {
+        "label": "OUTPUT:abstract",
+        "ap": -0.004245923738652513,
+        "f1": 0.0119797104200281,
+        "logit_mean": 0.012182205989082817,
+        "positive_logit_mean": -0.1075943228399654,
+        "negative_logit_mean": 0.03075293387142075,
+        "mean_probability": -0.0028136468540175263,
+        "predicted_positive_rate": 0.0033726812816188834,
+        "fp": 1,
+        "fn": -9,
+        "probability_rank_correlation": 0.9989092522546159,
+        "mean_abs_logit_change": 0.10918292559476257,
+        "threshold_deltas": [
+          -0.1691662073135376,
+          0.0005876719951629639,
+          0.026101112365722656
+        ]
+      },
+      {
+        "label": "OUTPUT:artifacts",
+        "ap": 0.0002932357806877395,
+        "f1": -0.004615384615384632,
+        "logit_mean": -0.040782183403484495,
+        "positive_logit_mean": -0.02857495391327025,
+        "negative_logit_mean": -0.04140986009712977,
+        "mean_probability": -0.00238623228271502,
+        "predicted_positive_rate": 0.0033726812816188834,
+        "fp": 9,
+        "fn": -1,
+        "probability_rank_correlation": 0.9978798330702586,
+        "mean_abs_logit_change": 0.09976024524313169,
+        "threshold_deltas": [
+          -0.020242631435394287,
+          0.004007220268249512,
+          -0.04196566343307495
+        ]
+      },
+      {
+        "label": "OUTPUT:intersection",
+        "ap": -0.0019232278710607925,
+        "f1": 0.0,
+        "logit_mean": -0.020619501155859865,
+        "positive_logit_mean": -0.0658800230521206,
+        "negative_logit_mean": -0.020063209319646447,
+        "mean_probability": -0.001740483044394267,
+        "predicted_positive_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "probability_rank_correlation": 0.998571793993562,
+        "mean_abs_logit_change": 0.10225732319346022,
+        "threshold_deltas": [
+          -0.01069660484790802,
+          -0.03828936815261841,
+          0.005736649036407471
+        ]
+      },
+      {
+        "label": "OUTPUT:lowpoly",
+        "ap": -0.0018726616990465406,
+        "f1": 0.016451009580518372,
+        "logit_mean": 0.07274689157979886,
+        "positive_logit_mean": 0.05318981471883677,
+        "negative_logit_mean": 0.07552676883777121,
+        "mean_probability": 0.0031857765746859945,
+        "predicted_positive_rate": -0.009443507588532893,
+        "fp": -25,
+        "fn": 3,
+        "probability_rank_correlation": 0.9988836331134396,
+        "mean_abs_logit_change": 0.11593983804529329,
+        "threshold_deltas": [
+          0.007804393768310547,
+          0.01071542501449585,
+          0.16410082578659058
+        ]
+      },
+      {
+        "label": "OUTPUT:noisy",
+        "ap": 0.0005000093453519927,
+        "f1": 0.00046671726588776163,
+        "logit_mean": -0.09546886028649593,
+        "positive_logit_mean": -0.06001616064349102,
+        "negative_logit_mean": -0.10971699016666303,
+        "mean_probability": -0.004057688219632427,
+        "predicted_positive_rate": -0.007419898819561566,
+        "fp": -13,
+        "fn": 9,
+        "probability_rank_correlation": 0.9989686759188605,
+        "mean_abs_logit_change": 0.1268191276407274,
+        "threshold_deltas": [
+          0.003065824508666992,
+          -0.01752820611000061,
+          0.07176369428634644
+        ]
+      },
+      {
+        "label": "OUTPUT:open",
+        "ap": 0.0007707717273148229,
+        "f1": -0.0009029927760578205,
+        "logit_mean": 0.01105251890323089,
+        "positive_logit_mean": -0.002230878551242932,
+        "negative_logit_mean": 0.011921213957745369,
+        "mean_probability": 2.394566350419347e-05,
+        "predicted_positive_rate": 0.029679595278246207,
+        "fp": 73,
+        "fn": -15,
+        "probability_rank_correlation": 0.9985790181227169,
+        "mean_abs_logit_change": 0.06319073550243395,
+        "threshold_deltas": [
+          -0.04334917664527893,
+          -0.221076101064682,
+          0.0037506520748138428
+        ]
+      },
+      {
+        "label": "OUTPUT:partial",
+        "ap": -0.005620106891490728,
+        "f1": 0.018670703575547898,
+        "logit_mean": -0.049212130334467474,
+        "positive_logit_mean": -0.08220147461039562,
+        "negative_logit_mean": -0.04776013454767458,
+        "mean_probability": -0.0021808242143969703,
+        "predicted_positive_rate": 0.00033726812816188556,
+        "fp": -2,
+        "fn": -3,
+        "probability_rank_correlation": 0.9986003075971077,
+        "mean_abs_logit_change": 0.09932204909586016,
+        "threshold_deltas": [
+          -0.04501467943191528,
+          -0.048656344413757324,
+          -0.0063651204109191895
+        ]
+      },
+      {
+        "label": "OUTPUT:scale",
+        "ap": -0.004922357400874322,
+        "f1": -0.012827560930914472,
+        "logit_mean": 0.016965776635309737,
+        "positive_logit_mean": -0.04370411526980722,
+        "negative_logit_mean": 0.017711463254831195,
+        "mean_probability": -0.0003104005432499196,
+        "predicted_positive_rate": 0.0016863406408094417,
+        "fp": 5,
+        "fn": 0,
+        "probability_rank_correlation": 0.9985154520468469,
+        "mean_abs_logit_change": 0.08799159732273551,
+        "threshold_deltas": [
+          -0.024368882179260254,
+          -0.007990390062332153,
+          -0.006381422281265259
+        ]
+      },
+      {
+        "label": "OUTPUT:set",
+        "ap": -0.00151538612449853,
+        "f1": -0.003918650793650835,
+        "logit_mean": 0.0998731893463205,
+        "positive_logit_mean": 0.1193092056451397,
+        "negative_logit_mean": 0.09758746108200445,
+        "mean_probability": 0.005622334900226678,
+        "predicted_positive_rate": 0.0033726812816188834,
+        "fp": 8,
+        "fn": -2,
+        "probability_rank_correlation": 0.998737517597248,
+        "mean_abs_logit_change": 0.1268255697001114,
+        "threshold_deltas": [
+          0.02932262420654297,
+          -0.03719985485076904,
+          0.0017823576927185059
+        ]
+      },
+      {
+        "label": "OUTPUT:simple",
+        "ap": 0.00014777857151626606,
+        "f1": -0.0012799949845094805,
+        "logit_mean": -0.007706491095785584,
+        "positive_logit_mean": -0.06487312313322668,
+        "negative_logit_mean": 0.008123889782800653,
+        "mean_probability": -0.003540115224465429,
+        "predicted_positive_rate": -0.0010118043844856428,
+        "fp": -1,
+        "fn": 2,
+        "probability_rank_correlation": 0.9994352186460624,
+        "mean_abs_logit_change": 0.0882648814187376,
+        "threshold_deltas": [
+          -0.006800591945648193,
+          -0.01761627197265625,
+          -0.014806240797042847
+        ]
+      },
+      {
+        "label": "OUTPUT:quality",
+        "ap": 0.001707942450357991,
+        "f1": 0.011175088131609834,
+        "logit_mean": 0.031765452719543674,
+        "positive_logit_mean": 0.007309392561706929,
+        "negative_logit_mean": 0.036233292987707166,
+        "mean_probability": 0.0018985510283054952,
+        "predicted_positive_rate": 0.0016863406408094417,
+        "fp": -2,
+        "fn": -7,
+        "probability_rank_correlation": 0.9991604145823312,
+        "mean_abs_logit_change": 0.14193269331533284,
+        "threshold_deltas": [
+          -0.04905128479003906,
+          -0.004531919956207275,
+          0.2974688410758972
+        ]
+      }
+    ],
+    "score_delta": 0.14478664176404976
+  },
+  "labels": [
+    "OUTPUT:abstract",
+    "OUTPUT:artifacts",
+    "OUTPUT:intersection",
+    "OUTPUT:lowpoly",
+    "OUTPUT:noisy",
+    "OUTPUT:open",
+    "OUTPUT:partial",
+    "OUTPUT:scale",
+    "OUTPUT:set",
+    "OUTPUT:simple",
+    "OUTPUT:quality"
+  ],
+  "method": "Reproduce existing three-way crosscal random_state2026; no new selection/grid. Raw probability logits are inverse sigmoid of saved outputs, not replayed model preactivations."
+}

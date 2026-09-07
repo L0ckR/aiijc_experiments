@@ -1,0 +1,28 @@
+{
+  "output": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01",
+  "components": [
+    "full_refit_siglip",
+    "full_refit_dino",
+    "full_refit_stat_catboost"
+  ],
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "validation_sources": [
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+  ],
+  "test_sources": [
+    "outputs/full_refit/siglip/result/probabilities.csv",
+    "outputs/full_refit/dino/result/probabilities.csv",
+    "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv"
+  ],
+  "full_refit_manifests": [
+    "outputs/full_refit/siglip/result/complete.json",
+    "outputs/full_refit/dino/result/complete.json",
+    "experiments/tabular/models/models_stat_v1/full_train/manifest.json"
+  ],
+  "fixed_stat_weights": [
+    0.05,
+    0.1
+  ]
+}

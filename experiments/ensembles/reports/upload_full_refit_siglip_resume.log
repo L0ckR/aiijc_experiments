@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 52, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 37, in main
+    observed=run(['colab','exec','-s',args.session,'-f',str(check),'--timeout','30'])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 23, in run
+    if result.returncode:raise RuntimeError(safe[-1500:])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: approximately)            │
+│   787 │   │   elapsed = preferred_clock() - start                            │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/requests/adapters.py:729 in send                                         │
+│                                                                              │
+│   726 │   │   │   │   # This branch is for urllib3 v1.22 and later.          │
+│   727 │   │   │   │   raise SSLError(e, request=request)                     │
+│   728 │   │   │                                                              │
+│ ❱ 729 │   │   │   raise ConnectionError(e, request=request)                  │
+│   730 │   │                                                                  │
+│   731 │   │   except ClosedPoolError as e:                                   │
+│   732 │   │   │   raise ConnectionError(e, request=request)                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ConnectionError: 
+HTTPSConnectionPool(host='8080-gpu-t4-s-kkb-usw4a0-3ggd8o3czo48r-a.us-west4-0.pr
+od.colab.dev', port=443): Max retries exceeded with url: 
+/api/kernels/a31dc9e7-201f-4b8c-b978-8e2c7f10c481 (Caused by 
+NewConnectionError("HTTPSConnection(host='8080-gpu-t4-s-kkb-usw4a0-3ggd8o3czo48r
+-a.us-west4-0.prod.colab.dev', port=443): Failed to establish a new connection: 
+[Errno 101] Network is unreachable"))
+

@@ -1,0 +1,20 @@
+AUTH_READY_WITH_CLEANUP
+
+[colab] Uploaded '/tmp/single19-drive-access-t1nbcmph/drive_access.conf' to '/content/single19_tools/drive_auth_e6b6e05e813d48cbb8c4b7b9b79734d6/drive_access.conf'
+
+[0;31m---------------------------------------------------------------------------[0m[0;31mRuntimeError[0m                              Traceback (most recent call last)[0;32m/tmp/ipykernel_951/3567443333.py[0m in [0;36m<cell line: 0>[0;34m()[0m
+[1;32m     23[0m    [0;32mif[0m [0mprocess[0m[0;34m.[0m[0mpoll[0m[0;34m([0m[0;34m)[0m [0;32mis[0m [0;32mnot[0m [0;32mNone[0m[0;34m:[0m[0;32mraise[0m [0mRuntimeError[0m[0;34m([0m[0;34m'Read-only mount process exited; inspect sanitized mount log'[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     24[0m    [0mtime[0m[0;34m.[0m[0msleep[0m[0;34m([0m[0;36m1[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;32m---> 25[0;31m   [0;32mif[0m [0;32mnot[0m [0mos[0m[0;34m.[0m[0mpath[0m[0;34m.[0m[0mismount[0m[0;34m([0m[0mmount[0m[0;34m)[0m[0;34m:[0m[0;32mraise[0m [0mRuntimeError[0m[0;34m([0m[0;34m'Read-only mount did not become ready in 25 seconds'[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m     26[0m   [0;34m([0m[0mbase[0m[0;34m/[0m[0;34m'drive_mount.pid'[0m[0;34m)[0m[0;34m.[0m[0mwrite_text[0m[0;34m([0m[0mstr[0m[0;34m([0m[0mprocess[0m[0;34m.[0m[0mpid[0m[0;34m)[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     27[0m   [0mprint[0m[0;34m([0m[0mjson[0m[0;34m.[0m[0mdumps[0m[0;34m([0m[0;34m{[0m[0;34m'mounted'[0m[0;34m:[0m[0mstr[0m[0;34m([0m[0mmount[0m[0;34m)[0m[0;34m,[0m[0;34m'pid'[0m[0;34m:[0m[0mprocess[0m[0;34m.[0m[0mpid[0m[0;34m,[0m[0;34m'read_only'[0m[0;34m:[0m[0;32mTrue[0m[0;34m,[0m[0;34m'refresh_token_exported'[0m[0;34m:[0m[0;32mFalse[0m[0;34m}[0m[0;34m)[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;31mRuntimeError[0m: Read-only mount did not become ready in 25 seconds
+
+REMOTE_AUTH_REMOVED
+
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_drive_attach.py", line 130, in <module>
+    main()
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_drive_attach.py", line 121, in main
+    raise RuntimeError('Remote mount success was not confirmed')
+RuntimeError: Remote mount success was not confirmed

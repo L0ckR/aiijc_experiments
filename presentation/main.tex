@@ -1,0 +1,151 @@
+% !TEX program = xelatex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\setsansfont{DejaVu Sans}
+\definecolor{accent}{HTML}{4F46E5}
+\definecolor{mint}{HTML}{16A085}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=white,bg=accent}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{.6em}}
+\newcommand{\metric}[1]{\textcolor{accent}{\textbf{#1}}}
+\title{3D Mesh Quality Control}
+\subtitle{Multi-view + topology ensemble with interpretable decisions}
+\author{AI Challenge 2026}
+\date{Основной этап}
+
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Задача и целевая метрика}
+\begin{columns}[T]
+\column{.55\textwidth}
+Для каждого меша предсказываются 10 независимых дефектов и бинарное качество. Один объект может иметь несколько дефектов.
+\vspace{1em}
+\[\metric{F1_{final}=10F1_{quality}+10F1^{weighted}_{artefacts}}\]
+\column{.41\textwidth}
+\begin{block}{Данные объекта}
+6 канонических рендеров в сетке $3\times2$\\
+вершины и треугольные грани в NPZ
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Исследование разметки}
+\begin{columns}[T]
+\column{.52\textwidth}
+\begin{tabular}{lr@{\hspace{1.3em}}lr}
+\toprule
+Класс & $N$ & Класс & $N$\\\midrule
+noisy&2549&simple&1929\\
+abstract&1194&lowpoly&1107\\
+set&936&open&544\\
+artifacts&435&partial&376\\
+intersection&107&scale&107\\\bottomrule
+\end{tabular}
+\column{.44\textwidth}
+\begin{itemize}
+\item 8964 обучающих объекта, 669 тестовых.
+\item good: 1372 (15.3\%).
+\item 6372 объекта имеют ровно один дефект.
+\item Инвариант \texttt{quality=1 iff no artefacts} выполняется для \metric{8964/8964} строк.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Архитектура решения}
+\centering
+\large
+6 views $\rightarrow$ shared ConvNeXt-Tiny $\rightarrow$ mean/max/std/attention pooling
+\\[1.0em]
+mesh + render statistics $\rightarrow$ MLP
+\\[1.0em]
+$[\text{visual};\text{geometry}]\rightarrow$ 11 sigmoid heads
+\\[1.2em]
+\textcolor{mint}{CatBoost topology models} $+$ \textcolor{accent}{neural multi-view model}
+\\[.8em]
+$\rightarrow$ OOF per-class blend $\rightarrow$ exact F1 thresholds
+\end{frame}
+
+\begin{frame}{Признаки геометрии}
+\begin{columns}[T]
+\column{.48\textwidth}
+\begin{block}{Топология}
+числа вершин/граней/рёбер; компоненты связности; доли граничных и неманифолдных рёбер; характеристика Эйлера; неиспользуемые и дублирующиеся вершины
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Форма и рендер}
+PCA формы; bbox и robust occupancy; площади граней; длины рёбер; косинусы смежных нормалей; заполненность, детализация и пустые ракурсы
+\end{block}
+\end{columns}
+\vspace{.7em}
+Признаки объясняют классы \texttt{open}, \texttt{set}, \texttt{simple}, \texttt{lowpoly}, \texttt{scale}, \texttt{partial} и дополняют визуальную семантику.
+\end{frame}
+
+\begin{frame}{Протокол валидации без утечки}
+\begin{itemize}
+\item 3-fold iterative multilabel stratification, seed 42.
+\item Нормализация геометрии оценивается только на train-части каждого fold.
+\item Порог каждого класса выбирается по его OOF-предсказаниям на точках изменения F1.
+\item Вес ConvNeXt/CatBoost и способ согласования quality выбираются только по OOF.
+\item Финальный test inference: среднее трёх fold-моделей + horizontal-flip TTA.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Эксперименты и измеримые результаты}
+\centering
+\begin{tabular}{p{.50\textwidth}ccc}
+\toprule
+Вариант & $F1_q$ & $F1_a$ & $F1_{final}$\\\midrule
+Geometry CatBoost & -- & -- & --\\
+Multi-view ConvNeXt & -- & -- & --\\
+OOF ensemble + consistency & -- & -- & --\\\bottomrule
+\end{tabular}
+\vspace{1em}
+
+Числа заполняются автоматически после полного запуска экспериментов; в итоговом PDF остаются только подтверждённые OOF и leaderboard значения.
+\end{frame}
+
+\begin{frame}{Интерпретируемость}
+\begin{columns}[T]
+\column{.48\textwidth}
+\begin{block}{Grad-CAM по каждому виду}
+Показывает области, влияющие на выбранный дефект. Проверяем, что внимание лежит на шуме, пересечении, плоскости или отсутствующей части, а не на фоне.
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Topology report}
+Таблица raw/z-score признаков и feature importance CatBoost связывает решение с границами, компонентами, гладкостью и заполненностью.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Fail-case анализ}
+\begin{itemize}
+\item Гравировка и текст на функциональном объекте могут выглядеть как \texttt{abstract}, хотя объект размечен good.
+\item Полые детали требуют различать конструктивное отверстие и отсутствие объёма \texttt{open}.
+\item Редкие \texttt{intersection}/\texttt{scale} имеют по 107 примеров: пороги чувствительны, поэтому не настраиваются по одному holdout.
+\item Диффузная Grad-CAM-карта или конфликт картинки с топологией отмечается как ненадёжное объяснение.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Воспроизводимость в Google Colab}
+\begin{itemize}
+\item Одна команда скачивает и безопасно распаковывает официальный архив.
+\item Зафиксированы зависимости, seed, fold assignment, normalization и thresholds.
+\item Checkpoint хранит имя backbone, размер входа и порядок признаков.
+\item Отдельный валидатор проверяет порядок столбцов, test IDs, пропуски и бинарность submission.
+\item Ноутбук демонстрирует хорошие примеры и ошибки без ручного изменения модели.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Итог}
+\centering
+\Large OOF: \metric{ожидает полного обучения}\\[1em]
+Leaderboard: \metric{ожидает отправки submission.csv}\\[1.5em]
+\normalsize
+Артефакты решения: checkpoints, OOF probabilities, ensemble config, submission, visualization notebook и этот PDF.
+\end{frame}
+\end{document}

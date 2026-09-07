@@ -1,0 +1,6493 @@
+{
+  "schema_version": 1,
+  "campaign": "single19",
+  "metric": "10 * F1(quality) + 10 * weighted-F1(defects)",
+  "target_local_score": 19.0,
+  "status_document": "reports/EXPERIMENTS.md",
+  "full_family_index": "reports/EXPERIMENT_FAMILIES.md",
+  "full_artifact_inventory": "reports/experiment_inventory.csv",
+  "state_definitions": [
+    "active",
+    "queued",
+    "prepared",
+    "blocked",
+    "rejected",
+    "historical"
+  ],
+  "experiments": [
+    {
+      "id": "single19_openshape_compact",
+      "state": "rejected",
+      "kind": "CPU fixed-four-run",
+      "evidence": "reports/single19_openshape_fixed4_independent_audit.json",
+      "mean_full_score": 11.021081879242775
+    },
+    {
+      "id": "single19_giant",
+      "state": "active",
+      "kind": "Colab Giant SigLIP",
+      "evidence": "reports/single19_giant_colab_terminal_rearm_status.json"
+    },
+    {
+      "id": "single19_eva",
+      "state": "queued",
+      "kind": "Colab EVA02-L",
+      "evidence": "reports/single19_eva_colab_watch_status.json"
+    },
+    {
+      "id": "single19_trellis",
+      "state": "prepared",
+      "kind": "T4 encoder smoke",
+      "evidence": "reports/single19_trellis_colab_smoke_package/README.md"
+    },
+    {
+      "id": "single19_triposg",
+      "state": "prepared",
+      "kind": "T4 encoder smoke",
+      "evidence": "reports/single19_triposg_t4_smoke_package/README.md"
+    },
+    {
+      "id": "single19_pointnext_v2",
+      "state": "prepared",
+      "kind": "T4 compact protocol",
+      "evidence": "reports/single19_pointnext_colab_package_v2/README.md"
+    },
+    {
+      "id": "single19_pointsam",
+      "state": "prepared",
+      "kind": "T4 encoder smoke",
+      "evidence": "reports/single19_pointsam_t4_smoke_package_v2/README.md",
+      "independent_audit": "reports/single19_pointsam_t4_smoke_package_v2_independent_reaudit.json",
+      "execution_status": "prepared"
+    },
+    {
+      "id": "single19_dora",
+      "state": "blocked",
+      "kind": "raw sampler only",
+      "evidence": "reports/single19_dora_raw_policy/decision.json"
+    },
+    {
+      "id": "single19_visual_geometry_aux",
+      "state": "rejected",
+      "kind": "CPU auxiliary",
+      "evidence": "reports/single19_visual_geometry_aux/decision.json"
+    },
+    {
+      "id": "single19_view_mil_aux",
+      "state": "rejected",
+      "kind": "CPU auxiliary",
+      "evidence": "reports/single19_view_mil_aux/decision.json"
+    },
+    {
+      "id": "single19_quality_feature_adversary",
+      "state": "rejected",
+      "kind": "CPU auxiliary",
+      "evidence": "reports/single19_quality_feature_adversary/decision.json"
+    },
+    {
+      "id": "single19_quality_curriculum",
+      "state": "rejected",
+      "kind": "CPU auxiliary",
+      "evidence": "reports/single19_quality_curriculum/decision.json"
+    },
+    {
+      "id": "single19_fcgf_cpu",
+      "family": "geometry",
+      "kind": "single",
+      "state": "blocked",
+      "execution_status": "completed",
+      "evidence": "reports/single19_fcgf_cpu/decision.json",
+      "card": "reports/single19_fcgf_cpu/experiment.json"
+    },
+    {
+      "id": "single19_pointmamba_cpu",
+      "family": "geometry",
+      "kind": "single",
+      "state": "blocked",
+      "execution_status": "completed",
+      "evidence": "reports/single19_pointmamba_cpu/decision.json",
+      "card": "reports/single19_pointmamba_cpu/experiment.json"
+    },
+    {
+      "id": "single19_ptv3_cpu",
+      "family": "geometry",
+      "kind": "single",
+      "state": "blocked",
+      "execution_status": "completed",
+      "evidence": "reports/single19_ptv3_cpu/decision.json",
+      "card": "reports/single19_ptv3_cpu/experiment.json"
+    },
+    {
+      "id": "20260907_blend_evidence_review_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "evidence": "experiments/ensembles/reports/20260907_blend_evidence_review_r01/results.json",
+      "card": "experiments/ensembles/reports/20260907_blend_evidence_review_r01/experiment.json",
+      "decision": "Candidates for confirmation only; no promotion, all conditional CIs cross zero."
+    },
+    {
+      "id": "20260907_blend_selection_fold0_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "evidence": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/results.json",
+      "card": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/experiment.json",
+      "decision": "Candidates for confirmation only; no promotion, all conditional CIs cross zero."
+    },
+    {
+      "id": "20260907_fullrefit_stat_pair_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/results.json",
+      "leaderboard_score": 14.517882132039732,
+      "leaderboard_evidence": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/leaderboard_result.json"
+    },
+    {
+      "id": "20260907_metric_decomposition_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_metric_decomposition_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_metric_decomposition_r01/results.json"
+    },
+    {
+      "id": "20260907_label_semantics_plan_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "prepared",
+      "execution_status": "prepared",
+      "card": "experiments/ensembles/reports/20260907_label_semantics_plan_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_label_semantics_plan_r01/README.md"
+    },
+    {
+      "id": "20260907_stat10_defects_only_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/results.json",
+      "leaderboard_score": 14.583071180279628,
+      "leaderboard_evidence": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/leaderboard_result.json"
+    },
+    {
+      "id": "20260907_quality_two_stage_fold0_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r01/results.json",
+      "decision": "Initial hybrid-only pass; pure two-stage ablation missing, superseded by corrected r02"
+    },
+    {
+      "id": "20260907_quality_two_stage_fold0_r02",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "rejected",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/results.json",
+      "decision": "No promotion: defects-only negative both seeds; augmented candidate inconsistent, CIs cross zero"
+    },
+    {
+      "id": "20260907_full_oof_stacking_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "rejected",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_full_oof_stacking_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_full_oof_stacking_r01/baseline_correction.json",
+      "decision": "No promotion: corrected matched CatBoost deltas are negative in both seeds; original positional historical reference is invalid."
+    },
+    {
+      "id": "20260907_current_full_stacking_fold0_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "rejected",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/results.json",
+      "decision": "No robust improvement over same-protocol block blend; all three methods have nonpositive seed or conditional CI including zero."
+    },
+    {
+      "id": "20260907_siglip_full_oof_fold2_s42_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/siglip/reports/20260907_siglip_full_oof_fold2_s42_r01/experiment.json",
+      "observed_at": "2026-09-06T23:47:38.386591+00:00",
+      "evidence": "experiments/siglip/reports/20260907_siglip_full_oof_fold2_s42_r01/results.json"
+    },
+    {
+      "id": "20260907_dino_full_oof_fold1_s42_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/dino/reports/20260907_dino_full_oof_fold1_s42_r01/experiment.json",
+      "observed_at": "2026-09-06T23:47:38.386591+00:00"
+    },
+    {
+      "id": "20260907_dino_full_oof_fold2_s42_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/dino/reports/20260907_dino_full_oof_fold2_s42_r01/experiment.json"
+    },
+    {
+      "id": "20260907_strong_full_oof_queue_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/experiment.json"
+    },
+    {
+      "id": "20260907_data_structure_audit_r03",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_data_structure_audit_r03/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_data_structure_audit_r03/results.json"
+    },
+    {
+      "id": "20260907_error_headroom_audit_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_error_headroom_audit_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_error_headroom_audit_r01/results.json"
+    },
+    {
+      "id": "20260907_semantic_error_audit_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_semantic_error_audit_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_semantic_error_audit_r01/results.json"
+    },
+    {
+      "id": "20260907_quality_calibration_stability_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "rejected",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_quality_calibration_stability_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_quality_calibration_stability_r01/results.json"
+    },
+    {
+      "id": "20260907_semantic_neighbors_audit_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/current_results.json"
+    },
+    {
+      "id": "20260907_simple_lowpoly_gate_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "failed",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r01/experiment.json",
+      "decision": "INVALID: held-label supports entered the calibration objective and baseline gate-feature thresholds differed between calibration and held. Preserve fitted models only for corrected r02 recalibration; do not use r01 scores."
+    },
+    {
+      "id": "20260907_simple_lowpoly_gate_r02",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "rejected",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/experiment.json",
+      "decision": "NO-GO: Logistic is negative/zero; CatBoost is +0.007040/-0.003322 across seeds and both intervals cross zero. Do not select a seed. r01 is invalid and must not be used."
+    },
+    {
+      "id": "20260907_relative_geometry_head_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "rejected",
+      "execution_status": "completed",
+      "card": "experiments/siglip/reports/20260907_relative_geometry_head_r01/experiment.json",
+      "evidence": "experiments/siglip/reports/20260907_relative_geometry_head_r01/results.json"
+    },
+    {
+      "id": "20260907_relative_geometry_features_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/geometry/reports/20260907_relative_geometry_features_r01/experiment.json",
+      "evidence": "experiments/geometry/reports/20260907_relative_geometry_features_r01/results.json"
+    },
+    {
+      "id": "20260907_neighbor_quality_residual_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "completed",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/results.json"
+    },
+    {
+      "id": "20260907_relative_geometry_head_fold1_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "rejected",
+      "execution_status": "completed",
+      "card": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/experiment.json",
+      "observed_at": "2026-09-06T23:47:38.386591+00:00",
+      "evidence": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/results.json"
+    },
+    {
+      "id": "20260907_relative_geometry_features_fold1_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/experiment.json"
+    },
+    {
+      "id": "20260907_normal_structure_diagnostic_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/experiment.json",
+      "observed_at": "2026-09-06T23:47:38.386591+00:00",
+      "evidence": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/results.json"
+    },
+    {
+      "id": "20260907_normal_structure_confound_audit_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/image_backbones/reports/20260907_normal_structure_confound_audit_r01/experiment.json"
+    },
+    {
+      "id": "20260907_normal_structure_full_cache_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/experiment.json",
+      "observed_pid": 577423
+    },
+    {
+      "id": "20260907_normal_structure_head_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "rejected",
+      "execution_status": "completed",
+      "card": "experiments/siglip/reports/20260907_normal_structure_head_r01/experiment.json",
+      "chain_pid": 579555
+    },
+    {
+      "id": "20260907_siglip_full_oof_diagnostics_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01/experiment.json"
+    },
+    {
+      "id": "20260907_strong_full_oof_stacking_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/results.json"
+    },
+    {
+      "id": "20260907_strong_stack_logistic_refit_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "rejected",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/results.json",
+      "submission": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/submission.csv",
+      "decision": "Rejected by user-reported LB",
+      "leaderboard_score": 14.267863462242612
+    },
+    {
+      "id": "20260907_old_siglip_new_dino_stack_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "rejected",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/experiment.json",
+      "leaderboard_score": 14.209515669285453,
+      "decision": "Rejected by LB; newDINO decreases fixedstack score"
+    },
+    {
+      "id": "20260907_dino_fold12_test_inference_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/experiment.json"
+    },
+    {
+      "id": "20260907_old_siglip_new_dino_ablation_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/experiment.json",
+      "evidence": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/results.json",
+      "leaderboard_score": 14.581879364343585,
+      "decision": "No measured LB improvement; preserve old best"
+    },
+    {
+      "id": "20260907_defect_expert_audit_r01",
+      "family": "tabular",
+      "kind": "diagnostic",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/tabular/reports/20260907_defect_expert_audit_r01/README.md",
+      "results": "experiments/tabular/reports/20260907_defect_expert_audit_r01/results.json",
+      "decision": "diagnostic only; no direct promotion"
+    },
+    {
+      "id": "20260907_hpr_visibility_probe_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "card": "experiments/geometry/reports/20260907_hpr_visibility_probe_r01/experiment.json",
+      "evidence": "experiments/geometry/reports/20260907_hpr_visibility_probe_r01/results.json",
+      "independent_audit": "experiments/geometry/reports/20260907_hpr_visibility_probe_r01/independent_audit.json",
+      "decision": "Feasibility only; rare-label sample cannot support discrimination or F1 claims"
+    },
+    {
+      "id": "20260907_quality_from_defect_experts_r02",
+      "family": "tabular",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/tabular/reports/20260907_quality_from_defect_experts_r02/README.md",
+      "results": "experiments/tabular/reports/20260907_quality_from_defect_experts_r02/results.json",
+      "decision": "diagnostic only; no blend promotion; quality F1 0.480654"
+    },
+    {
+      "id": "20260907_quality_from_defect_experts_r03",
+      "family": "tabular",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/tabular/reports/20260907_quality_from_defect_experts_r03/README.md",
+      "results": "experiments/tabular/reports/20260907_quality_from_defect_experts_r03/results.json",
+      "decision": "diagnostic only; nested OOF quality F1 0.483862; no promotion"
+    },
+    {
+      "id": "20260907_single_model_common_crosscal_r01",
+      "family": "analysis",
+      "kind": "diagnostic",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/analysis/reports/20260907_single_model_common_crosscal_r01/README.md",
+      "results": "experiments/analysis/reports/20260907_single_model_common_crosscal_r01/results.json",
+      "decision": "No score >19; no promotion"
+    },
+    {
+      "id": "20260907_joint_quality_head_r01",
+      "family": "siglip",
+      "kind": "single_model",
+      "state": "rejected",
+      "execution_status": "completed",
+      "report": "experiments/siglip/runs/20260907_joint_quality_head_r01/README.md",
+      "results": "experiments/siglip/runs/20260907_joint_quality_head_r01/results.json",
+      "decision": "best 13.7143; no promotion"
+    }
+  ],
+  "updated_at": "2026-09-07T03:00:00Z",
+  "references": {
+    "siglip_metric_fold0": 14.288069684233648,
+    "siglip_normal_reflection_fold0": 14.339099283099511,
+    "note": "Different folds/protocols are not one ranking.",
+    "best_recorded_lb": {
+      "name": "full_refit_stat10_defects_only",
+      "experiment_id": "20260907_stat10_defects_only_r01",
+      "submission": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv",
+      "submission_sha256": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+      "leaderboard_score": 14.583071180279628,
+      "platform_reported_at": "2026-09-07T01:05:00+03:00",
+      "timestamp_note": "User supplied 07.09.2026 01:05; interpreted in project timezone Europe/Moscow",
+      "source": "User-reported platform score; local CSV SHA256 verified",
+      "local_cross_calibrated_score": 14.389712622909837,
+      "delta_vs_previous_best_lb": 0.005461359983696568,
+      "kind": "full-refit ensemble; stat10 defects with unchanged baseline quality"
+    }
+  },
+  "leaderboard_results": [
+    {
+      "name": "stat_full_catboost",
+      "submission": "experiments/tabular/models/models_stat_v1/full_train/submission.csv",
+      "submission_sha256": "33fd5d4e1bd73b37c56ff4e6fb5f1e31757544f4acfea176ca95c846b2272ebc",
+      "leaderboard_score": 12.030957417009947,
+      "local_cross_calibrated_score": 12.6836805068515,
+      "kind": "single full-refit CatBoost"
+    },
+    {
+      "name": "submissions_fine",
+      "submission": "archive/submissions_2026-09-05/submissions_fine.csv",
+      "submission_sha256": "fb150b1dc34a9dffb29f5fc03592a95e5d1678fc78040d8d6af8edaeb05dc084",
+      "leaderboard_score": 14.123550120628177,
+      "local_oof_score": 14.129229648855507,
+      "kind": "earlier image/geometry blend"
+    },
+    {
+      "name": "colab_final_submission",
+      "submission": "outputs/colab_final_submission.csv",
+      "submission_sha256": "c2927f42c3c22cd5ccbb8505be84cd2396cc31ea3461b08afde8a285ffd9b122",
+      "leaderboard_score": 14.447325115332152,
+      "local_oof_score": 14.535634963033335,
+      "kind": "four-source image/geometry ensemble; byte-identical to outputs/fp32_replay/submission.csv"
+    },
+    {
+      "name": "full_refit_single_latest",
+      "submission": "output/spreadsheet/full_refit/submission_single.csv",
+      "submission_sha256": "ce3cc4f94439b9bec2013356e86bdb7ff1d06109f28554a7f7887d789a604a53",
+      "leaderboard_score": 13.943729471551295,
+      "platform_reported_at": "2026-09-06T15:49:00+03:00",
+      "kind": "full-refit single backbone (siglip); export via export_full_refit_pair.py"
+    },
+    {
+      "name": "full_refit_blend_latest",
+      "submission": "output/spreadsheet/full_refit/submission_blend.csv",
+      "submission_sha256": "d0b2383581d988b07ce1dfc8152bdbde6b91b186e5823559c303d59c0bf044e0",
+      "leaderboard_score": 14.577609820295931,
+      "platform_reported_at": "2026-09-06T15:49:00+03:00",
+      "kind": "full-refit 0.5 blend (siglip + dino), calibrated on fold0"
+    },
+    {
+      "name": "full_refit_stat10_all",
+      "experiment_id": "20260907_fullrefit_stat_pair_r01",
+      "submission": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/submission_stat10.csv",
+      "submission_sha256": "5023ad661becb463f095ec0dd426f9b7f76b1907ea578e84cec83a293eeb6536",
+      "leaderboard_score": 14.517882132039732,
+      "platform_reported_at": "2026-09-07T01:05:00+03:00",
+      "timestamp_note": "User supplied 07.09.2026 01:05; interpreted in project timezone Europe/Moscow",
+      "source": "User-reported platform score; local CSV SHA256 verified",
+      "local_cross_calibrated_score": 14.409455959533723,
+      "delta_vs_previous_best_lb": -0.05972768825619923,
+      "kind": "full-refit ensemble; stat10 all outputs"
+    },
+    {
+      "name": "full_refit_stat10_defects_only",
+      "experiment_id": "20260907_stat10_defects_only_r01",
+      "submission": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv",
+      "submission_sha256": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+      "leaderboard_score": 14.583071180279628,
+      "platform_reported_at": "2026-09-07T01:05:00+03:00",
+      "timestamp_note": "User supplied 07.09.2026 01:05; interpreted in project timezone Europe/Moscow",
+      "source": "User-reported platform score; local CSV SHA256 verified",
+      "local_cross_calibrated_score": 14.389712622909837,
+      "delta_vs_previous_best_lb": 0.005461359983696568,
+      "kind": "full-refit ensemble; stat10 defects with unchanged baseline quality"
+    },
+    {
+      "name": "strong_full_oof_same_label_logistic_refit",
+      "experiment_id": "20260907_strong_stack_logistic_refit_r01",
+      "submission": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/submission.csv",
+      "submission_sha256": "ff8f52b273d713dd9a1e9b01396ee8f6e2f0445f5b1ae0ac3809787603f097c3",
+      "leaderboard_score": 14.267863462242612,
+      "platform_reported_at": "2026-09-07T03:27:00+03:00",
+      "source": "User-reported platform score; associated with candidate supplied immediately before report; local CSV SHA256 verified",
+      "delta_vs_previous_best_lb": -0.31520771803701564,
+      "kind": "Full8964 OOF learned same-label logistic stacking; separate full-metaOOF calibration"
+    },
+    {
+      "name": "old_siglip_new_dino_fixed_blend",
+      "experiment_id": "20260907_old_siglip_new_dino_ablation_r01",
+      "submission": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/candidate_old_siglip_new_dino.csv",
+      "submission_sha256": "921051b40fd500475b1189f3550b4f61f0e6bd0292102a6df7b2ac87b1082565",
+      "leaderboard_score": 14.581879364343585,
+      "platform_reported_at": "2026-09-07T03:37:00+03:00",
+      "source": "User-reported result for named candidate; local CSV SHA256 verified",
+      "delta_vs_previous_best_lb": -0.0011918159360426728,
+      "kind": "Old SigLIP/stat/fixed bestblend calibration; only DINO replaced by mean newfold1/2 test predictions"
+    },
+    {
+      "name": "old_siglip_new_dino_fixed_stack",
+      "experiment_id": "20260907_old_siglip_new_dino_stack_r01",
+      "submission": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/submission.csv",
+      "submission_sha256": "d9da5fe65b4560b38f6f18194ec6509c3eb7ca1d6bb08be48f73007fad7d1e06",
+      "leaderboard_score": 14.209515669285453,
+      "platform_reported_at": "2026-09-07T03:39:00+03:00",
+      "source": "User-reported score with explicit candidate path; local hash verified",
+      "delta_vs_previous_best_lb": -0.3735555109941746,
+      "delta_vs_old_dino_stack_lb": -0.05834779295715897,
+      "kind": "Old SigLIP and fixed trained logistic stack/calibration; DINO replaced by meanfold1/2 test predictions"
+    }
+  ],
+  "recorded_experiments": [
+    {
+      "id": "clip_l224_head",
+      "source": "reports/clip_l224_head/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.340504925328268
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.502058960623462
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_l224_shaded_extra",
+      "source": "reports/clip_l224_shaded_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.695379980555625
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.66479478433368
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_l224_shaded_head",
+      "source": "reports/clip_l224_shaded_head/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.718538206758218
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.768254587006147
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_l224_shaded_svm",
+      "source": "reports/clip_l224_shaded_svm/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.502010721985497
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.768027823402681
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_l224_svm",
+      "source": "reports/clip_l224_svm/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.082357870281973
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.317284786974103
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_shaded_expanded_head",
+      "source": "reports/clip_shaded_expanded_head/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.73561491158217
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.820140608719383
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_shaded_wd01",
+      "source": "reports/clip_shaded_wd01/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.720486501495838
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.704265777243819
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_shaded_wd1",
+      "source": "reports/clip_shaded_wd1/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.724154591943169
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.757262145094625
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_siglip_joint",
+      "source": "reports/clip_siglip_joint/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.981990184269131
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.402273451088412
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_siglip_joint_control",
+      "source": "reports/clip_siglip_joint_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.730903420248024
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.638043622798609
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_siglip_joint_expanded",
+      "source": "reports/clip_siglip_joint_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.759991054819682
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.82399312887353
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_siglip_joint_normalized",
+      "source": "reports/clip_siglip_joint_normalized/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.83934538240643
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.954283849094704
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_siglip_joint_normalized_control",
+      "source": "reports/clip_siglip_joint_normalized_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.49489826358491
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.378551240387795
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_siglip_joint_normalized_control_extra",
+      "source": "reports/clip_siglip_joint_normalized_control_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.423037147965795
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.394956859293085
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "clip_siglip_joint_normalized_extra",
+      "source": "reports/clip_siglip_joint_normalized_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.769286397429665
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.938315963764154
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "convnext_l384_screen_v1",
+      "source": "reports/convnext_l384_screen_v1/results.json",
+      "runs": [
+        {
+          "variant": "images_only",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 11.296345634738591
+        },
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.287612994078039
+        },
+        {
+          "variant": "images_only",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 11.425787067076278
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 12.527009651416101
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_asinh_expanded",
+      "source": "reports/dino_asinh_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.198115362997722
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.456322556543444
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_asinh_expanded_control",
+      "source": "reports/dino_asinh_expanded_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.22060455941029
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.130485520475506
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_asinh_expanded_control_extra",
+      "source": "reports/dino_asinh_expanded_control_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.508914785351475
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.436901966290208
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_asinh_expanded_extra",
+      "source": "reports/dino_asinh_expanded_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.292250666664888
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.626207668005685
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_asinh_geometry",
+      "source": "reports/dino_asinh_geometry/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.58608046311447
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.234232936196598
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_expanded_geonorm",
+      "source": "reports/dino_expanded_geonorm/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.347188339612273
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.162003339373713
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_patchmax_screen",
+      "source": "reports/dino_patchmax_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.695681695437937
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.077470090459409
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_quality_bounds5",
+      "source": "reports/dino_quality_bounds5/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.16326603790582
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.128799291795271
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_quality_bounds_control",
+      "source": "reports/dino_quality_bounds_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.355560684328221
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.190330512868824
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_screen_backbone_control_extra_seeds",
+      "source": "reports/dino_screen_backbone_control_extra_seeds/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.17708656784653
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.04401795405003
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_screen_geonorm",
+      "source": "reports/dino_screen_geonorm/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.398267316095469
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.358395732303727
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dino_screen_mixup",
+      "source": "reports/dino_screen_mixup/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.456167570808306
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.031576615318126
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinob_siglip_feature_fusion",
+      "source": "reports/dinob_siglip_feature_fusion/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.717919197489294
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.264310270770384
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinol518_fusion_control_extra",
+      "source": "reports/dinol518_fusion_control_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.558612777531032
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.122534444066034
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinol518_pca_catboost_control",
+      "source": "reports/dinol518_pca_catboost_control/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.775693349103662
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.729912684526152
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinol518_raw_catboost",
+      "source": "reports/dinol518_raw_catboost/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 13.222211731763135
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 13.025379643739175
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinol518_separate_fusion_norm",
+      "source": "reports/dinol518_separate_fusion_norm/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.454221986586665
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.49833048118127
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinol518_separate_fusion_norm_extra",
+      "source": "reports/dinol518_separate_fusion_norm_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.31293319891639
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.172660781756559
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg518_four_views_train",
+      "source": "reports/dinolreg518_four_views_train/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.372555664305166
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.358653429205392
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg518_no_pca_logistic",
+      "source": "reports/dinolreg518_no_pca_logistic/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 13.032638566099664
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.886953942670377
+        },
+        {
+          "variant": "2",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.309004301160451
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg518_pca_logistic_control",
+      "source": "reports/dinolreg518_pca_logistic_control/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.480018897738837
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.285066948173672
+        },
+        {
+          "variant": "2",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 11.548685382965484
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg518_quality_balanced",
+      "source": "reports/dinolreg518_quality_balanced/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.958550509003866
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 12.976364194441976
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg518_query_head",
+      "source": "reports/dinolreg518_query_head/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.19513798617507
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 12.912596415917484
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg518_robust_gce",
+      "source": "reports/dinolreg518_robust_gce/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.433039026078555
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.112367188412723
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg518_standardization_control_extra",
+      "source": "reports/dinolreg518_standardization_control_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.558612777531032
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.122534444066034
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg518_standardization_extra",
+      "source": "reports/dinolreg518_standardization_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.364473843838375
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.563109733690093
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg518_visual_standardization",
+      "source": "reports/dinolreg518_visual_standardization/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.429477126867058
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.516287168685302
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg_multilayer_control",
+      "source": "reports/dinolreg_multilayer_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.765025959118317
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.153507582636752
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg_multilayer_probe",
+      "source": "reports/dinolreg_multilayer_probe/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.031226030934366
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.095559246562157
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg_patchstd_screen",
+      "source": "reports/dinolreg_patchstd_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.351007269931348
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.158083905422512
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg_pca_catboost",
+      "source": "reports/dinolreg_pca_catboost/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.803606708705303
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.840967029206327
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinolreg_siglip_feature_fusion",
+      "source": "reports/dinolreg_siglip_feature_fusion/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.57387154173452
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.707418330672553
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov2_giant_screen",
+      "source": "reports/dinov2_giant_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.222182834103444
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.220043025442438
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov2_lreg336_screen_v1",
+      "source": "reports/dinov2_lreg336_screen_v1/results.json",
+      "runs": [
+        {
+          "variant": "images_only",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.078669099918429
+        },
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.33799654141107
+        },
+        {
+          "variant": "images_only",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 12.190280230738452
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.28505217204405
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov2_lreg518_screen_v1",
+      "source": "reports/dinov2_lreg518_screen_v1/results.json",
+      "runs": [
+        {
+          "variant": "images_only",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.829423398646828
+        },
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.25648220844283
+        },
+        {
+          "variant": "images_only",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.147990994353442
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.491898495790602
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov3_384_groups",
+      "source": "reports/dinov3_384_groups/results.json",
+      "runs": [
+        {
+          "variant": "base",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.241520347872498
+        },
+        {
+          "variant": "base_tri",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.33966739536634
+        },
+        {
+          "variant": "base_render",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.577249294160554
+        },
+        {
+          "variant": "base_topology",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.106105414410907
+        },
+        {
+          "variant": "base_local",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.441655623788481
+        },
+        {
+          "variant": "base_ratio",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.164832882108266
+        },
+        {
+          "variant": "base",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.36129358996791
+        },
+        {
+          "variant": "base_tri",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.102931322560371
+        },
+        {
+          "variant": "base_render",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.144116727580673
+        },
+        {
+          "variant": "base_topology",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.090273266964218
+        },
+        {
+          "variant": "base_local",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.037043490318998
+        },
+        {
+          "variant": "base_ratio",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.093535669077774
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov3_384_metric_screen",
+      "source": "reports/dinov3_384_metric_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.675171230341403
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.402168678479242
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov3_384_screen_extra_seeds",
+      "source": "reports/dinov3_384_screen_extra_seeds/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.258605978396027
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.307857830028755
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov3_384_screen_v1",
+      "source": "reports/dinov3_384_screen_v1/results.json",
+      "runs": [
+        {
+          "variant": "images_only",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.266799651845396
+        },
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.471348331069986
+        },
+        {
+          "variant": "images_only",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 12.784385532595092
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.631834225462246
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov3_descriptor_cls",
+      "source": "reports/dinov3_descriptor_cls/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.329588708277898
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.20951869741808
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov3_descriptor_patches",
+      "source": "reports/dinov3_descriptor_patches/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.149885960139805
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 12.823949660785843
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov3_kernel_ridge",
+      "source": "reports/dinov3_kernel_ridge/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.63633103228166
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.805413798480238
+        },
+        {
+          "variant": "2",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 11.463402480433018
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov3_pca_logistic",
+      "source": "reports/dinov3_pca_logistic/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.627893513430742
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.444457373265564
+        },
+        {
+          "variant": "2",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 11.706544207518856
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov3_screen_v1",
+      "source": "reports/dinov3_screen_v1/results.json",
+      "runs": [
+        {
+          "variant": "images_only",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.993211569848683
+        },
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.287190470434213
+        },
+        {
+          "variant": "images_only",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 12.83598204535207
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.016412364975336
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov3_view_relations",
+      "source": "reports/dinov3_view_relations/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.25559372671963
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.361506486190581
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "dinov3_view_relations_control",
+      "source": "reports/dinov3_view_relations_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.29839683541147
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.415749244420478
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_cls",
+      "source": "reports/feature_screen_cls/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.107400710606987
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.189354761171735
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_crop",
+      "source": "reports/feature_screen_crop/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.331141517944285
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.25838990011507
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_dropout06",
+      "source": "reports/feature_screen_dropout06/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.8903113703514
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.006497690826606
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_groups_v1",
+      "source": "reports/feature_screen_groups_v1/results.json",
+      "runs": [
+        {
+          "variant": "base",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.219568415580994
+        },
+        {
+          "variant": "base_tri",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.901496775076243
+        },
+        {
+          "variant": "base_render",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.00181734998717
+        },
+        {
+          "variant": "base_topology",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.253638358899057
+        },
+        {
+          "variant": "base_local",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.29842324040701
+        },
+        {
+          "variant": "base_ratio",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.001438537893923
+        },
+        {
+          "variant": "base",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.14840426997868
+        },
+        {
+          "variant": "base_tri",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.108296429052075
+        },
+        {
+          "variant": "base_render",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.016531652752029
+        },
+        {
+          "variant": "base_topology",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.086303503415607
+        },
+        {
+          "variant": "base_local",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.298257797178948
+        },
+        {
+          "variant": "base_ratio",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.148540000294737
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_local_expanded",
+      "source": "reports/feature_screen_local_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.22060455941029
+        },
+        {
+          "variant": "selected_local",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.301347391943592
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.130485520475506
+        },
+        {
+          "variant": "selected_local",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.377019822444773
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_local_increment",
+      "source": "reports/feature_screen_local_increment/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.355560684328221
+        },
+        {
+          "variant": "selected_local",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.611859055776147
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.190330512868824
+        },
+        {
+          "variant": "selected_local",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.210287667113993
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_local_increment_confirm",
+      "source": "reports/feature_screen_local_increment_confirm/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.17708656784653
+        },
+        {
+          "variant": "selected_local",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.310532507441213
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.04401795405003
+        },
+        {
+          "variant": "selected_local",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.139912868612127
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_patch",
+      "source": "reports/feature_screen_patch/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.227020814387584
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.20299290801145
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_positions",
+      "source": "reports/feature_screen_positions/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.356629604017778
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.144559265108505
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_quantile",
+      "source": "reports/feature_screen_quantile/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.376403276991823
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.160742538209254
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_unweighted",
+      "source": "reports/feature_screen_unweighted/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.578688891358315
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.25563529122392
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_unweighted_expanded",
+      "source": "reports/feature_screen_unweighted_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.053797131363341
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.247641298747087
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "feature_screen_v1",
+      "source": "reports/feature_screen_v1/results.json",
+      "runs": [
+        {
+          "variant": "images_only",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.746553946802791
+        },
+        {
+          "variant": "base",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.219568415580994
+        },
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.355560684328221
+        },
+        {
+          "variant": "all",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.344744858768017
+        },
+        {
+          "variant": "images_only",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 12.922766960453757
+        },
+        {
+          "variant": "base",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.14840426997868
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.190330512868824
+        },
+        {
+          "variant": "all",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.239712219542996
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "knn_dino_screen",
+      "source": "reports/knn_dino_screen/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "metrics.score",
+          11.13194264941335
+        ]
+      ]
+    },
+    {
+      "id": "knn_siglip_screen",
+      "source": "reports/knn_siglip_screen/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "metrics.score",
+          12.09702416077517
+        ]
+      ]
+    },
+    {
+      "id": "sam_b512_screen_v1",
+      "source": "reports/sam_b512_screen_v1/results.json",
+      "runs": [
+        {
+          "variant": "images_only",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 8.79569394405653
+        },
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 11.658818920957383
+        },
+        {
+          "variant": "images_only",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 9.042269844225139
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 11.905100574717258
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip2_detailtiles_screen",
+      "source": "reports/siglip2_detailtiles_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.87383288684736
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.812939880217145
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip2_detailtiles_zero_control",
+      "source": "reports/siglip2_detailtiles_zero_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.944830488725696
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.80628138313785
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip2_screen_groups",
+      "source": "reports/siglip2_screen_groups/results.json",
+      "runs": [
+        {
+          "variant": "base",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.40554969499718
+        },
+        {
+          "variant": "base_tri",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.260178033875537
+        },
+        {
+          "variant": "base_render",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.509633812348852
+        },
+        {
+          "variant": "base_topology",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.36200253985483
+        },
+        {
+          "variant": "base_local",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.131708161394965
+        },
+        {
+          "variant": "base_ratio",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.423899706146688
+        },
+        {
+          "variant": "base",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.451696263335183
+        },
+        {
+          "variant": "base_tri",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.318113625182772
+        },
+        {
+          "variant": "base_render",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.513857870828987
+        },
+        {
+          "variant": "base_topology",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.407295844150575
+        },
+        {
+          "variant": "base_local",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.543137486215723
+        },
+        {
+          "variant": "base_ratio",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.097902215453443
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_aesthetic_expanded",
+      "source": "reports/siglip_aesthetic_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.68656177348345
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.992780192253866
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_aesthetic_expanded_control_extra",
+      "source": "reports/siglip_aesthetic_expanded_control_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.761442869583643
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.82019027807075
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_aesthetic_expanded_extra",
+      "source": "reports/siglip_aesthetic_expanded_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.82319724042906
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.719314103075341
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_aesthetic_extra",
+      "source": "reports/siglip_aesthetic_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.589526808185713
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.746270228162542
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_aesthetic_screen",
+      "source": "reports/siglip_aesthetic_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.580544077922458
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.676856958596195
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_aesthetic_shaded",
+      "source": "reports/siglip_aesthetic_shaded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.680101429617114
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.735839853620565
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_aesthetic_shaded_extra",
+      "source": "reports/siglip_aesthetic_shaded_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.615402454395515
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.706060740428367
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_asinh_expanded",
+      "source": "reports/siglip_asinh_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.756948705373118
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.747634017858124
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_asinh_geometry",
+      "source": "reports/siglip_asinh_geometry/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.806667507859567
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.555991478958354
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_count_aux",
+      "source": "reports/siglip_count_aux/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.593922975453673
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.765955020598941
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_count_aux_expanded",
+      "source": "reports/siglip_count_aux_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.992587823426824
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.862071916425833
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_count_control",
+      "source": "reports/siglip_count_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.573163434488936
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.624173495738923
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_count_control_expanded",
+      "source": "reports/siglip_count_control_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.631993150849313
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.896301240226787
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_dgcnn_extra",
+      "source": "reports/siglip_dgcnn_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.5334512437929
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.649659833084474
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_dgcnn_random_extra",
+      "source": "reports/siglip_dgcnn_random_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.689099541512588
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.678924168539709
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_dgcnn_random_screen",
+      "source": "reports/siglip_dgcnn_random_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.598463492091106
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.372780025196187
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_dgcnn_screen",
+      "source": "reports/siglip_dgcnn_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.666055888071128
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.71296320785949
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_ema095",
+      "source": "reports/siglip_ema095/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.6058413589469
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.58189332848955
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_ema099",
+      "source": "reports/siglip_ema099/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.633922798568708
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.285554221473447
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_four_views_train",
+      "source": "reports/siglip_four_views_train/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.596269684780316
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.365524888093276
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_geometry_film",
+      "source": "reports/siglip_geometry_film/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.25836031149272
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.554341775354235
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_geometry_film_control",
+      "source": "reports/siglip_geometry_film_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.595822189242426
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.525696221936087
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_head128_expanded",
+      "source": "reports/siglip_head128_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.806262972060384
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.840528659377506
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_head128_screen",
+      "source": "reports/siglip_head128_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.78784904781487
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.7398609714235
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_head256_expanded_control",
+      "source": "reports/siglip_head256_expanded_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.568228196862776
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.973162075259541
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_intersection_control",
+      "source": "reports/siglip_intersection_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.590485245894888
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.862260138501581
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_intersection_screen",
+      "source": "reports/siglip_intersection_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.575142792659193
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.729837226271044
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_kernel_ridge",
+      "source": "reports/siglip_kernel_ridge/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.96704977314099
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.747047801010929
+        },
+        {
+          "variant": "2",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 11.96219971276192
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_missing_control",
+      "source": "reports/siglip_missing_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.5911926501589
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.363791984091227
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_missing_indicators",
+      "source": "reports/siglip_missing_indicators/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.612577347036227
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.558579632755563
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_no_pca_logistic",
+      "source": "reports/siglip_no_pca_logistic/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.911334773915915
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.028787499829832
+        },
+        {
+          "variant": "2",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.56805545447598
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_openshape_control",
+      "source": "reports/siglip_openshape_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.626928433208976
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.769776032582266
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_openshape_screen",
+      "source": "reports/siglip_openshape_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.572649307490298
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 12.949254920757385
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_pca_catboost",
+      "source": "reports/siglip_pca_catboost/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 13.066686703350957
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.925437484466933
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_pca_chain",
+      "source": "reports/siglip_pca_chain/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.85736717708286
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.54657474126968
+        },
+        {
+          "variant": "2",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 11.8595570216721
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_pca_logistic",
+      "source": "reports/siglip_pca_logistic/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.847016929521185
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.471848881831285
+        },
+        {
+          "variant": "2",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 11.82427838825638
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_pca_svm",
+      "source": "reports/siglip_pca_svm/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.406429033553001
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 12.898701130792727
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_pca_tabicl",
+      "source": "reports/siglip_pca_tabicl/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 11.884503184568072
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_point_random_slots",
+      "source": "reports/siglip_point_random_slots/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.521209760010887
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.659551682142226
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_point_slots",
+      "source": "reports/siglip_point_slots/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.42845119686519
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.535437898017907
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_primitive_screen",
+      "source": "reports/siglip_primitive_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.578938568878609
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.493564940995268
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_primitive_slots",
+      "source": "reports/siglip_primitive_slots/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.57610903916056
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.514976432170648
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_primitive_slots_control",
+      "source": "reports/siglip_primitive_slots_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.625639349275325
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.546129700983231
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_primitive_zero",
+      "source": "reports/siglip_primitive_zero/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.49876585897772
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.436989357924336
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_balanced",
+      "source": "reports/siglip_quality_balanced/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.460417806575686
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.594486362680009
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_bounds1",
+      "source": "reports/siglip_quality_bounds1/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.544513836860673
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.58730106769146
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_bounds5",
+      "source": "reports/siglip_quality_bounds5/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.538383975896018
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.823286297086575
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_bounds5_expanded",
+      "source": "reports/siglip_quality_bounds5_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.847311316586685
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.622391072401594
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_bounds5_extra",
+      "source": "reports/siglip_quality_bounds5_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.758397970012357
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.60323259419343
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_bounds_expanded_control",
+      "source": "reports/siglip_quality_bounds_expanded_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.568228196862776
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.973162075259541
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_rank01",
+      "source": "reports/siglip_quality_rank01/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.637051963139566
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.742340079539744
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_rank_control",
+      "source": "reports/siglip_quality_rank_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.625639349275325
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.546129700983231
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_rank_expanded",
+      "source": "reports/siglip_quality_rank_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.82993214377196
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 14.023929065845234
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_rank_expanded_control",
+      "source": "reports/siglip_quality_rank_expanded_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.568228196862776
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.973162075259541
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_rank_extra",
+      "source": "reports/siglip_quality_rank_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.622135519648735
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.749190884888476
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_quality_rank_extra_control",
+      "source": "reports/siglip_quality_rank_extra_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.647217708824048
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.645471270641266
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_query_head",
+      "source": "reports/siglip_query_head/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.048541922164954
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.265242189672888
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_raw_catboost",
+      "source": "reports/siglip_raw_catboost/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 13.27451245367542
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "metrics.score",
+          "score": 13.219683943912257
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_raw_duplicate_control",
+      "source": "reports/siglip_raw_duplicate_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.71564513703815
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.586374624194018
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_raw_shaded_joint",
+      "source": "reports/siglip_raw_shaded_joint/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.603300204776158
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.722936955479263
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_raw_shading_control_extra",
+      "source": "reports/siglip_raw_shading_control_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.647217708824048
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.645471270641266
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_rdrop_01",
+      "source": "reports/siglip_rdrop_01/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.597533994936262
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.655438045280608
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_rdrop_1",
+      "source": "reports/siglip_rdrop_1/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.562355290692413
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.408935565805677
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_rdrop_two_pass_control",
+      "source": "reports/siglip_rdrop_two_pass_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.6982753648584
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.351729137577873
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_robust_gce",
+      "source": "reports/siglip_robust_gce/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.887188801809682
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.741438284783616
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_robust_gce_expanded",
+      "source": "reports/siglip_robust_gce_expanded/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.575184073873018
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.842848148827207
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_screen_lr_control",
+      "source": "reports/siglip_screen_lr_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.625639349275325
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.546129700983231
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_screen_slower_lr",
+      "source": "reports/siglip_screen_slower_lr/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.581368294349907
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 12.798710917758648
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_separate_fusion_norm",
+      "source": "reports/siglip_separate_fusion_norm/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.699737350185114
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.47876035937415
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_shading_extra",
+      "source": "reports/siglip_shading_extra/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.802397909281975
+        },
+        {
+          "variant": "selected",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.55702821259161
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_shading_screen",
+      "source": "reports/siglip_shading_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.589689653791666
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.873811772381881
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_shape_distribution",
+      "source": "reports/siglip_shape_distribution/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.620865395609613
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.434547619167152
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_spatial_control",
+      "source": "reports/siglip_spatial_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.455877290974382
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.335371912800722
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_spatial_screen",
+      "source": "reports/siglip_spatial_screen/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.2371151873948
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.253712903368271
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_view_relations",
+      "source": "reports/siglip_view_relations/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.647337438968714
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.478849835780835
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_view_relations_control",
+      "source": "reports/siglip_view_relations_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.624985772726749
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.444315181847347
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "siglip_visual_standardization",
+      "source": "reports/siglip_visual_standardization/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.243241050748278
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.488022221500763
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_cpu_duplicate_audit",
+      "source": "reports/single19_cpu_duplicate_audit/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "reports.png_file.deterministic_group_ceiling.score",
+          20.0
+        ],
+        [
+          "reports.decoded_rgb.deterministic_group_ceiling.score",
+          20.0
+        ],
+        [
+          "reports.frozen_siglip_descriptor.deterministic_group_ceiling.score",
+          20.0
+        ],
+        [
+          "reports.decoded_rgb_plus_geometry.deterministic_group_ceiling.score",
+          20.0
+        ],
+        [
+          "reports.frozen_siglip_descriptor_plus_geometry.deterministic_group_ceiling.score",
+          20.0
+        ]
+      ]
+    },
+    {
+      "id": "single19_cpu_pls_v1",
+      "source": "reports/single19_cpu_pls_v1/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[0].calibration.score",
+          "score": 13.873121930045041
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[1].calibration.score",
+          "score": 13.873121930045041
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[2].calibration.score",
+          "score": 13.873121930045041
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[3].calibration.score",
+          "score": 13.873121930045041
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[4].calibration.score",
+          "score": 13.649669254915455
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[5].calibration.score",
+          "score": 13.649669254915455
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[6].calibration.score",
+          "score": 13.649669254915455
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[7].calibration.score",
+          "score": 13.649669254915455
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[8].calibration.score",
+          "score": 12.722796879317988
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[9].calibration.score",
+          "score": 12.722796879317988
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[10].calibration.score",
+          "score": 12.738249844355655
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "calibration_candidates[11].calibration.score",
+          "score": 12.722796879317988
+        },
+        {
+          "variant": "0",
+          "seed": null,
+          "metric_key": "screen.score",
+          "score": 12.98297791997387
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[0].calibration.score",
+          "score": 12.509661196310827
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[1].calibration.score",
+          "score": 12.509661196310827
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[2].calibration.score",
+          "score": 12.509661196310827
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[3].calibration.score",
+          "score": 12.509661196310827
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[4].calibration.score",
+          "score": 13.298174067660256
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[5].calibration.score",
+          "score": 13.298174067660256
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[6].calibration.score",
+          "score": 13.298174067660256
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[7].calibration.score",
+          "score": 13.298174067660256
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[8].calibration.score",
+          "score": 13.448690245524391
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[9].calibration.score",
+          "score": 13.448690245524391
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[10].calibration.score",
+          "score": 13.448690245524391
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "calibration_candidates[11].calibration.score",
+          "score": 13.413045578300778
+        },
+        {
+          "variant": "1",
+          "seed": null,
+          "metric_key": "screen.score",
+          "score": 12.968844277739539
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_dense_gate",
+      "source": "reports/single19_dense_gate/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.20854798482191
+        },
+        {
+          "variant": "dense",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.406006427997031
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.391656933578256
+        },
+        {
+          "variant": "dense",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.698037104875265
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_dense_gate_batch64",
+      "source": "reports/single19_dense_gate_batch64/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.584363831973647
+        },
+        {
+          "variant": "dense",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.614086975661635
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.40445434759328
+        },
+        {
+          "variant": "dense",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.388646537818016
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_domain_gate",
+      "source": "reports/single19_domain_gate/results.json",
+      "runs": [
+        {
+          "variant": "original",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.30928728907594
+        },
+        {
+          "variant": "adapted",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 11.650489439347634
+        },
+        {
+          "variant": "original",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 12.858797449095107
+        },
+        {
+          "variant": "adapted",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 11.57560598293404
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_eval_throughput",
+      "source": "reports/single19_eval_throughput/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "head_results[0].metric.score",
+          13.909406497641791
+        ],
+        [
+          "head_results[1].metric.score",
+          13.909406497641791
+        ],
+        [
+          "head_results[2].metric.score",
+          13.909406497641791
+        ]
+      ]
+    },
+    {
+      "id": "single19_head_joint",
+      "source": "reports/single19_head_joint/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.625639349275325
+        },
+        {
+          "variant": "0",
+          "seed": 42,
+          "metric_key": "direct_metrics.score",
+          "score": 13.40304798714908
+        },
+        {
+          "variant": "1",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.411055933472946
+        },
+        {
+          "variant": "1",
+          "seed": 42,
+          "metric_key": "direct_metrics.score",
+          "score": 13.663658116768199
+        },
+        {
+          "variant": "2",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.546129700983231
+        },
+        {
+          "variant": "2",
+          "seed": 43,
+          "metric_key": "direct_metrics.score",
+          "score": 13.569145160423911
+        },
+        {
+          "variant": "3",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.714270924286867
+        },
+        {
+          "variant": "3",
+          "seed": 43,
+          "metric_key": "direct_metrics.score",
+          "score": 13.637642571796444
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_head_joint_expanded",
+      "source": "reports/single19_head_joint_expanded/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.568228196862776
+        },
+        {
+          "variant": "0",
+          "seed": 42,
+          "metric_key": "direct_metrics.score",
+          "score": 13.87303231505786
+        },
+        {
+          "variant": "1",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.758863434491433
+        },
+        {
+          "variant": "1",
+          "seed": 42,
+          "metric_key": "direct_metrics.score",
+          "score": 13.833645953164226
+        },
+        {
+          "variant": "2",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.918959995303481
+        },
+        {
+          "variant": "2",
+          "seed": 43,
+          "metric_key": "direct_metrics.score",
+          "score": 13.91782323043296
+        },
+        {
+          "variant": "3",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.79222908707276
+        },
+        {
+          "variant": "3",
+          "seed": 43,
+          "metric_key": "direct_metrics.score",
+          "score": 13.838810543757686
+        },
+        {
+          "variant": "4",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.765338836778852
+        },
+        {
+          "variant": "4",
+          "seed": 44,
+          "metric_key": "direct_metrics.score",
+          "score": 13.785525859779035
+        },
+        {
+          "variant": "5",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.76662900074906
+        },
+        {
+          "variant": "5",
+          "seed": 44,
+          "metric_key": "direct_metrics.score",
+          "score": 13.774679747160086
+        },
+        {
+          "variant": "6",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.815642659894953
+        },
+        {
+          "variant": "6",
+          "seed": 45,
+          "metric_key": "direct_metrics.score",
+          "score": 13.54538919364555
+        },
+        {
+          "variant": "7",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.967380332116935
+        },
+        {
+          "variant": "7",
+          "seed": 45,
+          "metric_key": "direct_metrics.score",
+          "score": 13.915947842022454
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_knn_full",
+      "source": "reports/single19_knn_full/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "candidate.score",
+          12.545805000688013
+        ],
+        [
+          "simple_knn_exact_ids.score",
+          12.09702416077517
+        ],
+        [
+          "neural_metric_controls[0].score",
+          13.325875148188402
+        ],
+        [
+          "neural_metric_controls[1].score",
+          13.6197483379381
+        ]
+      ]
+    },
+    {
+      "id": "single19_metric_rank01",
+      "source": "reports/single19_metric_rank01/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.106850443907948
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.445787048735482
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_metric_rank_control",
+      "source": "reports/single19_metric_rank_control/results.json",
+      "runs": [
+        {
+          "variant": "selected",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.325875148188402
+        },
+        {
+          "variant": "selected",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.6197483379381
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_quality_curriculum",
+      "source": "reports/single19_quality_curriculum/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.325875148188402
+        },
+        {
+          "variant": "curriculum",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.309796055247036
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.6197483379381
+        },
+        {
+          "variant": "curriculum",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.335236102670379
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_quality_feature_adversary",
+      "source": "reports/single19_quality_feature_adversary/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.325875148188402
+        },
+        {
+          "variant": "adversarial",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.20883469417334
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.6197483379381
+        },
+        {
+          "variant": "adversarial",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.475337454128237
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_quality_strata_gate",
+      "source": "reports/single19_quality_strata_gate/results.json",
+      "runs": [
+        {
+          "variant": "0",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.325875148188402
+        },
+        {
+          "variant": "1",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 12.913827670937962
+        },
+        {
+          "variant": "2",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.6197483379381
+        },
+        {
+          "variant": "3",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.673998816833324
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_sam_gate",
+      "source": "reports/single19_sam_gate/results.json",
+      "runs": [
+        {
+          "variant": "rho0",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.325875148188402
+        },
+        {
+          "variant": "rho005",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.212329978897355
+        },
+        {
+          "variant": "rho0",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.6197483379381
+        },
+        {
+          "variant": "rho005",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.236993750324482
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_sam_gate_independent",
+      "source": "reports/single19_sam_gate_independent/results.json",
+      "runs": [
+        {
+          "variant": "rho0",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.325875148188402
+        },
+        {
+          "variant": "rho005",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.212329978897355
+        },
+        {
+          "variant": "rho0",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.6197483379381
+        },
+        {
+          "variant": "rho005",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.236993750324482
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_topology_csr",
+      "source": "reports/single19_topology_csr/results.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "single19_topology_csr_retry",
+      "source": "reports/single19_topology_csr_retry/results.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "single19_topology_feasibility",
+      "source": "reports/single19_topology_feasibility/results.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "single19_topology_gate",
+      "source": "reports/single19_topology_gate/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.092140591226011
+        },
+        {
+          "variant": "noedges",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.01101853808484
+        },
+        {
+          "variant": "adjacency",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.12843816278679
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.530026456616774
+        },
+        {
+          "variant": "noedges",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.57031972262547
+        },
+        {
+          "variant": "adjacency",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.531739239686402
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_view_mil_aux",
+      "source": "reports/single19_view_mil_aux/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.325875148188402
+        },
+        {
+          "variant": "mil",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.339621816999504
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.6197483379381
+        },
+        {
+          "variant": "mil",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.60854003264608
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_view_pool",
+      "source": "reports/single19_view_pool/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.325875148188402
+        },
+        {
+          "variant": "covariance",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.043003757828245
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.6197483379381
+        },
+        {
+          "variant": "covariance",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.446912182191063
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_view_pool_superseded_control",
+      "source": "reports/single19_view_pool_superseded_control/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.291458805468949
+        },
+        {
+          "variant": "covariance",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.043003757828245
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.69365621854158
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_visual_geo_gate",
+      "source": "reports/single19_visual_geo_gate/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.646194347300575
+        },
+        {
+          "variant": "visual",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.663216668239613
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.49824186697862
+        },
+        {
+          "variant": "visual",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.76280128275142
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_visual_geo_gate_expanded",
+      "source": "reports/single19_visual_geo_gate_expanded/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.57889374263225
+        },
+        {
+          "variant": "visual",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.721631466269177
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.979222168888734
+        },
+        {
+          "variant": "visual",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.921627306630313
+        },
+        {
+          "variant": "zero",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.75148016544021
+        },
+        {
+          "variant": "visual",
+          "seed": 44,
+          "metric_key": "metrics.score",
+          "score": 13.93800052856989
+        },
+        {
+          "variant": "zero",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.873063274390415
+        },
+        {
+          "variant": "visual",
+          "seed": 45,
+          "metric_key": "metrics.score",
+          "score": 13.706467025437572
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "single19_visual_geometry_aux",
+      "source": "reports/single19_visual_geometry_aux/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.325875148188402
+        },
+        {
+          "variant": "aux",
+          "seed": 42,
+          "metric_key": "metrics.score",
+          "score": 13.263160149492812
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.6197483379381
+        },
+        {
+          "variant": "aux",
+          "seed": 43,
+          "metric_key": "metrics.score",
+          "score": 13.38497959495843
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "aesthetic_expanded_comparison",
+      "source": "reports/aesthetic_expanded_comparison.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "base_stat_fusion_epoch1_comparison",
+      "source": "reports/base_stat_fusion_epoch1_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.994054087606859
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.224990755797212
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          14.037024514044825
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.253251667438008
+        ]
+      ]
+    },
+    {
+      "id": "base_stat_fusion_epoch2_comparison",
+      "source": "reports/base_stat_fusion_epoch2_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.994054087606859
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.224990755797212
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.979710711327815
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.269774066655355
+        ]
+      ]
+    },
+    {
+      "id": "clip_shaded12_epoch1_comparison",
+      "source": "reports/clip_shaded12_epoch1_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          14.163814641651179
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.382989568790535
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          14.159690688292015
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.301517095673724
+        ]
+      ]
+    },
+    {
+      "id": "clip_shaded12_final_comparison",
+      "source": "reports/clip_shaded12_final_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          14.163814641651179
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.382989568790535
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          14.159690688292015
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.301517095673724
+        ]
+      ]
+    },
+    {
+      "id": "clip_shaded_head_comparison",
+      "source": "reports/clip_shaded_head_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          14.163814641651179
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.382989568790535
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.869380180462203
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.095835264566801
+        ]
+      ]
+    },
+    {
+      "id": "clip_shading_comparison",
+      "source": "reports/clip_shading_comparison.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "clip_siglip_normalized_comparison",
+      "source": "reports/clip_siglip_normalized_comparison.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "colab_reproduction_comparison",
+      "source": "reports/colab_reproduction_comparison.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "dino_geonorm_full_comparison",
+      "source": "reports/dino_geonorm_full_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.758287432873315
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          13.998933668723872
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.833644609058906
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.07189830451368
+        ]
+      ]
+    },
+    {
+      "id": "dinov2_allblocks_epoch2_comparison",
+      "source": "reports/dinov2_allblocks_epoch2_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.994054087606859
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.224990755797212
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.983089802842546
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.195982865678424
+        ]
+      ]
+    },
+    {
+      "id": "dinov2_allblocks_final_comparison",
+      "source": "reports/dinov2_allblocks_final_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.994054087606859
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.224990755797212
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.954739450028146
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.293259462879899
+        ]
+      ]
+    },
+    {
+      "id": "dinov2_finetune_epoch1_comparison",
+      "source": "reports/dinov2_finetune_epoch1_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.7172732525152
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          13.960617511727076
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.777206118703521
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          13.958954988455883
+        ]
+      ]
+    },
+    {
+      "id": "dinov2_finetune_epoch2_comparison",
+      "source": "reports/dinov2_finetune_epoch2_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.7172732525152
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          13.960617511727076
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.995950611134585
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.198799071405283
+        ]
+      ]
+    },
+    {
+      "id": "dinov2_finetune_final_comparison",
+      "source": "reports/dinov2_finetune_final_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.994054087606859
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.224990755797212
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          14.081486693002908
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.250477292540635
+        ]
+      ]
+    },
+    {
+      "id": "dinov2_local_comparison",
+      "source": "reports/dinov2_local_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.7172732525152
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          13.960617511727076
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.73453272470687
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.010277310628819
+        ]
+      ]
+    },
+    {
+      "id": "dinov2_resolution_comparison",
+      "source": "reports/dinov2_resolution_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.7172732525152
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          13.960617511727076
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.881447848700631
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.08754417296533
+        ]
+      ]
+    },
+    {
+      "id": "dinov2_stat_bce_comparison",
+      "source": "reports/dinov2_stat_bce_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.994054087606859
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.224990755797212
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.7172732525152
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          13.960617511727076
+        ]
+      ]
+    },
+    {
+      "id": "dinov2_stat_metric_comparison",
+      "source": "reports/dinov2_stat_metric_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.994054087606859
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.224990755797212
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.702113714565204
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          13.92585344935448
+        ]
+      ]
+    },
+    {
+      "id": "dinov3_screen_comparison",
+      "source": "reports/dinov3_screen_comparison.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "fp32_colab_comparison",
+      "source": "reports/fp32_colab_comparison.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "local_reproduction_comparison",
+      "source": "reports/local_reproduction_comparison.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "siglip2_bce_comparison",
+      "source": "reports/siglip2_bce_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.994054087606859
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.224990755797212
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.79819924422145
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.234943079167532
+        ]
+      ]
+    },
+    {
+      "id": "siglip2_finetune_epoch1_comparison",
+      "source": "reports/siglip2_finetune_epoch1_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.994054087606859
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.224990755797212
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          14.163814641651179
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.382989568790535
+        ]
+      ]
+    },
+    {
+      "id": "siglip2_finetune_final_comparison",
+      "source": "reports/siglip2_finetune_final_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.994054087606859
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.224990755797212
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          14.163814641651179
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.382989568790535
+        ]
+      ]
+    },
+    {
+      "id": "siglip2_fullblocks_epoch1_comparison",
+      "source": "reports/siglip2_fullblocks_epoch1_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          14.163814641651179
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.382989568790535
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          14.00663740642997
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.180601722843399
+        ]
+      ]
+    },
+    {
+      "id": "siglip2_metric_finetune_comparison",
+      "source": "reports/siglip2_metric_finetune_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          14.163814641651179
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.382989568790535
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          14.288069684233648
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.464499929321878
+        ]
+      ]
+    },
+    {
+      "id": "siglip2_rank_head_comparison",
+      "source": "reports/siglip2_rank_head_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          13.79819924422145
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.234943079167532
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.936434477196457
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.230065975672428
+        ]
+      ]
+    },
+    {
+      "id": "siglip_aesthetic_shaded_comparison",
+      "source": "reports/siglip_aesthetic_shaded_comparison.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "siglip_fullblocks_final_comparison",
+      "source": "reports/siglip_fullblocks_final_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          14.163814641651179
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.382989568790535
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.884279669013715
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.256828779336036
+        ]
+      ]
+    },
+    {
+      "id": "single19_convnext_large_comparison",
+      "source": "reports/single19_convnext_large_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          14.288069684233648
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.464499929321878
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.968868995983366
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.231264853425113
+        ]
+      ]
+    },
+    {
+      "id": "single19_metric_rank_comparison",
+      "source": "reports/single19_metric_rank_comparison.json",
+      "runs": [],
+      "metrics": []
+    },
+    {
+      "id": "single19_siglip_last1_fold1_comparison",
+      "source": "reports/single19_siglip_last1_fold1_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          14.23286873153698
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.536751809949958
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          14.34117804459412
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.547494328994903
+        ]
+      ]
+    },
+    {
+      "id": "single19_siglip_pool_fold0_comparison",
+      "source": "reports/single19_siglip_pool_fold0_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          14.288069684233648
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.464499929321878
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          13.995873961704877
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.319935478200097
+        ]
+      ]
+    },
+    {
+      "id": "single19_siglip_pool_fold1_comparison",
+      "source": "reports/single19_siglip_pool_fold1_comparison.json",
+      "runs": [],
+      "metrics": [
+        [
+          "results.baseline.cross_calibrated.score",
+          14.23286873153698
+        ],
+        [
+          "results.baseline.same_rows_tuned.score",
+          14.536751809949958
+        ],
+        [
+          "results.candidate.cross_calibrated.score",
+          14.37765537330103
+        ],
+        [
+          "results.candidate.same_rows_tuned.score",
+          14.583865784758174
+        ]
+      ]
+    },
+    {
+      "id": "20260907_blend_selection_fold0_r01",
+      "source": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "outcomes[0].pooled_metrics.score",
+          14.370635167082106
+        ],
+        [
+          "outcomes[1].pooled_metrics.score",
+          14.351757784205573
+        ],
+        [
+          "outcomes[2].pooled_metrics.score",
+          14.413550642045028
+        ],
+        [
+          "outcomes[3].pooled_metrics.score",
+          14.409455959533723
+        ],
+        [
+          "outcomes[4].pooled_metrics.score",
+          14.346012725371988
+        ],
+        [
+          "outcomes[5].pooled_metrics.score",
+          14.350680886703799
+        ],
+        [
+          "outcomes[6].pooled_metrics.score",
+          14.383904970331596
+        ],
+        [
+          "outcomes[7].pooled_metrics.score",
+          14.418959873780642
+        ]
+      ],
+      "protocol": "3003 original fold0 rows, fixed recipe weights, 3-part crossfit alpha/rule/thresholds; reused development data",
+      "variant_order": [
+        "baseline",
+        "replace_old_siglip_finetune_with_siglip_metric",
+        "replace_siglip_with_normal_reflection_epoch1",
+        "baseline_plus_10pct_stat",
+        "baseline_plus_10pct_old_convnext_runb",
+        "baseline_plus_10pct_shaded_clip",
+        "baseline_plus_10pct_convnext_large",
+        "replace_dino_finetune_with_dino_allblocks"
+      ]
+    },
+    {
+      "id": "20260907_fullrefit_stat_pair_r01",
+      "source": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "outcomes[0].crossfit_metrics.score",
+          14.370635167082106
+        ],
+        [
+          "outcomes[1].crossfit_metrics.score",
+          14.32986205544453
+        ],
+        [
+          "outcomes[2].crossfit_metrics.score",
+          14.409455959533723
+        ]
+      ],
+      "protocol": "fold0 cached crossfit, reused development; second is post-hoc block ablation; LB unknown"
+    },
+    {
+      "id": "20260907_stat10_defects_only_r01",
+      "source": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "metrics.score",
+          14.389712622909837
+        ]
+      ],
+      "protocol": "fold0 cached crossfit, reused development; second is post-hoc block ablation; LB unknown"
+    },
+    {
+      "id": "20260907_quality_two_stage_fold0_r02",
+      "source": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/results.json",
+      "metrics": [
+        [
+          "pooled[0].metrics.score",
+          14.18732826642237
+        ],
+        [
+          "pooled[1].metrics.score",
+          14.037488341761563
+        ],
+        [
+          "pooled[2].metrics.score",
+          14.18732826642237
+        ],
+        [
+          "pooled[3].metrics.score",
+          14.11549151939574
+        ],
+        [
+          "pooled[4].metrics.score",
+          14.167993558038729
+        ],
+        [
+          "pooled[5].metrics.score",
+          13.955703459976686
+        ],
+        [
+          "pooled[6].metrics.score",
+          14.18732826642237
+        ],
+        [
+          "pooled[7].metrics.score",
+          14.176937075659717
+        ],
+        [
+          "pooled[8].metrics.score",
+          14.173853329343867
+        ],
+        [
+          "pooled[9].metrics.score",
+          14.394681775136291
+        ],
+        [
+          "pooled[10].metrics.score",
+          14.169098025610056
+        ],
+        [
+          "pooled[11].metrics.score",
+          14.398539055753456
+        ],
+        [
+          "pooled[12].metrics.score",
+          14.210209831848326
+        ],
+        [
+          "pooled[13].metrics.score",
+          14.41667437312151
+        ],
+        [
+          "pooled[14].metrics.score",
+          14.224736990548674
+        ],
+        [
+          "pooled[15].metrics.score",
+          14.366669247311346
+        ],
+        [
+          "pooled[16].metrics.score",
+          14.482287809492238
+        ],
+        [
+          "pooled[17].metrics.score",
+          14.405697169244188
+        ]
+      ],
+      "runs": [],
+      "variant_order": [
+        "reference_direct_seed42",
+        "defects_only_logistic_c01_pure_seed42",
+        "defects_only_logistic_c01_hybrid_seed42",
+        "defects_only_catboost_d3_pure_seed42",
+        "defects_only_catboost_d3_hybrid_seed42",
+        "augmented_logistic_c01_pure_seed42",
+        "augmented_logistic_c01_hybrid_seed42",
+        "augmented_catboost_d3_pure_seed42",
+        "augmented_catboost_d3_hybrid_seed42",
+        "reference_direct_seed43",
+        "defects_only_logistic_c01_pure_seed43",
+        "defects_only_logistic_c01_hybrid_seed43",
+        "defects_only_catboost_d3_pure_seed43",
+        "defects_only_catboost_d3_hybrid_seed43",
+        "augmented_logistic_c01_pure_seed43",
+        "augmented_logistic_c01_hybrid_seed43",
+        "augmented_catboost_d3_pure_seed43",
+        "augmented_catboost_d3_hybrid_seed43"
+      ],
+      "protocol": "3 outer partitions of original fold0; disjoint meta-fit/cal/held; 2 inner split seeds; fixed defects"
+    },
+    {
+      "id": "20260907_full_oof_stacking_r01",
+      "source": "experiments/ensembles/reports/20260907_full_oof_stacking_r01/baseline_correction.json",
+      "runs": [],
+      "metrics": [
+        [
+          "corrected_references.42.metrics.score",
+          14.354927548531842
+        ],
+        [
+          "methods[1].metrics.score",
+          14.292355105184754
+        ],
+        [
+          "methods[1].delta",
+          -0.06257244334708822
+        ],
+        [
+          "corrected_references.43.metrics.score",
+          14.323165394724398
+        ],
+        [
+          "methods[3].metrics.score",
+          14.306749440491132
+        ],
+        [
+          "methods[3].delta",
+          -0.016415954233266916
+        ]
+      ],
+      "variant_order": [
+        "corrected_reference_seed42",
+        "catboost_seed42",
+        "corrected_reference_seed43",
+        "catboost_seed43"
+      ],
+      "protocol": "8964 full OOF rows; all 11 targets; original outer folds; disjoint meta-fit/calibration; corrected historical reference by source name"
+    },
+    {
+      "id": "20260907_current_full_stacking_fold0_r01",
+      "source": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "pooled[0].metrics.score",
+          13.901972856077482
+        ],
+        [
+          "pooled[1].metrics.score",
+          13.993914759645453
+        ],
+        [
+          "pooled[2].metrics.score",
+          13.846656280662453
+        ],
+        [
+          "pooled[3].metrics.score",
+          13.979594416607235
+        ],
+        [
+          "pooled[4].metrics.score",
+          14.39746530331503
+        ],
+        [
+          "pooled[5].metrics.score",
+          14.362773636564054
+        ],
+        [
+          "pooled[6].metrics.score",
+          14.14733394161856
+        ],
+        [
+          "pooled[7].metrics.score",
+          14.277998258484805
+        ]
+      ],
+      "variant_order": [
+        "baseline_s42",
+        "logistic_same_label_s42",
+        "logistic_cross_label_s42",
+        "catboost_cross_label_s42",
+        "baseline_s43",
+        "logistic_same_label_s43",
+        "logistic_cross_label_s43",
+        "catboost_cross_label_s43"
+      ],
+      "protocol": "3003 fold0, all-target stacking, disjoint meta-fit/cal/held, two repeated split seeds"
+    },
+    {
+      "id": "20260907_data_structure_audit_r03",
+      "source": "experiments/ensembles/reports/20260907_data_structure_audit_r03/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "domain_oof_auc",
+          0.4967568330121683
+        ]
+      ],
+      "protocol": "CPU diagnostic or exploratory calibration follow-up; see experiment card, no independent LB score"
+    },
+    {
+      "id": "20260907_error_headroom_audit_r01",
+      "source": "experiments/ensembles/reports/20260907_error_headroom_audit_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "CPU diagnostic or exploratory calibration follow-up; see experiment card, no independent LB score"
+    },
+    {
+      "id": "20260907_semantic_error_audit_r01",
+      "source": "experiments/ensembles/reports/20260907_semantic_error_audit_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "CPU diagnostic or exploratory calibration follow-up; see experiment card, no independent LB score"
+    },
+    {
+      "id": "20260907_quality_calibration_stability_r01",
+      "source": "experiments/ensembles/reports/20260907_quality_calibration_stability_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "CPU diagnostic or exploratory calibration follow-up; see experiment card, no independent LB score"
+    },
+    {
+      "id": "20260907_semantic_neighbors_audit_r01",
+      "source": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/current_results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "CPU diagnostic, reference folds1/2 for fold0 queries; current baseline seeds42/43; descriptive ROC/AP not a candidate challenge score"
+    },
+    {
+      "id": "20260907_simple_lowpoly_gate_r02",
+      "source": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "summaries[0].score_delta",
+          -0.0019131290897558273
+        ],
+        [
+          "summaries[1].score_delta",
+          0.007039995337319027
+        ],
+        [
+          "summaries[2].score_delta",
+          0.0
+        ],
+        [
+          "summaries[3].score_delta",
+          -0.0033216510436027136
+        ]
+      ],
+      "protocol": "Exact block baseline; fit-internal gate label crossfit; cal-only threshold/supports; frozen quality and8otherdefects; reused fold0 exploratory"
+    },
+    {
+      "id": "20260907_relative_geometry_head_r01",
+      "source": "experiments/siglip/reports/20260907_relative_geometry_head_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "comparisons[0].delta",
+          -0.031082258618218006
+        ],
+        [
+          "comparisons[1].delta",
+          0.12770070904993247
+        ]
+      ],
+      "protocol": "See card; no independent leaderboard score, exploratory fixed-protocol evidence"
+    },
+    {
+      "id": "20260907_relative_geometry_features_r01",
+      "source": "experiments/geometry/reports/20260907_relative_geometry_features_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "See card; no independent leaderboard score, exploratory fixed-protocol evidence"
+    },
+    {
+      "id": "20260907_neighbor_quality_residual_r01",
+      "source": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "See card; no independent leaderboard score, exploratory fixed-protocol evidence"
+    },
+    {
+      "id": "20260907_relative_geometry_head_fold1_r01",
+      "source": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "comparisons[0].delta",
+          -0.0036342421594977026
+        ],
+        [
+          "comparisons[1].delta",
+          -0.020311230354625565
+        ]
+      ],
+      "protocol": "See card: descriptive diagnostic or development validation, not independent LB evidence"
+    },
+    {
+      "id": "20260907_siglip_full_oof_fold2_s42_r01",
+      "source": "experiments/siglip/reports/20260907_siglip_full_oof_fold2_s42_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "history[1].metrics.score",
+          14.479082496710767
+        ]
+      ],
+      "protocol": "See card: descriptive diagnostic or development validation, not independent LB evidence"
+    },
+    {
+      "id": "20260907_normal_structure_diagnostic_r01",
+      "source": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "See card: descriptive diagnostic or development validation, not independent LB evidence"
+    },
+    {
+      "id": "20260907_normal_structure_confound_audit_r01",
+      "source": "experiments/image_backbones/reports/20260907_normal_structure_confound_audit_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "density_foreground_correlation",
+          0.8801092644981977
+        ]
+      ],
+      "protocol": "Descriptive occupancy confounding audit; no F1"
+    },
+    {
+      "id": "20260907_siglip_full_oof_diagnostics_r01",
+      "source": "experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "crosscalibration.pooled_metrics.score",
+          14.189070030135822
+        ]
+      ],
+      "protocol": "8964 SigLIP OOF three disjoint crosscal partitions, checkpoint selection not nested"
+    },
+    {
+      "id": "20260907_dino_full_oof_fold1_s42_r01",
+      "source": "experiments/dino/reports/20260907_dino_full_oof_fold1_s42_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "history[2].metrics.score",
+          14.44283217788847
+        ]
+      ],
+      "protocol": "ownfold checkpoint and calibration selected; not independent score"
+    },
+    {
+      "id": "20260907_strong_full_oof_stacking_r01",
+      "source": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "comparisons[0].delta",
+          0.03860836681494817
+        ],
+        [
+          "comparisons[1].delta",
+          0.0004974637383785563
+        ],
+        [
+          "comparisons[2].delta",
+          0.03903954202922577
+        ],
+        [
+          "comparisons[3].delta",
+          0.053191493984563465
+        ],
+        [
+          "comparisons[4].delta",
+          -0.003272555889532569
+        ],
+        [
+          "comparisons[5].delta",
+          0.009188788795967184
+        ]
+      ],
+      "protocol": "Full8964 development OOF stack, meta fit/cal/helddisjoint but basecheckpoint selection notnested"
+    },
+    {
+      "id": "20260907_strong_stack_logistic_refit_r01",
+      "source": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "11same-label meta models fit8964; calmeanmetaOOFseed42/43;669test predictions; no new validation score"
+    },
+    {
+      "id": "20260907_dino_fold12_test_inference_r01",
+      "source": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "Test inference only; no local/LB score"
+    },
+    {
+      "id": "20260907_old_siglip_new_dino_stack_r01",
+      "source": "experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "Test inference only; no local/LB score"
+    },
+    {
+      "id": "20260907_old_siglip_new_dino_ablation_r01",
+      "source": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "Counterfactualtestonly DINOreplacement in oldbestblend, no score"
+    },
+    {
+      "id": "20260907_hpr_visibility_probe_r01",
+      "source": "experiments/geometry/reports/20260907_hpr_visibility_probe_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "completed_rows",
+          48
+        ],
+        [
+          "seconds",
+          2.7605959229986183
+        ]
+      ],
+      "protocol": "Descriptive HPR sampled-point visibility feasibility; 48 fixed nonfold0 rows, no F1 or generalization claim"
+    }
+  ],
+  "model_directories": [
+    {
+      "path": "experiments/baseline_and_other/models/models",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": [
+        "oof_image_fold_0.csv",
+        "oof_image_fold_1.csv",
+        "oof_image_fold_2.csv",
+        "oof_image.csv",
+        "oof_geometry.csv"
+      ]
+    },
+    {
+      "path": "experiments/tabular/models/models_base_no_stat_control_smoke",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/tabular/models/models_base_stat_fusion",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/tabular/models/models_base_stat_fusion_smoke",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/tabular/models/models_cat2",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": [
+        "oof_geometry.csv"
+      ]
+    },
+    {
+      "path": "experiments/clip/models/models_clip_shaded12_finetune",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/clip/models/models_clip_shaded12_smoke",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/clip/models/models_clip_shaded_bce",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/clip/models/models_clip_shaded_finetune",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/clip/models/models_clip_shaded_gradient_smoke",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/geometry/models/models_dgcnn_finetune_gate",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_allblocks",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_allblocks_smoke",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_b336_linear",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_b518_bce",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_b518_linear",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_finetune",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_finetune_smoke",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_finetune_update_smoke",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_geonorm_bce",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_geonorm_control",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_local_bce",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_stat_bce",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov2_stat_metric",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov3_bce",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/dino/models/models_dinov3_finetune",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/dino/models/models_dinov3_finetune_smoke",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/image_backbones/models/models_effnet",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": [
+        "oof_image_fold_0.csv",
+        "oof_image_fold_1.csv",
+        "oof_image_fold_2.csv",
+        "oof_image.csv"
+      ]
+    },
+    {
+      "path": "experiments/geometry/models/models_geometry_logloss",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": [
+        "oof_geometry.csv"
+      ]
+    },
+    {
+      "path": "experiments/geometry/models/models_meshnet_gate",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": []
+    },
+    {
+      "path": "models_research",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models_runA",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": [
+        "oof_image_fold_0.csv",
+        "oof_image_fold_1.csv",
+        "oof_image_fold_2.csv",
+        "oof_image.csv",
+        "oof_geometry.csv"
+      ]
+    },
+    {
+      "path": "experiments/ensembles/models/models_runB",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": [
+        "oof_image_fold_0.csv",
+        "oof_image_fold_1.csv",
+        "oof_no_tta_fold_0.csv",
+        "oof_image_fold_2.csv",
+        "oof_image.csv"
+      ]
+    },
+    {
+      "path": "experiments/siglip/models/models_siglip2_bce_fold1_v1",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_1.csv"
+      ]
+    },
+    {
+      "path": "experiments/siglip/models/models_siglip2_finetune",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/siglip/models/models_siglip2_finetune_smoke",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/siglip/models/models_siglip2_fullblocks",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/siglip/models/models_siglip2_fullblocks_smoke",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/siglip/models/models_siglip2_metric_finetune_v1",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/siglip/models/models_siglip2_metric_smoke_v1",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/siglip/models/models_siglip2_metric_smoke_v2",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/siglip/models/models_siglip2_metric_smoke_v3",
+      "config_exists": true,
+      "history_exists": false,
+      "oof_files": []
+    },
+    {
+      "path": "experiments/siglip/models/models_siglip2_rank_head_v1",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/siglip/models/models_siglip2_so400m_bce",
+      "config_exists": true,
+      "history_exists": true,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    },
+    {
+      "path": "experiments/ensembles/models/models_stacking",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": [
+        "oof_same_label.csv",
+        "oof_cross_label.csv"
+      ]
+    },
+    {
+      "path": "experiments/tabular/models/models_stat_v1",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": [
+        "oof_geometry.csv"
+      ]
+    },
+    {
+      "path": "experiments/geometry/models/models_topology",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": [
+        "oof_geometry.csv"
+      ]
+    },
+    {
+      "path": "experiments/geometry/models/models_topology_logloss",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": [
+        "oof_geometry.csv"
+      ]
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models_v8",
+      "config_exists": false,
+      "history_exists": false,
+      "oof_files": [
+        "oof_image_fold_0.csv"
+      ]
+    }
+  ],
+  "coverage": {
+    "scope": "reports/*/results.json excluding packages, reports/*comparison.json, root models* directories, plus curated current and ensemble records",
+    "result_records": 225,
+    "model_directories": 49,
+    "limitations": "Logs-only runs and nested custom schemas remain referenced through artifact inventory; no claim that each artifact is an experiment."
+  },
+  "artifact_layout": {
+    "index": "experiments/README.md",
+    "migration_manifest": "experiments/path_migration.json",
+    "historical_pattern": "experiments/<family>/{reports,models}/<original_name>",
+    "legacy_paths": "reports aliases retained; root aliases retired, use canonical model paths",
+    "protected_campaign_paths": [
+      "reports/single19_*",
+      "models_research/"
+    ],
+    "root_alias_retirement": "experiments/root_alias_retirement.json"
+  }
+}

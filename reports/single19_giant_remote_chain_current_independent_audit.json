@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "audit_type": "local_read_only_current_remote_monitoring_chain",
+  "pinned_artifacts": {
+    "giant_provenance_sha256": "8c548d685155a9f87e1537bb662285efaa85e22bac0aabdf0a0a5fa980fdfb4f",
+    "collector_provenance_sha256": "d4783d509d1e15c343ae98cd0beb3540296b2cc30ebaaa02a5ea372313334c56",
+    "eva_preparation_sha256": "d6beff6a0d05630f6282088c36c84daa82df5b395a9381986b292215d8603a71",
+    "eva_live_provenance_sha256": "3b84c0ff3b0c15945a2de58bf8e32e5e93a27d8dd7da08a84fb8f6bc0bfd10b1"
+  },
+  "observed_chain": {
+    "giant": {
+      "pid": 481437,
+      "starttime": "20905838",
+      "cmd_sha256": "747c8879426a95a49e4b8bf499ad6d113817b4aa077e4ccd1a7bf8d2f2f8a802",
+      "stage": "remote_pipeline_dispatched",
+      "transport_child_pid": 482001
+    },
+    "collector": {
+      "pid": 482790,
+      "starttime": "20927802",
+      "cmd_sha256": "b8f4bcf72409426e8a2b3ec5f3c09219835f2d1a1c1edead94bd16ffd13c2bee",
+      "stage": "waiting_exact_giant_terminal",
+      "network_attempts": 0
+    },
+    "eva": {
+      "pid": 512308,
+      "starttime": "21424379",
+      "cmd_sha256": "8f04e50d09005f7640d3a09e0350adb0285ca59c5155a0f42008fafaada743eb",
+      "stage": "waiting_both_exact_dependencies",
+      "network_started": false,
+      "transport_child_present": false
+    }
+  },
+  "checks": {
+    "all_three_exact_process_identities_live": true,
+    "all_preparation_and_transitive_pins_match": true,
+    "dependency_provenance_hashes_pinned": true,
+    "giant_remote_pipeline_still_nonterminal": true,
+    "collector_waiting_exact_giant_no_network": true,
+    "eva_waiting_both_no_network": true,
+    "collector_output_absent": true,
+    "eva_session_lease_not_acquired": true,
+    "eva_has_no_transport_child": true,
+    "no_automatic_mutating_restart_paths": true,
+    "only_giant_read_observation_has_bounded_transient_retry": true,
+    "terminal_binding_uses_identity_cmd_owner_and_success": true,
+    "eva_lease_path_fixed_not_cli_substitutable": true,
+    "lease_owner_child_identity_fail_closed": true,
+    "immutable_claims_prevent_same_prefix_replay": true,
+    "no_token_or_assignment_mutation_contract": true,
+    "current_stage_forbids_eva_launch": true
+  },
+  "decision": {
+    "change_token_or_assignment": false,
+    "launch_eva_now": false,
+    "required_next_evidence": "Exact Giant terminal complete/exit0, one-shot collector immutable output with independent audit pass, then exact dependency recheck and lease acquisition"
+  },
+  "scope_limit": "Valid under local filesystem/process-owner trust; no remote observation or mutation performed.",
+  "no_colab_network_mutation": true
+}

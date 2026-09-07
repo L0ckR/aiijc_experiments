@@ -1,0 +1,66 @@
+{
+  "rows": 2965,
+  "fold": 1,
+  "paths": {
+    "baseline": "reports/single19_pool_only_fold1/oof_image_fold_1.csv",
+    "candidate": "reports/single19_patch_pool_fold1/oof_image_fold_1.csv"
+  },
+  "results": {
+    "baseline": {
+      "cross_calibrated": {
+        "quality_f1": 0.7194860813704497,
+        "artefacts_f1": 0.6875064689289306,
+        "score": 14.069925502993803
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.737406216505895,
+        "artefacts_f1": 0.7005438484981573,
+        "score": 14.379500650040523
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7662178702570379,
+        "OUTPUT:artifacts": 0.3153846153846154,
+        "OUTPUT:intersection": 0.13043478260869565,
+        "OUTPUT:lowpoly": 0.6282853566958698,
+        "OUTPUT:noisy": 0.8480647024841133,
+        "OUTPUT:open": 0.33948339483394835,
+        "OUTPUT:partial": 0.6164383561643836,
+        "OUTPUT:scale": 0.26804123711340205,
+        "OUTPUT:set": 0.6340694006309149,
+        "OUTPUT:simple": 0.7373665480427046,
+        "OUTPUT:quality": 0.7194860813704497
+      }
+    },
+    "candidate": {
+      "cross_calibrated": {
+        "quality_f1": 0.7290969899665551,
+        "artefacts_f1": 0.6866115010444788,
+        "score": 14.15708491011034
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.74090407938258,
+        "artefacts_f1": 0.7000741826045537,
+        "score": 14.409782619871336
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7591240875912408,
+        "OUTPUT:artifacts": 0.30996309963099633,
+        "OUTPUT:intersection": 0.14754098360655737,
+        "OUTPUT:lowpoly": 0.625,
+        "OUTPUT:noisy": 0.8501170960187353,
+        "OUTPUT:open": 0.35604395604395606,
+        "OUTPUT:partial": 0.5977859778597786,
+        "OUTPUT:scale": 0.25742574257425743,
+        "OUTPUT:set": 0.6312292358803987,
+        "OUTPUT:simple": 0.7377963737796374,
+        "OUTPUT:quality": 0.7290969899665551
+      }
+    }
+  },
+  "delta": 0.08715940711653758,
+  "paired_bootstrap_95": [
+    -0.08244305621770072,
+    0.26814268224859933
+  ],
+  "note": "Individual models, no blending. Same original validation IDs. Within-fold calibration for fold>=0; original-fold calibration for full OOF. Checkpoint/feature selection already used validation labels: not nested or independent validation."
+}

@@ -1,0 +1,22 @@
+{
+  "data": "data/AIC_data",
+  "head": "models_siglip2_bce_fold1_v1/fold_1.pt",
+  "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+  "output": "reports/single19_resolution512_cuda_smoke",
+  "epochs": 3,
+  "unfreeze_blocks": 4,
+  "smoke_steps": 2,
+  "image_size": 512,
+  "gradient_checkpointing": false,
+  "unfreeze_pool": true,
+  "stop_after_epochs": 1,
+  "gpu_memory_gib": 5.0,
+  "normal_flip": false,
+  "loss": "metric",
+  "grad_scale": 1024.0,
+  "batch_size": 1,
+  "accumulation": 8,
+  "workers": 2,
+  "source_image_size": 384,
+  "effective_image_size": 512
+}

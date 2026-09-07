@@ -1,0 +1,36 @@
+{
+  "device": "cpu",
+  "batch_size": 1,
+  "pretrained": false,
+  "synthetic_data": true,
+  "results": [
+    {
+      "backbone": "convnext_tiny.fb_in22k_ft_in1k",
+      "size": 224,
+      "losses": [
+        0.7373277544975281,
+        0.4199589788913727
+      ],
+      "peak_cuda_bytes": null
+    },
+    {
+      "backbone": "convnext_small.fb_in22k_ft_in1k",
+      "size": 320,
+      "losses": [
+        0.7585240006446838,
+        0.41648200154304504
+      ],
+      "peak_cuda_bytes": null
+    },
+    {
+      "backbone": "convnext_base.fb_in22k",
+      "size": 320,
+      "losses": [
+        0.6771034002304077,
+        0.40399691462516785
+      ],
+      "peak_cuda_bytes": null
+    }
+  ],
+  "scope": "Two optimizer steps per architecture; no data pipeline, full training or T4 memory proof."
+}

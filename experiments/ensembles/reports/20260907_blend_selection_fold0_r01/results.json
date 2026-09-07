@@ -1,0 +1,845 @@
+{
+  "run_id": "20260907_blend_selection_fold0_r01",
+  "execution": "CPU cached calculation only; no model training",
+  "rows": 3003,
+  "ids_sha256": "396ec6b4212dfbf680999bdab5339068f6cdc4c0328a592ac884873ef2517106",
+  "fold_sha256": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+  "cache_sha256": {
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv": "5f41e72ef0a1f4f7048e61f3a75eb8319f4e7610503c46f6139b973754e4a249",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv": "7d9bb4dba119922fbed7142fb90c499cf61b564fa4c6c2d408c10c6c5334bc44",
+    "experiments/siglip/models/models_siglip2_metric_finetune_v1/oof_image_fold_0.csv": "b72ebcc3c579bcb2c631bbcdc042b31ea3d5fb0881973c852cd0ae781bd91ac3",
+    "outputs/single19_colab_ui_snapshots/20260906T165113_653107Z/oof_image_fold_0.csv": "ef6b9747bac1ad62bd107f1c2466039266bcf933dde3cb8f2daeab08e3c0b040",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "experiments/ensembles/models/models_runB/oof_image_fold_0.csv": "1ac62fdba37ae2d3ee28bb52d4deff583b1caf915ec33c6851f710a4ae314278",
+    "experiments/clip/models/models_clip_shaded12_finetune/oof_image_fold_0.csv": "9c9b5f6f1aa7da00afa1250ab17046412d28b9b1464f8a78adef3daa975ca118",
+    "models_research/convnext_large_fold0/oof_image_fold_0.csv": "aa8134dc4d9ffd42c4f8c61ec7f9098ed9dd1d892f2aa5c56eb73e139c3496dc",
+    "experiments/dino/models/models_dinov2_allblocks/oof_image_fold_0.csv": "7ca974bb37776bb2846ce155924ab781e7073d71f266a15944b08a2575dcee34"
+  },
+  "cache_rows_before_fold0_alignment": {
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv": 3003,
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv": 3003,
+    "experiments/siglip/models/models_siglip2_metric_finetune_v1/oof_image_fold_0.csv": 3003,
+    "outputs/single19_colab_ui_snapshots/20260906T165113_653107Z/oof_image_fold_0.csv": 3003,
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": 8964,
+    "experiments/ensembles/models/models_runB/oof_image_fold_0.csv": 3003,
+    "experiments/clip/models/models_clip_shaded12_finetune/oof_image_fold_0.csv": 3003,
+    "models_research/convnext_large_fold0/oof_image_fold_0.csv": 3003,
+    "experiments/dino/models/models_dinov2_allblocks/oof_image_fold_0.csv": 3003
+  },
+  "calibration": {
+    "method": "evaluate_image_candidate.calibration_splits(y, fold_ids=None)",
+    "folds": 3,
+    "random_state": 2026,
+    "fit_alpha_rule_thresholds_on": "each fit partition only"
+  },
+  "bootstrap": {
+    "replicates": 500,
+    "seed": 20260907,
+    "conditional_on": "fixed cached probabilities and cross-fit calibration outputs"
+  },
+  "outcomes": [
+    {
+      "name": "baseline",
+      "sources": [
+        "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+        "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "pooled_metrics": {
+        "quality_f1": 0.7285291214215203,
+        "artefacts_f1": 0.7085343952866903,
+        "score": 14.370635167082106
+      },
+      "split_records": [
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 1.0,
+          "quality_rule": "product",
+          "thresholds": [
+            0.518764078617096,
+            0.42406556010246277,
+            0.2501082420349121,
+            0.42721351981163025,
+            0.4781377613544464,
+            0.4990025758743286,
+            0.37886443734169006,
+            0.28603076934814453,
+            0.6370856165885925,
+            0.4933794140815735,
+            0.5090367197990417
+          ],
+          "metrics": {
+            "quality_f1": 0.7414330218068536,
+            "artefacts_f1": 0.7087327617774069,
+            "score": 14.501657835842604
+          }
+        },
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 0.30000000000000004,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5212834477424622,
+            0.43730756640434265,
+            0.21188734471797943,
+            0.4400659203529358,
+            0.48971128463745117,
+            0.437582790851593,
+            0.7693326473236084,
+            0.22398678958415985,
+            0.5026103854179382,
+            0.5839110612869263,
+            0.2655673325061798
+          ],
+          "metrics": {
+            "quality_f1": 0.7091412742382271,
+            "artefacts_f1": 0.7066809558419905,
+            "score": 14.158222300802176
+          }
+        },
+        {
+          "fit_rows": 2016,
+          "valid_rows": 987,
+          "quality_alpha": 0.45,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5427116751670837,
+            0.5707404613494873,
+            0.2124500274658203,
+            0.4257047772407532,
+            0.47277313470840454,
+            0.42918509244918823,
+            0.37886443734169006,
+            0.21799872815608978,
+            0.6393433213233948,
+            0.5703825354576111,
+            0.3263828158378601
+          ],
+          "metrics": {
+            "quality_f1": 0.7371601208459214,
+            "artefacts_f1": 0.7073101664366647,
+            "score": 14.44470287282586
+          }
+        }
+      ],
+      "pooled_delta_from_baseline": 0.0,
+      "split_deltas": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "conditional_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "replace_old_siglip_finetune_with_siglip_metric",
+      "sources": [
+        "experiments/siglip/models/models_siglip2_metric_finetune_v1/oof_image_fold_0.csv",
+        "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "pooled_metrics": {
+        "quality_f1": 0.726530612244898,
+        "artefacts_f1": 0.7086451661756592,
+        "score": 14.351757784205573
+      },
+      "split_records": [
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 1.0,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5402524471282959,
+            0.24785785377025604,
+            0.14735199511051178,
+            0.4367015063762665,
+            0.5032355785369873,
+            0.45418596267700195,
+            0.4660506844520569,
+            0.2831178307533264,
+            0.5974627137184143,
+            0.48521411418914795,
+            0.4495978355407715
+          ],
+          "metrics": {
+            "quality_f1": 0.740506329113924,
+            "artefacts_f1": 0.7111081701066676,
+            "score": 14.516144992205916
+          }
+        },
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 0.30000000000000004,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5364766120910645,
+            0.44255295395851135,
+            0.0644698441028595,
+            0.4404021203517914,
+            0.6936009526252747,
+            0.39011621475219727,
+            0.7945347428321838,
+            0.32769808173179626,
+            0.6060264110565186,
+            0.43337857723236084,
+            0.30681315064430237
+          ],
+          "metrics": {
+            "quality_f1": 0.7027027027027027,
+            "artefacts_f1": 0.7057942952482501,
+            "score": 14.08496997950953
+          }
+        },
+        {
+          "fit_rows": 2016,
+          "valid_rows": 987,
+          "quality_alpha": 0.35000000000000003,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5564349889755249,
+            0.4317018389701843,
+            0.14735199511051178,
+            0.590718150138855,
+            0.41076725721359253,
+            0.39395377039909363,
+            0.4660506844520569,
+            0.3159070611000061,
+            0.7691790461540222,
+            0.4489658772945404,
+            0.2854348123073578
+          ],
+          "metrics": {
+            "quality_f1": 0.7371601208459214,
+            "artefacts_f1": 0.706859868328727,
+            "score": 14.440199891746484
+          }
+        }
+      ],
+      "pooled_delta_from_baseline": -0.018877382876533844,
+      "split_deltas": [
+        0.014487156363312437,
+        -0.07325232129264592,
+        -0.004502981079376411
+      ],
+      "conditional_bootstrap_95": [
+        -0.21637498774233563,
+        0.163143498425165
+      ]
+    },
+    {
+      "name": "replace_siglip_with_normal_reflection_epoch1",
+      "sources": [
+        "outputs/single19_colab_ui_snapshots/20260906T165113_653107Z/oof_image_fold_0.csv",
+        "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "pooled_metrics": {
+        "quality_f1": 0.73,
+        "artefacts_f1": 0.7113550642045027,
+        "score": 14.413550642045028
+      },
+      "split_records": [
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 1.0,
+          "quality_rule": "product",
+          "thresholds": [
+            0.6196796894073486,
+            0.35935136675834656,
+            0.18227259814739227,
+            0.38092875480651855,
+            0.5347652435302734,
+            0.4707271158695221,
+            0.4026964008808136,
+            0.36827540397644043,
+            0.5360479950904846,
+            0.5014230012893677,
+            0.5256687998771667
+          ],
+          "metrics": {
+            "quality_f1": 0.7459807073954984,
+            "artefacts_f1": 0.7100583402016017,
+            "score": 14.560390475971001
+          }
+        },
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 0.55,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5653186440467834,
+            0.4782869219779968,
+            0.24343235790729523,
+            0.37494710087776184,
+            0.540382981300354,
+            0.3780536353588104,
+            0.685756266117096,
+            0.3244395852088928,
+            0.4977482557296753,
+            0.5234107971191406,
+            0.30386438965797424
+          ],
+          "metrics": {
+            "quality_f1": 0.7146814404432132,
+            "artefacts_f1": 0.7087214023641243,
+            "score": 14.234028428073376
+          }
+        },
+        {
+          "fit_rows": 2016,
+          "valid_rows": 987,
+          "quality_alpha": 0.6000000000000001,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5692756772041321,
+            0.38489028811454773,
+            0.1831522285938263,
+            0.37494710087776184,
+            0.4935746490955353,
+            0.4752868115901947,
+            0.43676531314849854,
+            0.3684011697769165,
+            0.4920036494731903,
+            0.4861883521080017,
+            0.35116660594940186
+          ],
+          "metrics": {
+            "quality_f1": 0.7317073170731707,
+            "artefacts_f1": 0.714609767835228,
+            "score": 14.463170849083987
+          }
+        }
+      ],
+      "pooled_delta_from_baseline": 0.04291547496292125,
+      "split_deltas": [
+        0.058732640128397406,
+        0.07580612727119984,
+        0.01846797625812613
+      ],
+      "conditional_bootstrap_95": [
+        -0.08248756629015533,
+        0.16555950817771947
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_stat",
+      "sources": [
+        "__baseline__",
+        "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+      ],
+      "weights": [
+        0.9,
+        0.1
+      ],
+      "pooled_metrics": {
+        "quality_f1": 0.7305034550839091,
+        "artefacts_f1": 0.7104421408694632,
+        "score": 14.409455959533723
+      },
+      "split_records": [
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 1.0,
+          "quality_rule": "product",
+          "thresholds": [
+            0.46812930703163147,
+            0.4043593108654022,
+            0.2253730744123459,
+            0.3969099223613739,
+            0.4619489908218384,
+            0.4532478153705597,
+            0.3538387715816498,
+            0.19762326776981354,
+            0.5311967134475708,
+            0.5636334419250488,
+            0.47557151317596436
+          ],
+          "metrics": {
+            "quality_f1": 0.7469135802469136,
+            "artefacts_f1": 0.713183857446158,
+            "score": 14.600974376930715
+          }
+        },
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 0.30000000000000004,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5229898691177368,
+            0.40100446343421936,
+            0.19075548648834229,
+            0.3688267469406128,
+            0.4618378281593323,
+            0.4154947102069855,
+            0.7121062278747559,
+            0.2019905298948288,
+            0.6200587749481201,
+            0.5654100179672241,
+            0.2784152925014496
+          ],
+          "metrics": {
+            "quality_f1": 0.7,
+            "artefacts_f1": 0.709959647827178,
+            "score": 14.099596478271778
+          }
+        },
+        {
+          "fit_rows": 2016,
+          "valid_rows": 987,
+          "quality_alpha": 0.9500000000000001,
+          "quality_rule": "max",
+          "thresholds": [
+            0.5110827088356018,
+            0.5234079360961914,
+            0.18959558010101318,
+            0.3101500868797302,
+            0.44750696420669556,
+            0.4149394929409027,
+            0.3498725891113281,
+            0.19681546092033386,
+            0.598896861076355,
+            0.564435601234436,
+            0.4834083318710327
+          ],
+          "metrics": {
+            "quality_f1": 0.7477203647416414,
+            "artefacts_f1": 0.7065434235549939,
+            "score": 14.542637882966352
+          }
+        }
+      ],
+      "pooled_delta_from_baseline": 0.038820792451616626,
+      "split_deltas": [
+        0.09931654108811117,
+        -0.05862582253039861,
+        0.09793501014049077
+      ],
+      "conditional_bootstrap_95": [
+        -0.059816130755785575,
+        0.13012042747816557
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_old_convnext_runb",
+      "sources": [
+        "__baseline__",
+        "experiments/ensembles/models/models_runB/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.9,
+        0.1
+      ],
+      "pooled_metrics": {
+        "quality_f1": 0.7227722772277227,
+        "artefacts_f1": 0.7118289953094762,
+        "score": 14.346012725371988
+      },
+      "split_records": [
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 0.9500000000000001,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5099248886108398,
+            0.43352794647216797,
+            0.25076407194137573,
+            0.39750635623931885,
+            0.5165181756019592,
+            0.46134281158447266,
+            0.3996991217136383,
+            0.29080939292907715,
+            0.6129299402236938,
+            0.4977729916572571,
+            0.49982476234436035
+          ],
+          "metrics": {
+            "quality_f1": 0.7345679012345679,
+            "artefacts_f1": 0.7129767495761984,
+            "score": 14.475446508107662
+          }
+        },
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 0.25,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5099248886108398,
+            0.4489852786064148,
+            0.2863295078277588,
+            0.39750635623931885,
+            0.6205326914787292,
+            0.4567207396030426,
+            0.7542466521263123,
+            0.22973191738128662,
+            0.517230212688446,
+            0.5455648899078369,
+            0.2645898163318634
+          ],
+          "metrics": {
+            "quality_f1": 0.7039106145251397,
+            "artefacts_f1": 0.7074442046834807,
+            "score": 14.113548192086203
+          }
+        },
+        {
+          "fit_rows": 2016,
+          "valid_rows": 987,
+          "quality_alpha": 0.5,
+          "quality_rule": "product",
+          "thresholds": [
+            0.526520848274231,
+            0.5478050112724304,
+            0.24972590804100037,
+            0.39796584844589233,
+            0.48147621750831604,
+            0.4567207396030426,
+            0.3996991217136383,
+            0.23764196038246155,
+            0.6478737592697144,
+            0.532945454120636,
+            0.3652876615524292
+          ],
+          "metrics": {
+            "quality_f1": 0.7317073170731707,
+            "artefacts_f1": 0.7127349313126128,
+            "score": 14.444422483857835
+          }
+        }
+      ],
+      "pooled_delta_from_baseline": -0.02462244171011818,
+      "split_deltas": [
+        -0.026211327734941392,
+        -0.04467410871597366,
+        -0.00028038896802584645
+      ],
+      "conditional_bootstrap_95": [
+        -0.10020492331058102,
+        0.0413070394026592
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_shaded_clip",
+      "sources": [
+        "__baseline__",
+        "experiments/clip/models/models_clip_shaded12_finetune/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.9,
+        0.1
+      ],
+      "pooled_metrics": {
+        "quality_f1": 0.7276341948310139,
+        "artefacts_f1": 0.7074338938393661,
+        "score": 14.350680886703799
+      },
+      "split_records": [
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 0.9,
+          "quality_rule": "product",
+          "thresholds": [
+            0.549699068069458,
+            0.4672527015209198,
+            0.2439153790473938,
+            0.4041770398616791,
+            0.4797188639640808,
+            0.47864145040512085,
+            0.38331329822540283,
+            0.24010033905506134,
+            0.6357755661010742,
+            0.5056446194648743,
+            0.4467569589614868
+          ],
+          "metrics": {
+            "quality_f1": 0.7339449541284404,
+            "artefacts_f1": 0.7093574785371833,
+            "score": 14.433024326656238
+          }
+        },
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 0.65,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5495568513870239,
+            0.46766602993011475,
+            0.24812225997447968,
+            0.40422672033309937,
+            0.5976759791374207,
+            0.43942588567733765,
+            0.7661170959472656,
+            0.1846741884946823,
+            0.5430099368095398,
+            0.5942742228507996,
+            0.41950273513793945
+          ],
+          "metrics": {
+            "quality_f1": 0.7204610951008645,
+            "artefacts_f1": 0.7053199827961455,
+            "score": 14.2578107789701
+          }
+        },
+        {
+          "fit_rows": 2016,
+          "valid_rows": 987,
+          "quality_alpha": 0.45,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5711401700973511,
+            0.5731570720672607,
+            0.24398808181285858,
+            0.312151700258255,
+            0.47162872552871704,
+            0.4529455006122589,
+            0.3835812211036682,
+            0.1495266556739807,
+            0.5825948715209961,
+            0.548626720905304,
+            0.32210665941238403
+          ],
+          "metrics": {
+            "quality_f1": 0.7289156626506024,
+            "artefacts_f1": 0.7053016386670546,
+            "score": 14.34217301317657
+          }
+        }
+      ],
+      "pooled_delta_from_baseline": -0.019954280378307487,
+      "split_deltas": [
+        -0.06863350918636613,
+        0.09958847816792371,
+        -0.10252985964929096
+      ],
+      "conditional_bootstrap_95": [
+        -0.12936109993233424,
+        0.08366675985629687
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_convnext_large",
+      "sources": [
+        "__baseline__",
+        "models_research/convnext_large_fold0/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.9,
+        0.1
+      ],
+      "pooled_metrics": {
+        "quality_f1": 0.726,
+        "artefacts_f1": 0.7123904970331596,
+        "score": 14.383904970331596
+      },
+      "split_records": [
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 1.0,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5498051047325134,
+            0.46069690585136414,
+            0.2567519247531891,
+            0.40973445773124695,
+            0.4729610085487366,
+            0.46404725313186646,
+            0.4035877585411072,
+            0.27487391233444214,
+            0.6390798091888428,
+            0.527595043182373,
+            0.5102872252464294
+          ],
+          "metrics": {
+            "quality_f1": 0.7414330218068536,
+            "artefacts_f1": 0.7181555197562723,
+            "score": 14.59588541563126
+          }
+        },
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 0.25,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5445491671562195,
+            0.4612651765346527,
+            0.2778318524360657,
+            0.41978126764297485,
+            0.5768672823905945,
+            0.46404725313186646,
+            0.7618204951286316,
+            0.22307638823986053,
+            0.5506077408790588,
+            0.4481736123561859,
+            0.27714940905570984
+          ],
+          "metrics": {
+            "quality_f1": 0.6988636363636364,
+            "artefacts_f1": 0.704932492389012,
+            "score": 14.037961287526484
+          }
+        },
+        {
+          "fit_rows": 2016,
+          "valid_rows": 987,
+          "quality_alpha": 0.4,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5258147120475769,
+            0.5664877891540527,
+            0.25749149918556213,
+            0.40973445773124695,
+            0.47341349720954895,
+            0.4559744596481323,
+            0.3766286373138428,
+            0.23962131142616272,
+            0.6412281394004822,
+            0.5516522526741028,
+            0.321865439414978
+          ],
+          "metrics": {
+            "quality_f1": 0.7400611620795107,
+            "artefacts_f1": 0.712126598821294,
+            "score": 14.521877609008047
+          }
+        }
+      ],
+      "pooled_delta_from_baseline": 0.013269803249489343,
+      "split_deltas": [
+        0.09422757978865626,
+        -0.12026101327569272,
+        0.07717473618218662
+      ],
+      "conditional_bootstrap_95": [
+        -0.08708656063144868,
+        0.10507722164838733
+      ]
+    },
+    {
+      "name": "replace_dino_finetune_with_dino_allblocks",
+      "sources": [
+        "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+        "experiments/dino/models/models_dinov2_allblocks/oof_image_fold_0.csv"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "pooled_metrics": {
+        "quality_f1": 0.7335423197492164,
+        "artefacts_f1": 0.7083536676288478,
+        "score": 14.418959873780642
+      },
+      "split_records": [
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 0.8,
+          "quality_rule": "max",
+          "thresholds": [
+            0.3999585509300232,
+            0.49910062551498413,
+            0.11959906667470932,
+            0.3894706964492798,
+            0.5102242231369019,
+            0.522575855255127,
+            0.6406771540641785,
+            0.3403327465057373,
+            0.7374874949455261,
+            0.48681312799453735,
+            0.550625205039978
+          ],
+          "metrics": {
+            "quality_f1": 0.7435897435897436,
+            "artefacts_f1": 0.7100313541717576,
+            "score": 14.536210977615012
+          }
+        },
+        {
+          "fit_rows": 1995,
+          "valid_rows": 1008,
+          "quality_alpha": 0.75,
+          "quality_rule": "max",
+          "thresholds": [
+            0.35930895805358887,
+            0.5546814799308777,
+            0.22519373893737793,
+            0.3900166153907776,
+            0.5191011428833008,
+            0.4522731602191925,
+            0.7899520993232727,
+            0.18960407376289368,
+            0.6798900365829468,
+            0.4828110933303833,
+            0.5310928821563721
+          ],
+          "metrics": {
+            "quality_f1": 0.7272727272727273,
+            "artefacts_f1": 0.7101581761822077,
+            "score": 14.374309034549348
+          }
+        },
+        {
+          "fit_rows": 2016,
+          "valid_rows": 987,
+          "quality_alpha": 0.8500000000000001,
+          "quality_rule": "product",
+          "thresholds": [
+            0.5149224996566772,
+            0.5836014151573181,
+            0.22647163271903992,
+            0.26022982597351074,
+            0.5299770832061768,
+            0.4663146436214447,
+            0.43641138076782227,
+            0.14208121597766876,
+            0.6773356199264526,
+            0.47379669547080994,
+            0.5282043218612671
+          ],
+          "metrics": {
+            "quality_f1": 0.7301587301587301,
+            "artefacts_f1": 0.703081368242858,
+            "score": 14.332400984015884
+          }
+        }
+      ],
+      "pooled_delta_from_baseline": 0.04832470669853528,
+      "split_deltas": [
+        0.03455314177240787,
+        0.21608673374717213,
+        -0.11230188880997716
+      ],
+      "conditional_bootstrap_95": [
+        -0.13796901717925433,
+        0.2497225035802082
+      ]
+    }
+  ],
+  "crossfit_predictions_npz": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/results_predictions.npz",
+  "crossfit_predictions_npz_sha256": "27a48a8ab1a051b50389d93b1e04ee3488c8f68397a6ede9497965e14f94ce20",
+  "decision": "exploratory ranking only; no leaderboard or independent-generalization claim"
+}

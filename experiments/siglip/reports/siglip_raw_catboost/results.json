@@ -1,0 +1,31 @@
+{
+  "cache": "data/siglip2_so400m384",
+  "runs": [
+    {
+      "model": "catboost",
+      "depth": 4,
+      "metrics": {
+        "quality_f1": 0.68,
+        "artefacts_f1": 0.647451245367542,
+        "score": 13.27451245367542
+      },
+      "max_iterations": null,
+      "seconds": 655.551915582997
+    },
+    {
+      "model": "catboost",
+      "depth": 6,
+      "metrics": {
+        "quality_f1": 0.6780626780626781,
+        "artefacts_f1": 0.6439057163285477,
+        "score": 13.219683943912257
+      },
+      "max_iterations": null,
+      "seconds": 2279.149297629978
+    }
+  ],
+  "pca_components": 0,
+  "pca_variance_retained": null,
+  "tabicl_checkpoint": null,
+  "note": "All transforms fit on train only. Thresholds fit on calibration. Reused development screening, not independent validation. Regularization sweep is model selection, not evidence of final score. Kernel ridge predictions clipped to [0,1]; not calibrated probabilities."
+}

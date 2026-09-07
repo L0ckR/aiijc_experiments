@@ -1,0 +1,58 @@
+{
+  "id": "20260907_blend_evidence_review_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Rank existing improvements by demonstrated benefit to blends under comparable protocols",
+  "baseline_id": "full_refit_blend_latest",
+  "created_at": "2026-09-06T21:43:59.715960+00:00",
+  "updated_at": "2026-09-06T21:49:53.036627+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data",
+    "target": "quality and 10 defects",
+    "metric": "10 * F1(quality) + 10 * weighted-F1(defects)",
+    "metric_source": "src/metrics.py",
+    "weights": [
+      10,
+      10
+    ],
+    "split": null,
+    "fold": null,
+    "seed": null,
+    "preprocessing": null,
+    "calibration": "Evidence review: separate full OOF, fold0 cross-calibration, nested calibration and user-reported LB. No averaging across protocols."
+  },
+  "provenance": {
+    "commit": null,
+    "command": null,
+    "configuration": "Read-only review of registry and primary results; source hashes in coverage.json",
+    "device": "CPU",
+    "dependencies": null
+  },
+  "artifacts": {
+    "coverage": "experiments/ensembles/reports/20260907_blend_evidence_review_r01/coverage.json",
+    "results": "experiments/ensembles/reports/20260907_blend_evidence_review_r01/results.json",
+    "report": "experiments/ensembles/reports/20260907_blend_evidence_review_r01/README.md",
+    "lb_identity": "experiments/ensembles/reports/20260907_blend_evidence_review_r01/lb_identity.json",
+    "cached_screen": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/results.json"
+  },
+  "observations": [
+    "Review only, no training; predictions measured separately in blend_selection_fold0_r01."
+  ],
+  "components": [
+    "SigLIP",
+    "DINO"
+  ],
+  "blend_method": "Existing full-refit baseline 0.5/0.5; no new recipe selected yet",
+  "prediction_alignment": "See source manifests; separate cached evaluation records exact sample/target alignment.",
+  "decision": {
+    "selected_for_confirmation": [
+      "replace_siglip_with_normal_reflection_epoch1",
+      "replace_dino_finetune_with_dino_allblocks",
+      "baseline_plus_10pct_stat"
+    ],
+    "promote": false,
+    "reason": "All paired conditional CIs cross zero; repeated development fold; no confirmed LB improvement"
+  }
+}

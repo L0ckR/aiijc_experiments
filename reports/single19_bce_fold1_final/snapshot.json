@@ -1,0 +1,19 @@
+{
+  "source": "models_research/single19_siglip_bce_fold1",
+  "captured_at": "2026-09-06T16:28:43.136191+00:00",
+  "completed_epochs": [
+    1,
+    2,
+    3
+  ],
+  "selected_best_epoch": 2,
+  "probability_sha256": "b3888f07bf51c98484e691ab75026d4c31bfc6e0f4c8f7737a4c7454c7243a16",
+  "baseline": "reports/single19_metric_fold1_final/oof_image_fold_1.csv",
+  "baseline_selected_best_epoch": 1,
+  "baseline_probability_sha256": "69ada7b0e94d33a2163810eb016d48779437c1ac4bfead828dc9fc3e3fea51ac",
+  "same_as_metric_final_snapshot": false,
+  "equal_training_budget_and_config_except_loss": true,
+  "source_head_sha256": "3bd8da852797d84611c00a3da89f33392f156391d8fc9fcefdfca4cf24576999",
+  "audit_source_sha256": "e85f21704569caf8afa59cf6bbd7e72f81b34186d335984afdb424901689750f",
+  "note": "Each loss evaluated using its best checkpoint after the same three-epoch training budget. Positive delta means BCE minus metric. Same-fold cross-calibration and paired bootstrap, not pristine validation; no weights copied."
+}

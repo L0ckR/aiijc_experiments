@@ -1,0 +1,58 @@
+{
+  "id": "single19_fcgf_cpu",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Bounded raw-mesh input feasibility for fcgf; not classifier validation",
+  "baseline_id": null,
+  "created_at": "2026-09-06T21:33:44.537785+00:00",
+  "updated_at": "2026-09-06T21:33:44.537785+00:00",
+  "state": "blocked",
+  "execution_status": "completed",
+  "decision": {
+    "summary": "CPU reference completed; native pretrained/GPU not validated",
+    "source": "reports/single19_fcgf_cpu/decision.json"
+  },
+  "protocol": {
+    "dataset": "AIC_data/train",
+    "target": "3D mesh defects and quality; no classification scores measured",
+    "split_source": "reports/single19_pointsam_cpu/audit.json",
+    "split_sha256": "55789f138dc378d99924e69a0a696ddea4558b020b18445b71e827c17499dbd4",
+    "fold": 2,
+    "seed": null,
+    "preprocessing": "floor XYZ/.025 occupancy; metric and bbox_unit",
+    "calibration": null,
+    "metric": "10 * (F1 quality + support-weighted F1 defects)",
+    "metric_source": "src/metrics.py",
+    "weights": [
+      10,
+      10
+    ]
+  },
+  "provenance": {
+    "commit": null,
+    "source_hashes": {
+      "src/single19_fcgf_cpu.py": "38037c37294078a7e336d233ba5f12a417aae5e7083c538af830e9f6cd216bb2",
+      "scripts/single19_fcgf_cpu_audit.py": "d72af914e271c278d433ee7bb3dbfe2bdf671c56ba20180b6671651c634388e1",
+      "tests/test_single19_fcgf_cpu.py": "305542e5d3cdf56c5ee0e62b9c133f297f53674ed119404d7e09b7c77c82c741",
+      "reports/single19_fcgf_candidate/metadata/source_util__misc.py": "449f4471c8c6fb73375dba5ca1f13c29e62273be665b1aab9aaceb1f1e1a9dfe"
+    },
+    "command": null,
+    "reproduction_command": ".venv/bin/python scripts/single19_fcgf_cpu_audit.py",
+    "configuration": "scripts/single19_fcgf_cpu_audit.py",
+    "dependencies": null,
+    "device": "CPU",
+    "path_exception": "Existing single19 campaign pinned paths preserved",
+    "registration_note": "Retrospective registration; exact original shell invocation and start time not recorded; created_at is card creation time"
+  },
+  "artifacts": {
+    "result": "reports/single19_fcgf_cpu/audit.json",
+    "decision": "reports/single19_fcgf_cpu/decision.json",
+    "report": "reports/single19_fcgf_cpu/README.md"
+  },
+  "observations": {
+    "processed_meshes": 8,
+    "seconds": 4.516088117001345,
+    "score": null,
+    "limitations": "Eight training meshes, no pretrained forward or classifier score. See primary decision for blockers."
+  }
+}

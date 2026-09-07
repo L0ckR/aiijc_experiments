@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "ids_exact": true,
+  "held_fold": 1,
+  "held_rows": 2965,
+  "fit_rows": 5999,
+  "reference_fold1_rows": 0,
+  "self_neighbors": 0,
+  "checkpoint_train_ids_exact_all_four": true,
+  "checkpoint_fit_only_scalers_exact_all_four": true,
+  "independent_confusion_count_metrics": {
+    "zero_relative_control_s42": {
+      "quality_f1": 0.7184873949579832,
+      "artefacts_f1": 0.6831792954081392,
+      "score": 14.016666903661223
+    },
+    "relative_geometry_s42": {
+      "quality_f1": 0.7184035476718403,
+      "artefacts_f1": 0.6828997184783323,
+      "score": 14.013032661501725
+    },
+    "zero_relative_control_s43": {
+      "quality_f1": 0.7245762711864406,
+      "artefacts_f1": 0.6817153959241714,
+      "score": 14.06291667110612
+    },
+    "relative_geometry_s43": {
+      "quality_f1": 0.7231869254341164,
+      "artefacts_f1": 0.681073618641033,
+      "score": 14.042605440751494
+    }
+  },
+  "calibration_reoptimized_from_cal_only_all12_exact": true,
+  "held_prediction_replay_all12_exact": true,
+  "split_checks": [
+    {
+      "seed": 42,
+      "outer": 0,
+      "cal_rows": 592,
+      "held_rows": 992,
+      "disjoint": true
+    },
+    {
+      "seed": 42,
+      "outer": 1,
+      "cal_rows": 592,
+      "held_rows": 992,
+      "disjoint": true
+    },
+    {
+      "seed": 42,
+      "outer": 2,
+      "cal_rows": 596,
+      "held_rows": 981,
+      "disjoint": true
+    },
+    {
+      "seed": 43,
+      "outer": 0,
+      "cal_rows": 592,
+      "held_rows": 992,
+      "disjoint": true
+    },
+    {
+      "seed": 43,
+      "outer": 1,
+      "cal_rows": 592,
+      "held_rows": 992,
+      "disjoint": true
+    },
+    {
+      "seed": 43,
+      "outer": 2,
+      "cal_rows": 596,
+      "held_rows": 981,
+      "disjoint": true
+    }
+  ],
+  "each_query_held_once_per_seed": true,
+  "relative_minus_control": {
+    "42": -0.0036342421594977026,
+    "43": -0.020311230354625565
+  },
+  "runner_snapshot_matches_execution_hash": true,
+  "limits": [
+    "Model fitting excludes originalfold1. Calibration uses disjoint subsets of originalfold1, not an external calibration fold.",
+    "Historical feature selection and campaign reuse prevent pristine holdout interpretation.",
+    "Bootstrap intervals from results are conditional on saved models/calibration; not independently rerun here."
+  ],
+  "audit_sha256": "0fe6d94e0762937ce0c62b01346cbdbddfbb18d151a2bc70e14b10606de95dd1"
+}

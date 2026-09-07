@@ -1,0 +1,51 @@
+{
+  "id": "20260907_quality_two_stage_fold0_r02",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "A disjoint two-stage quality classifier using fixed SigLIP+DINO+stat defect evidence can improve quality F1 while leaving the fixed stat10 defect decisions unchanged.",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "created_at": "2026-09-06T22:23:23Z",
+  "updated_at": "2026-09-06T22:25:44Z",
+  "state": "rejected",
+  "execution_status": "completed",
+  "decision": "NO-GO: no pure or hybrid method satisfies the predeclared matched-seed and conditional-CI criterion. Keep direct quality reference; do not select a best seed or export a new submission from this screen.",
+  "protocol": {
+    "data": "data/AIC_data/train.csv; existing fold 0 OOF (3003 rows)",
+    "target": "11 labels; stage 2 changes quality only",
+    "split": "3 deterministic outer calibration_splits within fold 0; each outer-train has disjoint stratified meta-fit 70% / calibration 30%, seeds 42 and 43",
+    "preprocessing": "raw fixed 0.45/0.45/0.10 defect mix; raw direct quality 0.5/0.5 SigLIP/DINO; named defect probabilities, disagreement and non-linear CatBoost interactions; augmented_*_pure means pure-meta shrink weight=1, while its feature schema still includes base-model quality/disagreement.",
+    "calibration": "meta scaler/model fit on meta-fit only; shrink weight and threshold use calibration only; held outer never used for fitting or selection",
+    "metric": "10*quality F1 + 10*support-weighted defect F1; defects frozen so delta=10*quality-F1 delta"
+  },
+  "provenance": {
+    "command": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/command.txt",
+    "configuration": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/config.json",
+    "script": "scripts/quality_two_stage_fold0.py",
+    "device": "CPU",
+    "training": "24 bounded CPU stage-2 fits; no backbone/base-model refit",
+    "script_sha256": "7ec47538a5deeeebd67ffabbc888abf08e88e540811e5d55db1fea6b19169b05",
+    "config_sha256": "56346abcc3ff90dfd2114e98583dedd503dae97ff5bcffc7dd2f13de43878d9f",
+    "dependencies": {
+      "python": "3.12.11",
+      "catboost": "1.2.10",
+      "scikit_learn": "1.9.0"
+    },
+    "training_scope": "24 CPU stage-2 fits; no first-stage/backbone refit"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/config.json",
+    "command": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/command.txt",
+    "results": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/raw_held_probabilities.npz",
+    "models": "experiments/ensembles/models/20260907_quality_two_stage_fold0_r02",
+    "split_indices": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/split_indices.npz",
+    "manifest": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/manifest.json",
+    "readable_report": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/README.md",
+    "summary": "experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/summary.json"
+  },
+  "observations": {
+    "measured": "18 pooled matched-seed outcomes: 4 model families \u00d7 pure/hybrid strategies \u00d7 2 inner seeds, with fixed stat10 defects. No method passed the predeclared winner rule.",
+    "limitations": "Fixed OOF checkpoints and candidate selection reused fold 0. This is development evidence, not independent validation or an LB estimate.",
+    "next_step": "Do not advance this stage-2 family from this screen."
+  }
+}

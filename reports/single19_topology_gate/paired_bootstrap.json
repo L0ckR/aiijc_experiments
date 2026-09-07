@@ -1,0 +1,77 @@
+{
+  "resamples": 200,
+  "seed": 2026,
+  "screen_rows": 1021,
+  "comparison": {
+    "adjacency_minus_zero": {
+      "seeds": {
+        "42": {
+          "delta": 0.03629757156077851,
+          "ci95": [
+            -0.11410100361349977,
+            0.22515640765259554
+          ]
+        },
+        "43": {
+          "delta": 0.0017127830696281876,
+          "ci95": [
+            -0.12305194408102701,
+            0.15739081126915144
+          ]
+        }
+      },
+      "mean_delta": 0.019005177315203348,
+      "paired_mean_ci95": [
+        -0.072596010593729,
+        0.1373526851707055
+      ]
+    },
+    "noedges_minus_zero": {
+      "seeds": {
+        "42": {
+          "delta": -0.08112205314117027,
+          "ci95": [
+            -0.19560809730269932,
+            0.019902558826761802
+          ]
+        },
+        "43": {
+          "delta": 0.040293266008696094,
+          "ci95": [
+            -0.06961118352534265,
+            0.19219482947229308
+          ]
+        }
+      },
+      "mean_delta": -0.020414393566237088,
+      "paired_mean_ci95": [
+        -0.09571038699266951,
+        0.0608431950362866
+      ]
+    },
+    "adjacency_minus_noedges": {
+      "seeds": {
+        "42": {
+          "delta": 0.11741962470194878,
+          "ci95": [
+            0.003926911066128015,
+            0.28696627862078755
+          ]
+        },
+        "43": {
+          "delta": -0.038580482939067906,
+          "ci95": [
+            -0.09314308004438376,
+            0.0025108356058315194
+          ]
+        }
+      },
+      "mean_delta": 0.039419570881440436,
+      "paired_mean_ci95": [
+        -0.02344176678224914,
+        0.1290425093775471
+      ]
+    }
+  },
+  "note": "Same screen objects resampled jointly across arms and training seeds; calibration decisions held fixed. Conditional CI excludes training/calibration selection uncertainty; reused development screen."
+}

@@ -1,0 +1,69 @@
+{
+  "pid": 473879,
+  "wait_pid": 449822,
+  "wait_identity": {
+    "pid": 449822,
+    "starttime": "20225124"
+  },
+  "wait_cmd_sha256": "07b69c95acc13b51b8093ce31dfe82ca27412795b41c181d9f3f08ff2ab42764",
+  "source_sha256": {
+    "src/single19_patch_pool.py": "9352c221efefa4f38d068252af4cbb257d6419ddb3b079cf22d090070fbffe0b",
+    "scripts/single19_patch_pool_finetune.py": "3cc050462bb93a9263edbe1511478bebba067ae68a58fc8ad98341ea5f965e9d",
+    "scripts/single19_patch_pool_launch.py": "e7570e43649ed8a028ed3005a552768190118d2c5fc6165cc2f2b3ad45cc21c2",
+    "tests/test_single19_patch_pool.py": "3bc2f2206db65799ff911341002958c9cb5999d08ff5c1546f257a4367f4b187",
+    "scripts/finetune_dinov2.py": "8248a8deb653b3271c97f265d68cfb50048a86da2f82fdb4332369f741b95694",
+    "src/dino_stat_net.py": "6c6d2dbe9e33fe8d4a678b9dc91405c2afef91c955b249ff2bf53b7984019f5e",
+    "models_siglip2_bce_fold1_v1/fold_1.pt": "3bd8da852797d84611c00a3da89f33392f156391d8fc9fcefdfca4cf24576999",
+    "data/siglip2_so400m384/config.json": "623d206bbfb4c02c2cd54e69713b5eff065a32530adb5050c8b07d2077dc9647",
+    "src/single19_gpu_lease.py": "e4c5b2e4d04a6bf26eacb16c48d93857785c74710a10645ccb6ab66a86daacbf",
+    "scripts/single19_patch_pool_pipeline.py": "cf620a23018b612572d263d2b73566376610bf3ee26cf2e673bfe731824cd192",
+    "tests/test_single19_gpu_lease.py": "b8014c336a9fe847e879d2d166b889d4b7d3a64f47e0f6f77a7b1e4a337d20ff",
+    "reports/single19_patch_pool_protocol.json": "878ce8a2d99cc070aa7e34da254ccdd1fdc9130d5f19f8e1c8412d5708aea520",
+    "scripts/compare_single_models.py": "76e61a4a5a4f6876824354281d8a1f739b8ad397af744b863d532f21e62eb966",
+    "/home/lockr/.cache/huggingface/hub/models--timm--vit_so400m_patch16_siglip_384.v2_webli/refs/main": "9114eebdff9cf849b6478007728067e33862b691588517a4da9d6f69e5a78aed",
+    "reports/single19_pool_only_fold1/oof_image_fold_1.csv": "fa5ff705e5d4a56eafebaaaaf90381151d59bbf7fef11c88ca95188b2efb6f34",
+    "reports/single19_pool_only_fold1/config.json": "991db32b48bfec6c899f6a6b8ae7021de6a1720f70502ea88e68f9a7580bdbbd",
+    "reports/single19_pool_only_fold1/history.json": "90be71b49e03c1fb2192a118a9cd21b0fcb2d8eee5f123ad26e83d14353e7515",
+    "reports/single19_pool_only_fold1/review.json": "13116de7aa033ca4e80a23542efc0f065ce2175ecb640bbbd12e666db0e66ec8"
+  },
+  "lease": "reports/single19_gpu_start.lease",
+  "required_free_gib": 9,
+  "allocator_cap_gib": 8,
+  "smoke_steps": 2,
+  "epoch_budget": 1,
+  "scheduler_horizon": 3,
+  "unfreeze_blocks": 0,
+  "unfreeze_pool": true,
+  "unfreeze_patch_embed": true,
+  "queued_at": 1788718474.577705,
+  "control_sha256": {
+    "reports/single19_pool_only_fold1/oof_image_fold_1.csv": "fa5ff705e5d4a56eafebaaaaf90381151d59bbf7fef11c88ca95188b2efb6f34",
+    "reports/single19_pool_only_fold1/config.json": "991db32b48bfec6c899f6a6b8ae7021de6a1720f70502ea88e68f9a7580bdbbd",
+    "reports/single19_pool_only_fold1/history.json": "90be71b49e03c1fb2192a118a9cd21b0fcb2d8eee5f123ad26e83d14353e7515",
+    "reports/single19_pool_only_fold1/review.json": "13116de7aa033ca4e80a23542efc0f065ce2175ecb640bbbd12e666db0e66ec8"
+  },
+  "smoke": {
+    "epoch": 1,
+    "pool_parameter_updates": {
+      "latent": 9.998446330428123e-06,
+      "q.weight": 9.97923780232668e-06,
+      "q.bias": 1.0132789611816406e-05,
+      "kv.weight": 1.0013580322265625e-05,
+      "kv.bias": 1.0132789611816406e-05,
+      "proj.weight": 1.0028481483459473e-05,
+      "proj.bias": 1.1444091796875e-05,
+      "norm.weight": 1.0251998901367188e-05,
+      "norm.bias": 1.0251998901367188e-05,
+      "mlp.fc1.weight": 1.0028481483459473e-05,
+      "mlp.fc1.bias": 1.0251998901367188e-05,
+      "mlp.fc2.weight": 1.0028481483459473e-05,
+      "mlp.fc2.bias": 1.0251998901367188e-05
+    },
+    "frozen_parameters_checked": 327,
+    "scheduler_horizon": 3,
+    "executed_epoch_budget": 1,
+    "peak_bytes": 5357953024,
+    "reserved_bytes": 5945425920
+  },
+  "free_bytes_before_full": 10638852096
+}

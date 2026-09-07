@@ -1,0 +1,86 @@
+{
+  "contract_version": "raw-v1",
+  "raw_sampler_contract": "GO",
+  "scope": "CPU raw triangle sampler only; finite valid geometry, nondegenerate area, at most 100000 faces; experimental raw-domain inputs",
+  "selected_normal_policy": "face",
+  "alternative_normal_policy": "area_weighted_vertex",
+  "sharp_policy": {
+    "angle_degrees_strictly_greater_than": 15,
+    "adjacency": "original vertex indices; exactly two distinct valid incident faces",
+    "distribution": "edge-length weighted then uniform along edge",
+    "normal": "equiprobable actual incident face normal",
+    "no_qualifying_edges": "independent deterministic area-weighted uniform fallback",
+    "boundary_and_nonmanifold": "counted, omitted from sharp dihedral; surfaces retained in uniform",
+    "coincident_vertices": "never welded"
+  },
+  "rationale": "Both policies pass numerical invariants; select face normals to retain raw winding/discontinuities. Vertex smoothing changes sharp normals by mean 24.95 degrees and needs 8 sampled-normal cancellation fallbacks. No model-quality claim.",
+  "evidence": {
+    "train_meshes": 32,
+    "fold": 2,
+    "policies": 2,
+    "repeats": 2,
+    "deterministic_combinations": 64,
+    "raw_arrays_unchanged": true,
+    "paired_xyz_equal": true,
+    "finite_unit_normals": true,
+    "maximum_unit_error": 5.960464477539063e-08,
+    "sharp_uniform_fallback_objects": 2,
+    "tests_passed": 8,
+    "test_command": ".venv/bin/python -m unittest discover -s tests -p 'test_single19_dora*.py'",
+    "coverage": {
+      "open": {
+        "objects": 7,
+        "sharp_fallback_objects": 0,
+        "mean_coarse_normal_angle_deg": 11.67168367606649
+      },
+      "intersection": {
+        "objects": 2,
+        "sharp_fallback_objects": 0,
+        "mean_coarse_normal_angle_deg": 10.30571062814833
+      },
+      "noisy": {
+        "objects": 13,
+        "sharp_fallback_objects": 0,
+        "mean_coarse_normal_angle_deg": 4.174095583602277
+      },
+      "all": {
+        "sharp_fallback_objects": 2,
+        "boundary_objects": 19,
+        "nonmanifold_objects": 4,
+        "duplicate_vertex_objects": 13,
+        "faces_min": 1310,
+        "faces_max": 99999
+      }
+    },
+    "seconds": 23.193704612000147,
+    "peak_rss_mib": 291.87890625
+  },
+  "pretrained_model_run": "NO-GO",
+  "full_dataset_cache": "NO-GO",
+  "remaining_gates": [
+    "Scalable bounded strategy and audit for meshes above 100000 faces",
+    "Official sampler distribution comparison on watertight fixtures; raw-domain differences remain explicit",
+    "Deterministic native FPS and dependency validation",
+    "Explicit GPU slot and capped encoder-only smoke with exact checkpoint compatibility"
+  ],
+  "performed": {
+    "remesh": false,
+    "welding": false,
+    "winding_repair": false,
+    "checkpoint_access": false,
+    "gpu": false,
+    "pretrained_model": false
+  },
+  "limitations": [
+    "Audited selection is not representative prevalence and has only 2 intersection-labeled meshes",
+    "No explicit geometric intersection detection or guaranteed defect point coverage",
+    "Repeatability measured within current CPU/NumPy environment",
+    "Process RSS shared across policies; no isolated per-policy peak",
+    "No official Blender equivalence or accuracy measurement"
+  ],
+  "artifact_source_sha256": {
+    "src/single19_dora_raw_policy.py": "9504fd7c7f4cbfe1d720fa6e5df16dcd9d0e6ae954c5eb6a3966c9a99fa80d37",
+    "scripts/single19_dora_raw_policy_audit.py": "69599cfc8eee9946a2c4441d2dc5d2e0860c16b98fd28b33fad1807341fc36cc",
+    "tests/test_single19_dora_raw_policy.py": "e7d4587ab63d3d87a1c528d7dda0fae86c37df891652b9df7e0788c64ff579da"
+  }
+}

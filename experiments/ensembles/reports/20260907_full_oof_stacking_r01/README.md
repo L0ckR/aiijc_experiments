@@ -1,0 +1,7 @@
+# Full OOF stacking r01
+
+The bounded CPU run fitted logistic and CatBoost meta-models for all 11 targets on five saved full-OOF sources. For each original outer fold and seeds 42/43, model fitting used only `meta_fit`, calibration used the disjoint calibration block, and scoring used the untouched outer fold. Saved base probabilities are per-row OOF, but base checkpoint and stat-feature selection were not nested inside this experiment, so the result remains development evidence.
+
+The positional historical reference in `results.json` is invalid: its configured source order placed runB before geometry, while the pinned historical weights expect geometry before runB. The immutable independent correction in `baseline_correction.json` reconstructs the reference by source name without refitting or changing any stack prediction. The runner source was corrected after execution for future use; its executed and current hashes are recorded separately in the card and manifest, and this run was not retrained.
+
+Against the corrected matched reference, CatBoost deltas are **−0.062572** for seed 42 and **−0.016416** for seed 43; paired row-bootstrap 95% intervals are `[−0.178533, 0.058218]` and `[−0.121591, 0.094683]`. Logistic is strongly negative for both seeds. Decision: **NO-GO**. `baseline_correction.json` is authoritative for every reference score and delta; the original reference entries in `results.json` must not be used.

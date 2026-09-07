@@ -1,0 +1,24 @@
+{
+  "run_id": "20260907_error_headroom_audit_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "evaluation_fold": 0,
+  "expected_rows": 3003,
+  "sources": {
+    "siglip": "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+    "dino": "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+    "stat": "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+  },
+  "stacking_predictions": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/predictions.npz",
+  "stacking_splits": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/splits.npz",
+  "stacking_results": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/results.json",
+  "seeds": [42, 43],
+  "error_probe": {
+    "model": "StandardScaler + LogisticRegression(C=0.1,class_weight=balanced,max_iter=1000)",
+    "features": "three source logits plus per-label mean/std/min/max; source probabilities only",
+    "fit": "outer-train only",
+    "evaluation": "outer-held only"
+  },
+  "device": "CPU",
+  "thread_limit": 2
+}

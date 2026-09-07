@@ -1,0 +1,91 @@
+{
+  "pooled": {
+    "reference": {
+      "quality_f1": 0.7302121926574604,
+      "artefacts_f1": 0.7052805621957238,
+      "score": 14.354927548531842
+    },
+    "quality_C001": {
+      "quality_f1": 0.7254551945733666,
+      "artefacts_f1": 0.7052805621957238,
+      "score": 14.307357567690904
+    },
+    "quality_C01": {
+      "quality_f1": 0.7306859205776173,
+      "artefacts_f1": 0.7052805621957238,
+      "score": 14.35966482773341
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "fit": 4172,
+      "calibration": 1789,
+      "validation": 3003,
+      "scores": {
+        "reference": {
+          "quality_f1": 0.7024070021881839,
+          "artefacts_f1": 0.7018347232432983,
+          "score": 14.042417254314824
+        },
+        "quality_C001": {
+          "quality_f1": 0.6828087167070218,
+          "artefacts_f1": 0.7018347232432983,
+          "score": 13.846434399503202
+        },
+        "quality_C01": {
+          "quality_f1": 0.7135016465422612,
+          "artefacts_f1": 0.7018347232432983,
+          "score": 14.153363697855594
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "fit": 4199,
+      "calibration": 1800,
+      "validation": 2965,
+      "scores": {
+        "reference": {
+          "quality_f1": 0.7490272373540856,
+          "artefacts_f1": 0.7025284402727876,
+          "score": 14.515556776268731
+        },
+        "quality_C001": {
+          "quality_f1": 0.75,
+          "artefacts_f1": 0.7025284402727876,
+          "score": 14.525284402727877
+        },
+        "quality_C01": {
+          "quality_f1": 0.7465535524920467,
+          "artefacts_f1": 0.7025284402727876,
+          "score": 14.490819927648344
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "fit": 4177,
+      "calibration": 1791,
+      "validation": 2996,
+      "scores": {
+        "reference": {
+          "quality_f1": 0.7361246348588121,
+          "artefacts_f1": 0.709444496402972,
+          "score": 14.45569131261784
+        },
+        "quality_C001": {
+          "quality_f1": 0.7364102564102564,
+          "artefacts_f1": 0.709444496402972,
+          "score": 14.458547528132284
+        },
+        "quality_C01": {
+          "quality_f1": 0.7314410480349345,
+          "artefacts_f1": 0.709444496402972,
+          "score": 14.408855444379064
+        }
+      }
+    }
+  ],
+  "caveat": "Meta fit/calibration/validation disjoint. Fixed base OOF is NOT nested-refitted; original ensemble weights and checkpoints were selected using OOF labels. Development evidence only; no LB prediction."
+}

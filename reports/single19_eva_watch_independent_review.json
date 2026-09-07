@@ -1,0 +1,63 @@
+{
+  "status": "pass",
+  "preparation_sha256": "d6beff6a0d05630f6282088c36c84daa82df5b395a9381986b292215d8603a71",
+  "watcher_sha256": "b6f150d57308fd576c636dcc40f79e4580d7e4fdbda941a93716db0f10ddb87a",
+  "package_review_sha256": "775aaf4e01f4a7ee5e5930bfd3be9d7d69dbd0b60021cdb5e27ee07bca4677d4",
+  "checks": {
+    "prepared_only_no_network": true,
+    "all_preparation_pins_match": true,
+    "watcher_exactly_pinned": true,
+    "package_review_pass_exact": true,
+    "package_audits_exact": true,
+    "protocol_exact_package_dispatch": true,
+    "local_package_manifest_members_match": true,
+    "tar_inventory_safe_exact": true,
+    "watcher_review_gate_exact": true,
+    "fresh_claim_and_no_replay_contract": true,
+    "lease_resource_deadline_contract": true,
+    "inert_default": true,
+    "dependency_records_contract_valid_now": true,
+    "no_watcher_claim_or_status_created": true
+  },
+  "dependencies_observed": [
+    {
+      "kind": "giant",
+      "identity": {
+        "pid": 481437,
+        "starttime": "20905838"
+      },
+      "current_identity": {
+        "pid": 481437,
+        "starttime": "20905838"
+      },
+      "status_stage": "remote_pipeline_dispatched",
+      "contract_state_valid": true,
+      "terminal_complete": false
+    },
+    {
+      "kind": "collector",
+      "identity": {
+        "pid": 482790,
+        "starttime": "20927802"
+      },
+      "current_identity": {
+        "pid": 482790,
+        "starttime": "20927802"
+      },
+      "status_stage": "waiting_exact_giant_terminal",
+      "contract_state_valid": true,
+      "terminal_complete": false
+    }
+  ],
+  "test_evidence": {
+    "eva_adversarial": 6,
+    "eva_compact": 7,
+    "eva_transport": 4,
+    "eva_watcher": 8,
+    "eval_throughput": 3,
+    "fresh_transport": 4,
+    "gpu_lease": 7,
+    "all_39_passed": true
+  },
+  "no_arm_no_network_no_gpu": true
+}

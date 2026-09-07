@@ -1,0 +1,57 @@
+{
+  "decision": "GO_BOUNDED_CPU_OCCUPANCY_REFERENCE_ONLY",
+  "source_forward": "NO_GO",
+  "pretrained_native": "NO_GO",
+  "gpu": "NO_GO",
+  "full_cache": "NO_GO",
+  "processed": 8,
+  "variants_repeated": 16,
+  "tests": {
+    "passed": 4,
+    "command": ".venv/bin/python -m unittest discover -s tests -p test_single19_fcgf_cpu.py"
+  },
+  "seconds": 4.516088117001345,
+  "main_process_peak_rss_mib": 312.9609375,
+  "summary": {
+    "metric": {
+      "min_voxels": 1182,
+      "max_voxels": 10000,
+      "mean_retention": 0.34702500000000003,
+      "mean_normal_disagreement_over15deg": 0.178625,
+      "max_abs_half_cell_voxel_delta": 248,
+      "near_origin_points": 2
+    },
+    "bbox_unit": {
+      "min_voxels": 4223,
+      "max_voxels": 8030,
+      "mean_retention": 0.6267625,
+      "mean_normal_disagreement_over15deg": 0.08565,
+      "max_abs_half_cell_voxel_delta": 170,
+      "near_origin_points": 0
+    }
+  },
+  "source_import_probe": {
+    "raw_returncode": 1,
+    "raw_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 259, in _get_code_from_file\n  File \"reports/single19_fcgf_candidate/metadata/source_model__resunet.py\", line 0\nSyntaxError: unknown encoding: future_fstrings\n",
+    "encoding_cookie_removed_returncode": 1,
+    "encoding_cookie_removed_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"pinned_resunet_without_encoding_cookie\", line 2, in <module>\nModuleNotFoundError: No module named 'MinkowskiEngine'\n",
+    "model_constructed": false
+  },
+  "blockers": [
+    "exact source unknown future_fstrings encoding",
+    "after removing encoding cookie MinkowskiEngine import fails",
+    "native quantization ordering and forward unverified",
+    "voxel scale/phase merges thin geometry",
+    "checkpoint untouched; no measured T4 execution"
+  ],
+  "no_checkpoint_bytes_read": true,
+  "no_gpu": true,
+  "no_colab": true,
+  "no_t4_package": true,
+  "source_hashes": {
+    "src/single19_fcgf_cpu.py": "38037c37294078a7e336d233ba5f12a417aae5e7083c538af830e9f6cd216bb2",
+    "scripts/single19_fcgf_cpu_audit.py": "d72af914e271c278d433ee7bb3dbfe2bdf671c56ba20180b6671651c634388e1",
+    "tests/test_single19_fcgf_cpu.py": "305542e5d3cdf56c5ee0e62b9c133f297f53674ed119404d7e09b7c77c82c741",
+    "reports/single19_fcgf_candidate/metadata/source_util__misc.py": "449f4471c8c6fb73375dba5ca1f13c29e62273be665b1aab9aaceb1f1e1a9dfe"
+  }
+}

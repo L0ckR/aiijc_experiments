@@ -1,0 +1,15 @@
+{"stage": "waiting_current_completion_and_review", "time": 1788719137.6978235, "pid": 477420, "local_exec_live": true, "authoritative_complete": false, "matching_review": true, "transient_read_retry": null, "next_poll_seconds": 30}
+{"stage": "read_only_remote_preflight", "time": 1788719477.8226597, "pid": 477420}
+FRESH_TRANSPORT_FAILED FreshProxyError
+{"stage": "failed", "time": 1788719484.5970724, "pid": 477420, "error_type": "RuntimeError", "reason": "CLI failed or explicit completion marker absent"}
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_giant_colab_watch.py", line 133, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_giant_colab_watch.py", line 122, in main
+    cli(['exec','-s',args.session,'-f',str(preflight),'--timeout','60'],90,'GIANT_PREFLIGHT_PASS')
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_giant_colab_watch.py", line 85, in cli
+    if returncode or not found:raise RuntimeError('CLI failed or explicit completion marker absent')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CLI failed or explicit completion marker absent

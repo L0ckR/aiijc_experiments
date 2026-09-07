@@ -1,0 +1,84 @@
+MATCH config.json
+MATCH png_ranges.json
+MATCH chunks.json
+MATCH training.part.000
+MATCH training.part.001
+MATCH training.part.002
+MATCH training.part.003
+MATCH training.part.004
+MATCH training.part.005
+MATCH training.part.006
+MATCH training.part.007
+MATCH training.part.008
+MATCH training.part.009
+READY
+
+VERIFIED_SKIP config.json
+VERIFIED_SKIP png_ranges.json
+VERIFIED_SKIP chunks.json
+[colab] Uploaded 'outputs/full_refit/siglip/code.tar.gz' to '/content/full_refit/code.tar.gz'
+
+UPLOADED siglip 4 62
+VERIFIED_SKIP training.part.000
+VERIFIED_SKIP training.part.001
+VERIFIED_SKIP training.part.002
+VERIFIED_SKIP training.part.003
+VERIFIED_SKIP training.part.004
+VERIFIED_SKIP training.part.005
+VERIFIED_SKIP training.part.006
+VERIFIED_SKIP training.part.007
+VERIFIED_SKIP training.part.008
+VERIFIED_SKIP training.part.009
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.010' to '/content/full_refit/training.part.010'
+
+UPLOADED siglip 15 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.011' to '/content/full_refit/training.part.011'
+
+UPLOADED siglip 16 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.012' to '/content/full_refit/training.part.012'
+
+UPLOADED siglip 17 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.013' to '/content/full_refit/training.part.013'
+
+UPLOADED siglip 18 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.014' to '/content/full_refit/training.part.014'
+
+UPLOADED siglip 19 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.015' to '/content/full_refit/training.part.015'
+
+UPLOADED siglip 20 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.016' to '/content/full_refit/training.part.016'
+
+UPLOADED siglip 21 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.017' to '/content/full_refit/training.part.017'
+
+UPLOADED siglip 22 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.018' to '/content/full_refit/training.part.018'
+
+UPLOADED siglip 23 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.019' to '/content/full_refit/training.part.019'
+
+UPLOADED siglip 24 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.020' to '/content/full_refit/training.part.020'
+
+UPLOADED siglip 25 62
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 56, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 46, in main
+    run(['colab','upload','-s',args.session,str(root/name),str(remote/name)])
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 24, in run
+    result=subprocess.run(command,capture_output=True,text=True,timeout=120)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['colab', 'upload', '-s', 'mesh-full-siglip', 'outputs/full_refit/siglip/training.part.021', '/content/full_refit/training.part.021']' timed out after 120 seconds

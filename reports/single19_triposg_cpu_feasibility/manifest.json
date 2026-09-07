@@ -1,0 +1,912 @@
+{
+  "decision": "GO_CPU_RAW_PREPROCESSING__NO_GO_GPU_OR_MODEL_FORWARD",
+  "pinned": {
+    "code_commit": "fc5c40990181e2a756c4e0b1c2f4d6b5202faf8c",
+    "weight_revision": "2c1c516d22d58db486a058d98d31bb6177344e06",
+    "checkpoint_downloaded": false
+  },
+  "selection": {
+    "count": 32,
+    "raw_train": true,
+    "face_cap": 10000
+  },
+  "input_contract": {
+    "shape": [
+      1,
+      204800,
+      6
+    ],
+    "query_candidates": 8192,
+    "native_fps_tokens": 2048,
+    "raw_adapter": "AABB center/longest-side [-1,1]; not claimed upstream-exact"
+  },
+  "native_fps": {
+    "torch_cluster_available": false,
+    "upstream_import_commented": true,
+    "result": "BLOCKED_NO_NATIVE_FPS"
+  },
+  "sdpa": {
+    "torch_sdpa_symbol": true,
+    "cpu_efficient_sdpa_not_verifiable": true,
+    "dense_fp16_cross_attention_gib": 6.25,
+    "future_gpu_requires_efficient_sdpa": true
+  },
+  "memory": {
+    "encoder_quant_fp32_gib": 0.1059975624,
+    "fp32_adam_base_gib": 0.4239902496,
+    "future_cap_gib": 8,
+    "future_free_gib": 9,
+    "peak_measured": false
+  },
+  "elapsed_seconds": 3.5828124370018486,
+  "peak_rss_mib": 110.125,
+  "records": [
+    {
+      "item_id": "ba0e2c10-a496-4e97-9e25-5b023933c547",
+      "seconds": 0.08202822200837545,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "5f8a313af2371291f4dd49df17b40e0e0ceb0a9043c8fca6932e4c8fee1fce55",
+      "candidate_indices_sha256": "90e09ce5542b7bda2c62b87165ab32323eada90c1434566a906145515c20ed97",
+      "raw_faces": 2742,
+      "nondegenerate_faces": 2742,
+      "raw_bbox_extent": [
+        1.9500000476837158,
+        1.9493939876556396,
+        0.005849999841302633
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "e1b901c8-4bb6-4a01-98db-13a9dcb2b821",
+      "seconds": 0.07307673498871736,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "6e505f2d398a3d0af749d37e2c3e078c4ebfa4f6afc0576d96d38cbf03c26c59",
+      "candidate_indices_sha256": "042c5fe4e3bb5ac10ff1ec458176a24c6e61704fc037f4d1db55980322eb4e3b",
+      "raw_faces": 1528,
+      "nondegenerate_faces": 1528,
+      "raw_bbox_extent": [
+        18.288000106811527,
+        80.26399993896484,
+        18.288000106811523
+      ],
+      "raw_bbox_center": [
+        -9.14400005340576,
+        40.13199996948242,
+        9.144000053405762
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "a45185c4-c56d-4fbc-ae85-f92c0e6ba17e",
+      "seconds": 0.06738858402241021,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "4d3b12e70d92f8eba50a12b78caf9cf0e5e18bd7b343a43c1ac0673a59e37be2",
+      "candidate_indices_sha256": "c0ff9577e5e6699ed64034695e7c12d1158acac8210701a8d3106bb9e09cf949",
+      "raw_faces": 2560,
+      "nondegenerate_faces": 2560,
+      "raw_bbox_extent": [
+        1.0,
+        0.26305100321769714,
+        0.35750600695610046
+      ],
+      "raw_bbox_center": [
+        0.0,
+        -1.5050172805786133e-06,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "228b6c4e-a86c-4428-a348-458281690bee",
+      "seconds": 0.07368182699428871,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "2b09fcced054a183798eaa871d0822b5aa2a2528ea37830114a9c3d03ad78c1f",
+      "candidate_indices_sha256": "437f04b197984cbc5d74bd4cc82cce779bbb056cb9b873d83a08418e5a4b305e",
+      "raw_faces": 2048,
+      "nondegenerate_faces": 2048,
+      "raw_bbox_extent": [
+        0.8623179793357849,
+        0.990884006023407,
+        1.0
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "d0ad18b7-2e0c-4b6b-b14a-efbcf37b8ec4",
+      "seconds": 0.07600948799517937,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "8745fd9ae9a779ac2a310f2d7ebf2b0e2d5d3eb1458ff0cccb5e9b9cb88ddc44",
+      "candidate_indices_sha256": "f91f5e317bd4b35dcf750c71c35dbcb2d95797e09d508fca4f6fe017e3729611",
+      "raw_faces": 6448,
+      "nondegenerate_faces": 6436,
+      "raw_bbox_extent": [
+        129.99998092651367,
+        85.26182746887207,
+        1.9999995231628418
+      ],
+      "raw_bbox_center": [
+        101.85398292541504,
+        66.80198574066162,
+        6.508104085922241
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "75b108c8-6c04-42fc-8182-b7922d219639",
+      "seconds": 0.0748737620015163,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "cc6e509b8fd3cbd3303519d9f6c6579a3a97a47ea241051c7ab00a5b09bf8d66",
+      "candidate_indices_sha256": "458da5a9088aa11b91973216eb0420fce9f667979b5ea0872fe3320c4d0ad2fc",
+      "raw_faces": 2582,
+      "nondegenerate_faces": 2582,
+      "raw_bbox_extent": [
+        244.75,
+        85.0,
+        2.0
+      ],
+      "raw_bbox_center": [
+        3.625,
+        -12.5,
+        1.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "cdd19e5f-0c0f-4f3b-a80a-34d6bee0bd03",
+      "seconds": 0.14234213100280613,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "aa6fbfb6cf834824a8b54e9dbac6cc1cdb6a1a0c8d321f9a76d29e30baadbf87",
+      "candidate_indices_sha256": "5fbcb4c211aeb9599e325cae1397b28da36a16b59a8b2ff54414583a1375338a",
+      "raw_faces": 3330,
+      "nondegenerate_faces": 3330,
+      "raw_bbox_extent": [
+        1.0,
+        0.9989659786224365,
+        0.9435380101203918
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "6f889f5b-51a3-4098-8802-9854a299d39c",
+      "seconds": 0.08227510598953813,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "bbc13249aae24b1cdccc0436e65038005c13704d6bcd087ebe060544ff001aff",
+      "candidate_indices_sha256": "a2397178c3f151c76b92ec6c597839146aac95aca536d7611e9383692ef92681",
+      "raw_faces": 9308,
+      "nondegenerate_faces": 9308,
+      "raw_bbox_extent": [
+        1.0,
+        0.5974799990653992,
+        0.9629960060119629
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "d2297e61-5c90-4bd2-922d-7be006fc626b",
+      "seconds": 0.07038032601121813,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "7a13cff9154d4c8758d860eba10daca2e3d48d577f2dd364cb28c56b9bbf96f9",
+      "candidate_indices_sha256": "c1f29aa4c4b626d8937d79358803233ac1dbd04beb0fa9f7dcb43a13e3667ee5",
+      "raw_faces": 8596,
+      "nondegenerate_faces": 8596,
+      "raw_bbox_extent": [
+        60.0,
+        35.42588424682617,
+        60.0
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "07c9a898-0da7-45d0-9ac7-25c325caf937",
+      "seconds": 0.07259408201207407,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "4d11aa82cd1a9a5b0a443b044911daa1155d0cbfd92cecee3c619657caf551dc",
+      "candidate_indices_sha256": "2777045ecc99833b995ec0dd9334a6063a4b62e14c562202f91eb667492cd9f8",
+      "raw_faces": 1376,
+      "nondegenerate_faces": 1376,
+      "raw_bbox_extent": [
+        1.0,
+        0.7926380038261414,
+        0.9033880233764648
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "e2a70498-be1e-4b55-83d6-674c327383ca",
+      "seconds": 0.06674160598777235,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "bb5ce9fa975ed6243c2b261603c34d7930b91eb6582ed2ad9ec625df3d1c8f94",
+      "candidate_indices_sha256": "5ef605e9a7ed1438a2f7402280460f9007d4e2e60b91635535afac649971ecd4",
+      "raw_faces": 4709,
+      "nondegenerate_faces": 4703,
+      "raw_bbox_extent": [
+        50.967343628406525,
+        29.200000788868103,
+        30.000664047133
+      ],
+      "raw_bbox_center": [
+        24.64106497168541,
+        14.600000368505402,
+        15.000331733757719
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "a69b3c20-312f-46a8-98f2-4fd996b10339",
+      "seconds": 0.23113572399597615,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "874c6f49582450708d6380bbe7417dd99d36f7de6310ef79ceb4363561c04cb6",
+      "candidate_indices_sha256": "16be5e8fcf2b9bfc2d7e4a80810c26ec480fa04c0b7493f604585fcd9619ba03",
+      "raw_faces": 6246,
+      "nondegenerate_faces": 6246,
+      "raw_bbox_extent": [
+        1.0,
+        0.14390000700950623,
+        0.8628780245780945
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "3d9cc946-facd-4edb-af10-89fd19997519",
+      "seconds": 0.07216443901415914,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "6c4649f354fabf05d43c187d8721c1405386ac997b70f01803b5a085b73f1c9e",
+      "candidate_indices_sha256": "3020629e36c3152b937993b2321b88dc26e43d8c15f04b044bcb6ea371cbfd8d",
+      "raw_faces": 7324,
+      "nondegenerate_faces": 7324,
+      "raw_bbox_extent": [
+        194.5585174560547,
+        195.69105529785156,
+        20.000000953674316
+      ],
+      "raw_bbox_center": [
+        0.92041015625,
+        0.678436279296875,
+        9.999999523162842
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "bfc940a5-af8f-47a5-a5ca-8a4a0e4b61b9",
+      "seconds": 0.18273936901823618,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "8beac634ab9f0c5d307829ac10dcde565be7c566cc12f39581e66fdb8ee61d0a",
+      "candidate_indices_sha256": "3979c1e2918e747d4db12e33495534a1efa6d13856682f98507ba4367593552f",
+      "raw_faces": 489,
+      "nondegenerate_faces": 489,
+      "raw_bbox_extent": [
+        1.0,
+        0.14644399285316467,
+        0.8679839968681335
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "ceea96a2-99a6-4462-8792-a073aa641762",
+      "seconds": 0.1412653759762179,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "7b16734dda8d72023fe63e672c33508ad5dbe5a2ed2757cf25d22c77ae63c0e9",
+      "candidate_indices_sha256": "491edfa5bb623a4595986bc450369d34a0c67836b6aaf933b469d716b102a243",
+      "raw_faces": 1019,
+      "nondegenerate_faces": 1019,
+      "raw_bbox_extent": [
+        0.18219000101089478,
+        1.0,
+        0.5383579730987549
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "fb10385c-c5e8-434e-b316-8f1acdd6fbfe",
+      "seconds": 0.05969269698834978,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "5c60a71608d1127b8971d5cc2727b05f4c13be604c611756b02ee35def1121dd",
+      "candidate_indices_sha256": "59a5dc3a352f2db46897df0b2021f743c9398b408e632f77fcc93863a41b4e76",
+      "raw_faces": 702,
+      "nondegenerate_faces": 702,
+      "raw_bbox_extent": [
+        1.0,
+        0.9999989867210388,
+        0.8803380131721497
+      ],
+      "raw_bbox_center": [
+        0.0,
+        5.066394805908203e-07,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "8a2926de-01ed-4945-b9cf-8bbd106a734e",
+      "seconds": 0.17936894999002106,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "3184c51161d553bc767e49d14dc84ea34336dc1f3351ca5bb9b4b3fea839ff08",
+      "candidate_indices_sha256": "ee883e6edf552650556127a91000056621d2d73293de4ce05150ce5c7052bad9",
+      "raw_faces": 134,
+      "nondegenerate_faces": 134,
+      "raw_bbox_extent": [
+        1.0,
+        1.0,
+        0.6712939739227295
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "12788728-39ab-494a-b8cf-98323dfa7649",
+      "seconds": 0.0724304830073379,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "5d6b0f8abc7a34a09d4a10f6bacb9667cc01cfcd9fdc724679e6d56b83c743d1",
+      "candidate_indices_sha256": "32ff4e708dd7dd7c592dfdb7b4ef521b3c12596981b167fc1ffd85df5a575f6d",
+      "raw_faces": 3040,
+      "nondegenerate_faces": 3040,
+      "raw_bbox_extent": [
+        1.0,
+        0.03150000050663948,
+        0.16782599687576294
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "1e8239d7-71c9-4417-b626-ae1d50e225fc",
+      "seconds": 0.3788619519909844,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "8bdf706f5d41efd8e515b650c91cb15816144fa9f260d2a2cec5f16af63af7a8",
+      "candidate_indices_sha256": "9ee5d17b4f9e2a6f5d41c74d2cdf3b969c6f0e69b1b7a57ae5799031c8dd9751",
+      "raw_faces": 3798,
+      "nondegenerate_faces": 3798,
+      "raw_bbox_extent": [
+        31.2451171875,
+        33.310543060302734,
+        65.0
+      ],
+      "raw_bbox_center": [
+        501.3834228515625,
+        75.02776527404785,
+        32.5
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "cde7db84-7a48-478e-afa8-fc036d5de7ea",
+      "seconds": 0.1284079920151271,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "1a1490f9f91c6acca9907afaf382fb3f8940c755805d954f00019b62d52366b9",
+      "candidate_indices_sha256": "4223674e1d330d3ac0e5bdc01bfcf045aab4cdce278f5d4e7365390177a94eb7",
+      "raw_faces": 2342,
+      "nondegenerate_faces": 2342,
+      "raw_bbox_extent": [
+        95.0009994506836,
+        20.001999378204346,
+        7.000999927520752
+      ],
+      "raw_bbox_center": [
+        -7.500499725341797,
+        13.999999761581421,
+        3.500499963760376
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "7468e48b-fdef-4aa6-a4d3-2a62d6c030aa",
+      "seconds": 0.06680855099693872,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "839d5ac1fb89f9ab7496659382d5b7d2fa1dc89c00d072a8c3c7fed24ecc8ec9",
+      "candidate_indices_sha256": "451faf894556e55a55da2922f9877cc30cc42766bb241c9bddc2d709527d8caa",
+      "raw_faces": 2110,
+      "nondegenerate_faces": 2110,
+      "raw_bbox_extent": [
+        96.00199890136719,
+        95.0,
+        20.001000000047497
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        9.999499999976251
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "e23cb7b7-1058-4476-b82e-d25e8a5e8196",
+      "seconds": 0.08376404602313414,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "820d34b60280344a318ad1f5f4a8fa5aed83d8ac6b6ffd0bf074399a9e059bf6",
+      "candidate_indices_sha256": "e9be846ba2bb8a2948617569c99de69947eb947d394c3ec4380e51892e292e56",
+      "raw_faces": 8696,
+      "nondegenerate_faces": 8696,
+      "raw_bbox_extent": [
+        32.35662841796875,
+        33.957237243652344,
+        35.0
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        17.5
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "c7425776-5d7d-440e-8d4d-3226fdff8854",
+      "seconds": 0.06904782602214254,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "76821edb79bfb5492b8025010c0030b9a4b996f2f7948d7b187a46756cda536e",
+      "candidate_indices_sha256": "7786c09eed152d070f450e7de962c0041c456ef6b5f4571039e735a60cb38155",
+      "raw_faces": 2626,
+      "nondegenerate_faces": 2626,
+      "raw_bbox_extent": [
+        1.0,
+        0.9572880268096924,
+        0.2857140004634857
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "c001cd38-2123-4c8d-86e3-5302e7810fe3",
+      "seconds": 0.07285013198270462,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "14e26c7aaa825dd1200468a4a5491cc17704b273f4bd973f6bc233fdfa82105a",
+      "candidate_indices_sha256": "390de4c330114c155cf1bea0e467267005b4f42cc28c87fddd93932a85b5a0ab",
+      "raw_faces": 8120,
+      "nondegenerate_faces": 8086,
+      "raw_bbox_extent": [
+        0.6120439767837524,
+        1.0,
+        0.6623079776763916
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "f21ac85f-d3f9-43d6-b9ed-b5ff60e46a3a",
+      "seconds": 0.06700383999850601,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "b7ecd76d01773a42abf99048b75bca915b46d444adebcbe3a84261f67bec6f9b",
+      "candidate_indices_sha256": "6c3659149a9d60c6219efefd6749f0359c641eae23807bb5e84709adc0d11ac0",
+      "raw_faces": 1232,
+      "nondegenerate_faces": 1232,
+      "raw_bbox_extent": [
+        1.0,
+        0.0454460009932518,
+        0.20224399864673615
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "45ecb89a-fadd-431c-8c0b-db303cb5df5e",
+      "seconds": 0.07498004799708724,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "551d98212b078de69a548ca3861cd73c098856102d0d200707040399d496cd42",
+      "candidate_indices_sha256": "384cace4a8223c5b1d09d2438903532cb8f5c67448f102379cbacd4d47e6659b",
+      "raw_faces": 5104,
+      "nondegenerate_faces": 5104,
+      "raw_bbox_extent": [
+        44.225006103515625,
+        56.984169006347656,
+        70.35265445709229
+      ],
+      "raw_bbox_center": [
+        130.84112548828125,
+        118.43539047241211,
+        42.09296751022339
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "e8613cab-dc0f-481a-b060-6dc564831c0e",
+      "seconds": 0.07072473398875445,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "ef0abb840e0c41e6962dd5290f2b09162356c777478edc7b96acc64a118adda3",
+      "candidate_indices_sha256": "921eb45752191536811d311c887e717b0e9412a3e1419022da93bec27143338f",
+      "raw_faces": 3310,
+      "nondegenerate_faces": 3310,
+      "raw_bbox_extent": [
+        67.99999809265137,
+        118.24599838256836,
+        2.0
+      ],
+      "raw_bbox_center": [
+        44.585999488830566,
+        -13.37700080871582,
+        1.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "fd0c2722-cff9-4d67-be22-16b3c05f53e9",
+      "seconds": 0.07373192699742503,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "cf062d2ecc247174a9f8bd0983547d367cbb87c3ee1fa5747e90bb9289e78a31",
+      "candidate_indices_sha256": "b48c0fb36f3146ef7ba4e391d9e14fd42a55341eede54dc330345a1de88f952c",
+      "raw_faces": 6115,
+      "nondegenerate_faces": 6115,
+      "raw_bbox_extent": [
+        1.0,
+        0.16674600541591644,
+        0.3334920108318329
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "c59b57a5-d15c-4efe-b22d-21038087da3d",
+      "seconds": 0.07210123600088991,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "bc2f4f92345010acc839461825aa43748504e31203ef20d246c7709669f1e8ea",
+      "candidate_indices_sha256": "4cccc95dab5c3ab0baa51d096b100ebeee12f01be9851eec4f8280aab4878893",
+      "raw_faces": 7728,
+      "nondegenerate_faces": 7728,
+      "raw_bbox_extent": [
+        151.0,
+        37.0,
+        43.0
+      ],
+      "raw_bbox_center": [
+        0.5,
+        -24.5,
+        21.5
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "e42c2417-567e-45e3-8850-63b20daf3921",
+      "seconds": 0.05307120401994325,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "754cebf7fc27a2143285f5f2385b41c0fdee2300a8fade69c33dde19fbb9085d",
+      "candidate_indices_sha256": "730289646f0774f6799fcce9a4bca326aabf8be312f8c67ec0abb0c40c7f4493",
+      "raw_faces": 48,
+      "nondegenerate_faces": 48,
+      "raw_bbox_extent": [
+        1.0,
+        0.015568000264465809,
+        0.042187999933958054
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "fea8dca0-32a1-4a92-983c-7e70a5aebcc8",
+      "seconds": 0.07448940101312473,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "52c2db198a138ab9116c9674c40ef16db77c8c9a051913ab1276a3668eac2349",
+      "candidate_indices_sha256": "f952bbb9252d62d391fb2573b93e9d76654d508c3d3df052760cf213efddc4be",
+      "raw_faces": 2804,
+      "nondegenerate_faces": 2804,
+      "raw_bbox_extent": [
+        0.6649979948997498,
+        0.9951959848403931,
+        1.0
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    },
+    {
+      "item_id": "e4fcc4ed-82e6-420b-816a-64efc8f7c232",
+      "seconds": 0.06918609599233605,
+      "input_shape": [
+        204800,
+        6
+      ],
+      "finite": true,
+      "unit_normals": true,
+      "repeat_exact": true,
+      "surface_sha256": "12d6c0161095e4ef7029caefdd9a747b161e877f92e466b3500c41335a21ae86",
+      "candidate_indices_sha256": "ae5f8b6f0ca60ebe4f1eac898c19ec393bfc896ab351203b931dc2173eea0bbb",
+      "raw_faces": 5328,
+      "nondegenerate_faces": 5317,
+      "raw_bbox_extent": [
+        1.0,
+        0.8322659730911255,
+        0.3083080053329468
+      ],
+      "raw_bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization": "raw_aabb_center_longest_side_to[-1,1]",
+      "no_repair": true
+    }
+  ],
+  "gpu": false,
+  "colab": false,
+  "training": false
+}

@@ -1,0 +1,110 @@
+{
+  "verdict": "blocked",
+  "scope": "Not an execution-ready raw-defect classification gate; no license blocker",
+  "code_repo": "https://github.com/Seed3D/Dora",
+  "code_revision": "a166e21e900cf1e1230a67db2efc8b5a2c022e7d",
+  "code_license": "Apache-2.0",
+  "weights_repo": "Seed3D/Dora-VAE-1.1",
+  "weights_revision": "7187b01c78e1bd4a2ddf8301f145f5dc98ac2c22",
+  "weights_license": "apache-2.0",
+  "weight_file": {
+    "rfilename": "dora_vae_1_1.ckpt",
+    "blobId": "d2728053ddcdd092404af05ae553e2d21d915cd2",
+    "size": 2242846617,
+    "lfs": {
+      "sha256": "13e1d66f690c9c3f8e2a584af0966060a06175aa63525a6e3f33d1f00ad9ce84",
+      "size": 2242846617,
+      "pointerSize": 135
+    }
+  },
+  "input": {
+    "coarse": [
+      1,
+      32768,
+      6
+    ],
+    "sharp": [
+      1,
+      32768,
+      6
+    ],
+    "channels": "xyz+normal",
+    "normalized_bounds": [
+      -1,
+      1
+    ],
+    "official_val_queries": 2048,
+    "output_pre_kl": [
+      1,
+      2048,
+      768
+    ],
+    "posterior_mode": [
+      1,
+      2048,
+      64
+    ]
+  },
+  "architecture": {
+    "width": 768,
+    "heads": 12,
+    "encoder_self_attention_layers": 8,
+    "dual_cross_attention": true,
+    "decoder_layers_excluded": 16,
+    "approx_encoder_parameters": 70960128
+  },
+  "memory": {
+    "measured": false,
+    "approx_fp16_encoder_parameter_gib": 0.1321735382080078,
+    "one_materialized_fp32_cross_attention_score_gib": 3.0,
+    "planning_smoke_cap_gib": 8,
+    "planning_free_gate_gib": 9,
+    "minimum_peak_unknown": true,
+    "requires": "Batch1, encoder only, no gradients, fp16, efficient SDPA. Abort if unavailable; no silent dense math fallback."
+  },
+  "blockers": [
+    "Raw non-watertight normal/sharp-sampling protocol not validated; official watertight conversion would change target defects",
+    "Native torch_cluster FPS environment missing locally; T4 efficient SDPA actual compatibility/peak unmeasured",
+    "Checkpoint strict key/shape/weights_only deserialization preflight not performed; checkpoint bytes not downloaded"
+  ],
+  "installed_local": {
+    "torch_cluster": false,
+    "pytorch_lightning": false,
+    "omegaconf": false
+  },
+  "GPU_used": false,
+  "checkpoint_downloaded": false,
+  "metadata_sha256": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "fe89f3d5272f55ccbd874659d4b485b1f2ac83a6594b0e9a15698b8bed919d73",
+    "download.py": "944a97a454e68e5731705e087e89e3f7522d9ba669f217651fffb7a95810c82c",
+    "hf.json": "fa94d9d4a2b580aad207db9417e45f536f06c0e4ca02f21b5c5c27a6f121696e",
+    "weights_README.md": "4bcf87ecfbbb8e07a01b21415a970c8b53a5283bf6872b657040d3f45c9241f7",
+    "github.json": "f0e3c132e7c08935bf41d09fe38227f7c270da2ff9dc1466e58fcf4dda0a340c",
+    "tree.json": "57550c242631c85621e0efd7068ed4fd226fdfa2ea046084989def0cf81a8610",
+    "sharp_edge_sampling/README.md": "826ad06cea58ba1912d974397621f96445440c30f5dcb678ce999e1d04f02015",
+    "pytorch_lightning/requirements.txt": "e75e7bffd9663ad4e0abce49c92bf58eaaaa2ce40421cb08828ed5c87bc5ad75",
+    "pytorch_lightning/README.md": "27d2589c626cec7c9e29ddab4641a109b33d13d9237bbf31227631295f44c52c",
+    "pytorch_lightning/craftsman/__init__.py": "5758c7512a0c5d738e360edb32db2b16e2a2f9d8344ae21aed5511cf1c608ce0",
+    "pytorch_lightning/craftsman/models/transformers/perceiver_1d.py": "610aad4019c04c8aa9fd4572f35481678984db85eb81fd563073998a3a26204e",
+    "pytorch_lightning/craftsman/models/transformers/attention.py": "95fe981353b7a04d8df08f95f20754beafd24b756074490ce36e1519243f432f",
+    "pytorch_lightning/craftsman/models/autoencoders/utils.py": "b6465895a8c54af43b121b7574bd1ba578c48fec166b0deca7774b1a33abb97a",
+    "pytorch_lightning/craftsman/models/autoencoders/michelangelo_autoencoder.py": "3643d59186bd431d40e34f260c2034ba1856d39ec1a707583d5671e07a95507b",
+    "pytorch_lightning/configs/shape-autoencoder/Dora-VAE-test.yaml": "b472fd0f2829af0e0193baddd6c269dd38ac538daf85d6e7bc4ed1ba9686d184"
+  },
+  "raw_sampler_audit": "reports/single19_dora_sampler/audit.json",
+  "raw_sampler_decision": {
+    "decision": "blocked_pretrained_gate_raw_sampler_numerically_feasible",
+    "passed_meshes": 8,
+    "fallback_uniform_rows": 2,
+    "rows_with_boundary_edges": 5,
+    "rows_with_duplicate_vertices": 4,
+    "official_sampler_equivalence": false,
+    "train_fold": 2,
+    "seconds": 0.29412520400364883,
+    "peak_rss_mib": 282.56640625,
+    "tests_passed": 3,
+    "GPU_or_weights": false,
+    "next_action": "Review one raw topology/normal sampling policy and official fixture comparison before encoder smoke"
+  }
+}

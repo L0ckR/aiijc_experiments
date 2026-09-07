@@ -1,0 +1,79 @@
+{
+  "head_rows": 33,
+  "head_results": [
+    {
+      "batch": 1,
+      "workers": 0,
+      "max_logit_error": 0.0,
+      "metric": {
+        "quality_f1": 0.6666666666666666,
+        "artefacts_f1": 0.7242739830975126,
+        "score": 13.909406497641791
+      },
+      "timing": {
+        "rows": 33,
+        "wall_seconds": 0.03458983401651494,
+        "loader_wait_seconds": 0.004604921967256814,
+        "model_transfer_seconds": 0.029765504965325817
+      }
+    },
+    {
+      "batch": 8,
+      "workers": 0,
+      "max_logit_error": 1.430511474609375e-06,
+      "metric": {
+        "quality_f1": 0.6666666666666666,
+        "artefacts_f1": 0.7242739830975126,
+        "score": 13.909406497641791
+      },
+      "timing": {
+        "rows": 33,
+        "wall_seconds": 0.01139708299888298,
+        "loader_wait_seconds": 0.0007908479892648757,
+        "model_transfer_seconds": 0.010426296008517966
+      }
+    },
+    {
+      "batch": 8,
+      "workers": 1,
+      "max_logit_error": 1.430511474609375e-06,
+      "metric": {
+        "quality_f1": 0.6666666666666666,
+        "artefacts_f1": 0.7242739830975126,
+        "score": 13.909406497641791
+      },
+      "timing": {
+        "rows": 33,
+        "wall_seconds": 0.10060662700561807,
+        "loader_wait_seconds": 0.03158056703978218,
+        "model_transfer_seconds": 0.02058472897624597
+      }
+    }
+  ],
+  "real_png_rows": 8,
+  "real_png_results": [
+    {
+      "batch": 1,
+      "workers": 0,
+      "seconds": 0.5723491739772726,
+      "exact_image_tensor_hashes": true
+    },
+    {
+      "batch": 4,
+      "workers": 0,
+      "seconds": 0.9448543020116631,
+      "exact_image_tensor_hashes": true
+    },
+    {
+      "batch": 4,
+      "workers": 1,
+      "seconds": 1.2963938990142196,
+      "exact_image_tensor_hashes": true
+    }
+  ],
+  "frozen_guarded_hashes": {
+    "scripts/finetune_dinov2.py": "8248a8deb653b3271c97f265d68cfb50048a86da2f82fdb4332369f741b95694",
+    "src/dino_stat_net.py": "6c6d2dbe9e33fe8d4a678b9dc91405c2afef91c955b249ff2bf53b7984019f5e"
+  },
+  "scope": "CPU actual saved SigLIP head on real cached descriptors plus actual PNG preprocessing. Full encoder/CUDA batching equivalence and speed not tested; must pass later opt-in GPU smoke before use."
+}

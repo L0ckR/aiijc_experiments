@@ -1,0 +1,108 @@
+{
+  "numerical_cpu_adapter_study": "GO",
+  "deterministic_pinned_grid_reference": "GO",
+  "raw_pretrained_contract": "NO-GO",
+  "native_encoder": "NO-GO",
+  "pretrained_model": "NO-GO",
+  "gpu": "NO-GO",
+  "full_cache": "NO-GO",
+  "tests_passed": 5,
+  "processed": 8,
+  "points_each": 10000,
+  "face_budget": 100000,
+  "fold": 2,
+  "labels": {
+    "open": 2,
+    "intersection": 2,
+    "noisy": 5
+  },
+  "deterministic_variants": 16,
+  "repeats": 2,
+  "raw_arrays_unchanged": true,
+  "finite_unit_normals": true,
+  "grid_impact": {
+    "metric": {
+      "voxels_min": 1816,
+      "voxels_max": 10000,
+      "mean_retention": 0.43848750000000003,
+      "serialization_depth_failures": 0
+    },
+    "bbox_unit": {
+      "voxels_min": 5511,
+      "voxels_max": 8673,
+      "mean_retention": 0.7282375000000001,
+      "serialization_depth_failures": 0
+    }
+  },
+  "attention": {
+    "scope": "CPU FP32 attention formula on preordered no-padding fixtures, not actual FlashAttention or full PTv3",
+    "patch1024_vs128_max_abs": 0.5,
+    "patch1024_vs128_mean_abs": 0.5,
+    "same_patch_manual_vs_cpu_sdpa_max_abs": 3.8743019104003906e-07,
+    "native_flash_executed": false,
+    "full_model_executed": false,
+    "source_uses_direct_flash_not_sdpa": true
+  },
+  "dependencies": {
+    "torch": "2.14.0+cu130",
+    "cuda_hidden": true,
+    "cuda_initialized_before": false,
+    "spconv": {
+      "available": false,
+      "version": null
+    },
+    "torch_scatter": {
+      "available": false,
+      "version": null
+    },
+    "flash_attn": {
+      "available": false,
+      "version": null
+    },
+    "addict": {
+      "available": false,
+      "version": null
+    },
+    "cuda_initialized_after": false
+  },
+  "seconds": 3.3443249329866376,
+  "peak_rss_mib": 567.02734375,
+  "analytic_t4": {
+    "author_full_model_params": 46179272,
+    "fp32_adam_baseline_gib": 0.6881247758865356,
+    "first_stage_fp32_attention_mib_patch1024": 80,
+    "first_stage_fp32_attention_mib_patch128": 9.875,
+    "peak_measured": false,
+    "proposed_cap_gib": 8,
+    "required_free_gib": 9
+  },
+  "precision": "surface XYZ float32 from bounded sampler, raw-coordinate reconstruction/voxel transforms float64, model coord float32",
+  "native_equivalence": false,
+  "blockers": [
+    "Raw-scale0.02 and bbox-unit0.02 materially differ; no universal pretrained domain contract established",
+    "Grid representative compresses normal/geometry variation; thin-layer fixture merges",
+    "Greater-than100k-face sampler unsupported",
+    "spconv/torch_scatter/flash_attn/addict missing",
+    "PTv3 order shuffling remains outside this adapter; eval alone does not fix it",
+    "No safe strict checkpoint loading or actual sparse/Flash/full-model execution",
+    "T4 runtime/peak and backend adaptation unverified"
+  ],
+  "actions": {
+    "network": false,
+    "checkpoint_read": false,
+    "gpu_init": false,
+    "colab": false,
+    "active_jobs_changed": false
+  },
+  "score_above_19_evidence": false,
+  "test_command": "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 .venv/bin/python -m unittest discover -s tests -p 'test_single19_ptv3_cpu.py'",
+  "source_hashes": {
+    "src/single19_ptv3_cpu.py": "3e3c3bbd0efab4b63d02f69220d7e61ef4a07b3a122283e696f183264556386e",
+    "src/single19_dora_raw_policy.py": "9504fd7c7f4cbfe1d720fa6e5df16dcd9d0e6ae954c5eb6a3966c9a99fa80d37",
+    "scripts/single19_ptv3_cpu_audit.py": "b14a7db346cb378384360cc085fdfcd67dfab977607ebd6a9a0bd76a7b3561ec",
+    "tests/test_single19_ptv3_cpu.py": "e6815a516d9a67fbbaa5244a066704c483e3217ebcfa8a935687913ca33991ab",
+    "reports/single19_ptv3_candidate/metadata/pointcept__pointcept__datasets__transform.py": "1f206f0808a59b2f9cfc00d685aa3314bad501643cd4c1fed1e8d2a09cc93ad3",
+    "reports/single19_ptv3_candidate/metadata/model.py": "695372fe66630656b158bd2697e9874a5919c255cc8d90a0b9bd60e3fb833461"
+  },
+  "audit_sha256": "8f3b4f1d71e5ec9482cdae0fad9592c6d1711ab3ea63f898a0151ed120c65627"
+}

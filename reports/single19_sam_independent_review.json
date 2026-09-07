@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "observed_at": 1788721061.6329062,
+  "package_manifest_sha256": "96e219374e1330883317f7f6137bfdff641117cd0882cfaa06e88258d03f7d62",
+  "archive_sha256": "f4b39f4ad6f37fa8582f727b1e9b7159c01b958268393cf3a23d1fdbc2774014",
+  "source_sha256": {
+    "scripts/single19_sam_launch.py": "619ab940ec57e1c6f0c5a47e5c1efd049225de7520376751337610bf6ead730c",
+    "scripts/single19_sam_gate.py": "ad3204de44c92c34124caffb43cd754df66a4d20162edf3da8a4671db760cb70",
+    "src/single19_sam.py": "6f554edd2c30cc180d448293585745f8586daf68b52d587a6e4331763ee59fe5",
+    "tests/test_single19_sam.py": "cf6ac8df963bb49ebbffb4f9d8aa0c03f0536e95751b6f54838aa2477e92891a"
+  },
+  "tar_regular_files": 44,
+  "all_package_source_input_hashes_verified": true,
+  "exact_ids_labels_folds_verified": true,
+  "split_sizes": [
+    1553,
+    500,
+    1021
+  ],
+  "tests_passed": 7,
+  "protocol": "2 seeds x 2 arms,8 fixedepochs,batch64,CPU2threads. Train-only cleaner/median/scaler/pw; calibration500 only selects thresholds/qualityrule; screen1021 only evaluation and predeclared gate. rho0 restores RNG and matches AdamW; perturbations rollback before step and on error.",
+  "resource": "launcher child timeout900, terminate then kill after10s only own child, no retry. Internal900s deadline includes audit. Default inert.",
+  "artifacts": "13 declared files hashed and verified; atomic manifest before complete.",
+  "limitations": [
+    "Reused development split and historical geometry selection are not pristine validation.",
+    "CPU head-only result does not establish backbone SAM benefit.",
+    "Timeout can end before4fits/1000bootstrap; incomplete run failed."
+  ],
+  "reviewer_experiment_launched": false
+}

@@ -1,0 +1,56 @@
+{
+  "id": "20260907_old_siglip_new_dino_ablation_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Replacing only old full-refit DINO with the arithmetic mean of the new fold1/fold2 DINO test probabilities may change the selected old-SigLIP/stat10 recipe independently of stacking.",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "created_at": "2026-09-07T00:33:50Z",
+  "updated_at": "2026-09-07T00:39:36.108066+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "NO_IMPROVEMENT_ON_REPORTED_LB",
+    "reason": "Score 14.581879364343585, delta vsbest -0.0011918159360426728; retain best. Near-equal aggregate score despite changed predictions."
+  },
+  "protocol": {
+    "data": "669 challenge test rows; item_id only",
+    "target": "11 binary labels",
+    "split": "No labeled evaluation. New DINO is the raw arithmetic mean of fold1 and fold2 test inference.",
+    "seed": 42,
+    "preprocessing": "Align exact item_id and p_OUTPUT:* columns; replace only DINO probabilities.",
+    "calibration": "Frozen old fold0 recipes: .45/.45/.10 stat10 defects and .5/.5 old quality context; no refit or threshold selection.",
+    "metric": null
+  },
+  "components": [
+    "old full-refit SigLIP (8964 training rows)",
+    "new DINO fold1/fold2 arithmetic mean (5999/5968 training rows)",
+    "old full-train stat model (8964 training rows)"
+  ],
+  "provenance": {
+    "commit": null,
+    "script": "scripts/assemble_old_siglip_new_dino_ablation.py",
+    "command": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/command.txt",
+    "configuration": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/config.json",
+    "device": "CPU",
+    "threads": 2,
+    "training": false
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/command.txt",
+    "source_lineage": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/source_lineage.json",
+    "results": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/results.json",
+    "control": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/control_rebuilt.csv",
+    "candidate": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/candidate_old_siglip_new_dino.csv",
+    "manifest": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/manifest.json",
+    "leaderboard_result": "experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/leaderboard_result.json"
+  },
+  "observations": [
+    "The rebuilt control is binary- and byte-identical to the selected 14.583071 LB submission.",
+    "The DINO-only replacement changes 102 cells across 86 objects, including 18 quality cells.",
+    "The failed strong-stack submission used the exact same old SigLIP, old DINO and stat test-source hashes as this control; its LB degradation therefore does not identify DINO degradation.",
+    "Both new DINO checkpoints saw original fold0 rows, so a fold0 score would leak training membership and is intentionally absent.",
+    "This fixed-blend candidate is separate from the fixed-metamodel stacking replay."
+  ],
+  "leaderboard_score": null
+}

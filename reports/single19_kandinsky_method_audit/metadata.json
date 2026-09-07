@@ -1,0 +1,48 @@
+{
+  "hf_model": "microsoft/TRELLIS-image-large",
+  "hf_revision": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
+  "license": "mit",
+  "gated": false,
+  "encoder_files": [
+    {
+      "rfilename": "ckpts/ss_enc_conv3d_16l8_fp16.json",
+      "blobId": "af493f4615283446a71d281eb4fb5d87cc32f159",
+      "size": 244
+    },
+    {
+      "rfilename": "ckpts/ss_enc_conv3d_16l8_fp16.safetensors",
+      "blobId": "6ebc7ddeca312299bedc83fdfa20055a265c8b00",
+      "size": 119068016,
+      "lfs": {
+        "sha256": "107874eeaa0feb82f51b19db5da7db534fb7e7f19e5a122b9ff1bc2e258bfc6d",
+        "size": 119068016,
+        "pointerSize": 134
+      }
+    }
+  ],
+  "source_commit": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+  "source_files": {
+    "trellis/models/sparse_structure_vae.py": {
+      "http_status": 200,
+      "sha256": "d32e4490b2f5356b72229ee7c8fb25702238b4f0877c49f1cae15ddc9ca615bc",
+      "bytes": 9886
+    },
+    "dataset_toolkits/voxelize.py": {
+      "http_status": 200,
+      "sha256": "15eee74a5c812803c1fabbfe92b3f5e18c3378b41a7c7842980d2628804a89dc",
+      "bytes": 4159
+    },
+    "trellis/datasets/sparse_structure.py": {
+      "http_status": 200,
+      "sha256": "99c2f34e6d278475c0b98170a49bb1a8b2a75badeda605319a4e21448639674c",
+      "bytes": 4153
+    },
+    "trellis/models/__init__.py": {
+      "http_status": 200,
+      "sha256": "afb0321d3b8212be4efdebe16bc80f317135e2c106de3d044896df1d8f46f9ab",
+      "bytes": 3173
+    }
+  },
+  "weights_downloaded": false,
+  "GPU": false
+}

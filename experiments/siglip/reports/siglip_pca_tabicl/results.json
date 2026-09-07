@@ -1,0 +1,20 @@
+{
+  "cache": "data/siglip2_so400m384",
+  "runs": [
+    {
+      "model": "tabicl",
+      "n_estimators": 1,
+      "metrics": {
+        "quality_f1": 0.5863013698630137,
+        "artefacts_f1": 0.6021489485937933,
+        "score": 11.884503184568072
+      },
+      "max_iterations": null,
+      "seconds": 821.8231989449996
+    }
+  ],
+  "pca_components": 128,
+  "pca_variance_retained": 0.5777068138122559,
+  "tabicl_checkpoint": "/home/lockr/.cache/huggingface/hub/models--jingang--TabICL-clf/snapshots/eaf789a9b25ee8486d6f48997ba076f850bbc30b/tabicl-classifier-v1.1-0506.ckpt",
+  "note": "All transforms fit on train only. Thresholds fit on calibration. Reused development screening, not independent validation. Regularization sweep is model selection, not evidence of final score. Kernel ridge predictions clipped to [0,1]; not calibrated probabilities."
+}

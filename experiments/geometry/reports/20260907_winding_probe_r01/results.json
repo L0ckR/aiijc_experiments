@@ -1,0 +1,143 @@
+{
+  "status": "completed_descriptive_probe",
+  "method": "direct generalized winding number from oriented triangle solid angles",
+  "rows": 32,
+  "folds": [
+    1,
+    2
+  ],
+  "class_counts": {
+    "0": 16,
+    "1": 16
+  },
+  "selection": "first item_id per fixed fold/class stratum after face cap; labels used only for stratification/evaluation",
+  "query_grid": 4,
+  "queries_per_mesh": 64,
+  "max_faces": 20000,
+  "feature_summary": {
+    "winding_abs_mean": {
+      "open0_mean": 0.21160293683004072,
+      "open1_mean": 0.2479083741182238,
+      "mean_difference": 0.036305437288183084,
+      "rank_auc": 0.59765625,
+      "rank_direction": "higher_open"
+    },
+    "winding_abs_q50": {
+      "open0_mean": 0.18863116773498584,
+      "open1_mean": 0.13611456811845118,
+      "mean_difference": -0.052516599616534654,
+      "rank_auc": 0.54296875,
+      "rank_direction": "lower_open"
+    },
+    "winding_abs_q90": {
+      "open0_mean": 0.5651616765409682,
+      "open1_mean": 0.6562187202553249,
+      "mean_difference": 0.09105704371435674,
+      "rank_auc": 0.564453125,
+      "rank_direction": "higher_open"
+    },
+    "winding_abs_max": {
+      "open0_mean": 0.8900645557732213,
+      "open1_mean": 0.7393471684554822,
+      "mean_difference": -0.1507173873177391,
+      "rank_auc": 0.5234375,
+      "rank_direction": "higher_open"
+    },
+    "winding_integer_residual_mean": {
+      "open0_mean": 0.010442409619674374,
+      "open1_mean": 0.01450862401820131,
+      "mean_difference": 0.004066214398526936,
+      "rank_auc": 0.52734375,
+      "rank_direction": "higher_open"
+    },
+    "winding_integer_residual_q90": {
+      "open0_mean": 0.009988314942108513,
+      "open1_mean": 0.03121873999990904,
+      "mean_difference": 0.021230425057800525,
+      "rank_auc": 0.529296875,
+      "rank_direction": "higher_open"
+    },
+    "winding_inside_fraction": {
+      "open0_mean": 0.201171875,
+      "open1_mean": 0.234375,
+      "mean_difference": 0.033203125,
+      "rank_auc": 0.583984375,
+      "rank_direction": "higher_open"
+    },
+    "winding_near_unit_fraction": {
+      "open0_mean": 0.1923828125,
+      "open1_mean": 0.2333984375,
+      "mean_difference": 0.041015625,
+      "rank_auc": 0.576171875,
+      "rank_direction": "higher_open"
+    },
+    "winding_center_abs": {
+      "open0_mean": 0.1880945940176999,
+      "open1_mean": 0.1330156970026711,
+      "mean_difference": -0.0550788970150288,
+      "rank_auc": 0.537109375,
+      "rank_direction": "lower_open"
+    },
+    "winding_consistency": {
+      "open0_mean": 0.2306055358586779,
+      "open1_mean": 0.21119611733861893,
+      "mean_difference": -0.01940941852005898,
+      "rank_auc": 0.5,
+      "rank_direction": "higher_open"
+    }
+  },
+  "spearman_vs_existing": {
+    "winding_abs_mean__boundary_edge_ratio": -0.1741036736832658,
+    "winding_abs_mean__nonmanifold_edge_ratio": 0.10445461060269944,
+    "winding_abs_mean__winding_consistency": 0.2870234604105572,
+    "winding_abs_mean__signed_volume_abs": 0.2895894428152493,
+    "winding_abs_q50__boundary_edge_ratio": 0.5060600237964064,
+    "winding_abs_q50__nonmanifold_edge_ratio": -0.02727162335377299,
+    "winding_abs_q50__winding_consistency": 0.32535973008062613,
+    "winding_abs_q50__signed_volume_abs": 0.3251764288242427,
+    "winding_abs_q90__boundary_edge_ratio": -0.1452148445568578,
+    "winding_abs_q90__nonmanifold_edge_ratio": 0.17350605332094826,
+    "winding_abs_q90__winding_consistency": 0.3806911746771797,
+    "winding_abs_q90__signed_volume_abs": 0.39546812468890913,
+    "winding_abs_max__boundary_edge_ratio": 0.03405471915598281,
+    "winding_abs_max__nonmanifold_edge_ratio": 0.10976019881972567,
+    "winding_abs_max__winding_consistency": 0.11423347461196035,
+    "winding_abs_max__signed_volume_abs": 0.3651063465089665,
+    "winding_integer_residual_mean__boundary_edge_ratio": 0.6443425914168353,
+    "winding_integer_residual_mean__nonmanifold_edge_ratio": -0.04760541987645151,
+    "winding_integer_residual_mean__winding_consistency": 0.10850439882697947,
+    "winding_integer_residual_mean__signed_volume_abs": 0.2595307917888563,
+    "winding_integer_residual_q90__boundary_edge_ratio": 0.6684077374372658,
+    "winding_integer_residual_q90__nonmanifold_edge_ratio": -0.023824553303323722,
+    "winding_integer_residual_q90__winding_consistency": 0.16198869408652017,
+    "winding_integer_residual_q90__signed_volume_abs": 0.2751789820269312,
+    "winding_inside_fraction__boundary_edge_ratio": -0.30631226030833536,
+    "winding_inside_fraction__nonmanifold_edge_ratio": 0.1285102758302191,
+    "winding_inside_fraction__winding_consistency": 0.1908037670767524,
+    "winding_inside_fraction__signed_volume_abs": 0.21409524254998877,
+    "winding_near_unit_fraction__boundary_edge_ratio": -0.323215928798151,
+    "winding_near_unit_fraction__nonmanifold_edge_ratio": 0.14479994642882724,
+    "winding_near_unit_fraction__winding_consistency": 0.16467711901026114,
+    "winding_near_unit_fraction__signed_volume_abs": 0.2167593022694791,
+    "winding_center_abs__boundary_edge_ratio": 0.4081054478760586,
+    "winding_center_abs__nonmanifold_edge_ratio": -0.25841076226939563,
+    "winding_center_abs__winding_consistency": 0.1723189763143153,
+    "winding_center_abs__signed_volume_abs": -0.052062329014112285,
+    "winding_consistency__boundary_edge_ratio": 0.20153096474295837,
+    "winding_consistency__nonmanifold_edge_ratio": -0.36189362876952946,
+    "winding_consistency__winding_consistency": 1.0,
+    "winding_consistency__signed_volume_abs": 0.29508797653958946
+  },
+  "feature_sha256": "e54a766a6488f31a7404ada8f259950589ecc6b763293041dcb3b8c6e48aad9e",
+  "config_sha256": "160eb74a38ff0cfc3dd2bcde639ffb28c5a7cebd1b9c7c3b4020ec4fa5b63c98",
+  "script_sha256": "51ef0fa7bb88f83dd665bcb51fecf70a669fe885036db6ca77e1f8059390321e",
+  "source_sha256": {
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3"
+  },
+  "seconds": 2.9811699020210654,
+  "threads": 1,
+  "gpu": false,
+  "claim": "Small fixed stratified descriptive probe only; no F1 or generalization claim."
+}

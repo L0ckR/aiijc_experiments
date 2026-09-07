@@ -1,0 +1,81 @@
+{
+  "run_id": "20260907_quality_two_stage_fold0_r02",
+  "fold": 0,
+  "expected_rows": 3003,
+  "sources": {
+    "siglip_oof": "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+    "dino_oof": "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+    "stat_oof": "experiments/tabular/models/models_stat_v1/oof_geometry.csv",
+    "fixed_stat10_crossfit": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/crossfit_predictions.npz",
+    "labels": "data/AIC_data/train.csv",
+    "folds": "experiments/baseline_and_other/models/models/folds.csv",
+    "historical_compositional": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/results.json"
+  },
+  "raw_probabilities": {
+    "defects": [
+      0.45,
+      0.45,
+      0.1
+    ],
+    "quality_direct": [
+      0.5,
+      0.5
+    ]
+  },
+  "outer_calibration": {
+    "function": "scripts.evaluate_image_candidate.calibration_splits",
+    "fold0_only": true,
+    "splits": 3
+  },
+  "inner_protocol": {
+    "meta_fit_fraction": 0.7,
+    "calibration_fraction": 0.3,
+    "stratify": "OUTPUT:quality",
+    "seeds": [
+      42,
+      43
+    ],
+    "disjoint": "outer meta_fit/calibration/held are pairwise disjoint"
+  },
+  "variants": [
+    {
+      "name": "defects_only_logistic_c01",
+      "features": "named ten defects plus mean,max,sum,top3_mean,none_probability",
+      "model": "StandardScaler + LogisticRegression(C=.1,max_iter=1000)"
+    },
+    {
+      "name": "defects_only_catboost_d3",
+      "features": "named ten defects plus mean,max,sum,top3_mean,none_probability",
+      "model": "CatBoostClassifier(depth=3,iterations=300,learning_rate=.03,l2_leaf_reg=10,random_seed=inner_seed,verbose=False)"
+    },
+    {
+      "name": "augmented_logistic_c01",
+      "features": "defects-only features plus SigLIP/DINO quality probabilities, mean/min/max/absdiff quality and named defect disagreement",
+      "model": "StandardScaler + LogisticRegression(C=.1,max_iter=1000)"
+    },
+    {
+      "name": "augmented_catboost_d3",
+      "features": "defects-only features plus SigLIP/DINO quality probabilities, mean/min/max/absdiff quality and named defect disagreement",
+      "model": "CatBoostClassifier(depth=3,iterations=300,learning_rate=.03,l2_leaf_reg=10,random_seed=inner_seed,verbose=False)"
+    }
+  ],
+  "shrinkage": {
+    "meta_vs_direct_weights": [
+      0,
+      0.25,
+      0.5,
+      1
+    ],
+    "selection": "per variant/outer/seed by calibration quality F1 only; zero is explicit fallback",
+    "threshold": "optimize quality threshold on calibration only"
+  },
+  "fixed_defects": "First ten binary labels are copied from stat10 cached crossfit predictions for every reference and meta variant.",
+  "bootstrap": {
+    "replicates": 500,
+    "seed": 20260907,
+    "kind": "conditional row bootstrap over pooled held-out predictions"
+  },
+  "device": "CPU only",
+  "training": "bounded stage-2 models only; no backbone/model refit, GPU, Colab, or source changes",
+  "model_output": "experiments/ensembles/models/20260907_quality_two_stage_fold0_r02"
+}

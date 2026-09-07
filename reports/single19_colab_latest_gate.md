@@ -1,0 +1,1 @@
+Cloud completed epochs: 3; selected best epoch: 2. Crosscal: 14.288226760; historical delta +0.000157076, paired95%CI [-0.12745866163044975, 0.1393235644314973]. Quality AP 0.797237453. See reports/single19_colab_epoch3_independent/review.json. Reused development fold; selected checkpoint budget disclosed.

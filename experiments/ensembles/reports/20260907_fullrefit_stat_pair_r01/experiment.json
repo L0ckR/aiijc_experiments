@@ -1,0 +1,66 @@
+{
+  "id": "20260907_fullrefit_stat_pair_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Add raw full-refit stat probabilities with fixed 5% or 10% weights to SigLIP/DINO; 10% was positive exploratory, 5% is new shrinkage variant",
+  "baseline_id": "full_refit_blend_latest",
+  "created_at": "2026-09-06T21:58:55.553520+00:00",
+  "updated_at": "2026-09-06T22:07:21.575970+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "AIC_data",
+    "target": "11 TARGET_COLUMNS; binary quality positive=good",
+    "split_source": "experiments/baseline_and_other/models/models/folds.csv",
+    "fold": 0,
+    "seed": 2026,
+    "preprocessing": "raw cached probabilities, align by item_id and explicit p_OUTPUT column order",
+    "calibration": "3-part fit-only alpha/rule/thresholds; export freezes all-fold0 calibration",
+    "metric": "10 * F1 quality + 10 * weighted F1 defects",
+    "weights": [
+      10,
+      10
+    ]
+  },
+  "components": [
+    "full_refit_siglip",
+    "full_refit_dino",
+    "full_refit_stat_catboost"
+  ],
+  "blend": {
+    "stat05": [
+      0.475,
+      0.475,
+      0.05
+    ],
+    "stat10": [
+      0.45,
+      0.45,
+      0.1
+    ]
+  },
+  "provenance": {
+    "commit": null,
+    "command": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/command.txt",
+    "configuration": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/config.json",
+    "script": "scripts/export_stat_blend_pair.py",
+    "script_sha256": "b9313b31bee377e6c48721d44901b1b4804eb69f2a325409034249d84c13ec2c",
+    "device": "CPU cached inference/export; no new model training"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/crossfit_predictions.npz",
+    "selected_submission": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/submission_stat10.csv",
+    "selected_manifest": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/stat10.manifest.json",
+    "leaderboard": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/leaderboard_result.json"
+  },
+  "observations": [
+    "All components genuine 8964-row full refits, checked before export. Normal reflection/allblocks lack usable full-refit test outputs; not substituted silently.",
+    "Local scores cannot establish LB improvement.",
+    "stat05 local score declined; retained as negative ablation, not recommended."
+  ],
+  "decision": "Do not select stat10-all: LB lower than previous baseline.",
+  "leaderboard_score": 14.517882132039732
+}

@@ -1,0 +1,61 @@
+{
+  "session": "single19-ui",
+  "root": "/content/single19_aug",
+  "observed_at": "2026-09-06T16:42:08.936559+00:00",
+  "method": "read-only Contents API, no kernel execution",
+  "files": {
+    "job_status.json": {
+      "ok": true,
+      "last_modified": "2026-09-06T15:56:39.282383Z",
+      "data": {
+        "stage": "training_fold0",
+        "time": 1788710199.2827475,
+        "training_rows": 5961,
+        "validation_rows": 3003
+      }
+    },
+    "job.log": {
+      "ok": true,
+      "last_modified": "2026-09-06T16:32:57.387545Z",
+      "tail": [
+        "epoch=1 step=4600/5961 loss=0.27835 seconds=1661.1",
+        "epoch=1 step=4700/5961 loss=0.27661 seconds=1697.7",
+        "epoch=1 step=4800/5961 loss=0.27725 seconds=1734.1",
+        "epoch=1 step=4900/5961 loss=0.27715 seconds=1770.3",
+        "epoch=1 step=5000/5961 loss=0.27629 seconds=1806.5",
+        "epoch=1 step=5100/5961 loss=0.27583 seconds=1842.8",
+        "epoch=1 step=5200/5961 loss=0.27487 seconds=1879.0",
+        "epoch=1 step=5300/5961 loss=0.27564 seconds=1915.3",
+        "epoch=1 step=5400/5961 loss=0.27472 seconds=1951.5",
+        "epoch=1 step=5500/5961 loss=0.27323 seconds=1987.8",
+        "epoch=1 step=5600/5961 loss=0.27482 seconds=2024.2",
+        "epoch=1 step=5700/5961 loss=0.27623 seconds=2060.4",
+        "epoch=1 step=5800/5961 loss=0.27593 seconds=2096.7",
+        "epoch=1 step=5900/5961 loss=0.27568 seconds=2133.1",
+        "epoch=1 step=5961/5961 loss=0.27553 seconds=2155.2"
+      ]
+    },
+    "result/history.json": {
+      "ok": false,
+      "error": "http_status",
+      "status_code": 404
+    },
+    "complete.json": {
+      "ok": false,
+      "error": "http_status",
+      "status_code": 404
+    }
+  },
+  "note": "Transport errors do not establish VM or worker termination; file PID is not liveness proof.",
+  "proxy_diagnostics": {
+    "session": "single19-ui",
+    "server_assignments": 1,
+    "same_endpoint": true,
+    "accelerator": "T4",
+    "variant": "GPU",
+    "proxy_url_matches_saved": true,
+    "proxy_token_matches_saved": false,
+    "proxy_expires_in_seconds": 3600,
+    "creation_metadata_available": false
+  }
+}

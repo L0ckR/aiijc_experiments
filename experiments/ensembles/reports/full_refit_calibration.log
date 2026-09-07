@@ -1,0 +1,72 @@
+{
+  "recipes": {
+    "single": {
+      "siglip_weight": 1.0,
+      "alpha": 0.55,
+      "rule": "product",
+      "thresholds": [
+        0.5853434205055237,
+        0.6630476713180542,
+        0.26259827613830566,
+        0.3139822483062744,
+        0.5856311917304993,
+        0.5340595245361328,
+        0.7525852918624878,
+        0.22805745899677277,
+        0.6653967499732971,
+        0.6284138560295105,
+        0.3342387080192566
+      ],
+      "same_fold_tuned": {
+        "quality_f1": 0.7298105682951147,
+        "artefacts_f1": 0.7084883885839386,
+        "score": 14.382989568790535
+      }
+    },
+    "blend": {
+      "siglip_weight": 0.5,
+      "alpha": 0.9500000000000001,
+      "rule": "product",
+      "thresholds": [
+        0.518764078617096,
+        0.5707404613494873,
+        0.2124500274658203,
+        0.4257047772407532,
+        0.48971128463745117,
+        0.437582790851593,
+        0.37886443734169006,
+        0.2190990149974823,
+        0.6393433213233948,
+        0.5839110612869263,
+        0.5089341998100281
+      ],
+      "same_fold_tuned": {
+        "quality_f1": 0.7426841574167508,
+        "artefacts_f1": 0.7174284983586323,
+        "score": 14.60112655775383
+      }
+    }
+  },
+  "fold": 0,
+  "rows": 3003,
+  "nested_blend_score": {
+    "quality_f1": 0.7269076305220884,
+    "artefacts_f1": 0.7052415691563957,
+    "score": 14.321491996784841
+  },
+  "nested_weights": [
+    0.5,
+    0.5,
+    0.75
+  ],
+  "weight_grid": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "sources": {
+    "models_siglip2_finetune/oof_image_fold_0.csv": "5f41e72ef0a1f4f7048e61f3a75eb8319f4e7610503c46f6139b973754e4a249",
+    "models_dinov2_finetune/oof_image_fold_0.csv": "7d9bb4dba119922fbed7142fb90c499cf61b564fa4c6c2d408c10c6c5334bc44"
+  },
+  "note": "Weights and thresholds use fold0 labels only, no test labels. Nested calibration includes weight selection; backbone/checkpoint selection already used this development fold. Not independent holdout or guaranteed LB gain."
+}

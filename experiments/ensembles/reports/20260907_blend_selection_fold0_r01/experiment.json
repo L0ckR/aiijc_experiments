@@ -1,0 +1,38 @@
+{
+  "id": "20260907_blend_selection_fold0_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "A fixed complementary cached prediction can improve the fixed 50/50 old SigLIP-finetune plus DINO-finetune fold-0 blend under cross-fit calibration.",
+  "baseline_id": "models_siglip2_finetune + models_dinov2_finetune",
+  "created_at": null,
+  "updated_at": "2026-09-06T21:49:05Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "NO-GO for automatic advance: the highest observed delta is +0.048325 (replace_dino_finetune_with_dino_allblocks), but its conditional 95% bootstrap interval [-0.137969, +0.249723] crosses zero. Keep results as an exploratory, same-fold ranking only.",
+  "protocol": {
+    "data": "data/AIC_data/train.csv",
+    "target": "11 challenge labels",
+    "split": "existing fold 0 OOF, 3003 rows",
+    "calibration": "3-way stratified cross-fit; alpha, rule and thresholds fit only on fit partitions",
+    "metric": "10 * F1(quality) + 10 * weighted-F1(defects)"
+  },
+  "provenance": {
+    "command": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/command.txt",
+    "cpu_gpu": "CPU cached calculation only",
+    "training": false,
+    "script": "scripts/cached_blend_selection_fold0.py",
+    "script_sha256": "7fee35b4d079cafb2e35f154dc96c44f465d02ad2b93aef3528a27edc4e97188",
+    "config_sha256": "79daf39c5985a10aafbcef5072d716f138e3b6d3cbd1a44695ff3b026eb5d852"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/results.json",
+    "crossfit_predictions": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/results_predictions.npz"
+  },
+  "observations": {
+    "measured": "Baseline score 14.370635167; best observed candidate replace_dino_finetune_with_dino_allblocks score 14.418959874, delta +0.048324707. Each candidate used the fixed recipe from config and fit-only calibration.",
+    "limitations": "One historical development fold and selected cached candidates; conditional bootstrap evaluates rows, not a new model split; no leaderboard or independent-generalization claim."
+  },
+  "created_at_note": "Original preparation timestamp was not recorded reliably; filesystem birth time is recorded outside this immutable card."
+}

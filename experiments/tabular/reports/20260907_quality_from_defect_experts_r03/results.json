@@ -1,0 +1,26 @@
+{
+  "rows": 8964,
+  "features": 699,
+  "folds": [
+    {
+      "fold": 0,
+      "threshold": 0.20821346257246992,
+      "quality_f1": 0.47101449275362317
+    },
+    {
+      "fold": 1,
+      "threshold": 0.19789736462090188,
+      "quality_f1": 0.4834123222748815
+    },
+    {
+      "fold": 2,
+      "threshold": 0.1926367331399593,
+      "quality_f1": 0.48615384615384616
+    }
+  ],
+  "oof_quality_f1": 0.48386236329687915,
+  "global_threshold": 0.19789736462090188,
+  "predicted_positive_rate": 0.2651717983043284,
+  "true_positive_rate": 0.1530566711289603,
+  "note": "Experts are fit on outer-fit only; meta quality model is fit on calibration expert probabilities. Threshold is selected on calibration only per outer fold. Exploratory, no submission."
+}

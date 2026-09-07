@@ -1,0 +1,3630 @@
+{
+  "processed": 32,
+  "selected_ids": [
+    "c9a12e52-789b-4835-9353-43cbc418b4b2",
+    "720fefa4-ec0c-4b01-932f-2c094539ae55",
+    "d391de6d-7b0e-402d-bd3d-e712db8ea420",
+    "d37b1bc1-2661-4c57-a122-2c24d6e2f8ea",
+    "cca41b43-d777-4777-988e-d230d8ef8908",
+    "7c04167b-5091-4877-a149-c87ba5b79e2b",
+    "0f052325-644a-4072-89ea-677ee93b76d0",
+    "aa97d5ca-39ed-4476-bef2-b6f1ae1cb8ff",
+    "cf4afc06-d78a-448c-911c-f262c74683e8",
+    "45c776c2-c1c1-4a07-b5cb-1604f6f1c91b",
+    "694c2316-e5a8-4809-bf28-cec56f6bae8f",
+    "3d3bdd39-81c4-4cc1-8be1-9108e5fa9205",
+    "d1c999c8-edd8-4bec-b51c-7b33fc983d05",
+    "cbcbf31f-a3e1-4651-9870-e6acb2a06ccb",
+    "211ed843-5531-408b-b4a9-9c82b4f39eb8",
+    "87b37401-0780-405e-9f0a-b133233e6ed0",
+    "e84e43a3-ea9e-427b-9f33-7c913fb3a4e0",
+    "bd5ef8ac-f257-4ecb-8437-dd45999b23d1",
+    "e3bdacf7-4786-4647-a09a-2f79ad68e076",
+    "7fe32405-f0d6-4c37-a023-ce44a2e5234a",
+    "b0f1f254-7f80-4e10-ade6-276acce46f5b",
+    "2b55588a-55b2-408c-8478-fba2a9656b76",
+    "8f38a8b9-757d-48d1-b057-93f811121088",
+    "b192269d-f4bb-4eb6-bb5d-66b681e57910",
+    "37948780-54f7-4ea6-a439-7dd2c1086d17",
+    "fc723354-b5a6-4a2e-b92e-1b2e7cbb62e0",
+    "a3364e9f-a7b4-47ce-9b55-f005ca5aeb42",
+    "2eb06eb2-f27f-4a53-aa1d-2d51da321a28",
+    "e7d9c506-a2bc-4b63-938f-8c73c92876e5",
+    "98be04ee-31cf-4dbf-931d-c2377b58e423",
+    "43bb7ace-addc-49d3-ab07-2ab89bddfd0c",
+    "9ab76835-4588-40c7-a5b7-48f568145f49"
+  ],
+  "selection": "All open/intersection/noisy positives from prior successful <=100000-face fold2 pool; then prior eight; then largest eligible by faces/id until 32. Labels used only for audit coverage.",
+  "candidate_pool_count": 70,
+  "count_per_branch": 32768,
+  "seconds": 23.193704612000147,
+  "peak_rss_mib": 291.87890625,
+  "no_remesh": true,
+  "no_weights": true,
+  "no_gpu": true,
+  "no_model_run": true,
+  "records": [
+    {
+      "item_id": "c9a12e52-789b-4835-9353-43cbc418b4b2",
+      "fold": 2,
+      "labels": {
+        "open": 1,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "4a0bdaf6912cfac65d010ed7dce71a4f861c59256508ef795f16bbff161956bb",
+      "raw_arrays_sha256": "42059768ad828df3e90b0926282bea9bb3e1374e55b3f4d1859be32ff2ac9d03",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 67518,
+            "vertices": 37564,
+            "degenerate_faces": 0,
+            "boundary_edges": 7060,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 1505,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 3170,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.9548519849777222,
+              0.3391740024089813,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.22413869699812494,
+          "seconds_two_calls": 0.43674999399809167,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "f85ba3e791c2f04bc64be63582e2cd67e52a3c51c8b1b57c8bbad055805c8966",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 67518,
+            "vertices": 37564,
+            "degenerate_faces": 0,
+            "boundary_edges": 7060,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 1505,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 3170,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.9548519849777222,
+              0.3391740024089813,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.20612578798318282,
+          "seconds_two_calls": 0.4065400440013036,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "2fd8eb6651b58c5a6bc13b2cf5e8bf5ee08eaeb1fab35a7ad2436987c226c085",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 1.938250191667981,
+          "normal_angle_p95_deg": 4.972183704335918,
+          "fraction_over_15_deg": 0.001220703125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 12.080579112221614,
+          "normal_angle_p95_deg": 27.829476814054505,
+          "fraction_over_15_deg": 0.195343017578125
+        }
+      }
+    },
+    {
+      "item_id": "720fefa4-ec0c-4b01-932f-2c094539ae55",
+      "fold": 2,
+      "labels": {
+        "open": 1,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "28604d5753d9955a13db66811fb54abdc5172e7ca9f9c3d55e2c11bcddebb31d",
+      "raw_arrays_sha256": "92c855d352fd7744e8822b9b3c005c673ee7a0a6e08804ed9cefe4dc8dc0d702",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 28870,
+            "vertices": 14433,
+            "degenerate_faces": 12,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 7393,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 4,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.9944000244140625,
+              1.0,
+              0.34095799922943115
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.08254023501649499,
+          "seconds_two_calls": 0.17014212399953976,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "53bda740a2e0796d32aa9969063089db85e94b880807a69699ad2d6b95294404",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 28870,
+            "vertices": 14433,
+            "degenerate_faces": 12,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 7393,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 4,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.9944000244140625,
+              1.0,
+              0.34095799922943115
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.11581960300100036,
+          "seconds_two_calls": 0.2179698949912563,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "026cb36f279df2652d56841932af9f0657fbb148e7866312c451b39349fc0240",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 13.741009873160117,
+          "normal_angle_p95_deg": 58.78468791716636,
+          "fraction_over_15_deg": 0.307861328125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 44.29159911637265,
+          "normal_angle_p95_deg": 87.87779169945193,
+          "fraction_over_15_deg": 0.68896484375
+        }
+      }
+    },
+    {
+      "item_id": "d391de6d-7b0e-402d-bd3d-e712db8ea420",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "aa5d9ceb27ebeddfd812bcebe8f12071c8c79f2c49f91cfaf7859eb7267520b7",
+      "raw_arrays_sha256": "aa8c1fa13ca2557f7c8e2dc12ade519641609b107f705be158050c18bcc730d9",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 63760,
+            "vertices": 37761,
+            "degenerate_faces": 0,
+            "boundary_edges": 12412,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 28501,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 5875,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.7969319820404053,
+              0.5492740273475647,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.22055415299837478,
+          "seconds_two_calls": 0.4042006279923953,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "66f28fdf5bc10d1cd2947d60e473498a80ddea96de7047f76844a0a367f16220",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 63760,
+            "vertices": 37761,
+            "degenerate_faces": 0,
+            "boundary_edges": 12412,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 28501,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 5875,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.7969319820404053,
+              0.5492740273475647,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.23588648001896217,
+          "seconds_two_calls": 0.4831092540116515,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "6501625e12c4bfc0d9dd5107db109fddf6eb356748bf66a06c9b65a7af5a125f",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 3.1471060182072055,
+          "normal_angle_p95_deg": 14.758851000995424,
+          "fraction_over_15_deg": 0.048797607421875
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 15.407594784187253,
+          "normal_angle_p95_deg": 31.587464691038274,
+          "fraction_over_15_deg": 0.456695556640625
+        }
+      }
+    },
+    {
+      "item_id": "d37b1bc1-2661-4c57-a122-2c24d6e2f8ea",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "3e7f65efd0e06c0571b92d95eb8c4d1eecc80fc632fbc4a58f10a1162de6cdbd",
+      "raw_arrays_sha256": "016cf7c899cd36735b85ecb2c2fcf8496cda1cc76c2f1d256b74d8da1bfb7afc",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 77712,
+            "vertices": 38854,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 4261,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              -1.1004507541656494e-05,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.3720339983701706,
+              0.3472760021686554,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.6998253389901947,
+          "seconds_two_calls": 0.9398766320082359,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "1b703a51e458742e6087c8e90e59cadc312d2d1e166d4f43d8c07752f59c358b",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 77712,
+            "vertices": 38854,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 4261,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              -1.1004507541656494e-05,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.3720339983701706,
+              0.3472760021686554,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.6803844820242375,
+          "seconds_two_calls": 1.6082678220118396,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "ab7d0a0542c97f4993bf145c34a7b27975850e29766fbf366914bc77ab5d65ae",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 0.9421534629368016,
+          "normal_angle_p95_deg": 2.4601049665663446,
+          "fraction_over_15_deg": 0.00128173828125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 12.860401778114568,
+          "normal_angle_p95_deg": 28.090499074049948,
+          "fraction_over_15_deg": 0.26983642578125
+        }
+      }
+    },
+    {
+      "item_id": "cca41b43-d777-4777-988e-d230d8ef8908",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "e0dd4a26ee7f194788afe34374b27404c0e36ec29d28af2175f288189dd9b736",
+      "raw_arrays_sha256": "1f0c3ad4e2b3984628ba57a501e3c1bf2e1ddd9d7fc49f39f4dbb8725f351749",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 91656,
+            "vertices": 96269,
+            "degenerate_faces": 0,
+            "boundary_edges": 87530,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 16138,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 2363,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.4640040099620819,
+              0.4877279996871948,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.4643892800086178,
+          "seconds_two_calls": 0.9439524600165896,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "60f085a2bc57f894a400f9bbdd47d0f4562da402cdfed4880144f135a72e1823",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 91656,
+            "vertices": 96269,
+            "degenerate_faces": 0,
+            "boundary_edges": 87530,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 16138,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 2363,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.4640040099620819,
+              0.4877279996871948,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.32541268499335274,
+          "seconds_two_calls": 0.837123987992527,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "5a6d37a4013bc621768c1fb41e7343b3706b6bd432013bd7312132202643ab8d",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 5.4855732270084285,
+          "normal_angle_p95_deg": 17.854723219837712,
+          "fraction_over_15_deg": 0.072540283203125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 17.52156537708452,
+          "normal_angle_p95_deg": 43.56812834114084,
+          "fraction_over_15_deg": 0.4090576171875
+        }
+      }
+    },
+    {
+      "item_id": "7c04167b-5091-4877-a149-c87ba5b79e2b",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 1,
+        "noisy": 1
+      },
+      "source_sha256": "a280f9dbda6b2f61cd00264ad6991220208c6d1a0ff74b782d63267888f75f48",
+      "raw_arrays_sha256": "8b70d3ef4b883308745d9693e0229f9be838518f94a99adc796b576346f7923f",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 53976,
+            "vertices": 22375,
+            "degenerate_faces": 0,
+            "boundary_edges": 352,
+            "nonmanifold_edges": 15068,
+            "sharp_manifold_edges": 14848,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0002200007438659668,
+              0.0010830014944076538,
+              0.0
+            ],
+            "raw_extent": [
+              0.9993919730186462,
+              0.3749600052833557,
+              0.32638001441955566
+            ],
+            "raw_encoder_scale": 0.4996959865093231,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.16406578000169247,
+          "seconds_two_calls": 0.3443015899974853,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "65bb53c862c833ba83448a56250221136c243edced7f008d75cd3783bcfbe2ea",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 53976,
+            "vertices": 22375,
+            "degenerate_faces": 0,
+            "boundary_edges": 352,
+            "nonmanifold_edges": 15068,
+            "sharp_manifold_edges": 14848,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0002200007438659668,
+              0.0010830014944076538,
+              0.0
+            ],
+            "raw_extent": [
+              0.9993919730186462,
+              0.3749600052833557,
+              0.32638001441955566
+            ],
+            "raw_encoder_scale": 0.4996959865093231,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.3132414350111503,
+          "seconds_two_calls": 0.7230255540052895,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "4bd6196ee9000dd3904ad65ba30cd27ef3dcc4286077eb34304add52e3bc8122",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 5.121544390154385,
+          "normal_angle_p95_deg": 19.502632951785557,
+          "fraction_over_15_deg": 0.10699462890625
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 20.910594682448703,
+          "normal_angle_p95_deg": 76.24199520524131,
+          "fraction_over_15_deg": 0.6217041015625
+        }
+      }
+    },
+    {
+      "item_id": "0f052325-644a-4072-89ea-677ee93b76d0",
+      "fold": 2,
+      "labels": {
+        "open": 1,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "e562710e93a46810acd40662f839add3e8042d09b261430f5330043ea884c5a9",
+      "raw_arrays_sha256": "f3b472a6d9b5e48c7c37659728ab059fd2aeb564bd93085aec041e909a00b268",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 19872,
+            "vertices": 9938,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 3617,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              58.62635883688927,
+              50.84152674674988,
+              2.5
+            ],
+            "raw_extent": [
+              117.18800193071365,
+              101.666006565094,
+              5.0
+            ],
+            "raw_encoder_scale": 58.59400096535683,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.06356585401226766,
+          "seconds_two_calls": 0.13715086699812673,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "a204dbc8dc574ab9e0b999f258c7c98f08f5b070e8e7480691b97b3e66989176",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 19872,
+            "vertices": 9938,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 3617,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              58.62635883688927,
+              50.84152674674988,
+              2.5
+            ],
+            "raw_extent": [
+              117.18800193071365,
+              101.666006565094,
+              5.0
+            ],
+            "raw_encoder_scale": 58.59400096535683,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.11749806700390764,
+          "seconds_two_calls": 0.23156230899621733,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "cd011a4ca2659aeaf16daa688b68b1e7d06e27208952c37093b01989738170d2",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 9.186095530763696,
+          "normal_angle_p95_deg": 48.973835182011754,
+          "fraction_over_15_deg": 0.161163330078125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 31.953070646828927,
+          "normal_angle_p95_deg": 86.03753807556431,
+          "fraction_over_15_deg": 0.60650634765625
+        }
+      }
+    },
+    {
+      "item_id": "aa97d5ca-39ed-4476-bef2-b6f1ae1cb8ff",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "4cee1717b4096c90560d6fb4cde554f3cfe83a2210602b916334ea8d903e1750",
+      "raw_arrays_sha256": "46d7ee8a4197e5ed01413e3b45c4c5a7e8906e942652f2783766fd88a7e26c7e",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 99999,
+            "vertices": 50339,
+            "degenerate_faces": 0,
+            "boundary_edges": 685,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 13989,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.9803779721260071,
+              0.09679800271987915
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.2927462450170424,
+          "seconds_two_calls": 0.5595787150086835,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "b723aeb6eb45e8ca37c32211c6ac6d788624dbf0cca06def9c71c6e8cea065ae",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 99999,
+            "vertices": 50339,
+            "degenerate_faces": 0,
+            "boundary_edges": 685,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 13989,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.9803779721260071,
+              0.09679800271987915
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.28307130601024255,
+          "seconds_two_calls": 0.5954155520012137,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "c9e00334a3a836b8d3797de307a178896b42a6db020be16015a8060f819072b2",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 2.0729601985315957,
+          "normal_angle_p95_deg": 6.861262489065258,
+          "fraction_over_15_deg": 0.00994873046875
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 16.375780249879856,
+          "normal_angle_p95_deg": 35.94918096615611,
+          "fraction_over_15_deg": 0.36932373046875
+        }
+      }
+    },
+    {
+      "item_id": "cf4afc06-d78a-448c-911c-f262c74683e8",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "a70eebfa4f9607b508f54ea16b3281e65af3613dc8155036ac465ae33a5753a7",
+      "raw_arrays_sha256": "5161dfb8121e4101424fc0908f8dbd5e9a293b72f350896a09c814003cb88a0e",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 33280,
+            "vertices": 16906,
+            "degenerate_faces": 0,
+            "boundary_edges": 528,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 3420,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.07671400159597397,
+              0.5708519816398621
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.09289399301633239,
+          "seconds_two_calls": 0.18904278299305588,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "7ec77d763db2a484a03d9d1ef149a10a07cc936def9bf7c037426daa47675b3c",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 33280,
+            "vertices": 16906,
+            "degenerate_faces": 0,
+            "boundary_edges": 528,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 3420,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.07671400159597397,
+              0.5708519816398621
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.11553257098421454,
+          "seconds_two_calls": 0.36446900898590684,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "984c20818585ec2fa65bb9b3d49321269d4b4ba8e20264aa2992561c6aa3a36c",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 9.74945100785478,
+          "normal_angle_p95_deg": 39.43505942736851,
+          "fraction_over_15_deg": 0.25665283203125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 41.3948603003063,
+          "normal_angle_p95_deg": 51.14392475716343,
+          "fraction_over_15_deg": 0.936065673828125
+        }
+      }
+    },
+    {
+      "item_id": "45c776c2-c1c1-4a07-b5cb-1604f6f1c91b",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "73f2765af1f4251afedf5c394bb78ca530b2e234a4263e23987cb0dc2f6e362b",
+      "raw_arrays_sha256": "99abf68110a51fa53a1e97c0fa3f3b38a95a705afffa8ab5f33e623588fda658",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 83134,
+            "vertices": 42317,
+            "degenerate_faces": 0,
+            "boundary_edges": 1508,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 37918,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 3,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.6623380184173584,
+              1.0,
+              0.10372400283813477
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.26789522598846816,
+          "seconds_two_calls": 0.49914383300347254,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "bb03e820d6ef83a8fe569d16e38e01fef62fd55cfbc430d5812756970f2a9ae7",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 83134,
+            "vertices": 42317,
+            "degenerate_faces": 0,
+            "boundary_edges": 1508,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 37918,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 3,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.6623380184173584,
+              1.0,
+              0.10372400283813477
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.23912800100515597,
+          "seconds_two_calls": 0.5833440530113876,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "c472662ba47412903ed8b25d42b4762f24e4c322d20615d759666b145ffe93f5",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 6.317220386554782,
+          "normal_angle_p95_deg": 17.072668810685276,
+          "fraction_over_15_deg": 0.07196044921875
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 15.665953663663082,
+          "normal_angle_p95_deg": 33.58578712452542,
+          "fraction_over_15_deg": 0.418701171875
+        }
+      }
+    },
+    {
+      "item_id": "694c2316-e5a8-4809-bf28-cec56f6bae8f",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "3372160b656f96acd774b4c59e94b068f964b85d6a57c7d2e054c2c2a8cce4de",
+      "raw_arrays_sha256": "7923c1307c5c049ff1ba7b4f05cab662aef418665fae0e6b14ac62a4c83732eb",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 98304,
+            "vertices": 49156,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 5813,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.3196460008621216,
+              1.0,
+              0.4618299901485443
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.252366799977608,
+          "seconds_two_calls": 0.5496635209710803,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "76c56802b75936b1bdcc50400c7669eeb593baca1714179c420c6d595da599eb",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 98304,
+            "vertices": 49156,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 5813,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.3196460008621216,
+              1.0,
+              0.4618299901485443
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.29023355699609965,
+          "seconds_two_calls": 0.5716607359936461,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "25c84fdb6c62a295f21301321fab85a060bca9ff55b5edb1bdd4e2d86b1f2104",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 2.5632860361812995,
+          "normal_angle_p95_deg": 11.367395799859263,
+          "fraction_over_15_deg": 0.030364990234375
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 15.650733552923882,
+          "normal_angle_p95_deg": 32.99928111088874,
+          "fraction_over_15_deg": 0.411895751953125
+        }
+      }
+    },
+    {
+      "item_id": "3d3bdd39-81c4-4cc1-8be1-9108e5fa9205",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "86121e9fdba58e0230cfdf3a6f68ec7b44b2af59f167fe5ab76dc25c162365ba",
+      "raw_arrays_sha256": "44f222a22f189468cef06b46fcb0010c8f2c63e03b043e2ba412ba5e96f317ec",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 81628,
+            "vertices": 40817,
+            "degenerate_faces": 0,
+            "boundary_edges": 4,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 6991,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.5596619844436646,
+              0.5577960014343262,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.39173361301072873,
+          "seconds_two_calls": 0.6362865669943858,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "a1af4485c4ab288fb06312d9ccf8d8843727b3ae52dc0f98bc24f92be155fb53",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 81628,
+            "vertices": 40817,
+            "degenerate_faces": 0,
+            "boundary_edges": 4,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 6991,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.5596619844436646,
+              0.5577960014343262,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.2710130789782852,
+          "seconds_two_calls": 0.5093347499787342,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "3db4ed0b847385d35714e49f7e2d5d578c420f5cb39ec4553f7a1e997f61d02f",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 2.7288411536600665,
+          "normal_angle_p95_deg": 7.859506457968822,
+          "fraction_over_15_deg": 0.009185791015625
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 13.655792782597157,
+          "normal_angle_p95_deg": 29.74168466173096,
+          "fraction_over_15_deg": 0.298309326171875
+        }
+      }
+    },
+    {
+      "item_id": "d1c999c8-edd8-4bec-b51c-7b33fc983d05",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 1,
+        "noisy": 0
+      },
+      "source_sha256": "fa8b75909293c945e03bd53dd9bd708c7a735a5948b39306d2b4cc17559c64ec",
+      "raw_arrays_sha256": "9c0489b2d3ce5f73fe07574b64f6e3f4b1ebb078df29bf66e135a129d2f616a5",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 57336,
+            "vertices": 28394,
+            "degenerate_faces": 102,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 141,
+            "sharp_manifold_edges": 30352,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 9,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              1.1785011291503906,
+              -3.0,
+              34.06999969482422
+            ],
+            "raw_extent": [
+              172.35700225830078,
+              162.0,
+              68.13999938964844
+            ],
+            "raw_encoder_scale": 86.17850112915039,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.15799818700179458,
+          "seconds_two_calls": 0.3183789099857677,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "2933ab716413e543aa7014a8d28b90316955932f590d768e9a3ff6ecdd3d9dc0",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 57336,
+            "vertices": 28394,
+            "degenerate_faces": 102,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 141,
+            "sharp_manifold_edges": 30352,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 9,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 7
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              1.1785011291503906,
+              -3.0,
+              34.06999969482422
+            ],
+            "raw_extent": [
+              172.35700225830078,
+              162.0,
+              68.13999938964844
+            ],
+            "raw_encoder_scale": 86.17850112915039,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.16366280801594257,
+          "seconds_two_calls": 0.32974121102597564,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "cd84c65dce13567f6333041bddb3a350c3c9fa72e9aa5a02f616ed7880d193ca",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 15.489876866142271,
+          "normal_angle_p95_deg": 58.27095436523848,
+          "fraction_over_15_deg": 0.34307861328125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 47.74854724139734,
+          "normal_angle_p95_deg": 89.97834460224188,
+          "fraction_over_15_deg": 0.80670166015625
+        }
+      }
+    },
+    {
+      "item_id": "cbcbf31f-a3e1-4651-9870-e6acb2a06ccb",
+      "fold": 2,
+      "labels": {
+        "open": 1,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "e06384ca6912cb104e69ffb2c0aea0ca3276d843dbb35f246407695838a69daf",
+      "raw_arrays_sha256": "9ee4566fec64a191ce233eff5bdfb2166c3b3dcc5400e0d519588527e23ebfd6",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 1310,
+            "vertices": 649,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 595,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              -12.507063865661621,
+              0.9999999999999999,
+              0.0
+            ],
+            "raw_extent": [
+              74.98587226867676,
+              2.0000000000000004,
+              49.9977912902832
+            ],
+            "raw_encoder_scale": 37.49293613433838,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.015406174003146589,
+          "seconds_two_calls": 0.031149924005148932,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "921e8415f57962ace69f271ce0d20538ec2dca71d15c729ec5ccb796f275dd96",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 1310,
+            "vertices": 649,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 595,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              -12.507063865661621,
+              0.9999999999999999,
+              0.0
+            ],
+            "raw_extent": [
+              74.98587226867676,
+              2.0000000000000004,
+              49.9977912902832
+            ],
+            "raw_encoder_scale": 37.49293613433838,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.027846935990964994,
+          "seconds_two_calls": 0.05569883098360151,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "b39d5c9372078674031a5857569cfa4acd9839cde4a632439c460590b593a3b3",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 15.692255226768491,
+          "normal_angle_p95_deg": 71.94869207117782,
+          "fraction_over_15_deg": 0.271148681640625
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 48.19889431087739,
+          "normal_angle_p95_deg": 87.64908609515037,
+          "fraction_over_15_deg": 0.78912353515625
+        }
+      }
+    },
+    {
+      "item_id": "211ed843-5531-408b-b4a9-9c82b4f39eb8",
+      "fold": 2,
+      "labels": {
+        "open": 1,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "5de3562243c15dac97b38821bd0bf913762e3679cb319041d5b23c5a464da262",
+      "raw_arrays_sha256": "991ec742f7ca42abb0c567430a4ba504d1ef10986d27debc7564eedbfa19c7c4",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 29180,
+            "vertices": 15096,
+            "degenerate_faces": 0,
+            "boundary_edges": 1010,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 14,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.9890400171279907,
+              0.33837801218032837,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.07940361998043954,
+          "seconds_two_calls": 0.15998177000437863,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "a08ad5a3fada917b92b4249810fd6ea696be43aed0fe7b7fa41f2cd97c0eb894",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 29180,
+            "vertices": 15096,
+            "degenerate_faces": 0,
+            "boundary_edges": 1010,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 14,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.9890400171279907,
+              0.33837801218032837,
+              1.0
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.09231959498720244,
+          "seconds_two_calls": 0.20736521799699403,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "65acf25f471b76978cdd79539c21da2a57bf828d21cc70d8d87afe3ff6cb7597",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 0.6657156940405327,
+          "normal_angle_p95_deg": 1.4573528626143193,
+          "fraction_over_15_deg": 9.1552734375e-05
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 11.117268202882553,
+          "normal_angle_p95_deg": 20.476054767498677,
+          "fraction_over_15_deg": 0.49090576171875
+        }
+      }
+    },
+    {
+      "item_id": "87b37401-0780-405e-9f0a-b133233e6ed0",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "c7a255e056c82c5e5489c3e76fa630cb38427b5ddee5cb96bc71018f742a4190",
+      "raw_arrays_sha256": "82e84b3427de3363e6bb0c5401ba2431aca1e7c5971282d247f2b8a0589e12e1",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 75082,
+            "vertices": 63305,
+            "degenerate_faces": 0,
+            "boundary_edges": 45988,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 39244,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 25476,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.5259600281715393,
+              1.0,
+              0.3583959937095642
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.23132374198758043,
+          "seconds_two_calls": 0.5950260859972332,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "5164646408bf241cdf69df88f9a997694a283a1f6efb348e93c7634dbda62011",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 75082,
+            "vertices": 63305,
+            "degenerate_faces": 0,
+            "boundary_edges": 45988,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 39244,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 25476,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.5259600281715393,
+              1.0,
+              0.3583959937095642
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.235276706982404,
+          "seconds_two_calls": 0.4682074579759501,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "6ca774d34879060bb1f90078fa62a368babde4939b516c1335282f1472c4cb53",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 8.739425856454547,
+          "normal_angle_p95_deg": 24.134074706137376,
+          "fraction_over_15_deg": 0.206451416015625
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 17.670892734856686,
+          "normal_angle_p95_deg": 32.77389624977218,
+          "fraction_over_15_deg": 0.581207275390625
+        }
+      }
+    },
+    {
+      "item_id": "e84e43a3-ea9e-427b-9f33-7c913fb3a4e0",
+      "fold": 2,
+      "labels": {
+        "open": 1,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "7c4d4d3b88ebb3c134b3911250490211984f8ff6d836b66454e1d1a7a28cbc9f",
+      "raw_arrays_sha256": "71324359850f5df768d17dc79dffbbb40518829c5e32d69d29d7b8ee84da2cac",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 26222,
+            "vertices": 13109,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 4,
+            "sharp_manifold_edges": 12121,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              60.75,
+              53.141868591308594,
+              3.000005122604307
+            ],
+            "raw_extent": [
+              96.5,
+              106.28373718261719,
+              6.0000002452088665
+            ],
+            "raw_encoder_scale": 53.141868591308594,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.08862503300770186,
+          "seconds_two_calls": 0.16221224999753758,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "ddf92eafe402a21bbac69b7611d2329bba76b91e34e5d1c9153a3543a4214b84",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 26222,
+            "vertices": 13109,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 4,
+            "sharp_manifold_edges": 12121,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              60.75,
+              53.141868591308594,
+              3.000005122604307
+            ],
+            "raw_extent": [
+              96.5,
+              106.28373718261719,
+              6.0000002452088665
+            ],
+            "raw_encoder_scale": 53.141868591308594,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.45058060297742486,
+          "seconds_two_calls": 0.5512630159792025,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "a500e9c0a08777e79c09c31fa14521a35249c049382ee6ebbe9d7c80578efbd6",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 18.41658931659358,
+          "normal_angle_p95_deg": 76.61502250553362,
+          "fraction_over_15_deg": 0.36822509765625
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 44.71739603132652,
+          "normal_angle_p95_deg": 85.0450829442538,
+          "fraction_over_15_deg": 0.82244873046875
+        }
+      }
+    },
+    {
+      "item_id": "bd5ef8ac-f257-4ecb-8437-dd45999b23d1",
+      "fold": 2,
+      "labels": {
+        "open": 1,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "b2fc07f97b06f15871cb735c1f8dcc61e4797f6a748d7a5d5296858a18fc4a0d",
+      "raw_arrays_sha256": "58dbb08419e9e5c115d244305ecbaac444f0c4de37b4e09d82dd6ca31b2f7e70",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 29258,
+            "vertices": 14581,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 11448,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              46.725096724927425,
+              -38.10012702643871,
+              4.499999999999999
+            ],
+            "raw_extent": [
+              93.22169680893421,
+              75.84598007798195,
+              9.000000000000002
+            ],
+            "raw_encoder_scale": 46.610848404467106,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.08432078000623733,
+          "seconds_two_calls": 0.1745141140127089,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "1ba067d989ce791e3d230ea62114cc7e7f347d6dbd1617f6d4cd688cba4fcb3f",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 29258,
+            "vertices": 14581,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 11448,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              46.725096724927425,
+              -38.10012702643871,
+              4.499999999999999
+            ],
+            "raw_extent": [
+              93.22169680893421,
+              75.84598007798195,
+              9.000000000000002
+            ],
+            "raw_encoder_scale": 46.610848404467106,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.10569947600015439,
+          "seconds_two_calls": 0.23678409200510941,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "68236270599db35e73ed7996c4200982cbcf018bee3648029b901940056b8e22",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 22.06186989947102,
+          "normal_angle_p95_deg": 62.26660025769563,
+          "fraction_over_15_deg": 0.518707275390625
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 45.32005474603565,
+          "normal_angle_p95_deg": 87.5035773554585,
+          "fraction_over_15_deg": 0.828582763671875
+        }
+      }
+    },
+    {
+      "item_id": "e3bdacf7-4786-4647-a09a-2f79ad68e076",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "d5e3474af99b3440eee573ac5a89ff4d7e4b42a992dcef941d014828f98d3705",
+      "raw_arrays_sha256": "b1f211a6852167777c4cc03790eefbc0311e097af5834d1ec50742b7db60070e",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 49999,
+            "vertices": 25156,
+            "degenerate_faces": 0,
+            "boundary_edges": 321,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 12014,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.9893180131912231,
+              0.5920079946517944
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.17696796800009906,
+          "seconds_two_calls": 0.31371302899788134,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "06b14f7752f759d8e6c06ecf0df1ef69ef8239891d0998d7d7ece63ec418030c",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 49999,
+            "vertices": 25156,
+            "degenerate_faces": 0,
+            "boundary_edges": 321,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 12014,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.9893180131912231,
+              0.5920079946517944
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.15318666701205075,
+          "seconds_two_calls": 0.36491970700444654,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "326988eefa6cbf004a43da89265f2435d721f2296f7c60719fd0c62a68c21775",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 4.259987026989988,
+          "normal_angle_p95_deg": 12.576624162238634,
+          "fraction_over_15_deg": 0.031646728515625
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 16.14349965329602,
+          "normal_angle_p95_deg": 35.58059383451494,
+          "fraction_over_15_deg": 0.4041748046875
+        }
+      }
+    },
+    {
+      "item_id": "7fe32405-f0d6-4c37-a023-ce44a2e5234a",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 1
+      },
+      "source_sha256": "519c87117f9da058eca249d3cf796914a75ff954ac2864ebe33c7c475c46ca2e",
+      "raw_arrays_sha256": "f7e7fa5b3b7d2dc63bfb4ad7e078fcc557f6ba953c8225cab850be2b4985f3c2",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 17743,
+            "vertices": 9107,
+            "degenerate_faces": 0,
+            "boundary_edges": 487,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 2017,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 38,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.7811920046806335,
+              0.863178014755249
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.05918200800078921,
+          "seconds_two_calls": 0.12399208001443185,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "6ddbbd73f58084558d574c9098fa80d156a0c029c712d983392479312d128c52",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 17743,
+            "vertices": 9107,
+            "degenerate_faces": 0,
+            "boundary_edges": 487,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 2017,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 38,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.7811920046806335,
+              0.863178014755249
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.11644887900911272,
+          "seconds_two_calls": 0.22073645301861688,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "2bd4b1e687af9f4414eac3c769d469382a55227103ed09769b17717e821f2c6b",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 2.4699781282551845,
+          "normal_angle_p95_deg": 9.19726262542074,
+          "fraction_over_15_deg": 0.0106201171875
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 12.366648003151237,
+          "normal_angle_p95_deg": 22.42884380885702,
+          "fraction_over_15_deg": 0.262481689453125
+        }
+      }
+    },
+    {
+      "item_id": "b0f1f254-7f80-4e10-ade6-276acce46f5b",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "ee123171c82a187aa4603e3902d7a3f34a694bd7387a1c9c8a87f223fea08c8f",
+      "raw_arrays_sha256": "feb6e6c94a117f03b9b405b29df40c8b88e0bfa2a7fb7bc44c4629c912cabee5",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 1728,
+            "vertices": 3854,
+            "degenerate_faces": 0,
+            "boundary_edges": 3910,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 17,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 2962,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              1.996755599975586e-06,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0000019669532776,
+              0.9599199891090393,
+              0.06995400041341782
+            ],
+            "raw_encoder_scale": 0.5000009834766388,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.017220061999978498,
+          "seconds_two_calls": 0.03409943700535223,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "6215aac68a28a8e2c2dfca7c798276b7d0216e1c534c4cb1db8728a0434fea36",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 1728,
+            "vertices": 3854,
+            "degenerate_faces": 0,
+            "boundary_edges": 3910,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 17,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 2962,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              1.996755599975586e-06,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0000019669532776,
+              0.9599199891090393,
+              0.06995400041341782
+            ],
+            "raw_encoder_scale": 0.5000009834766388,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.03271201500319876,
+          "seconds_two_calls": 0.0650571709848009,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "6a36413f3c6f9630463a971fd2341119867df6a337a4af2435f54a721335792a",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 0.04503230841626212,
+          "normal_angle_p95_deg": 0.018616287234750683,
+          "fraction_over_15_deg": 0.00079345703125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 28.481964324350113,
+          "normal_angle_p95_deg": 33.55162143863282,
+          "fraction_over_15_deg": 0.914093017578125
+        }
+      }
+    },
+    {
+      "item_id": "2b55588a-55b2-408c-8478-fba2a9656b76",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "720d3a47627a0cc9056d371d5cc90f18a27909aa9ef3aa5e28ec648749b48f67",
+      "raw_arrays_sha256": "1bcd489e17949683815f7ac9b2b74e25963e587c948b819a603032f20f0ec466",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 1748,
+            "vertices": 1788,
+            "degenerate_faces": 0,
+            "boundary_edges": 1788,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 0,
+            "sharp_fallback_uniform": true,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.0,
+              1.0,
+              0.7640140056610107
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.015733512002043426,
+          "seconds_two_calls": 0.03176902100676671,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "f517a9f9f2797fcde7c18124223e84b377e39891200ea0ca985b6a2a798ac32d",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 0.0
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 1748,
+            "vertices": 1788,
+            "degenerate_faces": 0,
+            "boundary_edges": 1788,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 0,
+            "sharp_fallback_uniform": true,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.0,
+              1.0,
+              0.7640140056610107
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.028117812995333225,
+          "seconds_two_calls": 0.05598202699911781,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "c148a157075b58070766af4a0c76aef3017868a9f99f8cbceb3ae4e86b315317",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 0.0
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 0.0,
+          "normal_angle_p95_deg": 0.0,
+          "fraction_over_15_deg": 0.0
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 0.0,
+          "normal_angle_p95_deg": 0.0,
+          "fraction_over_15_deg": 0.0
+        }
+      }
+    },
+    {
+      "item_id": "8f38a8b9-757d-48d1-b057-93f811121088",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "540cca7e727bccad2b72f52382ebb009bfcdc1c51be930f4033a55cd37abf451",
+      "raw_arrays_sha256": "3a2c48866358e3e96123fda961ec6be787b90022204e36c5f5080d628ffbcad3",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 4528,
+            "vertices": 2266,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 2294,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.9500000476837158,
+              0.9262500405311584,
+              1.9499908685684204
+            ],
+            "raw_encoder_scale": 0.9750000238418579,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.02467795499251224,
+          "seconds_two_calls": 0.05701154199778102,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "949cb8d21e769978e8ea413bdb0e303ca8e15863c66f79fb84606844ccccc368",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 4528,
+            "vertices": 2266,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 2294,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.9500000476837158,
+              0.9262500405311584,
+              1.9499908685684204
+            ],
+            "raw_encoder_scale": 0.9750000238418579,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.03698223701212555,
+          "seconds_two_calls": 0.0747563400072977,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "1ee9cc428e20eadf65e0131ba9673f6fae64b4d63cae0bf01a28a96e8dbda395",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 34.29602240592399,
+          "normal_angle_p95_deg": 82.64810144409876,
+          "fraction_over_15_deg": 0.782318115234375
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 51.14581576163342,
+          "normal_angle_p95_deg": 90.00061539952573,
+          "fraction_over_15_deg": 0.875457763671875
+        }
+      }
+    },
+    {
+      "item_id": "b192269d-f4bb-4eb6-bb5d-66b681e57910",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "543a478a1832273344d340e476fa4754024274ed8885e58b3ef6de96b214b0d4",
+      "raw_arrays_sha256": "e26b9f83b6bd67670470755c096b375eaad32f3dc20fc970aa218a9049a360bd",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 4018,
+            "vertices": 3382,
+            "degenerate_faces": 0,
+            "boundary_edges": 2392,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 30,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 1344,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.040846001356840134,
+              0.28673800826072693
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.023526981996838003,
+          "seconds_two_calls": 0.0457390520023182,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "4ee40c249e7788a5c236017e7469f22f5cf69e4657d40ed4f5caca6006b7a983",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 4018,
+            "vertices": 3382,
+            "degenerate_faces": 0,
+            "boundary_edges": 2392,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 30,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 1344,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.040846001356840134,
+              0.28673800826072693
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.07448145700618625,
+          "seconds_two_calls": 0.31306288900668733,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "5e094dfa07ca4b5d1d82696586a1976a2beb75a686e2ad314c47ef8c83ec1579",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 0.41215867910615855,
+          "normal_angle_p95_deg": 2.5821358538180172,
+          "fraction_over_15_deg": 0.00054931640625
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 10.114842260647656,
+          "normal_angle_p95_deg": 22.987215846382824,
+          "fraction_over_15_deg": 0.25933837890625
+        }
+      }
+    },
+    {
+      "item_id": "37948780-54f7-4ea6-a439-7dd2c1086d17",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "7331cafe99479bfde7214bf90c643b4e352637d15fbcd6bf90ac8909c44b2165",
+      "raw_arrays_sha256": "3664d3fd2f0cb96cfbd25dfb91110c2e07c325eb7e185e511ed61b55baccd119",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 4248,
+            "vertices": 2092,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 2104,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              156.41062927246094,
+              155.94097518920898,
+              5.0
+            ],
+            "raw_extent": [
+              133.53793334960938,
+              247.01203155517578,
+              10.0
+            ],
+            "raw_encoder_scale": 123.50601577758789,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.022120050009107217,
+          "seconds_two_calls": 0.04557362900231965,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "7b5355f809b190ad4c48a9862c4dfc43855edd1901cff0a220a1ff445c1bca24",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 4248,
+            "vertices": 2092,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 2104,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              156.41062927246094,
+              155.94097518920898,
+              5.0
+            ],
+            "raw_extent": [
+              133.53793334960938,
+              247.01203155517578,
+              10.0
+            ],
+            "raw_encoder_scale": 123.50601577758789,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.03521891898708418,
+          "seconds_two_calls": 0.07252361800055951,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "a2be48fc1d843b1cf9116da07ad3c3e95ef73b454ceccb365f12eb5d866077fd",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 23.212855997777417,
+          "normal_angle_p95_deg": 57.81480054450911,
+          "fraction_over_15_deg": 0.59844970703125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 46.50729702076002,
+          "normal_angle_p95_deg": 85.2965637567216,
+          "fraction_over_15_deg": 0.910552978515625
+        }
+      }
+    },
+    {
+      "item_id": "fc723354-b5a6-4a2e-b92e-1b2e7cbb62e0",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "b37dcd430946f720f915f6e238bd195131565fc64c8ef806c96bf8412f56362f",
+      "raw_arrays_sha256": "2f0c94d16f7f0f3f7ea2ae334af5de19a35b1912f99fd85c08d5699ad1ef9f16",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 2004,
+            "vertices": 1408,
+            "degenerate_faces": 0,
+            "boundary_edges": 844,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 1435,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 414,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.9175080060958862,
+              0.9972320199012756
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.019891383009962738,
+          "seconds_two_calls": 0.038298722996842116,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "e3dea09c64c0ca294306351fc93dbb0a026ebd8a82890617c39f4172395dbede",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 2004,
+            "vertices": 1408,
+            "degenerate_faces": 0,
+            "boundary_edges": 844,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 1435,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 414,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.9175080060958862,
+              0.9972320199012756
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.035341537004569545,
+          "seconds_two_calls": 0.06524610801716335,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "1f9f9cfd4592a7d6321faed887dc968cebab8db73d3f2d25f98d284008b95a09",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 8.002030861002549,
+          "normal_angle_p95_deg": 22.069860522843587,
+          "fraction_over_15_deg": 0.13787841796875
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 16.7053794655291,
+          "normal_angle_p95_deg": 38.24465178619114,
+          "fraction_over_15_deg": 0.46783447265625
+        }
+      }
+    },
+    {
+      "item_id": "a3364e9f-a7b4-47ce-9b55-f005ca5aeb42",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "83fdd9c2faba32149cc38295a20ee3a282e591f903741316eb41cdf2e606f7ae",
+      "raw_arrays_sha256": "14ca36d44058a3dfe91dad149d4fe894ed19c60332da5e368ac4dc94df3e8a6c",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 2892,
+            "vertices": 4198,
+            "degenerate_faces": 0,
+            "boundary_edges": 4456,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 0,
+            "sharp_fallback_uniform": true,
+            "coincident_extra_vertices": 2713,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.4761900007724762,
+              0.45744800567626953
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.035367622011108324,
+          "seconds_two_calls": 0.12876594500266947,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "9fef6c439c852182e81ad4f710bf39be0b4c167b9072ac935b1ca68bb13fd911",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 2892,
+            "vertices": 4198,
+            "degenerate_faces": 0,
+            "boundary_edges": 4456,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 0,
+            "sharp_fallback_uniform": true,
+            "coincident_extra_vertices": 2713,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.4761900007724762,
+              0.45744800567626953
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.03962835899437778,
+          "seconds_two_calls": 0.07430295599624515,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "7d75b57b93a330777cf9333cb99d2bc073ad710c558112fc6fc67d61e81f7dd1",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 0.0027778866271918274,
+          "normal_angle_p95_deg": 0.015071707505559525,
+          "fraction_over_15_deg": 0.0
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 0.0028325636624378955,
+          "normal_angle_p95_deg": 0.015078272655889654,
+          "fraction_over_15_deg": 0.0
+        }
+      }
+    },
+    {
+      "item_id": "2eb06eb2-f27f-4a53-aa1d-2d51da321a28",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "b43dea4589f0c14a6211cfdfd7f3844bb3c52740a068ca53adc40abc2e802791",
+      "raw_arrays_sha256": "3f2fd0dc39719ed9281de51ecc5ae0e86eaa9bcd80c14944d38a7eed29a181e0",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 91400,
+            "vertices": 44631,
+            "degenerate_faces": 14,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 35,
+            "sharp_manifold_edges": 40654,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 18,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              -30.49219512939453,
+              -11.117500305175781,
+              5.0
+            ],
+            "raw_extent": [
+              282.3603973388672,
+              238.1649932861328,
+              10.0
+            ],
+            "raw_encoder_scale": 141.1801986694336,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.3822320129838772,
+          "seconds_two_calls": 0.6835455999826081,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "6b133d0379c3b7d568c19fba9d071fcf2d36526daf045264fb5cceb6d2e0d0da",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 91400,
+            "vertices": 44631,
+            "degenerate_faces": 14,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 35,
+            "sharp_manifold_edges": 40654,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 18,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 1
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              -30.49219512939453,
+              -11.117500305175781,
+              5.0
+            ],
+            "raw_extent": [
+              282.3603973388672,
+              238.1649932861328,
+              10.0
+            ],
+            "raw_encoder_scale": 141.1801986694336,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.2715393490216229,
+          "seconds_two_calls": 0.5477915700175799,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "07798ef10f3128cd6e1ec91865df2e98488e65f334f2237950392b25af64d563",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 19.966067952941195,
+          "normal_angle_p95_deg": 64.2888538028584,
+          "fraction_over_15_deg": 0.43536376953125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 38.49005923344952,
+          "normal_angle_p95_deg": 88.58795194224216,
+          "fraction_over_15_deg": 0.740142822265625
+        }
+      }
+    },
+    {
+      "item_id": "e7d9c506-a2bc-4b63-938f-8c73c92876e5",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "8de8c11f035c1a7136390e388566092133332fc7ff67d3e6a35e2619a6bbbf4a",
+      "raw_arrays_sha256": "2b327019e6873ba4d2d2d315dbfdb2d93dd1ced9b09638b9221056b7d5da9aba",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 61370,
+            "vertices": 31499,
+            "degenerate_faces": 0,
+            "boundary_edges": 1622,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 7655,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 123,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              1.0,
+              0.7556040287017822
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.17883335900842212,
+          "seconds_two_calls": 0.35291155299637467,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "0654e82e69401b9a934a66edd58771be6ab1450ae7915c9037e4609396e85dda",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 61370,
+            "vertices": 31499,
+            "degenerate_faces": 0,
+            "boundary_edges": 1622,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 7655,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 123,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              1.0,
+              0.7556040287017822
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.18457847999525256,
+          "seconds_two_calls": 0.37528385798214003,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "18d3f92f6a139ebeb37079b27ca48d6797bddb6a700bbf866a09c46e8b1d63df",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 2.027917035159236,
+          "normal_angle_p95_deg": 5.785969115336011,
+          "fraction_over_15_deg": 0.000823974609375
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 13.012093517961922,
+          "normal_angle_p95_deg": 28.051988627027637,
+          "fraction_over_15_deg": 0.262725830078125
+        }
+      }
+    },
+    {
+      "item_id": "98be04ee-31cf-4dbf-931d-c2377b58e423",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "9ae8e5494fbab4ea4d6f3afdacc0b86a21cb86ce112f3b29728111535e37dfb8",
+      "raw_arrays_sha256": "919be1069cf1d3c1a9bfa85842986b4f252e989a49c1fa93c6d923e0bf9af4f7",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 59180,
+            "vertices": 29616,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 12536,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              1.5500932931900024e-05,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.21020299941301346,
+              1.0,
+              0.7313839793205261
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.16007415400235914,
+          "seconds_two_calls": 0.34611990200937726,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "1ddc9a1faea34a81ab6c29612f5e9146b7fa27c137278048523e949f03a0595a",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 59180,
+            "vertices": 29616,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 12536,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              1.5500932931900024e-05,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              0.21020299941301346,
+              1.0,
+              0.7313839793205261
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.21182119799777865,
+          "seconds_two_calls": 0.39634252301766537,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "a551cf206f59788e44abf803254cbb075d528c0528e21dff37e5a3abd899b598",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 9.462269850852191,
+          "normal_angle_p95_deg": 46.55119187149192,
+          "fraction_over_15_deg": 0.20404052734375
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 29.75972302842396,
+          "normal_angle_p95_deg": 85.62430496554566,
+          "fraction_over_15_deg": 0.5267333984375
+        }
+      }
+    },
+    {
+      "item_id": "43bb7ace-addc-49d3-ab07-2ab89bddfd0c",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "addce40ee3d6fcd8964055246e9a54f7b50d09d3099fb933d64222b1375f1f1f",
+      "raw_arrays_sha256": "52501891aa4e19ff34946b186e3a00c8650e4fe771a8ef9d0c5fe5bef0aab32e",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 56058,
+            "vertices": 24587,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 35185,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.5596539974212646,
+              0.10291200131177902
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.17960359799326397,
+          "seconds_two_calls": 0.38623133397777565,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "4ba072ff5b1965064508c14a58eb8b716685369c6f8a1596f08d4aece9ec1776",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 56058,
+            "vertices": 24587,
+            "degenerate_faces": 0,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 35185,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 0,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.5596539974212646,
+              0.10291200131177902
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.18913802099996246,
+          "seconds_two_calls": 0.417218076006975,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "77e38346961a51c354073e610a403f58437270dd87f47305b9d63190030ff8f7",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 27.340228819672014,
+          "normal_angle_p95_deg": 55.75412323047216,
+          "fraction_over_15_deg": 0.751220703125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 44.905955637649626,
+          "normal_angle_p95_deg": 72.88647072582745,
+          "fraction_over_15_deg": 0.968994140625
+        }
+      }
+    },
+    {
+      "item_id": "9ab76835-4588-40c7-a5b7-48f568145f49",
+      "fold": 2,
+      "labels": {
+        "open": 0,
+        "intersection": 0,
+        "noisy": 0
+      },
+      "source_sha256": "361d923c5c7793e3e99a829d3eebb0cf012821114bc706e21c77829ac8bdc62a",
+      "raw_arrays_sha256": "8e75e8370f94bfdb8cd5ff78828406df584cdfb9f0eecf11cfc0d7364ff4ce02",
+      "policies": {
+        "face": {
+          "stats": {
+            "faces": 49711,
+            "vertices": 30774,
+            "degenerate_faces": 0,
+            "boundary_edges": 10967,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 19773,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 5714,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "face",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.29771000146865845,
+              0.1813639998435974
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.18815395500860177,
+          "seconds_two_calls": 0.3303321549901739,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "311dead18bd293594c8da4dd08550a13f91d1ea9e3135de5c6972579cfcdb3a3",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        },
+        "area_weighted_vertex": {
+          "stats": {
+            "faces": 49711,
+            "vertices": 30774,
+            "degenerate_faces": 0,
+            "boundary_edges": 10967,
+            "nonmanifold_edges": 0,
+            "sharp_manifold_edges": 19773,
+            "sharp_fallback_uniform": false,
+            "coincident_extra_vertices": 5714,
+            "invalid_vertex_normals": 0,
+            "normal_fallbacks": {
+              "coarse": 0,
+              "sharp": 0
+            },
+            "normal_policy": "area_weighted_vertex",
+            "raw_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "raw_extent": [
+              1.0,
+              0.29771000146865845,
+              0.1813639998435974
+            ],
+            "raw_encoder_scale": 0.5,
+            "no_mesh_repair": true
+          },
+          "seconds_first_call": 0.15605752900592051,
+          "seconds_two_calls": 0.3170284289808478,
+          "process_peak_rss_mib": 291.87890625,
+          "deterministic": true,
+          "raw_arrays_unchanged": true,
+          "output_sha256": "cfbc5dac46259b8d590c6ab4961e9f54bd0dad9422e8d362ddb3cfbbef16907f",
+          "shape_each": [
+            32768,
+            6
+          ],
+          "finite": true,
+          "max_unit_normal_error": 5.960464477539063e-08
+        }
+      },
+      "comparison": {
+        "coarse": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 0.16916631458345915,
+          "normal_angle_p95_deg": 0.10561556864775443,
+          "fraction_over_15_deg": 0.00225830078125
+        },
+        "sharp": {
+          "xyz_identical": true,
+          "normal_angle_mean_deg": 18.34006021769711,
+          "normal_angle_p95_deg": 42.19530969831419,
+          "fraction_over_15_deg": 0.4879150390625
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "src/single19_dora_raw_policy.py": "9504fd7c7f4cbfe1d720fa6e5df16dcd9d0e6ae954c5eb6a3966c9a99fa80d37",
+    "scripts/single19_dora_raw_policy_audit.py": "69599cfc8eee9946a2c4441d2dc5d2e0860c16b98fd28b33fad1807341fc36cc",
+    "tests/test_single19_dora_raw_policy.py": "e7d4587ab63d3d87a1c528d7dda0fae86c37df891652b9df7e0788c64ff579da"
+  },
+  "summary": {
+    "open": {
+      "objects": 7,
+      "sharp_fallback_objects": 0,
+      "mean_coarse_normal_angle_deg": 11.67168367606649
+    },
+    "intersection": {
+      "objects": 2,
+      "sharp_fallback_objects": 0,
+      "mean_coarse_normal_angle_deg": 10.30571062814833
+    },
+    "noisy": {
+      "objects": 13,
+      "sharp_fallback_objects": 0,
+      "mean_coarse_normal_angle_deg": 4.174095583602277
+    },
+    "all": {
+      "sharp_fallback_objects": 2,
+      "boundary_objects": 19,
+      "nonmanifold_objects": 4,
+      "duplicate_vertex_objects": 13,
+      "faces_min": 1310,
+      "faces_max": 99999
+    }
+  }
+}

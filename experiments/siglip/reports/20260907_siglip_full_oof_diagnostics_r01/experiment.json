@@ -1,0 +1,44 @@
+{
+  "id": "20260907_siglip_full_oof_diagnostics_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Full SigLIP OOF diagnostics can separate rank uncertainty from threshold/probability-scale drift across heterogeneous original-fold source protocols.",
+  "baseline_id": "20260907_strong_full_oof_queue_r01",
+  "created_at": "2026-09-07T00:02:00Z",
+  "updated_at": "2026-09-07T00:02:00Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Diagnostic only. Stable rank with large threshold drift motivates a future split-isolated calibration test; no model, output, or source is promoted here.",
+  "protocol": {
+    "dataset": "8964-row assembled SigLIP OOF, exact original folds 0/1/2",
+    "targets": "all 11 labels",
+    "rank_metrics": "raw AUROC and average precision pooled and separately by original fold",
+    "crosscalibration": "MultilabelStratifiedKFold 3 parts, shuffle true, seed2026; optimize alpha/rule/thresholds on calibration two-thirds only, evaluate disjoint held third",
+    "support_contract": "optimization score uses calibration support only; per-part held deficit uses held support only; pooled deficit is evaluation reporting only",
+    "metric": "10*quality F1 + 10*support-weighted defect F1",
+    "gpu": false,
+    "cpu_threads": 2
+  },
+  "provenance": {
+    "script": "scripts/siglip_full_oof_diagnostics.py",
+    "config": "experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01/command.txt",
+    "source": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv",
+    "source_protocol": "fold0/fold1/fold2 component paths and six training config hashes are recorded in results.json"
+  },
+  "artifacts": {
+    "results": "experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01/results.json",
+    "predictions": "experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01/predictions.npz",
+    "splits": "experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01/splits.npz",
+    "readme": "experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01/README.md",
+    "log": "experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01/train.log",
+    "manifest": "experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01/manifest.json"
+  },
+  "observations": {
+    "crosscalibrated_score": 14.189070030135822,
+    "quality_f1": 0.7241011035955857,
+    "defect_weighted_f1": 0.6948058994179965,
+    "main_uncertainty": "Quality AUROC range .0062 across original folds but descriptive threshold range .3140; source-specific probability calibration is unstable.",
+    "limitation": "Rows are OOF for gradient fitting, but source checkpoints were selected on their own held folds and protocols differ; no unbiased source-crossfit or LB claim."
+  }
+}

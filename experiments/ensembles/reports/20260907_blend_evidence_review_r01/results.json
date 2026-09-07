@@ -1,0 +1,162 @@
+{
+  "source": "experiments/ensembles/reports/20260907_blend_selection_fold0_r01/results.json",
+  "baseline_score": 14.370635167082106,
+  "selected_for_confirmation": [
+    "replace_siglip_with_normal_reflection_epoch1",
+    "replace_dino_finetune_with_dino_allblocks",
+    "baseline_plus_10pct_stat"
+  ],
+  "promote_to_submission": false,
+  "reason": "All paired conditional CIs cross zero; repeated development fold; no confirmed LB improvement",
+  "outcomes": [
+    {
+      "name": "baseline",
+      "pooled_metrics": {
+        "quality_f1": 0.7285291214215203,
+        "artefacts_f1": 0.7085343952866903,
+        "score": 14.370635167082106
+      },
+      "pooled_delta_from_baseline": 0.0,
+      "split_deltas": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "conditional_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "replace_old_siglip_finetune_with_siglip_metric",
+      "pooled_metrics": {
+        "quality_f1": 0.726530612244898,
+        "artefacts_f1": 0.7086451661756592,
+        "score": 14.351757784205573
+      },
+      "pooled_delta_from_baseline": -0.018877382876533844,
+      "split_deltas": [
+        0.014487156363312437,
+        -0.07325232129264592,
+        -0.004502981079376411
+      ],
+      "conditional_bootstrap_95": [
+        -0.21637498774233563,
+        0.163143498425165
+      ]
+    },
+    {
+      "name": "replace_siglip_with_normal_reflection_epoch1",
+      "pooled_metrics": {
+        "quality_f1": 0.73,
+        "artefacts_f1": 0.7113550642045027,
+        "score": 14.413550642045028
+      },
+      "pooled_delta_from_baseline": 0.04291547496292125,
+      "split_deltas": [
+        0.058732640128397406,
+        0.07580612727119984,
+        0.01846797625812613
+      ],
+      "conditional_bootstrap_95": [
+        -0.08248756629015533,
+        0.16555950817771947
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_stat",
+      "pooled_metrics": {
+        "quality_f1": 0.7305034550839091,
+        "artefacts_f1": 0.7104421408694632,
+        "score": 14.409455959533723
+      },
+      "pooled_delta_from_baseline": 0.038820792451616626,
+      "split_deltas": [
+        0.09931654108811117,
+        -0.05862582253039861,
+        0.09793501014049077
+      ],
+      "conditional_bootstrap_95": [
+        -0.059816130755785575,
+        0.13012042747816557
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_old_convnext_runb",
+      "pooled_metrics": {
+        "quality_f1": 0.7227722772277227,
+        "artefacts_f1": 0.7118289953094762,
+        "score": 14.346012725371988
+      },
+      "pooled_delta_from_baseline": -0.02462244171011818,
+      "split_deltas": [
+        -0.026211327734941392,
+        -0.04467410871597366,
+        -0.00028038896802584645
+      ],
+      "conditional_bootstrap_95": [
+        -0.10020492331058102,
+        0.0413070394026592
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_shaded_clip",
+      "pooled_metrics": {
+        "quality_f1": 0.7276341948310139,
+        "artefacts_f1": 0.7074338938393661,
+        "score": 14.350680886703799
+      },
+      "pooled_delta_from_baseline": -0.019954280378307487,
+      "split_deltas": [
+        -0.06863350918636613,
+        0.09958847816792371,
+        -0.10252985964929096
+      ],
+      "conditional_bootstrap_95": [
+        -0.12936109993233424,
+        0.08366675985629687
+      ]
+    },
+    {
+      "name": "baseline_plus_10pct_convnext_large",
+      "pooled_metrics": {
+        "quality_f1": 0.726,
+        "artefacts_f1": 0.7123904970331596,
+        "score": 14.383904970331596
+      },
+      "pooled_delta_from_baseline": 0.013269803249489343,
+      "split_deltas": [
+        0.09422757978865626,
+        -0.12026101327569272,
+        0.07717473618218662
+      ],
+      "conditional_bootstrap_95": [
+        -0.08708656063144868,
+        0.10507722164838733
+      ]
+    },
+    {
+      "name": "replace_dino_finetune_with_dino_allblocks",
+      "pooled_metrics": {
+        "quality_f1": 0.7335423197492164,
+        "artefacts_f1": 0.7083536676288478,
+        "score": 14.418959873780642
+      },
+      "pooled_delta_from_baseline": 0.04832470669853528,
+      "split_deltas": [
+        0.03455314177240787,
+        0.21608673374717213,
+        -0.11230188880997716
+      ],
+      "conditional_bootstrap_95": [
+        -0.13796901717925433,
+        0.2497225035802082
+      ]
+    }
+  ],
+  "verification": {
+    "pooled_scores_recomputed_from_saved_predictions_and_train_labels": 8,
+    "max_allowed_abs_error": 1e-12,
+    "timestamp": "2026-09-06T21:52:14.890220+00:00"
+  }
+}

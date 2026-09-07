@@ -1,0 +1,68 @@
+{
+  "id": "20260907_relative_geometry_head_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Relative geometry within semantic neighborhoods adds information beyond absolute geometry to one frozen SigLIP model",
+  "baseline_id": "matched_same_width_zero_relative_control",
+  "created_at": "2026-09-06T23:29:47.133755+00:00",
+  "updated_at": "2026-09-06T23:36:27.575640+00:00",
+  "state": "rejected",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC train8964",
+    "fit": "5961 originalfold1/2, no fold0 gradient fitting",
+    "evaluation": "3003fold0 using existing3outer cal/held partitions, seeds42/43",
+    "seed": [
+      42,
+      43
+    ],
+    "epochs": 8,
+    "checkpoint_selection": "fixed final8, no validation epoch selection",
+    "preprocessing": "Raw geometry408+108relative channels. All median/mean/std fit only originalfold1/2; both controls same input width;108channels zeroed in control after normalization.",
+    "calibration": "optimize_quality_blend cal-only, held separate",
+    "metric": "10*F1quality+10*supportweightedF1defects",
+    "target": "all11 labels"
+  },
+  "provenance": {
+    "device": "CPU2, CUDA hidden only for this child",
+    "script": "scripts/relative_geometry_head_probe.py",
+    "script_sha256": "69b61349f99a3e0e93979980b866f4a2e68754333f84e1632a707bd942aeeeb7",
+    "config": "experiments/siglip/reports/20260907_relative_geometry_head_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_relative_geometry_head_r01/command.txt",
+    "commit": null,
+    "dependencies": {
+      "torch": "2.14.0",
+      "numpy": "2.5.2",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0"
+    },
+    "module_sha256": {
+      "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+      "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+      "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+      "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_relative_geometry_head_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_relative_geometry_head_r01/command.txt",
+    "results": "experiments/siglip/reports/20260907_relative_geometry_head_r01/results.json",
+    "predictions": "experiments/siglip/reports/20260907_relative_geometry_head_r01/predictions.npz",
+    "probabilities": "experiments/siglip/reports/20260907_relative_geometry_head_r01/probabilities.npz",
+    "history": "experiments/siglip/reports/20260907_relative_geometry_head_r01/history.json",
+    "log": "experiments/siglip/reports/20260907_relative_geometry_head_r01/train.log",
+    "per_label": "experiments/siglip/reports/20260907_relative_geometry_head_r01/per_label_comparison.json",
+    "models": "experiments/siglip/models/20260907_relative_geometry_head_r01",
+    "analysis": "ANALYSIS.md",
+    "independent_audit": "experiments/siglip/reports/20260907_relative_geometry_head_r01/independent_audit.json",
+    "runner_snapshot": "experiments/siglip/reports/20260907_relative_geometry_head_r01/runner_snapshot.py"
+  },
+  "observations": [
+    "Eight-epoch representation probe, not full end-to-end fine-tuning. Existing stat feature selection and hypotheses reused development labels; not independent validation. GPU queue is untouched."
+  ],
+  "planned_artifacts": {
+    "models": "experiments/siglip/models/20260907_relative_geometry_head_r01",
+    "results": "experiments/siglip/reports/20260907_relative_geometry_head_r01/results.json"
+  },
+  "decision": "No stable total-score improvement over same-width zero control: seed deltas\u2212.031082/+.127701, both conditional CIs cross0; no promotion to GPU or submission."
+}

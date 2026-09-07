@@ -1,0 +1,80 @@
+{
+  "id": "20260907_semantic_neighbors_audit_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Train-only semantic neighborhoods expose local quality ambiguity and potential error signal in the current fold0 baseline. Diagnostic; no ensemble fitted.",
+  "baseline_id": "20260907_current_full_stacking_fold0_r01",
+  "created_at": "2026-09-06T23:19:55.947277+00:00",
+  "updated_at": "2026-09-06T23:19:55.947277+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "GO_DIAGNOSTIC_ONLY",
+    "reason": "Train-only neighbor fractions associate with current baseline errors; no independently validated score improvement, no automatic relabeling or replacement authorized by this evidence."
+  },
+  "protocol": {
+    "dataset": "AIC_data train 8964",
+    "target": [
+      "quality",
+      "lowpoly",
+      "simple"
+    ],
+    "split": "fold0 queries 3003; folds1/2 references 5961, disjoint asserted",
+    "split_source": "experiments/baseline_and_other/models/models/folds.csv",
+    "fold": 0,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "Raw frozen train.npy mean over six views, then L2; exact cosine top15 stable cache-order tie break; k1/5/15 predeclared",
+    "calibration": "No new calibration; saved baseline_s42/s43 int8 predictions reused after ID/target assertion",
+    "metric": "AUROC/AP for quality fraction and baseline-neighbor disagreement error ranking; per-query mean label agreement, not majority-vote accuracy. No challenge score computed."
+  },
+  "ensemble": {
+    "components": [
+      "frozen_siglip2_so400m384",
+      "frozen_dinov2_b336"
+    ],
+    "prediction_sources": [
+      "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/predictions.npz"
+    ],
+    "alignment": "exact item_id and all 11 target labels asserted",
+    "weights": null,
+    "fitting_data": null
+  },
+  "provenance": {
+    "commit": null,
+    "reason_commit_null": "No commit recorded; hashes supplied",
+    "command": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/command.txt",
+    "config": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/config.json",
+    "versions": {
+      "python": "3.12.11",
+      "numpy": "2.5.2",
+      "pandas": "3.0.5",
+      "sklearn": "1.9.0"
+    },
+    "cpu_threads": 2,
+    "gpu": false,
+    "source_sha256": {
+      "audit.py": "8531e4c9e869567326e4e8d9f4d94892bc5f89ae251104025d91a88b15b79383",
+      "current_audit.py": "821e4c4ba3a1723ee81201f7d1e1dc8e2a06c1338ff9fc5f1d4886350ea1fc17",
+      "finalize.py": "e3c1f8a61ffd198856276d6ead49324337c883125c3ec1c9beacd4e0281ef8a2"
+    },
+    "cache_hashes": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/results.json"
+  },
+  "artifacts": {
+    "readme": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/README.md",
+    "results": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/current_results.json",
+    "supplemental_old_baseline": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/results.json",
+    "group_table": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/group_summary.csv",
+    "visual_review": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/visual_review.json",
+    "reproscript": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/audit.py",
+    "current_reproscript": "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/current_audit.py"
+  },
+  "observations": [
+    "No fold0 neighbors used. Mean-label agreement is posthoc and requires query truth; baseline-neighbor disagreement score does not.",
+    "Same fold0 repeatedly inspected: exploratory, no claimed heldout gain.",
+    "Six visually inspected PNGs support semantic/template matches with different labels, not automatic label-noise claims.",
+    "Central registry and ANALYSIS are maintained by parent agent."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "seed": 42,
+      "original": {
+        "quality_f1": 0.6843657817109144,
+        "artefacts_f1": 0.6465629471966794,
+        "score": 13.30928728907594
+      },
+      "adapted": {
+        "quality_f1": 0.5723684210526315,
+        "artefacts_f1": 0.5926805228821317,
+        "score": 11.650489439347634
+      },
+      "delta": -1.6587978497283054,
+      "original_quality_ap": 0.7226668997642891,
+      "adapted_quality_ap": 0.5823761355344103
+    },
+    {
+      "seed": 43,
+      "original": {
+        "quality_f1": 0.6382978723404256,
+        "artefacts_f1": 0.6475818725690852,
+        "score": 12.858797449095107
+      },
+      "adapted": {
+        "quality_f1": 0.5698005698005698,
+        "artefacts_f1": 0.5877600284928342,
+        "score": 11.57560598293404
+      },
+      "delta": -1.2831914661610675,
+      "original_quality_ap": 0.7058639925258218,
+      "adapted_quality_ap": 0.5743017901841381
+    }
+  ],
+  "mean_delta": -1.4709946579446864,
+  "training_steps": 1000,
+  "training_seconds": 176.17474275099812,
+  "training_peak_bytes": 610078720,
+  "extraction_seconds": {
+    "original": 657.3304338369926,
+    "masked": 554.6812219079875
+  },
+  "decision": "Reject masked normal reconstruction early-layer recipe. Do not run optional supervised third arm under this branch. No downstream gain, despite decreasing reconstruction objective.",
+  "provenance": "Exactly512 fixed-learning fold2 adaptation objects, no calibration/eval pretraining; paired NEW224 caches, same revision/norm/precision/order, fresh heads8epochs42/43; train-only scalers, cal-only thresholds."
+}

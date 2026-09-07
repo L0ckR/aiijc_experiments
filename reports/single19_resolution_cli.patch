@@ -1,0 +1,55 @@
+--- scripts/finetune_dinov2.py
++++ scripts/finetune_dinov2.py
+@@ -30,6 +30,18 @@
+          v2.Normalize(config.get('mean',IMAGENET_MEAN),config.get('std',IMAGENET_STD))])
+ 
+ 
++def resolution_config(config, image_size=None):
++    """Copy cache preprocessing; optionally change only square full-frame size."""
++    result=dict(config)
++    if image_size is not None:
++        if isinstance(image_size,bool) or not isinstance(image_size,int) or image_size<=0:
++            raise ValueError('Image size must be a positive integer')
++        if config['backbone']=='vit_so400m_patch16_siglip_384.v2_webli' and image_size%16:
++            raise ValueError('SigLIP image size must be divisible by patch size16')
++        result['size']=image_size
++    return result
++
++
+ def execution_epochs(scheduler_epochs,stop_after_epochs=None):
+     if scheduler_epochs<1:raise ValueError('Positive scheduler horizon required')
+     if stop_after_epochs is not None and not 1<=stop_after_epochs<=scheduler_epochs:
+@@ -46,6 +58,7 @@
+                  'vit_large_patch14_dinov2.lvd142m','vit_large_patch14_clip_224.openai'])
+     ap.add_argument('--output',default='models_dinov2_finetune');ap.add_argument('--epochs',type=int,default=3)
+     ap.add_argument('--unfreeze-blocks',type=int,default=4);ap.add_argument('--smoke-steps',type=int,default=0)
++    ap.add_argument('--image-size',type=int,help='Opt-in full-frame resolution; default is source cache size')
+     ap.add_argument('--gradient-checkpointing',action='store_true')
+     ap.add_argument('--unfreeze-pool',action='store_true',help='Opt-in supervised adaptation of the existing pretrained attention pool')
+     ap.add_argument('--stop-after-epochs',type=int,help='Bound executed epochs while retaining --epochs scheduler horizon')
+@@ -60,6 +73,13 @@
+     if args.gpu_memory_gib is not None and (not math.isfinite(args.gpu_memory_gib) or args.gpu_memory_gib<=0):raise ValueError('GPU allocator cap must be finite and positive')
+     from src.pretrained_policy import require_open_weights,PINNED_REVISIONS
+     require_open_weights(args.backbone)
++    if args.backbone=='vit_so400m_patch16_siglip_384.v2_webli':
++        import os
++        reference=Path.home()/'.cache/huggingface/hub/models--timm--vit_so400m_patch16_siglip_384.v2_webli/refs/main'
++        if reference.read_text().strip()!='5269a45a3c4b03a8efae511eac9bcacdf4bf55e9':
++            raise ValueError('SigLIP cached revision differs from the matched baseline')
++        if os.environ.get('HF_HUB_OFFLINE')!='1':
++            raise ValueError('Matched cached SigLIP gate requires HF_HUB_OFFLINE=1')
+     root=Path(args.data);out=Path(args.output)
+     if out.exists():raise FileExistsError('Use a fresh output directory')
+     saved=torch.load(args.head,map_location='cpu',weights_only=False);fold=saved['fold'];seed_everything(saved['seed'])
+@@ -72,8 +92,10 @@
+     revision=PINNED_REVISIONS.get(args.backbone)
+     if revision and cache_config.get('weight_revision')!=revision:
+         raise ValueError('Fine-tuning weights must match the cached encoder revision')
++    source_image_size=int(cache_config['size'])
++    cache_config=resolution_config(cache_config,args.image_size)
+     image_size=int(cache_config['size'])
+-    out.mkdir(parents=True);(out/'config.json').write_text(json.dumps(vars(args),indent=2))
++    out.mkdir(parents=True);(out/'config.json').write_text(json.dumps(dict(vars(args),source_image_size=source_image_size,effective_image_size=image_size),indent=2))
+     frame=pd.read_csv(root/'train.csv',dtype={'item_id':str})
+     folds=pd.read_csv('models/folds.csv',dtype={'item_id':str}).set_index('item_id').loc[frame.item_id,'fold'].to_numpy()
+     tr=np.flatnonzero(folds!=fold);va=np.flatnonzero(folds==fold)

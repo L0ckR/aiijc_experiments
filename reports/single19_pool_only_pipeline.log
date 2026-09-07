@@ -1,0 +1,212 @@
+{"stage": "waiting_last1_terminal", "time": 1788713022.6611447, "pipeline_pid": 449822, "wait_pid": 439482}
+{"stage": "waiting_free_gpu", "time": 1788715332.8010294, "pipeline_pid": 449822, "free_bytes": 3459252224, "required_bytes": 4294967296}
+{"stage": "gpu_smoke", "time": 1788717798.2988865, "pipeline_pid": 449822, "free_bytes": 6537871360}
+CHILD 470642 reports/single19_pool_only_cuda_smoke.log
+TRAINABLE 16358561
+epoch=1 step=2/2 loss=0.10851 seconds=58.7
+BACKBONE_UPDATE_MAX 9.998679161071777e-06
+POOL_SMOKE {"epoch": 1, "pool_parameter_updates": {"latent": 9.998679161071777e-06, "q.weight": 9.983195923268795e-06, "q.bias": 1.0132789611816406e-05, "kv.weight": 1.0013580322265625e-05, "kv.bias": 1.0132789611816406e-05, "proj.weight": 1.0028481483459473e-05, "proj.bias": 1.1444091796875e-05, "norm.weight": 1.0251998901367188e-05, "norm.bias": 1.0251998901367188e-05, "mlp.fc1.weight": 1.0028481483459473e-05, "mlp.fc1.bias": 1.0251998901367188e-05, "mlp.fc2.weight": 1.0028481483459473e-05, "mlp.fc2.bias": 1.0251998901367188e-05}, "frozen_parameters_checked": 329, "scheduler_horizon": 3, "executed_epoch_budget": 1, "peak_bytes": 2009795072, "reserved_bytes": 2176843776}
+SMOKE_OK peak_bytes 2009795072
+FINISHED reports/single19_pool_only_cuda_smoke
+{"stage": "waiting_free_gpu", "time": 1788717890.6927392, "pipeline_pid": 449822, "free_bytes": 3248488448, "required_bytes": 4294967296}
+{"stage": "training_pool_only", "time": 1788718281.5258734, "pipeline_pid": 449822, "free_bytes": 6609174528}
+CHILD 472909 reports/single19_siglip_pool_only_fold1.log
+TRAINABLE 16358561
+epoch=1 step=100/5999 loss=0.24490 seconds=32.8
+epoch=1 step=200/5999 loss=0.28951 seconds=61.8
+epoch=1 step=300/5999 loss=0.27237 seconds=91.8
+epoch=1 step=400/5999 loss=0.25693 seconds=123.1
+epoch=1 step=500/5999 loss=0.25941 seconds=154.9
+epoch=1 step=600/5999 loss=0.25503 seconds=184.7
+epoch=1 step=700/5999 loss=0.25903 seconds=218.8
+epoch=1 step=800/5999 loss=0.25900 seconds=251.9
+epoch=1 step=900/5999 loss=0.26069 seconds=284.9
+epoch=1 step=1000/5999 loss=0.26031 seconds=317.8
+epoch=1 step=1100/5999 loss=0.25877 seconds=342.7
+epoch=1 step=1200/5999 loss=0.25096 seconds=364.3
+epoch=1 step=1300/5999 loss=0.25134 seconds=385.9
+epoch=1 step=1400/5999 loss=0.25938 seconds=407.6
+epoch=1 step=1500/5999 loss=0.26115 seconds=429.2
+epoch=1 step=1600/5999 loss=0.26318 seconds=450.8
+epoch=1 step=1700/5999 loss=0.26186 seconds=472.3
+epoch=1 step=1800/5999 loss=0.26425 seconds=493.8
+epoch=1 step=1900/5999 loss=0.26216 seconds=515.3
+epoch=1 step=2000/5999 loss=0.26208 seconds=536.9
+epoch=1 step=2100/5999 loss=0.26538 seconds=558.6
+epoch=1 step=2200/5999 loss=0.26159 seconds=580.4
+epoch=1 step=2300/5999 loss=0.26209 seconds=602.2
+epoch=1 step=2400/5999 loss=0.26121 seconds=624.0
+epoch=1 step=2500/5999 loss=0.26118 seconds=645.8
+epoch=1 step=2600/5999 loss=0.25933 seconds=667.6
+epoch=1 step=2700/5999 loss=0.25895 seconds=689.3
+epoch=1 step=2800/5999 loss=0.25982 seconds=711.1
+epoch=1 step=2900/5999 loss=0.25804 seconds=732.9
+epoch=1 step=3000/5999 loss=0.25904 seconds=754.5
+epoch=1 step=3100/5999 loss=0.25720 seconds=776.2
+epoch=1 step=3200/5999 loss=0.25715 seconds=797.8
+epoch=1 step=3300/5999 loss=0.25856 seconds=819.5
+epoch=1 step=3400/5999 loss=0.25597 seconds=841.4
+epoch=1 step=3500/5999 loss=0.25517 seconds=863.0
+epoch=1 step=3600/5999 loss=0.25478 seconds=884.7
+epoch=1 step=3700/5999 loss=0.25513 seconds=906.4
+epoch=1 step=3800/5999 loss=0.25608 seconds=928.1
+epoch=1 step=3900/5999 loss=0.25748 seconds=949.5
+epoch=1 step=4000/5999 loss=0.25921 seconds=971.1
+epoch=1 step=4100/5999 loss=0.25963 seconds=992.7
+epoch=1 step=4200/5999 loss=0.25941 seconds=1014.4
+epoch=1 step=4300/5999 loss=0.25949 seconds=1036.1
+epoch=1 step=4400/5999 loss=0.25972 seconds=1057.8
+epoch=1 step=4500/5999 loss=0.25978 seconds=1079.4
+epoch=1 step=4600/5999 loss=0.25969 seconds=1101.3
+epoch=1 step=4700/5999 loss=0.25908 seconds=1123.3
+epoch=1 step=4800/5999 loss=0.25943 seconds=1145.0
+epoch=1 step=4900/5999 loss=0.25858 seconds=1166.8
+epoch=1 step=5000/5999 loss=0.25803 seconds=1188.4
+epoch=1 step=5100/5999 loss=0.25752 seconds=1208.6
+epoch=1 step=5200/5999 loss=0.25711 seconds=1228.6
+epoch=1 step=5300/5999 loss=0.25794 seconds=1248.0
+epoch=1 step=5400/5999 loss=0.25789 seconds=1268.3
+epoch=1 step=5500/5999 loss=0.25734 seconds=1287.8
+epoch=1 step=5600/5999 loss=0.25793 seconds=1306.6
+epoch=1 step=5700/5999 loss=0.25777 seconds=1325.3
+epoch=1 step=5800/5999 loss=0.25759 seconds=1344.1
+epoch=1 step=5900/5999 loss=0.25659 seconds=1362.8
+epoch=1 step=5999/5999 loss=0.25763 seconds=1381.4
+VALID {'epoch': 1, 'metrics': {'quality_f1': 0.737406216505895, 'artefacts_f1': 0.7005438484981573, 'score': 14.379500650040523}}
+FINISHED models_research/single19_siglip_pool_only_fold1
+{"stage": "paired_audit", "time": 1788720210.2356865, "pipeline_pid": 449822}
+CHILD 483558 reports/single19_pool_only_fold1/versus_pool_last4.log
+{
+  "rows": 2965,
+  "fold": 1,
+  "paths": {
+    "baseline": "reports/single19_pool_fold1_independent/oof_image_fold_1.csv",
+    "candidate": "reports/single19_pool_only_fold1/oof_image_fold_1.csv"
+  },
+  "results": {
+    "baseline": {
+      "cross_calibrated": {
+        "quality_f1": 0.7437837837837837,
+        "artefacts_f1": 0.6939817535463193,
+        "score": 14.37765537330103
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7534685165421559,
+        "artefacts_f1": 0.7049180619336616,
+        "score": 14.583865784758174
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7625570776255708,
+        "OUTPUT:artifacts": 0.3153846153846154,
+        "OUTPUT:intersection": 0.1037037037037037,
+        "OUTPUT:lowpoly": 0.647887323943662,
+        "OUTPUT:noisy": 0.8554979850316637,
+        "OUTPUT:open": 0.34558823529411764,
+        "OUTPUT:partial": 0.6228373702422145,
+        "OUTPUT:scale": 0.2616822429906542,
+        "OUTPUT:set": 0.646875,
+        "OUTPUT:simple": 0.7424023154848046,
+        "OUTPUT:quality": 0.7437837837837837
+      }
+    },
+    "candidate": {
+      "cross_calibrated": {
+        "quality_f1": 0.7194860813704497,
+        "artefacts_f1": 0.6875064689289306,
+        "score": 14.069925502993803
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.737406216505895,
+        "artefacts_f1": 0.7005438484981573,
+        "score": 14.379500650040523
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7662178702570379,
+        "OUTPUT:artifacts": 0.3153846153846154,
+        "OUTPUT:intersection": 0.13043478260869565,
+        "OUTPUT:lowpoly": 0.6282853566958698,
+        "OUTPUT:noisy": 0.8480647024841133,
+        "OUTPUT:open": 0.33948339483394835,
+        "OUTPUT:partial": 0.6164383561643836,
+        "OUTPUT:scale": 0.26804123711340205,
+        "OUTPUT:set": 0.6340694006309149,
+        "OUTPUT:simple": 0.7373665480427046,
+        "OUTPUT:quality": 0.7194860813704497
+      }
+    }
+  },
+  "delta": -0.3077298703072273,
+  "paired_bootstrap_95": [
+    -0.5111002670879238,
+    -0.08746553524249512
+  ],
+  "note": "Individual models, no blending. Same original validation IDs. Within-fold calibration for fold>=0; original-fold calibration for full OOF. Checkpoint/feature selection already used validation labels: not nested or independent validation."
+}
+CHILD 483580 reports/single19_pool_only_fold1/versus_metric_last4.log
+{
+  "rows": 2965,
+  "fold": 1,
+  "paths": {
+    "baseline": "reports/single19_metric_fold1_epoch1/oof_image_fold_1.csv",
+    "candidate": "reports/single19_pool_only_fold1/oof_image_fold_1.csv"
+  },
+  "results": {
+    "baseline": {
+      "cross_calibrated": {
+        "quality_f1": 0.7326086956521739,
+        "artefacts_f1": 0.6906781775015242,
+        "score": 14.23286873153698
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7488888888888889,
+        "artefacts_f1": 0.704786292106107,
+        "score": 14.536751809949958
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7505773672055427,
+        "OUTPUT:artifacts": 0.32,
+        "OUTPUT:intersection": 0.1037037037037037,
+        "OUTPUT:lowpoly": 0.6314363143631436,
+        "OUTPUT:noisy": 0.855031267765776,
+        "OUTPUT:open": 0.34649122807017546,
+        "OUTPUT:partial": 0.6041666666666666,
+        "OUTPUT:scale": 0.27450980392156865,
+        "OUTPUT:set": 0.6507936507936508,
+        "OUTPUT:simple": 0.7436823104693141,
+        "OUTPUT:quality": 0.7326086956521739
+      }
+    },
+    "candidate": {
+      "cross_calibrated": {
+        "quality_f1": 0.7194860813704497,
+        "artefacts_f1": 0.6875064689289306,
+        "score": 14.069925502993803
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.737406216505895,
+        "artefacts_f1": 0.7005438484981573,
+        "score": 14.379500650040523
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7662178702570379,
+        "OUTPUT:artifacts": 0.3153846153846154,
+        "OUTPUT:intersection": 0.13043478260869565,
+        "OUTPUT:lowpoly": 0.6282853566958698,
+        "OUTPUT:noisy": 0.8480647024841133,
+        "OUTPUT:open": 0.33948339483394835,
+        "OUTPUT:partial": 0.6164383561643836,
+        "OUTPUT:scale": 0.26804123711340205,
+        "OUTPUT:set": 0.6340694006309149,
+        "OUTPUT:simple": 0.7373665480427046,
+        "OUTPUT:quality": 0.7194860813704497
+      }
+    }
+  },
+  "delta": -0.16294322854317755,
+  "paired_bootstrap_95": [
+    -0.34805949321546836,
+    0.023151425833663652
+  ],
+  "note": "Individual models, no blending. Same original validation IDs. Within-fold calibration for fold>=0; original-fold calibration for full OOF. Checkpoint/feature selection already used validation labels: not nested or independent validation."
+}
+{"stage": "complete", "time": 1788720222.3693724, "pipeline_pid": 449822, "exitcode": 0, "audit": "reports/single19_pool_only_fold1"}

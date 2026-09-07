@@ -1,0 +1,75 @@
+{
+  "status": "pass",
+  "review_scope": "Independent saved-artifact replay; no retraining",
+  "artifacts_manifest_sha256": "16be23bcda3c5df44c22f778b887fd66a95ca61d67b0165d797b513da47940b2",
+  "protocol_sha256": "453e132cdf6bd977b1e8d6cad9bbe1961d894a01c2c69e4996f6be1013f9ca30",
+  "checks": {
+    "artifact_manifest_all_match": true,
+    "artifact_files_read_only": true,
+    "protocol_sources_match": true,
+    "primitive_source_matches": true,
+    "package_manifest_matches": true,
+    "package_members_match": true,
+    "full_ids_exact_manifest_order": true,
+    "ids_unique": true,
+    "split_lengths_exact": true,
+    "fold_contract": true,
+    "target_ids_exact": true,
+    "train_only_scaler_exact": true,
+    "prediction_ids_labels_exact": true,
+    "calibration_only_selection_exact": true,
+    "screen_scores_and_ap_exact": true,
+    "paired_bootstrap_ci_exact": true,
+    "decision_exact": true
+  },
+  "recomputed": {
+    "arms": {
+      "zero_42": {
+        "alpha": 0.9,
+        "rule": "max",
+        "score": 13.325875148188402,
+        "quality_ap": 0.7402393827642434,
+        "threshold_sha256": "29e883e8c4e3fccacb426df28a92a22530d2663b561945a6847e1d2b028c30eb"
+      },
+      "zero_43": {
+        "alpha": 0.30000000000000004,
+        "rule": "product",
+        "score": 13.6197483379381,
+        "quality_ap": 0.7529707270611621,
+        "threshold_sha256": "ee7c8ff2a6e18c42d767972496dc8efc509281c0bc1b372afeb60f2b0e2fae15"
+      },
+      "aux_42": {
+        "alpha": 0.8,
+        "rule": "product",
+        "score": 13.263160149492812,
+        "quality_ap": 0.7393544625690327,
+        "threshold_sha256": "005cd4333dcfa85723b2b6871d24983761054034ddbb60ea5ad4b1a25bd33cfd"
+      },
+      "aux_43": {
+        "alpha": 0.65,
+        "rule": "max",
+        "score": 13.38497959495843,
+        "quality_ap": 0.7565455629669237,
+        "threshold_sha256": "cd4effcb4bb2362737549170ec9a1580c12af5794d0850782e3c7cc4449db435"
+      }
+    },
+    "seed_score_deltas": [
+      -0.06271499869558994,
+      -0.23476874297966965
+    ],
+    "quality_ap_deltas": [
+      -0.0008849201952106922,
+      0.0035748359057615753
+    ],
+    "mean_score_delta": -0.1487418708376298,
+    "paired_bootstrap_seed": 20260906,
+    "paired_bootstrap_samples": 1000,
+    "paired_ci95": [
+      -0.31883141222734906,
+      -0.014269711265852261
+    ],
+    "advance": false
+  },
+  "negative_gate_confirmed": true,
+  "no_gpu_or_remote_calls": true
+}

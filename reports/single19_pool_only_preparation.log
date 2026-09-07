@@ -1,0 +1,24 @@
+{
+  "cpu_only": true,
+  "synthetic_token_mathsmoke_not_benchmark": true,
+  "tokens_shape": [
+    6,
+    64,
+    1152
+  ],
+  "steps": 2,
+  "seconds": 0.919370532996254,
+  "loss": 0.26036337018013,
+  "all_frozen_backbone_names_verified_on_meta": true,
+  "pool_parameters": 15238352,
+  "head_parameters": 1120209,
+  "all_backbone_parameters": 428256704,
+  "last4_plus_norm_parameters_removed": 60960320,
+  "pool_only_trainable_total": 16358561,
+  "pool_last4_trainable_total": 77318881,
+  "minimum_fp32_parameter_gradient_adam_bytes": 1913810384,
+  "saved_training_state_reduction_bytes": 731523840,
+  "peak_cpu_rss_mib": 1150.28125,
+  "revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+  "note": "Full transformer was instantiated on meta, not executed. Real pretrained attention-pool tensors and real source head were executed on synthetic CPU tokens. GPU peak not measured."
+}

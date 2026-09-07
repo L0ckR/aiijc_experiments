@@ -1,0 +1,41 @@
+READY
+
+[colab] Uploaded 'outputs/full_refit/siglip/config.json' to '/content/full_refit/config.json'
+
+UPLOADED siglip 1 62
+[colab] Uploaded 'outputs/full_refit/siglip/png_ranges.json' to '/content/full_refit/png_ranges.json'
+
+UPLOADED siglip 2 62
+[colab] Uploaded 'outputs/full_refit/siglip/chunks.json' to '/content/full_refit/chunks.json'
+
+UPLOADED siglip 3 62
+[colab] Uploaded 'outputs/full_refit/siglip/code.tar.gz' to '/content/full_refit/code.tar.gz'
+
+UPLOADED siglip 4 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.000' to '/content/full_refit/training.part.000'
+
+UPLOADED siglip 5 62
+[colab] Uploaded 'outputs/full_refit/siglip/training.part.001' to '/content/full_refit/training.part.001'
+
+UPLOADED siglip 6 62
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 30, in <module>
+    run(['colab','upload','-s',args.session,str(root/name),str(remote/name)])
+                    ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 25, in main
+    check=Path(directory)/'prepare.py'
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 15, in run
+    files=['train_full_refit.py','download_refit_pngs.py','run_colab_full_refit_job.py']
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['colab', 'upload', '-s', 'mesh-full-siglip', 'outputs/full_refit/siglip/training.part.002', '/content/full_refit/training.part.002']' timed out after 120 seconds

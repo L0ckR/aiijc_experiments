@@ -1,0 +1,22 @@
+train 2 / 3074
+train 202 / 3074
+train 402 / 3074
+train 602 / 3074
+train 802 / 3074
+train 1002 / 3074
+train 1202 / 3074
+train 1402 / 3074
+train 1602 / 3074
+train 1802 / 3074
+train 2002 / 3074
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/extract_dinov2_views.py", line 85, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/extract_dinov2_views.py", line 77, in main
+    features[position:position+b]=desc.reshape(b,6,-1).float().cpu().numpy()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,54 @@
+{
+  "id": "20260907_stat10_defects_only_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Keep baseline quality decisions while using stat10 calibrated defect block",
+  "baseline_id": "full_refit_blend_latest",
+  "created_at": "2026-09-06T22:00:57.726930+00:00",
+  "updated_at": "2026-09-06T22:07:21.575970+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "AIC_data",
+    "fold": 0,
+    "seed": 2026,
+    "preprocessing": "No new inference: concatenate independently calibrated output blocks",
+    "calibration": "Reuse baseline and stat10 crossfit outputs for local evaluation; test uses respective frozen all-fold0 recipes",
+    "metric": "10 * F1 quality + 10 * support weighted F1 defects",
+    "target": "11 labels"
+  },
+  "components": [
+    "full_refit_siglip",
+    "full_refit_dino",
+    "full_refit_stat_catboost"
+  ],
+  "blend": {
+    "defect_weights": [
+      0.45,
+      0.45,
+      0.1
+    ],
+    "quality": "unchanged output/spreadsheet/full_refit/submission_blend.csv"
+  },
+  "provenance": {
+    "command": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/command.txt",
+    "configuration": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/config.json",
+    "device": "CPU",
+    "commit": null,
+    "script": "scripts/export_defect_only_stat.py",
+    "script_sha256": "2d99ce87e80fca7858c733b5331229b6b07145ee53e9e671d74c08607674d886"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+    "submission": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv",
+    "leaderboard": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/leaderboard_result.json"
+  },
+  "observations": [
+    "Selected after positive stat10 defect contribution was observed; development post-hoc ablation, not independent confirmation."
+  ],
+  "decision": "Best recorded user LB; select as current reference, gain is small and not evidence of statistical significance.",
+  "leaderboard_score": 14.583071180279628
+}

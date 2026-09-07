@@ -1,0 +1,52 @@
+{
+  "status": "prepared_inert_runtime_native_validation_required",
+  "package": "reports/single19_pointnext_colab_package",
+  "archive": "reports/single19_pointnext_colab_package.tar.gz",
+  "archive_bytes": 17369666,
+  "archive_sha256": "8931a22ec54902b0bfb7484cdb6a1535585e5481afa38845059a525c6fa173d1",
+  "manifest_sha256": "630b0075127968588c1fdbb7e73e4b0cb6239be7ed1d24b2cdb19c18622eb6dc",
+  "python": "CPython3.12 x86_64 Linux",
+  "torch": "2.5.1+cu124",
+  "pyg": "2.6.1",
+  "torch_cluster": "1.6.3+pt25cu124",
+  "torch_scatter": "2.1.2+pt25cu124",
+  "native_wheel_hash_requirements": [
+    "torch @ https://download-r2.pytorch.org/whl/cu124/torch-2.5.1%2Bcu124-cp312-cp312-linux_x86_64.whl#sha256=bf6484bfe5bc4f92a4a1a1bf553041505e19a911f717065330eb061afe0e14d7     --hash=sha256:bf6484bfe5bc4f92a4a1a1bf553041505e19a911f717065330eb061afe0e14d7",
+    "torch-cluster @ https://data.pyg.org/whl/torch-2.5.0%2Bcu124/torch_cluster-1.6.3%2Bpt25cu124-cp312-cp312-linux_x86_64.whl     --hash=sha256:70b4addff5129db8eb0600f085b98c046fd7d597470b805ff2e349b3b4954f0a",
+    "torch-scatter @ https://data.pyg.org/whl/torch-2.5.0%2Bcu124/torch_scatter-2.1.2%2Bpt25cu124-cp312-cp312-linux_x86_64.whl     --hash=sha256:47887eb05578ffefee4eac15fb1d16f53e2601f4300f9c459bca4a74b7c6d4d3"
+  ],
+  "requirements_lock_sha256": "8598127bf102c8170a2555b0d55519d5ee7aa365af504987194c9161b8fd140f",
+  "files": 9,
+  "points_cache_external": "/home/lockr/projects/ai_challenge_main_stage/data/single19_openshape_points/63c14e5e7534ac1c84d47514d3d985c7fdf67c11884c2441967e2774e317167c",
+  "points_file_bytes": 737760128,
+  "points_cache_staged_to_colab": false,
+  "tests_passed": 3,
+  "native_equivalence_run_in_isolated_venv": false,
+  "gpu_smoke_executed": false,
+  "colab_started": false,
+  "current_environment_changed": false,
+  "training_started": false,
+  "runtime_order": [
+    "fresh isolated venv",
+    "hashlocked binary install",
+    "pinned source/version check",
+    "strict96key weights",
+    "native/reference synthetic+2real CPU equivalence",
+    "T4 cap/free memory gates",
+    "native/reference GPU equivalence",
+    "deterministic1024FPS",
+    "two optimizer-step nativeGPU smoke",
+    "ownhead8epoch warmup",
+    "frozen/adapt3epochs2seeds",
+    "cal-only score/AP/pairedCI + hash manifest"
+  ],
+  "limitations": [
+    "Wheel availability and resolution verified, not installation/execution on future Colab",
+    "Strict native/reference tests may reject neighbor truncation/tie semantics; no bypass or automatic fallback",
+    "External737.76MB sampled-point cache must be staged separately; image cache/other model weights not required",
+    "No usable prediction model until all runtime stages complete"
+  ],
+  "pack_script_sha256": "72f2ba516ad6e16cacdc65d0dc84d781b464d80201de6c45ad1c03a607443317",
+  "native_equivalence_contract": "CPU exact FPS/uncapped membership/scatter; CPU truncated valid subset/count(KDTree unordered); CUDA exact input-order-reference grouping and pretrained embedding tolerance",
+  "native_cpu_source": "https://github.com/rusty1s/pytorch_cluster/blob/1.6.3/csrc/cpu/radius_cpu.cpp"
+}

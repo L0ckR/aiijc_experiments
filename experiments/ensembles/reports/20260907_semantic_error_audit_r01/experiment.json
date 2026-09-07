@@ -1,0 +1,78 @@
+{
+  "id": "20260907_semantic_error_audit_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Direct inspection of stratified saved single-model errors identifies semantic exceptions and targeted residual signals for the upcoming blend",
+  "baseline_id": "single19_siglip_metric_fold0",
+  "created_at": "2026-09-06T23:00:37.139058+00:00",
+  "updated_at": "2026-09-06T23:00:37.139058+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "DIAGNOSTIC_ONLY",
+    "reason": "10 viewed cases; no trained model or blend promotion; prioritize existing visual complementarity and train-only semantic consistency review"
+  },
+  "protocol": {
+    "data": "AIC_data train, unchanged",
+    "target": [
+      "quality",
+      "noisy",
+      "simple",
+      "set",
+      "open"
+    ],
+    "split": "existing saved fold0 crosscal predictions; 3003 rows",
+    "fold": 0,
+    "seed": null,
+    "preprocessing": "one median raw-probability FP/FN per target; raw PNG 2x3 occupancy; NPZ headers and capped vertices",
+    "calibration": "existing three-part crosscal; no new calibration",
+    "metric": "No new F1; selected mistakes and geometric/image measurements only",
+    "weights": "fold0 coefficients cited from existing oracle audit"
+  },
+  "provenance": {
+    "commit": null,
+    "command": ".venv/bin/python experiments/ensembles/reports/20260907_semantic_error_audit_r01/audit.py",
+    "config": "inline constants in audit.py",
+    "relevant_code_sha256": "e11a12283f152fde1ab645ee3ddb03606f7ff779bfc1b7263ef92d3fcc99c739",
+    "compute": "CPU only; 10 native images viewed with view_image",
+    "dependencies": {
+      "numpy": "2.5.2",
+      "pandas": "3.0.5",
+      "pillow": "12.3.0"
+    }
+  },
+  "artifacts": {
+    "results": "experiments/ensembles/reports/20260907_semantic_error_audit_r01/results.json",
+    "report": "experiments/ensembles/reports/20260907_semantic_error_audit_r01/README.md",
+    "selection": "experiments/ensembles/reports/20260907_semantic_error_audit_r01/selection.json",
+    "reproduce": "experiments/ensembles/reports/20260907_semantic_error_audit_r01/audit.py",
+    "weights": null,
+    "predictions": "reports/single19_error_oracle_audit/fold0_cross_calibrated.npz"
+  },
+  "ensemble": {
+    "component_ids": [
+      "siglip_metric",
+      "siglip_pool",
+      "convnext_large",
+      "dinov2_allblocks",
+      "clip_shaded12",
+      "siglip_frozen",
+      "dgcnn",
+      "topology_tabular"
+    ],
+    "method": "comparison of existing aligned binary decisions only; no blending",
+    "weights": null,
+    "selection_data": "development fold0 labels",
+    "independent_evaluation": null
+  },
+  "observations": {
+    "viewed_images": 10,
+    "numerical_rows": 10,
+    "representative_random_sample": false,
+    "new_training": false,
+    "new_gpu": false,
+    "new_label_changes": false,
+    "limitation": "Old single baseline, not root upcoming full OOF blend; semantic groups observational, no label noise prevalence inference",
+    "next_step": "Compare same IDs with new blend and review train-only category-matched controls before feature/expert trials"
+  }
+}

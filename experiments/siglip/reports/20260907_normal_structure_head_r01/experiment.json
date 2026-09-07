@@ -1,0 +1,73 @@
+{
+  "id": "20260907_normal_structure_head_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "All66 fixed normal residual measurements improve frozen SigLIP+existing geometry head versus identical zero66 channels. No SMD-based feature selection.",
+  "baseline_id": "20260907_relative_geometry_head_r01",
+  "created_at": "2026-09-06T23:53:08.090238+00:00",
+  "updated_at": "2026-09-07T00:19:04.005665+00:00",
+  "state": "rejected",
+  "execution_status": "completed",
+  "decision": {
+    "status": "NO_GO_PROMOTION",
+    "reason": "Matched-control deltas +.0214318/-.1074472 disagree across seeds; both bootstrap intervals include zero."
+  },
+  "protocol": {
+    "dataset": "AIC train8964",
+    "target": "all11 TARGET_COLUMNS unchanged",
+    "fold": 0,
+    "fit": "5961 originalfold1/2",
+    "held": "3003 originalfold0",
+    "seed": [
+      42,
+      43
+    ],
+    "epochs": 8,
+    "checkpoint": "finalfixed8; no selection",
+    "preprocessing": "FrozenViewHead raw6views;408 selectedgeometry+66 normal channels; fit-only cleaning/imputation/standardization clipped[-10,10]; zero66 matchedwidth control after scaling",
+    "calibration": "Existing current_full_stacking_fold0 splits, same cal/held for both variants. Three held partitions once per seed; optimize cal-only alpha/rule/thresholds.",
+    "metric": "10*qualityF1+10*support-weightedF1ten defects. Primary pooled3003 delta vs same-seedzero66.",
+    "comparison": "All66 fixed features; no feature/label posthoc selection. Baseline NPZ only IDs/y equality; predictions not inputs.",
+    "interpretation": "Development improvement requires another original-fold replication; no LB or >19 claim."
+  },
+  "provenance": {
+    "commit": null,
+    "script": "scripts/normal_structure_head_probe.py",
+    "script_sha256": "f8f4568dc4d6d6f56507181ba6c1eb8ad8798a89fcf50d9ab335458e2ff15cee",
+    "config": "experiments/siglip/reports/20260907_normal_structure_head_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_normal_structure_head_r01/command.txt",
+    "schema_source": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/results.json#schema.new_features",
+    "schema_sha256": "701c7e3e7af4aa17b8698f3f4324e8a9d9e641d0e7e8588768fc5305bb172c54",
+    "device": "CPU2; CUDA hidden"
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_normal_structure_head_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_normal_structure_head_r01/command.txt",
+    "readme": "experiments/siglip/reports/20260907_normal_structure_head_r01/README.md",
+    "existing_controls": "experiments/siglip/reports/20260907_normal_structure_head_r01/existing_occupancy_controls.json",
+    "validation": "experiments/siglip/reports/20260907_normal_structure_head_r01/validation.json",
+    "chain_status": "experiments/siglip/reports/20260907_normal_structure_head_r01/chain_status.json",
+    "chain_config": "experiments/siglip/reports/20260907_normal_structure_head_r01/chain_config.json",
+    "chain_command": "experiments/siglip/reports/20260907_normal_structure_head_r01/chain_command.txt",
+    "chain_launcher": "experiments/siglip/reports/20260907_normal_structure_head_r01/chain_launcher.json",
+    "results": "experiments/siglip/reports/20260907_normal_structure_head_r01/results.json",
+    "predictions": "experiments/siglip/reports/20260907_normal_structure_head_r01/predictions.npz",
+    "probabilities": "experiments/siglip/reports/20260907_normal_structure_head_r01/probabilities.npz",
+    "history": "experiments/siglip/reports/20260907_normal_structure_head_r01/history.json",
+    "train": "experiments/siglip/reports/20260907_normal_structure_head_r01/train.log",
+    "independent_audit": "experiments/siglip/reports/20260907_normal_structure_head_r01/independent_audit.json",
+    "per_label_comparison": "experiments/siglip/reports/20260907_normal_structure_head_r01/per_label_comparison.json",
+    "runner_snapshot": "experiments/siglip/reports/20260907_normal_structure_head_r01/runner_snapshot.py",
+    "audit": "experiments/siglip/reports/20260907_normal_structure_head_r01/audit.py",
+    "manifest": "experiments/siglip/reports/20260907_normal_structure_head_r01/manifest.json",
+    "models": "experiments/siglip/models/20260907_normal_structure_head_r01",
+    "preregistration": "experiments/siglip/reports/20260907_normal_structure_head_r01/PREREGISTRATION.md"
+  },
+  "planned_artifacts": {},
+  "observations": [
+    "Four runs independently validated: exact metrics/calibration replay and checkpoint fit-only scalers/IDs.",
+    "Seed42 control13.806672743 relative13.828104530 delta+.021431787; seed43 control13.958459060 relative13.851011894 delta-.107447166.",
+    "Noisy/simple/lowpoly score contributions worsen both seeds; quality direction differs.",
+    "Cache audit PASS and exact config/cache SHA verified. No audit training."
+  ]
+}

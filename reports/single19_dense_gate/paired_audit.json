@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "seed": 42,
+      "zero_score": 13.20854798482191,
+      "dense_score": 13.406006427997031,
+      "delta": 0.19745844317512073,
+      "quality_ap_delta": 0.00850587367148703,
+      "paired_bootstrap95": [
+        -0.06422935921504655,
+        0.46371402754677393
+      ]
+    },
+    {
+      "seed": 43,
+      "zero_score": 13.391656933578256,
+      "dense_score": 13.698037104875265,
+      "delta": 0.30638017129700934,
+      "quality_ap_delta": 0.005399965383690031,
+      "paired_bootstrap95": [
+        0.08857635561132358,
+        0.5663173711387008
+      ]
+    }
+  ],
+  "mean_delta": 0.25191930723606504,
+  "extraction_seconds": 1414.5189571259834,
+  "training_seconds": 381.8952684789838,
+  "note": "Conditional bootstrap at fixed calibration thresholds; reused historical screen, not independent validation. Both arms batch32; historical pooled-only baseline batch64 is not matched."
+}

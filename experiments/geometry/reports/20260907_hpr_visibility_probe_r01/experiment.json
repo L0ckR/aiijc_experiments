@@ -1,0 +1,41 @@
+{
+  "id": "20260907_hpr_visibility_probe_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "HPR multiview visibility can expose asymmetry and hidden surface relevant to partial/open",
+  "baseline_id": "existingrenderoccupancy_statistics",
+  "created_at": "2026-09-07T00:50:02.795656+00:00",
+  "updated_at": "2026-09-07T00:50:56.012991+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "sample": "first48SHA256ranked IDs originalfold1/2",
+    "sampling": "512areaweighted trianglesurface points seed42",
+    "cameras": "6axis distance3 aftermaxextentnormalization",
+    "radii": [
+      10,
+      100
+    ],
+    "feature_count": 12,
+    "labels": "afterextraction descriptiveonly",
+    "CPUthreads": 2,
+    "metric": "no F1; descriptive fixedsample"
+  },
+  "provenance": {
+    "source_url": "https://www.weizmann.ac.il/math/ronen/sites/math.ronen/files/uploads/katz_tal_basri_-_direct_visibility_of_point_sets.pdf",
+    "script": "scripts/hpr_visibility_probe.py",
+    "script_sha256": "10bea52efcd7ccd745570553443e565a7070c3cb0be53c73c7b12b0fa27ce194"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260907_hpr_visibility_probe_r01/config.json",
+    "command": "experiments/geometry/reports/20260907_hpr_visibility_probe_r01/command.txt",
+    "results": "experiments/geometry/reports/20260907_hpr_visibility_probe_r01/results.json",
+    "features": "experiments/geometry/reports/20260907_hpr_visibility_probe_r01/features.csv",
+    "log": "experiments/geometry/reports/20260907_hpr_visibility_probe_r01/train.log"
+  },
+  "limitations": [
+    "Approxpointvisibility not exact meshvisibility",
+    "normalized syntheticcameras cannot diagnose originalframing scale"
+  ],
+  "decision": "FEASIBLE_ONLY;48fixedrows contain1partial/0scale/4open, cannot infer defect discrimination"
+}

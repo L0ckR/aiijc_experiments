@@ -1,0 +1,22 @@
+{
+  "cpu_threads": 2,
+  "query_fold": 0,
+  "reference_folds": [
+    1,
+    2
+  ],
+  "k": [
+    1,
+    5,
+    15
+  ],
+  "query_batch": 256,
+  "view_pooling": "raw_mean_then_l2",
+  "baseline_source": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/predictions.npz",
+  "seeds": [
+    42,
+    43
+  ],
+  "training": false,
+  "gpu": false
+}

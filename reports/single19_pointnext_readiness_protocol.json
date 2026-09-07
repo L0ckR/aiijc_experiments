@@ -1,0 +1,37 @@
+{
+  "status": "blocked_not_ready_not_armed",
+  "weight_local_path": "data/pretrained/pointnext_sm_c64/model.safetensors",
+  "weight_sha256": "9379baa767b7120e55fe8a7b35228f15a57c1c8a5b392dd951bfbec41a328c7b",
+  "strict_keys": 96,
+  "source_sha256": {
+    "scripts/single19_pointnext_weight_stage.py": "8a43cd1781315634b8da634c41592687e960261d3cd373ea7ee8308eb5191676",
+    "scripts/single19_pointnext_pretrained_cpu.py": "0287c6a3da6443ec728e24ad617dfc013fdb4219cb84de1ee1337fa74eb7f59c",
+    "scripts/single19_pointnext_cpu_probe.py": "d8d6237b40f08d5b19c50e1877d0f20f684cb00ad0a403d07cdb01d6005942c0",
+    "tests/test_single19_pointnext_cpu_probe.py": "f3778b2d5e4e5d0fd467014ce6613d31380c9d5b3a5e25a51e62d98184eb3ef7",
+    "reports/single19_pointnext_candidate.json": "f01ce5c16264065f7655713aa298f4f7ab3ab20b63711f4dba65f396c9aa3776",
+    "reports/single19_pointnext_dependency_probe.json": "e256af26caf01e17ca5034a89796ab2a1bf0ffcbdcec5219603f92ad933b32cb",
+    "reports/single19_pointnext_wheel_inventory.json": "6f114e022ce030e094e760cfb3c574bb9d66138c3de4574bae9d1b163e946d6b",
+    "reports/single19_pointnext_native_build_blocker.json": "82697dd4ec53fdfd5d11b76f3431754133be871f61ffd4b8b4ed98c4f69ed604",
+    "reports/single19_pointnext_pretrained_cpu.json": "c9c40dfe6146808def7a5f02f7202ede6137fca7d2ef9539639e9c1f8915c34a"
+  },
+  "reproduce_pinned_download": ".venv/bin/python scripts/single19_pointnext_weight_stage.py",
+  "reproduce_cpu_reference_forward": ".venv/bin/python scripts/single19_pointnext_pretrained_cpu.py",
+  "native_grouping_equivalence": "NOT VERIFIED; absent native dependencies",
+  "future_native_prerequisite": "Compatible CUDA13.x toolkit plus torch2.14 compatible source builds of torch_cluster/torch_scatter, or official compatible wheels. Separate environment review required; no torch/CUDA downgrade permitted in active venv. Do not bypass cpp_extension major guard.",
+  "future_tests_required": [
+    "native CPU vs reference FPS index equality on fixed-start separated/batched/tied point sets",
+    "radius membership/truncation equivalence for >32neighbors/boundaries/empty batches; reject semantic mismatch",
+    "strict real pretrained forward/gradient with native grouping",
+    "future isolated GPU numerical/peak smoke under reviewed shared lease, after active job releases it"
+  ],
+  "future_smoke_cap_gib": 3.5,
+  "future_required_free_gib": 4.5,
+  "future_batch": 4,
+  "future_accumulation": 4,
+  "full_gate_authorized": false,
+  "launch_command": null,
+  "environment_packages_changed": false,
+  "GPU": false,
+  "lease_acquired": false,
+  "weight_download_bytes": 18172424
+}

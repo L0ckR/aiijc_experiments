@@ -1,0 +1,60 @@
+{
+  "verdict": "reject_fixed_recipe_no_promotion",
+  "hypothesis": "Training quality to tolerate a worst-direction .05 standardized-RMS feature perturbation improves generalization of the same frozen-SigLIP jointhead.",
+  "novelty_checked": "No prior feature adversarial training found in src/scripts/report search. Closed SAM perturbs weights; RDrop varies masks; view-subset drops views. This changes continuous input-feature sensitivity, not thresholds or ensembles.",
+  "evidence_for_test": "Existing frozenhead train loss collapses while validation stagnates (single19_representation_ceiling_audit.md); high quality deficit warrants testing input sensitivity, but it was only a hypothesis.",
+  "results": [
+    {
+      "seed": 42,
+      "zero": {
+        "score": 13.325875148188402,
+        "quality_f1": 0.6774193548387096,
+        "quality_ap": 0.7402393827642434
+      },
+      "adversarial": {
+        "score": 13.20883469417334,
+        "quality_f1": 0.6745562130177515,
+        "quality_ap": 0.7023584330736882
+      }
+    },
+    {
+      "seed": 43,
+      "zero": {
+        "score": 13.6197483379381,
+        "quality_f1": 0.6981132075471698,
+        "quality_ap": 0.7529707270611621
+      },
+      "adversarial": {
+        "score": 13.475337454128237,
+        "quality_f1": 0.69375,
+        "quality_ap": 0.699462063006154
+      }
+    }
+  ],
+  "decision": {
+    "mean_delta": -0.1307256689124623,
+    "seed_deltas": [
+      -0.11704045401506136,
+      -0.14441088380986322
+    ],
+    "quality_ap_deltas": [
+      -0.03788094969055522,
+      -0.05350866405500809
+    ],
+    "ci95": [
+      -0.5589658979158144,
+      0.2780358379925349
+    ],
+    "advance": false,
+    "seconds": 96.60417691999464
+  },
+  "verification": "2CPUtestsPASS; independent cpu_experiments source reviewPASS; allartifactSHA and saved score/AP independently replayed; identical per-seed initialized parameter SHA.",
+  "protocol": "Train1553/cal500/screen1021, originalfold2/fold1; allfeature std and geometry transforms train-only. Onefixed8epoch/64batch recipe,seeds42/43,zero radiusmatchedtwoforward. Thresholds/qualityconsistency selected only oncalibration; 1000pairedscreenbootstrap with fixed calibration.",
+  "limitations": [
+    "Input perturbations need not correspond to physically valid normal-image changes.",
+    "CI includeszero; reject on bothseed quality ranking/score decline, not conclusive harm.",
+    "Reused development split, no unbiased selection/generalization claim.",
+    "No automatic radius rescue, expandedtrain or GPU promotion."
+  ],
+  "reproduce": "OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv/bin/python scripts/single19_quality_feature_adversary.py (requires fresh output path; existing results intentionally protected)"
+}

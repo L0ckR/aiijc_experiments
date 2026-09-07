@@ -1,0 +1,31 @@
+{
+  "cache": "data/dinov2_lreg518_screen",
+  "runs": [
+    {
+      "model": "catboost",
+      "depth": 4,
+      "metrics": {
+        "quality_f1": 0.6906906906906907,
+        "artefacts_f1": 0.6315304824856228,
+        "score": 13.222211731763135
+      },
+      "max_iterations": null,
+      "seconds": 603.4516697310028
+    },
+    {
+      "model": "catboost",
+      "depth": 6,
+      "metrics": {
+        "quality_f1": 0.6720430107526881,
+        "artefacts_f1": 0.6304949536212293,
+        "score": 13.025379643739175
+      },
+      "max_iterations": null,
+      "seconds": 2084.0554143180198
+    }
+  ],
+  "pca_components": 0,
+  "pca_variance_retained": null,
+  "tabicl_checkpoint": null,
+  "note": "All transforms fit on train only. Thresholds fit on calibration. Reused development screening, not independent validation. Regularization sweep is model selection, not evidence of final score. Kernel ridge predictions clipped to [0,1]; not calibrated probabilities."
+}

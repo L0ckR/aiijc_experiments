@@ -1,0 +1,138 @@
+[
+  {
+    "path": "models/oof_image_fold_0.csv",
+    "backbone": "convnext_tiny.fb_in22k_ft_in1k",
+    "size": 224,
+    "views": 6,
+    "fold": 0,
+    "rows": 3003,
+    "evaluation": "same shared within-fold crosscal as compare_single_models; final stored OOF possibly legacy TTA",
+    "metrics": {
+      "cross_calibrated": {
+        "quality_f1": 0.6899902818270165,
+        "artefacts_f1": 0.6835088336866946,
+        "score": 13.734991155137111
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7036669970267592,
+        "artefacts_f1": 0.6969422622451061,
+        "score": 14.006092592718653
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7645631067961165,
+        "OUTPUT:artifacts": 0.31756756756756754,
+        "OUTPUT:intersection": 0.1282051282051282,
+        "OUTPUT:lowpoly": 0.6311360448807855,
+        "OUTPUT:noisy": 0.8310657596371882,
+        "OUTPUT:open": 0.3269230769230769,
+        "OUTPUT:partial": 0.551440329218107,
+        "OUTPUT:scale": 0.43478260869565216,
+        "OUTPUT:set": 0.6530014641288433,
+        "OUTPUT:simple": 0.7362962962962963,
+        "OUTPUT:quality": 0.6899902818270165
+      }
+    }
+  },
+  {
+    "path": "models_v8/oof_image_fold_0.csv",
+    "backbone": "convnext_tiny.fb_in22k_ft_in1k",
+    "size": 224,
+    "views": 6,
+    "fold": 0,
+    "rows": 3003,
+    "evaluation": "same shared within-fold crosscal as compare_single_models; final stored OOF possibly legacy TTA",
+    "metrics": {
+      "cross_calibrated": {
+        "quality_f1": 0.6734902763561924,
+        "artefacts_f1": 0.6742869601661186,
+        "score": 13.477772365223109
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.6894409937888198,
+        "artefacts_f1": 0.6856054910562185,
+        "score": 13.750464848450383
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7670250896057348,
+        "OUTPUT:artifacts": 0.36065573770491804,
+        "OUTPUT:intersection": 0.17204301075268819,
+        "OUTPUT:lowpoly": 0.6440251572327044,
+        "OUTPUT:noisy": 0.8298940323480201,
+        "OUTPUT:open": 0.288961038961039,
+        "OUTPUT:partial": 0.5739130434782609,
+        "OUTPUT:scale": 0.37333333333333335,
+        "OUTPUT:set": 0.6427503736920778,
+        "OUTPUT:simple": 0.6871428571428572,
+        "OUTPUT:quality": 0.6734902763561924
+      }
+    }
+  },
+  {
+    "path": "models_runA/oof_image_fold_0.csv",
+    "backbone": "convnext_small.fb_in22k_ft_in1k",
+    "size": 320,
+    "views": 6,
+    "fold": 0,
+    "rows": 3003,
+    "evaluation": "same shared within-fold crosscal as compare_single_models; final stored OOF possibly legacy TTA",
+    "metrics": {
+      "cross_calibrated": {
+        "quality_f1": 0.7088353413654619,
+        "artefacts_f1": 0.6895835679249812,
+        "score": 13.984189092904431
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7263581488933601,
+        "artefacts_f1": 0.70190812244898,
+        "score": 14.282662713423402
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7759815242494227,
+        "OUTPUT:artifacts": 0.35638297872340424,
+        "OUTPUT:intersection": 0.07751937984496124,
+        "OUTPUT:lowpoly": 0.6368563685636857,
+        "OUTPUT:noisy": 0.847151720248167,
+        "OUTPUT:open": 0.3316831683168317,
+        "OUTPUT:partial": 0.504,
+        "OUTPUT:scale": 0.41935483870967744,
+        "OUTPUT:set": 0.6578073089700996,
+        "OUTPUT:simple": 0.7344309234073013,
+        "OUTPUT:quality": 0.7088353413654619
+      }
+    }
+  },
+  {
+    "path": "models_effnet/oof_image_fold_0.csv",
+    "backbone": "tf_efficientnetv2_s.in21k_ft_in1k",
+    "size": 320,
+    "views": 6,
+    "fold": 0,
+    "rows": 3003,
+    "evaluation": "same shared within-fold crosscal as compare_single_models; final stored OOF possibly legacy TTA",
+    "metrics": {
+      "cross_calibrated": {
+        "quality_f1": 0.6829268292682927,
+        "artefacts_f1": 0.68668038800272,
+        "score": 13.696072172710128
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.698477157360406,
+        "artefacts_f1": 0.695648092449123,
+        "score": 13.941252498095288
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7742690058479532,
+        "OUTPUT:artifacts": 0.3509933774834437,
+        "OUTPUT:intersection": 0.09655172413793103,
+        "OUTPUT:lowpoly": 0.6265389876880985,
+        "OUTPUT:noisy": 0.8480189237137788,
+        "OUTPUT:open": 0.31794871794871793,
+        "OUTPUT:partial": 0.5847457627118644,
+        "OUTPUT:scale": 0.3076923076923077,
+        "OUTPUT:set": 0.622286541244573,
+        "OUTPUT:simple": 0.7380073800738007,
+        "OUTPUT:quality": 0.6829268292682927
+      }
+    }
+  }
+]

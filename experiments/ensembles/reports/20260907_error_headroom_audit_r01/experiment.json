@@ -1,0 +1,41 @@
+{
+  "id": "20260907_error_headroom_audit_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Error overlap and additive score deficits can identify labels where current cached sources contain complementary, learnable signal rather than only label-aware oracle headroom.",
+  "baseline_id": "20260907_current_full_stacking_fold0_r01",
+  "created_at": "2026-09-06T22:57:13Z",
+  "updated_at": "2026-09-06T22:59:30Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Diagnostic only: prioritize stable quality calibration, sparse artifacts/open correction, and a simple/lowpoly baseline-versus-stat gate. No model is promoted and oracle values are not candidate scores.",
+  "protocol": {
+    "data": "AIC train labels and current fold0 OOF predictions; 3003 rows",
+    "target": "all 11 labels, with explicit quality FP/FN analysis",
+    "split": "exact three outer-held partitions and seeds 42/43 saved by 20260907_current_full_stacking_fold0_r01",
+    "preprocessing": "source probabilities and deterministic row-local logit/disagreement summaries",
+    "diagnostic_fit": "fixed logistic error probe fitted on outer-train and evaluated only on outer-held",
+    "metric": "10 * quality F1 + 10 * support-weighted defect F1; per-label additive contribution and deficit",
+    "oracle": "label-aware per-cell chooser among baseline and three calibrated sources; unattainable upper bound only"
+  },
+  "provenance": {
+    "command": "experiments/ensembles/reports/20260907_error_headroom_audit_r01/command.txt",
+    "configuration": "experiments/ensembles/reports/20260907_error_headroom_audit_r01/config.json",
+    "script": "scripts/analyze_error_headroom.py",
+    "device": "CPU",
+    "thread_limit": 2,
+    "script_sha256": "e096523df2bd223162f2eff1401b81adbac889d082feb9c894da6865c2c9cf37",
+    "config_sha256": "45165b15c0121e2f966867594ace0d9faa3014fd9d82ee2b4c99ecad46e6a65b"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_error_headroom_audit_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_error_headroom_audit_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_error_headroom_audit_r01/results.json",
+    "readme": "experiments/ensembles/reports/20260907_error_headroom_audit_r01/README.md"
+  },
+  "observations": {
+    "measured": "Baseline scores are 13.901973/14.397465. Quality contributes 3.1340/2.6634 points of deficit. Truth-aware source oracle scores 16.861981/16.994138 but is not deployable. Existing all-target stacks are inconsistent across seeds.",
+    "limitations": "Fold0 and all source checkpoint/model choices are reused development evidence; label-aware oracle decisions inspect truth and are not deployable. Error-probe labels reuse saved cross-calibrated baseline decisions, so the probe is diagnostic rather than fully isolated evidence.",
+    "next_step": "Test the three README hypotheses with prespecified fit/calibration/held boundaries and fresh or nested confirmation where required."
+  }
+}

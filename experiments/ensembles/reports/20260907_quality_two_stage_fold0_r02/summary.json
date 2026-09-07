@@ -1,0 +1,111 @@
+{
+  "comparisons": [
+    {
+      "variant": "reference_direct",
+      "seeds": [
+        42,
+        43
+      ],
+      "quality_f1": [
+        0.7082906857727738,
+        0.7290260366441659
+      ],
+      "delta_score_same_seed_control": [
+        0.0,
+        0.0
+      ],
+      "mean_delta_score": 0.0,
+      "conditional_cis": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "variant": "defects_only_logistic_c01_pure",
+      "seeds": [
+        42,
+        43
+      ],
+      "quality_f1": [
+        0.6933066933066933,
+        0.7064676616915423
+      ],
+      "delta_score_same_seed_control": [
+        -0.14983992466080664,
+        -0.22558374952623517
+      ],
+      "mean_delta_score": -0.1877118370935209,
+      "conditional_cis": [
+        [
+          -0.29263474560603103,
+          -0.015394015011920888
+        ],
+        [
+          -0.4093908113592805,
+          -0.057013450092558766
+        ]
+      ]
+    },
+    {
+      "variant": "defects_only_catboost_d3_pure",
+      "seeds": [
+        42,
+        43
+      ],
+      "quality_f1": [
+        0.7011070110701108,
+        0.7105788423153693
+      ],
+      "delta_score_same_seed_control": [
+        -0.07183674702663012,
+        -0.18447194328796535
+      ],
+      "mean_delta_score": -0.12815434515729773,
+      "conditional_cis": [
+        [
+          -0.2977537512386526,
+          0.17234892417621026
+        ],
+        [
+          -0.3911337215735072,
+          0.020715346310187673
+        ]
+      ]
+    },
+    {
+      "variant": "augmented_catboost_d3_pure",
+      "seeds": [
+        42,
+        43
+      ],
+      "quality_f1": [
+        0.7072515666965085,
+        0.7377866400797607
+      ],
+      "delta_score_same_seed_control": [
+        -0.010391190762652158,
+        0.0876060343559466
+      ],
+      "mean_delta_score": 0.03860742179664722,
+      "conditional_cis": [
+        [
+          -0.2499621237825001,
+          0.22457575490919018
+        ],
+        [
+          -0.059778580712215784,
+          0.2339654960084694
+        ]
+      ]
+    }
+  ],
+  "advance": false,
+  "decision": "Pure defects-only models lose on both seeds; augmented CatBoost positive mean but inconsistent signs and intervals cross zero. Preserve current submission.",
+  "note": "Means over two repeated inner split seeds, not two independent datasets. Full model selection remains development."
+}

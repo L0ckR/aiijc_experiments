@@ -1,0 +1,121 @@
+{
+  "status": "completed_test_only_counterfactual",
+  "rows": 669,
+  "control_binary_exact": true,
+  "control_csv_byte_exact": true,
+  "new_dino_mean_max_abs_error": 2.8903579640804367e-08,
+  "changed_cells": 102,
+  "changed_objects": 86,
+  "changed_cells_by_target": {
+    "OUTPUT:abstract": 9,
+    "OUTPUT:artifacts": 9,
+    "OUTPUT:intersection": 9,
+    "OUTPUT:lowpoly": 13,
+    "OUTPUT:noisy": 15,
+    "OUTPUT:open": 11,
+    "OUTPUT:partial": 3,
+    "OUTPUT:scale": 0,
+    "OUTPUT:set": 3,
+    "OUTPUT:simple": 12,
+    "OUTPUT:quality": 18
+  },
+  "positive_counts_control": {
+    "OUTPUT:abstract": 93,
+    "OUTPUT:artifacts": 44,
+    "OUTPUT:intersection": 25,
+    "OUTPUT:lowpoly": 105,
+    "OUTPUT:noisy": 197,
+    "OUTPUT:open": 43,
+    "OUTPUT:partial": 47,
+    "OUTPUT:scale": 23,
+    "OUTPUT:set": 71,
+    "OUTPUT:simple": 164,
+    "OUTPUT:quality": 107
+  },
+  "positive_counts_candidate": {
+    "OUTPUT:abstract": 92,
+    "OUTPUT:artifacts": 35,
+    "OUTPUT:intersection": 18,
+    "OUTPUT:lowpoly": 98,
+    "OUTPUT:noisy": 192,
+    "OUTPUT:open": 40,
+    "OUTPUT:partial": 46,
+    "OUTPUT:scale": 23,
+    "OUTPUT:set": 68,
+    "OUTPUT:simple": 156,
+    "OUTPUT:quality": 119
+  },
+  "recipes": {
+    "old_quality": {
+      "siglip_weight": 0.5,
+      "alpha": 0.9500000000000001,
+      "rule": "product",
+      "thresholds": [
+        0.518764078617096,
+        0.5707404613494873,
+        0.2124500274658203,
+        0.4257047772407532,
+        0.48971128463745117,
+        0.437582790851593,
+        0.37886443734169006,
+        0.2190990149974823,
+        0.6393433213233948,
+        0.5839110612869263,
+        0.5089341998100281
+      ],
+      "same_fold_tuned": {
+        "quality_f1": 0.7426841574167508,
+        "artefacts_f1": 0.7174284983586323,
+        "score": 14.60112655775383
+      }
+    },
+    "stat10_defects": {
+      "weights": [
+        0.45,
+        0.45,
+        0.1
+      ],
+      "alpha": 1.0,
+      "rule": "product",
+      "thresholds": [
+        0.46812930703163147,
+        0.43156978487968445,
+        0.2051273137331009,
+        0.3688267469406128,
+        0.4619489908218384,
+        0.4149394929409027,
+        0.3898218870162964,
+        0.19762326776981354,
+        0.6032559871673584,
+        0.564435601234436,
+        0.48691001534461975
+      ]
+    }
+  },
+  "source_sha256": {
+    "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+    "outputs/full_refit/siglip/result/probabilities.csv": "3b9d2b757334e141c7ca25dd290c1de9242fdd2378ce06dd2bea8a7ecf05e709",
+    "outputs/full_refit/dino/result/probabilities.csv": "77768214869e77bd4428721c548a980c1a57fd507e57d69da9f110a58df61cb9",
+    "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv": "0fff0d7bfc5d7b11396cd4dc0df21c8a0f6dd749fe00aee6e12b7d4cd2932250",
+    "outputs/full_refit/calibration.json": "2ee2e9570a43f5aa50b5480b9f3953bfebdb93209e292c54c465bd48f61fc712",
+    "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/results.json": "013872e0b1f5bd20b8ee0533a1aa581bd31af1c5f1971fc2d45b4919f5931dbb",
+    "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/probabilities_fold1.csv": "53265378f5bcb2227c0bbb2b157fd870fea33af9c788b039470920085c93218e",
+    "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/probabilities_fold2.csv": "4af51b20399abe71b0f2ed45ac0c3c04712fe83c8c1c1e305fdc08af2a0e9800",
+    "experiments/dino/reports/20260907_dino_fold12_test_inference_r01/probabilities_mean_fold12.csv": "79b5a2f6f308eaafc9cff26388cd7102dbea62fe19099c989b01d53e4302145f"
+  },
+  "artifact_sha256": {
+    "control_rebuilt.csv": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+    "candidate_old_siglip_new_dino.csv": "921051b40fd500475b1189f3550b4f61f0e6bd0292102a6df7b2ac87b1082565"
+  },
+  "score": null,
+  "leaderboard_score": null,
+  "decision": "No local gain claim: this is a fixed test-only model-replacement counterfactual.",
+  "limitations": [
+    "Fold1 and fold2 DINO checkpoints both trained with original fold0 rows, so fold0 evaluation would be invalid.",
+    "New DINO checkpoints train on 5999 and 5968 rows respectively; old SigLIP and old DINO full-refit sources train on 8964 rows.",
+    "The candidate must be interpreted separately from the fixed-model stacking replay."
+  ],
+  "script_sha256": "130ad61c8d82b4c2a0c7b9986eae16cd2ae362e9a08cb42e3e11f8bc88b17889",
+  "config_sha256": "817d4767ff9b81ea83beeadacb718c1f8f0a7d2ac61e4812698b015d1ca99963"
+}

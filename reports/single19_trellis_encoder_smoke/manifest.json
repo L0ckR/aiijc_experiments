@@ -1,0 +1,38 @@
+{
+  "decision": "NO_GO_CPU_FORWARD_WITHIN_600_SECONDS",
+  "scope": "CPU-only isolated encoder gate; no GPU, decoder, cache, or training.",
+  "checkpoint": {
+    "path": "data/pretrained/trellis/ss_enc_conv3d_16l8_fp16.safetensors",
+    "bytes": 119068016,
+    "sha256": "107874eeaa0feb82f51b19db5da7db534fb7e7f19e5a122b9ff1bc2e258bfc6d",
+    "tensors": 74,
+    "strict_keys": true,
+    "strict_shapes": true,
+    "strict_load": true
+  },
+  "source": {
+    "commit": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+    "model": "SparseStructureEncoder"
+  },
+  "input": {
+    "prepared_real_occupancy": "reports/single19_trellis_voxel_feasibility/voxels/11a9bfe9-0cc9-49ae-a7af-a345e6acc849.npz",
+    "shape": [
+      1,
+      1,
+      64,
+      64,
+      64
+    ],
+    "dtype": "torch.float32"
+  },
+  "forward": {
+    "attempted": true,
+    "completed": false,
+    "wall_time_cap_seconds": 600,
+    "outcome": "terminated at cap before first posterior-mean result; no shape/finite/repeatability claim"
+  },
+  "rss_mib": {
+    "strict_load_audit_peak": 740.86328125,
+    "forward_process_observed_stable_approx": 1049
+  }
+}

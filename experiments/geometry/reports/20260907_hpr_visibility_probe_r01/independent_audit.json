@@ -1,0 +1,32 @@
+{
+  "status": "pass_descriptive_only",
+  "run_id": "20260907_hpr_visibility_probe_r01",
+  "checks": {
+    "results_json_valid": true,
+    "rows_48_of_48": true,
+    "failures_empty": true,
+    "ids_unique": true,
+    "selection_exact_first48_sha256_ranked_nonfold0": true,
+    "fold0_rows_zero": true,
+    "features_finite": true,
+    "partial_scale_open_counts_recomputed": true,
+    "all_group_means_recomputed_exact_1e_12": true,
+    "synthetic_contract_tests_pass": true,
+    "labels_used_after_extraction": true,
+    "no_f1_or_generalization_claim": true
+  },
+  "source_and_code": {
+    "executed_runner_snapshot_sha256": "10bea52efcd7ccd745570553443e565a7070c3cb0be53c73c7b12b0fa27ce194",
+    "current_script_sha256": "c371e55502013fbbe52fd64ee497b0bc3e1a0abb493a4cf63f141f7a960fa274",
+    "difference": "Current script only serializes empty-group means as JSON null with allow_nan=false; runner_snapshot preserves the executed implementation and matches the card hash.",
+    "features_sha256": "9e72222e7ece4680b7db434b904d33be08fe9bf1045a03b2e35d053b72b3518e",
+    "results_sha256": "12b98574df9e614e45a59b906d09e147285c333ba2995320974b92cf5a2abaa3"
+  },
+  "limitations": [
+    "HPR is applied to 512 area-weighted sampled surface points, not exact triangle visibility.",
+    "Only 4 open and 1 partial positives occur; scale has zero positives.",
+    "Six normalized synthetic cameras erase original framing and scale.",
+    "The run does not record per-mesh source hashes, so the deterministic ID selection and repository data snapshot are the available lineage evidence."
+  ],
+  "decision": "Register as historical feasibility evidence only; no model-training or feature-promotion decision is supported."
+}

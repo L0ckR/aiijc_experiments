@@ -1,0 +1,197 @@
+{
+  "status": "authorized_dependency_pipeline_prepared",
+  "source_sha256": {
+    "scripts/finetune_dinov2.py": "8248a8deb653b3271c97f265d68cfb50048a86da2f82fdb4332369f741b95694",
+    "src/dino_stat_net.py": "6c6d2dbe9e33fe8d4a678b9dc91405c2afef91c955b249ff2bf53b7984019f5e",
+    "scripts/single19_resolution_finetune.py": "69aaeac65c586183bc97106b80df24ca25c13043c4c1ad404b9027f9937e6256",
+    "tests/test_single19_resolution.py": "04500a1ba6a17d74b2c0706aaac50a83510b1631bdabf6784dffc62ee2cbee94",
+    "models_siglip2_bce_fold1_v1/fold_1.pt": "3bd8da852797d84611c00a3da89f33392f156391d8fc9fcefdfca4cf24576999",
+    "reports/single19_pool_fold1_independent/oof_image_fold_1.csv": "e975348b8ee2c84da77c4eae637768d911cf7397cb552b41b294b62baa6a11b4",
+    "reports/single19_pool_fold1_independent/config.json": "2d8927cb6bf61c60aa84abcb044482495a0a59bcc487791d20de91efa3123ed9",
+    "data/siglip2_so400m384/config.json": "623d206bbfb4c02c2cd54e69713b5eff065a32530adb5050c8b07d2077dc9647",
+    "/home/lockr/.cache/huggingface/hub/models--timm--vit_so400m_patch16_siglip_384.v2_webli/refs/main": "9114eebdff9cf849b6478007728067e33862b691588517a4da9d6f69e5a78aed",
+    "scripts/single19_resolution512_pipeline.py": "115fdbbe25c78b7a543d859bf15d4cd9f06f1b923dfe9443f200606b72e7b891"
+  },
+  "revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+  "pinning": "Isolated trainer programmatically rejects wrong cached refs/main revision and requires HF_HUB_OFFLINE=1",
+  "source_image_size": 384,
+  "effective_image_size": 512,
+  "views": 6,
+  "patch_tokens_per_view": [
+    576,
+    1024
+  ],
+  "positional_interpolation": "timm checkpoint_filter_fn: bicubic, antialias=True, zero prefix tokens; actual cached pos tensor tested",
+  "trainable_position_embeddings": false,
+  "trainable_blocks": 4,
+  "trainable_pool": true,
+  "normal_flip": false,
+  "foreground_crop": false,
+  "normal_shading": false,
+  "gradient_checkpointing": false,
+  "fold": 1,
+  "seed": 42,
+  "epoch_budget": 1,
+  "scheduler_horizon": 3,
+  "primary_comparator": "reports/single19_pool_fold1_independent/oof_image_fold_1.csv",
+  "primary_comparator_crosscal": 14.37765537330103,
+  "gpu_smoke_command": [
+    ".venv/bin/python",
+    "-u",
+    "scripts/single19_resolution_finetune.py",
+    "--head",
+    "models_siglip2_bce_fold1_v1/fold_1.pt",
+    "--backbone",
+    "vit_so400m_patch16_siglip_384.v2_webli",
+    "--image-size",
+    "512",
+    "--epochs",
+    "3",
+    "--stop-after-epochs",
+    "1",
+    "--unfreeze-blocks",
+    "4",
+    "--unfreeze-pool",
+    "--gpu-memory-gib",
+    "5",
+    "--loss",
+    "metric",
+    "--grad-scale",
+    "1024",
+    "--batch-size",
+    "1",
+    "--accumulation",
+    "8",
+    "--workers",
+    "2",
+    "--output",
+    "reports/single19_resolution512_cuda_smoke",
+    "--smoke-steps",
+    "2"
+  ],
+  "full_command_pending_smoke_and_parent_slot": [
+    ".venv/bin/python",
+    "-u",
+    "scripts/single19_resolution_finetune.py",
+    "--head",
+    "models_siglip2_bce_fold1_v1/fold_1.pt",
+    "--backbone",
+    "vit_so400m_patch16_siglip_384.v2_webli",
+    "--image-size",
+    "512",
+    "--epochs",
+    "3",
+    "--stop-after-epochs",
+    "1",
+    "--unfreeze-blocks",
+    "4",
+    "--unfreeze-pool",
+    "--gpu-memory-gib",
+    "5",
+    "--loss",
+    "metric",
+    "--grad-scale",
+    "1024",
+    "--batch-size",
+    "1",
+    "--accumulation",
+    "8",
+    "--workers",
+    "2",
+    "--output",
+    "models_research/single19_siglip_resolution512_fold1"
+  ],
+  "minimum_free_gpu_before_smoke_gib": 6,
+  "allocator_cap_gib": 5,
+  "predicted_peak_gib": [
+    3.5,
+    5
+  ],
+  "peak_estimated_not_measured": true,
+  "actual384_pool_last4_peak_gib": 2.797,
+  "token_ratio": 1.7777777777777777,
+  "attention_matrix_element_ratio": 3.1604938271604937,
+  "cpu_real_train_views": [
+    {
+      "item_id": "000ad3b9-75cf-4b8f-9786-de63f9a8ffa8",
+      "fold": 2,
+      "file_sha256": "cf2b51e99c17022cb5841efa6ebe9c0a19537d7279c984cbfc07c8efff5d11d8",
+      "view_shapes": [
+        [
+          3,
+          512,
+          512
+        ],
+        [
+          3,
+          512,
+          512
+        ],
+        [
+          3,
+          512,
+          512
+        ],
+        [
+          3,
+          512,
+          512
+        ],
+        [
+          3,
+          512,
+          512
+        ],
+        [
+          3,
+          512,
+          512
+        ]
+      ],
+      "raw_pixels_preserved_within_float_roundoff": true
+    },
+    {
+      "item_id": "006351ae-ddd7-4481-a956-e057f12e1862",
+      "fold": 2,
+      "file_sha256": "ac8fad21bbb6cbf3f4652c2c32a8c756851f7959f8ca5ebe10aaa60165fe7547",
+      "view_shapes": [
+        [
+          3,
+          512,
+          512
+        ],
+        [
+          3,
+          512,
+          512
+        ],
+        [
+          3,
+          512,
+          512
+        ],
+        [
+          3,
+          512,
+          512
+        ],
+        [
+          3,
+          512,
+          512
+        ],
+        [
+          3,
+          512,
+          512
+        ]
+      ],
+      "raw_pixels_preserved_within_float_roundoff": true
+    }
+  ],
+  "tests_passed": 5,
+  "queued_source_hashes_unchanged": true,
+  "analysis": "Single resolution treatment includes required deterministic position interpolation. Calibrate only standard thresholds; same full-fold crosscal and paired bootstrap plus qualityAP; no selection sweep or ensemble. No full training automatically authorized by this preparation.",
+  "pipeline": "scripts/single19_resolution512_pipeline.py",
+  "full_run_authorized_after_smoke": true
+}

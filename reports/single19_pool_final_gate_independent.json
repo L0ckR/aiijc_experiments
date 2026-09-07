@@ -1,0 +1,38 @@
+{
+  "status": "gate_failed_no_promotion",
+  "matched_fold0": {
+    "hashes": {
+      "pool": {
+        "history.json": "cc99640f75a88a666236858375b64ce2e0303cf26a1471848d4e2b0a1a05bff2",
+        "config.json": "8490c38138770d10be96b5545aa6972d6c54022b69c2da590099d816a049ea91",
+        "oof_image_fold_0.csv": "330475ff6c6c43c960abfe5bb0105447c6da480c9f4d34d55c940d3773738f63"
+      },
+      "replay": {
+        "history.json": "8ff4a08feb48caec8a00bc23e8e48ff2c4b33c0591498ad66db3d06be368cf70",
+        "config.json": "8fa522687628cd89be90fc6d19e28fbe19a880b3ce079bed1e4ae9c75d8b6ad5",
+        "oof_image_fold_0.csv": "0d79642722ab1b30cb4c992ede0a0efeb68496e193dcafbeb78681aba42b789a"
+      }
+    },
+    "source_head_sha256": "c609247fb6e8851feb75783e7ffb80c5348165904e419c55913a08a4f7e5710e",
+    "quality_ap": {
+      "pool": 0.7912751667968906,
+      "replay": 0.7940434200602347
+    },
+    "matched_delta": -0.2098483209433173,
+    "matched_ci95": [
+      -0.43693730628903366,
+      0.010411097788379611
+    ],
+    "historical_delta": -0.2921957225287706,
+    "historical_ci95": [
+      -0.5263715516340496,
+      -0.046789642467361045
+    ],
+    "replicated_direction_and_ap": false,
+    "note": "One executed epoch, scheduler horizon3; matched source/config apart from pool trainability. Historical best-of3 is secondary. Reused development fold and conditional paired bootstrap do not establish pristine generalization."
+  },
+  "fold0_weighted_delta_quality": -0.14606775442358777,
+  "fold0_weighted_delta_defects": -0.06378056651972885,
+  "quality_ap_delta": -0.002768253263344067,
+  "reason": "Predeclared positive-score and nondeclining-quality-AP replication criterion fails both components. CI includes zero: do not claim conclusively harmful treatment. Fold1 positive result did not reproduce on fold0. Pool-only and patch/512 remain separately scoped existing gates."
+}

@@ -1,0 +1,187 @@
+{
+  "model": "yuchen0187/Point-SAM",
+  "component": "pc_encoder",
+  "priority": "next research candidate after TripoSG",
+  "license_availability": "GO",
+  "cpu_feasibility_research": "GO",
+  "gpu_execution": "NO-GO",
+  "full_cache": "NO-GO",
+  "score_above_19_evidence": false,
+  "licenses": {
+    "code": "MIT",
+    "official_downstream_weight_card": "Apache-2.0",
+    "upstream_uni3d_license_not_inferred": true
+  },
+  "code_revision": "25f4fd9675479f3c951e830771595855ff7ed466",
+  "weight_revision": "fb2cd5cd8047e3681491d82fc41b880a9a914fc8",
+  "weight_file": {
+    "rfilename": "model.safetensors",
+    "blobId": "708c4b97f6269e14f1ea2f3dd68f44c3cc88eb30",
+    "size": 1244245632,
+    "lfs": {
+      "sha256": "bfe0aa4fee2d3c08251271e597954e6a2d26209d003c724d0ff049f578410ab2",
+      "size": 1244245632,
+      "pointerSize": 135
+    }
+  },
+  "full_weight_downloaded": false,
+  "full_weight_sha_verified": false,
+  "header_probe": {
+    "url": "https://huggingface.co/yuchen0187/Point-SAM/resolve/fb2cd5cd8047e3681491d82fc41b880a9a914fc8/model.safetensors",
+    "status": 206,
+    "content_range": "bytes 0-131071/1244245632",
+    "bytes_read": 131072,
+    "header_bytes": 74696,
+    "groups": {
+      "mask_decoder.iou_prediction_head": {
+        "tensors": 6,
+        "elements": 132612,
+        "bytes": 530448
+      },
+      "mask_decoder.iou_token": {
+        "tensors": 1,
+        "elements": 256,
+        "bytes": 1024
+      },
+      "mask_decoder.mask_tokens": {
+        "tensors": 1,
+        "elements": 1024,
+        "bytes": 4096
+      },
+      "mask_decoder.output_hypernetworks_mlps": {
+        "tensors": 24,
+        "elements": 789504,
+        "bytes": 3158016
+      },
+      "mask_decoder.output_upscaling": {
+        "tensors": 6,
+        "elements": 132096,
+        "bytes": 528384
+      },
+      "mask_decoder.transformer": {
+        "tensors": 82,
+        "elements": 3291264,
+        "bytes": 13165056
+      },
+      "mask_encoder.no_mask_embed": {
+        "tensors": 1,
+        "elements": 256,
+        "bytes": 1024
+      },
+      "mask_encoder.patch_encoder": {
+        "tensors": 12,
+        "elements": 281344,
+        "bytes": 1125376
+      },
+      "pc_encoder.out_proj": {
+        "tensors": 2,
+        "elements": 262400,
+        "bytes": 1049600
+      },
+      "pc_encoder.patch_embed": {
+        "tensors": 12,
+        "elements": 412928,
+        "bytes": 1651712
+      },
+      "pc_encoder.patch_proj": {
+        "tensors": 2,
+        "elements": 525312,
+        "bytes": 2101248
+      },
+      "pc_encoder.pos_embed": {
+        "tensors": 4,
+        "elements": 132608,
+        "bytes": 530432
+      },
+      "pc_encoder.transformer": {
+        "tensors": 464,
+        "elements": 305080232,
+        "bytes": 1220320928
+      },
+      "point_encoder.pe_layer": {
+        "tensors": 1,
+        "elements": 384,
+        "bytes": 1536
+      },
+      "point_encoder.point_embeddings": {
+        "tensors": 2,
+        "elements": 512,
+        "bytes": 2048
+      }
+    },
+    "dtypes": [
+      "F32"
+    ]
+  },
+  "encoder_tensors": 484,
+  "encoder_elements": 306413480,
+  "transformer_blocks": 24,
+  "input": {
+    "points": 10000,
+    "channels": "XYZ + RGB (not normals)",
+    "selected_groups": 1024,
+    "selected_neighbors": 256,
+    "readme_inference_override": [
+      512,
+      64
+    ],
+    "checkpoint_training_grouping_proven": false,
+    "output_shape": [
+      1,
+      1024,
+      256
+    ],
+    "organizer_color_adapter": "neutral RGB0.4; explicit unvalidated domain adaptation"
+  },
+  "memory_estimates_gib": {
+    "fp32_weight": 1.1414791643619537,
+    "fp16_weight": 0.5707395821809769,
+    "fp32_adam_baseline": 4.565916657447815,
+    "grouped_fp16_hidden": 0.25,
+    "per_layer_dense_attention_fp16": 0.03125,
+    "proposed_cap": 10,
+    "required_free": 11
+  },
+  "actual_t4_peak_measured": false,
+  "blockers": [
+    "Config1024x256 versus README512x64 grouping divergence",
+    "Native torkit3d FPS/Chamfer and Apex LayerNorm unvalidated",
+    "Exact timm strict484-key CPU forward/gradient unvalidated",
+    "Neutral RGB on colorless organizer meshes untested",
+    "Actual T4 training peak unmeasured"
+  ],
+  "standalone_but_not_independent_backbone_origin": "Uni3D-derived EVA-L, separate segmentation-adapted checkpoint",
+  "actions": {
+    "gpu": false,
+    "colab_changed": false,
+    "active_jobs_changed": false,
+    "full_checkpoint_download": false,
+    "package_install": false
+  },
+  "source_urls": {
+    "official_code": "https://github.com/zyc00/Point-SAM/tree/25f4fd9675479f3c951e830771595855ff7ed466",
+    "official_weights": "https://huggingface.co/yuchen0187/Point-SAM/tree/fb2cd5cd8047e3681491d82fc41b880a9a914fc8",
+    "paper": "https://arxiv.org/abs/2406.17741"
+  },
+  "metadata_sha256": {
+    "metadata/.gitmodules": "d75c392af9e9cc90b4fa4cf6752ffcc353e8f0878cc84ebb651ccd70e4adc29b",
+    "metadata/LICENSE": "2b59e660d9c993fa155c68fdc4386bb0b1abb6eebcdb4771f41842c50ecc320e",
+    "metadata/README.md": "276db8fe59733898ca60469efe44360bdbc3f8b98170bb3196acf60efae4b0cf",
+    "metadata/configs__large.yaml": "0769e648e9f0d0d534a3aea5eb2140e5f7a5050229123c2eda374095b1675a11",
+    "metadata/configs__model__base.yaml": "898ac825d01617db2434bf03e1110fd69688d6080dd2951c4270f41dc4a1c4d9",
+    "metadata/configs__model__default.yaml": "49423fa7f8450b51351495a36b358a28466470f20b4a5dc397ba828d23020ebc",
+    "metadata/demo__app.py": "8cf1be39d87bda1180ef6a8f194442674ffd6a5b56deae3f062d80279bfea85b",
+    "metadata/evaluation__inference.py": "28d025a5f88fe59476ee09b964c3b1b5ad72d2f1a070a1521dd59cebd2ae44fe",
+    "metadata/github.json": "cb15781f11dade9e58b05c7a160a0c125a249fe215b936f10416a46a4f2f2559",
+    "metadata/header_audit.json": "eb951613f122fb9c795ba0fb1df58fc168c450531e289f1b0dd81cabba2f3640",
+    "metadata/hf.json": "6b99ae6a3b9a2ee625bae5e6a26d16c5d441da2b1e5e7252fa648eaadd0b4294",
+    "metadata/model_card.md": "06f40ce30cde31bee0f784c4ea9a274ba726c9a7dae1fe06b8358134343bd496",
+    "metadata/pc_sam__model__build.py": "920aec29c2d9818f2c0be2c7314506bce1c290df43a7f2d2509b35b92bbd9c1d",
+    "metadata/pc_sam__model__common.py": "d535745f1f38fa8ffded6abbed9ac2742bb0a78e2352e2f01421dd8e92f63c0c",
+    "metadata/pc_sam__model__pc_encoder.py": "9fd45c4634e78dd8c472e340cf288067a8939ad2cc5b7a641d36023dee27e521",
+    "metadata/pc_sam__model__pc_sam.py": "63c68427b89e2f06f9ced218b295ad1c90e51059caf136468139def9a4be931d",
+    "metadata/pc_sam__utils__torch_utils.py": "72a42956e231467e446f15bb53f8085e202f579b57b2533e6bf258d6ed1ec748",
+    "metadata/safetensors_header.json": "65968b934184ef68cc2410cce64bccc76fd6e38673e6250c1be9998992f7462c",
+    "metadata/tree.json": "088374a73465990e687f04716a4a04653bdaa1c7ca48fcd42519a2077a8fc4a9"
+  }
+}

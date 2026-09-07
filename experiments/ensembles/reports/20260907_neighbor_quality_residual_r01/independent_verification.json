@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "ids_and_labels_match_current_and_train_csv": true,
+  "saved_splits_byte_equal_current_splits": true,
+  "all_ten_defect_outputs_frozen_for_every_variant_and_seed": true,
+  "neighbor_query_ids_exact_fold0_order": true,
+  "neighbor_reference_ids_disjoint_from_fold0": true,
+  "neighbor_reference_folds_subset": [1, 2],
+  "model_count": 12,
+  "config_and_script_hashes_match_results": true,
+  "pooled_metric_tolerance": 1e-12,
+  "pooled_recomputed": {
+    "control77_s42": {"score": 14.232789726725134, "delta_vs_control": 0.0, "delta_vs_original": 0.3308168706476522},
+    "neighbor81_s42": {"score": 14.255970641238056, "delta_vs_control": 0.023180914512922257, "delta_vs_original": 0.35399778516057445},
+    "control77_s43": {"score": 14.242876023567048, "delta_vs_control": 0.0, "delta_vs_original": -0.15458927974798264},
+    "neighbor81_s43": {"score": 14.214876038825896, "delta_vs_control": -0.027999984741152062, "delta_vs_original": -0.1825892644891347}
+  },
+  "decision": "pass audit; scientific decision remains NO-GO because matched neighbor deltas disagree by seed and both paired intervals cross zero"
+}

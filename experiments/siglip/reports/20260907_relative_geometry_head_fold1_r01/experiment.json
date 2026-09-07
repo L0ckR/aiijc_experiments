@@ -1,0 +1,63 @@
+{
+  "id": "20260907_relative_geometry_head_fold1_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Replicate unchanged108relative geometry feature intervention on originalfold1 before choosing labels or GPU promotion",
+  "baseline_id": "20260907_relative_geometry_head_r01",
+  "created_at": "2026-09-06T23:40:44.678560+00:00",
+  "updated_at": "2026-09-06T23:48:04.970580+00:00",
+  "state": "rejected",
+  "execution_status": "completed",
+  "protocol": {
+    "fit": "5999 originalfold0/2",
+    "held": "2965originalfold1; excluded from gradient/reference/scaler fitting",
+    "target": "all11labels",
+    "seeds": [
+      42,
+      43
+    ],
+    "epochs": 8,
+    "checkpoint": "finalfixed8, no selection",
+    "calibration": "3outerpartitionsseed2026;cal30%outertrainseeds42/43; same control/candidate; no held tuning",
+    "metric": "10*quality F1 +10*support-weighted F1 of ten defects; pooled2965 held predictions",
+    "preprocessing": "fit-only selected geometry stats, self-excluded15NN relative features rebuilt forfold1;108zeros matchedwidth control",
+    "limitations": "Fold1 is another original fold but prior campaign/global feature selection reused data; not pristine independentvalidation"
+  },
+  "provenance": {
+    "device": "CPU2",
+    "commit": null,
+    "script": "scripts/relative_geometry_head_probe.py",
+    "script_sha256": "a7b9a1afcf8738e98e3a9b528103dbb48edcab34913ddf431f9e9efbb3a4e173",
+    "config": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/command.txt",
+    "runner_snapshot": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/runner_snapshot.py"
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/command.txt",
+    "splits": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/splits.npz",
+    "evaluation_ids": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/evaluation_ids.csv",
+    "results": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/results.json",
+    "history": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/history.json",
+    "train": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/train.log",
+    "predictions": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/predictions.npz",
+    "probabilities": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/probabilities.npz",
+    "independent_audit": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/independent_audit.json",
+    "per_label_comparison": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/per_label_comparison.json",
+    "README": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/README.md",
+    "manifest": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/manifest.json",
+    "runner_snapshot": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/runner_snapshot.py",
+    "audit": "experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/audit.py",
+    "models": "experiments/siglip/models/20260907_relative_geometry_head_fold1_r01"
+  },
+  "observations": [
+    "Completed all4 fixed8epoch runs; independent metrics, all12 calibration optimizations/predictions and all4 checkpoint fit IDs/scalers verified.",
+    "Seed42 control14.0166669 relative14.0130327 delta-0.00363424; seed43 control14.0629167 relative14.0426054 delta-0.02031123.",
+    "Simple improves both seeds but quality and lowpoly worsen both; no label selection authorized by this exploratory result.",
+    "Originalfold1 excluded from gradient/reference/scaler fit; calibration uses disjoint internal fold1 subsets. Historical feature selection prevents pristine holdout claim."
+  ],
+  "decision": {
+    "status": "NO_GO_PROMOTION",
+    "reason": "Unchanged fold1 replication loses -0.003634/-0.020311 against matched control. Intervals include zero; no reproducible aggregate improvement."
+  }
+}

@@ -1,0 +1,21 @@
+{"done": 100, "rows": 3074, "elapsed": 32.845047865994275}
+{"done": 200, "rows": 3074, "elapsed": 72.34238790400559}
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_topology_extract_compact.py", line 80, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_topology_extract_compact.py", line 69, in main
+    del pending[future];i,data=future.result()
+                               ^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_topology_extract_compact.py", line 58, in extract
+    if p.returncode or not r['ok']:raise RuntimeError('worker_failed:'+item+':'+r.get('error','exit'))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: worker_failed:2ad8bb05-9b6f-4b82-819b-b4644460a25c:MemoryError:Unable to allocate 114. MiB for an array with shape (4989836, 3) and data type float64

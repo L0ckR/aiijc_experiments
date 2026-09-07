@@ -1,0 +1,57 @@
+{
+  "snapshot": "outputs/single19_colab_ui_snapshots/20260906T182909_340591Z",
+  "snapshot_sha256": "1e460d77838fdf0e92b2d1d8504968e1cf7ef0fe179744b5bfed28b1b7fa99a9",
+  "verification": {
+    "rows": 3003,
+    "completed_epochs": 3,
+    "selected_best_epoch": 2,
+    "same_rows_tuned": {
+      "quality_f1": 0.7394789579158316,
+      "artefacts_f1": 0.7129791078734179,
+      "score": 14.524580657892496
+    },
+    "training_complete": true
+  },
+  "comparisons": {
+    "historical": {
+      "delta": 0.00015707562474887027,
+      "paired_ci95": [
+        -0.12745866163044975,
+        0.1393235644314973
+      ],
+      "candidate_crosscal": {
+        "quality_f1": 0.7253886010362695,
+        "artefacts_f1": 0.7034340749495701,
+        "score": 14.288226759858397
+      },
+      "baseline_crosscal": {
+        "quality_f1": 0.7251585623678647,
+        "artefacts_f1": 0.7036484060555002,
+        "score": 14.288069684233648
+      }
+    },
+    "previous": {
+      "delta": 0.0,
+      "paired_ci95": [
+        0.0,
+        0.0
+      ],
+      "candidate_crosscal": {
+        "quality_f1": 0.7253886010362695,
+        "artefacts_f1": 0.7034340749495701,
+        "score": 14.288226759858397
+      },
+      "baseline_crosscal": {
+        "quality_f1": 0.7253886010362695,
+        "artefacts_f1": 0.7034340749495701,
+        "score": 14.288226759858397
+      }
+    }
+  },
+  "quality_ap": {
+    "historical": 0.7927298223054972,
+    "previous": 0.7972374533257063,
+    "candidate": 0.7972374533257063
+  },
+  "note": "History epoch count is completed training budget; OOF is best selected checkpoint, potentially an earlier epoch. Historical baseline is noflip best-of3; exact matched replay is pending/separate. No score19/generalization claim from reused development fold."
+}

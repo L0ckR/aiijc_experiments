@@ -1,0 +1,95 @@
+{
+  "status": "prepared_pending_independent_review_no_dispatch",
+  "selected_candidate": "timm/eva02_large_patch14_448.mim_m38m_ft_in22k_in1k",
+  "revision": "fae13da496eea422cb162dfdb693dc125b68f04d",
+  "license": "mit",
+  "weights": {
+    "eva_l": {
+      "repo_id": "timm/eva02_large_patch14_448.mim_m38m_ft_in22k_in1k",
+      "revision": "fae13da496eea422cb162dfdb693dc125b68f04d",
+      "filename": "model.safetensors",
+      "bytes": 1220365908,
+      "sha256": "1b54182f1f92613b96bc9e325f3795bde38bd1708233bb77a07d5c52eed2d638"
+    },
+    "so400m": {
+      "repo_id": "timm/vit_so400m_patch16_siglip_384.v2_webli",
+      "revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+      "filename": "model.safetensors",
+      "sha256": "542bac8ad54c1effc887315d3d6448fed01a26c900064bc47f342ed5e3e5fb62"
+    }
+  },
+  "allow_patterns": [
+    "model.safetensors",
+    "config.json"
+  ],
+  "forbidden_patterns": [
+    "pytorch_model.bin",
+    "flax_model.msgpack",
+    "mlx_model.safetensors"
+  ],
+  "package_archive": "/home/lockr/projects/ai_challenge_main_stage/reports/single19_eva_compact_package.tar.gz",
+  "package_archive_sha256": "6479286c4d65cb7a31681ba8b9fc0c3f2c7cdd86a63f5f0ed62c11c1e82766a7",
+  "package_manifest_sha256": "a7c9f78b7fa896f1fbd03374db0485a5be56e4636bd1fa298fd38b25080e9968",
+  "package_bytes": 4706702,
+  "source_sha256": {
+    "scripts/single19_eva_compact.py": "e0d49b77774c165b07112d6b24ce3eed11fd29419bdfbc1cd95da3b693e4494f",
+    "tests/test_single19_eva_compact.py": "954c615516ef34f66501609ed75121f15f88ae0387fdc3d70f13425cbb50c983"
+  },
+  "dataset_restore_modes": [
+    "v2 pinned40678...",
+    "current-fast pinned8467... with previous complete exit0"
+  ],
+  "image_size": 448,
+  "parts": [
+    1553,
+    500,
+    1021
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "head_epochs": 8,
+  "head_batch": 64,
+  "fine_epochs": 1,
+  "scheduler_horizon": 3,
+  "fine_batch": 1,
+  "accumulation": 8,
+  "unfreeze": "last4+actual final normalization+native pool if present",
+  "required_free_disk_bytes": 28000000000,
+  "required_free_gpu_gib": 8,
+  "allocator_cap_gib": 7,
+  "outer_deadline_seconds": 14400,
+  "GPU_used": false,
+  "lease_used": false,
+  "weights_downloaded": false,
+  "runner_downloads": false,
+  "download_location": "Future explicitly authorized Colab only; EVA weight exceeds1GB local prohibition",
+  "future_command": [
+    "python",
+    "-u",
+    "/content/single19_eva_transfer/dispatch.py"
+  ],
+  "dispatch": false,
+  "runner_command_without_deadline_do_not_dispatch": [
+    "python",
+    "-u",
+    "/content/single19_eva_compact_package/scripts/single19_eva_compact.py",
+    "run",
+    "--package",
+    "/content/single19_eva_compact_package",
+    "--package-archive",
+    "/content/single19_eva_transfer/package.tar.gz",
+    "--cache-mode",
+    "current-fast",
+    "--restored",
+    "/content/single19_aug",
+    "--review",
+    "/content/single19_eva_transfer/review.json",
+    "--output",
+    "/content/single19_eva_compact_result"
+  ],
+  "bounded_dispatch_source": "scripts/single19_eva_colab_dispatch.py",
+  "bounded_dispatch_sha256": "b10c67794f32261530b8a47de5ad47b67583ba9a4e57947fead8c2e22c64902f",
+  "deadline_enforcement": "External reviewed dispatcher starts runner in new process group; 14400s alarm then bounded SIGTERM/SIGKILL, failed status and no retry"
+}

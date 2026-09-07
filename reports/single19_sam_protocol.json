@@ -1,0 +1,34 @@
+{
+  "status": "prepared_pending_review_not_armed",
+  "package": "/home/lockr/projects/ai_challenge_main_stage/reports/single19_sam_package",
+  "package_manifest_sha256": "96e219374e1330883317f7f6137bfdff641117cd0882cfaa06e88258d03f7d62",
+  "archive_sha256": "f4b39f4ad6f37fa8582f727b1e9b7159c01b958268393cf3a23d1fdbc2774014",
+  "archive_bytes": 4484562,
+  "output": "/home/lockr/projects/ai_challenge_main_stage/reports/single19_sam_gate",
+  "source_sha256": {
+    "scripts/single19_sam_launch.py": "619ab940ec57e1c6f0c5a47e5c1efd049225de7520376751337610bf6ead730c",
+    "scripts/single19_sam_gate.py": "ad3204de44c92c34124caffb43cd754df66a4d20162edf3da8a4671db760cb70",
+    "src/single19_sam.py": "6f554edd2c30cc180d448293585745f8586daf68b52d587a6e4331763ee59fe5",
+    "tests/test_single19_sam.py": "cf6ac8df963bb49ebbffb4f9d8aa0c03f0536e95751b6f54838aa2477e92891a"
+  },
+  "device": "cpu",
+  "threads": 2,
+  "hard_timeout_seconds": 900,
+  "seeds": [
+    42,
+    43
+  ],
+  "arms": [
+    "rho0",
+    "rho005"
+  ],
+  "rho": [
+    0,
+    0.05
+  ],
+  "epochs": 8,
+  "batch": 64,
+  "GPU_launched": false,
+  "full_launched": false,
+  "future_cuda_note": "Not implemented. Late-block SAM requires full accumulation-window two-pass AMP/CUDA RNG handling, fresh shared GPU lease and measured memory gate; CPU primitive rejects CUDA. No GPU reservation needed for this CPU gate."
+}

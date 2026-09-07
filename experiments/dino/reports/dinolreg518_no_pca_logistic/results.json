@@ -1,0 +1,41 @@
+{
+  "cache": "data/dinov2_lreg518_screen",
+  "runs": [
+    {
+      "model": "logistic",
+      "C": 0.01,
+      "metrics": {
+        "quality_f1": 0.6646706586826348,
+        "artefacts_f1": 0.6385931979273317,
+        "score": 13.032638566099664
+      },
+      "max_iterations": 102,
+      "seconds": 4.324411228997633
+    },
+    {
+      "model": "logistic",
+      "C": 0.1,
+      "metrics": {
+        "quality_f1": 0.6613333333333333,
+        "artefacts_f1": 0.6273620609337044,
+        "score": 12.886953942670377
+      },
+      "max_iterations": 113,
+      "seconds": 7.16224317898741
+    },
+    {
+      "model": "logistic",
+      "C": 1.0,
+      "metrics": {
+        "quality_f1": 0.6149425287356322,
+        "artefacts_f1": 0.615957901380413,
+        "score": 12.309004301160451
+      },
+      "max_iterations": 90,
+      "seconds": 8.394013381010154
+    }
+  ],
+  "pca_components": 0,
+  "pca_variance_retained": null,
+  "note": "All transforms fit on train only. Thresholds fit on calibration. Reused development screening, not independent validation. Regularization sweep is model selection, not evidence of final score. Kernel ridge predictions clipped to [0,1]; not calibrated probabilities."
+}

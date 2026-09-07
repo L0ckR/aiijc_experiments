@@ -1,0 +1,145 @@
+{
+  "rows": 8964,
+  "reports": {
+    "png_file": {
+      "unique_inputs": 8964,
+      "duplicate_groups": 0,
+      "duplicate_rows": 0,
+      "conflicting_groups": 0,
+      "cross_fold_groups": 0,
+      "groups": [],
+      "deterministic_group_ceiling": {
+        "per_label_f1": {
+          "OUTPUT:abstract": 1.0,
+          "OUTPUT:artifacts": 1.0,
+          "OUTPUT:intersection": 1.0,
+          "OUTPUT:lowpoly": 1.0,
+          "OUTPUT:noisy": 1.0,
+          "OUTPUT:open": 1.0,
+          "OUTPUT:partial": 1.0,
+          "OUTPUT:scale": 1.0,
+          "OUTPUT:set": 1.0,
+          "OUTPUT:simple": 1.0,
+          "OUTPUT:quality": 1.0
+        },
+        "quality_f1": 1.0,
+        "artefacts_f1": 1.0,
+        "score": 20.0
+      }
+    },
+    "decoded_rgb": {
+      "unique_inputs": 8964,
+      "duplicate_groups": 0,
+      "duplicate_rows": 0,
+      "conflicting_groups": 0,
+      "cross_fold_groups": 0,
+      "groups": [],
+      "deterministic_group_ceiling": {
+        "per_label_f1": {
+          "OUTPUT:abstract": 1.0,
+          "OUTPUT:artifacts": 1.0,
+          "OUTPUT:intersection": 1.0,
+          "OUTPUT:lowpoly": 1.0,
+          "OUTPUT:noisy": 1.0,
+          "OUTPUT:open": 1.0,
+          "OUTPUT:partial": 1.0,
+          "OUTPUT:scale": 1.0,
+          "OUTPUT:set": 1.0,
+          "OUTPUT:simple": 1.0,
+          "OUTPUT:quality": 1.0
+        },
+        "quality_f1": 1.0,
+        "artefacts_f1": 1.0,
+        "score": 20.0
+      }
+    },
+    "frozen_siglip_descriptor": {
+      "unique_inputs": 8964,
+      "duplicate_groups": 0,
+      "duplicate_rows": 0,
+      "conflicting_groups": 0,
+      "cross_fold_groups": 0,
+      "groups": [],
+      "deterministic_group_ceiling": {
+        "per_label_f1": {
+          "OUTPUT:abstract": 1.0,
+          "OUTPUT:artifacts": 1.0,
+          "OUTPUT:intersection": 1.0,
+          "OUTPUT:lowpoly": 1.0,
+          "OUTPUT:noisy": 1.0,
+          "OUTPUT:open": 1.0,
+          "OUTPUT:partial": 1.0,
+          "OUTPUT:scale": 1.0,
+          "OUTPUT:set": 1.0,
+          "OUTPUT:simple": 1.0,
+          "OUTPUT:quality": 1.0
+        },
+        "quality_f1": 1.0,
+        "artefacts_f1": 1.0,
+        "score": 20.0
+      }
+    },
+    "decoded_rgb_plus_geometry": {
+      "unique_inputs": 8964,
+      "duplicate_groups": 0,
+      "duplicate_rows": 0,
+      "conflicting_groups": 0,
+      "cross_fold_groups": 0,
+      "groups": [],
+      "deterministic_group_ceiling": {
+        "per_label_f1": {
+          "OUTPUT:abstract": 1.0,
+          "OUTPUT:artifacts": 1.0,
+          "OUTPUT:intersection": 1.0,
+          "OUTPUT:lowpoly": 1.0,
+          "OUTPUT:noisy": 1.0,
+          "OUTPUT:open": 1.0,
+          "OUTPUT:partial": 1.0,
+          "OUTPUT:scale": 1.0,
+          "OUTPUT:set": 1.0,
+          "OUTPUT:simple": 1.0,
+          "OUTPUT:quality": 1.0
+        },
+        "quality_f1": 1.0,
+        "artefacts_f1": 1.0,
+        "score": 20.0
+      },
+      "geometry_computed": false,
+      "note": "No image/descriptor collision exists, so adding geometry cannot create a complete-input collision; geometry evaluation unnecessary."
+    },
+    "frozen_siglip_descriptor_plus_geometry": {
+      "unique_inputs": 8964,
+      "duplicate_groups": 0,
+      "duplicate_rows": 0,
+      "conflicting_groups": 0,
+      "cross_fold_groups": 0,
+      "groups": [],
+      "deterministic_group_ceiling": {
+        "per_label_f1": {
+          "OUTPUT:abstract": 1.0,
+          "OUTPUT:artifacts": 1.0,
+          "OUTPUT:intersection": 1.0,
+          "OUTPUT:lowpoly": 1.0,
+          "OUTPUT:noisy": 1.0,
+          "OUTPUT:open": 1.0,
+          "OUTPUT:partial": 1.0,
+          "OUTPUT:scale": 1.0,
+          "OUTPUT:set": 1.0,
+          "OUTPUT:simple": 1.0,
+          "OUTPUT:quality": 1.0
+        },
+        "quality_f1": 1.0,
+        "artefacts_f1": 1.0,
+        "score": 20.0
+      },
+      "geometry_computed": false,
+      "note": "No image/descriptor collision exists, so adding geometry cannot create a complete-input collision; geometry evaluation unnecessary."
+    }
+  },
+  "seconds": 209.3318868499773,
+  "threads": 2,
+  "original_manifest": "outputs/full_refit/siglip/png_ranges.json",
+  "manifest_sha256": "b38d4898e4f22b65a0fb7644e1bdd8fd5b1e059568ad3ae254bf17cf15114699",
+  "prior_audit": "models_stat_v1/data_audit.json",
+  "note": "This is an oracle ceiling imposed only by exact input collisions, not an achievable test/LB prediction or estimate of irreducible label noise. No thresholds, models, labels, folds, or source features were modified. Image-only collisions never imply full-input impossibility when geometry differs."
+}

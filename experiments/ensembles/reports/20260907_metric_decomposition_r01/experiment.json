@@ -1,0 +1,50 @@
+{
+  "id": "20260907_metric_decomposition_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Exact metric decomposition can identify which label contributions drive the eight cached fold-0 blend scores and whether enforcing quality=1 iff no predicted defects improves the already calibrated binary predictions.",
+  "baseline_id": "20260907_blend_selection_fold0_r01",
+  "created_at": "2026-09-06T21:56:41Z",
+  "updated_at": "2026-09-06T21:56:41Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Diagnostic complete. Ground-truth quality equals no-defects on all 8964 rows, but post-threshold logical forcing reduces score for every cached recipe by 0.292940 to 0.560103; do not apply forcing to these predictions. This does not preclude a separately calibrated probabilistic consistency method.",
+  "protocol": {
+    "data": "data/AIC_data/train.csv",
+    "target": "Ten defect labels plus quality, with quality=1 meaning no defects",
+    "split": "The exact 3003 ordered fold-0 IDs stored by 20260907_blend_selection_fold0_r01",
+    "fold": 0,
+    "seed": null,
+    "preprocessing": "No probability processing; decompose the persisted cross-fit binary predictions. For the diagnostic only, replace quality prediction with the logical no-predicted-defects indicator.",
+    "calibration": "Inherited fixed cross-fit predictions; no refitting or recalibration in this analysis.",
+    "metric": "10 * F1(quality) + 10 * weighted-F1(defects), where each defect F1 weight is its positive support divided by total positive support over the ten defects."
+  },
+  "provenance": {
+    "command": "experiments/ensembles/reports/20260907_metric_decomposition_r01/command.txt",
+    "configuration": "experiments/ensembles/reports/20260907_metric_decomposition_r01/config.json",
+    "script": "experiments/ensembles/reports/20260907_metric_decomposition_r01/analysis.py",
+    "script_sha256": "1489bd165ab7496b7a125608ba91f62ff94a3e22c086def65a9658b10be72216",
+    "config_sha256": "604a1fe9c5db3b6ebd270f2e68a94d66ae26088acebbc079dccebccc2a2bd843",
+    "source_results_sha256": "d6aa10bf5419bf33f21ea490de8424c7bb4316ead25184e17ad5fe60093a4010",
+    "source_predictions_sha256": "27a48a8ab1a051b50389d93b1e04ee3488c8f68397a6ede9497965e14f94ce20",
+    "decomposition_results_sha256": "c99c2f81e26de23645765a9840bfef3b62480fab39e1ebf11a9f9b9e8862dfe3",
+    "cpu_gpu": "CPU only; no GPU, Colab, or network",
+    "repository_commit": null,
+    "uncommitted_relevant_files": [
+      "experiments/ensembles/reports/20260907_metric_decomposition_r01/analysis.py",
+      "experiments/ensembles/reports/20260907_metric_decomposition_r01/config.json",
+      "experiments/ensembles/reports/20260907_metric_decomposition_r01/command.txt",
+      "experiments/ensembles/reports/20260907_metric_decomposition_r01/results.json"
+    ]
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_metric_decomposition_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_metric_decomposition_r01/command.txt",
+    "analysis": "experiments/ensembles/reports/20260907_metric_decomposition_r01/analysis.py",
+    "results": "experiments/ensembles/reports/20260907_metric_decomposition_r01/results.json"
+  },
+  "observations": {
+    "measured": "Full train and evaluation fold have zero quality/no-defect label contradictions. Exact per-label precision, recall, F1, TP/FP/FN, support weights, additive score contributions, baseline deltas, and logical-forcing diagnostics are in results.json for all eight recipes.",
+    "limitations": "The source predictions are exploratory development-fold cross-fit outputs from selected historical models. Logical forcing is evaluated after their existing thresholds and is not a newly calibrated probabilistic model."
+  }
+}

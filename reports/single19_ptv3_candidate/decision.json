@@ -1,0 +1,146 @@
+{
+  "model": "Pointcept/PointTransformerV3",
+  "checkpoint_variant": "scannet200-semseg-pt-v3m1-0-base/model/model_best.pth",
+  "component": "encoder via cls_mode=True;512D coarse tokens",
+  "family_independence": "PTv3 sparse/serialized hierarchical transformer; not Uni3D-derived or excluded point/VAE lanes",
+  "not_sonata": true,
+  "pretraining_type": "supervised ScanNet200 segmentation, transfer pretrained for organizer labels",
+  "license_availability": "GO",
+  "bounded_cpu_research": "GO",
+  "pretrained_execution": "NO-GO",
+  "gpu": "NO-GO",
+  "full_cache": "NO-GO",
+  "code_license": "MIT",
+  "author_weight_card_license": "MIT",
+  "code_revision": "3229e9b7de1770c8ad17c316f8e349982de509f8",
+  "weight_revision": "5e25cfaf759289b03db1f90f143b3dc5172929d3",
+  "weight_file": {
+    "rfilename": "scannet200-semseg-pt-v3m1-0-base/model/model_best.pth",
+    "blobId": "9b74a46010f21d2ad725af53cbb4f234177cc332",
+    "size": 554758440,
+    "lfs": {
+      "sha256": "426355a950a4c86abdd191a464bc3598241a23601fde17b42f08d536a08fab88",
+      "size": 554758440,
+      "pointerSize": 134
+    }
+  },
+  "weight_head": {
+    "url": "https://huggingface.co/Pointcept/PointTransformerV3/resolve/5e25cfaf759289b03db1f90f143b3dc5172929d3/scannet200-semseg-pt-v3m1-0-base/model/model_best.pth",
+    "method": "HEAD",
+    "status": 200,
+    "content_length": "554758440",
+    "content_type": "application/octet-stream",
+    "checkpoint_body_bytes_read": 0
+  },
+  "checkpoint_body_bytes_read": 0,
+  "full_sha_verified": false,
+  "checkpoint_schema_verified": false,
+  "source_model_params_author_log": 46179272,
+  "encoder_parameter_count_verified": false,
+  "input": {
+    "coordinates": "separate Nx3 coord",
+    "features": "Nx6 normalizedRGB + normals",
+    "grid_size_author": 0.02,
+    "coordinate_scale": "ScanNet metric indoor units; CAD adapter not established",
+    "encoder_channels": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "encoder_depths": [
+      2,
+      2,
+      2,
+      6,
+      2
+    ],
+    "encoder_heads": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "patch_size_author": 1024,
+    "proposed_nonflash_patch_variant": 128,
+    "raw_adapter_implemented": false
+  },
+  "memory_estimates_gib": {
+    "full_model_fp32_weights": 0.1720311939716339,
+    "full_model_fp16_weights": 0.08601559698581696,
+    "full_model_fp32_adam_baseline": 0.6881247758865356,
+    "proposed_future_cap": 8,
+    "required_free": 9
+  },
+  "actual_t4_peak_measured": false,
+  "attention": "direct flash_attn varlen call or explicit dense patch-local path; NOT torch SDPA",
+  "dependency_status": {
+    "spconv": {
+      "available": false,
+      "version": null
+    },
+    "torch_scatter": {
+      "available": false,
+      "version": null
+    },
+    "flash_attn": {
+      "available": false,
+      "version": null
+    },
+    "addict": {
+      "available": false,
+      "version": null
+    },
+    "torch": {
+      "available": true,
+      "version": "2.14.0"
+    },
+    "timm": {
+      "available": true,
+      "version": "1.0.29"
+    }
+  },
+  "blockers": [
+    "CAD metric-grid/neutralRGB/raw-normal adapter not validated",
+    "spconv/torch_scatter/addict missing",
+    "Original FlashAttention path unvalidated on T4; non-Flash128 changes receptive field",
+    "Pinned project submodule lacks expected PTv3 module path; detached model/runtime matching unverified",
+    "No checkpoint state strict load or encoder-only key audit",
+    "Actual T4 sparse/attention memory peak unmeasured"
+  ],
+  "score_above_19_evidence": false,
+  "actions": {
+    "big_download": false,
+    "checkpoint_deserialization": false,
+    "gpu": false,
+    "colab": false,
+    "active_jobs_modified": false
+  },
+  "sources": {
+    "code": "https://github.com/Pointcept/PointTransformerV3/tree/3229e9b7de1770c8ad17c316f8e349982de509f8",
+    "model_card": "https://huggingface.co/Pointcept/PointTransformerV3/blob/5e25cfaf759289b03db1f90f143b3dc5172929d3/README.md",
+    "config": "https://huggingface.co/Pointcept/PointTransformerV3/blob/5e25cfaf759289b03db1f90f143b3dc5172929d3/scannet200-semseg-pt-v3m1-0-base/config.py",
+    "flash_support": "https://github.com/Dao-AILab/flash-attention#nvidia-cuda-support"
+  },
+  "metadata_sha256": {
+    "metadata/LICENSE": "8e293fb7c93586fb19294bcae2096755b467e465b010b1547f5658a3df1682ab",
+    "metadata/README.md": "4da09dd42c24aed50247772bf4fd3555bd97a105b0aa8df01f0273870e43983e",
+    "metadata/checkpoint_head.json": "e4aec9e0b2c99d83963342bfb2c0e8ff1f5f92dd519243aca1679d69ff174d24",
+    "metadata/dependency_status.json": "2085d7ed13c247907b9fa7288eb7a913a1302fc852fbb9a19904ecfe591e8eef",
+    "metadata/github.json": "661c3d69d7b5b71e2b87f108d4f8d12dc1578629e1f805957d965c3b54b16600",
+    "metadata/hf.json": "38b329259ed88c1d9a8e9b668adfba2e7e6b3e29a7022b9e2feb23a50fcc7b5a",
+    "metadata/hf__README.md": "46b69b8c2a851cb42094af3904621b03569a040145a4566deb96c3b49362314c",
+    "metadata/hf__scannet200-semseg-pt-v3m1-0-base__config.py": "3422933fea4fe2f3afc229a64f7bc6b08c5c769aa8bacda123d40b358b13ba0a",
+    "metadata/model.py": "695372fe66630656b158bd2697e9874a5919c255cc8d90a0b9bd60e3fb833461",
+    "metadata/pointcept__LICENSE": "33287c1b71d0ce42d2a9d96e4451ef7668362733dc72c11973c3de1181b18153",
+    "metadata/pointcept__pointcept__datasets__transform.py": "1f206f0808a59b2f9cfc00d685aa3314bad501643cd4c1fed1e8d2a09cc93ad3",
+    "metadata/pointcept__pointcept__engines__hooks__default.py": "6baf7bf58b81121803618363940d256c75e7f34c231045c37a0d14870a5c77f9",
+    "metadata/pointcept__pointcept__models__default.py": "f975e31be497531b15cbf6318ea0ee9b852219adbb4bf6aa6e71626b7f21ba9a",
+    "metadata/pointcept_github.json": "41eb4469e5569161a7fb09daefa6ec1d42aa61eeeff57c96d597744e9c144ffd",
+    "metadata/train_log_prefix.txt": "7278add72518891206926b293c56e9ef9425a2da41d2b6810dc715cc6adb9afe",
+    "metadata/train_log_prefix_receipt.json": "f0d68d22127aaaabb7d433a631ee8f188b4b530819070a3c45ee33b63ad608dd",
+    "metadata/tree.json": "09bc95b1fa44b4c2443dbe184b07df8efd06b0601038a9125c000e7308763aa9"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "quality_ap": {
+    "resolution512": 0.8383155615832394,
+    "pool_last4": 0.8361914803412722,
+    "metric_last4": 0.8344835378909142
+  },
+  "quality_ap_deltas": {
+    "pool_last4": 0.0021240812419671684,
+    "metric_last4": 0.0038320236923251594
+  },
+  "comparisons": {
+    "versus_pool_last4": {
+      "rows": 2965,
+      "fold": 1,
+      "paths": {
+        "baseline": "reports/single19_pool_fold1_independent/oof_image_fold_1.csv",
+        "candidate": "reports/single19_resolution512_fold1/oof_image_fold_1.csv"
+      },
+      "results": {
+        "baseline": {
+          "cross_calibrated": {
+            "quality_f1": 0.7437837837837837,
+            "artefacts_f1": 0.6939817535463193,
+            "score": 14.37765537330103
+          },
+          "same_rows_tuned": {
+            "quality_f1": 0.7534685165421559,
+            "artefacts_f1": 0.7049180619336616,
+            "score": 14.583865784758174
+          },
+          "per_label_f1": {
+            "OUTPUT:abstract": 0.7625570776255708,
+            "OUTPUT:artifacts": 0.3153846153846154,
+            "OUTPUT:intersection": 0.1037037037037037,
+            "OUTPUT:lowpoly": 0.647887323943662,
+            "OUTPUT:noisy": 0.8554979850316637,
+            "OUTPUT:open": 0.34558823529411764,
+            "OUTPUT:partial": 0.6228373702422145,
+            "OUTPUT:scale": 0.2616822429906542,
+            "OUTPUT:set": 0.646875,
+            "OUTPUT:simple": 0.7424023154848046,
+            "OUTPUT:quality": 0.7437837837837837
+          }
+        },
+        "candidate": {
+          "cross_calibrated": {
+            "quality_f1": 0.7469879518072289,
+            "artefacts_f1": 0.6916837746943741,
+            "score": 14.386717265016031
+          },
+          "same_rows_tuned": {
+            "quality_f1": 0.7533039647577092,
+            "artefacts_f1": 0.7035812865855473,
+            "score": 14.568852513432567
+          },
+          "per_label_f1": {
+            "OUTPUT:abstract": 0.764774044032445,
+            "OUTPUT:artifacts": 0.30711610486891383,
+            "OUTPUT:intersection": 0.13008130081300814,
+            "OUTPUT:lowpoly": 0.6507537688442211,
+            "OUTPUT:noisy": 0.8546712802768166,
+            "OUTPUT:open": 0.32,
+            "OUTPUT:partial": 0.5912408759124088,
+            "OUTPUT:scale": 0.25263157894736843,
+            "OUTPUT:set": 0.6460587326120556,
+            "OUTPUT:simple": 0.7440890125173852,
+            "OUTPUT:quality": 0.7469879518072289
+          }
+        }
+      },
+      "delta": 0.00906189171500138,
+      "paired_bootstrap_95": [
+        -0.15621484042676878,
+        0.1602164614282592
+      ],
+      "note": "Individual models, no blending. Same original validation IDs. Within-fold calibration for fold>=0; original-fold calibration for full OOF. Checkpoint/feature selection already used validation labels: not nested or independent validation."
+    },
+    "versus_metric_last4": {
+      "rows": 2965,
+      "fold": 1,
+      "paths": {
+        "baseline": "reports/single19_metric_fold1_epoch1/oof_image_fold_1.csv",
+        "candidate": "reports/single19_resolution512_fold1/oof_image_fold_1.csv"
+      },
+      "results": {
+        "baseline": {
+          "cross_calibrated": {
+            "quality_f1": 0.7326086956521739,
+            "artefacts_f1": 0.6906781775015242,
+            "score": 14.23286873153698
+          },
+          "same_rows_tuned": {
+            "quality_f1": 0.7488888888888889,
+            "artefacts_f1": 0.704786292106107,
+            "score": 14.536751809949958
+          },
+          "per_label_f1": {
+            "OUTPUT:abstract": 0.7505773672055427,
+            "OUTPUT:artifacts": 0.32,
+            "OUTPUT:intersection": 0.1037037037037037,
+            "OUTPUT:lowpoly": 0.6314363143631436,
+            "OUTPUT:noisy": 0.855031267765776,
+            "OUTPUT:open": 0.34649122807017546,
+            "OUTPUT:partial": 0.6041666666666666,
+            "OUTPUT:scale": 0.27450980392156865,
+            "OUTPUT:set": 0.6507936507936508,
+            "OUTPUT:simple": 0.7436823104693141,
+            "OUTPUT:quality": 0.7326086956521739
+          }
+        },
+        "candidate": {
+          "cross_calibrated": {
+            "quality_f1": 0.7469879518072289,
+            "artefacts_f1": 0.6916837746943741,
+            "score": 14.386717265016031
+          },
+          "same_rows_tuned": {
+            "quality_f1": 0.7533039647577092,
+            "artefacts_f1": 0.7035812865855473,
+            "score": 14.568852513432567
+          },
+          "per_label_f1": {
+            "OUTPUT:abstract": 0.764774044032445,
+            "OUTPUT:artifacts": 0.30711610486891383,
+            "OUTPUT:intersection": 0.13008130081300814,
+            "OUTPUT:lowpoly": 0.6507537688442211,
+            "OUTPUT:noisy": 0.8546712802768166,
+            "OUTPUT:open": 0.32,
+            "OUTPUT:partial": 0.5912408759124088,
+            "OUTPUT:scale": 0.25263157894736843,
+            "OUTPUT:set": 0.6460587326120556,
+            "OUTPUT:simple": 0.7440890125173852,
+            "OUTPUT:quality": 0.7469879518072289
+          }
+        }
+      },
+      "delta": 0.15384853347905114,
+      "paired_bootstrap_95": [
+        -0.020105624666466412,
+        0.3214439977492013
+      ],
+      "note": "Individual models, no blending. Same original validation IDs. Within-fold calibration for fold>=0; original-fold calibration for full OOF. Checkpoint/feature selection already used validation labels: not nested or independent validation."
+    }
+  },
+  "prediction_sha256": "17dc1b78357632e51d359d67068ec038904cf7941fa6352237410a39466331d5",
+  "note": "One-epoch/three-epoch-horizon same-fold resolution gate. Full-frame512 versus384, same last4 and pool trainability; deterministic positional interpolation is part of resolution treatment. Existing development fold and calibration are reused; no model blending."
+}

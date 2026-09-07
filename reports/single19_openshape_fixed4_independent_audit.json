@@ -1,0 +1,85 @@
+{
+  "status": "pass",
+  "audit_scope": "Exact terminal fixed four-run OpenShape saved-artifact audit; no experiment execution or mutation",
+  "runner_identity": {
+    "pid": 494664,
+    "starttime": "21157428",
+    "terminal_observed": true
+  },
+  "launcher_identity": {
+    "pid": 494575,
+    "starttime": "21157242",
+    "terminal_observed": true
+  },
+  "output_manifest_sha256": "12e0ab2be953fe508ddfca615ff6a03b403156eb01de25ebbf649599a0a7a17b",
+  "checks": {
+    "exact_runner_terminal": true,
+    "authoritative_complete_exit0": true,
+    "watcher_complete_exit0": true,
+    "atomic_manifest_exact_13": true,
+    "all_inventory_hashes_sizes_exact": true,
+    "launch_package_weight_source_pins": true,
+    "all_package_members_match": true,
+    "exact_four_result_rows": true,
+    "ids_labels_calibration_thresholds_metrics_ap_exact": true,
+    "paired_ci_exact": true,
+    "decision_recomputed_exact": true,
+    "standalone_gt19_no_go": true
+  },
+  "recomputed_runs": {
+    "frozen_42": {
+      "calibration_alpha": 0.75,
+      "calibration_rule": "max",
+      "thresholds_sha256": "c011b79d4937fef98d351d63bdc326aa297051525629fd3a2802d446f748019b",
+      "score": 10.861740389799316,
+      "quality_ap": 0.4857874355883972,
+      "exact": true
+    },
+    "frozen_43": {
+      "calibration_alpha": 0.9,
+      "calibration_rule": "max",
+      "thresholds_sha256": "c69a1de8405e5ab926e333553394f68f12b52010a7bd076bbe7a2e31cc3f23fc",
+      "score": 10.812042058030112,
+      "quality_ap": 0.48923006380838385,
+      "exact": true
+    },
+    "full_42": {
+      "calibration_alpha": 0.30000000000000004,
+      "calibration_rule": "product",
+      "thresholds_sha256": "434ffdc4a58a04c3e65dfbb8b06a132269311e428b5a5687b68229934caed3cc",
+      "score": 11.195209719760019,
+      "quality_ap": 0.4941987411017525,
+      "exact": true
+    },
+    "full_43": {
+      "calibration_alpha": 0.8500000000000001,
+      "calibration_rule": "max",
+      "thresholds_sha256": "84f727fa4ba3ad401c2cf0d120f396772834b6ea780b2c256d127c52050e423e",
+      "score": 10.846954038725533,
+      "quality_ap": 0.499500265859043,
+      "exact": true
+    }
+  },
+  "recomputed_paired": {
+    "seed_score_deltas": [
+      0.3334693299607032,
+      0.03491198069542101
+    ],
+    "mean_delta": 0.18419065532806211,
+    "replicates": 200,
+    "ci95": [
+      -0.017123560357550492,
+      0.3745735036729121
+    ]
+  },
+  "recomputed_decision": {
+    "mean_full_score": 11.021081879242775,
+    "target_defect_mean_ap_delta": -0.0017690313772120738,
+    "advance": false
+  },
+  "standalone_gt19": false,
+  "standalone_gt19_no_go_confirmed": true,
+  "best_observed_score": 11.195209719760019,
+  "best_to_19_gap": 7.804790280239981,
+  "no_experiment_run_or_mutation": true
+}

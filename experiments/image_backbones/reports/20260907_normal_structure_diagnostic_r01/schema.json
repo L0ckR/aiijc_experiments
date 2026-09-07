@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "object_count": 100,
+  "views_per_object": 6,
+  "crop_contract": "Split each original 1536x1024 composite at exact 3x2 boundaries, then bilinear resize each view to 128x128.",
+  "foreground_contract": "(1-min(R,G,B))>0.04; binary erosion by scale+1; both endpoints of every residual must remain foreground.",
+  "normal_decode": "normalize(2*RGB-1)",
+  "residual": "clip(1-dot(n0,n1),0,2)",
+  "fixed_scales_pixels": [1, 2, 4],
+  "fixed_directions": {
+    "horizontal": [0, 1],
+    "vertical": [1, 0],
+    "diag_down": [1, 1],
+    "diag_up": [1, -1]
+  },
+  "per_view_per_scale": [
+    "residual_horizontal",
+    "residual_vertical",
+    "residual_diag_down",
+    "residual_diag_up",
+    "residual_q90",
+    "directional_anisotropy",
+    "diagonal_axial_ratio",
+    "residual_lag1_coherence",
+    "high_residual_density",
+    "high_residual_largest_component",
+    "foreground_fraction"
+  ],
+  "view_aggregations": ["mean6", "std6"],
+  "new_feature_count": 66,
+  "complete_expanded_feature_names": "results.json/schema/new_features",
+  "existing_controls": [
+    "render_gradient1_mean",
+    "render_gradient2_mean",
+    "render_gradient4_mean",
+    "local_k8_roughness_mean",
+    "local_k24_roughness_mean",
+    "local_k64_roughness_mean"
+  ],
+  "spatial_coherence": {
+    "lag1": "Pearson correlation between adjacent valid pixels in the mean four-direction residual map.",
+    "high_threshold": "max(0.02, within-view residual q75)",
+    "largest_component": "largest 4-connected high-residual component divided by all high-residual pixels"
+  },
+  "selection": "All definitions fixed before group summaries; all 66 expanded values are reported; no feature selection or classifier fitting."
+}

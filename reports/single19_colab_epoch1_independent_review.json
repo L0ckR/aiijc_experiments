@@ -1,0 +1,76 @@
+{
+  "verified_snapshot": "outputs/single19_colab_ui_snapshots/20260906T165113_653107Z",
+  "verification": {
+    "rows": 3003,
+    "completed_epochs": 1,
+    "selected_best_epoch": 1,
+    "same_rows_tuned": {
+      "quality_f1": 0.7390396659707724,
+      "artefacts_f1": 0.7094623717802866,
+      "score": 14.48502037751059
+    },
+    "training_complete": false
+  },
+  "quality_ap": {
+    "historical": 0.7927298223054972,
+    "cloud": 0.8002454772329699
+  },
+  "results": {
+    "baseline": {
+      "cross_calibrated": {
+        "quality_f1": 0.7251585623678647,
+        "artefacts_f1": 0.7036484060555002,
+        "score": 14.288069684233648
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7341772151898734,
+        "artefacts_f1": 0.7122727777423146,
+        "score": 14.464499929321878
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7630057803468208,
+        "OUTPUT:artifacts": 0.38461538461538464,
+        "OUTPUT:intersection": 0.10218978102189781,
+        "OUTPUT:lowpoly": 0.6624843161856964,
+        "OUTPUT:noisy": 0.8539192399049881,
+        "OUTPUT:open": 0.35858585858585856,
+        "OUTPUT:partial": 0.5630252100840336,
+        "OUTPUT:scale": 0.3877551020408163,
+        "OUTPUT:set": 0.6770670826833073,
+        "OUTPUT:simple": 0.7520723436322532,
+        "OUTPUT:quality": 0.7251585623678647
+      }
+    },
+    "candidate": {
+      "cross_calibrated": {
+        "quality_f1": 0.7346514047866806,
+        "artefacts_f1": 0.6992585235232704,
+        "score": 14.339099283099511
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7390396659707724,
+        "artefacts_f1": 0.7094623717802866,
+        "score": 14.48502037751059
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7619047619047619,
+        "OUTPUT:artifacts": 0.3422459893048128,
+        "OUTPUT:intersection": 0.12021857923497267,
+        "OUTPUT:lowpoly": 0.6495098039215687,
+        "OUTPUT:noisy": 0.8484500574052812,
+        "OUTPUT:open": 0.3424657534246575,
+        "OUTPUT:partial": 0.5754716981132075,
+        "OUTPUT:scale": 0.3404255319148936,
+        "OUTPUT:set": 0.6980273141122914,
+        "OUTPUT:simple": 0.7494489346069066,
+        "OUTPUT:quality": 0.7346514047866806
+      }
+    }
+  },
+  "delta": 0.051029598865863335,
+  "paired_bootstrap_95": [
+    -0.13647203871480765,
+    0.286163073312346
+  ],
+  "note": "Cloud normal-flip epoch1 vs historical noflip best epoch2 selected from3. Conservative secondary comparison; exact epoch1 replay still pending. Development fold, no pristine holdout."
+}

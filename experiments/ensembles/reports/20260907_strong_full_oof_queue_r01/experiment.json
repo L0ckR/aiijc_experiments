@@ -1,0 +1,57 @@
+{
+  "id": "20260907_strong_full_oof_queue_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Obtain full8964 OOF for both strong components before further CPU stacking",
+  "baseline_id": "20260907_current_full_stacking_fold0_r01",
+  "created_at": "2026-09-06T22:59:11.817423+00:00",
+  "updated_at": "2026-09-07T00:12:39.072400+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train8964",
+    "target": "all11 labels",
+    "seed": 42,
+    "folds_source": "experiments/baseline_and_other/models/models/folds.csv",
+    "metric": "10*F1quality +10*support-weighted F1defects",
+    "calibration": "Validation-selected checkpoint and quality thresholds on each held fold; OOF excludes fold from gradient fitting but not checkpoint selection; development evidence",
+    "preprocessing": "6 original normal-map views; frozen cache head40 epochs then last4 blocks fine-tune3 epochs; statistics fit on training fold only"
+  },
+  "provenance": {
+    "commit": null,
+    "device": "NVIDIA RTX 4070 Ti SUPER local CUDA",
+    "source_sha256": {
+      "scripts/run_strong_oof_queue.py": "620fcda199abcd91b836862ef4280a22ec5a4e383335ef0a51126f8fc7d3aa6c",
+      "scripts/train_frozen_views.py": "2b7bd3402ea888908fc815579dc3a6e986c34aaef71146e9e3ff4ed81ed7ca9f",
+      "scripts/finetune_dinov2.py": "c4c4f5a5878e8be51593e58eccfd03142dfb9e24645cf2ba4dc0076c459fceaf",
+      "src/dino_stat_net.py": "6c6d2dbe9e33fe8d4a678b9dc91405c2afef91c955b249ff2bf53b7984019f5e",
+      "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+      "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+      "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+      "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd"
+    },
+    "dependencies": {
+      "numpy": "2.5.2",
+      "pandas": "3.0.5",
+      "torch": "2.14.0",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "timm": "1.0.29"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/command.txt",
+    "status": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/status.json",
+    "launcher": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/launcher.json",
+    "log": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/queue.log",
+    "analysis": "ANALYSIS.md",
+    "oof_siglip": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv",
+    "oof_dino": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv"
+  },
+  "observations": [
+    "Reuse existing SigLIP fold0 and fold1, DINO fold0. SigLIP fold1 used grad_scale1024 vs historical fold0 default65536; otherwise same40+3 epoch BCE last4 recipe. Full-refit test models already exist and are not repeated. One local GPU queue; CPU analysis proceeds separately.",
+    "CUDA training verified: SigLIP fold2 head completed40 epochs, fine-tune emits finite loss and advancing steps; current status uses per-stage actual process evidence."
+  ],
+  "decision": "Full OOF ready for separately calibrated CPU analysis; no automatic submission"
+}

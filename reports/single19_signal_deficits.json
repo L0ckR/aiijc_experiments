@@ -1,0 +1,387 @@
+{
+  "source": "models_siglip2_metric_finetune_v1/oof_image_fold_0.csv",
+  "geometry_source": "models_stat_v1/oof_geometry.csv",
+  "rows": 3003,
+  "siglip_fixed_recipe": {
+    "quality_f1": 0.7341772151898734,
+    "artefacts_f1": 0.7122727777423146,
+    "score": 14.464499929321878
+  },
+  "geometry_fixed_recipe": {
+    "quality_f1": 0.6283018867924528,
+    "artefacts_f1": 0.6515383846058512,
+    "score": 12.79840271398304
+  },
+  "per_label": [
+    {
+      "label": "OUTPUT:quality",
+      "support": 457,
+      "crosscal_single_f1": 0.7251585623678647,
+      "crosscal_deficit_to_perfect": 2.748414376321353,
+      "siglip_raw_ap": 0.7927298223054972,
+      "stat_raw_ap": 0.6217690475336523,
+      "siglip_fixed_f1": 0.7341772151898734,
+      "stat_fixed_f1": 0.6283018867924528,
+      "siglip_fp": 143,
+      "siglip_fn": 109,
+      "siglip_fn_geo_correct": 47,
+      "siglip_fp_geo_correct": 52,
+      "geo_wrong_siglip_correct": 241
+    },
+    {
+      "label": "OUTPUT:simple",
+      "support": 643,
+      "crosscal_single_f1": 0.7520723436322532,
+      "crosscal_deficit_to_perfect": 0.5152471979458992,
+      "siglip_raw_ap": 0.8287250896220585,
+      "stat_raw_ap": 0.7917518802398478,
+      "siglip_fixed_f1": 0.753558052434457,
+      "stat_fixed_f1": 0.717391304347826,
+      "siglip_fp": 189,
+      "siglip_fn": 140,
+      "siglip_fn_geo_correct": 48,
+      "siglip_fp_geo_correct": 57,
+      "geo_wrong_siglip_correct": 166
+    },
+    {
+      "label": "OUTPUT:lowpoly",
+      "support": 369,
+      "crosscal_single_f1": 0.6624843161856964,
+      "crosscal_deficit_to_perfect": 0.40253163324976743,
+      "siglip_raw_ap": 0.7394846268803833,
+      "stat_raw_ap": 0.6007354784106615,
+      "siglip_fixed_f1": 0.6716232961586122,
+      "stat_fixed_f1": 0.56282722513089,
+      "siglip_fp": 167,
+      "siglip_fn": 98,
+      "siglip_fn_geo_correct": 15,
+      "siglip_fp_geo_correct": 77,
+      "geo_wrong_siglip_correct": 161
+    },
+    {
+      "label": "OUTPUT:noisy",
+      "support": 849,
+      "crosscal_single_f1": 0.8539192399049881,
+      "crosscal_deficit_to_perfect": 0.40084862741003596,
+      "siglip_raw_ap": 0.9273533923154222,
+      "stat_raw_ap": 0.8780845451121786,
+      "siglip_fixed_f1": 0.8590361445783132,
+      "stat_fixed_f1": 0.8111731843575419,
+      "siglip_fp": 98,
+      "siglip_fn": 136,
+      "siglip_fn_geo_correct": 47,
+      "siglip_fp_geo_correct": 16,
+      "geo_wrong_siglip_correct": 167
+    },
+    {
+      "label": "OUTPUT:open",
+      "support": 181,
+      "crosscal_single_f1": 0.35858585858585856,
+      "crosscal_deficit_to_perfect": 0.37522934581758116,
+      "siglip_raw_ap": 0.2813683140756985,
+      "stat_raw_ap": 0.2404653108219702,
+      "siglip_fixed_f1": 0.36363636363636365,
+      "stat_fixed_f1": 0.33528265107212474,
+      "siglip_fp": 107,
+      "siglip_fn": 117,
+      "siglip_fn_geo_correct": 30,
+      "siglip_fp_geo_correct": 39,
+      "geo_wrong_siglip_correct": 186
+    },
+    {
+      "label": "OUTPUT:set",
+      "support": 312,
+      "crosscal_single_f1": 0.6770670826833073,
+      "crosscal_deficit_to_perfect": 0.3256466393109506,
+      "siglip_raw_ap": 0.7499884938746558,
+      "stat_raw_ap": 0.6180840066691498,
+      "siglip_fixed_f1": 0.6921898928024502,
+      "stat_fixed_f1": 0.6341463414634146,
+      "siglip_fp": 115,
+      "siglip_fn": 86,
+      "siglip_fn_geo_correct": 26,
+      "siglip_fp_geo_correct": 37,
+      "geo_wrong_siglip_correct": 117
+    },
+    {
+      "label": "OUTPUT:abstract",
+      "support": 398,
+      "crosscal_single_f1": 0.7630057803468208,
+      "crosscal_deficit_to_perfect": 0.304860049844749,
+      "siglip_raw_ap": 0.8014066911876273,
+      "stat_raw_ap": 0.711697901546129,
+      "siglip_fixed_f1": 0.7745664739884393,
+      "stat_fixed_f1": 0.7067307692307693,
+      "siglip_fp": 132,
+      "siglip_fn": 63,
+      "siglip_fn_geo_correct": 18,
+      "siglip_fp_geo_correct": 60,
+      "geo_wrong_siglip_correct": 127
+    },
+    {
+      "label": "OUTPUT:artifacts",
+      "support": 145,
+      "crosscal_single_f1": 0.38461538461538464,
+      "crosscal_deficit_to_perfect": 0.2883993834220079,
+      "siglip_raw_ap": 0.31853581773265627,
+      "stat_raw_ap": 0.1797688635435807,
+      "siglip_fixed_f1": 0.3893805309734513,
+      "stat_fixed_f1": 0.24623115577889448,
+      "siglip_fp": 128,
+      "siglip_fn": 79,
+      "siglip_fn_geo_correct": 12,
+      "siglip_fp_geo_correct": 64,
+      "geo_wrong_siglip_correct": 169
+    },
+    {
+      "label": "OUTPUT:partial",
+      "support": 126,
+      "crosscal_single_f1": 0.5630252100840336,
+      "crosscal_deficit_to_perfect": 0.17795353435491842,
+      "siglip_raw_ap": 0.6574698298606857,
+      "stat_raw_ap": 0.603250737861975,
+      "siglip_fixed_f1": 0.6007905138339921,
+      "stat_fixed_f1": 0.5550239234449761,
+      "siglip_fp": 51,
+      "siglip_fn": 50,
+      "siglip_fn_geo_correct": 2,
+      "siglip_fp_geo_correct": 35,
+      "geo_wrong_siglip_correct": 29
+    },
+    {
+      "label": "OUTPUT:intersection",
+      "support": 35,
+      "crosscal_single_f1": 0.10218978102189781,
+      "crosscal_deficit_to_perfect": 0.10156224196584866,
+      "siglip_raw_ap": 0.07619461328635678,
+      "stat_raw_ap": 0.041554712336584684,
+      "siglip_fixed_f1": 0.14814814814814814,
+      "stat_fixed_f1": 0.09266409266409266,
+      "siglip_fp": 65,
+      "siglip_fn": 27,
+      "siglip_fn_geo_correct": 7,
+      "siglip_fp_geo_correct": 41,
+      "geo_wrong_siglip_correct": 191
+    },
+    {
+      "label": "OUTPUT:scale",
+      "support": 36,
+      "crosscal_single_f1": 0.3877551020408163,
+      "crosscal_deficit_to_perfect": 0.07123728612324051,
+      "siglip_raw_ap": 0.34389209458942127,
+      "stat_raw_ap": 0.23034723029065401,
+      "siglip_fixed_f1": 0.4077669902912621,
+      "stat_fixed_f1": 0.2641509433962264,
+      "siglip_fp": 46,
+      "siglip_fn": 15,
+      "siglip_fn_geo_correct": 1,
+      "siglip_fp_geo_correct": 41,
+      "geo_wrong_siglip_correct": 20
+    }
+  ],
+  "quality_failures": {
+    "false_positive_defects": {
+      "OUTPUT:abstract": 4,
+      "OUTPUT:artifacts": 11,
+      "OUTPUT:intersection": 11,
+      "OUTPUT:lowpoly": 42,
+      "OUTPUT:noisy": 39,
+      "OUTPUT:open": 15,
+      "OUTPUT:partial": 11,
+      "OUTPUT:scale": 3,
+      "OUTPUT:set": 11,
+      "OUTPUT:simple": 47
+    },
+    "fn_recovered_geo": 47,
+    "fp_rejected_geo": 52,
+    "raw_siglip_quality_p80_wrong": 72,
+    "raw_siglip_quality_p20_positive": 80,
+    "siglip_top_support_correct": 334,
+    "siglip_positive_bottom_half": 1,
+    "geometry_top_support_correct": 268,
+    "geometry_positive_bottom_half": 10
+  },
+  "note": "Deficits use existing cross-calibrated per-label F1; counts use saved fixed same-row/OOF-tuned recipes for diagnostics only, no new threshold fitting; not paired generalization score.",
+  "geometry_top_features": {
+    "OUTPUT:quality": [
+      {
+        "feature": "render_components_max",
+        "importance": 3.059686095409175
+      },
+      {
+        "feature": "render_largest_std",
+        "importance": 1.9465491556219676
+      },
+      {
+        "feature": "adjacent_normal_cos_median",
+        "importance": 1.833484141135809
+      },
+      {
+        "feature": "render_largest_min",
+        "importance": 1.7114053992946885
+      },
+      {
+        "feature": "duplicate_vertex_ratio",
+        "importance": 1.2886111707473582
+      },
+      {
+        "feature": "tri_normal2_entropy",
+        "importance": 1.1169664853113532
+      },
+      {
+        "feature": "tri_normal1_entropy",
+        "importance": 1.1072362411893757
+      }
+    ],
+    "OUTPUT:lowpoly": [
+      {
+        "feature": "tri_log_area_q99",
+        "importance": 1.9283530289187607
+      },
+      {
+        "feature": "tri_log_area_q95",
+        "importance": 1.576219030859802
+      },
+      {
+        "feature": "core_to_bbox",
+        "importance": 1.571941480054813
+      },
+      {
+        "feature": "render_center_x_mean",
+        "importance": 1.4603324704448104
+      },
+      {
+        "feature": "pca_2",
+        "importance": 1.403935180091899
+      },
+      {
+        "feature": "tri_log_area_q90",
+        "importance": 1.269800315945102
+      },
+      {
+        "feature": "tri_log_area_std",
+        "importance": 1.202657401428358
+      }
+    ],
+    "OUTPUT:open": [
+      {
+        "feature": "render_saturation_min",
+        "importance": 1.825104573668115
+      },
+      {
+        "feature": "tri_long_edge_entropy",
+        "importance": 1.5535663087035132
+      },
+      {
+        "feature": "render_perimeter_area_std",
+        "importance": 1.315412311579422
+      },
+      {
+        "feature": "tri_normal1_mean",
+        "importance": 1.2961060630550036
+      },
+      {
+        "feature": "weld_closed_edge_ratio",
+        "importance": 1.1206519630221323
+      },
+      {
+        "feature": "render_saturation_mean",
+        "importance": 1.05683681981844
+      },
+      {
+        "feature": "tri_normal_eigen0",
+        "importance": 1.041473212565035
+      }
+    ],
+    "OUTPUT:simple": [
+      {
+        "feature": "bbox_volume",
+        "importance": 4.258999474131039
+      },
+      {
+        "feature": "pca_2",
+        "importance": 2.710603092613643
+      },
+      {
+        "feature": "render_bbox_std",
+        "importance": 1.2681348946900357
+      },
+      {
+        "feature": "duplicate_vertex_ratio",
+        "importance": 1.2629296587315018
+      },
+      {
+        "feature": "tri_normal1_entropy",
+        "importance": 1.2252480591417123
+      },
+      {
+        "feature": "render_view4_normal2_entropy",
+        "importance": 1.1717621174458754
+      },
+      {
+        "feature": "render_center_y_std",
+        "importance": 1.0865072976056953
+      }
+    ],
+    "OUTPUT:noisy": [
+      {
+        "feature": "adjacent_normal_cos_q90",
+        "importance": 1.8116943309745843
+      },
+      {
+        "feature": "log_vertices",
+        "importance": 1.6675253873684426
+      },
+      {
+        "feature": "log_faces",
+        "importance": 1.56320015115472
+      },
+      {
+        "feature": "duplicate_vertex_ratio",
+        "importance": 1.3856203251735926
+      },
+      {
+        "feature": "weld_euler_over_faces",
+        "importance": 1.3591002637594276
+      },
+      {
+        "feature": "adjacent_normal_cos_median",
+        "importance": 1.343523400168774
+      },
+      {
+        "feature": "weld_largest_component_ratio",
+        "importance": 1.2671028204811352
+      }
+    ]
+  },
+  "quality_failure_structure": {
+    "quality_alpha": 0.9,
+    "rule": "product",
+    "quality_fp": 143,
+    "qfp_has_simple_lowpoly_noisy_truth": 112,
+    "qfp_also_predicted_any_defect": 51,
+    "qfp_true_defect_correctly_predicted": 40,
+    "top_geometry_features_already_in_neural": {
+      "render_components_max": true,
+      "render_largest_std": true,
+      "adjacent_normal_cos_median": true,
+      "tri_log_area_q99": true,
+      "bbox_volume": true,
+      "weld_closed_edge_ratio": true
+    }
+  },
+  "geometry_recovered_quality_error_truth_defect_counts": {
+    "OUTPUT:abstract": 3,
+    "OUTPUT:artifacts": 4,
+    "OUTPUT:intersection": 5,
+    "OUTPUT:lowpoly": 14,
+    "OUTPUT:noisy": 12,
+    "OUTPUT:open": 6,
+    "OUTPUT:partial": 5,
+    "OUTPUT:scale": 2,
+    "OUTPUT:set": 8,
+    "OUTPUT:simple": 16,
+    "OUTPUT:quality": 47
+  },
+  "shared_quality_errors": 153
+}

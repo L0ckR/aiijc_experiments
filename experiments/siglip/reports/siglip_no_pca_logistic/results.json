@@ -1,0 +1,41 @@
+{
+  "cache": "data/siglip2_so400m384",
+  "runs": [
+    {
+      "model": "logistic",
+      "C": 0.01,
+      "metrics": {
+        "quality_f1": 0.6527777777777778,
+        "artefacts_f1": 0.6383556996138138,
+        "score": 12.911334773915915
+      },
+      "max_iterations": 75,
+      "seconds": 2.8378240159945562
+    },
+    {
+      "model": "logistic",
+      "C": 0.1,
+      "metrics": {
+        "quality_f1": 0.5758754863813229,
+        "artefacts_f1": 0.6270032636016603,
+        "score": 12.028787499829832
+      },
+      "max_iterations": 95,
+      "seconds": 5.530183007998858
+    },
+    {
+      "model": "logistic",
+      "C": 1.0,
+      "metrics": {
+        "quality_f1": 0.6416382252559727,
+        "artefacts_f1": 0.6151673201916252,
+        "score": 12.56805545447598
+      },
+      "max_iterations": 77,
+      "seconds": 8.22563378000632
+    }
+  ],
+  "pca_components": 0,
+  "pca_variance_retained": null,
+  "note": "All transforms fit on train only. Thresholds fit on calibration. Reused development screening, not independent validation. Regularization sweep is model selection, not evidence of final score. Kernel ridge predictions clipped to [0,1]; not calibrated probabilities."
+}

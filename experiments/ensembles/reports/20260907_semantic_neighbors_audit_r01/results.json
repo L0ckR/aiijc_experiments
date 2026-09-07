@@ -1,0 +1,733 @@
+{
+  "baseline": "saved siglip_metric fold0 crosscal; not new full-OOF blend",
+  "method": "raw frozen six-view mean then L2 normalize; cosine exact NN; reference folds1/2 only; k1/5/15 predeclared; no labels used in search",
+  "results": {
+    "siglip": {
+      "cache": "data/siglip2_so400m384",
+      "shape": [
+        8964,
+        6,
+        2304
+      ],
+      "query_count": 3003,
+      "reference_count": 5961,
+      "train_quality_prevalence": 0.15349773527931554,
+      "summary": {
+        "all": {
+          "n": 3003,
+          "nn1_cosine_mean": 0.9361042380332947,
+          "nn1_cosine_median": 0.938387393951416,
+          "quality_knn1_positive_fraction": 0.1481851481851482,
+          "quality_knn1_agreement": 0.8361638361638362,
+          "quality_knn5_positive_fraction": 0.13892773892773894,
+          "quality_knn5_agreement": 0.839027639027639,
+          "quality_knn15_positive_fraction": 0.13821733821733823,
+          "quality_knn15_agreement": 0.8315240315240316,
+          "lowpoly_knn1_positive_fraction": 0.12687312687312688,
+          "lowpoly_knn1_agreement": 0.8461538461538461,
+          "lowpoly_knn5_positive_fraction": 0.13033633033633032,
+          "lowpoly_knn5_agreement": 0.8384282384282384,
+          "lowpoly_knn15_positive_fraction": 0.13111333111333112,
+          "lowpoly_knn15_agreement": 0.8327672327672329,
+          "simple_knn1_positive_fraction": 0.21678321678321677,
+          "simple_knn1_agreement": 0.8308358308358308,
+          "simple_knn5_positive_fraction": 0.20725940725940725,
+          "simple_knn5_agreement": 0.8278388278388278,
+          "simple_knn15_positive_fraction": 0.20659340659340658,
+          "simple_knn15_agreement": 0.8211344211344211
+        },
+        "quality_FP": {
+          "n": 146,
+          "nn1_cosine_mean": 0.929418683052063,
+          "nn1_cosine_median": 0.9361732006072998,
+          "quality_knn1_positive_fraction": 0.4589041095890411,
+          "quality_knn1_agreement": 0.541095890410959,
+          "quality_knn5_positive_fraction": 0.40273972602739727,
+          "quality_knn5_agreement": 0.5972602739726026,
+          "quality_knn15_positive_fraction": 0.3643835616438356,
+          "quality_knn15_agreement": 0.6356164383561644,
+          "lowpoly_knn1_positive_fraction": 0.17123287671232876,
+          "lowpoly_knn1_agreement": 0.5753424657534246,
+          "lowpoly_knn5_positive_fraction": 0.19589041095890408,
+          "lowpoly_knn5_agreement": 0.6136986301369862,
+          "lowpoly_knn15_positive_fraction": 0.18949771689497716,
+          "lowpoly_knn15_agreement": 0.6365296803652968,
+          "simple_knn1_positive_fraction": 0.1232876712328767,
+          "simple_knn1_agreement": 0.7191780821917808,
+          "simple_knn5_positive_fraction": 0.13835616438356166,
+          "simple_knn5_agreement": 0.7095890410958905,
+          "simple_knn15_positive_fraction": 0.14337899543378996,
+          "simple_knn15_agreement": 0.7164383561643836
+        },
+        "quality_TN": {
+          "n": 2400,
+          "nn1_cosine_mean": 0.9376541972160339,
+          "nn1_cosine_median": 0.9404057264328003,
+          "quality_knn1_positive_fraction": 0.07208333333333333,
+          "quality_knn1_agreement": 0.9279166666666666,
+          "quality_knn5_positive_fraction": 0.06791666666666667,
+          "quality_knn5_agreement": 0.9320833333333334,
+          "quality_knn15_positive_fraction": 0.07450000000000001,
+          "quality_knn15_agreement": 0.9254999999999999,
+          "lowpoly_knn1_positive_fraction": 0.11083333333333334,
+          "lowpoly_knn1_agreement": 0.8708333333333333,
+          "lowpoly_knn5_positive_fraction": 0.11424999999999999,
+          "lowpoly_knn5_agreement": 0.8582500000000001,
+          "lowpoly_knn15_positive_fraction": 0.11408333333333334,
+          "lowpoly_knn15_agreement": 0.8513055555555556,
+          "simple_knn1_positive_fraction": 0.23958333333333334,
+          "simple_knn1_agreement": 0.8295833333333333,
+          "simple_knn5_positive_fraction": 0.23008333333333336,
+          "simple_knn5_agreement": 0.8230833333333334,
+          "simple_knn15_positive_fraction": 0.22730555555555554,
+          "simple_knn15_agreement": 0.8159166666666666
+        },
+        "quality_FN": {
+          "n": 114,
+          "nn1_cosine_mean": 0.9331933856010437,
+          "nn1_cosine_median": 0.9339396953582764,
+          "quality_knn1_positive_fraction": 0.21052631578947367,
+          "quality_knn1_agreement": 0.21052631578947367,
+          "quality_knn5_positive_fraction": 0.23684210526315794,
+          "quality_knn5_agreement": 0.23684210526315794,
+          "quality_knn15_positive_fraction": 0.2321637426900585,
+          "quality_knn15_agreement": 0.2321637426900585,
+          "lowpoly_knn1_positive_fraction": 0.21929824561403508,
+          "lowpoly_knn1_agreement": 0.7807017543859649,
+          "lowpoly_knn5_positive_fraction": 0.21052631578947367,
+          "lowpoly_knn5_agreement": 0.7894736842105263,
+          "lowpoly_knn15_positive_fraction": 0.21169590643274858,
+          "lowpoly_knn15_agreement": 0.7883040935672515,
+          "simple_knn1_positive_fraction": 0.22807017543859648,
+          "simple_knn1_agreement": 0.7719298245614035,
+          "simple_knn5_positive_fraction": 0.16491228070175443,
+          "simple_knn5_agreement": 0.8350877192982458,
+          "simple_knn15_positive_fraction": 0.17485380116959062,
+          "simple_knn15_agreement": 0.8251461988304093
+        },
+        "quality_TP": {
+          "n": 343,
+          "nn1_cosine_mean": 0.9290728569030762,
+          "nn1_cosine_median": 0.9303655624389648,
+          "quality_knn1_positive_fraction": 0.5276967930029155,
+          "quality_knn1_agreement": 0.5276967930029155,
+          "quality_knn5_positive_fraction": 0.49096209912536454,
+          "quality_knn5_agreement": 0.49096209912536454,
+          "quality_knn15_positive_fraction": 0.45655976676384846,
+          "quality_knn15_agreement": 0.45655976676384846,
+          "lowpoly_knn1_positive_fraction": 0.18950437317784258,
+          "lowpoly_knn1_agreement": 0.8104956268221575,
+          "lowpoly_knn5_positive_fraction": 0.18833819241982505,
+          "lowpoly_knn5_agreement": 0.8116618075801748,
+          "lowpoly_knn15_positive_fraction": 0.1986394557823129,
+          "lowpoly_knn15_agreement": 0.8013605442176871,
+          "simple_knn1_positive_fraction": 0.09329446064139942,
+          "simple_knn1_agreement": 0.9067055393586005,
+          "simple_knn5_positive_fraction": 0.09096209912536443,
+          "simple_knn5_agreement": 0.9090379008746354,
+          "simple_knn15_positive_fraction": 0.09912536443148688,
+          "simple_knn15_agreement": 0.9008746355685133
+        },
+        "lowpoly_positive_quality_error": {
+          "n": 45,
+          "nn1_cosine_mean": 0.9341803789138794,
+          "nn1_cosine_median": 0.9396093487739563,
+          "quality_knn1_positive_fraction": 0.5777777777777777,
+          "quality_knn1_agreement": 0.4222222222222222,
+          "quality_knn5_positive_fraction": 0.45333333333333337,
+          "quality_knn5_agreement": 0.5466666666666666,
+          "quality_knn15_positive_fraction": 0.4133333333333333,
+          "quality_knn15_agreement": 0.5866666666666667,
+          "lowpoly_knn1_positive_fraction": 0.08888888888888889,
+          "lowpoly_knn1_agreement": 0.08888888888888889,
+          "lowpoly_knn5_positive_fraction": 0.1911111111111111,
+          "lowpoly_knn5_agreement": 0.1911111111111111,
+          "lowpoly_knn15_positive_fraction": 0.2177777777777778,
+          "lowpoly_knn15_agreement": 0.2177777777777778,
+          "simple_knn1_positive_fraction": 0.1111111111111111,
+          "simple_knn1_agreement": 0.8444444444444444,
+          "simple_knn5_positive_fraction": 0.11555555555555554,
+          "simple_knn5_agreement": 0.8222222222222222,
+          "simple_knn15_positive_fraction": 0.11111111111111109,
+          "simple_knn15_agreement": 0.8207407407407407
+        },
+        "lowpoly_positive_quality_correct": {
+          "n": 324,
+          "nn1_cosine_mean": 0.9286254048347473,
+          "nn1_cosine_median": 0.9310562014579773,
+          "quality_knn1_positive_fraction": 0.1419753086419753,
+          "quality_knn1_agreement": 0.8580246913580247,
+          "quality_knn5_positive_fraction": 0.13271604938271606,
+          "quality_knn5_agreement": 0.8672839506172839,
+          "quality_knn15_positive_fraction": 0.14238683127572016,
+          "quality_knn15_agreement": 0.8576131687242798,
+          "lowpoly_knn1_positive_fraction": 0.43209876543209874,
+          "lowpoly_knn1_agreement": 0.43209876543209874,
+          "lowpoly_knn5_positive_fraction": 0.39814814814814814,
+          "lowpoly_knn5_agreement": 0.39814814814814814,
+          "lowpoly_knn15_positive_fraction": 0.37181069958847734,
+          "lowpoly_knn15_agreement": 0.37181069958847734,
+          "simple_knn1_positive_fraction": 0.06790123456790123,
+          "simple_knn1_agreement": 0.9074074074074074,
+          "simple_knn5_positive_fraction": 0.08703703703703705,
+          "simple_knn5_agreement": 0.8944444444444445,
+          "simple_knn15_positive_fraction": 0.0831275720164609,
+          "simple_knn15_agreement": 0.8946502057613169
+        },
+        "simple_positive_quality_error": {
+          "n": 47,
+          "nn1_cosine_mean": 0.929634153842926,
+          "nn1_cosine_median": 0.9402536153793335,
+          "quality_knn1_positive_fraction": 0.48936170212765956,
+          "quality_knn1_agreement": 0.5106382978723404,
+          "quality_knn5_positive_fraction": 0.4170212765957446,
+          "quality_knn5_agreement": 0.5829787234042553,
+          "quality_knn15_positive_fraction": 0.36312056737588644,
+          "quality_knn15_agreement": 0.6368794326241136,
+          "lowpoly_knn1_positive_fraction": 0.1276595744680851,
+          "lowpoly_knn1_agreement": 0.7446808510638298,
+          "lowpoly_knn5_positive_fraction": 0.13617021276595745,
+          "lowpoly_knn5_agreement": 0.7446808510638298,
+          "lowpoly_knn15_positive_fraction": 0.1375886524822695,
+          "lowpoly_knn15_agreement": 0.7574468085106383,
+          "simple_knn1_positive_fraction": 0.2553191489361702,
+          "simple_knn1_agreement": 0.2553191489361702,
+          "simple_knn5_positive_fraction": 0.26382978723404255,
+          "simple_knn5_agreement": 0.26382978723404255,
+          "simple_knn15_positive_fraction": 0.28226950354609925,
+          "simple_knn15_agreement": 0.28226950354609925
+        },
+        "simple_positive_quality_correct": {
+          "n": 596,
+          "nn1_cosine_mean": 0.9332869648933411,
+          "nn1_cosine_median": 0.9381341338157654,
+          "quality_knn1_positive_fraction": 0.07214765100671142,
+          "quality_knn1_agreement": 0.9278523489932886,
+          "quality_knn5_positive_fraction": 0.07416107382550335,
+          "quality_knn5_agreement": 0.9258389261744966,
+          "quality_knn15_positive_fraction": 0.08165548098434004,
+          "quality_knn15_agreement": 0.91834451901566,
+          "lowpoly_knn1_positive_fraction": 0.053691275167785234,
+          "lowpoly_knn1_agreement": 0.9261744966442953,
+          "lowpoly_knn5_positive_fraction": 0.052684563758389265,
+          "lowpoly_knn5_agreement": 0.9238255033557046,
+          "lowpoly_knn15_positive_fraction": 0.05525727069351231,
+          "lowpoly_knn15_agreement": 0.9212527964205818,
+          "simple_knn1_positive_fraction": 0.639261744966443,
+          "simple_knn1_agreement": 0.639261744966443,
+          "simple_knn5_positive_fraction": 0.6070469798657718,
+          "simple_knn5_agreement": 0.6070469798657718,
+          "simple_knn15_positive_fraction": 0.5870246085011186,
+          "simple_knn15_agreement": 0.5870246085011186
+        }
+      },
+      "top_quality_disagreement_pairs": [
+        {
+          "stratum": "quality_FP",
+          "query_id": "caddfa78-2b24-4a8e-880b-803ee4607081",
+          "neighbor_id": "c2034de1-858f-47a6-978c-4f85b3794262",
+          "cosine": 0.9648834466934204,
+          "neighbor_fold": 1,
+          "query_labels": [
+            "lowpoly"
+          ],
+          "neighbor_labels": [
+            "quality"
+          ]
+        },
+        {
+          "stratum": "quality_FP",
+          "query_id": "b1e39e0e-2e61-474a-bea6-2d79de6fa87b",
+          "neighbor_id": "67b340b7-47f3-49a9-9384-5eee010b2fe8",
+          "cosine": 0.9618903398513794,
+          "neighbor_fold": 1,
+          "query_labels": [
+            "lowpoly"
+          ],
+          "neighbor_labels": [
+            "quality"
+          ]
+        },
+        {
+          "stratum": "quality_FP",
+          "query_id": "f0e54f9a-4b5c-429a-b849-dfe699a96dfe",
+          "neighbor_id": "ce01adf5-f8f5-4c73-ad5f-2e9dff2d6ff4",
+          "cosine": 0.9607343077659607,
+          "neighbor_fold": 2,
+          "query_labels": [
+            "simple"
+          ],
+          "neighbor_labels": [
+            "quality"
+          ]
+        },
+        {
+          "stratum": "quality_FP",
+          "query_id": "71815e82-35fa-4cb2-a795-5ff956793066",
+          "neighbor_id": "b2404b49-b7d9-4186-b411-fbf159edadd8",
+          "cosine": 0.9584593176841736,
+          "neighbor_fold": 2,
+          "query_labels": [
+            "simple"
+          ],
+          "neighbor_labels": [
+            "quality"
+          ]
+        },
+        {
+          "stratum": "quality_FP",
+          "query_id": "0cae68d7-9dbd-4a82-bb1b-0c2ab02d6e93",
+          "neighbor_id": "fb97a937-b4df-499e-bfa8-70ea4cbe2163",
+          "cosine": 0.956555962562561,
+          "neighbor_fold": 2,
+          "query_labels": [
+            "simple"
+          ],
+          "neighbor_labels": [
+            "quality"
+          ]
+        },
+        {
+          "stratum": "quality_FN",
+          "query_id": "c9ccc90f-8e8c-48af-bd62-9c1ca1252694",
+          "neighbor_id": "688d3a6e-0303-4a05-b31c-117be42493cf",
+          "cosine": 0.9861500263214111,
+          "neighbor_fold": 2,
+          "query_labels": [
+            "quality"
+          ],
+          "neighbor_labels": [
+            "lowpoly"
+          ]
+        },
+        {
+          "stratum": "quality_FN",
+          "query_id": "836ab9c0-7973-4a85-912a-32fd8d45bae2",
+          "neighbor_id": "0e149efc-8778-416f-80a3-d73e06f0e6b8",
+          "cosine": 0.9820621609687805,
+          "neighbor_fold": 1,
+          "query_labels": [
+            "quality"
+          ],
+          "neighbor_labels": [
+            "set"
+          ]
+        },
+        {
+          "stratum": "quality_FN",
+          "query_id": "df7cba81-08ba-415b-9b64-ddb36ae9fce3",
+          "neighbor_id": "3ddd4e6c-e39d-4ced-b74f-2ec91fcc8789",
+          "cosine": 0.9711164236068726,
+          "neighbor_fold": 1,
+          "query_labels": [
+            "quality"
+          ],
+          "neighbor_labels": [
+            "partial"
+          ]
+        },
+        {
+          "stratum": "quality_FN",
+          "query_id": "550d3ac4-c3b7-4c52-a423-77e0221e3176",
+          "neighbor_id": "c75d7cd7-f298-434e-9a91-90afe2ecef6a",
+          "cosine": 0.9672147631645203,
+          "neighbor_fold": 2,
+          "query_labels": [
+            "quality"
+          ],
+          "neighbor_labels": [
+            "set"
+          ]
+        },
+        {
+          "stratum": "quality_FN",
+          "query_id": "4d3fa6ab-6990-4e1d-a634-d9ba186dd3a4",
+          "neighbor_id": "234a02cd-2b00-40e3-903e-19c54938d11f",
+          "cosine": 0.9657590389251709,
+          "neighbor_fold": 2,
+          "query_labels": [
+            "quality"
+          ],
+          "neighbor_labels": [
+            "set"
+          ]
+        }
+      ],
+      "nn1_different_quality_total": 492,
+      "same_quality_cosine_median": 0.9401675462722778,
+      "different_quality_cosine_median": 0.9312838315963745
+    },
+    "dino": {
+      "cache": "data/dinov2_b336",
+      "shape": [
+        8964,
+        6,
+        1536
+      ],
+      "query_count": 3003,
+      "reference_count": 5961,
+      "train_quality_prevalence": 0.15349773527931554,
+      "summary": {
+        "all": {
+          "n": 3003,
+          "nn1_cosine_mean": 0.8127297759056091,
+          "nn1_cosine_median": 0.811878502368927,
+          "quality_knn1_positive_fraction": 0.14485514485514486,
+          "quality_knn1_agreement": 0.8328338328338328,
+          "quality_knn5_positive_fraction": 0.1417915417915418,
+          "quality_knn5_agreement": 0.8296370296370298,
+          "quality_knn15_positive_fraction": 0.1438783438783439,
+          "quality_knn15_agreement": 0.8221334221334222,
+          "lowpoly_knn1_positive_fraction": 0.12121212121212122,
+          "lowpoly_knn1_agreement": 0.8404928404928405,
+          "lowpoly_knn5_positive_fraction": 0.12554112554112554,
+          "lowpoly_knn5_agreement": 0.8366966366966369,
+          "lowpoly_knn15_positive_fraction": 0.12447552447552446,
+          "lowpoly_knn15_agreement": 0.8323010323010321,
+          "simple_knn1_positive_fraction": 0.23143523143523143,
+          "simple_knn1_agreement": 0.8281718281718282,
+          "simple_knn5_positive_fraction": 0.2354978354978355,
+          "simple_knn5_agreement": 0.8131868131868132,
+          "simple_knn15_positive_fraction": 0.23869463869463867,
+          "simple_knn15_agreement": 0.8034632034632035
+        },
+        "quality_FP": {
+          "n": 146,
+          "nn1_cosine_mean": 0.7961774468421936,
+          "nn1_cosine_median": 0.8040156364440918,
+          "quality_knn1_positive_fraction": 0.3767123287671233,
+          "quality_knn1_agreement": 0.6232876712328768,
+          "quality_knn5_positive_fraction": 0.36164383561643837,
+          "quality_knn5_agreement": 0.6383561643835617,
+          "quality_knn15_positive_fraction": 0.3433789954337899,
+          "quality_knn15_agreement": 0.6566210045662101,
+          "lowpoly_knn1_positive_fraction": 0.1917808219178082,
+          "lowpoly_knn1_agreement": 0.5821917808219178,
+          "lowpoly_knn5_positive_fraction": 0.2013698630136986,
+          "lowpoly_knn5_agreement": 0.6136986301369862,
+          "lowpoly_knn15_positive_fraction": 0.18995433789954339,
+          "lowpoly_knn15_agreement": 0.6315068493150685,
+          "simple_knn1_positive_fraction": 0.1917808219178082,
+          "simple_knn1_agreement": 0.7328767123287672,
+          "simple_knn5_positive_fraction": 0.20410958904109588,
+          "simple_knn5_agreement": 0.7178082191780821,
+          "simple_knn15_positive_fraction": 0.21004566210045666,
+          "simple_knn15_agreement": 0.7018264840182649
+        },
+        "quality_TN": {
+          "n": 2400,
+          "nn1_cosine_mean": 0.8162134885787964,
+          "nn1_cosine_median": 0.8153777122497559,
+          "quality_knn1_positive_fraction": 0.07708333333333334,
+          "quality_knn1_agreement": 0.9229166666666667,
+          "quality_knn5_positive_fraction": 0.07808333333333334,
+          "quality_knn5_agreement": 0.9219166666666666,
+          "quality_knn15_positive_fraction": 0.08519444444444443,
+          "quality_knn15_agreement": 0.9148055555555558,
+          "lowpoly_knn1_positive_fraction": 0.105,
+          "lowpoly_knn1_agreement": 0.8608333333333333,
+          "lowpoly_knn5_positive_fraction": 0.10875,
+          "lowpoly_knn5_agreement": 0.85525,
+          "lowpoly_knn15_positive_fraction": 0.10805555555555554,
+          "lowpoly_knn15_agreement": 0.8487222222222223,
+          "simple_knn1_positive_fraction": 0.24541666666666667,
+          "simple_knn1_agreement": 0.83375,
+          "simple_knn5_positive_fraction": 0.2486666666666667,
+          "simple_knn5_agreement": 0.8169999999999998,
+          "simple_knn15_positive_fraction": 0.25269444444444444,
+          "simple_knn15_agreement": 0.8054166666666667
+        },
+        "quality_FN": {
+          "n": 114,
+          "nn1_cosine_mean": 0.8093609809875488,
+          "nn1_cosine_median": 0.8091234564781189,
+          "quality_knn1_positive_fraction": 0.2631578947368421,
+          "quality_knn1_agreement": 0.2631578947368421,
+          "quality_knn5_positive_fraction": 0.21403508771929827,
+          "quality_knn5_agreement": 0.21403508771929827,
+          "quality_knn15_positive_fraction": 0.23742690058479532,
+          "quality_knn15_agreement": 0.23742690058479532,
+          "lowpoly_knn1_positive_fraction": 0.14035087719298245,
+          "lowpoly_knn1_agreement": 0.8596491228070176,
+          "lowpoly_knn5_positive_fraction": 0.20175438596491227,
+          "lowpoly_knn5_agreement": 0.7982456140350878,
+          "lowpoly_knn15_positive_fraction": 0.18479532163742693,
+          "lowpoly_knn15_agreement": 0.8152046783625732,
+          "simple_knn1_positive_fraction": 0.24561403508771928,
+          "simple_knn1_agreement": 0.7543859649122807,
+          "simple_knn5_positive_fraction": 0.24912280701754388,
+          "simple_knn5_agreement": 0.7508771929824563,
+          "simple_knn15_positive_fraction": 0.23099415204678364,
+          "simple_knn15_agreement": 0.7690058479532165
+        },
+        "quality_TP": {
+          "n": 343,
+          "nn1_cosine_mean": 0.7965189218521118,
+          "nn1_cosine_median": 0.801929235458374,
+          "quality_knn1_positive_fraction": 0.48104956268221577,
+          "quality_knn1_agreement": 0.48104956268221577,
+          "quality_knn5_positive_fraction": 0.4699708454810495,
+          "quality_knn5_agreement": 0.4699708454810495,
+          "quality_knn15_positive_fraction": 0.43848396501457737,
+          "quality_knn15_agreement": 0.43848396501457737,
+          "lowpoly_knn1_positive_fraction": 0.19825072886297376,
+          "lowpoly_knn1_agreement": 0.8017492711370262,
+          "lowpoly_knn5_positive_fraction": 0.18542274052478136,
+          "lowpoly_knn5_agreement": 0.8145772594752186,
+          "lowpoly_knn15_positive_fraction": 0.19144800777453835,
+          "lowpoly_knn15_agreement": 0.8085519922254617,
+          "simple_knn1_positive_fraction": 0.1457725947521866,
+          "simple_knn1_agreement": 0.8542274052478134,
+          "simple_knn5_positive_fraction": 0.1521865889212828,
+          "simple_knn5_agreement": 0.8478134110787172,
+          "simple_knn15_positive_fraction": 0.15549076773566567,
+          "simple_knn15_agreement": 0.8445092322643344
+        },
+        "lowpoly_positive_quality_error": {
+          "n": 45,
+          "nn1_cosine_mean": 0.8066239356994629,
+          "nn1_cosine_median": 0.8191193342208862,
+          "quality_knn1_positive_fraction": 0.4444444444444444,
+          "quality_knn1_agreement": 0.5555555555555556,
+          "quality_knn5_positive_fraction": 0.4177777777777777,
+          "quality_knn5_agreement": 0.5822222222222223,
+          "quality_knn15_positive_fraction": 0.37333333333333335,
+          "quality_knn15_agreement": 0.6266666666666667,
+          "lowpoly_knn1_positive_fraction": 0.13333333333333333,
+          "lowpoly_knn1_agreement": 0.13333333333333333,
+          "lowpoly_knn5_positive_fraction": 0.19999999999999996,
+          "lowpoly_knn5_agreement": 0.19999999999999996,
+          "lowpoly_knn15_positive_fraction": 0.21037037037037035,
+          "lowpoly_knn15_agreement": 0.21037037037037035,
+          "simple_knn1_positive_fraction": 0.15555555555555556,
+          "simple_knn1_agreement": 0.7555555555555555,
+          "simple_knn5_positive_fraction": 0.16444444444444448,
+          "simple_knn5_agreement": 0.7911111111111111,
+          "simple_knn15_positive_fraction": 0.1762962962962963,
+          "simple_knn15_agreement": 0.7762962962962963
+        },
+        "lowpoly_positive_quality_correct": {
+          "n": 324,
+          "nn1_cosine_mean": 0.7872719764709473,
+          "nn1_cosine_median": 0.7897539138793945,
+          "quality_knn1_positive_fraction": 0.19135802469135801,
+          "quality_knn1_agreement": 0.808641975308642,
+          "quality_knn5_positive_fraction": 0.17962962962962964,
+          "quality_knn5_agreement": 0.8203703703703702,
+          "quality_knn15_positive_fraction": 0.1862139917695473,
+          "quality_knn15_agreement": 0.8137860082304528,
+          "lowpoly_knn1_positive_fraction": 0.3734567901234568,
+          "lowpoly_knn1_agreement": 0.3734567901234568,
+          "lowpoly_knn5_positive_fraction": 0.36666666666666664,
+          "lowpoly_knn5_agreement": 0.36666666666666664,
+          "lowpoly_knn15_positive_fraction": 0.339917695473251,
+          "lowpoly_knn15_agreement": 0.339917695473251,
+          "simple_knn1_positive_fraction": 0.08950617283950617,
+          "simple_knn1_agreement": 0.8796296296296297,
+          "simple_knn5_positive_fraction": 0.09999999999999999,
+          "simple_knn5_agreement": 0.8728395061728393,
+          "simple_knn15_positive_fraction": 0.11255144032921811,
+          "simple_knn15_agreement": 0.8676954732510288
+        },
+        "simple_positive_quality_error": {
+          "n": 47,
+          "nn1_cosine_mean": 0.8174454569816589,
+          "nn1_cosine_median": 0.8264226913452148,
+          "quality_knn1_positive_fraction": 0.2765957446808511,
+          "quality_knn1_agreement": 0.723404255319149,
+          "quality_knn5_positive_fraction": 0.28510638297872337,
+          "quality_knn5_agreement": 0.7148936170212767,
+          "quality_knn15_positive_fraction": 0.27801418439716313,
+          "quality_knn15_agreement": 0.7219858156028369,
+          "lowpoly_knn1_positive_fraction": 0.10638297872340426,
+          "lowpoly_knn1_agreement": 0.7659574468085106,
+          "lowpoly_knn5_positive_fraction": 0.12765957446808512,
+          "lowpoly_knn5_agreement": 0.7702127659574469,
+          "lowpoly_knn15_positive_fraction": 0.1219858156028369,
+          "lowpoly_knn15_agreement": 0.7843971631205674,
+          "simple_knn1_positive_fraction": 0.3829787234042553,
+          "simple_knn1_agreement": 0.3829787234042553,
+          "simple_knn5_positive_fraction": 0.3787234042553191,
+          "simple_knn5_agreement": 0.3787234042553191,
+          "simple_knn15_positive_fraction": 0.36312056737588644,
+          "simple_knn15_agreement": 0.36312056737588644
+        },
+        "simple_positive_quality_correct": {
+          "n": 596,
+          "nn1_cosine_mean": 0.8790917992591858,
+          "nn1_cosine_median": 0.8830057978630066,
+          "quality_knn1_positive_fraction": 0.050335570469798654,
+          "quality_knn1_agreement": 0.9496644295302014,
+          "quality_knn5_positive_fraction": 0.054697986577181223,
+          "quality_knn5_agreement": 0.9453020134228187,
+          "quality_knn15_positive_fraction": 0.059060402684563765,
+          "quality_knn15_agreement": 0.9409395973154362,
+          "lowpoly_knn1_positive_fraction": 0.03859060402684564,
+          "lowpoly_knn1_agreement": 0.9278523489932886,
+          "lowpoly_knn5_positive_fraction": 0.046644295302013423,
+          "lowpoly_knn5_agreement": 0.928523489932886,
+          "lowpoly_knn15_positive_fraction": 0.04720357941834452,
+          "lowpoly_knn15_agreement": 0.927069351230425,
+          "simple_knn1_positive_fraction": 0.6593959731543624,
+          "simple_knn1_agreement": 0.6593959731543624,
+          "simple_knn5_positive_fraction": 0.6322147651006712,
+          "simple_knn5_agreement": 0.6322147651006712,
+          "simple_knn15_positive_fraction": 0.6170022371364654,
+          "simple_knn15_agreement": 0.6170022371364654
+        }
+      },
+      "top_quality_disagreement_pairs": [
+        {
+          "stratum": "quality_FP",
+          "query_id": "b1e39e0e-2e61-474a-bea6-2d79de6fa87b",
+          "neighbor_id": "67b340b7-47f3-49a9-9384-5eee010b2fe8",
+          "cosine": 0.8887822031974792,
+          "neighbor_fold": 1,
+          "query_labels": [
+            "lowpoly"
+          ],
+          "neighbor_labels": [
+            "quality"
+          ]
+        },
+        {
+          "stratum": "quality_FP",
+          "query_id": "9ee63aa5-7324-44e6-9efd-e05713cc4ee0",
+          "neighbor_id": "0b609079-e9db-410d-9f57-767e899448f0",
+          "cosine": 0.8747119903564453,
+          "neighbor_fold": 1,
+          "query_labels": [
+            "noisy"
+          ],
+          "neighbor_labels": [
+            "quality"
+          ]
+        },
+        {
+          "stratum": "quality_FP",
+          "query_id": "caddfa78-2b24-4a8e-880b-803ee4607081",
+          "neighbor_id": "c2034de1-858f-47a6-978c-4f85b3794262",
+          "cosine": 0.8741116523742676,
+          "neighbor_fold": 1,
+          "query_labels": [
+            "lowpoly"
+          ],
+          "neighbor_labels": [
+            "quality"
+          ]
+        },
+        {
+          "stratum": "quality_FP",
+          "query_id": "de8773e6-e8dd-43cd-aeed-947928a93ae6",
+          "neighbor_id": "a94f366f-f4d5-450d-babe-26cffce25f91",
+          "cosine": 0.8709826469421387,
+          "neighbor_fold": 2,
+          "query_labels": [
+            "simple"
+          ],
+          "neighbor_labels": [
+            "quality"
+          ]
+        },
+        {
+          "stratum": "quality_FP",
+          "query_id": "4ac2bd8e-d237-4de7-8617-4918060a8d8b",
+          "neighbor_id": "552ba0d1-c329-44be-acae-b950f0bc6a1d",
+          "cosine": 0.8675279021263123,
+          "neighbor_fold": 2,
+          "query_labels": [
+            "simple"
+          ],
+          "neighbor_labels": [
+            "quality"
+          ]
+        },
+        {
+          "stratum": "quality_FN",
+          "query_id": "c9ccc90f-8e8c-48af-bd62-9c1ca1252694",
+          "neighbor_id": "688d3a6e-0303-4a05-b31c-117be42493cf",
+          "cosine": 0.9903780817985535,
+          "neighbor_fold": 2,
+          "query_labels": [
+            "quality"
+          ],
+          "neighbor_labels": [
+            "lowpoly"
+          ]
+        },
+        {
+          "stratum": "quality_FN",
+          "query_id": "b66c2bce-dea9-4715-b56f-a5050615a831",
+          "neighbor_id": "07e02692-8258-4be6-86c5-8bbc525e0f94",
+          "cosine": 0.9704391956329346,
+          "neighbor_fold": 1,
+          "query_labels": [
+            "quality"
+          ],
+          "neighbor_labels": [
+            "simple"
+          ]
+        },
+        {
+          "stratum": "quality_FN",
+          "query_id": "a4068c25-f3b0-4046-a643-6fa98ded085b",
+          "neighbor_id": "cf04d6d9-5966-4d80-9272-d0a5cd96c62f",
+          "cosine": 0.9473114013671875,
+          "neighbor_fold": 1,
+          "query_labels": [
+            "quality"
+          ],
+          "neighbor_labels": [
+            "abstract"
+          ]
+        },
+        {
+          "stratum": "quality_FN",
+          "query_id": "ef540897-9945-432d-80d5-536490c0b8c2",
+          "neighbor_id": "6153787e-dd97-45b9-aeb8-30e66190de34",
+          "cosine": 0.9292118549346924,
+          "neighbor_fold": 1,
+          "query_labels": [
+            "quality"
+          ],
+          "neighbor_labels": [
+            "simple"
+          ]
+        },
+        {
+          "stratum": "quality_FN",
+          "query_id": "ed2724d4-3bca-4e57-9797-c03f42962bd1",
+          "neighbor_id": "ab829fe0-c98d-4ee7-bb91-1137b8a400bb",
+          "cosine": 0.926654577255249,
+          "neighbor_fold": 2,
+          "query_labels": [
+            "quality"
+          ],
+          "neighbor_labels": [
+            "set"
+          ]
+        }
+      ],
+      "nn1_different_quality_total": 502,
+      "same_quality_cosine_median": 0.8167111873626709,
+      "different_quality_cosine_median": 0.7994229197502136
+    }
+  },
+  "seconds": 5.620349347998854,
+  "peak_rss_mib": 588.6953125,
+  "threads": 2,
+  "training": false,
+  "gpu": false,
+  "source_hashes": {
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "reports/single19_error_oracle_audit/fold0_cross_calibrated.npz": "812fd6fc93c674fa31fa91b1d10b5e077a8026a21fc86fa61e4a9163cd92f724",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "/home/lockr/projects/ai_challenge_main_stage/experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/audit.py": "8531e4c9e869567326e4e8d9f4d94892bc5f89ae251104025d91a88b15b79383",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/siglip2_so400m384/config.json": "623d206bbfb4c02c2cd54e69713b5eff065a32530adb5050c8b07d2077dc9647",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/dinov2_b336/config.json": "a8be79d7b4b929c9ecbacab145f9551e67f6b5701db7dda8e55de5153d0ddf0f"
+  }
+}

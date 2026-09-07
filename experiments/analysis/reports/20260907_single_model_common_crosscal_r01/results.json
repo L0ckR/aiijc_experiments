@@ -1,0 +1,580 @@
+{
+  "protocol": "Existingcalibration_splits3partsseed2026; rawprobabilities fixedalpha1/noqualityconsistency; optimize_thresholds calonly. No alpha/rule/hyperparameter grid.",
+  "runs": [
+    {
+      "name": "siglip_metric",
+      "fold": 0,
+      "rows": 3003,
+      "source": "experiments/siglip/models/models_siglip2_metric_finetune_v1/oof_image_fold_0.csv",
+      "metrics": {
+        "quality_f1": 0.7295597484276729,
+        "artefacts_f1": 0.7036484060555002,
+        "score": 14.33208154483173
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.7630057803468208,
+          "support": 398,
+          "score_contribution": 0.9815006482806551
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.38461538461538464,
+          "support": 145,
+          "score_contribution": 0.1802496146387549
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.10218978102189781,
+          "support": 35,
+          "score_contribution": 0.011559929979852694
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.6624843161856964,
+          "support": 369,
+          "score_contribution": 0.7900992652634841
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8539192399049881,
+          "support": 849,
+          "score_contribution": 2.34317205778712
+        },
+        "OUTPUT:open": {
+          "f1": 0.35858585858585856,
+          "support": 181,
+          "score_contribution": 0.2097738862444745
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5630252100840336,
+          "support": 126,
+          "score_contribution": 0.22928628464960646
+        },
+        "OUTPUT:scale": {
+          "f1": 0.3877551020408163,
+          "support": 36,
+          "score_contribution": 0.04511694787805232
+        },
+        "OUTPUT:set": {
+          "f1": 0.6770670826833073,
+          "support": 312,
+          "score_contribution": 0.6827567220335872
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7520723436322532,
+          "support": 643,
+          "score_contribution": 1.5629687037994144
+        },
+        "OUTPUT:quality": {
+          "f1": 0.7295597484276729,
+          "support": 457,
+          "score_contribution": 7.295597484276729
+        }
+      },
+      "parts": [
+        {
+          "outer": 0,
+          "cal_rows": 1995,
+          "held_rows": 1008,
+          "thresholds": [
+            0.5502288341522217,
+            0.410671204328537,
+            0.15980325639247894,
+            0.5550841093063354,
+            0.540355384349823,
+            0.37859535217285156,
+            0.6048427224159241,
+            0.3813186585903168,
+            0.7941043376922607,
+            0.5219166278839111,
+            0.384623646736145
+          ],
+          "metrics": {
+            "quality_f1": 0.7531645569620253,
+            "artefacts_f1": 0.7100026976289735,
+            "score": 14.63167254590999
+          }
+        },
+        {
+          "outer": 1,
+          "cal_rows": 1995,
+          "held_rows": 1008,
+          "thresholds": [
+            0.5712953209877014,
+            0.41132205724716187,
+            0.08186499029397964,
+            0.5509632229804993,
+            0.5148026347160339,
+            0.3784920871257782,
+            0.8585555553436279,
+            0.41958823800086975,
+            0.7204338908195496,
+            0.5411115288734436,
+            0.4142736494541168
+          ],
+          "metrics": {
+            "quality_f1": 0.7098765432098766,
+            "artefacts_f1": 0.7018727995758121,
+            "score": 14.117493427856886
+          }
+        },
+        {
+          "outer": 2,
+          "cal_rows": 2016,
+          "held_rows": 987,
+          "thresholds": [
+            0.6307730078697205,
+            0.4102012515068054,
+            0.16966824233531952,
+            0.616775393486023,
+            0.3792405426502228,
+            0.43934258818626404,
+            0.6674132347106934,
+            0.3811768889427185,
+            0.7596778869628906,
+            0.5125250220298767,
+            0.4244614541530609
+          ],
+          "metrics": {
+            "quality_f1": 0.7261146496815286,
+            "artefacts_f1": 0.6987563401677812,
+            "score": 14.2487098984931
+          }
+        }
+      ]
+    },
+    {
+      "name": "siglip_reflection_epoch1",
+      "fold": 0,
+      "rows": 3003,
+      "source": "outputs/single19_colab_ui_snapshots/20260906T165113_653107Z/oof_image_fold_0.csv",
+      "metrics": {
+        "quality_f1": 0.7246673490276356,
+        "artefacts_f1": 0.6992585235232704,
+        "score": 14.23925872550906
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.7619047619047619,
+          "support": 398,
+          "score_contribution": 0.9800843414288792
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.3422459893048128,
+          "support": 145,
+          "score_contribution": 0.16039323997801505
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.12021857923497267,
+          "support": 35,
+          "score_contribution": 0.013599386791286501
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.6495098039215687,
+          "support": 369,
+          "score_contribution": 0.7746254610441462
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8484500574052812,
+          "support": 849,
+          "score_contribution": 2.328164507876806
+        },
+        "OUTPUT:open": {
+          "f1": 0.3424657534246575,
+          "support": 181,
+          "score_contribution": 0.20034357262399163
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5754716981132075,
+          "support": 126,
+          "score_contribution": 0.23435499018184922
+        },
+        "OUTPUT:scale": {
+          "f1": 0.3404255319148936,
+          "support": 36,
+          "score_contribution": 0.03960995200044011
+        },
+        "OUTPUT:set": {
+          "f1": 0.6980273141122914,
+          "support": 312,
+          "score_contribution": 0.7038930898611341
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7494489346069066,
+          "support": 643,
+          "score_contribution": 1.557516693446157
+        },
+        "OUTPUT:quality": {
+          "f1": 0.7246673490276356,
+          "support": 457,
+          "score_contribution": 7.246673490276356
+        }
+      },
+      "parts": [
+        {
+          "outer": 0,
+          "cal_rows": 1995,
+          "held_rows": 1008,
+          "thresholds": [
+            0.6127126216888428,
+            0.5375054478645325,
+            0.25602400302886963,
+            0.21766096353530884,
+            0.6526654362678528,
+            0.45815858244895935,
+            0.702397346496582,
+            0.5213825702667236,
+            0.49323374032974243,
+            0.528218150138855,
+            0.4451378583908081
+          ],
+          "metrics": {
+            "quality_f1": 0.7335423197492164,
+            "artefacts_f1": 0.7051530874233897,
+            "score": 14.38695407172606
+          }
+        },
+        {
+          "outer": 1,
+          "cal_rows": 1995,
+          "held_rows": 1008,
+          "thresholds": [
+            0.6130847930908203,
+            0.40714964270591736,
+            0.37912094593048096,
+            0.2863963544368744,
+            0.7160794734954834,
+            0.4617098569869995,
+            0.8670652508735657,
+            0.5510068535804749,
+            0.485341340303421,
+            0.5484551787376404,
+            0.5054618716239929
+          ],
+          "metrics": {
+            "quality_f1": 0.7207207207207207,
+            "artefacts_f1": 0.6987795073480331,
+            "score": 14.19500228068754
+          }
+        },
+        {
+          "outer": 2,
+          "cal_rows": 2016,
+          "held_rows": 987,
+          "thresholds": [
+            0.8580401539802551,
+            0.46750858426094055,
+            0.24797379970550537,
+            0.2740044593811035,
+            0.5822538137435913,
+            0.46912261843681335,
+            0.8676176071166992,
+            0.4163041114807129,
+            0.49323374032974243,
+            0.525094211101532,
+            0.44566434621810913
+          ],
+          "metrics": {
+            "quality_f1": 0.72,
+            "artefacts_f1": 0.693396731743312,
+            "score": 14.133967317433118
+          }
+        }
+      ]
+    },
+    {
+      "name": "dino_bce",
+      "fold": 1,
+      "rows": 2965,
+      "source": "experiments/dino/models/20260907_dino_full_oof_fold1_s42_r01/finetune/oof_image_fold_1.csv",
+      "metrics": {
+        "quality_f1": 0.7301927194860813,
+        "artefacts_f1": 0.7019323626046156,
+        "score": 14.32125082090697
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.7995139732685298,
+          "support": 398,
+          "score_contribution": 1.0277989708038593
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.30914826498422715,
+          "support": 145,
+          "score_contribution": 0.14478843159791
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.10810810810810811,
+          "support": 36,
+          "score_contribution": 0.01257071024512885
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.6566757493188011,
+          "support": 369,
+          "score_contribution": 0.7826658640136873
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8596491228070176,
+          "support": 850,
+          "score_contribution": 2.360147785484383
+        },
+        "OUTPUT:open": {
+          "f1": 0.3393213572854291,
+          "support": 182,
+          "score_contribution": 0.1994718573189538
+        },
+        "OUTPUT:partial": {
+          "f1": 0.6260869565217392,
+          "support": 125,
+          "score_contribution": 0.2527805864509606
+        },
+        "OUTPUT:scale": {
+          "f1": 0.3333333333333333,
+          "support": 36,
+          "score_contribution": 0.03875968992248062
+        },
+        "OUTPUT:set": {
+          "f1": 0.6635220125786163,
+          "support": 312,
+          "score_contribution": 0.6686655940714739
+        },
+        "OUTPUT:simple": {
+          "f1": 0.737490377213241,
+          "support": 643,
+          "score_contribution": 1.5316741361373187
+        },
+        "OUTPUT:quality": {
+          "f1": 0.7301927194860813,
+          "support": 458,
+          "score_contribution": 7.301927194860813
+        }
+      },
+      "parts": [
+        {
+          "outer": 0,
+          "cal_rows": 1973,
+          "held_rows": 992,
+          "thresholds": [
+            0.44333428144454956,
+            0.31791919469833374,
+            0.03319781273603439,
+            0.49902212619781494,
+            0.5399090051651001,
+            0.21660074591636658,
+            0.5079770088195801,
+            0.2348042130470276,
+            0.4550767242908478,
+            0.5528551340103149,
+            0.6826383471488953
+          ],
+          "metrics": {
+            "quality_f1": 0.7220447284345048,
+            "artefacts_f1": 0.6936463862903955,
+            "score": 14.156911147249005
+          }
+        },
+        {
+          "outer": 1,
+          "cal_rows": 1973,
+          "held_rows": 992,
+          "thresholds": [
+            0.4505561590194702,
+            0.20810918509960175,
+            0.024382909759879112,
+            0.43977636098861694,
+            0.49822792410850525,
+            0.38920044898986816,
+            0.5323091745376587,
+            0.3555399477481842,
+            0.45807182788848877,
+            0.5599023103713989,
+            0.6813076138496399
+          ],
+          "metrics": {
+            "quality_f1": 0.7615894039735099,
+            "artefacts_f1": 0.70490389116323,
+            "score": 14.6649329513674
+          }
+        },
+        {
+          "outer": 2,
+          "cal_rows": 1984,
+          "held_rows": 981,
+          "thresholds": [
+            0.4426635503768921,
+            0.4957807660102844,
+            0.029902290552854538,
+            0.4935956597328186,
+            0.498687744140625,
+            0.24091659486293793,
+            0.5079770088195801,
+            0.3928937017917633,
+            0.45479297637939453,
+            0.5281611084938049,
+            0.6817489266395569
+          ],
+          "metrics": {
+            "quality_f1": 0.7084639498432602,
+            "artefacts_f1": 0.7042700973958885,
+            "score": 14.127340472391488
+          }
+        }
+      ]
+    },
+    {
+      "name": "dino_bce",
+      "fold": 2,
+      "rows": 2996,
+      "source": "experiments/dino/models/20260907_dino_full_oof_fold2_s42_r01/finetune/oof_image_fold_2.csv",
+      "metrics": {
+        "quality_f1": 0.7107942973523421,
+        "artefacts_f1": 0.7021174845217266,
+        "score": 14.129117818740689
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.8143712574850299,
+          "support": 398,
+          "score_contribution": 1.0475751793117063
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.3539325842696629,
+          "support": 145,
+          "score_contribution": 0.165870150999034
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.10416666666666667,
+          "support": 36,
+          "score_contribution": 0.012120232708468003
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.6713286713286714,
+          "support": 369,
+          "score_contribution": 0.8006473164844206
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.86,
+          "support": 850,
+          "score_contribution": 2.3626373626373627
+        },
+        "OUTPUT:open": {
+          "f1": 0.3034825870646766,
+          "support": 181,
+          "score_contribution": 0.17753829430739002
+        },
+        "OUTPUT:partial": {
+          "f1": 0.6359832635983264,
+          "support": 125,
+          "score_contribution": 0.2569421717834221
+        },
+        "OUTPUT:scale": {
+          "f1": 0.25806451612903225,
+          "support": 35,
+          "score_contribution": 0.029192818566632608
+        },
+        "OUTPUT:set": {
+          "f1": 0.6567164179104478,
+          "support": 312,
+          "score_contribution": 0.6622350432710398
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7248603351955307,
+          "support": 643,
+          "score_contribution": 1.5064162751477903
+        },
+        "OUTPUT:quality": {
+          "f1": 0.7107942973523421,
+          "support": 457,
+          "score_contribution": 7.107942973523421
+        }
+      },
+      "parts": [
+        {
+          "outer": 0,
+          "cal_rows": 1999,
+          "held_rows": 997,
+          "thresholds": [
+            0.5268511772155762,
+            0.24972783029079437,
+            0.13205884397029877,
+            0.5862841010093689,
+            0.6453202366828918,
+            0.6365224719047546,
+            0.5882765054702759,
+            0.31098154187202454,
+            0.5533181428909302,
+            0.44023680686950684,
+            0.5224944949150085
+          ],
+          "metrics": {
+            "quality_f1": 0.7361963190184049,
+            "artefacts_f1": 0.6969848160282244,
+            "score": 14.331811350466293
+          }
+        },
+        {
+          "outer": 1,
+          "cal_rows": 1996,
+          "held_rows": 1000,
+          "thresholds": [
+            0.5327209234237671,
+            0.30642661452293396,
+            0.17083218693733215,
+            0.5643263459205627,
+            0.5901618003845215,
+            0.42935246229171753,
+            0.5440360307693481,
+            0.1584295928478241,
+            0.4431414008140564,
+            0.5373538732528687,
+            0.5874977111816406
+          ],
+          "metrics": {
+            "quality_f1": 0.7266881028938906,
+            "artefacts_f1": 0.7131521903661452,
+            "score": 14.398402932600359
+          }
+        },
+        {
+          "outer": 2,
+          "cal_rows": 1997,
+          "held_rows": 999,
+          "thresholds": [
+            0.5289602875709534,
+            0.32019469141960144,
+            0.1324797421693802,
+            0.5801879167556763,
+            0.6763834953308105,
+            0.42852240800857544,
+            0.5440360307693481,
+            0.29180437326431274,
+            0.3980698585510254,
+            0.5904609560966492,
+            0.3135077953338623
+          ],
+          "metrics": {
+            "quality_f1": 0.672463768115942,
+            "artefacts_f1": 0.6950457853346467,
+            "score": 13.675095534505886
+          }
+        }
+      ]
+    }
+  ],
+  "reflection_minus_metric_fold0": {
+    "delta": -0.09282281932267011,
+    "conditional_bootstrap95": [
+      -0.2867679880797594,
+      0.1392053301212167
+    ],
+    "bootstrap": 500,
+    "seed": 20260907
+  },
+  "missing": "No verified reflectionepoch1 fold1 source found; not substituted with pool/BCE/reflectionfinal.",
+  "decision": "No >19. No across-fold candidate ranking; conditionaldevelopment comparison only.",
+  "training": false,
+  "gpu": false,
+  "source_sha256": {
+    "experiments/siglip/models/models_siglip2_metric_finetune_v1/oof_image_fold_0.csv": "b72ebcc3c579bcb2c631bbcdc042b31ea3d5fb0881973c852cd0ae781bd91ac3",
+    "outputs/single19_colab_ui_snapshots/20260906T165113_653107Z/oof_image_fold_0.csv": "ef6b9747bac1ad62bd107f1c2466039266bcf933dde3cb8f2daeab08e3c0b040",
+    "experiments/dino/models/20260907_dino_full_oof_fold1_s42_r01/finetune/oof_image_fold_1.csv": "cbcdd02d70b10c686ce18842edfba930a8f750646899ea39268dc4f1087f134f",
+    "experiments/dino/models/20260907_dino_full_oof_fold2_s42_r01/finetune/oof_image_fold_2.csv": "e7406eab6d53999b06f122043fe4a7ab18aa1cd4ada35bf7cf0bb9be96ee7601"
+  }
+}

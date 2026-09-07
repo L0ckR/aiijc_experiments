@@ -1,0 +1,29 @@
+{
+  "run_id": "20260907_neighbor_quality_residual_r01",
+  "output": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01",
+  "models": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "current_predictions": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/predictions.npz",
+  "current_splits": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/splits.npz",
+  "prediction_sources": [
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+  ],
+  "neighbor_sources": [
+    ["siglip", "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/siglip_queries.csv", "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/siglip_neighbors.npz"],
+    ["dino", "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/dino_queries.csv", "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/dino_neighbors.npz"]
+  ],
+  "seeds": [42, 43],
+  "outer_splits": 3,
+  "model": "StandardScaler fit-only plus LogisticRegression C=0.1 max_iter=1500",
+  "variants": {
+    "control77": "33 raw source logits plus per-label mean/std/min/max",
+    "neighbor81": "control77 plus fixed k5 quality-good fraction and nearest-neighbor cosine for SigLIP and DINO"
+  },
+  "calibration": "quality threshold only, selected on each saved calibration partition; held labels unused",
+  "fixed_outputs": "all ten defect predictions copied from the exact matching current baseline seed",
+  "cpu_threads": 2,
+  "bootstrap_repeats": 2000
+}

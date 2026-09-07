@@ -1,0 +1,561 @@
+[2023-12-20 13:21:25,682 INFO train.py line 128 221666] => Loading config ...
+[2023-12-20 13:21:25,683 INFO train.py line 130 221666] Save path: exp/scannet200/semseg-pt-v3m1-0-base
+[2023-12-20 13:21:27,438 INFO train.py line 131 221666] Config:
+weight = None
+resume = False
+evaluate = True
+test_only = False
+seed = 1023306
+save_path = 'exp/scannet200/semseg-pt-v3m1-0-base'
+num_worker = 24
+batch_size = 12
+batch_size_val = None
+batch_size_test = None
+epoch = 800
+eval_epoch = 100
+sync_bn = False
+enable_amp = True
+empty_cache = False
+find_unused_parameters = False
+mix_prob = 0.8
+param_dicts = [dict(keyword='block', lr=0.0006)]
+hooks = [
+    dict(type='CheckpointLoader'),
+    dict(type='IterationTimer', warmup_iter=2),
+    dict(type='InformationWriter'),
+    dict(type='SemSegEvaluator'),
+    dict(type='CheckpointSaver', save_freq=None),
+    dict(type='PreciseEvaluator', test_last=False)
+]
+train = dict(type='DefaultTrainer')
+test = dict(type='SemSegTester', verbose=True)
+CLASS_LABELS_200 = (
+    'wall', 'chair', 'floor', 'table', 'door', 'couch', 'cabinet', 'shelf',
+    'desk', 'office chair', 'bed', 'pillow', 'sink', 'picture', 'window',
+    'toilet', 'bookshelf', 'monitor', 'curtain', 'book', 'armchair',
+    'coffee table', 'box', 'refrigerator', 'lamp', 'kitchen cabinet', 'towel',
+    'clothes', 'tv', 'nightstand', 'counter', 'dresser', 'stool', 'cushion',
+    'plant', 'ceiling', 'bathtub', 'end table', 'dining table', 'keyboard',
+    'bag', 'backpack', 'toilet paper', 'printer', 'tv stand', 'whiteboard',
+    'blanket', 'shower curtain', 'trash can', 'closet', 'stairs', 'microwave',
+    'stove', 'shoe', 'computer tower', 'bottle', 'bin', 'ottoman', 'bench',
+    'board', 'washing machine', 'mirror', 'copier', 'basket', 'sofa chair',
+    'file cabinet', 'fan', 'laptop', 'shower', 'paper', 'person',
+    'paper towel dispenser', 'oven', 'blinds', 'rack', 'plate', 'blackboard',
+    'piano', 'suitcase', 'rail', 'radiator', 'recycling bin', 'container',
+    'wardrobe', 'soap dispenser', 'telephone', 'bucket', 'clock', 'stand',
+    'light', 'laundry basket', 'pipe', 'clothes dryer', 'guitar',
+    'toilet paper holder', 'seat', 'speaker', 'column', 'bicycle', 'ladder',
+    'bathroom stall', 'shower wall', 'cup', 'jacket', 'storage bin',
+    'coffee maker', 'dishwasher', 'paper towel roll', 'machine', 'mat',
+    'windowsill', 'bar', 'toaster', 'bulletin board', 'ironing board',
+    'fireplace', 'soap dish', 'kitchen counter', 'doorframe',
+    'toilet paper dispenser', 'mini fridge', 'fire extinguisher', 'ball',
+    'hat', 'shower curtain rod', 'water cooler', 'paper cutter', 'tray',
+    'shower door', 'pillar', 'ledge', 'toaster oven', 'mouse',
+    'toilet seat cover dispenser', 'furniture', 'cart', 'storage container',
+    'scale', 'tissue box', 'light switch', 'crate', 'power outlet',
+    'decoration', 'sign', 'projector', 'closet door', 'vacuum cleaner',
+    'candle', 'plunger', 'stuffed animal', 'headphones', 'dish rack', 'broom',
+    'guitar case', 'range hood', 'dustpan', 'hair dryer', 'water bottle',
+    'handicap bar', 'purse', 'vent', 'shower floor', 'water pitcher',
+    'mailbox', 'bowl', 'paper bag', 'alarm clock', 'music stand',
+    'projector screen', 'divider', 'laundry detergent', 'bathroom counter',
+    'object', 'bathroom vanity', 'closet wall', 'laundry hamper',
+    'bathroom stall door', 'ceiling light', 'trash bin', 'dumbbell',
+    'stair rail', 'tube', 'bathroom cabinet', 'cd case', 'closet rod',
+    'coffee kettle', 'structure', 'shower head', 'keyboard piano',
+    'case of water bottles', 'coat rack', 'storage organizer', 'folded chair',
+    'fire alarm', 'power strip', 'calendar', 'poster', 'potted plant',
+    'luggage', 'mattress')
+model = dict(
+    type='DefaultSegmentorV2',
+    num_classes=200,
+    backbone_out_channels=64,
+    backbone=dict(
+        type='PT-v3m1',
+        in_channels=6,
+        order=['z', 'z-trans', 'hilbert', 'hilbert-trans'],
+        stride=(2, 2, 2, 2),
+        enc_depths=(2, 2, 2, 6, 2),
+        enc_channels=(32, 64, 128, 256, 512),
+        enc_num_head=(2, 4, 8, 16, 32),
+        enc_patch_size=(1024, 1024, 1024, 1024, 1024),
+        dec_depths=(2, 2, 2, 2),
+        dec_channels=(64, 64, 128, 256),
+        dec_num_head=(4, 4, 8, 16),
+        dec_patch_size=(1024, 1024, 1024, 1024),
+        mlp_ratio=4,
+        qkv_bias=True,
+        qk_scale=None,
+        attn_drop=0.0,
+        proj_drop=0.0,
+        drop_path=0.3,
+        shuffle_orders=True,
+        pre_norm=True,
+        enable_rpe=False,
+        enable_flash=True,
+        upcast_attention=False,
+        upcast_softmax=False,
+        cls_mode=False,
+        pdnorm_bn=False,
+        pdnorm_ln=False,
+        pdnorm_decouple=True,
+        pdnorm_adaptive=False,
+        pdnorm_affine=True,
+        pdnorm_conditions=('ScanNet', 'S3DIS', 'Structured3D')),
+    criteria=[
+        dict(type='CrossEntropyLoss', loss_weight=1.0, ignore_index=-1),
+        dict(
+            type='LovaszLoss',
+            mode='multiclass',
+            loss_weight=1.0,
+            ignore_index=-1)
+    ])
+optimizer = dict(type='AdamW', lr=0.006, weight_decay=0.05)
+scheduler = dict(
+    type='OneCycleLR',
+    max_lr=[0.006, 0.0006],
+    pct_start=0.05,
+    anneal_strategy='cos',
+    div_factor=10.0,
+    final_div_factor=1000.0)
+dataset_type = 'ScanNet200Dataset'
+data_root = 'data/scannet'
+data = dict(
+    num_classes=200,
+    ignore_index=-1,
+    names=(
+        'wall', 'chair', 'floor', 'table', 'door', 'couch', 'cabinet', 'shelf',
+        'desk', 'office chair', 'bed', 'pillow', 'sink', 'picture', 'window',
+        'toilet', 'bookshelf', 'monitor', 'curtain', 'book', 'armchair',
+        'coffee table', 'box', 'refrigerator', 'lamp', 'kitchen cabinet',
+        'towel', 'clothes', 'tv', 'nightstand', 'counter', 'dresser', 'stool',
+        'cushion', 'plant', 'ceiling', 'bathtub', 'end table', 'dining table',
+        'keyboard', 'bag', 'backpack', 'toilet paper', 'printer', 'tv stand',
+        'whiteboard', 'blanket', 'shower curtain', 'trash can', 'closet',
+        'stairs', 'microwave', 'stove', 'shoe', 'computer tower', 'bottle',
+        'bin', 'ottoman', 'bench', 'board', 'washing machine', 'mirror',
+        'copier', 'basket', 'sofa chair', 'file cabinet', 'fan', 'laptop',
+        'shower', 'paper', 'person', 'paper towel dispenser', 'oven', 'blinds',
+        'rack', 'plate', 'blackboard', 'piano', 'suitcase', 'rail', 'radiator',
+        'recycling bin', 'container', 'wardrobe', 'soap dispenser',
+        'telephone', 'bucket', 'clock', 'stand', 'light', 'laundry basket',
+        'pipe', 'clothes dryer', 'guitar', 'toilet paper holder', 'seat',
+        'speaker', 'column', 'bicycle', 'ladder', 'bathroom stall',
+        'shower wall', 'cup', 'jacket', 'storage bin', 'coffee maker',
+        'dishwasher', 'paper towel roll', 'machine', 'mat', 'windowsill',
+        'bar', 'toaster', 'bulletin board', 'ironing board', 'fireplace',
+        'soap dish', 'kitchen counter', 'doorframe', 'toilet paper dispenser',
+        'mini fridge', 'fire extinguisher', 'ball', 'hat',
+        'shower curtain rod', 'water cooler', 'paper cutter', 'tray',
+        'shower door', 'pillar', 'ledge', 'toaster oven', 'mouse',
+        'toilet seat cover dispenser', 'furniture', 'cart',
+        'storage container', 'scale', 'tissue box', 'light switch', 'crate',
+        'power outlet', 'decoration', 'sign', 'projector', 'closet door',
+        'vacuum cleaner', 'candle', 'plunger', 'stuffed animal', 'headphones',
+        'dish rack', 'broom', 'guitar case', 'range hood', 'dustpan',
+        'hair dryer', 'water bottle', 'handicap bar', 'purse', 'vent',
+        'shower floor', 'water pitcher', 'mailbox', 'bowl', 'paper bag',
+        'alarm clock', 'music stand', 'projector screen', 'divider',
+        'laundry detergent', 'bathroom counter', 'object', 'bathroom vanity',
+        'closet wall', 'laundry hamper', 'bathroom stall door',
+        'ceiling light', 'trash bin', 'dumbbell', 'stair rail', 'tube',
+        'bathroom cabinet', 'cd case', 'closet rod', 'coffee kettle',
+        'structure', 'shower head', 'keyboard piano', 'case of water bottles',
+        'coat rack', 'storage organizer', 'folded chair', 'fire alarm',
+        'power strip', 'calendar', 'poster', 'potted plant', 'luggage',
+        'mattress'),
+    train=dict(
+        type='ScanNet200Dataset',
+        split='train',
+        data_root='data/scannet',
+        transform=[
+            dict(type='CenterShift', apply_z=True),
+            dict(
+                type='RandomDropout',
+                dropout_ratio=0.2,
+                dropout_application_ratio=0.2),
+            dict(
+                type='RandomRotate',
+                angle=[-1, 1],
+                axis='z',
+                center=[0, 0, 0],
+                p=0.5),
+            dict(
+                type='RandomRotate',
+                angle=[-0.015625, 0.015625],
+                axis='x',
+                p=0.5),
+            dict(
+                type='RandomRotate',
+                angle=[-0.015625, 0.015625],
+                axis='y',
+                p=0.5),
+            dict(type='RandomScale', scale=[0.9, 1.1]),
+            dict(type='RandomFlip', p=0.5),
+            dict(type='RandomJitter', sigma=0.005, clip=0.02),
+            dict(
+                type='ElasticDistortion',
+                distortion_params=[[0.2, 0.4], [0.8, 1.6]]),
+            dict(type='ChromaticAutoContrast', p=0.2, blend_factor=None),
+            dict(type='ChromaticTranslation', p=0.95, ratio=0.05),
+            dict(type='ChromaticJitter', p=0.95, std=0.05),
+            dict(
+                type='GridSample',
+                grid_size=0.02,
+                hash_type='fnv',
+                mode='train',
+                return_grid_coord=True),
+            dict(type='SphereCrop', point_max=102400, mode='random'),
+            dict(type='CenterShift', apply_z=False),
+            dict(type='NormalizeColor'),
+            dict(type='ToTensor'),
+            dict(
+                type='Collect',
+                keys=('coord', 'grid_coord', 'segment'),
+                feat_keys=('color', 'normal'))
+        ],
+        test_mode=False,
+        loop=8),
+    val=dict(
+        type='ScanNet200Dataset',
+        split='val',
+        data_root='data/scannet',
+        transform=[
+            dict(type='CenterShift', apply_z=True),
+            dict(
+                type='GridSample',
+                grid_size=0.02,
+                hash_type='fnv',
+                mode='train',
+                return_grid_coord=True),
+            dict(type='CenterShift', apply_z=False),
+            dict(type='NormalizeColor'),
+            dict(type='ToTensor'),
+            dict(
+                type='Collect',
+                keys=('coord', 'grid_coord', 'segment'),
+                feat_keys=('color', 'normal'))
+        ],
+        test_mode=False),
+    test=dict(
+        type='ScanNet200Dataset',
+        split='val',
+        data_root='data/scannet',
+        transform=[
+            dict(type='CenterShift', apply_z=True),
+            dict(type='NormalizeColor')
+        ],
+        test_mode=True,
+        test_cfg=dict(
+            voxelize=dict(
+                type='GridSample',
+                grid_size=0.02,
+                hash_type='fnv',
+                mode='test',
+                keys=('coord', 'color', 'normal'),
+                return_grid_coord=True),
+            crop=None,
+            post_transform=[
+                dict(type='CenterShift', apply_z=False),
+                dict(type='ToTensor'),
+                dict(
+                    type='Collect',
+                    keys=('coord', 'grid_coord', 'index'),
+                    feat_keys=('color', 'normal'))
+            ],
+            aug_transform=[[{
+                'type': 'RandomRotateTargetAngle',
+                'angle': [0],
+                'axis': 'z',
+                'center': [0, 0, 0],
+                'p': 1
+            }],
+                           [{
+                               'type': 'RandomRotateTargetAngle',
+                               'angle': [0.5],
+                               'axis': 'z',
+                               'center': [0, 0, 0],
+                               'p': 1
+                           }],
+                           [{
+                               'type': 'RandomRotateTargetAngle',
+                               'angle': [1],
+                               'axis': 'z',
+                               'center': [0, 0, 0],
+                               'p': 1
+                           }],
+                           [{
+                               'type': 'RandomRotateTargetAngle',
+                               'angle': [1.5],
+                               'axis': 'z',
+                               'center': [0, 0, 0],
+                               'p': 1
+                           }],
+                           [{
+                               'type': 'RandomRotateTargetAngle',
+                               'angle': [0],
+                               'axis': 'z',
+                               'center': [0, 0, 0],
+                               'p': 1
+                           }, {
+                               'type': 'RandomScale',
+                               'scale': [0.95, 0.95]
+                           }],
+                           [{
+                               'type': 'RandomRotateTargetAngle',
+                               'angle': [0.5],
+                               'axis': 'z',
+                               'center': [0, 0, 0],
+                               'p': 1
+                           }, {
+                               'type': 'RandomScale',
+                               'scale': [0.95, 0.95]
+                           }],
+                           [{
+                               'type': 'RandomRotateTargetAngle',
+                               'angle': [1],
+                               'axis': 'z',
+                               'center': [0, 0, 0],
+                               'p': 1
+                           }, {
+                               'type': 'RandomScale',
+                               'scale': [0.95, 0.95]
+                           }],
+                           [{
+                               'type': 'RandomRotateTargetAngle',
+                               'angle': [1.5],
+                               'axis': 'z',
+                               'center': [0, 0, 0],
+                               'p': 1
+                           }, {
+                               'type': 'RandomScale',
+                               'scale': [0.95, 0.95]
+                           }],
+                           [{
+                               'type': 'RandomRotateTargetAngle',
+                               'angle': [0],
+                               'axis': 'z',
+                               'center': [0, 0, 0],
+                               'p': 1
+                           }, {
+                               'type': 'RandomScale',
+                               'scale': [1.05, 1.05]
+                           }],
+                           [{
+                               'type': 'RandomRotateTargetAngle',
+                               'angle': [0.5],
+                               'axis': 'z',
+                               'center': [0, 0, 0],
+                               'p': 1
+                           }, {
+                               'type': 'RandomScale',
+                               'scale': [1.05, 1.05]
+                           }],
+                           [{
+                               'type': 'RandomRotateTargetAngle',
+                               'angle': [1],
+                               'axis': 'z',
+                               'center': [0, 0, 0],
+                               'p': 1
+                           }, {
+                               'type': 'RandomScale',
+                               'scale': [1.05, 1.05]
+                           }],
+                           [{
+                               'type': 'RandomRotateTargetAngle',
+                               'angle': [1.5],
+                               'axis': 'z',
+                               'center': [0, 0, 0],
+                               'p': 1
+                           }, {
+                               'type': 'RandomScale',
+                               'scale': [1.05, 1.05]
+                           }], [{
+                               'type': 'RandomFlip',
+                               'p': 1
+                           }]])))
+num_worker_per_gpu = 6
+batch_size_per_gpu = 3
+batch_size_val_per_gpu = 1
+batch_size_test_per_gpu = 1
+
+[2023-12-20 13:21:27,438 INFO train.py line 132 221666] => Building model ...
+[2023-12-20 13:21:27,759 INFO train.py line 209 221666] Num params: 46179272
+[2023-12-20 13:21:28,136 INFO train.py line 134 221666] => Building writer ...
+[2023-12-20 13:21:28,138 INFO train.py line 219 221666] Tensorboard writer logging dir: exp/scannet200/semseg-pt-v3m1-0-base
+[2023-12-20 13:21:28,139 INFO train.py line 136 221666] => Building train dataset & dataloader ...
+[2023-12-20 13:21:28,174 INFO scannet.py line 72 221666] Totally 1201 x 8 samples in train set.
+[2023-12-20 13:21:28,174 INFO train.py line 138 221666] => Building val dataset & dataloader ...
+[2023-12-20 13:21:28,183 INFO scannet.py line 72 221666] Totally 312 x 1 samples in val set.
+[2023-12-20 13:21:28,183 INFO train.py line 140 221666] => Building optimize, scheduler, scaler(amp) ...
+[2023-12-20 13:21:28,185 INFO optimizer.py line 54 221666] Params Group 1 - lr: 0.006; Params: ['module.seg_head.weight', 'module.seg_head.bias', 'module.backbone.embedding.stem.conv.weight', 'module.backbone.embedding.stem.norm.weight', 'module.backbone.embedding.stem.norm.bias', 'module.backbone.enc.enc1.down.proj.weight', 'module.backbone.enc.enc1.down.proj.bias', 'module.backbone.enc.enc1.down.norm.0.weight', 'module.backbone.enc.enc1.down.norm.0.bias', 'module.backbone.enc.enc2.down.proj.weight', 'module.backbone.enc.enc2.down.proj.bias', 'module.backbone.enc.enc2.down.norm.0.weight', 'module.backbone.enc.enc2.down.norm.0.bias', 'module.backbone.enc.enc3.down.proj.weight', 'module.backbone.enc.enc3.down.proj.bias', 'module.backbone.enc.enc3.down.norm.0.weight', 'module.backbone.enc.enc3.down.norm.0.bias', 'module.backbone.enc.enc4.down.proj.weight', 'module.backbone.enc.enc4.down.proj.bias', 'module.backbone.enc.enc4.down.norm.0.weight', 'module.backbone.enc.enc4.down.norm.0.bias', 'module.backbone.dec.dec3.up.proj.0.weight', 'module.backbone.dec.dec3.up.proj.0.bias', 'module.backbone.dec.dec3.up.proj.1.weight', 'module.backbone.dec.dec3.up.proj.1.bias', 'module.backbone.dec.dec3.up.proj_skip.0.weight', 'module.backbone.dec.dec3.up.proj_skip.0.bias', 'module.backbone.dec.dec3.up.proj_skip.1.weight', 'module.backbone.dec.dec3.up.proj_skip.1.bias', 'module.backbone.dec.dec2.up.proj.0.weight', 'module.backbone.dec.dec2.up.proj.0.bias', 'module.backbone.dec.dec2.up.proj.1.weight', 'module.backbone.dec.dec2.up.proj.1.bias', 'module.backbone.dec.dec2.up.proj_skip.0.weight', 'module.backbone.dec.dec2.up.proj_skip.0.bias', 'module.backbone.dec.dec2.up.proj_skip.1.weight', 'module.backbone.dec.dec2.up.proj_skip.1.bias', 'module.backbone.dec.dec1.up.proj.0.weight', 'module.backbone.dec.dec1.up.proj.0.bias', 'module.backbone.dec.dec1.up.proj.1.weight', 'module.backbone.dec.dec1.up.proj.1.bias', 'module.backbone.dec.dec1.up.proj_skip.0.weight', 'module.backbone.dec.dec1.up.proj_skip.0.bias', 'module.backbone.dec.dec1.up.proj_skip.1.weight', 'module.backbone.dec.dec1.up.proj_skip.1.bias', 'module.backbone.dec.dec0.up.proj.0.weight', 'module.backbone.dec.dec0.up.proj.0.bias', 'module.backbone.dec.dec0.up.proj.1.weight', 'module.backbone.dec.dec0.up.proj.1.bias', 'module.backbone.dec.dec0.up.proj_skip.0.weight', 'module.backbone.dec.dec0.up.proj_skip.0.bias', 'module.backbone.dec.dec0.up.proj_skip.1.weight', 'module.backbone.dec.dec0.up.proj_skip.1.bias'].
+[2023-12-20 13:21:28,185 INFO optimizer.py line 54 221666] Params Group 2 - lr: 0.0006; Params: ['module.backbone.enc.enc0.block0.cpe.0.weight', 'module.backbone.enc.enc0.block0.cpe.0.bias', 'module.backbone.enc.enc0.block0.cpe.1.weight', 'module.backbone.enc.enc0.block0.cpe.1.bias', 'module.backbone.enc.enc0.block0.cpe.2.weight', 'module.backbone.enc.enc0.block0.cpe.2.bias', 'module.backbone.enc.enc0.block0.norm1.0.weight', 'module.backbone.enc.enc0.block0.norm1.0.bias', 'module.backbone.enc.enc0.block0.attn.qkv.weight', 'module.backbone.enc.enc0.block0.attn.qkv.bias', 'module.backbone.enc.enc0.block0.attn.proj.weight', 'module.backbone.enc.enc0.block0.attn.proj.bias', 'module.backbone.enc.enc0.block0.norm2.0.weight', 'module.backbone.enc.enc0.block0.norm2.0.bias', 'module.backbone.enc.enc0.block0.mlp.0.fc1.weight', 'module.backbone.enc.enc0.block0.mlp.0.fc1.bias', 'module.backbone.enc.enc0.block0.mlp.0.fc2.weight', 'module.backbone.enc.enc0.block0.mlp.0.fc2.bias', 'module.backbone.enc.enc0.block1.cpe.0.weight', 'module.backbone.enc.enc0.block1.cpe.0.bias', 'module.backbone.enc.enc0.block1.cpe.1.weight', 'module.backbone.enc.enc0.block1.cpe.1.bias', 'module.backbone.enc.enc0.block1.cpe.2.weight', 'module.backbone.enc.enc0.block1.cpe.2.bias', 'module.backbone.enc.enc0.block1.norm1.0.weight', 'module.backbone.enc.enc0.block1.norm1.0.bias', 'module.backbone.enc.enc0.block1.attn.qkv.weight', 'module.backbone.enc.enc0.block1.attn.qkv.bias', 'module.backbone.enc.enc0.block1.attn.proj.weight', 'module.backbone.enc.enc0.block1.attn.proj.bias', 'module.backbone.enc.enc0.block1.norm2.0.weight', 'module.backbone.enc.enc0.block1.norm2.0.bias', 'module.backbone.enc.enc0.block1.mlp.0.fc1.weight', 'module.backbone.enc.enc0.block1.mlp.0.fc1.bias', 'module.backbone.enc.enc0.block1.mlp.0.fc2.weight', 'module.backbone.enc.enc0.block1.mlp.0.fc2.bias', 'module.backbone.enc.enc1.block0.cpe.0.weight', 'module.backbone.enc.enc1.block0.cpe.0.bias', 'module.backbone.enc.enc1.block0.cpe.1.weight', 'module.backbone.enc.enc1.block0.cpe.1.bias', 'module.backbone.enc.enc1.block0.cpe.2.weight', 'module.backbone.enc.enc1.block0.cpe.2.bias', 'module.backbone.enc.enc1.block0.norm1.0.weight', 'module.backbone.enc.enc1.block0.norm1.0.bias', 'module.backbone.enc.enc1.block0.attn.qkv.weight', 'module.backbone.enc.enc1.block0.attn.qkv.bias', 'module.backbone.enc.enc1.block0.attn.proj.weight', 'module.backbone.enc.enc1.block0.attn.proj.bias', 'module.backbone.enc.enc1.block0.norm2.0.weight', 'module.backbone.enc.enc1.block0.norm2.0.bias', 'module.backbone.enc.enc1.block0.mlp.0.fc1.weight', 'module.backbone.enc.enc1.block0.mlp.0.fc1.bias', 'module.backbone.enc.enc1.block0.mlp.0.fc2.weight', 'module.backbone.enc.enc1.block0.mlp.0.fc2.bias', 'module.backbone.enc.enc1.block1.cpe.0.weight', 'module.backbone.enc.enc1.block1.cpe.0.bias', 'module.backbone.enc.enc1.block1.cpe.1.weight', 'module.backbone.enc.enc1.block1.cpe.1.bias', 'module.backbone.enc.enc1.block1.cpe.2.weight', 'module.backbone.enc.enc1.block1.cpe.2.bias', 'module.backbone.enc.enc1.block1.norm1.0.weight', 'module.backbone.enc.enc1.block1.norm1.0.bias', 'module.backbone.enc.enc1.block1.attn.qkv.weight', 'module.backbone.enc.enc1.block1.attn.qkv.bias', 'module.backbone.enc.enc1.block1.attn.proj.weight', 'module.backbone.enc.enc1.block1.attn.proj.bias', 'module.backbone.enc.enc1.block1.norm2.0.weight', 'module.backbone.enc.enc1.block1.norm2.0.bias', 'module.backbone.enc.enc1.block1.mlp.0.fc1.weight', 'module.backbone.enc.enc1.block1.mlp.0.fc1.bias', 'module.backbone.enc.enc1.block1.mlp.0.fc2.weight', 'module.backbone.enc.enc1.block1.mlp.0.fc2.bias', 'module.backbone.enc.enc2.block0.cpe.0.weight', 'module.backbone.enc.enc2.block0.cpe.0.bias', 'module.backbone.enc.enc2.block0.cpe.1.weight', 'module.backbone.enc.enc2.block0.cpe.1.bias', 'module.backbone.enc.enc2.block0.cpe.2.weight', 'module.backbone.enc.enc2.block0.cpe.2.bias', 'module.backbone.enc.enc2.block0.norm1.0.weight', 'module.backbone.enc.enc2.block0.norm1.0.bias', 'module.backbone.enc.enc2.block0.attn.qkv.weight', 'module.backbone.enc.enc2.block0.attn.qkv.bias', 'module.backbone.enc.enc2.block0.attn.proj.weight', 'module.backbone.enc.enc2.block0.attn.proj.bias', 'module.backbone.enc.enc2.block0.norm2.0.weight', 'module.backbone.enc.enc2.block0.norm2.0.bias', 'module.backbone.enc.enc2.block0.mlp.0.fc1.weight', 'module.backbone.enc.enc2.block0.mlp.0.fc1.bias', 'module.backbone.enc.enc2.block0.mlp.0.fc2.weight', 'module.backbone.enc.enc2.block0.mlp.0.fc2.bias', 'module.backbone.enc.enc2.block1.cpe.0.weight', 'module.backbone.enc.enc2.block1.cpe.0.bias', 'module.backbone.enc.enc2.block1.cpe.1.weight', 'module.backbone.enc.enc2.block1.cpe.1.bias', 'module.backbone.enc.enc2.block1.cpe.2.weight', 'module.backbone.enc.enc2.block1.cpe.2.bias', 'module.backbone.enc.enc2.block1.norm1.0.weight', 'module.backbone.enc.enc2.block1.norm1.0.bias', 'module.backbone.enc.enc2.block1.attn.qkv.weight', 'module.backbone.enc.enc2.block1.attn.qkv.bias', 'module.backbone.enc.enc2.block1.attn.proj.weight', 'module.backbone.enc.enc2.block1.attn.proj.bias', 'module.backbone.enc.enc2.block1.norm2.0.weight', 'module.backbone.enc.enc2.block1.norm2.0.bias', 'module.backbone.enc.enc2.block1.mlp.0.fc1.weight', 'module.backbone.enc.enc2.block1.mlp.0.fc1.bias', 'module.backbone.enc.enc2.block1.mlp.0.fc2.weight', 'module.backbone.enc.enc2.block1.mlp.0.fc2.bias', 'module.backbone.enc.enc3.block0.cpe.0.weight', 'module.backbone.enc.enc3.block0.cpe.0.bias', 'module.backbone.enc.enc3.block0.cpe.1.weight', 'module.backbone.enc.enc3.block0.cpe.1.bias', 'module.backbone.enc.enc3.block0.cpe.2.weight', 'module.backbone.enc.enc3.block0.cpe.2.bias', 'module.backbone.enc.enc3.block0.norm1.0.weight', 'module.backbone.enc.enc3.block0.norm1.0.bias', 'module.backbone.enc.enc3.block0.attn.qkv.weight', 'module.backbone.enc.enc3.block0.attn.qkv.bias', 'module.backbone.enc.enc3.block0.attn.proj.weight', 'module.backbone.enc.enc3.block0.attn.proj.bias', 'module.backbone.enc.enc3.block0.norm2.0.weight', 'module.backbone.enc.enc3.block0.norm2.0.bias', 'module.backbone.enc.enc3.block0.mlp.0.fc1.weight', 'module.backbone.enc.enc3.block0.mlp.0.fc1.bias', 'module.backbone.enc.enc3.block0.mlp.0.fc2.weight', 'module.backbone.enc.enc3.block0.mlp.0.fc2.bias', 'module.backbone.enc.enc3.block1.cpe.0.weight', 'module.backbone.enc.enc3.block1.cpe.0.bias', 'module.backbone.enc.enc3.block1.cpe.1.weight', 'module.backbone.enc.enc3.block1.cpe.1.bias', 'module.backbone.enc.enc3.block1.cpe.2.weight', 'module.backbone.enc.enc3.block1.cpe.2.bias', 'module.backbone.enc.enc3.block1.norm1.0.weight', 'module.backbone.enc.enc3.block1.norm1.0.bias', 'module.backbone.enc.enc3.block1.attn.qkv.weight', 'module.backbone.enc.enc3.block1.attn.qkv.bias', 'module.backbone.enc.enc3.block1.attn.proj.weight', 'module.backbone.enc.enc3.block1.attn.proj.bias', 'module.backbone.enc.enc3.block1.norm2.0.weight', 'module.backbone.enc.enc3.block1.norm2.0.bias', 'module.backbone.enc.enc3.block1.mlp.0.fc1.weight', 'module.backbone.enc.enc3.block1.mlp.0.fc1.bias', 'module.backbone.enc.enc3.block1.mlp.0.fc2.weight', 'module.backbone.enc.enc3.block1.mlp.0.fc2.bias', 'module.backbone.enc.enc3.block2.cpe.0.weight', 'module.backbone.enc.enc3.block2.cpe.0.bias', 'module.backbone.enc.enc3.block2.cpe.1.weight', 'module.backbone.enc.enc3.block2.cpe.1.bias', 'module.backbone.enc.enc3.block2.cpe.2.weight', 'module.backbone.enc.enc3.block2.cpe.2.bias', 'module.backbone.enc.enc3.block2.norm1.0.weight', 'module.backbone.enc.enc3.block2.norm1.0.bias', 'module.backbone.enc.enc3.block2.attn.qkv.weight', 'module.backbone.enc.enc3.block2.attn.qkv.bias', 'module.backbone.enc.enc3.block2.attn.proj.weight', 'module.backbone.enc.enc3.block2.attn.proj.bias', 'module.backbone.enc.enc3.block2.norm2.0.weight', 'module.backbone.enc.enc3.block2.norm2.0.bias', 'module.backbone.enc.enc3.block2.mlp.0.fc1.weight', 'module.backbone.enc.enc3.block2.mlp.0.fc1.bias', 'module.backbone.enc.enc3.block2.mlp.0.fc2.weight', 'module.backbone.enc.enc3.block2.mlp.0.fc2.bias', 'module.backbone.enc.enc3.block3.cpe.0.weight', 'module.backbone.enc.enc3.block3.cpe.0.bias', 'module.backbone.enc.enc3.block3.cpe.1.weight', 'module.backbone.enc.enc3.block3.cpe.1.bias', 'module.backbone.enc.enc3.block3.cpe.2.weight', 'module.backbone.enc.enc3.block3.cpe.2.bias', 'module.backbone.enc.enc3.block3.norm1.0.weight', 'module.backbone.enc.enc3.block3.norm1.0.bias', 'module.backbone.enc.enc3.block3.attn.qkv.weight', 'module.backbone.enc.enc3.block3.attn.qkv.bias', 'module.backbone.enc.enc3.block3.attn.proj.weight', 'module.backbone.enc.enc3.block3.attn.proj.bias', 'module.backbone.enc.enc3.block3.norm2.0.weight', 'module.backbone.enc.enc3.block3.norm2.0.bias', 'module.backbone.enc.enc3.block3.mlp.0.fc1.weight', 'module.backbone.enc.enc3.block3.mlp.0.fc1.bias', 'module.backbone.enc.enc3.block3.mlp.0.fc2.weight', 'module.backbone.enc.enc3.block3.mlp.0.fc2.bias', 'module.backbone.enc.enc3.block4.cpe.0.weight', 'module.backbone.enc.enc3.block4.cpe.0.bias', 'module.backbone.enc.enc3.block4.cpe.1.weight', 'module.backbone.enc.enc3.block4.cpe.1.bias', 'module.backbone.enc.enc3.block4.cpe.2.weight', 'module.backbone.enc.enc3.block4.cpe.2.bias', 'module.backbone.enc.enc3.block4.norm1.0.weight', 'module.backbone.enc.enc3.block4.norm1.0.bias', 'module.backbone.enc.enc3.block4.attn.qkv.weight', 'module.backbone.enc.enc3.block4.attn.qkv.bias', 'module.backbone.enc.enc3.block4.attn.proj.weight', 'module.backbone.enc.enc3.block4.attn.proj.bias', 'module.backbone.enc.enc3.block4.norm2.0.weight', 'module.backbone.enc.enc3.block4.norm2.0.bias', 'module.backbone.enc.enc3.block4.mlp.0.fc1.weight', 'module.backbone.enc.enc3.block4.mlp.0.fc1.bias', 'module.backbone.enc.enc3.block4.mlp.0.fc2.weight', 'module.backbone.enc.enc3.block4.mlp.0.fc2.bias', 'module.backbone.enc.enc3.block5.cpe.0.weight', 'module.backbone.enc.enc3.block5.cpe.0.bias', 'module.backbone.enc.enc3.block5.cpe.1.weight', 'module.backbone.enc.enc3.block5.cpe.1.bias', 'module.backbone.enc.enc3.block5.cpe.2.weight', 'module.backbone.enc.enc3.block5.cpe.2.bias', 'module.backbone.enc.enc3.block5.norm1.0.weight', 'module.backbone.enc.enc3.block5.norm1.0.bias', 'module.backbone.enc.enc3.block5.attn.qkv.weight', 'module.backbone.enc.enc3.block5.attn.qkv.bias', 'module.backbone.enc.enc3.block5.attn.proj.weight', 'module.backbone.enc.enc3.block5.attn.proj.bias', 'module.backbone.enc.enc3.block5.norm2.0.weight', 'module.backbone.enc.enc3.block5.norm2.0.bias', 'module.backbone.enc.enc3.block5.mlp.0.fc1.weight', 'module.backbone.enc.enc3.block5.mlp.0.fc1.bias', 'module.backbone.enc.enc3.block5.mlp.0.fc2.weight', 'module.backbone.enc.enc3.block5.mlp.0.fc2.bias', 'module.backbone.enc.enc4.block0.cpe.0.weight', 'module.backbone.enc.enc4.block0.cpe.0.bias', 'module.backbone.enc.enc4.block0.cpe.1.weight', 'module.backbone.enc.enc4.block0.cpe.1.bias', 'module.backbone.enc.enc4.block0.cpe.2.weight', 'module.backbone.enc.enc4.block0.cpe.2.bias', 'module.backbone.enc.enc4.block0.norm1.0.weight', 'module.backbone.enc.enc4.block0.norm1.0.bias', 'module.backbone.enc.enc4.block0.attn.qkv.weight', 'module.backbone.enc.enc4.block0.attn.qkv.bias', 'module.backbone.enc.enc4.block0.attn.proj.weight', 'module.backbone.enc.enc4.block0.attn.proj.bias', 'module.backbone.enc.enc4.block0.norm2.0.weight', 'module.backbone.enc.enc4.block0.norm2.0.bias', 'module.backbone.enc.enc4.block0.mlp.0.fc1.weight', 'module.backbone.enc.enc4.block0.mlp.0.fc1.bias', 'module.backbone.enc.enc4.block0.mlp.0.fc2.weight', 'module.backbone.enc.enc4.block0.mlp.0.fc2.bias', 'module.backbone.enc.enc4.block1.cpe.0.weight', 'module.backbone.enc.enc4.block1.cpe.0.bias', 'module.backbone.enc.enc4.block1.cpe.1.weight', 'module.backbone.enc.enc4.block1.cpe.1.bias', 'module.backbone.enc.enc4.block1.cpe.2.weight', 'module.backbone.enc.enc4.block1.cpe.2.bias', 'module.backbone.enc.enc4.block1.norm1.0.weight', 'module.backbone.enc.enc4.block1.norm1.0.bias', 'module.backbone.enc.enc4.block1.attn.qkv.weight', 'module.backbone.enc.enc4.block1.attn.qkv.bias', 'module.backbone.enc.enc4.block1.attn.proj.weight', 'module.backbone.enc.enc4.block1.attn.proj.bias', 'module.backbone.enc.enc4.block1.norm2.0.weight', 'module.backbone.enc.enc4.block1.norm2.0.bias', 'module.backbone.enc.enc4.block1.mlp.0.fc1.weight', 'module.backbone.enc.enc4.block1.mlp.0.fc1.bias', 'module.backbone.enc.enc4.block1.mlp.0.fc2.weight', 'module.backbone.enc.enc4.block1.mlp.0.fc2.bias', 'module.backbone.dec.dec3.block0.cpe.0.weight', 'module.backbone.dec.dec3.block0.cpe.0.bias', 'module.backbone.dec.dec3.block0.cpe.1.weight', 'module.backbone.dec.dec3.block0.cpe.1.bias', 'module.backbone.dec.dec3.block0.cpe.2.weight', 'module.backbone.dec.dec3.block0.cpe.2.bias', 'module.backbone.dec.dec3.block0.norm1.0.weight', 'module.backbone.dec.dec3.block0.norm1.0.bias', 'module.backbone.dec.dec3.block0.attn.qkv.weight', 'module.backbone.dec.dec3.block0.attn.qkv.bias', 'module.backbone.dec.dec3.block0.attn.proj.weight', 'module.backbone.dec.dec3.block0.attn.proj.bias', 'module.backbone.dec.dec3.block0.norm2.0.weight', 'module.backbone.dec.dec3.block0.norm2.0.bias', 'module.backbone.dec.dec3.block0.mlp.0.fc1.weight', 'module.backbone.dec.dec3.block0.mlp.0.fc1.bias', 'module.backbone.dec.dec3.block0.mlp.0.fc2.weight', 'module.backbone.dec.dec3.block0.mlp.0.fc2.bias', 'module.backbone.dec.dec3.block1.cpe.0.weight', 'module.backbone.dec.dec3.block1.cpe.0.bias', 'module.backbone.dec.dec3.block1.cpe.1.weight', 'module.backbone.dec.dec3.block1.cpe.1.bias', 'module.backbone.dec.dec3.block1.cpe.2.weight', 'module.backbone.dec.dec3.block1.cpe.2.bias', 'module.backbone.dec.dec3.block1.norm1.0.weight', 'module.backbone.dec.dec3.block1.norm1.0.bias', 'module.backbone.dec.dec3.block1.attn.qkv.weight', 'module.backbone.dec.dec3.block1.attn.qkv.bias', 'module.backbone.dec.dec3.block1.attn.proj.weight', 'module.backbone.dec.dec3.block1.attn.proj.bias', 'module.backbone.dec.dec3.block1.norm2.0.weight', 'module.backbone.dec.dec3.block1.norm2.0.bias', 'module.backbone.dec.dec3.block1.mlp.0.fc1.weight', 'module.backbone.dec.dec3.block1.mlp.0.fc1.bias', 'module.backbone.dec.dec3.block1.mlp.0.fc2.weight', 'module.backbone.dec.dec3.block1.mlp.0.fc2.bias', 'module.backbone.dec.dec2.block0.cpe.0.weight', 'module.backbone.dec.dec2.block0.cpe.0.bias', 'module.backbone.dec.dec2.block0.cpe.1.weight', 'module.backbone.dec.dec2.block0.cpe.1.bias', 'module.backbone.dec.dec2.block0.cpe.2.weight', 'module.backbone.dec.dec2.block0.cpe.2.bias', 'module.backbone.dec.dec2.block0.norm1.0.weight', 'module.backbone.dec.dec2.block0.norm1.0.bias', 'module.backbone.dec.dec2.block0.attn.qkv.weight', 'module.backbone.dec.dec2.block0.attn.qkv.bias', 'module.backbone.dec.dec2.block0.attn.proj.weight', 'module.backbone.dec.dec2.block0.attn.proj.bias', 'module.backbone.dec.dec2.block0.norm2.0.weight', 'module.backbone.dec.dec2.block0.norm2.0.bias', 'module.backbone.dec.dec2.block0.mlp.0.fc1.weight', 'module.backbone.dec.dec2.block0.mlp.0.fc1.bias', 'module.backbone.dec.dec2.block0.mlp.0.fc2.weight', 'module.backbone.dec.dec2.block0.mlp.0.fc2.bias', 'module.backbone.dec.dec2.block1.cpe.0.weight', 'module.backbone.dec.dec2.block1.cpe.0.bias', 'module.backbone.dec.dec2.block1.cpe.1.weight', 'module.backbone.dec.dec2.block1.cpe.1.bias', 'module.backbone.dec.dec2.block1.cpe.2.weight', 'module.backbone.dec.dec2.block1.cpe.2.bias', 'module.backbone.dec.dec2.block1.norm1.0.weight', 'module.backbone.dec.dec2.block1.norm1.0.bias', 'module.backbone.dec.dec2.block1.attn.qkv.weight', 'module.backbone.dec.dec2.block1.attn.qkv.bias', 'module.backbone.dec.dec2.block1.attn.proj.weight', 'module.backbone.dec.dec2.block1.attn.proj.bias', 'module.backbone.dec.dec2.block1.norm2.0.weight', 'module.backbone.dec.dec2.block1.norm2.0.bias', 'module.backbone.dec.dec2.block1.mlp.0.fc1.weight', 'module.backbone.dec.dec2.block1.mlp.0.fc1.bias', 'module.backbone.dec.dec2.block1.mlp.0.fc2.weight', 'module.backbone.dec.dec2.block1.mlp.0.fc2.bias', 'module.backbone.dec.dec1.block0.cpe.0.weight', 'module.backbone.dec.dec1.block0.cpe.0.bias', 'module.backbone.dec.dec1.block0.cpe.1.weight', 'module.backbone.dec.dec1.block0.cpe.1.bias', 'module.backbone.dec.dec1.block0.cpe.2.weight', 'module.backbone.dec.dec1.block0.cpe.2.bias', 'module.backbone.dec.dec1.block0.norm1.0.weight', 'module.backbone.dec.dec1.block0.norm1.0.bias', 'module.backbone.dec.dec1.block0.attn.qkv.weight', 'module.backbone.dec.dec1.block0.attn.qkv.bias', 'module.backbone.dec.dec1.block0.attn.proj.weight', 'module.backbone.dec.dec1.block0.attn.proj.bias', 'module.backbone.dec.dec1.block0.norm2.0.weight', 'module.backbone.dec.dec1.block0.norm2.0.bias', 'module.backbone.dec.dec1.block0.mlp.0.fc1.weight', 'module.backbone.dec.dec1.block0.mlp.0.fc1.bias', 'module.backbone.dec.dec1.block0.mlp.0.fc2.weight', 'module.backbone.dec.dec1.block0.mlp.0.fc2.bias', 'module.backbone.dec.dec1.block1.cpe.0.weight', 'module.backbone.dec.dec1.block1.cpe.0.bias', 'module.backbone.dec.dec1.block1.cpe.1.weight', 'module.backbone.dec.dec1.block1.cpe.1.bias', 'module.backbone.dec.dec1.block1.cpe.2.weight', 'module.backbone.dec.dec1.block1.cpe.2.bias', 'module.backbone.dec.dec1.block1.norm1.0.weight', 'module.backbone.dec.dec1.block1.norm1.0.bias', 'module.backbone.dec.dec1.block1.attn.qkv.weight', 'module.backbone.dec.dec1.block1.attn.qkv.bias', 'module.backbone.dec.dec1.block1.attn.proj.weight', 'module.backbone.dec.dec1.block1.attn.proj.bias', 'module.backbone.dec.dec1.block1.norm2.0.weight', 'module.backbone.dec.dec1.block1.norm2.0.bias', 'module.backbone.dec.dec1.block1.mlp.0.fc1.weight', 'module.backbone.dec.dec1.block1.mlp.0.fc1.bias', 'module.backbone.dec.dec1.block1.mlp.0.fc2.weight', 'module.backbone.dec.dec1.block1.mlp.0.fc2.bias', 'module.backbone.dec.dec0.block0.cpe.0.weight', 'module.backbone.dec.dec0.block0.cpe.0.bias', 'module.backbone.dec.dec0.block0.cpe.1.weight', 'module.backbone.dec.dec0.block0.cpe.1.bias', 'module.backbone.dec.dec0.block0.cpe.2.weight', 'module.backbone.dec.dec0.block0.cpe.2.bias', 'module.backbone.dec.dec0.block0.norm1.0.weight', 'module.backbone.dec.dec0.block0.norm1.0.bias', 'module.backbone.dec.dec0.block0.attn.qkv.weight', 'module.backbone.dec.dec0.block0.attn.qkv.bias', 'module.backbone.dec.dec0.block0.attn.proj.weight', 'module.backbone.dec.dec0.block0.attn.proj.bias', 'module.backbone.dec.dec0.block0.norm2.0.weight', 'module.backbone.dec.dec0.block0.norm2.0.bias', 'module.backbone.dec.dec0.block0.mlp.0.fc1.weight', 'module.backbone.dec.dec0.block0.mlp.0.fc1.bias', 'module.backbone.dec.dec0.block0.mlp.0.fc2.weight', 'module.backbone.dec.dec0.block0.mlp.0.fc2.bias', 'module.backbone.dec.dec0.block1.cpe.0.weight', 'module.backbone.dec.dec0.block1.cpe.0.bias', 'module.backbone.dec.dec0.block1.cpe.1.weight', 'module.backbone.dec.dec0.block1.cpe.1.bias', 'module.backbone.dec.dec0.block1.cpe.2.weight', 'module.backbone.dec.dec0.block1.cpe.2.bias', 'module.backbone.dec.dec0.block1.norm1.0.weight', 'module.backbone.dec.dec0.block1.norm1.0.bias', 'module.backbone.dec.dec0.block1.attn.qkv.weight', 'module.backbone.dec.dec0.block1.attn.qkv.bias', 'module.backbone.dec.dec0.block1.attn.proj.weight', 'module.backbone.dec.dec0.block1.attn.proj.bias', 'module.backbone.dec.dec0.block1.norm2.0.weight', 'module.backbone.dec.dec0.block1.norm2.0.bias', 'module.backbone.dec.dec0.block1.mlp.0.fc1.weight', 'module.backbone.dec.dec0.block1.mlp.0.fc1.bias', 'module.backbone.dec.dec0.block1.mlp.0.fc2.weight', 'module.backbone.dec.dec0.block1.mlp.0.fc2.bias'].
+[2023-12-20 13:21:28,191 INFO train.py line 144 221666] => Building hooks ...
+[2023-12-20 13:21:28,192 INFO misc.py line 213 221666] => Loading checkpoint & weight ...
+[2023-12-20 13:21:28,192 INFO misc.py line 250 221666] No weight found at: None
+[2023-12-20 13:21:28,192 INFO train.py line 151 221666] >>>>>>>>>>>>>>>> Start Training >>>>>>>>>>>>>>>>
+[2023-12-20 13:21:57,762 INFO misc.py line 119 221666] Train: [1/100][1/800] Data 22.936 (22.936) Batch 29.462 (29.462) Remain 654:42:22 loss: 6.7232 Lr: 0.00060
+[2023-12-20 13:21:58,211 INFO misc.py line 119 221666] Train: [1/100][2/800] Data 0.005 (0.005) Batch 0.449 (0.449) Remain 09:59:05 loss: 6.8225 Lr: 0.00060
+[2023-12-20 13:21:58,565 INFO misc.py line 119 221666] Train: [1/100][3/800] Data 0.003 (0.003) Batch 0.354 (0.354) Remain 07:52:12 loss: 6.1769 Lr: 0.00060
+[2023-12-20 13:21:58,924 INFO misc.py line 119 221666] Train: [1/100][4/800] Data 0.003 (0.003) Batch 0.357 (0.357) Remain 07:56:18 loss: 6.0684 Lr: 0.00060
+[2023-12-20 13:21:59,335 INFO misc.py line 119 221666] Train: [1/100][5/800] Data 0.005 (0.004) Batch 0.412 (0.385) Remain 08:32:58 loss: 5.6886 Lr: 0.00060
+[2023-12-20 13:21:59,726 INFO misc.py line 119 221666] Train: [1/100][6/800] Data 0.003 (0.004) Batch 0.392 (0.387) Remain 08:36:13 loss: 5.3048 Lr: 0.00060
+[2023-12-20 13:22:00,098 INFO misc.py line 119 221666] Train: [1/100][7/800] Data 0.002 (0.004) Batch 0.369 (0.383) Remain 08:30:17 loss: 5.1604 Lr: 0.00060
+[2023-12-20 13:22:00,435 INFO misc.py line 119 221666] Train: [1/100][8/800] Data 0.005 (0.004) Batch 0.339 (0.374) Remain 08:18:33 loss: 4.7872 Lr: 0.00060
+[2023-12-20 13:22:00,848 INFO misc.py line 119 221666] Train: [1/100][9/800] Data 0.003 (0.004) Batch 0.413 (0.380) Remain 08:27:16 loss: 4.5870 Lr: 0.00060
+[2023-12-20 13:22:01,241 INFO misc.py line 119 221666] Train: [1/100][10/800] Data 0.004 (0.004) Batch 0.393 (0.382) Remain 08:29:42 loss: 5.0260 Lr: 0.00060
+[2023-12-20 13:22:01,659 INFO misc.py line 119 221666] Train: [1/100][11/800] Data 0.003 (0.004) Batch 0.416 (0.387) Remain 08:35:17 loss: 4.0192 Lr: 0.00060
+[2023-12-20 13:22:02,006 INFO misc.py line 119 221666] Train: [1/100][12/800] Data 0.007 (0.004) Batch 0.349 (0.382) Remain 08:29:43 loss: 4.2990 Lr: 0.00060
+[2023-12-20 13:22:02,382 INFO misc.py line 119 221666] Train: [1/100][13/800] Data 0.003 (0.004) Batch 0.376 (0.382) Remain 08:28:56 loss: 4.0724 Lr: 0.00060
+[2023-12-20 13:22:02,801 INFO misc.py line 119 221666] Train: [1/100][14/800] Data 0.003 (0.004) Batch 0.418 (0.385) Remain 08:33:17 loss: 4.3944 Lr: 0.00060
+[2023-12-20 13:22:03,166 INFO misc.py line 119 221666] Train: [1/100][15/800] Data 0.003 (0.004) Batch 0.366 (0.383) Remain 08:31:06 loss: 3.9315 Lr: 0.00060
+[2023-12-20 13:22:03,512 INFO misc.py line 119 221666] Train: [1/100][16/800] Data 0.003 (0.004) Batch 0.345 (0.380) Remain 08:27:08 loss: 4.7474 Lr: 0.00060
+[2023-12-20 13:22:03,900 INFO misc.py line 119 221666] Train: [1/100][17/800] Data 0.005 (0.004) Batch 0.389 (0.381) Remain 08:28:00 loss: 3.8846 Lr: 0.00060
+[2023-12-20 13:22:04,293 INFO misc.py line 119 221666] Train: [1/100][18/800] Data 0.003 (0.004) Batch 0.393 (0.382) Remain 08:29:05 loss: 4.0614 Lr: 0.00060
+[2023-12-20 13:22:04,673 INFO misc.py line 119 221666] Train: [1/100][19/800] Data 0.003 (0.004) Batch 0.380 (0.382) Remain 08:28:53 loss: 3.5376 Lr: 0.00060
+[2023-12-20 13:22:05,055 INFO misc.py line 119 221666] Train: [1/100][20/800] Data 0.003 (0.004) Batch 0.381 (0.382) Remain 08:28:52 loss: 4.1644 Lr: 0.00060
+[2023-12-20 13:22:05,461 INFO misc.py line 119 221666] Train: [1/100][21/800] Data 0.004 (0.004) Batch 0.407 (0.383) Remain 08:30:42 loss: 4.0110 Lr: 0.00060
+[2023-12-20 13:22:05,831 INFO misc.py line 119 221666] Train: [1/100][22/800] Data 0.003 (0.004) Batch 0.369 (0.382) Remain 08:29:44 loss: 4.0714 Lr: 0.00060
+[2023-12-20 13:22:06,202 INFO misc.py line 119 221666] Train: [1/100][23/800] Data 0.003 (0.004) Batch 0.368 (0.382) Remain 08:28:47 loss: 4.4523 Lr: 0.00060
+[2023-12-20 13:22:06,608 INFO misc.py line 119 221666] Train: [1/100][24/800] Data 0.006 (0.004) Batch 0.408 (0.383) Remain 08:30:28 loss: 3.6748 Lr: 0.00060
+[2023-12-20 13:22:06,954 INFO misc.py line 119 221666] Train: [1/100][25/800] Data 0.005 (0.004) Batch 0.347 (0.381) Remain 08:28:16 loss: 3.5155 Lr: 0.00060
+[2023-12-20 13:22:07,325 INFO misc.py line 119 221666] Train: [1/100][26/800] Data 0.003 (0.004) Batch 0.363 (0.381) Remain 08:27:10 loss: 4.1332 Lr: 0.00060
+[2023-12-20 13:22:07,724 INFO misc.py line 119 221666] Train: [1/100][27/800] Data 0.011 (0.004) Batch 0.407 (0.382) Remain 08:28:38 loss: 3.5583 Lr: 0.00060
+[2023-12-20 13:22:08,052 INFO misc.py line 119 221666] Train: [1/100][28/800] Data 0.003 (0.004) Batch 0.329 (0.379) Remain 08:25:48 loss: 4.2907 Lr: 0.00060
+[2023-12-20 13:22:08,408 INFO misc.py line 119 221666] Train: [1/100][29/800] Data 0.003 (0.004) Batch 0.355 (0.379) Remain 08:24:32 loss: 3.1239 Lr: 0.00060
+[2023-12-20 13:22:08,782 INFO misc.py line 119 221666] Train: [1/100][30/800] Data 0.004 (0.004) Batch 0.375 (0.378) Remain 08:24:20 loss: 3.5712 Lr: 0.00060
+[2023-12-20 13:22:09,125 INFO misc.py line 119 221666] Train: [1/100][31/800] Data 0.004 (0.004) Batch 0.342 (0.377) Remain 08:22:37 loss: 3.3827 Lr: 0.00060
+[2023-12-20 13:22:09,497 INFO misc.py line 119 221666] Train: [1/100][32/800] Data 0.004 (0.004) Batch 0.373 (0.377) Remain 08:22:26 loss: 4.1232 Lr: 0.00060
+[2023-12-20 13:22:09,881 INFO misc.py line 119 221666] Train: [1/100][33/800] Data 0.003 (0.004) Batch 0.384 (0.377) Remain 08:22:44 loss: 3.9399 Lr: 0.00060
+[2023-12-20 13:22:10,271 INFO misc.py line 119 221666] Train: [1/100][34/800] Data 0.004 (0.004) Batch 0.389 (0.378) Remain 08:23:13 loss: 3.5264 Lr: 0.00060
+[2023-12-20 13:22:10,674 INFO misc.py line 119 221666] Train: [1/100][35/800] Data 0.004 (0.004) Batch 0.400 (0.378) Remain 08:24:09 loss: 3.9496 Lr: 0.00060
+[2023-12-20 13:22:11,041 INFO misc.py line 119 221666] Train: [1/100][36/800] Data 0.008 (0.004) Batch 0.372 (0.378) Remain 08:23:52 loss: 3.4803 Lr: 0.00060
+[2023-12-20 13:22:11,391 INFO misc.py line 119 221666] Train: [1/100][37/800] Data 0.003 (0.004) Batch 0.349 (0.377) Remain 08:22:43 loss: 3.5811 Lr: 0.00060
+[2023-12-20 13:22:11,707 INFO misc.py line 119 221666] Train: [1/100][38/800] Data 0.005 (0.004) Batch 0.316 (0.375) Remain 08:20:22 loss: 3.9274 Lr: 0.00060
+[2023-12-20 13:22:12,067 INFO misc.py line 119 221666] Train: [1/100][39/800] Data 0.004 (0.004) Batch 0.361 (0.375) Remain 08:19:50 loss: 3.2332 Lr: 0.00060
+[2023-12-20 13:22:12,436 INFO misc.py line 119 221666] Train: [1/100][40/800] Data 0.003 (0.004) Batch 0.369 (0.375) Remain 08:19:36 loss: 3.7685 Lr: 0.00060
+[2023-12-20 13:22:12,797 INFO misc.py line 119 221666] Train: [1/100][41/800] Data 0.004 (0.004) Batch 0.357 (0.374) Remain 08:18:58 loss: 4.0559 Lr: 0.00060
+[2023-12-20 13:22:13,123 INFO misc.py line 119 221666] Train: [1/100][42/800] Data 0.007 (0.004) Batch 0.330 (0.373) Remain 08:17:26 loss: 3.5584 Lr: 0.00060
+[2023-12-20 13:22:13,462 INFO misc.py line 119 221666] Train: [1/100][43/800] Data 0.003 (0.004) Batch 0.340 (0.372) Remain 08:16:18 loss: 4.0302 Lr: 0.00060
+[2023-12-20 13:22:13,834 INFO misc.py line 119 221666] Train: [1/100][44/800] Data 0.003 (0.004) Batch 0.368 (0.372) Remain 08:16:09 loss: 3.1648 Lr: 0.00060
+[2023-12-20 13:22:14,140 INFO misc.py line 119 221666] Train: [1/100][45/800] Data 0.007 (0.004) Batch 0.309 (0.371) Remain 08:14:08 loss: 4.3494 Lr: 0.00060
+[2023-12-20 13:22:14,448 INFO misc.py line 119 221666] Train: [1/100][46/800] Data 0.003 (0.004) Batch 0.308 (0.369) Remain 08:12:12 loss: 3.4351 Lr: 0.00060
+[2023-12-20 13:22:14,821 INFO misc.py line 119 221666] Train: [1/100][47/800] Data 0.003 (0.004) Batch 0.374 (0.369) Remain 08:12:19 loss: 3.6330 Lr: 0.00060
+[2023-12-20 13:22:15,204 INFO misc.py line 119 221666] Train: [1/100][48/800] Data 0.003 (0.004) Batch 0.382 (0.370) Remain 08:12:41 loss: 4.4350 Lr: 0.00060
+[2023-12-20 13:22:15,553 INFO misc.py line 119 221666] Train: [1/100][49/800] Data 0.004 (0.004) Batch 0.350 (0.369) Remain 08:12:07 loss: 3.2090 Lr: 0.00060
+[2023-12-20 13:22:15,878 INFO misc.py line 119 221666] Train: [1/100][50/800] Data 0.003 (0.004) Batch 0.325 (0.368) Remain 08:10:50 loss: 3.5126 Lr: 0.00060
+[2023-12-20 13:22:16,240 INFO misc.py line 119 221666] Train: [1/100][51/800] Data 0.003 (0.004) Batch 0.362 (0.368) Remain 08:10:40 loss: 3.2598 Lr: 0.00060
+[2023-12-20 13:22:16,581 INFO misc.py line 119 221666] Train: [1/100][52/800] Data 0.003 (0.004) Batch 0.342 (0.368) Remain 08:09:56 loss: 3.7299 Lr: 0.00060
+[2023-12-20 13:22:16,909 INFO misc.py line 119 221666] Train: [1/100][53/800] Data 0.002 (0.004) Batch 0.327 (0.367) Remain 08:08:51 loss: 3.3101 Lr: 0.00060
+[2023-12-20 13:22:17,282 INFO misc.py line 119 221666] Train: [1/100][54/800] Data 0.003 (0.004) Batch 0.373 (0.367) Remain 08:09:00 loss: 2.8877 Lr: 0.00060
+[2023-12-20 13:22:17,623 INFO misc.py line 119 221666] Train: [1/100][55/800] Data 0.002 (0.004) Batch 0.341 (0.367) Remain 08:08:19 loss: 3.4536 Lr: 0.00060
+[2023-12-20 13:22:18,007 INFO misc.py line 119 221666] Train: [1/100][56/800] Data 0.004 (0.004) Batch 0.385 (0.367) Remain 08:08:47 loss: 3.3928 Lr: 0.00060
+[2023-12-20 13:22:18,353 INFO misc.py line 119 221666] Train: [1/100][57/800] Data 0.002 (0.004) Batch 0.346 (0.366) Remain 08:08:15 loss: 3.1698 Lr: 0.00060
+[2023-12-20 13:22:18,694 INFO misc.py line 119 221666] Train: [1/100][58/800] Data 0.002 (0.004) Batch 0.341 (0.366) Remain 08:07:38 loss: 2.5331 Lr: 0.00060
+[2023-12-20 13:22:19,066 INFO misc.py line 119 221666] Train: [1/100][59/800] Data 0.003 (0.004) Batch 0.372 (0.366) Remain 08:07:46 loss: 3.2726 Lr: 0.00060
+[2023-12-20 13:22:19,432 INFO misc.py line 119 221666] Train: [1/100][60/800] Data 0.002 (0.004) Batch 0.365 (0.366) Remain 08:07:44 loss: 2.9976 Lr: 0.00060
+[2023-12-20 13:22:19,804 INFO misc.py line 119 221666] Train: [1/100][61/800] Data 0.003 (0.004) Batch 0.372 (0.366) Remain 08:07:52 loss: 3.0845 Lr: 0.00060
+[2023-12-20 13:22:20,178 INFO misc.py line 119 221666] Train: [1/100][62/800] Data 0.003 (0.004) Batch 0.371 (0.366) Remain 08:07:58 loss: 3.3501 Lr: 0.00060
+[2023-12-20 13:22:20,554 INFO misc.py line 119 221666] Train: [1/100][63/800] Data 0.007 (0.004) Batch 0.379 (0.366) Remain 08:08:14 loss: 3.3749 Lr: 0.00060
+[2023-12-20 13:22:20,906 INFO misc.py line 119 221666] Train: [1/100][64/800] Data 0.004 (0.004) Batch 0.350 (0.366) Remain 08:07:52 loss: 3.8242 Lr: 0.00060
+[2023-12-20 13:22:21,276 INFO misc.py line 119 221666] Train: [1/100][65/800] Data 0.006 (0.004) Batch 0.369 (0.366) Remain 08:07:55 loss: 3.8292 Lr: 0.00060
+[2023-12-20 13:22:21,664 INFO misc.py line 119 221666] Train: [1/100][66/800] Data 0.008 (0.004) Batch 0.391 (0.367) Remain 08:08:27 loss: 3.4876 Lr: 0.00060
+[2023-12-20 13:22:22,029 INFO misc.py line 119 221666] Train: [1/100][67/800] Data 0.004 (0.004) Batch 0.365 (0.367) Remain 08:08:24 loss: 2.8381 Lr: 0.00060
+[2023-12-20 13:22:22,409 INFO misc.py line 119 221666] Train: [1/100][68/800] Data 0.005 (0.004) Batch 0.381 (0.367) Remain 08:08:41 loss: 3.7884 Lr: 0.00060
+[2023-12-20 13:22:22,805 INFO misc.py line 119 221666] Train: [1/100][69/800] Data 0.004 (0.004) Batch 0.397 (0.367) Remain 08:09:17 loss: 4.2998 Lr: 0.00060
+[2023-12-20 13:22:23,135 INFO misc.py line 119 221666] Train: [1/100][70/800] Data 0.003 (0.004) Batch 0.327 (0.367) Remain 08:08:28 loss: 2.6315 Lr: 0.00060
+[2023-12-20 13:22:23,514 INFO misc.py line 119 221666] Train: [1/100][71/800] Data 0.007 (0.004) Batch 0.381 (0.367) Remain 08:08:44 loss: 3.6486 Lr: 0.00060
+[2023-12-20 13:22:23,912 INFO misc.py line 119 221666] Train: [1/100][72/800] Data 0.005 (0.004) Batch 0.399 (0.367) Remain 08:09:20 loss: 2.8112 Lr: 0.00060
+[2023-12-20 13:22:24,240 INFO misc.py line 119 221666] Train: [1/100][73/800] Data 0.004 (0.004) Batch 0.328 (0.367) Remain 08:08:35 loss: 3.2830 Lr: 0.00060
+[2023-12-20 13:22:24,635 INFO misc.py line 119 221666] Train: [1/100][74/800] Data 0.003 (0.004) Batch 0.394 (0.367) Remain 08:09:06 loss: 3.6483 Lr: 0.00060
+[2023-12-20 13:22:25,041 INFO misc.py line 119 221666] Train: [1/100][75/800] Data 0.005 (0.004) Batch 0.407 (0.368) Remain 08:09:49 loss: 3.1311 Lr: 0.00060
+[2023-12-20 13:22:25,401 INFO misc.py line 119 221666] Train: [1/100][76/800] Data 0.005 (0.004) Batch 0.358 (0.368) Remain 08:09:38 loss: 3.2033 Lr: 0.00060
+[2023-12-20 13:22:25,714 INFO misc.py line 119 221666] Train: [1/100][77/800] Data 0.006 (0.004) Batch 0.315 (0.367) Remain 08:08:41 loss: 3.3433 Lr: 0.00060
+[2023-12-20 13:22:26,092 INFO misc.py line 119 221666] Train: [1/100][78/800] Data 0.003 (0.004) Batch 0.379 (0.367) Remain 08:08:53 loss: 2.7869 Lr: 0.00060
+[2023-12-20 13:22:26,466 INFO misc.py line 119 221666] Train: [1/100][79/800] Data 0.003 (0.004) Batch 0.373 (0.367) Remain 08:08:59 loss: 2.4865 Lr: 0.00061
+[2023-12-20 13:22:26,853 INFO misc.py line 119 221666] Train: [1/100][80/800] Data 0.005 (0.004) Batch 0.388 (0.367) Remain 08:09:21 loss: 3.2647 Lr: 0.00061
+[2023-12-20 13:22:27,194 INFO misc.py line 119 221666] Train: [1/100][81/800] Data 0.003 (0.004) Batch 0.340 (0.367) Remain 08:08:53 loss: 2.6801 Lr: 0.00061
+[2023-12-20 13:22:27,550 INFO misc.py line 119 221666] Train: [1/100][82/800] Data 0.004 (0.004) Batch 0.356 (0.367) Remain 08:08:42 loss: 2.0676 Lr: 0.00061
+[2023-12-20 13:22:27,929 INFO misc.py line 119 221666] Train: [1/100][83/800] Data 0.003 (0.004) Batch 0.379 (0.367) Remain 08:08:53 loss: 2.8693 Lr: 0.00061
+[2023-12-20 13:22:28,297 INFO misc.py line 119 221666] Train: [1/100][84/800] Data 0.003 (0.004) Batch 0.368 (0.367) Remain 08:08:54 loss: 3.0277 Lr: 0.00061
+[2023-12-20 13:22:28,652 INFO misc.py line 119 221666] Train: [1/100][85/800] Data 0.002 (0.004) Batch 0.354 (0.367) Remain 08:08:42 loss: 2.5933 Lr: 0.00061
+[2023-12-20 13:22:29,037 INFO misc.py line 119 221666] Train: [1/100][86/800] Data 0.004 (0.004) Batch 0.385 (0.367) Remain 08:08:59 loss: 3.0478 Lr: 0.00061
+[2023-12-20 13:22:29,406 INFO misc.py line 119 221666] Train: [1/100][87/800] Data 0.004 (0.004) Batch 0.368 (0.367) Remain 08:08:59 loss: 3.1999 Lr: 0.00061
+[2023-12-20 13:22:29,745 INFO misc.py line 119 221666] Train: [1/100][88/800] Data 0.005 (0.004) Batch 0.340 (0.367) Remain 08:08:33 loss: 3.3632 Lr: 0.00061
+[2023-12-20 13:22:30,159 INFO misc.py line 119 221666] Train: [1/100][89/800] Data 0.004 (0.004) Batch 0.415 (0.367) Remain 08:09:17 loss: 3.8230 Lr: 0.00061
+[2023-12-20 13:22:30,500 INFO misc.py line 119 221666] Train: [1/100][90/800] Data 0.003 (0.004) Batch 0.341 (0.367) Remain 08:08:53 loss: 3.3156 Lr: 0.00061
+[2023-12-20 13:22:30,857 INFO misc.py line 119 221666] Train: [1/100][91/800] Data 0.003 (0.004) Batch 0.351 (0.367) Remain 08:08:38 loss: 4.0247 Lr: 0.00061
+[2023-12-20 13:22:31,231 INFO misc.py line 119 221666] Train: [1/100][92/800] Data 0.008 (0.004) Batch 0.379 (0.367) Remain 08:08:48 loss: 2.9080 Lr: 0.00061
+[2023-12-20 13:22:31,628 INFO misc.py line 119 221666] Train: [1/100][93/800] Data 0.004 (0.004) Batch 0.397 (0.367) Remain 08:09:15 loss: 3.5587 Lr: 0.00061
+[2023-12-20 13:22:32,152 INFO misc.py line 119 221666] Train: [1/100][94/800] Data 0.004 (0.004) Batch 0.366 (0.367) Remain 08:09:13 loss: 2.8543 Lr: 0.00061
+[2023-12-20 13:22:32,480 INFO misc.py line 119 221666] Train: [1/100][95/800] Data 0.162 (0.006) Batch 0.486 (0.369) Remain 08:10:56 loss: 3.3607 Lr: 0.00061
+[2023-12-20 13:22:32,788 INFO misc.py line 119 221666] Train: [1/100][96/800] Data 0.003 (0.006) Batch 0.308 (0.368) Remain 08:10:04 loss: 3.1773 Lr: 0.00061
+[2023-12-20 13:22:33,147 INFO misc.py line 119 221666] Train: [1/100][97/800] Data 0.002 (0.006) Batch 0.358 (0.368) Remain 08:09:55 loss: 3.3451 Lr: 0.00061
+[2023-12-20 13:22:33,568 INFO misc.py line 119 221666] Train: [1/100][98/800] Data 0.004 (0.006) Batch 0.420 (0.368) Remain 08:10:38 loss: 3.0390 Lr: 0.00061
+[2023-12-20 13:22:33,959 INFO misc.py line 119 221666] Train: [1/100][99/800] Data 0.005 (0.006) Batch 0.392 (0.369) Remain 08:10:58 loss: 3.0354 Lr: 0.00061
+[2023-12-20 13:22:34,285 INFO misc.py line 119 221666] Train: [1/100][100/800] Data 0.004 (0.006) Batch 0.327 (0.368) Remain 08:10:23 loss: 3.5258 Lr: 0.00061
+[2023-12-20 13:22:34,609 INFO misc.py line 119 221666] Train: [1/100][101/800] Data 0.003 (0.006) Batch 0.323 (0.368) Remain 08:09:46 loss: 3.7622 Lr: 0.00061
+[2023-12-20 13:22:34,960 INFO misc.py line 119 221666] Train: [1/100][102/800] Data 0.003 (0.006) Batch 0.351 (0.368) Remain 08:09:32 loss: 3.0733 Lr: 0.00061
+[2023-12-20 13:22:35,366 INFO misc.py line 119 221666] Train: [1/100][103/800] Data 0.003 (0.006) Batch 0.406 (0.368) Remain 08:10:03 loss: 3.3307 Lr: 0.00061
+[2023-12-20 13:22:35,748 INFO misc.py line 119 221666] Train: [1/100][104/800] Data 0.003 (0.006) Batch 0.380 (0.368) Remain 08:10:12 loss: 2.6573 Lr: 0.00061
+[2023-12-20 13:22:36,147 INFO misc.py line 119 221666] Train: [1/100][105/800] Data 0.005 (0.006) Batch 0.400 (0.368) Remain 08:10:37 loss: 2.8515 Lr: 0.00061
+[2023-12-20 13:22:36,505 INFO misc.py line 119 221666] Train: [1/100][106/800] Data 0.004 (0.006) Batch 0.358 (0.368) Remain 08:10:29 loss: 3.2203 Lr: 0.00061
+[2023-12-20 13:22:36,886 INFO misc.py line 119 221666] Train: [1/100][107/800] Data 0.003 (0.005) Batch 0.381 (0.368) Remain 08:10:38 loss: 3.0343 Lr: 0.00061
+[2023-12-20 13:22:37,297 INFO misc.py line 119 221666] Train: [1/100][108/800] Data 0.004 (0.005) Batch 0.411 (0.369) Remain 08:11:09 loss: 2.7319 Lr: 0.00061
+[2023-12-20 13:22:37,622 INFO misc.py line 119 221666] Train: [1/100][109/800] Data 0.004 (0.005) Batch 0.326 (0.368) Remain 08:10:37 loss: 4.2515 Lr: 0.00061
+[2023-12-20 13:22:37,969 INFO misc.py line 119 221666] Train: [1/100][110/800] Data 0.003 (0.005) Batch 0.346 (0.368) Remain 08:10:19 loss: 3.3640 Lr: 0.00061
+[2023-12-20 13:22:38,362 INFO misc.py line 119 221666] Train: [1/100][111/800] Data 0.004 (0.005) Batch 0.393 (0.368) Remain 08:10:38 loss: 3.2468 Lr: 0.00061
+[2023-12-20 13:22:38,697 INFO misc.py line 119 221666] Train: [1/100][112/800] Data 0.004 (0.005) Batch 0.335 (0.368) Remain 08:10:13 loss: 3.1198 Lr: 0.00061
+[2023-12-20 13:22:39,059 INFO misc.py line 119 221666] Train: [1/100][113/800] Data 0.004 (0.005) Batch 0.363 (0.368) Remain 08:10:09 loss: 2.8963 Lr: 0.00061
+[2023-12-20 13:22:39,435 INFO misc.py line 119 221666] Train: [1/100][114/800] Data 0.003 (0.005) Batch 0.372 (0.368) Remain 08:10:11 loss: 3.2520 Lr: 0.00061
+[2023-12-20 13:22:39,821 INFO misc.py line 119 221666] Train: [1/100][115/800] Data 0.006 (0.005) Batch 0.387 (0.368) Remain 08:10:25 loss: 2.7209 Lr: 0.00061
+[2023-12-20 13:22:40,183 INFO misc.py line 119 221666] Train: [1/100][116/800] Data 0.004 (0.005) Batch 0.364 (0.368) Remain 08:10:21 loss: 2.9390 Lr: 0.00061
+[2023-12-20 13:22:40,540 INFO misc.py line 119 221666] Train: [1/100][117/800] Data 0.003 (0.005) Batch 0.355 (0.368) Remain 08:10:11 loss: 2.8630 Lr: 0.00061
+[2023-12-20 13:22:40,844 INFO misc.py line 119 221666] Train: [1/100][118/800] Data 0.005 (0.005) Batch 0.305 (0.368) Remain 08:09:27 loss: 3.3569 Lr: 0.00061
+[2023-12-20 13:22:41,909 INFO misc.py line 119 221666] Train: [1/100][119/800] Data 0.003 (0.005) Batch 1.066 (0.374) Remain 08:17:28 loss: 3.4138 Lr: 0.00061
+[2023-12-20 13:22:42,229 INFO misc.py line 119 221666] Train: [1/100][120/800] Data 0.003 (0.005) Batch 0.320 (0.373) Remain 08:16:51 loss: 2.9522 Lr: 0.00061
+[2023-12-20 13:22:42,571 INFO misc.py line 119 221666] Train: [1/100][121/800] Data 0.003 (0.005) Batch 0.342 (0.373) Remain 08:16:29 loss: 3.2108 Lr: 0.00061
+[2023-12-20 13:22:42,902 INFO misc.py line 119 221666] Train: [1/100][122/800] Data 0.003 (0.005) Batch 0.331 (0.373) Remain 08:16:00 loss: 2.4308 Lr: 0.00061
+[2023-12-20 13:22:43,222 INFO misc.py line 119 221666] Train: [1/100][123/800] Data 0.003 (0.005) Batch 0.320 (0.372) Remain 08:15:25 loss: 3.2682 Lr: 0.00061
+[2023-12-20 13:22:43,602 INFO misc.py line 119 221666] Train: [1/100][124/800] Data 0.002 (0.005) Batch 0.380 (0.372) Remain 08:15:30 loss: 3.6785 Lr: 0.00061
+[2023-12-20 13:22:43,959 INFO misc.py line 119 221666] Train: [1/100][125/800] Data 0.003 (0.005) Batch 0.357 (0.372) Remain 08:15:20 loss: 3.2680 Lr: 0.00061
+[2023-12-20 13:22:44,303 INFO misc.py line 119 221666] Train: [1/100][126/800] Data 0.003 (0.005) Batch 0.344 (0.372) Remain 08:15:01 loss: 3.0595 Lr: 0.00061
+[2023-12-20 13:22:44,668 INFO misc.py line 119 221666] Train: [1/100][127/800] Data 0.004 (0.005) Batch 0.365 (0.372) Remain 08:14:56 loss: 3.6880 Lr: 0.00061
+[2023-12-20 13:22:45,036 INFO misc.py line 119 221666] Train: [1/100][128/800] Data 0.003 (0.005) Batch 0.368 (0.372) Remain 08:14:54 loss: 2.9980 Lr: 0.00061
+[2023-12-20 13:22:45,374 INFO misc.py line 119 221666] Train: [1/100][129/800] Data 0.003 (0.005) Batch 0.336 (0.371) Remain 08:14:31 loss: 4.0291 Lr: 0.00061
+[2023-12-20 13:22:45,725 INFO misc.py line 119 221666] Train: [1/100][130/800] Data 0.004 (0.005) Batch 0.352 (0.371) Remain 08:14:18 loss: 3.2087 Lr: 0.00061
+[2023-12-20 13:22:46,049 INFO misc.py line 119 221666] Train: [1/100][131/800] Data 0.003 (0.005) Batch 0.325 (0.371) Remain 08:13:49 loss: 2.7942 Lr: 0.00061
+[2023-12-20 13:22:46,413 INFO misc.py line 119 221666] Train: [1/100][132/800] Data 0.003 (0.005) Batch 0.364 (0.371) Remain 08:13:44 loss: 2.7876 Lr: 0.00061
+[2023-12-20 13:22:46,732 INFO misc.py line 119 221666] Train: [1/100][133/800] Data 0.003 (0.005) Batch 0.319 (0.371) Remain 08:13:12 loss: 3.2037 Lr: 0.00061
+[2023-12-20 13:22:47,073 INFO misc.py line 119 221666] Train: [1/100][134/800] Data 0.003 (0.005) Batch 0.340 (0.370) Remain 08:12:53 loss: 2.7815 Lr: 0.00061
+[2023-12-20 13:22:47,408 INFO misc.py line 119 221666] Train: [1/100][135/800] Data 0.003 (0.005) Batch 0.334 (0.370) Remain 08:12:30 loss: 3.2420 Lr: 0.00061
+[2023-12-20 13:22:47,759 INFO misc.py line 119 221666] Train: [1/100][136/800] Data 0.004 (0.005) Batch 0.353 (0.370) Remain 08:12:20 loss: 3.3830 Lr: 0.00062
+[2023-12-20 13:22:48,097 INFO misc.py line 119 221666] Train: [1/100][137/800] Data 0.003 (0.005) Batch 0.338 (0.370) Remain 08:12:00 loss: 3.3753 Lr: 0.00062
+[2023-12-20 13:22:48,434 INFO misc.py line 119 221666] Train: [1/100][138/800] Data 0.003 (0.005) Batch 0.336 (0.369) Remain 08:11:40 loss: 2.5517 Lr: 0.00062
+[2023-12-20 13:22:48,805 INFO misc.py line 119 221666] Train: [1/100][139/800] Data 0.004 (0.005) Batch 0.372 (0.369) Remain 08:11:41 loss: 2.9932 Lr: 0.00062
+[2023-12-20 13:22:49,177 INFO misc.py line 119 221666] Train: [1/100][140/800] Data 0.003 (0.005) Batch 0.371 (0.369) Remain 08:11:42 loss: 2.9549 Lr: 0.00062
+[2023-12-20 13:22:49,521 INFO misc.py line 119 221666] Train: [1/100][141/800] Data 0.004 (0.005) Batch 0.345 (0.369) Remain 08:11:27 loss: 2.9744 Lr: 0.00062
+[2023-12-20 13:22:49,873 INFO misc.py line 119 221666] Train: [1/100][142/800] Data 0.002 (0.005) Batch 0.352 (0.369) Remain 08:11:17 loss: 2.5028 Lr: 0.00062
+[2023-12-20 13:22:50,220 INFO misc.py line 119 221666] Train: [1/100][143/800] Data 0.003 (0.005) Batch 0.347 (0.369) Remain 08:11:04 loss: 2.7589 Lr: 0.00062
+[2023-12-20 13:22:50,604 INFO misc.py line 119 221666] Train: [1/100][144/800] Data 0.003 (0.005) Batch 0.383 (0.369) Remain 08:11:12 loss: 2.8714 Lr: 0.00062
+[2023-12-20 13:22:51,006 INFO misc.py line 119 221666] Train: [1/100][145/800] Data 0.003 (0.005) Batch 0.403 (0.369) Remain 08:11:31 loss: 3.1487 Lr: 0.00062
+[2023-12-20 13:22:51,332 INFO misc.py line 119 221666] Train: [1/100][146/800] Data 0.003 (0.005) Batch 0.324 (0.369) Remain 08:11:05 loss: 2.8869 Lr: 0.00062
+[2023-12-20 13:22:51,721 INFO misc.py line 119 221666] Train: [1/100][147/800] Data 0.004 (0.005) Batch 0.389 (0.369) Remain 08:11:16 loss: 3.0765 Lr: 0.00062
+[2023-12-20 13:22:52,120 INFO misc.py line 119 221666] Train: [1/100][148/800] Data 0.004 (0.005) Batch 0.398 (0.369) Remain 08:11:31 loss: 2.8776 Lr: 0.00062
+[2023-12-20 13:22:52,496 INFO misc.py line 119 221666] Train: [1/100][149/800] Data 0.006 (0.005) Batch 0.379 (0.369) Remain 08:11:36 loss: 3.4524 Lr: 0.00062
+[2023-12-20 13:22:52,865 INFO misc.py line 119 221666] Train: [1/100][150/800] Data 0.003 (0.005) Batch 0.368 (0.369) Remain 08:11:35 loss: 3.5413 Lr: 0.00062
+[2023-12-20 13:22:53,257 INFO misc.py line 119 221666] Train: [1/100][151/800] Data 0.003 (0.005) Batch 0.390 (0.370) Remain 08:11:46 loss: 2.7138 Lr: 0.00062
+[2023-12-20 13:22:53,576 INFO misc.py line 119 221666] Train: [1/100][152/800] Data 0.006 (0.005) Batch 0.321 (0.369) Remain 08:11:20 loss: 2.4206 Lr: 0.00062
+[2023-12-20 13:22:53,972 INFO misc.py line 119 221666] Train: [1/100][153/800] Data 0.003 (0.005) Batch 0.396 (0.369) Remain 08:11:33 loss: 2.6710 Lr: 0.00062
+[2023-12-20 13:22:54,336 INFO misc.py line 119 221666] Train: [1/100][154/800] Data 0.003 (0.005) Batch 0.360 (0.369) Remain 08:11:28 loss: 3.1040 Lr: 0.00062
+[2023-12-20 13:22:54,706 INFO misc.py line 119 221666] Train: [1/100][155/800] Data 0.007 (0.005) Batch 0.373 (0.369) Remain 08:11:30 loss: 3.4983 Lr: 0.00062
+[2023-12-20 13:22:55,026 INFO misc.py line 119 221666] Train: [1/100][156/800] Data 0.005 (0.005) Batch 0.321 (0.369) Remain 08:11:04 loss: 2.3870 Lr: 0.00062
+[2023-12-20 13:22:55,404 INFO misc.py line 119 221666] Train: [1/100][157/800] Data 0.004 (0.005) Batch 0.377 (0.369) Remain 08:11:08 loss: 2.7869 Lr: 0.00062
+[2023-12-20 13:22:55,779 INFO misc.py line 119 221666] Train: [1/100][158/800] Data 0.005 (0.005) Batch 0.375 (0.369) Remain 08:11:11 loss: 2.5705 Lr: 0.00062
+[2023-12-20 13:22:56,159 INFO misc.py line 119 221666] Train: [1/100][159/800] Data 0.004 (0.005) Batch 0.381 (0.369) Remain 08:11:16 loss: 3.2899 Lr: 0.00062
+[2023-12-20 13:22:56,538 INFO misc.py line 119 221666] Train: [1/100][160/800] Data 0.002 (0.005) Batch 0.375 (0.369) Remain 08:11:19 loss: 3.0569 Lr: 0.00062
+[2023-12-20 13:22:56,878 INFO misc.py line 119 221666] Train: [1/100][161/800] Data 0.007 (0.005) Batch 0.344 (0.369) Remain 08:11:06 loss: 3.1849 Lr: 0.00062
+[2023-12-20 13:22:57,306 INFO misc.py line 119 221666] Train: [1/100][162/800] Data 0.003 (0.005) Batch 0.427 (0.369) Remain 08:11:35 loss: 2.7125 Lr: 0.00062
+[2023-12

@@ -1,0 +1,30 @@
+{
+  "run_id": "20260907_simple_lowpoly_gate_r02",
+  "parent_run": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r01",
+  "invalid_parent_models": "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01",
+  "model_output": "experiments/ensembles/models/20260907_simple_lowpoly_gate_r02",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "sources": {
+    "siglip": "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+    "dino": "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+    "stat": "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+  },
+  "current_predictions": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/predictions.npz",
+  "current_splits": "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/splits.npz",
+  "targets": ["OUTPUT:lowpoly", "OUTPUT:simple"],
+  "seeds": [42, 43],
+  "methods": ["logistic_gate", "catboost_gate"],
+  "method_parameters": {
+    "logistic_gate": "StandardScaler + LogisticRegression(C=0.1,class_weight=balanced,max_iter=1000)",
+    "catboost_gate": "CatBoostClassifier(depth=2,iterations=150,learning_rate=0.03,l2_leaf_reg=10,thread_count=2)"
+  },
+  "actual_gate_fits": 24,
+  "baseline_raw_weights": {"siglip": 0.45, "dino": 0.45, "stat": 0.10},
+  "features": "all 11x3 source logits, per-label source mean/std/range, plus target baseline/stat decisions and direction; no raw geometry extension",
+  "inner_gate_label_folds": 3,
+  "gate_threshold_grid": [1.01, 0.9, 0.8, 0.7, 0.6, 0.5],
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 20260907,
+  "thread_limit": 2
+}

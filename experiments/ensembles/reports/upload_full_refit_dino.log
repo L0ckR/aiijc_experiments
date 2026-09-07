@@ -1,0 +1,95 @@
+READY
+
+[colab] Uploaded 'outputs/full_refit/dino/config.json' to '/content/full_refit_dino/config.json'
+
+UPLOADED dino 1 44
+[colab] Uploaded 'outputs/full_refit/dino/png_ranges.json' to '/content/full_refit_dino/png_ranges.json'
+
+UPLOADED dino 2 44
+[colab] Uploaded 'outputs/full_refit/dino/chunks.json' to '/content/full_refit_dino/chunks.json'
+
+UPLOADED dino 3 44
+[colab] Uploaded 'outputs/full_refit/dino/code.tar.gz' to '/content/full_refit_dino/code.tar.gz'
+
+UPLOADED dino 4 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.000' to '/content/full_refit_dino/training.part.000'
+
+UPLOADED dino 5 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.001' to '/content/full_refit_dino/training.part.001'
+
+UPLOADED dino 6 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.002' to '/content/full_refit_dino/training.part.002'
+
+UPLOADED dino 7 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.003' to '/content/full_refit_dino/training.part.003'
+
+UPLOADED dino 8 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.004' to '/content/full_refit_dino/training.part.004'
+
+UPLOADED dino 9 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.005' to '/content/full_refit_dino/training.part.005'
+
+UPLOADED dino 10 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.006' to '/content/full_refit_dino/training.part.006'
+
+UPLOADED dino 11 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.007' to '/content/full_refit_dino/training.part.007'
+
+UPLOADED dino 12 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.008' to '/content/full_refit_dino/training.part.008'
+
+UPLOADED dino 13 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.009' to '/content/full_refit_dino/training.part.009'
+
+UPLOADED dino 14 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.010' to '/content/full_refit_dino/training.part.010'
+
+UPLOADED dino 15 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.011' to '/content/full_refit_dino/training.part.011'
+
+UPLOADED dino 16 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.012' to '/content/full_refit_dino/training.part.012'
+
+UPLOADED dino 17 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.013' to '/content/full_refit_dino/training.part.013'
+
+UPLOADED dino 18 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.014' to '/content/full_refit_dino/training.part.014'
+
+UPLOADED dino 19 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.015' to '/content/full_refit_dino/training.part.015'
+
+UPLOADED dino 20 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.016' to '/content/full_refit_dino/training.part.016'
+
+UPLOADED dino 21 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.017' to '/content/full_refit_dino/training.part.017'
+
+UPLOADED dino 22 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.018' to '/content/full_refit_dino/training.part.018'
+
+UPLOADED dino 23 44
+[colab] Uploaded 'outputs/full_refit/dino/training.part.019' to '/content/full_refit_dino/training.part.019'
+
+UPLOADED dino 24 44
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 40, in <module>
+    if name in matched:
+                    ^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 30, in main
+    check.write_text(f"from pathlib import Path\nimport hashlib\np=Path({str(remote)!r})\np.mkdir(exist_ok={args.resume!r})\n"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/upload_full_refit_colab.py", line 20, in run
+    def run(command):
+               ^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['colab', 'upload', '-s', 'mesh-full-siglip', 'outputs/full_refit/dino/training.part.020', '/content/full_refit_dino/training.part.020']' timed out after 120 seconds

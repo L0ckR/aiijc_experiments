@@ -1,0 +1,15 @@
+test_artifact_missing_and_tampered_rejected (test_single19_sam.SAMTests.test_artifact_missing_and_tampered_rejected) ... ok
+test_exception_restores_perturbed_weights (test_single19_sam.SAMTests.test_exception_restores_perturbed_weights) ... ok
+test_nonfinite_second_pass_rolls_back_and_no_optimizer_step (test_single19_sam.SAMTests.test_nonfinite_second_pass_rolls_back_and_no_optimizer_step) ... ok
+test_positive_radius_uses_perturbed_gradient (test_single19_sam.SAMTests.test_positive_radius_uses_perturbed_gradient) ... /home/lockr/projects/ai_challenge_main_stage/tests/test_single19_sam.py:35: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  self.assertAlmostEqual(first,1.);self.assertAlmostEqual(second,1.1025,places=6);self.assertAlmostEqual(float(model.weight),.79,places=6)
+ok
+test_real_head_zero_radius_smoke (test_single19_sam.SAMTests.test_real_head_zero_radius_smoke) ... ok
+test_split_rejects_fold0_and_duplicates (test_single19_sam.SAMTests.test_split_rejects_fold0_and_duplicates) ... ok
+test_zero_rho_exact_adamw_and_rng (test_single19_sam.SAMTests.test_zero_rho_exact_adamw_and_rng) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.158s
+
+OK

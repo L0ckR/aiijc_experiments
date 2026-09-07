@@ -1,0 +1,1 @@
+Superseded before completing the four-run gate: root clarified strict zero residual contribution; initial implementation zeroed covariance input but retained a trainable residual bias. Results are not used for selection. Fresh forced-zero control is in reports/single19_view_pool.

@@ -1,0 +1,26 @@
+{
+  "model": "BAAI/Uni3D:modelzoo/uni3d-l-no-lvis/model.pt",
+  "timm_version": "1.0.29",
+  "meta_output_shape": [
+    1,
+    1024
+  ],
+  "registered_parameters": 307350312,
+  "estimated_used_parameters": 304671552,
+  "fp32_weight_grad_adam_bytes": 4874744832,
+  "all_registered_fp32_adam_gib": 4.57987654209137,
+  "stem_cpu_output_shape": [
+    1,
+    8,
+    512
+  ],
+  "stem_input_grad_finite_nonzero": true,
+  "stem_projection_grad_finite_nonzero": true,
+  "seconds": 0.5305385499959812,
+  "GPU": false,
+  "weights_downloaded": false,
+  "limitations": [
+    "Meta grouping stub checks architecture shape only; real FPS extension and strict checkpoint loading not tested.",
+    "visual patch_embed/head/2D positional tensors are registered but bypassed by official point forward; do not accidentally optimize unused parameters."
+  ]
+}

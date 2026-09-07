@@ -1,0 +1,372 @@
+[NbConvertApp] Converting notebook /content/colab_reproduce.ipynb to notebook
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Collecting numpy==2.5.2 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 1))
+  Downloading numpy-2.5.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pandas==3.0.5 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 2))
+  Downloading pandas-3.0.5-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.5/79.5 kB 8.8 MB/s eta 0:00:00
+Collecting Pillow==12.3.0 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 3))
+  Downloading pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting scikit-learn==1.9.0 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 4))
+  Downloading scikit_learn-1.9.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+Collecting scipy==1.18.1 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 5))
+  Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 335.2 MB/s eta 0:00:00
+Collecting torch==2.14.0 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading torch-2.14.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (37 kB)
+Collecting torchvision==0.29.0 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 7))
+  Downloading torchvision-0.29.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+Collecting timm==1.0.29 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 8))
+  Downloading timm-1.0.29-py3-none-any.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.7/43.7 kB 307.0 MB/s eta 0:00:00
+Collecting iterative-stratification==0.1.9 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 9))
+  Downloading iterative_stratification-0.1.9-py3-none-any.whl.metadata (1.3 kB)
+Collecting catboost==1.2.10 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 10))
+  Downloading catboost-1.2.10-cp313-cp313-manylinux2014_x86_64.whl.metadata (1.4 kB)
+Collecting tqdm==4.70.0 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 11))
+  Downloading tqdm-4.70.0-py3-none-any.whl.metadata (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.3/57.3 kB 306.5 MB/s eta 0:00:00
+Collecting matplotlib==3.11.1 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 12))
+  Downloading matplotlib-3.11.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 169.6 MB/s eta 0:00:00
+Collecting jupyter==1.1.1 (from -r /content/ai_challenge_solution/requirements-repro.txt (line 13))
+  Downloading jupyter-1.1.1-py2.py3-none-any.whl.metadata (2.0 kB)
+Requirement already satisfied: nbconvert==7.17.1 in /usr/local/lib/python3.13/dist-packages (from -r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (7.17.1)
+Requirement already satisfied: nbformat==5.11.1 in /usr/local/lib/python3.13/dist-packages (from -r /content/ai_challenge_solution/requirements-repro.txt (line 15)) (5.11.1)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.13/dist-packages (from pandas==3.0.5->-r /content/ai_challenge_solution/requirements-repro.txt (line 2)) (2.9.0.post0)
+Requirement already satisfied: joblib>=1.4.0 in /usr/local/lib/python3.13/dist-packages (from scikit-learn==1.9.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 4)) (1.5.3)
+Requirement already satisfied: narwhals>=2.0.1 in /usr/local/lib/python3.13/dist-packages (from scikit-learn==1.9.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 4)) (2.25.0)
+Requirement already satisfied: threadpoolctl>=3.5.0 in /usr/local/lib/python3.13/dist-packages (from scikit-learn==1.9.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 4)) (3.6.0)
+Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6)) (3.32.4)
+Requirement already satisfied: typing-extensions>=4.10.0 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6)) (4.16.0)
+Collecting setuptools>=77.0.3 (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading setuptools-84.0.0-py3-none-any.whl.metadata (6.6 kB)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6)) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6)) (3.6.1)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6)) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6)) (2025.3.0)
+Collecting cuda-toolkit==13.0.3 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading cuda_toolkit-13.0.3.0-py2.py3-none-any.whl.metadata (17 kB)
+Collecting cuda-bindings<14,>=13.0.3 (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading cuda_bindings-13.3.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+Collecting nvidia-cudnn-cu13==9.24.0.43 (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cusparselt-cu13==0.8.1 (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)
+Collecting nvidia-nccl-cu13==2.30.7 (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl.metadata (2.1 kB)
+Collecting nvidia-nvshmem-cu13==3.4.5 (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.1 kB)
+Collecting triton~=3.8.0 (from torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading triton-3.8.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (978 bytes)
+Requirement already satisfied: pyyaml in /usr/local/lib/python3.13/dist-packages (from timm==1.0.29->-r /content/ai_challenge_solution/requirements-repro.txt (line 8)) (6.0.3)
+Requirement already satisfied: huggingface_hub in /usr/local/lib/python3.13/dist-packages (from timm==1.0.29->-r /content/ai_challenge_solution/requirements-repro.txt (line 8)) (1.28.0)
+Requirement already satisfied: safetensors in /usr/local/lib/python3.13/dist-packages (from timm==1.0.29->-r /content/ai_challenge_solution/requirements-repro.txt (line 8)) (0.8.0)
+Requirement already satisfied: graphviz in /usr/local/lib/python3.13/dist-packages (from catboost==1.2.10->-r /content/ai_challenge_solution/requirements-repro.txt (line 10)) (0.21)
+Requirement already satisfied: plotly in /usr/local/lib/python3.13/dist-packages (from catboost==1.2.10->-r /content/ai_challenge_solution/requirements-repro.txt (line 10)) (5.24.1)
+Requirement already satisfied: six in /usr/local/lib/python3.13/dist-packages (from catboost==1.2.10->-r /content/ai_challenge_solution/requirements-repro.txt (line 10)) (1.17.0)
+Requirement already satisfied: contourpy>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib==3.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 12)) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in /usr/local/lib/python3.13/dist-packages (from matplotlib==3.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 12)) (0.12.1)
+Requirement already satisfied: fonttools>=4.28.2 in /usr/local/lib/python3.13/dist-packages (from matplotlib==3.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 12)) (4.63.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib==3.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 12)) (1.5.0)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib==3.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 12)) (26.3)
+Requirement already satisfied: pyparsing>=3 in /usr/local/lib/python3.13/dist-packages (from matplotlib==3.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 12)) (3.3.2)
+Requirement already satisfied: notebook in /usr/local/lib/python3.13/dist-packages (from jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (6.5.7)
+Requirement already satisfied: jupyter-console in /usr/local/lib/python3.13/dist-packages (from jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (6.6.3)
+Requirement already satisfied: ipykernel in /usr/local/lib/python3.13/dist-packages (from jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (6.17.1)
+Requirement already satisfied: ipywidgets in /usr/local/lib/python3.13/dist-packages (from jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (7.7.1)
+Collecting jupyterlab (from jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13))
+  Downloading jupyterlab-4.6.3-py3-none-any.whl.metadata (16 kB)
+Requirement already satisfied: beautifulsoup4 in /usr/local/lib/python3.13/dist-packages (from nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (4.13.5)
+Requirement already satisfied: bleach!=5.0.0 in /usr/local/lib/python3.13/dist-packages (from bleach[css]!=5.0.0->nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (6.4.0)
+Requirement already satisfied: defusedxml in /usr/local/lib/python3.13/dist-packages (from nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (0.7.1)
+Requirement already satisfied: jupyter-core>=4.7 in /usr/local/lib/python3.13/dist-packages (from nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (5.9.1)
+Requirement already satisfied: jupyterlab-pygments in /usr/local/lib/python3.13/dist-packages (from nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (0.3.0)
+Requirement already satisfied: markupsafe>=2.0 in /usr/local/lib/python3.13/dist-packages (from nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (3.0.3)
+Requirement already satisfied: mistune<4,>=2.0.3 in /usr/local/lib/python3.13/dist-packages (from nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (3.3.4)
+Requirement already satisfied: nbclient>=0.5.0 in /usr/local/lib/python3.13/dist-packages (from nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (0.10.4)
+Requirement already satisfied: pandocfilters>=1.4.1 in /usr/local/lib/python3.13/dist-packages (from nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (1.5.1)
+Requirement already satisfied: pygments>=2.4.1 in /usr/local/lib/python3.13/dist-packages (from nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (2.21.0)
+Requirement already satisfied: traitlets>=5.1 in /usr/local/lib/python3.13/dist-packages (from nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (5.7.1)
+Requirement already satisfied: fastjsonschema>=2.15 in /usr/local/lib/python3.13/dist-packages (from nbformat==5.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 15)) (2.22.2)
+Requirement already satisfied: jsonschema>=2.6 in /usr/local/lib/python3.13/dist-packages (from nbformat==5.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 15)) (4.26.0)
+Collecting nvidia-cublas==13.1.1.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-nvrtc==13.0.88.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-runtime==13.0.96.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cufft==12.0.0.61.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvjitlink<14,>=13.0.88 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_nvjitlink-13.3.33-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cufile==1.15.1.6.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-cupti==13.0.85.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-curand==10.4.0.35.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cusolver==12.0.4.66.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparse==12.6.3.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx==13.0.85.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6))
+  Downloading nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.8 kB)
+Requirement already satisfied: webencodings in /usr/local/lib/python3.13/dist-packages (from bleach!=5.0.0->bleach[css]!=5.0.0->nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (0.6.1)
+Requirement already satisfied: tinycss2>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from bleach[css]!=5.0.0->nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (1.5.1)
+Requirement already satisfied: cuda-pathfinder>=1.4.2 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings<14,>=13.0.3->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6)) (1.7.0)
+Requirement already satisfied: attrs>=22.2.0 in /usr/local/lib/python3.13/dist-packages (from jsonschema>=2.6->nbformat==5.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 15)) (26.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/local/lib/python3.13/dist-packages (from jsonschema>=2.6->nbformat==5.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 15)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in /usr/local/lib/python3.13/dist-packages (from jsonschema>=2.6->nbformat==5.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 15)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in /usr/local/lib/python3.13/dist-packages (from jsonschema>=2.6->nbformat==5.11.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 15)) (2026.6.3)
+Requirement already satisfied: platformdirs>=2.5 in /usr/local/lib/python3.13/dist-packages (from jupyter-core>=4.7->nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (4.11.4)
+Requirement already satisfied: jupyter-client>=6.1.12 in /usr/local/lib/python3.13/dist-packages (from nbclient>=0.5.0->nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (7.4.9)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy>=1.13.3->torch==2.14.0->-r /content/ai_challenge_solution/requirements-repro.txt (line 6)) (1.3.0)
+Requirement already satisfied: soupsieve>1.2 in /usr/local/lib/python3.13/dist-packages (from beautifulsoup4->nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (2.9.2)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub->timm==1.0.29->-r /content/ai_challenge_solution/requirements-repro.txt (line 8)) (8.5.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.5.2 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub->timm==1.0.29->-r /content/ai_challenge_solution/requirements-repro.txt (line 8)) (1.6.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub->timm==1.0.29->-r /content/ai_challenge_solution/requirements-repro.txt (line 8)) (0.28.1)
+Requirement already satisfied: debugpy>=1.0 in /usr/local/lib/python3.13/dist-packages (from ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (1.8.15)
+Requirement already satisfied: ipython>=7.23.1 in /usr/local/lib/python3.13/dist-packages (from ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (7.34.0)
+Requirement already satisfied: matplotlib-inline>=0.1 in /usr/local/lib/python3.13/dist-packages (from ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.2.2)
+Requirement already satisfied: nest-asyncio in /usr/local/lib/python3.13/dist-packages (from ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (1.6.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (5.9.5)
+Requirement already satisfied: pyzmq>=17 in /usr/local/lib/python3.13/dist-packages (from ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (26.2.1)
+Requirement already satisfied: tornado>=6.1 in /usr/local/lib/python3.13/dist-packages (from ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (6.5.7)
+Requirement already satisfied: ipython-genutils~=0.2.0 in /usr/local/lib/python3.13/dist-packages (from ipywidgets->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.2.0)
+Requirement already satisfied: widgetsnbextension~=3.6.0 in /usr/local/lib/python3.13/dist-packages (from ipywidgets->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (3.6.10)
+Requirement already satisfied: jupyterlab-widgets>=1.0.0 in /usr/local/lib/python3.13/dist-packages (from ipywidgets->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (3.0.17)
+Requirement already satisfied: prompt-toolkit>=3.0.30 in /usr/local/lib/python3.13/dist-packages (from jupyter-console->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (3.0.53)
+Collecting async-lru>=1.0.0 (from jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13))
+  Downloading async_lru-2.3.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting jupyter-builder>=1.0.2 (from jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13))
+  Downloading jupyter_builder-1.2.3-py3-none-any.whl.metadata (7.8 kB)
+Collecting jupyter-lsp>=2.0.0 (from jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13))
+  Downloading jupyter_lsp-2.3.1-py3-none-any.whl.metadata (1.8 kB)
+Requirement already satisfied: jupyter-server<3,>=2.19.0 in /usr/local/lib/python3.13/dist-packages (from jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (2.20.0)
+Collecting jupyterlab-server<3,>=2.28.0 (from jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13))
+  Downloading jupyterlab_server-2.28.0-py3-none-any.whl.metadata (5.9 kB)
+Requirement already satisfied: notebook-shim>=0.2 in /usr/local/lib/python3.13/dist-packages (from jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.2.4)
+Requirement already satisfied: argon2-cffi in /usr/local/lib/python3.13/dist-packages (from notebook->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (25.1.0)
+Requirement already satisfied: Send2Trash>=1.8.0 in /usr/local/lib/python3.13/dist-packages (from notebook->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (2.1.0)
+Requirement already satisfied: terminado>=0.8.3 in /usr/local/lib/python3.13/dist-packages (from notebook->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.18.1)
+Requirement already satisfied: prometheus-client in /usr/local/lib/python3.13/dist-packages (from notebook->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.26.0)
+Requirement already satisfied: nbclassic>=0.4.7 in /usr/local/lib/python3.13/dist-packages (from notebook->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (1.3.3)
+Requirement already satisfied: tenacity>=6.2.0 in /usr/local/lib/python3.13/dist-packages (from plotly->catboost==1.2.10->-r /content/ai_challenge_solution/requirements-repro.txt (line 10)) (9.1.4)
+Requirement already satisfied: anyio in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface_hub->timm==1.0.29->-r /content/ai_challenge_solution/requirements-repro.txt (line 8)) (4.14.2)
+Requirement already satisfied: certifi in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface_hub->timm==1.0.29->-r /content/ai_challenge_solution/requirements-repro.txt (line 8)) (2026.7.22)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface_hub->timm==1.0.29->-r /content/ai_challenge_solution/requirements-repro.txt (line 8)) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface_hub->timm==1.0.29->-r /content/ai_challenge_solution/requirements-repro.txt (line 8)) (3.19)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*->httpx<1,>=0.23.0->huggingface_hub->timm==1.0.29->-r /content/ai_challenge_solution/requirements-repro.txt (line 8)) (0.16.0)
+Collecting jedi>=0.16 (from ipython>=7.23.1->ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13))
+  Downloading jedi-0.20.0-py2.py3-none-any.whl.metadata (23 kB)
+Requirement already satisfied: decorator in /usr/local/lib/python3.13/dist-packages (from ipython>=7.23.1->ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (4.4.2)
+Requirement already satisfied: pickleshare in /usr/local/lib/python3.13/dist-packages (from ipython>=7.23.1->ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.7.5)
+Requirement already satisfied: backcall in /usr/local/lib/python3.13/dist-packages (from ipython>=7.23.1->ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.2.0)
+Requirement already satisfied: pexpect>4.3 in /usr/local/lib/python3.13/dist-packages (from ipython>=7.23.1->ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (4.9.0)
+Requirement already satisfied: entrypoints in /usr/local/lib/python3.13/dist-packages (from jupyter-client>=6.1.12->nbclient>=0.5.0->nbconvert==7.17.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 14)) (0.4)
+Requirement already satisfied: jupyter-events>=0.11.0 in /usr/local/lib/python3.13/dist-packages (from jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.12.1)
+Requirement already satisfied: jupyter-server-terminals>=0.4.4 in /usr/local/lib/python3.13/dist-packages (from jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.5.4)
+Requirement already satisfied: websocket-client>=1.7 in /usr/local/lib/python3.13/dist-packages (from jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (1.9.0)
+Requirement already satisfied: argon2-cffi-bindings in /usr/local/lib/python3.13/dist-packages (from argon2-cffi->notebook->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (26.1.0)
+Requirement already satisfied: babel>=2.10 in /usr/local/lib/python3.13/dist-packages (from jupyterlab-server<3,>=2.28.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (2.18.0)
+Collecting json5>=0.9.0 (from jupyterlab-server<3,>=2.28.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13))
+  Downloading json5-0.15.0-py3-none-any.whl.metadata (37 kB)
+Requirement already satisfied: requests>=2.31 in /usr/local/lib/python3.13/dist-packages (from jupyterlab-server<3,>=2.28.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (2.32.4)
+Requirement already satisfied: wcwidth>=0.1.4 in /usr/local/lib/python3.13/dist-packages (from prompt-toolkit>=3.0.30->jupyter-console->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.8.2)
+Requirement already satisfied: ptyprocess in /usr/local/lib/python3.13/dist-packages (from terminado>=0.8.3->notebook->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.7.0)
+Requirement already satisfied: parso<0.9.0,>=0.8.6 in /usr/local/lib/python3.13/dist-packages (from jedi>=0.16->ipython>=7.23.1->ipykernel->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.8.7)
+Requirement already satisfied: python-json-logger>=2.0.4 in /usr/local/lib/python3.13/dist-packages (from jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (4.2.0)
+Requirement already satisfied: rfc3339-validator in /usr/local/lib/python3.13/dist-packages (from jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.1.4)
+Requirement already satisfied: rfc3986-validator>=0.1.1 in /usr/local/lib/python3.13/dist-packages (from jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (0.1.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests>=2.31->jupyterlab-server<3,>=2.28.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (3.4.9)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.13/dist-packages (from requests>=2.31->jupyterlab-server<3,>=2.28.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (2.5.0)
+Requirement already satisfied: cffi>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from argon2-cffi-bindings->argon2-cffi->notebook->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (2.1.1)
+Requirement already satisfied: pycparser in /usr/local/lib/python3.13/dist-packages (from cffi>=1.0.1->argon2-cffi-bindings->argon2-cffi->notebook->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (3.0)
+Requirement already satisfied: fqdn in /usr/local/lib/python3.13/dist-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (1.5.1)
+Requirement already satisfied: isoduration in /usr/local/lib/python3.13/dist-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (20.11.0)
+Requirement already satisfied: jsonpointer>1.13 in /usr/local/lib/python3.13/dist-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (3.1.1)
+Requirement already satisfied: rfc3987-syntax>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (1.1.0)
+Requirement already satisfied: uri-template in /usr/local/lib/python3.13/dist-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (1.3.0)
+Requirement already satisfied: webcolors>=24.6.0 in /usr/local/lib/python3.13/dist-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (25.10.0)
+Requirement already satisfied: lark>=1.2.2 in /usr/local/lib/python3.13/dist-packages (from rfc3987-syntax>=1.1.0->jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (1.3.1)
+Requirement already satisfied: arrow>=0.15.0 in /usr/local/lib/python3.13/dist-packages (from isoduration->jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (1.4.0)
+Requirement already satisfied: tzdata in /usr/local/lib/python3.13/dist-packages (from arrow>=0.15.0->isoduration->jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.11.0->jupyter-server<3,>=2.19.0->jupyterlab->jupyter==1.1.1->-r /content/ai_challenge_solution/requirements-repro.txt (line 13)) (2026.3)
+Downloading numpy-2.5.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 224.7 MB/s eta 0:00:00
+Downloading pandas-3.0.5-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (10.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.9/10.9 MB 210.1 MB/s eta 0:00:00
+Downloading pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 287.1 MB/s eta 0:00:00
+Downloading scikit_learn-1.9.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.1/9.1 MB 235.8 MB/s eta 0:00:00
+Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 211.3 MB/s eta 0:00:00
+Downloading torch-2.14.0-cp313-cp313-manylinux_2_28_x86_64.whl (554.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 554.6/554.6 MB 303.6 MB/s eta 0:00:00
+Downloading torchvision-0.29.0-cp313-cp313-manylinux_2_28_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 268.0 MB/s eta 0:00:00
+Downloading timm-1.0.29-py3-none-any.whl (2.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.6/2.6 MB 309.9 MB/s eta 0:00:00
+Downloading iterative_stratification-0.1.9-py3-none-any.whl (8.5 kB)
+Downloading catboost-1.2.10-cp313-cp313-manylinux2014_x86_64.whl (97.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.1/97.1 MB 178.4 MB/s eta 0:00:00
+Downloading tqdm-4.70.0-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 358.8 MB/s eta 0:00:00
+Downloading matplotlib-3.11.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.0/10.0 MB 45.1 MB/s eta 0:00:00
+Downloading jupyter-1.1.1-py2.py3-none-any.whl (2.7 kB)
+Downloading cuda_toolkit-13.0.3.0-py2.py3-none-any.whl (2.5 kB)
+Downloading nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl (553.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 553.1/553.1 MB 305.4 MB/s eta 0:00:00
+Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl (170.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.1/170.1 MB 88.3 MB/s eta 0:00:00
+Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl (216.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 216.0/216.0 MB 192.2 MB/s eta 0:00:00
+Downloading nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (60.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.4/60.4 MB 183.0 MB/s eta 0:00:00
+Downloading nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl (423.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 423.1/423.1 MB 2.2 MB/s eta 0:00:00
+Downloading nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl (10.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 48.8 MB/s eta 0:00:00
+Downloading nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (90.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.2/90.2 MB 206.7 MB/s eta 0:00:00
+Downloading nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 151.8 MB/s eta 0:00:00
+Downloading nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (214.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 214.1/214.1 MB 51.0 MB/s eta 0:00:00
+Downloading nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 238.2 MB/s eta 0:00:00
+Downloading nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl (59.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.5/59.5 MB 112.3 MB/s eta 0:00:00
+Downloading nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl (200.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.9/200.9 MB 235.9 MB/s eta 0:00:00
+Downloading nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (145.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 145.9/145.9 MB 231.9 MB/s eta 0:00:00
+Downloading nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (148 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 148.0/148.0 kB 205.5 MB/s eta 0:00:00
+Downloading cuda_bindings-13.3.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (6.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.5/6.5 MB 245.1 MB/s eta 0:00:00
+Downloading setuptools-84.0.0-py3-none-any.whl (818 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 818.2/818.2 kB 335.3 MB/s eta 0:00:00
+Downloading triton-3.8.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (248.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 248.0/248.0 MB 252.2 MB/s eta 0:00:00
+Downloading jupyterlab-4.6.3-py3-none-any.whl (17.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.2/17.2 MB 203.9 MB/s eta 0:00:00
+Downloading async_lru-2.3.0-py3-none-any.whl (8.4 kB)
+Downloading jupyter_builder-1.2.3-py3-none-any.whl (947 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 947.5/947.5 kB 344.5 MB/s eta 0:00:00
+Downloading jupyter_lsp-2.3.1-py3-none-any.whl (77 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.5/77.5 kB 372.4 MB/s eta 0:00:00
+Downloading jupyterlab_server-2.28.0-py3-none-any.whl (59 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.8/59.8 kB 352.2 MB/s eta 0:00:00
+Downloading nvidia_nvjitlink-13.3.33-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (40.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.7/40.7 MB 67.8 MB/s eta 0:00:00
+Downloading jedi-0.20.0-py2.py3-none-any.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 1.3 MB/s eta 0:00:00
+Downloading json5-0.15.0-py3-none-any.whl (36 kB)
+Installing collected packages: nvidia-cusparselt-cu13, cuda-toolkit, triton, tqdm, setuptools, Pillow, nvidia-nvtx, nvidia-nvshmem-cu13, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-curand, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, numpy, json5, jedi, cuda-bindings, async-lru, scipy, pandas, nvidia-cusparse, nvidia-cufft, nvidia-cublas, jupyter-builder, scikit-learn, nvidia-cusolver, nvidia-cudnn-cu13, matplotlib, iterative-stratification, catboost, torch, torchvision, timm, jupyterlab-server, jupyter-lsp, jupyterlab, jupyter
+  Attempting uninstall: cuda-toolkit
+    Found existing installation: cuda-toolkit 12.8.1
+    Uninstalling cuda-toolkit-12.8.1:
+      Successfully uninstalled cuda-toolkit-12.8.1
+  Attempting uninstall: triton
+    Found existing installation: triton 3.6.0
+    Uninstalling triton-3.6.0:
+      Successfully uninstalled triton-3.6.0
+  Attempting uninstall: tqdm
+    Found existing installation: tqdm 4.67.3
+    Uninstalling tqdm-4.67.3:
+      Successfully uninstalled tqdm-4.67.3
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 75.2.0
+    Uninstalling setuptools-75.2.0:
+      Successfully uninstalled setuptools-75.2.0
+  Attempting uninstall: Pillow
+    Found existing installation: pillow 11.3.0
+    Uninstalling pillow-11.3.0:
+      Successfully uninstalled pillow-11.3.0
+  Attempting uninstall: nvidia-nccl-cu13
+    Found existing installation: nvidia-nccl-cu13 2.31.2
+    Uninstalling nvidia-nccl-cu13-2.31.2:
+      Successfully uninstalled nvidia-nccl-cu13-2.31.2
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.1.3
+    Uninstalling numpy-2.1.3:
+      Successfully uninstalled numpy-2.1.3
+  Attempting uninstall: cuda-bindings
+    Found existing installation: cuda-bindings 12.9.7
+    Uninstalling cuda-bindings-12.9.7:
+      Successfully uninstalled cuda-bindings-12.9.7
+  Attempting uninstall: scipy
+    Found existing installation: scipy 1.16.3
+    Uninstalling scipy-1.16.3:
+      Successfully uninstalled scipy-1.16.3
+  Attempting uninstall: pandas
+    Found existing installation: pandas 2.2.3
+    Uninstalling pandas-2.2.3:
+      Successfully uninstalled pandas-2.2.3
+  Attempting uninstall: scikit-learn
+    Found existing installation: scikit-learn 1.6.1
+    Uninstalling scikit-learn-1.6.1:
+      Successfully uninstalled scikit-learn-1.6.1
+  Attempting uninstall: matplotlib
+    Found existing installation: matplotlib 3.10.0
+    Uninstalling matplotlib-3.10.0:
+      Successfully uninstalled matplotlib-3.10.0
+  Attempting uninstall: torch
+    Found existing installation: torch 2.11.0+cu128
+    Uninstalling torch-2.11.0+cu128:
+      Successfully uninstalled torch-2.11.0+cu128
+  Attempting uninstall: torchvision
+    Found existing installation: torchvision 0.26.0+cu128
+    Uninstalling torchvision-0.26.0+cu128:
+      Successfully uninstalled torchvision-0.26.0+cu128
+  Attempting uninstall: timm
+    Found existing installation: timm 1.0.28
+    Uninstalling timm-1.0.28:
+      Successfully uninstalled timm-1.0.28
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+google-colab 1.0.0 requires pandas==2.2.3, but you have pandas 3.0.5 which is incompatible.
+cuml-cu12 26.2.0 requires cuda-toolkit[cublas,cufft,curand,cusolver,cusparse]==12.*, but you have cuda-toolkit 13.0.3.0 which is incompatible.
+libraft-cu12 26.2.0 requires cuda-toolkit[cublas,curand,cusolver,cusparse]==12.*, but you have cuda-toolkit 13.0.3.0 which is incompatible.
+cudf-cu12 26.2.1 requires cuda-toolkit[nvcc,nvrtc]==12.*, but you have cuda-toolkit 13.0.3.0 which is incompatible.
+cudf-cu12 26.2.1 requires pandas<2.4.0,>=2.0, but you have pandas 3.0.5 which is incompatible.
+cuda-python 12.9.7 requires cuda-bindings~=12.9.7, but you have cuda-bindings 13.3.1 which is incompatible.
+numba 0.61.2 requires numpy<2.3,>=1.24, but you have numpy 2.5.2 which is incompatible.
+libcuml-cu12 26.2.0 requires cuda-toolkit[cublas,cufft,curand,cusolver,cusparse]==12.*, but you have cuda-toolkit 13.0.3.0 which is incompatible.
+libcuvs-cu12 26.2.0 requires cuda-toolkit[cublas,curand,cusolver,cusparse]==12.*, but you have cuda-toolkit 13.0.3.0 which is incompatible.
+dask-cudf-cu12 26.2.1 requires pandas<2.4.0,>=2.0, but you have pandas 3.0.5 which is incompatible.
+Successfully installed Pillow-12.3.0 async-lru-2.3.0 catboost-1.2.10 cuda-bindings-13.3.1 cuda-toolkit-13.0.3.0 iterative-stratification-0.1.9 jedi-0.20.0 json5-0.15.0 jupyter-1.1.1 jupyter-builder-1.2.3 jupyter-lsp-2.3.1 jupyterlab-4.6.3 jupyterlab-server-2.28.0 matplotlib-3.11.1 numpy-2.5.2 nvidia-cublas-13.1.1.3 nvidia-cuda-cupti-13.0.85 nvidia-cuda-nvrtc-13.0.88 nvidia-cuda-runtime-13.0.96 nvidia-cudnn-cu13-9.24.0.43 nvidia-cufft-12.0.0.61 nvidia-cufile-1.15.1.6 nvidia-curand-10.4.0.35 nvidia-cusolver-12.0.4.66 nvidia-cusparse-12.6.3.3 nvidia-cusparselt-cu13-0.8.1 nvidia-nccl-cu13-2.30.7 nvidia-nvjitlink-13.3.33 nvidia-nvshmem-cu13-3.4.5 nvidia-nvtx-13.0.85 pandas-3.0.5 scikit-learn-1.9.0 scipy-1.18.1 setuptools-84.0.0 timm-1.0.29 torch-2.14.0 torchvision-0.29.0 tqdm-4.70.0 triton-3.8.0
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 1665M    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0 1665M    0  544k    0     0   230k      0  2:03:28  0:00:02  2:03:26  230k  0 1665M    0 5504k    0     0  1713k      0  0:16:35  0:00:03  0:16:32 1713k  0 1665M    0 12.2M    0     0  2856k      0  0:09:57  0:00:04  0:09:53 2856k  1 1665M    1 19.2M    0     0  3797k      0  0:07:29  0:00:05  0:07:24 3953k  1 1665M    1 26.4M    0     0  4302k      0  0:06:36  0:00:06  0:06:30 5411k  1 1665M    1 33.2M    0     0  4721k      0  0:06:01  0:00:07  0:05:54 6905k  2 1665M    2 41.6M    0     0  5201k      0  0:05:27  0:00:08  0:05:19 7448k  2 1665M    2 48.7M    0     0  5384k      0  0:05:16  0:00:09  0:05:07 7642k  3 1665M    3 55.8M    0     0  5601k      0  0:05:04  0:00:10  0:04:54 7475k  3 1665M    3 64.0M    0     0  5794k      0  0:04:54  0:00:11  0:04:43 7668k  4 1665M    4 71.0M    0     0  5931k      0  0:04:47  0:00:12  0:04:35 7662k  4 1665M    4 78.0M    0     0  6056k      0  0:04:41  0:00:13  0:04:28 7459k  5 1665M    5 85.3M    0     0  6153k      0  0:04:37  0:00:14  0:04:23 7599k  5 1665M    5 92.9M    0     0  6205k      0  0:04:34  0:00:15  0:04:19 7408k  5 1665M    5 99.6M    0     0  6260k      0  0:04:32  0:00:16  0:04:16 7317k  6 1665M    6  106M    0     0  6313k      0  0:04:30  0:00:17  0:04:13 7254k  6 1665M    6  113M    0     0  6376k      0  0:04:27  0:00:18  0:04:09 7216k  7 1665M    7  120M    0     0  6410k      0  0:04:26  0:00:19  0:04:07 7122k  7 1665M    7  128M    0     0  6462k      0  0:04:23  0:00:20  0:04:03 7258k  8 1665M    8  134M    0     0  6470k      0  0:04:23  0:00:21  0:04:02 7153k  8 1665M    8  141M    0     0  6508k      0  0:04:22  0:00:22  0:04:00 7174k  8 1665M    8  147M    0     0  6490k      0  0:04:22  0:00:23  0:03:59 6901k  9 1665M    9  154M    0     0  6522k      0  0:04:21  0:00:24  0:03:57 6959k  9 1665M    9  160M    0     0  6514k      0  0:04:21  0:00:25  0:03:56 6725k 10 1665M   10  168M    0     0  6562k      0  0:04:19  0:00:26  0:03:53 6952k 10 1665M   10  175M    0     0  6603k      0  0:04:18  0:00:27  0:03:51 7034k 11 1665M   11  183M    0     0  6657k      0  0:04:16  0:00:28  0:03:48 7452k 11 1665M   11  190M    0     0  6679k      0  0:04:15  0:00:29  0:03:46 7447k 11 1665M   11  198M    0     0  6717k      0  0:04:13  0:00:30  0:03:43 7740k 12 1665M   12  205M    0     0  6739k      0  0:04:13  0:00:31  0:03:42 7677k 12 1665M   12  212M    0     0  6764k      0  0:04:12  0:00:32  0:03:40 7644k 13 1665M   13  221M    0     0  6794k      0  0:04:11  0:00:33  0:03:38 7543k 13 1665M   13  228M    0     0  6816k      0  0:04:10  0:00:34  0:03:36 7607k 13 1665M   13  232M    0     0  6755k      0  0:04:12  0:00:35  0:03:37 6982k 14 1665M   14  240M    0     0  6796k      0  0:04:10  0:00:36  0:03:34 7161k 14 1665M   14  247M    0     0  6794k      0  0:04:11  0:00:37  0:03:34 6984k 15 1665M   15  254M    0     0  6815k      0  0:04:10  0:00:38  0:03:32 6959k 15 1665M   15  261M    0     0  6808k      0  0:04:10  0:00:39  0:03:31 6755k 16 1665M   16  269M    0     0  6855k      0  0:04:08  0:00:40  0:03:28 7565k 16 1665M   16  276M    0     0  6857k      0  0:04:08  0:00:41  0:03:27 7285k 16 1665M   16  282M    0     0  6849k      0  0:04:09  0:00:42  0:03:27 7258k 17 1665M   17  289M    0     0  6858k      0  0:04:08  0:00:43  0:03:25 7188k 17 1665M   17  297M    0     0  6889k      0  0:04:07  0:00:44  0:03:23 7552k 18 1665M   18  304M    0     0  6894k      0  0:04:07  0:00:45  0:03:22 7207k 18 1665M   18  311M    0     0  6897k      0  0:04:07  0:00:46  0:03:21 7238k 19 1665M   19  318M    0     0  6916k      0  0:04:06  0:00:47  0:03:19 7495k 19 1665M   19  326M    0     0  6917k      0  0:04:06  0:00:48  0:03:18 7423k 20 1665M   20  333M    0     0  6949k      0  0:04:05  0:00:49  0:03:16 7476k 20 1665M   20  341M    0     0  6942k      0  0:04:05  0:00:50  0:03:15 7371k 20 1665M   20  348M    0     0  6952k      0  0:04:05  0:00:51  0:03:14 7458k 21 1665M   21  354M    0     0  6952k      0  0:04:05  0:00:52  0:03:13 7292k 21 1665M   21  362M    0     0  6956k      0  0:04:05  0:00:53  0:03:12 7326k 22 1665M   22  369M    0     0  6976k      0  0:04:04  0:00:54  0:03:10 7235k 22 1665M   22  376M    0     0  6988k      0  0:04:04  0:00:55  0:03:09 7463k 23 1665M   23  384M    0     0  7008k      0  0:04:03  0:00:56  0:03:07 7582k 23 1665M   23  391M    0     0  7003k      0  0:04:03  0:00:57  0:03:06 7531k 23 1665M   23  398M    0     0  7013k      0  0:04:03  0:00:58  0:03:05 7637k 24 1665M   24  406M    0     0  7014k      0  0:04:03  0:00:59  0:03:04 7425k 24 1665M   24  413M    0     0  7032k      0  0:04:02  0:01:00  0:03:02 7515k 25 1665M   25  420M    0     0  7031k      0  0:04:02  0:01:01  0:03:01 7294k 25 1665M   25  428M    0     0  7042k      0  0:04:02  0:01:02  0:03:00 7480k 26 1665M   26  435M    0     0  7050k      0  0:04:01  0:01:03  0:02:58 7478k 26 1665M   26  443M    0     0  7067k      0  0:04:01  0:01:04  0:02:57 7709k 27 1665M   27  450M    0     0  7070k      0  0:04:01  0:01:05  0:02:56 7526k 27 1665M   27  458M    0     0  7080k      0  0:04:00  0:01:06  0:02:54 7667k 27 1665M   27  465M    0     0  7094k      0  0:04:00  0:01:07  0:02:53 7758k 28 1665M   28  473M    0     0  7107k      0  0:04:00  0:01:08  0:02:52 7835k 28 1665M   28  481M    0     0  7113k      0  0:03:59  0:01:09  0:02:50 7694k 29 1665M   29  488M    0     0  7113k      0  0:03:59  0:01:10  0:02:49 7670k 29 1665M   29  495M    0     0  7118k      0  0:03:59  0:01:11  0:02:48 7629k 30 1665M   30  501M    0     0  7109k      0  0:03:59  0:01:12  0:02:47 7306k 30 1665M   30  509M    0     0  7118k      0  0:03:59  0:01:13  0:02:46 7260k 31 1665M   31  516M    0     0  7124k      0  0:03:59  0:01:14  0:02:45 7278k 31 1665M   31  523M    0     0  7109k      0  0:03:59  0:01:15  0:02:44 7057k 31 1665M   31  527M    0     0  7072k      0  0:04:01  0:01:16  0:02:45 6425k 31 1665M   31  532M    0     0  7068k      0  0:04:01  0:01:17  0:02:44 6474k 32 1665M   32  539M    0     0  7060k      0  0:04:01  0:01:18  0:02:43 6199k 32 1665M   32  544M    0     0  7042k      0  0:04:02  0:01:19  0:02:43 5822k 33 1665M   33  551M    0     0  7037k      0  0:04:02  0:01:20  0:02:42 5913k 33 1665M   33  556M    0     0  7009k      0  0:04:03  0:01:21  0:02:42 6044k 33 1665M   33  562M    0     0  7006k      0  0:04:03  0:01:22  0:02:41 6051k 34 1665M   34  569M    0     0  7003k      0  0:04:03  0:01:23  0:02:40 6100k 34 1665M   34  574M    0     0  6982k      0  0:04:04  0:01:24  0:02:40 6020k 34 1665M   34  580M    0     0  6972k      0  0:04:04  0:01:25  0:02:39 5920k 35 1665M   35  586M    0     0  6969k      0  0:04:04  0:01:26  0:02:38 6317k 35 1665M   35  592M    0     0  6954k      0  0:04:05  0:01:27  0:02:38 6104k 35 1665M   35  596M    0     0  6927k      0  0:04:06  0:01:28  0:02:38 5673k 36 1665M   36  603M    0     0  6924k      0  0:04:06  0:01:29  0:02:37 5945k 36 1665M   36  608M    0     0  6905k      0  0:04:07  0:01:30  0:02:37 5786k 36 1665M   36  615M    0     0  6909k      0  0:04:06  0:01:31  0:02:35 5868k 37 1665M   37  622M    0     0  6903k      0  0:04:07  0:01:32  0:02:35 6026k 37 1665M   37  628M    0     0  6900k      0  0:04:07  0:01:33  0:02:34 6413k 38 1665M   38  634M    0     0  6900k      0  0:04:07  0:01:34  0:02:33 6470k 38 1665M   38  641M    0     0  6901k      0  0:04:07  0:01:35  0:02:32 6829k 38 1665M   38  647M    0     0  6890k      0  0:04:07  0:01:36  0:02:31 6544k 39 1665M   39  654M    0     0  6886k      0  0:04:07  0:01:37  0:02:30 6566k 39 1665M   39  658M    0     0  6868k      0  0:04:08  0:01:38  0:02:30 6277k 39 1665M   39  664M    0     0  6859k      0  0:04:08  0:01:39  0:02:29 6097k 40 1665M   40  670M    0     0  6853k      0  0:04:08  0:01:40  0:02:28 5942k 40 1665M   40  676M    0     0  6836k      0  0:04:09  0:01:41  0:02:28 5814k 40 1665M   40  681M    0     0  6826k      0  0:04:09  0:01:42  0:02:27 5639k 41 1665M   41  687M    0     0  6815k      0  0:04:10  0:01:43  0:02:27 5776k 41 1665M   41  692M    0     0  6808k      0  0:04:10  0:01:44  0:02:26 5800k 41 1665M   41  698M    0     0  6798k      0  0:04:10  0:01:45  0:02:25 5682k 42 1665M   42  704M    0     0  6790k      0  0:04:11  0:01:46  0:02:25 5848k 42 1665M   42  709M    0     0  6779k      0  0:04:11  0:01:47  0:02:24 5827k 42 1665M   42  715M    0     0  6771k      0  0:04:11  0:01:48  0:02:23 5855k 43 1665M   43  718M    0     0  6740k      0  0:04:13  0:01:49  0:02:24 5315k 43 1665M   43  724M    0     0  6732k      0  0:04:13  0:01:50  0:02:23 5363k 43 1665M   43  730M    0     0  6726k      0  0:04:13  0:01:51  0:02:22 5363k 44 1665M   44  736M    0     0  6719k      0  0:04:13  0:01:52  0:02:21 5423k 44 1665M   44  742M    0     0  6719k      0  0:04:13  0:01:53  0:02:20 5598k 44 1665M   44  748M    0     0  6709k      0  0:04:14  0:01:54  0:02:20 6051k 45 1665M   45  753M    0     0  6699k      0  0:04:14  0:01:55  0:02:19 5960k 45 1665M   45  760M    0     0  6699k      0  0:04:14  0:01:56  0:02:18 6099k 46 1665M   46  766M    0     0  6700k      0  0:04:14  0:01:57  0:02:17 6270k 46 1665M   46  771M    0     0  6684k      0  0:04:15  0:01:58  0:02:17 5880k 46 1665M   46  777M    0     0  6681k      0  0:04:15  0:01:59  0:02:16 6023k 47 1665M   47  783M    0     0  6677k      0  0:04:15  0:02:00  0:02:15 6174k 47 1665M   47  790M    0     0  6678k      0  0:04:15  0:02:01  0:02:14 6196k 47 1665M   47  796M    0     0  6675k      0  0:04:15  0:02:02  0:02:13 6107k 48 1665M   48  802M    0     0  6667k      0  0:04:15  0:02:03  0:02:12 6278k 48 1665M   48  808M    0     0  6667k      0  0:04:15  0:02:04  0:02:11 6342k 48 1665M   48  814M    0     0  6662k      0  0:04:16  0:02:05  0:02:11 6296k 49 1665M   49  820M    0     0  6659k      0  0:04:16  0:02:06  0:02:10 6201k 49 1665M   49  825M    0     0  6642k      0  0:04:16  0:02:07  0:02:09 5824k 49 1665M   49  829M    0     0  6619k      0  0:04:17  0:02:08  0:02:09 5462k 49 1665M   49  831M    0     0  6593k      0  0:04:18  0:02:09  0:02:09 4759k 50 1665M   50  839M    0     0  6595k      0  0:04:18  0:02:10  0:02:08 4927k 50 1665M   50  845M    0     0  6601k      0  0:04:18  0:02:11  0:02:07 5124k 51 1665M   51  851M    0     0  6592k      0  0:04:18  0:02:12  0:02:06 5346k 51 1665M   51  858M    0     0  6596k      0  0:04:18  0:02:13  0:02:05 6000k 51 1665M   51  865M    0     0  6601k      0  0:04:18  0:02:14  0:02:04 6792k 52 1665M   52  872M    0     0  6604k      0  0:04:18  0:02:15  0:02:03 6862k 52 1665M   52  877M    0     0  6598k      0  0:04:18  0:02:16  0:02:02 6520k 53 1665M   53  883M    0     0  6593k      0  0:04:18  0:02:17  0:02:01 6614k 53 1665M   53  890M    0     0  6598k      0  0:04:18  0:02:18  0:02:00 6636k 53 1665M   53  896M    0     0  6597k      0  0:04:18  0:02:19  0:01:59 6489k 54 1665M   54  902M    0     0  6591k      0  0:04:18  0:02:20  0:01:58 6221k 54 1665M   54  908M    0     0  6585k      0  0:04:19  0:02:21  0:01:58 6242k 54 1665M   54  913M    0     0  6579k      0  0:04:19  0:02:22  0:01:57 6198k 55 1665M   55  919M    0     0  6571k      0  0:04:19  0:02:23  0:01:56 5842k 55 1665M   55  924M    0     0  6564k      0  0:04:19  0:02:24  0:01:55 5659k 55 1665M   55  931M    0     0  6569k      0  0:04:19  0:02:25  0:01:54 5965k 56 1665M   56  938M    0     0  6574k      0  0:04:19  0:02:26  0:01:53 6246k 56 1665M   56  944M    0     0  6572k      0  0:04:19  0:02:27  0:01:52 6370k 57 1665M   57  950M    0     0  6566k      0  0:04:19  0:02:28  0:01:51 6414k 57 1665M   57  955M    0     0  6559k      0  0:04:20  0:02:29  0:01:51 6407k 57 1665M   57  962M    0     0  6560k      0  0:04:20  0:02:30  0:01:50 6296k 58 1665M   58  968M    0     0  6559k      0  0:04:20  0:02:31  0:01:49 6137k 58 1665M   58  974M    0     0  6554k      0  0:04:20  0:02:32  0:01:48 6034k 58 1665M   58  980M    0     0  6553k      0  0:04:20  0:02:33  0:01:47 6155k 59 1665M   59  987M    0     0  6556k      0  0:04:20  0:02:34  0:01:46 6483k 59 1665M   59  994M    0     0  6559k      0  0:04:20  0:02:35  0:01:45 6534k 60 1665M   60 1001M    0     0  6562k      0  0:04:19  0:02:36  0:01:43 6641k 60 1665M   60 1007M    0     0  6565k      0  0:04:19  0:02:37  0:01:42 6887k 60 1665M   60 1013M    0     0  6555k      0  0:04:20  0:02:38  0:01:42 6617k 61 1665M   61 1019M    0     0  6557k      0  0:04:20  0:02:39  0:01:41 6575k 61 1665M   61 1025M    0     0  6555k      0  0:04:20  0:02:40  0:01:40 6408k 61 1665M   61 1030M    0     0  6542k      0  0:04:20  0:02:41  0:01:39 5941k 62 1665M   62 1036M    0     0  6541k      0  0:04:20  0:02:42  0:01:38 5809k 62 1665M   62 1042M    0     0  6539k      0  0:04:20  0:02:43  0:01:37 6041k 62 1665M   62 1047M    0     0  6530k      0  0:04:21  0:02:44  0:01:37 5689k 63 1665M   63 1053M    0     0  6529k      0  0:04:21  0:02:45  0:01:36 5720k 63 1665M   63 1058M    0     0  6524k      0  0:04:21  0:02:46  0:01:35 5927k 63 1665M   63 1064M    0     0  6520k      0  0:04:21  0:02:47  0:01:34 5825k 64 1665M   64 1070M    0     0  6518k      0  0:04:21  0:02:48  0:01:33 5838k 64 1665M   64 1076M    0     0  6515k      0  0:04:21  0:02:49  0:01:32 5993k 65 1665M   65 1083M    0     0  6516k      0  0:04:21  0:02:50  0:01:31 6094k 65 1665M   65 1089M    0     0  6514k      0  0:04:21  0:02:51  0:01:30 6177k 65 1665M   65 1095M    0     0  6516k      0  0:04:21  0:02:52  0:01:29 6372k 66 1665M   66 1102M    0     0  6516k      0  0:04:21  0:02:53  0:01:28 6420k 66 1665M   66 1107M    0     0  6512k      0  0:04:21  0:02:54  0:01:27 6413k 66 1665M   66 1113M    0     0  6508k      0  0:04:22  0:02:55  0:01:27 6209k 67 1665M   67 1119M    0     0  6500k      0  0:04:22  0:02:56  0:01:26 6023k 67 1665M   67 1124M    0     0  6499k      0  0:04:22  0:02:57  0:01:25 5922k 67 1665M   67 1131M    0     0  6500k      0  0:04:22  0:02:58  0:01:24 5948k 68 1665M   68 1137M    0     0  6500k      0  0:04:22  0:02:59  0:01:23 6080k 68 1665M   68 1143M    0     0  6496k      0  0:04:22  0:03:00  0:01:22 6097k 69 1665M   69 1149M    0     0  6496k      0  0:04:22  0:03:01  0:01:21 6354k 69 1665M   69 1156M    0     0  6499k      0  0:04:22  0:03:02  0:01:20 6526k 69 1665M   69 1163M    0     0  6499k      0  0:04:22  0:03:03  0:01:19 6480k 70 1665M   70 1170M    0     0  6505k      0  0:04:22  0:03:04  0:01:18 6688k 70 1665M   70 1175M    0     0  6497k      0  0:04:22  0:03:05  0:01:17 6541k 71 1665M   71 1182M    0     0  6502k      0  0:04:22  0:03:06  0:01:16 6746k 71 1665M   71 1189M    0     0  6505k      0  0:04:22  0:03:07  0:01:15 6724k 71 1665M   71 1194M    0     0  6496k      0  0:04:22  0:03:08  0:01:14 6391k 72 1665M   72 1201M    0     0  6498k      0  0:04:22  0:03:09  0:01:13 6245k 72 1665M   72 1208M    0     0  6503k      0  0:04:22  0:03:10  0:01:12 6726k 72 1665M   72 1214M    0     0  6502k      0  0:04:22  0:03:11  0:01:11 6475k 73 1665M   73 1220M    0     0  6501k      0  0:04:22  0:03:12  0:01:10 6336k 73 1665M   73 1227M    0     0  6504k      0  0:04:22  0:03:13  0:01:09 6816k 74 1665M   74 1233M    0     0  6503k      0  0:04:22  0:03:14  0:01:08 6710k 74 1665M   74 1240M    0     0  6505k      0  0:04:22  0:03:15  0:01:07 6563k 74 1665M   74 1245M    0     0  6502k      0  0:04:22  0:03:16  0:01:06 6529k 75 1665M   75 1252M    0     0  6504k      0  0:04:22  0:03:17  0:01:05 6611k 75 1665M   75 1259M    0     0  6504k      0  0:04:22  0:03:18  0:01:04 6473k 75 1665M   75 1265M    0     0  6505k      0  0:04:22  0:03:19  0:01:03 6578k 76 1665M   76 1269M    0     0  6492k      0  0:04:22  0:03:20  0:01:02 5978k 76 1665M   76 1275M    0     0  6491k      0  0:04:22  0:03:21  0:01:01 6044k 76 1665M   76 1282M    0     0  6494k      0  0:04:22  0:03:22  0:01:00 6119k 77 1665M   77 1289M    0     0  6498k      0  0:04:22  0:03:23  0:00:59 6262k 77 1665M   77 1296M    0     0  6501k      0  0:04:22  0:03:24  0:00:58 6343k 78 1665M   78 1302M    0     0  6493k      0  0:04:22  0:03:25  0:00:57 6559k 78 1665M   78 1307M    0     0  6485k      0  0:04:23  0:03:26  0:00:57 6265k 78 1665M   78 1312M    0     0  6484k      0  0:04:23  0:03:27  0:00:56 6051k 79 1665M   79 1318M    0     0  6485k      0  0:04:23  0:03:28  0:00:55 5948k 79 1665M   79 1324M    0     0  6479k      0  0:04:23  0:03:29  0:00:54 5608k 79 1665M   79 1330M    0     0  6482k      0  0:04:23  0:03:30  0:00:53 6016k 80 1665M   80 1337M    0     0  6483k      0  0:04:23  0:03:31  0:00:52 6400k 80 1665M   80 1343M    0     0  6485k      0  0:04:23  0:03:32  0:00:51 6523k 81 1665M   81 1350M    0     0  6485k      0  0:04:23  0:03:33  0:00:50 6486k 81 1665M   81 1357M    0     0  6487k      0  0:04:22  0:03:34  0:00:48 6805k 81 1665M   81 1362M    0     0  6484k      0  0:04:23  0:03:35  0:00:48 6556k 82 1665M   82 1368M    0     0  6480k      0  0:04:23  0:03:36  0:00:47 6338k 82 1665M   82 1375M    0     0  6482k      0  0:04:23  0:03:37  0:00:46 6382k 82 1665M   82 1378M    0     0  6467k      0  0:04:23  0:03:38  0:00:45 5737k 83 1665M   83 1384M    0     0  6466k      0  0:04:23  0:03:39  0:00:44 5579k 83 1665M   83 1391M    0     0  6468k      0  0:04:23  0:03:40  0:00:43 5792k 83 1665M   83 1397M    0     0  6467k      0  0:04:23  0:03:41  0:00:42 5880k 84 1665M   84 1403M    0     0  6465k      0  0:04:23  0:03:42  0:00:41 5736k 84 1665M   84 1409M    0     0  6464k      0  0:04:23  0:03:43  0:00:40 6329k 84 1665M   84 1414M    0     0  6459k      0  0:04:24  0:03:44  0:00:40 6163k 85 1665M   85 1420M    0     0  6456k      0  0:04:24  0:03:45  0:00:39 5936k 85 1665M   85 1426M    0     0  6458k      0  0:04:24  0:03:46  0:00:38 6092k 86 1665M   86 1433M    0     0  6460k      0  0:04:24  0:03:47  0:00:37 6222k 86 1665M   86 1439M    0     0  6459k      0  0:04:24  0:03:48  0:00:36 6214k 86 1665M   86 1446M    0     0  6461k      0  0:04:24  0:03:49  0:00:35 6520k 87 1665M   87 1452M    0     0  6462k      0  0:04:23  0:03:50  0:00:33 6751k 87 1665M   87 1458M    0     0  6460k      0  0:04:24  0:03:51  0:00:33 6564k 87 1665M   87 1465M    0     0  6460k      0  0:04:24  0:03:52  0:00:32 6451k 88 1665M   88 1468M    0     0  6449k      0  0:04:24  0:03:53  0:00:31 6016k 88 1665M   88 1472M    0     0  6438k      0  0:04:24  0:03:54  0:00:30 5380k 88 1665M   88 1476M    0     0  6429k      0  0:04:25  0:03:55  0:00:30 4881k 88 1665M   88 1482M    0     0  6427k      0  0:04:25  0:03:56  0:00:29 4858k 89 1665M   89 1488M    0     0  6425k      0  0:04:25  0:03:57  0:00:28 4783k 89 1665M   89 1493M    0     0  6419k      0  0:04:25  0:03:58  0:00:27 4995k 90 1665M   90 1499M    0     0  6419k      0  0:04:25  0:03:59  0:00:26 5561k 90 1665M   90 1505M    0     0  6418k      0  0:04:25  0:04:00  0:00:25 5917k 90 1665M   90 1511M    0     0  6413k      0  0:04:25  0:04:01  0:00:24 5786k 91 1665M   91 1517M    0     0  6409k      0  0:04:26  0:04:02  0:00:24 5694k 91 1665M   91 1521M    0     0  6407k      0  0:04:26  0:04:03  0:00:23 5834k 91 1665M   91 1527M    0     0  6402k      0  0:04:26  0:04:04  0:00:22 5592k 92 1665M   92 1533M    0     0  6402k      0  0:04:26  0:04:05  0:00:21 5610k 92 1665M   92 1539M    0     0  6403k      0  0:04:26  0:04:06  0:00:20 5903k 92 1665M   92 1545M    0     0  6398k      0  0:04:26  0:04:07  0:00:19 5842k 93 1665M   93 1551M    0     0  6397k      0  0:04:26  0:04:08  0:00:18 5939k 93 1665M   93 1558M    0     0  6402k      0  0:04:26  0:04:09  0:00:17 6408k 93 1665M   93 1564M    0     0  6401k      0  0:04:26  0:04:10  0:00:16 6380k 94 1665M   94 1570M    0     0  6401k      0  0:04:26  0:04:11  0:00:15 6292k 94 1665M   94 1575M    0     0  6393k      0  0:04:26  0:04:12  0:00:14 6168k 94 1665M   94 1582M    0     0  6400k      0  0:04:26  0:04:13  0:00:13 6511k 95 1665M   95 1588M    0     0  6395k      0  0:04:26  0:04:14  0:00:12 6058k 95 1665M   95 1593M    0     0  6393k      0  0:04:26  0:04:15  0:00:11 5969k 96 1665M   96 1600M    0     0  6395k      0  0:04:26  0:04:16  0:00:10 6112k 96 1665M   96 1606M    0     0  6394k      0  0:04:26  0:04:17  0:00:09 6429k 96 1665M   96 1612M    0     0  6396k      0  0:04:26  0:04:18  0:00:08 6228k 97 1665M   97 1619M    0     0  6397k      0  0:04:26  0:04:19  0:00:07 6490k 97 1665M   97 1625M    0     0  6398k      0  0:04:26  0:04:20  0:00:06 6659k 97 1665M   97 1631M    0     0  6395k      0  0:04:26  0:04:21  0:00:05 6395k 98 1665M   98 1637M    0     0  6390k      0  0:04:26  0:04:22  0:00:04 6218k 98 1665M   98 1641M    0     0  6383k      0  0:04:27  0:04:23  0:00:04 5727k 98 1665M   98 1647M    0     0  6386k      0  0:04:27  0:04:24  0:00:03 5814k 99 1665M   99 1650M    0     0  6374k      0  0:04:27  0:04:25  0:00:02 5128k 99 1665M   99 1657M    0     0  6374k      0  0:04:27  0:04:26  0:00:01 5275k 99 1665M   99 1663M    0     0  6376k      0  0:04:27  0:04:27 --:--:-- 5574k100 1665M  100 1665M    0     0  6377k      0  0:04:27  0:04:27 --:--:-- 5962k
+Extracted complete test split: {'.png': 669, '.npz': 669}
+Wrote outputs/reproduced_models.csv: 669 rows, positive rates={'abstract': 0.146, 'artifacts': 0.049, 'intersection': 0.015, 'lowpoly': 0.121, 'noisy': 0.284, 'open': 0.073, 'partial': 0.037, 'scale': 0.015, 'set': 0.117, 'simple': 0.232, 'quality': 0.185}
+Wrote outputs/reproduced_models_runA.csv: 669 rows, positive rates={'abstract': 0.151, 'artifacts': 0.054, 'intersection': 0.079, 'lowpoly': 0.099, 'noisy': 0.266, 'open': 0.097, 'partial': 0.042, 'scale': 0.007, 'set': 0.076, 'simple': 0.293, 'quality': 0.17}
+Wrote outputs/reproduced_models_runB.csv: 669 rows, positive rates={'abstract': 0.152, 'artifacts': 0.067, 'intersection': 0.036, 'lowpoly': 0.115, 'noisy': 0.294, 'open': 0.126, 'partial': 0.043, 'scale': 0.016, 'set': 0.117, 'simple': 0.251, 'quality': 0.179}
+Wrote outputs/submission_reproduced.csv: 669 rows
+VALID: 669 rows; rates={'abstract': 0.151, 'artifacts': 0.0673, 'intersection': 0.0149, 'lowpoly': 0.1151, 'noisy': 0.2975, 'open': 0.0747, 'partial': 0.0359, 'scale': 0.0179, 'set': 0.1076, 'simple': 0.2302, 'quality': 0.1868}
+Identical reference CSV: c2927f42c3c22cd5ccbb8505be84cd2396cc31ea3461b08afde8a285ffd9b122
+[NbConvertApp] Converting notebook /content/ai_challenge_solution/notebooks/visualization_notebook.ipynb to notebook
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Wrote /content/ai_challenge_solution/outputs/visualization_submission.csv: 669 rows
+VALID: 669 rows; rates={'abstract': 0.151, 'artifacts': 0.0673, 'intersection': 0.0149, 'lowpoly': 0.1151, 'noisy': 0.2975, 'open': 0.0747, 'partial': 0.0359, 'scale': 0.0179, 'set': 0.1076, 'simple': 0.2302, 'quality': 0.1868}
+[NbConvertApp] Writing 4184768 bytes to /content/ai_challenge_solution/notebooks/visualization_colab_executed.ipynb
+[NbConvertApp] Writing 10271 bytes to /content/colab_reproduce_verified.ipynb

@@ -1,0 +1,45 @@
+{
+  "status": "blocked_native_ops_not_launch_ready",
+  "weight_sha256": "9379baa767b7120e55fe8a7b35228f15a57c1c8a5b392dd951bfbec41a328c7b",
+  "weight_bytes": 18172424,
+  "strict_state_keys": 96,
+  "state_mapping": "identity, strict=True, no dropped or renamed tensors",
+  "source_sha256": {
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/models/pointnext.py": "0140264928f75958f9fc75619e52181487be038bcac10b835bc43e1fdb435f3b",
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/layers/pointnext_blocks.py": "031936733e141f2bfe7ce8e0a00355187893c085b58eadaf6062c046f1c34956",
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/layers/pointnet2_blocks.py": "c81991290785b03f74582e990763afa6c94ea5b1d4d0de784c93262b4223811c",
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/layers/pools.py": "8b0198559162c96cfef0c108c6de73b51e4c6c4632069aed02ee7d66a6537885",
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/utils/cluster.py": "4013c68bc101d370cdde38ba896c81012d8577e16d303c4bf12996d3c85c9e7e",
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch_pointcloud/models/_registry.py": "f3f47a5705184466e63859dff811b1bfea539108fb716772f7966716527da44e"
+  },
+  "torch": "2.14.0+cu130",
+  "torch_cuda": "13.0",
+  "native_cluster_present": false,
+  "native_scatter_present": false,
+  "reference_grouping_only": true,
+  "native_equivalence_verified": false,
+  "real_train_ids": [
+    "000ad3b9-75cf-4b8f-9786-de63f9a8ffa8",
+    "00799efb-779a-4180-ae4f-bc40adcb5603"
+  ],
+  "point_cache_manifest_sha256": "a89ce0081be65064726675bc26b454d9ffc842ca1bc3520e2fc0343db9551e4a",
+  "input_shape": [
+    2,
+    1024,
+    3
+  ],
+  "feature_shape": [
+    2,
+    1024
+  ],
+  "finite_nonzero_input_gradient": true,
+  "finite_nonzero_stem_gradient": true,
+  "parameter_gradients_present": 50,
+  "first_gradient_l1": 4.731241226196289,
+  "weights_and_buffers_unchanged": true,
+  "seconds": 2.3834115759818815,
+  "gpu": false,
+  "optimizer_steps": 0,
+  "package_ready": false,
+  "blocker": "No torch_cluster/torch_scatter wheels at official torch2.14 CPU/cu130 indices. Installed CUDA12.0/12.9 major mismatch with torchCUDA13.0 rejected by cpp_extension. No guard bypass/environment mutation."
+}

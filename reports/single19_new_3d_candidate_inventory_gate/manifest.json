@@ -1,0 +1,50 @@
+{
+  "decision": "NO_GO_NO_UNTESTED_ELIGIBLE_LOCAL_PRETRAINED_3D_CANDIDATE",
+  "selected_candidate": null,
+  "scope": "read-only local inventory; no GPU, active-Colab mutation, network, checkpoint download, or training",
+  "records": [
+    {
+      "name": "DGCNN ModelNet40",
+      "path": "data/pretrained/dgcnn/model.cls.1024.t7",
+      "bytes": 7268139,
+      "sha256": "d663bda244ab0c40bc5585e540e2b406051f29200438d4dad3b0a108acc6f651",
+      "disposition": "already tested: pretrained transfer score recorded"
+    },
+    {
+      "name": "OpenShape PointBERT",
+      "path": "data/pretrained/openshape_no_lvis/model.pt",
+      "bytes": 388091433,
+      "sha256": "b2063df60de050a039bba694920157ae6ce942991fe463ce76f5b89d95a2e0cb",
+      "disposition": "already tested: frozen cache and compact full adaptation exist"
+    },
+    {
+      "name": "PointNeXt-S C64",
+      "path": "data/pretrained/pointnext_sm_c64/model.safetensors",
+      "bytes": 18172424,
+      "sha256": "9379baa767b7120e55fe8a7b35228f15a57c1c8a5b392dd951bfbec41a328c7b",
+      "disposition": "already strict-loaded and CPU reference-forwarded; native ops blocker recorded"
+    },
+    {
+      "name": "TRELLIS SparseStructureEncoder",
+      "path": "data/pretrained/trellis/ss_enc_conv3d_16l8_fp16.safetensors",
+      "bytes": 119068016,
+      "sha256": "107874eeaa0feb82f51b19db5da7db534fb7e7f19e5a122b9ff1bc2e258bfc6d",
+      "disposition": "already strict-loaded; bounded CPU forward timed out at 600 seconds"
+    },
+    {
+      "name": "Aesthetic ViT linear head",
+      "path": "data/pretrained/aesthetic/sa_0_4_vit_l_14_linear.pth",
+      "bytes": 4071,
+      "sha256": "2cd4e60f4f24ae3bcd57b847b13c1f3ba27edc28cc1a7f9ce74ee9f421243cba",
+      "disposition": "4KB 2D linear head, not a standalone 3D representation"
+    }
+  ],
+  "reason": "Every locally available standalone 3D pretrained weight is either already experimentally covered or blocked by a documented native dependency/CPU gate. Reusing one under a new name would not be an independent candidate.",
+  "next_action": "Do not create a new CPU smoke. Revisit only after a genuinely new locally licensed 3D checkpoint/repository is placed in scope, or after PointNeXt native dependency compatibility changes in a separately reviewed environment.",
+  "evidence": [
+    "reports/single19_3d_encoder_gate.md",
+    "reports/single19_pointnext_readiness.md",
+    "reports/single19_trellis_encoder_smoke/manifest.json",
+    "reports/single19_individual_registry_audit.md"
+  ]
+}

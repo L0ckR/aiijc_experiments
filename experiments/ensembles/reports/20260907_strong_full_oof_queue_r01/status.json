@@ -1,0 +1,242 @@
+{
+  "pid": 564878,
+  "started_at": "2026-09-06T23:00:28.406691+00:00",
+  "execution_status": "completed",
+  "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "stages": [
+    {
+      "job": "20260907_siglip_full_oof_fold2_s42_r01",
+      "stage": "frozen_head",
+      "started_at": "2026-09-06T23:00:28.411408+00:00",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/train_frozen_views.py",
+        "--cache",
+        "data/siglip2_so400m384",
+        "--data",
+        "data/AIC_data",
+        "--output",
+        "experiments/siglip/models/20260907_siglip_full_oof_fold2_s42_r01/head",
+        "--fold",
+        "2",
+        "--epochs",
+        "40",
+        "--loss",
+        "bce",
+        "--seed",
+        "42",
+        "--device",
+        "cuda"
+      ],
+      "pid": 564913,
+      "exit_code": 0,
+      "finished_at": "2026-09-06T23:01:10.016087+00:00"
+    },
+    {
+      "job": "20260907_siglip_full_oof_fold2_s42_r01",
+      "stage": "finetune",
+      "started_at": "2026-09-06T23:01:10.016436+00:00",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/finetune_dinov2.py",
+        "--data",
+        "data/AIC_data",
+        "--head",
+        "experiments/siglip/models/20260907_siglip_full_oof_fold2_s42_r01/head/fold_2.pt",
+        "--backbone",
+        "vit_so400m_patch16_siglip_384.v2_webli",
+        "--output",
+        "experiments/siglip/models/20260907_siglip_full_oof_fold2_s42_r01/finetune",
+        "--epochs",
+        "3",
+        "--unfreeze-blocks",
+        "4",
+        "--grad-scale",
+        "1024",
+        "--batch-size",
+        "1",
+        "--accumulation",
+        "8",
+        "--workers",
+        "2"
+      ],
+      "pid": 565215,
+      "exit_code": 0,
+      "finished_at": "2026-09-06T23:43:47.343116+00:00"
+    },
+    {
+      "job": "20260907_dino_full_oof_fold1_s42_r01",
+      "stage": "frozen_head",
+      "started_at": "2026-09-06T23:43:48.233568+00:00",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/train_frozen_views.py",
+        "--cache",
+        "data/dinov2_b336",
+        "--data",
+        "data/AIC_data",
+        "--output",
+        "experiments/dino/models/20260907_dino_full_oof_fold1_s42_r01/head",
+        "--fold",
+        "1",
+        "--epochs",
+        "40",
+        "--loss",
+        "bce",
+        "--seed",
+        "42",
+        "--device",
+        "cuda"
+      ],
+      "pid": 575036,
+      "exit_code": 0,
+      "finished_at": "2026-09-06T23:44:30.872720+00:00"
+    },
+    {
+      "job": "20260907_dino_full_oof_fold1_s42_r01",
+      "stage": "finetune",
+      "started_at": "2026-09-06T23:44:30.873283+00:00",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/finetune_dinov2.py",
+        "--data",
+        "data/AIC_data",
+        "--head",
+        "experiments/dino/models/20260907_dino_full_oof_fold1_s42_r01/head/fold_1.pt",
+        "--backbone",
+        "vit_base_patch14_dinov2.lvd142m",
+        "--output",
+        "experiments/dino/models/20260907_dino_full_oof_fold1_s42_r01/finetune",
+        "--epochs",
+        "3",
+        "--unfreeze-blocks",
+        "4",
+        "--grad-scale",
+        "65536",
+        "--batch-size",
+        "1",
+        "--accumulation",
+        "8",
+        "--workers",
+        "2"
+      ],
+      "pid": 575057,
+      "exit_code": 0,
+      "finished_at": "2026-09-06T23:58:37.511881+00:00"
+    },
+    {
+      "job": "20260907_dino_full_oof_fold2_s42_r01",
+      "stage": "frozen_head",
+      "started_at": "2026-09-06T23:58:37.513040+00:00",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/train_frozen_views.py",
+        "--cache",
+        "data/dinov2_b336",
+        "--data",
+        "data/AIC_data",
+        "--output",
+        "experiments/dino/models/20260907_dino_full_oof_fold2_s42_r01/head",
+        "--fold",
+        "2",
+        "--epochs",
+        "40",
+        "--loss",
+        "bce",
+        "--seed",
+        "42",
+        "--device",
+        "cuda"
+      ],
+      "pid": 579899,
+      "exit_code": 0,
+      "finished_at": "2026-09-06T23:59:17.895858+00:00"
+    },
+    {
+      "job": "20260907_dino_full_oof_fold2_s42_r01",
+      "stage": "finetune",
+      "started_at": "2026-09-06T23:59:17.896246+00:00",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/finetune_dinov2.py",
+        "--data",
+        "data/AIC_data",
+        "--head",
+        "experiments/dino/models/20260907_dino_full_oof_fold2_s42_r01/head/fold_2.pt",
+        "--backbone",
+        "vit_base_patch14_dinov2.lvd142m",
+        "--output",
+        "experiments/dino/models/20260907_dino_full_oof_fold2_s42_r01/finetune",
+        "--epochs",
+        "3",
+        "--unfreeze-blocks",
+        "4",
+        "--grad-scale",
+        "65536",
+        "--batch-size",
+        "1",
+        "--accumulation",
+        "8",
+        "--workers",
+        "2"
+      ],
+      "pid": 580064,
+      "exit_code": 0,
+      "finished_at": "2026-09-07T00:12:38.938860+00:00"
+    }
+  ],
+  "assemblies": {
+    "siglip": {
+      "rows": 8964,
+      "sha256": "59bb1838d306469ff0f0ea3f7274e09adc0e3069b2094dec24fc7b611f74d2d5",
+      "sources": [
+        {
+          "fold": 0,
+          "path": "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+          "sha256": "5f41e72ef0a1f4f7048e61f3a75eb8319f4e7610503c46f6139b973754e4a249"
+        },
+        {
+          "fold": 1,
+          "path": "models_research/single19_siglip_bce_fold1/oof_image_fold_1.csv",
+          "sha256": "b3888f07bf51c98484e691ab75026d4c31bfc6e0f4c8f7737a4c7454c7243a16"
+        },
+        {
+          "fold": 2,
+          "path": "experiments/siglip/models/20260907_siglip_full_oof_fold2_s42_r01/finetune/oof_image_fold_2.csv",
+          "sha256": "f5b9448fc35b4f17dbf9301e96291db5bb2be9aaf4c2d2b3e53ce032cf2e731d"
+        }
+      ]
+    },
+    "dino": {
+      "rows": 8964,
+      "sha256": "03388b967e712adfa4e82c7c05ad607b0430ba4b40a47ffa78be32e8a7c77f13",
+      "sources": [
+        {
+          "fold": 0,
+          "path": "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+          "sha256": "7d9bb4dba119922fbed7142fb90c499cf61b564fa4c6c2d408c10c6c5334bc44"
+        },
+        {
+          "fold": 1,
+          "path": "experiments/dino/models/20260907_dino_full_oof_fold1_s42_r01/finetune/oof_image_fold_1.csv",
+          "sha256": "cbcdd02d70b10c686ce18842edfba930a8f750646899ea39268dc4f1087f134f"
+        },
+        {
+          "fold": 2,
+          "path": "experiments/dino/models/20260907_dino_full_oof_fold2_s42_r01/finetune/oof_image_fold_2.csv",
+          "sha256": "e7406eab6d53999b06f122043fe4a7ab18aa1cd4ada35bf7cf0bb9be96ee7601"
+        }
+      ]
+    }
+  },
+  "active_job": null,
+  "active_stage": null,
+  "finished_at": "2026-09-07T00:12:39.071939+00:00",
+  "failures": []
+}

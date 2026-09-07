@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "watcher_sha256": "e12d5c73b5bfce22af35f8f97d657d349c95c594c53c8ca44205aa9f43c9d23a",
+  "watcher_tests_sha256": "155c081853c80bb60d30ae4ac79563a1d7ebf1125807043587ab2a7bffc1b86c",
+  "preparation_sha256": "0fa2fab970e25648a9457db793023949c9a86b4796f0cfda486e53f7ee92db00",
+  "launcher_sha256": "c9b6e0cfd7cb340a02048be29574fbb5042d5447211f658d59b2202437a7ab47",
+  "lease_sha256": "e4c5b2e4d04a6bf26eacb16c48d93857785c74710a10645ccb6ab66a86daacbf",
+  "prerequisite_identity": {
+    "pid": 473879,
+    "starttime": "20770317"
+  },
+  "prerequisite_command_sha256": "053f071455df05d8b3223dc050e2356db7159d1dd386e5a5c06ee76e8598c54c",
+  "prerequisite_provenance_sha256": "d5828a572b372df9bee09a5612d6897875940c1ea7a76532ccd4cf84b1a5f5ee",
+  "pins_verified": 81,
+  "package_manifest_sha256": "5b0b063c83e1967733b9e5f9b7876ef7695ee475e12ffaf0ce3c46d9e8cf8087",
+  "point_cache_manifest_sha256": "a89ce0081be65064726675bc26b454d9ffc842ca1bc3520e2fc0343db9551e4a",
+  "GPU_used": false,
+  "watcher_armed": false,
+  "tests": "7 watcher negative/control tests + 7 lease tests, including actual handled-SIGTERM spawn-window regression",
+  "limitations": [
+    "Advisory lease probe is intentionally nonauthoritative; launcher reacquires and may fail once on contention without retry.",
+    "Prerequisite provenance is pinned after its last planned training-stage update; unexpected later rewrite aborts fail-closed.",
+    "An interrupted watcher may leave its independently lease-protected launcher running; durable claim/log prevent automatic duplicate dispatch."
+  ]
+}

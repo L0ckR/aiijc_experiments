@@ -1,0 +1,46 @@
+# Registry audit and two remaining image-learning directions
+
+Read-only model/cache audit; no web, downloads, GPU work, or changes to queued pool-only were performed. `single19_individual_registry.json` records 25 non-smoke image caches, 16 full-fold comparison reports, 10 compact screen families, four legacy CNN cross-calibration re-audits, and the corrected CLIP4 evaluation. No prediction ensemble is included. All image recipes below use six views. Scores from different original folds and compact screens must not be directly ranked.
+
+Completed individual-model evidence (full precision remains in the JSON/source reports):
+
+| Family / input | Frozen encoder + head | Supervised encoder fine-tune | Evidence |
+|---|---|---|---|
+| ConvNeXt Tiny, raw224 | — | Fold0 13.734991; alternate v8 13.477772 | single19_registry_legacy_crosscal.json |
+| ConvNeXt Small, raw320 | — | Fold0 13.984189 | same CPU re-audit |
+| ConvNeXt Base, raw320 | — | Fold0 13.994054, no-TTA reference | dinov2_finetune_final_comparison.json baseline |
+| ConvNeXt Large, raw320 fine /384 frozen | Compact 12.287613/12.527010 | Fold0 13.968869, completed2epochs | single19_convnext_large_comparison.json |
+| EfficientNetV2-S, raw320 | — | Fold0 13.696072 | single19_registry_legacy_crosscal.json |
+| DINOv2-B, raw336 | Fold0 13.717273 | Last4 fold0 14.081487; all12 13.954739 | dinov2_stat_bce_comparison.json, dinov2_finetune_final_comparison.json, dinov2_allblocks_final_comparison.json |
+| DINOv2-B, raw518 | Fold0 13.881448 | Not tested at518 | dinov2_resolution_comparison.json |
+| DINOv2-L reg4, raw336 | Compact13.337997/13.285052 | No completed fine-tune found | dinov2_lreg336_screen_v1/results.json |
+| DINOv2-L reg4, raw518 | Compact13.256482/13.491898 | No completed fine-tune found | dinov2_lreg518_screen_v1/results.json |
+| DINOv2-Giant, raw336 | Compact13.222183/13.220043 | No completed fine-tune found | dinov2_giant_screen/results.json |
+| DINOv3-L, raw384 | Fold0 13.819197 | Interrupted during first validation; no history/OOF. Excluded by current weight policy | dinov3_frozen_vs_siglip.json; dinov3_finetune_train.log; pretrained_licenses.md |
+| SAM-B, raw512 | Compact11.658819/11.905101 | No completed fine-tune found | sam_b512_screen_v1/results.json |
+| CLIP-L, raw224 | Compact13.340505/13.502059 | No raw fine-tune found | clip_l224_head/results.json |
+| CLIP-L, shaded224 | Fold0 13.869380 | Last4 13.799247; last12 14.159691 | single19_registry_clip4_crosscal.json; clip_shaded12_final_comparison.json |
+| SigLIP2 SO400M, raw384 | Fold0 13.798199 | Last4+BCE14.163815; last4+metric14.288070; all27+BCE13.884280 | siglip2_bce_comparison.json; siglip2_finetune_final_comparison.json; siglip2_metric_finetune_comparison.json; siglip_fullblocks_final_comparison.json |
+| SigLIP2 SO400M, raw384, fold1 | Source frozen head exists | Last4 metric14.232869; last4 BCE14.221909; last4+pool14.377655 | single19_metric_fold1_final; single19_bce_fold1_final; single19_pool_fold1_independent |
+
+The compact scores are held-out-screen metrics with separate calibration, not full-fold cross-calibrated scores. Extra L-reg518 standardization seeds remained mixed. DINOv2 Giant, SAM, shaded/raw feature fusion, dense SigLIP patches, new topology, quality-negative weighting and reconstruction adaptation do not provide a positive justification for repeating those tested recipes. DGCNN and centroid-neighborhood MeshNet one-epoch scores 7.547847/8.176788 are same-row metrics, not cross-calibrated records. OpenShape has a complete3074-row frozen encoder cache but its joint-head gate failed; the cached PointMAE/Mamba3D artifact is only a local stem descriptor, not evidence that the entire transformer/Mamba model was evaluated.
+
+One historical correction matters: `screen_update_20260906.md` called CLIP4 13.923676 “cross-calibrated”, but that value equals its epoch3 training-history metric. CPU re-evaluation of its retained best OOF produces cross-calibrated **13.79924686634805** and same-row tuned **14.022236760485235**, matching retained epoch1. The source log was not edited; corrected evidence is in `single19_registry_clip4_crosscal.json`. Legacy CNN re-audits use the current shared calibration protocol, so they intentionally differ from old ensemble-anchored fixed-alpha diagnostics.
+
+## 1. SigLIP full-view512 supervised fine-tuning
+
+This is the highest-priority untested recipe: keep the strongest existing image encoder and its late-block+pool adaptation, but retain the full original512px normal-map view rather than reducing it to384. No SigLIP512 cache or completed supervised512 run was found. The current dense8x8 probe and four384px detail-crop cache were frozen representations; neither tested task-adapted attention over all1024 full-view patch tokens. DINO-B's independently recorded resolution change already improved full-fold frozen score from13.7172732525152 to13.881447848700631, showing that retaining image detail can matter in this dataset, although this does not predict a SigLIP gain.
+
+Concrete causal gate: fold1, same source `models_siglip2_bce_fold1_v1/fold_1.pt`, exact cached SigLIP revision, one epoch with scheduler horizon3, metric loss, batch1/accumulation8/workers2/seed42, last4+pool, no flip, no checkpointing. Candidate changes only input/image-grid size to512; control is immutable384 `single19_pool_fold1_independent`. The existing source head initializes both models; no new frozen-head selection or retraining is needed. Mean/std, geometry, six full views, label order and thresholds/calibration protocol stay the same. Use an explicit, recorded resolution override with pretrained positional-grid interpolation and test transform/model/checkpoint metadata agree; do not mutate the original cache config. Score with the same within-fold cross-calibration, quality AP and paired CI. Require useful positive score/AP evidence before another-fold replication; one development-fold gain is not a new best generalization claim.
+
+Resource planning: tokens rise576→1024 (1.778×), dense attention pair count rises3.16×, and trainable parameter count is effectively unchanged apart from the positional-grid representation. Against the measured384 pool+last4 smoke peak2.797GiB, reserve **3.5–5GiB** for a no-checkpointing512 smoke; this is an estimate, not a measurement. Allow roughly1.8–3× image compute per object and wait for an appropriate free slot. If it cannot fit the agreed cap, do not silently add checkpointing or change the control. No new weights or full frozen cache download is necessary.
+
+## 2. Quality-supervised SigLIP patch projection + pool
+
+The registry exposes a genuinely untrained part of the successful representation: `src/dino_stat_net.py` freezes all parameters, then enables only selected transformer blocks/final norm and optionally pool. Consequently **even the rejected27-block SigLIP fine-tune left patch_embed frozen**. Training the original885,888-parameter pixel-to-token projection directly on the quality/defect objective is distinct from another head-width change. Preserve all27 transformer blocks and final norm, train patch_embed + pretrained pool + existing head. This specifically tests a raw-normal input mismatch while retaining the pretrained transformer. The DINO-B reconstruction branch trained a different encoder and objective and lost1.47 points; it is negative caution, not supporting evidence or an exact test of this supervised recipe.
+
+Concrete matched gate: same fold1 source,384pixels, one epoch/horizon3, metric loss, pool lr1e-5/head5e-5, seed42 and all other settings from queued pool-only. Primary control is that pool-only model; candidate additionally unfreezes patch_embed and changes nothing else. No reconstruction, masks, altered RGBs or new labels. Keep gradient flow through every frozen transformer block; `no_grad`/detach would invalidate learning the input projection. Verify finite nonzero projection gradients and exact unchanged frozen block/norm weights on a real two-step smoke. If gradient checkpointing is required, use a matched computation control and deterministic logit/gradient equivalence check; do not compare an unverified compute change as if only trainability changed. Compare cross-calibration/AP/paired CI, then replicate a useful gain on another original fold.
+
+Resource planning: trainable total increases only16.36M→17.24M from pool-only, but backward activation storage now spans all27 blocks. Plan **5–8GiB without checkpointing**, or approximately **3–5GiB with checkpointing**, plus a potentially2–3× forward/backward time increase over pool-only. These bounds require an actual smoke and are not guarantees. Do not schedule it into the current crowded GPU alongside the queued pipeline.
+
+Neither proposal establishes a plausible measured score19; all completed individual models remain near14 under comparable development evaluation. These two experiments target untested input information/adaptation rather than repeating rejected frozen encoders or statistical-head sweeps. The existing queued pool-only pipeline hashes the current trainer/model source, so implementing either option in those files before that queue dispatches would trigger its source-drift guard. This audit changed neither file nor pipeline.

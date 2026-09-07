@@ -1,0 +1,114 @@
+{
+  "runs": {
+    "zero_42": {
+      "metrics": {
+        "quality_f1": 0.6570397111913358,
+        "artefacts_f1": 0.6521743479312654,
+        "score": 13.092140591226011
+      },
+      "quality_ap": 0.7510344077249094
+    },
+    "noedges_42": {
+      "metrics": {
+        "quality_f1": 0.6521739130434783,
+        "artefacts_f1": 0.6489279407650056,
+        "score": 13.01101853808484
+      },
+      "quality_ap": 0.752078754824339
+    },
+    "adjacency_42": {
+      "metrics": {
+        "quality_f1": 0.6618705035971223,
+        "artefacts_f1": 0.6509733126815566,
+        "score": 13.12843816278679
+      },
+      "quality_ap": 0.752499267001026
+    },
+    "zero_43": {
+      "metrics": {
+        "quality_f1": 0.7,
+        "artefacts_f1": 0.6530026456616775,
+        "score": 13.530026456616774
+      },
+      "quality_ap": 0.7517066366133462
+    },
+    "noedges_43": {
+      "metrics": {
+        "quality_f1": 0.7086092715231788,
+        "artefacts_f1": 0.6484227007393684,
+        "score": 13.57031972262547
+      },
+      "quality_ap": 0.7542575482787877
+    },
+    "adjacency_43": {
+      "metrics": {
+        "quality_f1": 0.7062706270627063,
+        "artefacts_f1": 0.646903296905934,
+        "score": 13.531739239686402
+      },
+      "quality_ap": 0.7528697598042063
+    }
+  },
+  "comparisons": {
+    "adjacency_minus_zero": {
+      "seed_deltas": [
+        0.03629757156077851,
+        0.0017127830696281876
+      ],
+      "seed_ci95": [
+        [
+          -0.11410100361349977,
+          0.22515640765259554
+        ],
+        [
+          -0.12305194408102701,
+          0.15739081126915144
+        ]
+      ],
+      "mean_delta": 0.019005177315203348,
+      "mean_ci95": [
+        -0.072596010593729,
+        0.1373526851707055
+      ],
+      "quality_ap_deltas": [
+        0.0014648592761166146,
+        0.0011631231908600936
+      ]
+    },
+    "adjacency_minus_noedges": {
+      "seed_deltas": [
+        0.11741962470194878,
+        -0.038580482939067906
+      ],
+      "seed_ci95": [
+        [
+          0.003926911066128015,
+          0.28696627862078755
+        ],
+        [
+          -0.09314308004438376,
+          0.0025108356058315194
+        ]
+      ],
+      "mean_delta": 0.039419570881440436,
+      "mean_ci95": [
+        -0.02344176678224914,
+        0.1290425093775471
+      ],
+      "quality_ap_deltas": [
+        0.0004205121766870379,
+        -0.0013877884745813196
+      ]
+    }
+  },
+  "advance": false,
+  "prediction_sha256": {
+    "zero_42.npz": "6abd6c5da3eadc55dbb5b333c096b254f3124f1db25f251b450168218ed9069b",
+    "noedges_42.npz": "f6555a61d4e7545297664a587b2ad19b4e75c5617527e995000b5dfb204b2f6c",
+    "adjacency_42.npz": "aa80709ce175f051f887d2ee7766152e4c0c6b66f266cd46afb10e968362e986",
+    "zero_43.npz": "b4ef790ed4bd628ea1cd6981992321d389eaccd44d7cca9b55664f5ec83e5912",
+    "noedges_43.npz": "544fb159e3c73969c933f9ad7f46b60e62714ce78e1d1d3647f1609acffffb32",
+    "adjacency_43.npz": "5bee676c5b58ec32fd1828148e957d464bdb7bc46186903f144b3ba4b62837e5"
+  },
+  "note": "All arms matched within this gate; historical standalone zero may differ due to RNG consumed by branch initialization. Bootstrap resamples same screen rows jointly over seeds, with fixed saved calibration; no training/calibration uncertainty and no pristine holdout claim."
+}

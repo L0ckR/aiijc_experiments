@@ -1,0 +1,911 @@
+# Статус single-model кампании
+
+Физические каталоги: [experiments/README.md](../experiments/README.md). Исторические артефакты перенесены по семействам; рабочие пути текущей кампании сохранены.
+
+**Снимок:** 2026-09-07, Europe/Moscow.  
+**Цель:** найти самостоятельную модель с локальным score **>19/20**.  
+**Метрика:** `10 × F1(quality) + 10 × weighted-F1(defects)`.
+
+**Главные результаты:** лучший записанный пользовательский LB среди семи отправок — **14.583071**, stat10 только для дефектов с quality от SigLIP+DINO 50/50. SigLIP normal reflection на development fold 0: **14.339099**; metric baseline на том же fold: **14.288070**. Fold 1 и compact screens приведены отдельно ниже: их нельзя объединять в рейтинг с fold 0. Цель >19 не подтверждена.
+
+## Ансамбли и отправки
+
+| Эксперимент | Локальная оценка и протокол | LB пользователя | Решение / источник |
+| --- | --- | --- | --- |
+| Full-refit SigLIP + DINO, 50/50 | Калибровка на fold 0; сопоставимого локального score в LB-записи нет | **14.577610** | Лучшая из записанных отправок; [CSV](../output/spreadsheet/full_refit/submission_blend.csv) |
+| Full-refit SigLIP single | Сопоставимого локального score в LB-записи нет | 13.943729 | Контроль к blend; [CSV](../output/spreadsheet/full_refit/submission_single.csv) |
+| ConvNeXt base + runA + runB + geometry, per-class blend | 14.535635 OOF с подбором; 14.385779 held-out calibration в stacking-протоколе | 14.447325 | [Рецепт и история](runB_blend.md), [LB](leaderboard_results.json) |
+| Ранний image/geometry blend | 14.129230 local OOF | 14.123550 | [LB и идентичность CSV](leaderboard_results.json) |
+| Logistic stacking, same-label | 14.454371 OOF; **14.252436** held-out calibration | — | Отклонён относительно weighted blend; [отчёт](stacking_experiment.md) |
+| Logistic stacking, cross-label | 14.329567 OOF; **14.054867** held-out calibration | — | Отклонён; [результаты](stacking_experiment.json) |
+| Замена geometry в neural ensemble новым stat CatBoost | 14.541131 OOF; **14.421791** held-out против 14.433264 контроля | — | Не продвигать; [сравнение](stat_features_results.md) |
+| Stat CatBoost standalone full-refit | 12.827512 OOF; **12.683681** cross-calibration | 12.030957 | Отдельная модель; [результаты](stat_features_results.md) |
+
+LB перенесён из [leaderboard_results.json](leaderboard_results.json), это пользовательские результаты, а не новый запрос к платформе. Протоколы OOF, held-out calibration и full-refit различаются.
+
+## Живые эксперименты
+
+| ID | Статус | Что происходит | Авторитетный источник |
+| --- | --- | --- | --- |
+| `single19_openshape_compact` | **rejected** | Все 4 запуска завершены. Средний full score **11.021082**, advance=false. | [финальный независимый аудит](single19_openshape_fixed4_independent_audit.json), [результаты](../models_research/single19_openshape_compact/results.json) |
+| `single19_giant` | **active** | Giant SigLIP Colab pipeline был dispatch; локальный watcher и transport живы. Терминального артефакта ещё нет. | [watch status](single19_giant_colab_terminal_rearm_status.json), [collector status](single19_giant_collect_terminal481437_status.json) |
+| `single19_eva` | **queued** | EVA02-L T4 watcher ждёт terminal Giant и collector; `network_started=false`. | [watch status](single19_eva_colab_watch_status.json), [independent review](single19_eva_watch_independent_review.json) |
+
+## Подготовленные T4 smoke-пакеты
+
+Эти пакеты **не запускались**. Они намеренно не являются доказательством
+качества модели и не должны стартовать вне указанного порядка.
+
+| Порядок | Кандидат | Статус и gate | Источник |
+| ---: | --- | --- | --- |
+| 1 | TRELLIS SparseStructureEncoder | **prepared**, после EVA; T4, ≥4.5 GiB, strict 74 tensors, один raw 64³ voxel, 300 s. | [package](single19_trellis_colab_smoke_package/README.md) |
+| 2 | TripoSG VAE encoder + quant | **prepared**, после EVA; T4, ≥9 GiB, native `torch_cluster` FPS, strict 125 tensors, efficient-SDPA only, 300 s. | [candidate](single19_triposg_candidate/README.md), [CPU gate](single19_triposg_cpu_feasibility/README.md), [package](single19_triposg_t4_smoke_package/README.md) |
+| 3 | PointNeXt-S C64 v2 | **prepared**, после Giant → EVA → TRELLIS → TripoSG; shared GPU lease, native grouping, strict 96 tensors. Advancement требует положительную AP-дельту по `intersection`, `lowpoly`, `noisy`, `open`. | [audit v1](single19_pointnext_colab_package_audit/README.md), [v2 package](single19_pointnext_colab_package_v2/README.md) |
+| 4 | Point-SAM ViT-L pc encoder | **prepared**, после PointNeXt-v2; T4, ≥11 GiB, author checkpoint, native torkit3d/Apex/FPS и строгий выбор 1024×256 grouping. | [candidate](single19_pointsam_candidate/README.md), [CPU gate](single19_pointsam_cpu/README.md), [package](single19_pointsam_t4_smoke_package_v2/README.md) |
+
+## 3D-candidate gates
+
+| Кандидат | Статус | Фактическое доказательство / ограничение |
+| --- | --- | --- |
+| OpenShape PointBERT | **rejected** | Все 4 запуска и независимый аудит завершены; mean full=11.021082. |
+| TRELLIS | **prepared** | raw voxel feasibility пройдена; strict load пройден, CPU forward не уложился в 600 s. |
+| TripoSG | **prepared** | 32 raw mesh дали повторяемый input 204800×6 за 3.58 s и 110 MiB; native FPS/forward ждут T4 smoke. |
+| PointNeXt | **prepared** | CPU reference forward есть, но native `torch_cluster`/`torch_scatter` ещё не подтверждены. Только v2 соответствует текущим gates. |
+| Point-SAM | **prepared** | CPU raw adapter/reference grouping на 8 целевых meshes пройдены; native FPS, Apex, strict checkpoint load и T4 peak не подтверждены. |
+| Dora | **blocked** | raw sampler feasible, но pretrained/full-cache gate не разрешён из-за native environment и raw-domain риска. [policy](single19_dora_raw_policy/README.md) |
+| Локальный inventory | **blocked** | нового доступного локального 3D checkpoint нет: остальные веса покрыты, заблокированы или не являются 3D encoder. [manifest](single19_new_3d_candidate_inventory_gate/manifest.json) |
+
+## Отклонённые и исторические ветки
+
+| Ветка | Решение | Измеренный итог |
+| --- | --- | --- |
+| visual geometry auxiliary | **rejected** | mean delta −0.148742; CI исключает пользу. [decision](single19_visual_geometry_aux/decision.json) |
+| view MIL auxiliary | **rejected** | mean delta +0.001269, статистически/практически недостаточно. [decision](single19_view_mil_aux/decision.json) |
+| quality feature adversary | **rejected** | mean delta −0.130726. [decision](single19_quality_feature_adversary/decision.json) |
+| hard-error quality curriculum | **rejected** | mean delta −0.150296. [decision](single19_quality_curriculum/decision.json) |
+| DINO masked-normal adaptation | **rejected** | documented mean degradation about −1.47; не продвигать. [campaign](single19_campaign.md) |
+| ConvNeXt-Large | **historical** | cross-calibrated 13.968869, ниже SigLIP reference. [comparison](single19_convnext_large_comparison.json) |
+
+## Правила интерпретации
+
+- Не смешивать cross-calibrated score, score с порогами на тех же строках и
+  leaderboard score.
+- `prepared` и `blocked` не являются экспериментальными scores.
+- Не перезапускать `rejected` рецепт без нового immutable протокола.
+- При смене статуса обновлять эту страницу и сохранять первичный JSON/NPZ/лог
+  на прежнем пути.
+
+## Исторические запуски с сохранёнными метриками
+
+В таблицах одна строка соответствует результату варианта/seed либо именованной метрике сравнения. Название JSON-поля сохраняется: `same_rows` и `cross_calibrated` не смешиваются. Если протокол не записан в поле, его следует читать в исходном отчёте. Наличие score не означает решение «продвигать».
+
+<details>
+<summary>CLIP — 12 записей результатов/сравнений</summary>
+
+| Эксперимент | Вариант / seed / поле метрики | Score | Источник |
+| --- | --- | ---: | --- |
+| clip_l224_head | selected / seed=42 / metrics.score | 13.340505 | [JSON](clip_l224_head/results.json) |
+| clip_l224_head | selected / seed=43 / metrics.score | 13.502059 | [JSON](clip_l224_head/results.json) |
+| clip_l224_shaded_extra | selected / seed=44 / metrics.score | 13.695380 | [JSON](clip_l224_shaded_extra/results.json) |
+| clip_l224_shaded_extra | selected / seed=45 / metrics.score | 13.664795 | [JSON](clip_l224_shaded_extra/results.json) |
+| clip_l224_shaded_head | selected / seed=42 / metrics.score | 13.718538 | [JSON](clip_l224_shaded_head/results.json) |
+| clip_l224_shaded_head | selected / seed=43 / metrics.score | 13.768255 | [JSON](clip_l224_shaded_head/results.json) |
+| clip_l224_shaded_svm | 0 / seed=None / metrics.score | 12.502011 | [JSON](clip_l224_shaded_svm/results.json) |
+| clip_l224_shaded_svm | 1 / seed=None / metrics.score | 12.768028 | [JSON](clip_l224_shaded_svm/results.json) |
+| clip_l224_svm | 0 / seed=None / metrics.score | 12.082358 | [JSON](clip_l224_svm/results.json) |
+| clip_l224_svm | 1 / seed=None / metrics.score | 12.317285 | [JSON](clip_l224_svm/results.json) |
+| clip_shaded_expanded_head | selected / seed=42 / metrics.score | 13.735615 | [JSON](clip_shaded_expanded_head/results.json) |
+| clip_shaded_expanded_head | selected / seed=43 / metrics.score | 13.820141 | [JSON](clip_shaded_expanded_head/results.json) |
+| clip_shaded_wd01 | selected / seed=42 / metrics.score | 13.720487 | [JSON](clip_shaded_wd01/results.json) |
+| clip_shaded_wd01 | selected / seed=43 / metrics.score | 13.704266 | [JSON](clip_shaded_wd01/results.json) |
+| clip_shaded_wd1 | selected / seed=42 / metrics.score | 13.724155 | [JSON](clip_shaded_wd1/results.json) |
+| clip_shaded_wd1 | selected / seed=43 / metrics.score | 13.757262 | [JSON](clip_shaded_wd1/results.json) |
+| clip_shaded12_epoch1_comparison | results.baseline.cross_calibrated.score | 14.163815 | [JSON](clip_shaded12_epoch1_comparison.json) |
+| clip_shaded12_epoch1_comparison | results.baseline.same_rows_tuned.score | 14.382990 | [JSON](clip_shaded12_epoch1_comparison.json) |
+| clip_shaded12_epoch1_comparison | results.candidate.cross_calibrated.score | 14.159691 | [JSON](clip_shaded12_epoch1_comparison.json) |
+| clip_shaded12_epoch1_comparison | results.candidate.same_rows_tuned.score | 14.301517 | [JSON](clip_shaded12_epoch1_comparison.json) |
+| clip_shaded12_final_comparison | results.baseline.cross_calibrated.score | 14.163815 | [JSON](clip_shaded12_final_comparison.json) |
+| clip_shaded12_final_comparison | results.baseline.same_rows_tuned.score | 14.382990 | [JSON](clip_shaded12_final_comparison.json) |
+| clip_shaded12_final_comparison | results.candidate.cross_calibrated.score | 14.159691 | [JSON](clip_shaded12_final_comparison.json) |
+| clip_shaded12_final_comparison | results.candidate.same_rows_tuned.score | 14.301517 | [JSON](clip_shaded12_final_comparison.json) |
+| clip_shaded_head_comparison | results.baseline.cross_calibrated.score | 14.163815 | [JSON](clip_shaded_head_comparison.json) |
+| clip_shaded_head_comparison | results.baseline.same_rows_tuned.score | 14.382990 | [JSON](clip_shaded_head_comparison.json) |
+| clip_shaded_head_comparison | results.candidate.cross_calibrated.score | 13.869380 | [JSON](clip_shaded_head_comparison.json) |
+| clip_shaded_head_comparison | results.candidate.same_rows_tuned.score | 14.095835 | [JSON](clip_shaded_head_comparison.json) |
+| clip_shading_comparison | Числовой score не извлечён; смотреть источник | — | [JSON](clip_shading_comparison.json) |
+
+</details>
+
+<details>
+<summary>SigLIP — 102 записей результатов/сравнений</summary>
+
+| Эксперимент | Вариант / seed / поле метрики | Score | Источник |
+| --- | --- | ---: | --- |
+| clip_siglip_joint | selected / seed=42 / metrics.score | 13.981990 | [JSON](clip_siglip_joint/results.json) |
+| clip_siglip_joint | selected / seed=43 / metrics.score | 13.402273 | [JSON](clip_siglip_joint/results.json) |
+| clip_siglip_joint_control | selected / seed=42 / metrics.score | 13.730903 | [JSON](clip_siglip_joint_control/results.json) |
+| clip_siglip_joint_control | selected / seed=43 / metrics.score | 13.638044 | [JSON](clip_siglip_joint_control/results.json) |
+| clip_siglip_joint_expanded | selected / seed=42 / metrics.score | 13.759991 | [JSON](clip_siglip_joint_expanded/results.json) |
+| clip_siglip_joint_expanded | selected / seed=43 / metrics.score | 13.823993 | [JSON](clip_siglip_joint_expanded/results.json) |
+| clip_siglip_joint_normalized | selected / seed=42 / metrics.score | 13.839345 | [JSON](clip_siglip_joint_normalized/results.json) |
+| clip_siglip_joint_normalized | selected / seed=43 / metrics.score | 13.954284 | [JSON](clip_siglip_joint_normalized/results.json) |
+| clip_siglip_joint_normalized_control | selected / seed=42 / metrics.score | 13.494898 | [JSON](clip_siglip_joint_normalized_control/results.json) |
+| clip_siglip_joint_normalized_control | selected / seed=43 / metrics.score | 13.378551 | [JSON](clip_siglip_joint_normalized_control/results.json) |
+| clip_siglip_joint_normalized_control_extra | selected / seed=44 / metrics.score | 13.423037 | [JSON](clip_siglip_joint_normalized_control_extra/results.json) |
+| clip_siglip_joint_normalized_control_extra | selected / seed=45 / metrics.score | 13.394957 | [JSON](clip_siglip_joint_normalized_control_extra/results.json) |
+| clip_siglip_joint_normalized_extra | selected / seed=44 / metrics.score | 13.769286 | [JSON](clip_siglip_joint_normalized_extra/results.json) |
+| clip_siglip_joint_normalized_extra | selected / seed=45 / metrics.score | 13.938316 | [JSON](clip_siglip_joint_normalized_extra/results.json) |
+| dinob_siglip_feature_fusion | selected / seed=42 / metrics.score | 13.717919 | [JSON](dinob_siglip_feature_fusion/results.json) |
+| dinob_siglip_feature_fusion | selected / seed=43 / metrics.score | 13.264310 | [JSON](dinob_siglip_feature_fusion/results.json) |
+| dinolreg_siglip_feature_fusion | selected / seed=42 / metrics.score | 13.573872 | [JSON](dinolreg_siglip_feature_fusion/results.json) |
+| dinolreg_siglip_feature_fusion | selected / seed=43 / metrics.score | 13.707418 | [JSON](dinolreg_siglip_feature_fusion/results.json) |
+| knn_siglip_screen | metrics.score | 12.097024 | [JSON](knn_siglip_screen/results.json) |
+| siglip2_detailtiles_screen | selected / seed=42 / metrics.score | 13.873833 | [JSON](siglip2_detailtiles_screen/results.json) |
+| siglip2_detailtiles_screen | selected / seed=43 / metrics.score | 13.812940 | [JSON](siglip2_detailtiles_screen/results.json) |
+| siglip2_detailtiles_zero_control | selected / seed=42 / metrics.score | 13.944830 | [JSON](siglip2_detailtiles_zero_control/results.json) |
+| siglip2_detailtiles_zero_control | selected / seed=43 / metrics.score | 13.806281 | [JSON](siglip2_detailtiles_zero_control/results.json) |
+| siglip2_screen_groups | base / seed=42 / metrics.score | 13.405550 | [JSON](siglip2_screen_groups/results.json) |
+| siglip2_screen_groups | base_tri / seed=42 / metrics.score | 13.260178 | [JSON](siglip2_screen_groups/results.json) |
+| siglip2_screen_groups | base_render / seed=42 / metrics.score | 13.509634 | [JSON](siglip2_screen_groups/results.json) |
+| siglip2_screen_groups | base_topology / seed=42 / metrics.score | 13.362003 | [JSON](siglip2_screen_groups/results.json) |
+| siglip2_screen_groups | base_local / seed=42 / metrics.score | 13.131708 | [JSON](siglip2_screen_groups/results.json) |
+| siglip2_screen_groups | base_ratio / seed=42 / metrics.score | 13.423900 | [JSON](siglip2_screen_groups/results.json) |
+| siglip2_screen_groups | base / seed=43 / metrics.score | 13.451696 | [JSON](siglip2_screen_groups/results.json) |
+| siglip2_screen_groups | base_tri / seed=43 / metrics.score | 13.318114 | [JSON](siglip2_screen_groups/results.json) |
+| siglip2_screen_groups | base_render / seed=43 / metrics.score | 13.513858 | [JSON](siglip2_screen_groups/results.json) |
+| siglip2_screen_groups | base_topology / seed=43 / metrics.score | 13.407296 | [JSON](siglip2_screen_groups/results.json) |
+| siglip2_screen_groups | base_local / seed=43 / metrics.score | 13.543137 | [JSON](siglip2_screen_groups/results.json) |
+| siglip2_screen_groups | base_ratio / seed=43 / metrics.score | 13.097902 | [JSON](siglip2_screen_groups/results.json) |
+| siglip_aesthetic_expanded | selected / seed=42 / metrics.score | 13.686562 | [JSON](siglip_aesthetic_expanded/results.json) |
+| siglip_aesthetic_expanded | selected / seed=43 / metrics.score | 13.992780 | [JSON](siglip_aesthetic_expanded/results.json) |
+| siglip_aesthetic_expanded_control_extra | selected / seed=44 / metrics.score | 13.761443 | [JSON](siglip_aesthetic_expanded_control_extra/results.json) |
+| siglip_aesthetic_expanded_control_extra | selected / seed=45 / metrics.score | 13.820190 | [JSON](siglip_aesthetic_expanded_control_extra/results.json) |
+| siglip_aesthetic_expanded_extra | selected / seed=44 / metrics.score | 13.823197 | [JSON](siglip_aesthetic_expanded_extra/results.json) |
+| siglip_aesthetic_expanded_extra | selected / seed=45 / metrics.score | 13.719314 | [JSON](siglip_aesthetic_expanded_extra/results.json) |
+| siglip_aesthetic_extra | selected / seed=44 / metrics.score | 13.589527 | [JSON](siglip_aesthetic_extra/results.json) |
+| siglip_aesthetic_extra | selected / seed=45 / metrics.score | 13.746270 | [JSON](siglip_aesthetic_extra/results.json) |
+| siglip_aesthetic_screen | selected / seed=42 / metrics.score | 13.580544 | [JSON](siglip_aesthetic_screen/results.json) |
+| siglip_aesthetic_screen | selected / seed=43 / metrics.score | 13.676857 | [JSON](siglip_aesthetic_screen/results.json) |
+| siglip_aesthetic_shaded | selected / seed=42 / metrics.score | 13.680101 | [JSON](siglip_aesthetic_shaded/results.json) |
+| siglip_aesthetic_shaded | selected / seed=43 / metrics.score | 13.735840 | [JSON](siglip_aesthetic_shaded/results.json) |
+| siglip_aesthetic_shaded_extra | selected / seed=44 / metrics.score | 13.615402 | [JSON](siglip_aesthetic_shaded_extra/results.json) |
+| siglip_aesthetic_shaded_extra | selected / seed=45 / metrics.score | 13.706061 | [JSON](siglip_aesthetic_shaded_extra/results.json) |
+| siglip_asinh_expanded | selected / seed=42 / metrics.score | 13.756949 | [JSON](siglip_asinh_expanded/results.json) |
+| siglip_asinh_expanded | selected / seed=43 / metrics.score | 13.747634 | [JSON](siglip_asinh_expanded/results.json) |
+| siglip_asinh_geometry | selected / seed=42 / metrics.score | 13.806668 | [JSON](siglip_asinh_geometry/results.json) |
+| siglip_asinh_geometry | selected / seed=43 / metrics.score | 13.555991 | [JSON](siglip_asinh_geometry/results.json) |
+| siglip_count_aux | selected / seed=42 / metrics.score | 13.593923 | [JSON](siglip_count_aux/results.json) |
+| siglip_count_aux | selected / seed=43 / metrics.score | 13.765955 | [JSON](siglip_count_aux/results.json) |
+| siglip_count_aux_expanded | selected / seed=42 / metrics.score | 13.992588 | [JSON](siglip_count_aux_expanded/results.json) |
+| siglip_count_aux_expanded | selected / seed=43 / metrics.score | 13.862072 | [JSON](siglip_count_aux_expanded/results.json) |
+| siglip_count_control | selected / seed=42 / metrics.score | 13.573163 | [JSON](siglip_count_control/results.json) |
+| siglip_count_control | selected / seed=43 / metrics.score | 13.624173 | [JSON](siglip_count_control/results.json) |
+| siglip_count_control_expanded | selected / seed=42 / metrics.score | 13.631993 | [JSON](siglip_count_control_expanded/results.json) |
+| siglip_count_control_expanded | selected / seed=43 / metrics.score | 13.896301 | [JSON](siglip_count_control_expanded/results.json) |
+| siglip_dgcnn_extra | selected / seed=44 / metrics.score | 13.533451 | [JSON](siglip_dgcnn_extra/results.json) |
+| siglip_dgcnn_extra | selected / seed=45 / metrics.score | 13.649660 | [JSON](siglip_dgcnn_extra/results.json) |
+| siglip_dgcnn_random_extra | selected / seed=44 / metrics.score | 13.689100 | [JSON](siglip_dgcnn_random_extra/results.json) |
+| siglip_dgcnn_random_extra | selected / seed=45 / metrics.score | 13.678924 | [JSON](siglip_dgcnn_random_extra/results.json) |
+| siglip_dgcnn_random_screen | selected / seed=42 / metrics.score | 13.598463 | [JSON](siglip_dgcnn_random_screen/results.json) |
+| siglip_dgcnn_random_screen | selected / seed=43 / metrics.score | 13.372780 | [JSON](siglip_dgcnn_random_screen/results.json) |
+| siglip_dgcnn_screen | selected / seed=42 / metrics.score | 13.666056 | [JSON](siglip_dgcnn_screen/results.json) |
+| siglip_dgcnn_screen | selected / seed=43 / metrics.score | 13.712963 | [JSON](siglip_dgcnn_screen/results.json) |
+| siglip_ema095 | selected / seed=42 / metrics.score | 13.605841 | [JSON](siglip_ema095/results.json) |
+| siglip_ema095 | selected / seed=43 / metrics.score | 13.581893 | [JSON](siglip_ema095/results.json) |
+| siglip_ema099 | selected / seed=42 / metrics.score | 13.633923 | [JSON](siglip_ema099/results.json) |
+| siglip_ema099 | selected / seed=43 / metrics.score | 13.285554 | [JSON](siglip_ema099/results.json) |
+| siglip_four_views_train | selected / seed=42 / metrics.score | 13.596270 | [JSON](siglip_four_views_train/results.json) |
+| siglip_four_views_train | selected / seed=43 / metrics.score | 13.365525 | [JSON](siglip_four_views_train/results.json) |
+| siglip_geometry_film | selected / seed=42 / metrics.score | 13.258360 | [JSON](siglip_geometry_film/results.json) |
+| siglip_geometry_film | selected / seed=43 / metrics.score | 13.554342 | [JSON](siglip_geometry_film/results.json) |
+| siglip_geometry_film_control | selected / seed=42 / metrics.score | 13.595822 | [JSON](siglip_geometry_film_control/results.json) |
+| siglip_geometry_film_control | selected / seed=43 / metrics.score | 13.525696 | [JSON](siglip_geometry_film_control/results.json) |
+| siglip_head128_expanded | selected / seed=42 / metrics.score | 13.806263 | [JSON](siglip_head128_expanded/results.json) |
+| siglip_head128_expanded | selected / seed=43 / metrics.score | 13.840529 | [JSON](siglip_head128_expanded/results.json) |
+| siglip_head128_screen | selected / seed=42 / metrics.score | 13.787849 | [JSON](siglip_head128_screen/results.json) |
+| siglip_head128_screen | selected / seed=43 / metrics.score | 13.739861 | [JSON](siglip_head128_screen/results.json) |
+| siglip_head256_expanded_control | selected / seed=42 / metrics.score | 13.568228 | [JSON](siglip_head256_expanded_control/results.json) |
+| siglip_head256_expanded_control | selected / seed=43 / metrics.score | 13.973162 | [JSON](siglip_head256_expanded_control/results.json) |
+| siglip_intersection_control | selected / seed=42 / metrics.score | 13.590485 | [JSON](siglip_intersection_control/results.json) |
+| siglip_intersection_control | selected / seed=43 / metrics.score | 13.862260 | [JSON](siglip_intersection_control/results.json) |
+| siglip_intersection_screen | selected / seed=42 / metrics.score | 13.575143 | [JSON](siglip_intersection_screen/results.json) |
+| siglip_intersection_screen | selected / seed=43 / metrics.score | 13.729837 | [JSON](siglip_intersection_screen/results.json) |
+| siglip_kernel_ridge | 0 / seed=None / metrics.score | 12.967050 | [JSON](siglip_kernel_ridge/results.json) |
+| siglip_kernel_ridge | 1 / seed=None / metrics.score | 12.747048 | [JSON](siglip_kernel_ridge/results.json) |
+| siglip_kernel_ridge | 2 / seed=None / metrics.score | 11.962200 | [JSON](siglip_kernel_ridge/results.json) |
+| siglip_missing_control | selected / seed=42 / metrics.score | 13.591193 | [JSON](siglip_missing_control/results.json) |
+| siglip_missing_control | selected / seed=43 / metrics.score | 13.363792 | [JSON](siglip_missing_control/results.json) |
+| siglip_missing_indicators | selected / seed=42 / metrics.score | 13.612577 | [JSON](siglip_missing_indicators/results.json) |
+| siglip_missing_indicators | selected / seed=43 / metrics.score | 13.558580 | [JSON](siglip_missing_indicators/results.json) |
+| siglip_no_pca_logistic | 0 / seed=None / metrics.score | 12.911335 | [JSON](siglip_no_pca_logistic/results.json) |
+| siglip_no_pca_logistic | 1 / seed=None / metrics.score | 12.028787 | [JSON](siglip_no_pca_logistic/results.json) |
+| siglip_no_pca_logistic | 2 / seed=None / metrics.score | 12.568055 | [JSON](siglip_no_pca_logistic/results.json) |
+| siglip_openshape_control | selected / seed=42 / metrics.score | 13.626928 | [JSON](siglip_openshape_control/results.json) |
+| siglip_openshape_control | selected / seed=43 / metrics.score | 13.769776 | [JSON](siglip_openshape_control/results.json) |
+| siglip_openshape_screen | selected / seed=42 / metrics.score | 13.572649 | [JSON](siglip_openshape_screen/results.json) |
+| siglip_openshape_screen | selected / seed=43 / metrics.score | 12.949255 | [JSON](siglip_openshape_screen/results.json) |
+| siglip_pca_catboost | 0 / seed=None / metrics.score | 13.066687 | [JSON](siglip_pca_catboost/results.json) |
+| siglip_pca_catboost | 1 / seed=None / metrics.score | 12.925437 | [JSON](siglip_pca_catboost/results.json) |
+| siglip_pca_chain | 0 / seed=None / metrics.score | 12.857367 | [JSON](siglip_pca_chain/results.json) |
+| siglip_pca_chain | 1 / seed=None / metrics.score | 12.546575 | [JSON](siglip_pca_chain/results.json) |
+| siglip_pca_chain | 2 / seed=None / metrics.score | 11.859557 | [JSON](siglip_pca_chain/results.json) |
+| siglip_pca_logistic | 0 / seed=None / metrics.score | 12.847017 | [JSON](siglip_pca_logistic/results.json) |
+| siglip_pca_logistic | 1 / seed=None / metrics.score | 12.471849 | [JSON](siglip_pca_logistic/results.json) |
+| siglip_pca_logistic | 2 / seed=None / metrics.score | 11.824278 | [JSON](siglip_pca_logistic/results.json) |
+| siglip_pca_svm | 0 / seed=None / metrics.score | 12.406429 | [JSON](siglip_pca_svm/results.json) |
+| siglip_pca_svm | 1 / seed=None / metrics.score | 12.898701 | [JSON](siglip_pca_svm/results.json) |
+| siglip_pca_tabicl | 0 / seed=None / metrics.score | 11.884503 | [JSON](siglip_pca_tabicl/results.json) |
+| siglip_point_random_slots | selected / seed=42 / metrics.score | 13.521210 | [JSON](siglip_point_random_slots/results.json) |
+| siglip_point_random_slots | selected / seed=43 / metrics.score | 13.659552 | [JSON](siglip_point_random_slots/results.json) |
+| siglip_point_slots | selected / seed=42 / metrics.score | 13.428451 | [JSON](siglip_point_slots/results.json) |
+| siglip_point_slots | selected / seed=43 / metrics.score | 13.535438 | [JSON](siglip_point_slots/results.json) |
+| siglip_primitive_screen | selected / seed=42 / metrics.score | 13.578939 | [JSON](siglip_primitive_screen/results.json) |
+| siglip_primitive_screen | selected / seed=43 / metrics.score | 13.493565 | [JSON](siglip_primitive_screen/results.json) |
+| siglip_primitive_slots | selected / seed=42 / metrics.score | 13.576109 | [JSON](siglip_primitive_slots/results.json) |
+| siglip_primitive_slots | selected / seed=43 / metrics.score | 13.514976 | [JSON](siglip_primitive_slots/results.json) |
+| siglip_primitive_slots_control | selected / seed=42 / metrics.score | 13.625639 | [JSON](siglip_primitive_slots_control/results.json) |
+| siglip_primitive_slots_control | selected / seed=43 / metrics.score | 13.546130 | [JSON](siglip_primitive_slots_control/results.json) |
+| siglip_primitive_zero | selected / seed=42 / metrics.score | 13.498766 | [JSON](siglip_primitive_zero/results.json) |
+| siglip_primitive_zero | selected / seed=43 / metrics.score | 13.436989 | [JSON](siglip_primitive_zero/results.json) |
+| siglip_quality_balanced | selected / seed=42 / metrics.score | 13.460418 | [JSON](siglip_quality_balanced/results.json) |
+| siglip_quality_balanced | selected / seed=43 / metrics.score | 13.594486 | [JSON](siglip_quality_balanced/results.json) |
+| siglip_quality_bounds1 | selected / seed=42 / metrics.score | 13.544514 | [JSON](siglip_quality_bounds1/results.json) |
+| siglip_quality_bounds1 | selected / seed=43 / metrics.score | 13.587301 | [JSON](siglip_quality_bounds1/results.json) |
+| siglip_quality_bounds5 | selected / seed=42 / metrics.score | 13.538384 | [JSON](siglip_quality_bounds5/results.json) |
+| siglip_quality_bounds5 | selected / seed=43 / metrics.score | 13.823286 | [JSON](siglip_quality_bounds5/results.json) |
+| siglip_quality_bounds5_expanded | selected / seed=42 / metrics.score | 13.847311 | [JSON](siglip_quality_bounds5_expanded/results.json) |
+| siglip_quality_bounds5_expanded | selected / seed=43 / metrics.score | 13.622391 | [JSON](siglip_quality_bounds5_expanded/results.json) |
+| siglip_quality_bounds5_extra | selected / seed=44 / metrics.score | 13.758398 | [JSON](siglip_quality_bounds5_extra/results.json) |
+| siglip_quality_bounds5_extra | selected / seed=45 / metrics.score | 13.603233 | [JSON](siglip_quality_bounds5_extra/results.json) |
+| siglip_quality_bounds_expanded_control | selected / seed=42 / metrics.score | 13.568228 | [JSON](siglip_quality_bounds_expanded_control/results.json) |
+| siglip_quality_bounds_expanded_control | selected / seed=43 / metrics.score | 13.973162 | [JSON](siglip_quality_bounds_expanded_control/results.json) |
+| siglip_quality_rank01 | selected / seed=42 / metrics.score | 13.637052 | [JSON](siglip_quality_rank01/results.json) |
+| siglip_quality_rank01 | selected / seed=43 / metrics.score | 13.742340 | [JSON](siglip_quality_rank01/results.json) |
+| siglip_quality_rank_control | selected / seed=42 / metrics.score | 13.625639 | [JSON](siglip_quality_rank_control/results.json) |
+| siglip_quality_rank_control | selected / seed=43 / metrics.score | 13.546130 | [JSON](siglip_quality_rank_control/results.json) |
+| siglip_quality_rank_expanded | selected / seed=42 / metrics.score | 13.829932 | [JSON](siglip_quality_rank_expanded/results.json) |
+| siglip_quality_rank_expanded | selected / seed=43 / metrics.score | 14.023929 | [JSON](siglip_quality_rank_expanded/results.json) |
+| siglip_quality_rank_expanded_control | selected / seed=42 / metrics.score | 13.568228 | [JSON](siglip_quality_rank_expanded_control/results.json) |
+| siglip_quality_rank_expanded_control | selected / seed=43 / metrics.score | 13.973162 | [JSON](siglip_quality_rank_expanded_control/results.json) |
+| siglip_quality_rank_extra | selected / seed=44 / metrics.score | 13.622136 | [JSON](siglip_quality_rank_extra/results.json) |
+| siglip_quality_rank_extra | selected / seed=45 / metrics.score | 13.749191 | [JSON](siglip_quality_rank_extra/results.json) |
+| siglip_quality_rank_extra_control | selected / seed=44 / metrics.score | 13.647218 | [JSON](siglip_quality_rank_extra_control/results.json) |
+| siglip_quality_rank_extra_control | selected / seed=45 / metrics.score | 13.645471 | [JSON](siglip_quality_rank_extra_control/results.json) |
+| siglip_query_head | selected / seed=42 / metrics.score | 13.048542 | [JSON](siglip_query_head/results.json) |
+| siglip_query_head | selected / seed=43 / metrics.score | 13.265242 | [JSON](siglip_query_head/results.json) |
+| siglip_raw_catboost | 0 / seed=None / metrics.score | 13.274512 | [JSON](siglip_raw_catboost/results.json) |
+| siglip_raw_catboost | 1 / seed=None / metrics.score | 13.219684 | [JSON](siglip_raw_catboost/results.json) |
+| siglip_raw_duplicate_control | selected / seed=42 / metrics.score | 13.715645 | [JSON](siglip_raw_duplicate_control/results.json) |
+| siglip_raw_duplicate_control | selected / seed=43 / metrics.score | 13.586375 | [JSON](siglip_raw_duplicate_control/results.json) |
+| siglip_raw_shaded_joint | selected / seed=42 / metrics.score | 13.603300 | [JSON](siglip_raw_shaded_joint/results.json) |
+| siglip_raw_shaded_joint | selected / seed=43 / metrics.score | 13.722937 | [JSON](siglip_raw_shaded_joint/results.json) |
+| siglip_raw_shading_control_extra | selected / seed=44 / metrics.score | 13.647218 | [JSON](siglip_raw_shading_control_extra/results.json) |
+| siglip_raw_shading_control_extra | selected / seed=45 / metrics.score | 13.645471 | [JSON](siglip_raw_shading_control_extra/results.json) |
+| siglip_rdrop_01 | selected / seed=42 / metrics.score | 13.597534 | [JSON](siglip_rdrop_01/results.json) |
+| siglip_rdrop_01 | selected / seed=43 / metrics.score | 13.655438 | [JSON](siglip_rdrop_01/results.json) |
+| siglip_rdrop_1 | selected / seed=42 / metrics.score | 13.562355 | [JSON](siglip_rdrop_1/results.json) |
+| siglip_rdrop_1 | selected / seed=43 / metrics.score | 13.408936 | [JSON](siglip_rdrop_1/results.json) |
+| siglip_rdrop_two_pass_control | selected / seed=42 / metrics.score | 13.698275 | [JSON](siglip_rdrop_two_pass_control/results.json) |
+| siglip_rdrop_two_pass_control | selected / seed=43 / metrics.score | 13.351729 | [JSON](siglip_rdrop_two_pass_control/results.json) |
+| siglip_robust_gce | selected / seed=42 / metrics.score | 13.887189 | [JSON](siglip_robust_gce/results.json) |
+| siglip_robust_gce | selected / seed=43 / metrics.score | 13.741438 | [JSON](siglip_robust_gce/results.json) |
+| siglip_robust_gce_expanded | selected / seed=42 / metrics.score | 13.575184 | [JSON](siglip_robust_gce_expanded/results.json) |
+| siglip_robust_gce_expanded | selected / seed=43 / metrics.score | 13.842848 | [JSON](siglip_robust_gce_expanded/results.json) |
+| siglip_screen_lr_control | selected / seed=42 / metrics.score | 13.625639 | [JSON](siglip_screen_lr_control/results.json) |
+| siglip_screen_lr_control | selected / seed=43 / metrics.score | 13.546130 | [JSON](siglip_screen_lr_control/results.json) |
+| siglip_screen_slower_lr | selected / seed=42 / metrics.score | 12.581368 | [JSON](siglip_screen_slower_lr/results.json) |
+| siglip_screen_slower_lr | selected / seed=43 / metrics.score | 12.798711 | [JSON](siglip_screen_slower_lr/results.json) |
+| siglip_separate_fusion_norm | selected / seed=42 / metrics.score | 13.699737 | [JSON](siglip_separate_fusion_norm/results.json) |
+| siglip_separate_fusion_norm | selected / seed=43 / metrics.score | 13.478760 | [JSON](siglip_separate_fusion_norm/results.json) |
+| siglip_shading_extra | selected / seed=44 / metrics.score | 13.802398 | [JSON](siglip_shading_extra/results.json) |
+| siglip_shading_extra | selected / seed=45 / metrics.score | 13.557028 | [JSON](siglip_shading_extra/results.json) |
+| siglip_shading_screen | selected / seed=42 / metrics.score | 13.589690 | [JSON](siglip_shading_screen/results.json) |
+| siglip_shading_screen | selected / seed=43 / metrics.score | 13.873812 | [JSON](siglip_shading_screen/results.json) |
+| siglip_shape_distribution | selected / seed=42 / metrics.score | 13.620865 | [JSON](siglip_shape_distribution/results.json) |
+| siglip_shape_distribution | selected / seed=43 / metrics.score | 13.434548 | [JSON](siglip_shape_distribution/results.json) |
+| siglip_spatial_control | selected / seed=42 / metrics.score | 13.455877 | [JSON](siglip_spatial_control/results.json) |
+| siglip_spatial_control | selected / seed=43 / metrics.score | 13.335372 | [JSON](siglip_spatial_control/results.json) |
+| siglip_spatial_screen | selected / seed=42 / metrics.score | 13.237115 | [JSON](siglip_spatial_screen/results.json) |
+| siglip_spatial_screen | selected / seed=43 / metrics.score | 13.253713 | [JSON](siglip_spatial_screen/results.json) |
+| siglip_view_relations | selected / seed=42 / metrics.score | 13.647337 | [JSON](siglip_view_relations/results.json) |
+| siglip_view_relations | selected / seed=43 / metrics.score | 13.478850 | [JSON](siglip_view_relations/results.json) |
+| siglip_view_relations_control | selected / seed=42 / metrics.score | 13.624986 | [JSON](siglip_view_relations_control/results.json) |
+| siglip_view_relations_control | selected / seed=43 / metrics.score | 13.444315 | [JSON](siglip_view_relations_control/results.json) |
+| siglip_visual_standardization | selected / seed=42 / metrics.score | 13.243241 | [JSON](siglip_visual_standardization/results.json) |
+| siglip_visual_standardization | selected / seed=43 / metrics.score | 13.488022 | [JSON](siglip_visual_standardization/results.json) |
+| clip_siglip_normalized_comparison | Числовой score не извлечён; смотреть источник | — | [JSON](clip_siglip_normalized_comparison.json) |
+| siglip2_bce_comparison | results.baseline.cross_calibrated.score | 13.994054 | [JSON](siglip2_bce_comparison.json) |
+| siglip2_bce_comparison | results.baseline.same_rows_tuned.score | 14.224991 | [JSON](siglip2_bce_comparison.json) |
+| siglip2_bce_comparison | results.candidate.cross_calibrated.score | 13.798199 | [JSON](siglip2_bce_comparison.json) |
+| siglip2_bce_comparison | results.candidate.same_rows_tuned.score | 14.234943 | [JSON](siglip2_bce_comparison.json) |
+| siglip2_finetune_epoch1_comparison | results.baseline.cross_calibrated.score | 13.994054 | [JSON](siglip2_finetune_epoch1_comparison.json) |
+| siglip2_finetune_epoch1_comparison | results.baseline.same_rows_tuned.score | 14.224991 | [JSON](siglip2_finetune_epoch1_comparison.json) |
+| siglip2_finetune_epoch1_comparison | results.candidate.cross_calibrated.score | 14.163815 | [JSON](siglip2_finetune_epoch1_comparison.json) |
+| siglip2_finetune_epoch1_comparison | results.candidate.same_rows_tuned.score | 14.382990 | [JSON](siglip2_finetune_epoch1_comparison.json) |
+| siglip2_finetune_final_comparison | results.baseline.cross_calibrated.score | 13.994054 | [JSON](siglip2_finetune_final_comparison.json) |
+| siglip2_finetune_final_comparison | results.baseline.same_rows_tuned.score | 14.224991 | [JSON](siglip2_finetune_final_comparison.json) |
+| siglip2_finetune_final_comparison | results.candidate.cross_calibrated.score | 14.163815 | [JSON](siglip2_finetune_final_comparison.json) |
+| siglip2_finetune_final_comparison | results.candidate.same_rows_tuned.score | 14.382990 | [JSON](siglip2_finetune_final_comparison.json) |
+| siglip2_fullblocks_epoch1_comparison | results.baseline.cross_calibrated.score | 14.163815 | [JSON](siglip2_fullblocks_epoch1_comparison.json) |
+| siglip2_fullblocks_epoch1_comparison | results.baseline.same_rows_tuned.score | 14.382990 | [JSON](siglip2_fullblocks_epoch1_comparison.json) |
+| siglip2_fullblocks_epoch1_comparison | results.candidate.cross_calibrated.score | 14.006637 | [JSON](siglip2_fullblocks_epoch1_comparison.json) |
+| siglip2_fullblocks_epoch1_comparison | results.candidate.same_rows_tuned.score | 14.180602 | [JSON](siglip2_fullblocks_epoch1_comparison.json) |
+| siglip2_metric_finetune_comparison | results.baseline.cross_calibrated.score | 14.163815 | [JSON](siglip2_metric_finetune_comparison.json) |
+| siglip2_metric_finetune_comparison | results.baseline.same_rows_tuned.score | 14.382990 | [JSON](siglip2_metric_finetune_comparison.json) |
+| siglip2_metric_finetune_comparison | results.candidate.cross_calibrated.score | 14.288070 | [JSON](siglip2_metric_finetune_comparison.json) |
+| siglip2_metric_finetune_comparison | results.candidate.same_rows_tuned.score | 14.464500 | [JSON](siglip2_metric_finetune_comparison.json) |
+| siglip2_rank_head_comparison | results.baseline.cross_calibrated.score | 13.798199 | [JSON](siglip2_rank_head_comparison.json) |
+| siglip2_rank_head_comparison | results.baseline.same_rows_tuned.score | 14.234943 | [JSON](siglip2_rank_head_comparison.json) |
+| siglip2_rank_head_comparison | results.candidate.cross_calibrated.score | 13.936434 | [JSON](siglip2_rank_head_comparison.json) |
+| siglip2_rank_head_comparison | results.candidate.same_rows_tuned.score | 14.230066 | [JSON](siglip2_rank_head_comparison.json) |
+| siglip_aesthetic_shaded_comparison | Числовой score не извлечён; смотреть источник | — | [JSON](siglip_aesthetic_shaded_comparison.json) |
+| siglip_fullblocks_final_comparison | results.baseline.cross_calibrated.score | 14.163815 | [JSON](siglip_fullblocks_final_comparison.json) |
+| siglip_fullblocks_final_comparison | results.baseline.same_rows_tuned.score | 14.382990 | [JSON](siglip_fullblocks_final_comparison.json) |
+| siglip_fullblocks_final_comparison | results.candidate.cross_calibrated.score | 13.884280 | [JSON](siglip_fullblocks_final_comparison.json) |
+| siglip_fullblocks_final_comparison | results.candidate.same_rows_tuned.score | 14.256829 | [JSON](siglip_fullblocks_final_comparison.json) |
+| single19_siglip_last1_fold1_comparison | results.baseline.cross_calibrated.score | 14.232869 | [JSON](single19_siglip_last1_fold1_comparison.json) |
+| single19_siglip_last1_fold1_comparison | results.baseline.same_rows_tuned.score | 14.536752 | [JSON](single19_siglip_last1_fold1_comparison.json) |
+| single19_siglip_last1_fold1_comparison | results.candidate.cross_calibrated.score | 14.341178 | [JSON](single19_siglip_last1_fold1_comparison.json) |
+| single19_siglip_last1_fold1_comparison | results.candidate.same_rows_tuned.score | 14.547494 | [JSON](single19_siglip_last1_fold1_comparison.json) |
+| single19_siglip_pool_fold0_comparison | results.baseline.cross_calibrated.score | 14.288070 | [JSON](single19_siglip_pool_fold0_comparison.json) |
+| single19_siglip_pool_fold0_comparison | results.baseline.same_rows_tuned.score | 14.464500 | [JSON](single19_siglip_pool_fold0_comparison.json) |
+| single19_siglip_pool_fold0_comparison | results.candidate.cross_calibrated.score | 13.995874 | [JSON](single19_siglip_pool_fold0_comparison.json) |
+| single19_siglip_pool_fold0_comparison | results.candidate.same_rows_tuned.score | 14.319935 | [JSON](single19_siglip_pool_fold0_comparison.json) |
+| single19_siglip_pool_fold1_comparison | results.baseline.cross_calibrated.score | 14.232869 | [JSON](single19_siglip_pool_fold1_comparison.json) |
+| single19_siglip_pool_fold1_comparison | results.baseline.same_rows_tuned.score | 14.536752 | [JSON](single19_siglip_pool_fold1_comparison.json) |
+| single19_siglip_pool_fold1_comparison | results.candidate.cross_calibrated.score | 14.377655 | [JSON](single19_siglip_pool_fold1_comparison.json) |
+| single19_siglip_pool_fold1_comparison | results.candidate.same_rows_tuned.score | 14.583866 | [JSON](single19_siglip_pool_fold1_comparison.json) |
+
+</details>
+
+<details>
+<summary>Другие модели и гипотезы — 49 записей результатов/сравнений</summary>
+
+| Эксперимент | Вариант / seed / поле метрики | Score | Источник |
+| --- | --- | ---: | --- |
+| convnext_l384_screen_v1 | images_only / seed=42 / metrics.score | 11.296346 | [JSON](convnext_l384_screen_v1/results.json) |
+| convnext_l384_screen_v1 | selected / seed=42 / metrics.score | 12.287613 | [JSON](convnext_l384_screen_v1/results.json) |
+| convnext_l384_screen_v1 | images_only / seed=43 / metrics.score | 11.425787 | [JSON](convnext_l384_screen_v1/results.json) |
+| convnext_l384_screen_v1 | selected / seed=43 / metrics.score | 12.527010 | [JSON](convnext_l384_screen_v1/results.json) |
+| feature_screen_cls | selected / seed=42 / metrics.score | 13.107401 | [JSON](feature_screen_cls/results.json) |
+| feature_screen_cls | selected / seed=43 / metrics.score | 13.189355 | [JSON](feature_screen_cls/results.json) |
+| feature_screen_crop | selected / seed=42 / metrics.score | 13.331142 | [JSON](feature_screen_crop/results.json) |
+| feature_screen_crop | selected / seed=43 / metrics.score | 13.258390 | [JSON](feature_screen_crop/results.json) |
+| feature_screen_dropout06 | selected / seed=42 / metrics.score | 12.890311 | [JSON](feature_screen_dropout06/results.json) |
+| feature_screen_dropout06 | selected / seed=43 / metrics.score | 13.006498 | [JSON](feature_screen_dropout06/results.json) |
+| feature_screen_groups_v1 | base / seed=42 / metrics.score | 13.219568 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_groups_v1 | base_tri / seed=42 / metrics.score | 12.901497 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_groups_v1 | base_render / seed=42 / metrics.score | 13.001817 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_groups_v1 | base_topology / seed=42 / metrics.score | 13.253638 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_groups_v1 | base_local / seed=42 / metrics.score | 13.298423 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_groups_v1 | base_ratio / seed=42 / metrics.score | 13.001439 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_groups_v1 | base / seed=43 / metrics.score | 13.148404 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_groups_v1 | base_tri / seed=43 / metrics.score | 13.108296 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_groups_v1 | base_render / seed=43 / metrics.score | 13.016532 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_groups_v1 | base_topology / seed=43 / metrics.score | 13.086304 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_groups_v1 | base_local / seed=43 / metrics.score | 13.298258 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_groups_v1 | base_ratio / seed=43 / metrics.score | 13.148540 | [JSON](feature_screen_groups_v1/results.json) |
+| feature_screen_local_expanded | selected / seed=42 / metrics.score | 13.220605 | [JSON](feature_screen_local_expanded/results.json) |
+| feature_screen_local_expanded | selected_local / seed=42 / metrics.score | 13.301347 | [JSON](feature_screen_local_expanded/results.json) |
+| feature_screen_local_expanded | selected / seed=43 / metrics.score | 13.130486 | [JSON](feature_screen_local_expanded/results.json) |
+| feature_screen_local_expanded | selected_local / seed=43 / metrics.score | 13.377020 | [JSON](feature_screen_local_expanded/results.json) |
+| feature_screen_local_increment | selected / seed=42 / metrics.score | 13.355561 | [JSON](feature_screen_local_increment/results.json) |
+| feature_screen_local_increment | selected_local / seed=42 / metrics.score | 13.611859 | [JSON](feature_screen_local_increment/results.json) |
+| feature_screen_local_increment | selected / seed=43 / metrics.score | 13.190331 | [JSON](feature_screen_local_increment/results.json) |
+| feature_screen_local_increment | selected_local / seed=43 / metrics.score | 13.210288 | [JSON](feature_screen_local_increment/results.json) |
+| feature_screen_local_increment_confirm | selected / seed=44 / metrics.score | 13.177087 | [JSON](feature_screen_local_increment_confirm/results.json) |
+| feature_screen_local_increment_confirm | selected_local / seed=44 / metrics.score | 13.310533 | [JSON](feature_screen_local_increment_confirm/results.json) |
+| feature_screen_local_increment_confirm | selected / seed=45 / metrics.score | 13.044018 | [JSON](feature_screen_local_increment_confirm/results.json) |
+| feature_screen_local_increment_confirm | selected_local / seed=45 / metrics.score | 13.139913 | [JSON](feature_screen_local_increment_confirm/results.json) |
+| feature_screen_patch | selected / seed=42 / metrics.score | 13.227021 | [JSON](feature_screen_patch/results.json) |
+| feature_screen_patch | selected / seed=43 / metrics.score | 13.202993 | [JSON](feature_screen_patch/results.json) |
+| feature_screen_positions | selected / seed=42 / metrics.score | 13.356630 | [JSON](feature_screen_positions/results.json) |
+| feature_screen_positions | selected / seed=43 / metrics.score | 13.144559 | [JSON](feature_screen_positions/results.json) |
+| feature_screen_quantile | selected / seed=42 / metrics.score | 13.376403 | [JSON](feature_screen_quantile/results.json) |
+| feature_screen_quantile | selected / seed=43 / metrics.score | 13.160743 | [JSON](feature_screen_quantile/results.json) |
+| feature_screen_unweighted | selected / seed=42 / metrics.score | 13.578689 | [JSON](feature_screen_unweighted/results.json) |
+| feature_screen_unweighted | selected / seed=43 / metrics.score | 13.255635 | [JSON](feature_screen_unweighted/results.json) |
+| feature_screen_unweighted_expanded | selected / seed=42 / metrics.score | 13.053797 | [JSON](feature_screen_unweighted_expanded/results.json) |
+| feature_screen_unweighted_expanded | selected / seed=43 / metrics.score | 13.247641 | [JSON](feature_screen_unweighted_expanded/results.json) |
+| feature_screen_v1 | images_only / seed=42 / metrics.score | 12.746554 | [JSON](feature_screen_v1/results.json) |
+| feature_screen_v1 | base / seed=42 / metrics.score | 13.219568 | [JSON](feature_screen_v1/results.json) |
+| feature_screen_v1 | selected / seed=42 / metrics.score | 13.355561 | [JSON](feature_screen_v1/results.json) |
+| feature_screen_v1 | all / seed=42 / metrics.score | 13.344745 | [JSON](feature_screen_v1/results.json) |
+| feature_screen_v1 | images_only / seed=43 / metrics.score | 12.922767 | [JSON](feature_screen_v1/results.json) |
+| feature_screen_v1 | base / seed=43 / metrics.score | 13.148404 | [JSON](feature_screen_v1/results.json) |
+| feature_screen_v1 | selected / seed=43 / metrics.score | 13.190331 | [JSON](feature_screen_v1/results.json) |
+| feature_screen_v1 | all / seed=43 / metrics.score | 13.239712 | [JSON](feature_screen_v1/results.json) |
+| sam_b512_screen_v1 | images_only / seed=42 / metrics.score | 8.795694 | [JSON](sam_b512_screen_v1/results.json) |
+| sam_b512_screen_v1 | selected / seed=42 / metrics.score | 11.658819 | [JSON](sam_b512_screen_v1/results.json) |
+| sam_b512_screen_v1 | images_only / seed=43 / metrics.score | 9.042270 | [JSON](sam_b512_screen_v1/results.json) |
+| sam_b512_screen_v1 | selected / seed=43 / metrics.score | 11.905101 | [JSON](sam_b512_screen_v1/results.json) |
+| single19_cpu_duplicate_audit | reports.png_file.deterministic_group_ceiling.score | 20.000000 | [JSON](single19_cpu_duplicate_audit/results.json) |
+| single19_cpu_duplicate_audit | reports.decoded_rgb.deterministic_group_ceiling.score | 20.000000 | [JSON](single19_cpu_duplicate_audit/results.json) |
+| single19_cpu_duplicate_audit | reports.frozen_siglip_descriptor.deterministic_group_ceiling.score | 20.000000 | [JSON](single19_cpu_duplicate_audit/results.json) |
+| single19_cpu_duplicate_audit | reports.decoded_rgb_plus_geometry.deterministic_group_ceiling.score | 20.000000 | [JSON](single19_cpu_duplicate_audit/results.json) |
+| single19_cpu_duplicate_audit | reports.frozen_siglip_descriptor_plus_geometry.deterministic_group_ceiling.score | 20.000000 | [JSON](single19_cpu_duplicate_audit/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[0].calibration.score | 13.873122 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[1].calibration.score | 13.873122 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[2].calibration.score | 13.873122 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[3].calibration.score | 13.873122 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[4].calibration.score | 13.649669 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[5].calibration.score | 13.649669 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[6].calibration.score | 13.649669 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[7].calibration.score | 13.649669 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[8].calibration.score | 12.722797 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[9].calibration.score | 12.722797 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[10].calibration.score | 12.738250 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / calibration_candidates[11].calibration.score | 12.722797 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 0 / seed=None / screen.score | 12.982978 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[0].calibration.score | 12.509661 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[1].calibration.score | 12.509661 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[2].calibration.score | 12.509661 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[3].calibration.score | 12.509661 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[4].calibration.score | 13.298174 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[5].calibration.score | 13.298174 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[6].calibration.score | 13.298174 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[7].calibration.score | 13.298174 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[8].calibration.score | 13.448690 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[9].calibration.score | 13.448690 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[10].calibration.score | 13.448690 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / calibration_candidates[11].calibration.score | 13.413046 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_cpu_pls_v1 | 1 / seed=None / screen.score | 12.968844 | [JSON](single19_cpu_pls_v1/results.json) |
+| single19_dense_gate | zero / seed=42 / metrics.score | 13.208548 | [JSON](single19_dense_gate/results.json) |
+| single19_dense_gate | dense / seed=42 / metrics.score | 13.406006 | [JSON](single19_dense_gate/results.json) |
+| single19_dense_gate | zero / seed=43 / metrics.score | 13.391657 | [JSON](single19_dense_gate/results.json) |
+| single19_dense_gate | dense / seed=43 / metrics.score | 13.698037 | [JSON](single19_dense_gate/results.json) |
+| single19_dense_gate_batch64 | zero / seed=42 / metrics.score | 13.584364 | [JSON](single19_dense_gate_batch64/results.json) |
+| single19_dense_gate_batch64 | dense / seed=42 / metrics.score | 13.614087 | [JSON](single19_dense_gate_batch64/results.json) |
+| single19_dense_gate_batch64 | zero / seed=43 / metrics.score | 13.404454 | [JSON](single19_dense_gate_batch64/results.json) |
+| single19_dense_gate_batch64 | dense / seed=43 / metrics.score | 13.388647 | [JSON](single19_dense_gate_batch64/results.json) |
+| single19_domain_gate | original / seed=42 / metrics.score | 13.309287 | [JSON](single19_domain_gate/results.json) |
+| single19_domain_gate | adapted / seed=42 / metrics.score | 11.650489 | [JSON](single19_domain_gate/results.json) |
+| single19_domain_gate | original / seed=43 / metrics.score | 12.858797 | [JSON](single19_domain_gate/results.json) |
+| single19_domain_gate | adapted / seed=43 / metrics.score | 11.575606 | [JSON](single19_domain_gate/results.json) |
+| single19_eval_throughput | head_results[0].metric.score | 13.909406 | [JSON](single19_eval_throughput/results.json) |
+| single19_eval_throughput | head_results[1].metric.score | 13.909406 | [JSON](single19_eval_throughput/results.json) |
+| single19_eval_throughput | head_results[2].metric.score | 13.909406 | [JSON](single19_eval_throughput/results.json) |
+| single19_head_joint | 0 / seed=42 / metrics.score | 13.625639 | [JSON](single19_head_joint/results.json) |
+| single19_head_joint | 0 / seed=42 / direct_metrics.score | 13.403048 | [JSON](single19_head_joint/results.json) |
+| single19_head_joint | 1 / seed=42 / metrics.score | 13.411056 | [JSON](single19_head_joint/results.json) |
+| single19_head_joint | 1 / seed=42 / direct_metrics.score | 13.663658 | [JSON](single19_head_joint/results.json) |
+| single19_head_joint | 2 / seed=43 / metrics.score | 13.546130 | [JSON](single19_head_joint/results.json) |
+| single19_head_joint | 2 / seed=43 / direct_metrics.score | 13.569145 | [JSON](single19_head_joint/results.json) |
+| single19_head_joint | 3 / seed=43 / metrics.score | 13.714271 | [JSON](single19_head_joint/results.json) |
+| single19_head_joint | 3 / seed=43 / direct_metrics.score | 13.637643 | [JSON](single19_head_joint/results.json) |
+| single19_head_joint_expanded | 0 / seed=42 / metrics.score | 13.568228 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 0 / seed=42 / direct_metrics.score | 13.873032 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 1 / seed=42 / metrics.score | 13.758863 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 1 / seed=42 / direct_metrics.score | 13.833646 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 2 / seed=43 / metrics.score | 13.918960 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 2 / seed=43 / direct_metrics.score | 13.917823 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 3 / seed=43 / metrics.score | 13.792229 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 3 / seed=43 / direct_metrics.score | 13.838811 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 4 / seed=44 / metrics.score | 13.765339 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 4 / seed=44 / direct_metrics.score | 13.785526 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 5 / seed=44 / metrics.score | 13.766629 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 5 / seed=44 / direct_metrics.score | 13.774680 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 6 / seed=45 / metrics.score | 13.815643 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 6 / seed=45 / direct_metrics.score | 13.545389 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 7 / seed=45 / metrics.score | 13.967380 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_head_joint_expanded | 7 / seed=45 / direct_metrics.score | 13.915948 | [JSON](single19_head_joint_expanded/results.json) |
+| single19_knn_full | candidate.score | 12.545805 | [JSON](single19_knn_full/results.json) |
+| single19_knn_full | simple_knn_exact_ids.score | 12.097024 | [JSON](single19_knn_full/results.json) |
+| single19_knn_full | neural_metric_controls[0].score | 13.325875 | [JSON](single19_knn_full/results.json) |
+| single19_knn_full | neural_metric_controls[1].score | 13.619748 | [JSON](single19_knn_full/results.json) |
+| single19_metric_rank01 | selected / seed=42 / metrics.score | 13.106850 | [JSON](single19_metric_rank01/results.json) |
+| single19_metric_rank01 | selected / seed=43 / metrics.score | 13.445787 | [JSON](single19_metric_rank01/results.json) |
+| single19_metric_rank_control | selected / seed=42 / metrics.score | 13.325875 | [JSON](single19_metric_rank_control/results.json) |
+| single19_metric_rank_control | selected / seed=43 / metrics.score | 13.619748 | [JSON](single19_metric_rank_control/results.json) |
+| single19_quality_curriculum | zero / seed=42 / metrics.score | 13.325875 | [JSON](single19_quality_curriculum/results.json) |
+| single19_quality_curriculum | curriculum / seed=42 / metrics.score | 13.309796 | [JSON](single19_quality_curriculum/results.json) |
+| single19_quality_curriculum | zero / seed=43 / metrics.score | 13.619748 | [JSON](single19_quality_curriculum/results.json) |
+| single19_quality_curriculum | curriculum / seed=43 / metrics.score | 13.335236 | [JSON](single19_quality_curriculum/results.json) |
+| single19_quality_feature_adversary | zero / seed=42 / metrics.score | 13.325875 | [JSON](single19_quality_feature_adversary/results.json) |
+| single19_quality_feature_adversary | adversarial / seed=42 / metrics.score | 13.208835 | [JSON](single19_quality_feature_adversary/results.json) |
+| single19_quality_feature_adversary | zero / seed=43 / metrics.score | 13.619748 | [JSON](single19_quality_feature_adversary/results.json) |
+| single19_quality_feature_adversary | adversarial / seed=43 / metrics.score | 13.475337 | [JSON](single19_quality_feature_adversary/results.json) |
+| single19_quality_strata_gate | 0 / seed=42 / metrics.score | 13.325875 | [JSON](single19_quality_strata_gate/results.json) |
+| single19_quality_strata_gate | 1 / seed=42 / metrics.score | 12.913828 | [JSON](single19_quality_strata_gate/results.json) |
+| single19_quality_strata_gate | 2 / seed=43 / metrics.score | 13.619748 | [JSON](single19_quality_strata_gate/results.json) |
+| single19_quality_strata_gate | 3 / seed=43 / metrics.score | 13.673999 | [JSON](single19_quality_strata_gate/results.json) |
+| single19_sam_gate | rho0 / seed=42 / metrics.score | 13.325875 | [JSON](single19_sam_gate/results.json) |
+| single19_sam_gate | rho005 / seed=42 / metrics.score | 13.212330 | [JSON](single19_sam_gate/results.json) |
+| single19_sam_gate | rho0 / seed=43 / metrics.score | 13.619748 | [JSON](single19_sam_gate/results.json) |
+| single19_sam_gate | rho005 / seed=43 / metrics.score | 13.236994 | [JSON](single19_sam_gate/results.json) |
+| single19_sam_gate_independent | rho0 / seed=42 / metrics.score | 13.325875 | [JSON](single19_sam_gate_independent/results.json) |
+| single19_sam_gate_independent | rho005 / seed=42 / metrics.score | 13.212330 | [JSON](single19_sam_gate_independent/results.json) |
+| single19_sam_gate_independent | rho0 / seed=43 / metrics.score | 13.619748 | [JSON](single19_sam_gate_independent/results.json) |
+| single19_sam_gate_independent | rho005 / seed=43 / metrics.score | 13.236994 | [JSON](single19_sam_gate_independent/results.json) |
+| single19_topology_csr | Числовой score не извлечён; смотреть источник | — | [JSON](single19_topology_csr/results.json) |
+| single19_topology_csr_retry | Числовой score не извлечён; смотреть источник | — | [JSON](single19_topology_csr_retry/results.json) |
+| single19_topology_feasibility | Числовой score не извлечён; смотреть источник | — | [JSON](single19_topology_feasibility/results.json) |
+| single19_topology_gate | zero / seed=42 / metrics.score | 13.092141 | [JSON](single19_topology_gate/results.json) |
+| single19_topology_gate | noedges / seed=42 / metrics.score | 13.011019 | [JSON](single19_topology_gate/results.json) |
+| single19_topology_gate | adjacency / seed=42 / metrics.score | 13.128438 | [JSON](single19_topology_gate/results.json) |
+| single19_topology_gate | zero / seed=43 / metrics.score | 13.530026 | [JSON](single19_topology_gate/results.json) |
+| single19_topology_gate | noedges / seed=43 / metrics.score | 13.570320 | [JSON](single19_topology_gate/results.json) |
+| single19_topology_gate | adjacency / seed=43 / metrics.score | 13.531739 | [JSON](single19_topology_gate/results.json) |
+| single19_view_mil_aux | zero / seed=42 / metrics.score | 13.325875 | [JSON](single19_view_mil_aux/results.json) |
+| single19_view_mil_aux | mil / seed=42 / metrics.score | 13.339622 | [JSON](single19_view_mil_aux/results.json) |
+| single19_view_mil_aux | zero / seed=43 / metrics.score | 13.619748 | [JSON](single19_view_mil_aux/results.json) |
+| single19_view_mil_aux | mil / seed=43 / metrics.score | 13.608540 | [JSON](single19_view_mil_aux/results.json) |
+| single19_view_pool | zero / seed=42 / metrics.score | 13.325875 | [JSON](single19_view_pool/results.json) |
+| single19_view_pool | covariance / seed=42 / metrics.score | 13.043004 | [JSON](single19_view_pool/results.json) |
+| single19_view_pool | zero / seed=43 / metrics.score | 13.619748 | [JSON](single19_view_pool/results.json) |
+| single19_view_pool | covariance / seed=43 / metrics.score | 13.446912 | [JSON](single19_view_pool/results.json) |
+| single19_view_pool_superseded_control | zero / seed=42 / metrics.score | 13.291459 | [JSON](single19_view_pool_superseded_control/results.json) |
+| single19_view_pool_superseded_control | covariance / seed=42 / metrics.score | 13.043004 | [JSON](single19_view_pool_superseded_control/results.json) |
+| single19_view_pool_superseded_control | zero / seed=43 / metrics.score | 13.693656 | [JSON](single19_view_pool_superseded_control/results.json) |
+| single19_visual_geo_gate | zero / seed=42 / metrics.score | 13.646194 | [JSON](single19_visual_geo_gate/results.json) |
+| single19_visual_geo_gate | visual / seed=42 / metrics.score | 13.663217 | [JSON](single19_visual_geo_gate/results.json) |
+| single19_visual_geo_gate | zero / seed=43 / metrics.score | 13.498242 | [JSON](single19_visual_geo_gate/results.json) |
+| single19_visual_geo_gate | visual / seed=43 / metrics.score | 13.762801 | [JSON](single19_visual_geo_gate/results.json) |
+| single19_visual_geo_gate_expanded | zero / seed=42 / metrics.score | 13.578894 | [JSON](single19_visual_geo_gate_expanded/results.json) |
+| single19_visual_geo_gate_expanded | visual / seed=42 / metrics.score | 13.721631 | [JSON](single19_visual_geo_gate_expanded/results.json) |
+| single19_visual_geo_gate_expanded | zero / seed=43 / metrics.score | 13.979222 | [JSON](single19_visual_geo_gate_expanded/results.json) |
+| single19_visual_geo_gate_expanded | visual / seed=43 / metrics.score | 13.921627 | [JSON](single19_visual_geo_gate_expanded/results.json) |
+| single19_visual_geo_gate_expanded | zero / seed=44 / metrics.score | 13.751480 | [JSON](single19_visual_geo_gate_expanded/results.json) |
+| single19_visual_geo_gate_expanded | visual / seed=44 / metrics.score | 13.938001 | [JSON](single19_visual_geo_gate_expanded/results.json) |
+| single19_visual_geo_gate_expanded | zero / seed=45 / metrics.score | 13.873063 | [JSON](single19_visual_geo_gate_expanded/results.json) |
+| single19_visual_geo_gate_expanded | visual / seed=45 / metrics.score | 13.706467 | [JSON](single19_visual_geo_gate_expanded/results.json) |
+| single19_visual_geometry_aux | zero / seed=42 / metrics.score | 13.325875 | [JSON](single19_visual_geometry_aux/results.json) |
+| single19_visual_geometry_aux | aux / seed=42 / metrics.score | 13.263160 | [JSON](single19_visual_geometry_aux/results.json) |
+| single19_visual_geometry_aux | zero / seed=43 / metrics.score | 13.619748 | [JSON](single19_visual_geometry_aux/results.json) |
+| single19_visual_geometry_aux | aux / seed=43 / metrics.score | 13.384980 | [JSON](single19_visual_geometry_aux/results.json) |
+| aesthetic_expanded_comparison | Числовой score не извлечён; смотреть источник | — | [JSON](aesthetic_expanded_comparison.json) |
+| base_stat_fusion_epoch1_comparison | results.baseline.cross_calibrated.score | 13.994054 | [JSON](base_stat_fusion_epoch1_comparison.json) |
+| base_stat_fusion_epoch1_comparison | results.baseline.same_rows_tuned.score | 14.224991 | [JSON](base_stat_fusion_epoch1_comparison.json) |
+| base_stat_fusion_epoch1_comparison | results.candidate.cross_calibrated.score | 14.037025 | [JSON](base_stat_fusion_epoch1_comparison.json) |
+| base_stat_fusion_epoch1_comparison | results.candidate.same_rows_tuned.score | 14.253252 | [JSON](base_stat_fusion_epoch1_comparison.json) |
+| base_stat_fusion_epoch2_comparison | results.baseline.cross_calibrated.score | 13.994054 | [JSON](base_stat_fusion_epoch2_comparison.json) |
+| base_stat_fusion_epoch2_comparison | results.baseline.same_rows_tuned.score | 14.224991 | [JSON](base_stat_fusion_epoch2_comparison.json) |
+| base_stat_fusion_epoch2_comparison | results.candidate.cross_calibrated.score | 13.979711 | [JSON](base_stat_fusion_epoch2_comparison.json) |
+| base_stat_fusion_epoch2_comparison | results.candidate.same_rows_tuned.score | 14.269774 | [JSON](base_stat_fusion_epoch2_comparison.json) |
+| colab_reproduction_comparison | Числовой score не извлечён; смотреть источник | — | [JSON](colab_reproduction_comparison.json) |
+| fp32_colab_comparison | Числовой score не извлечён; смотреть источник | — | [JSON](fp32_colab_comparison.json) |
+| local_reproduction_comparison | Числовой score не извлечён; смотреть источник | — | [JSON](local_reproduction_comparison.json) |
+| single19_convnext_large_comparison | results.baseline.cross_calibrated.score | 14.288070 | [JSON](single19_convnext_large_comparison.json) |
+| single19_convnext_large_comparison | results.baseline.same_rows_tuned.score | 14.464500 | [JSON](single19_convnext_large_comparison.json) |
+| single19_convnext_large_comparison | results.candidate.cross_calibrated.score | 13.968869 | [JSON](single19_convnext_large_comparison.json) |
+| single19_convnext_large_comparison | results.candidate.same_rows_tuned.score | 14.231265 | [JSON](single19_convnext_large_comparison.json) |
+| single19_metric_rank_comparison | Числовой score не извлечён; смотреть источник | — | [JSON](single19_metric_rank_comparison.json) |
+
+</details>
+
+<details>
+<summary>DINO — 56 записей результатов/сравнений</summary>
+
+| Эксперимент | Вариант / seed / поле метрики | Score | Источник |
+| --- | --- | ---: | --- |
+| dino_asinh_expanded | selected / seed=42 / metrics.score | 13.198115 | [JSON](dino_asinh_expanded/results.json) |
+| dino_asinh_expanded | selected / seed=43 / metrics.score | 13.456323 | [JSON](dino_asinh_expanded/results.json) |
+| dino_asinh_expanded_control | selected / seed=42 / metrics.score | 13.220605 | [JSON](dino_asinh_expanded_control/results.json) |
+| dino_asinh_expanded_control | selected / seed=43 / metrics.score | 13.130486 | [JSON](dino_asinh_expanded_control/results.json) |
+| dino_asinh_expanded_control_extra | selected / seed=44 / metrics.score | 13.508915 | [JSON](dino_asinh_expanded_control_extra/results.json) |
+| dino_asinh_expanded_control_extra | selected / seed=45 / metrics.score | 13.436902 | [JSON](dino_asinh_expanded_control_extra/results.json) |
+| dino_asinh_expanded_extra | selected / seed=44 / metrics.score | 13.292251 | [JSON](dino_asinh_expanded_extra/results.json) |
+| dino_asinh_expanded_extra | selected / seed=45 / metrics.score | 13.626208 | [JSON](dino_asinh_expanded_extra/results.json) |
+| dino_asinh_geometry | selected / seed=42 / metrics.score | 13.586080 | [JSON](dino_asinh_geometry/results.json) |
+| dino_asinh_geometry | selected / seed=43 / metrics.score | 13.234233 | [JSON](dino_asinh_geometry/results.json) |
+| dino_expanded_geonorm | selected / seed=42 / metrics.score | 13.347188 | [JSON](dino_expanded_geonorm/results.json) |
+| dino_expanded_geonorm | selected / seed=43 / metrics.score | 13.162003 | [JSON](dino_expanded_geonorm/results.json) |
+| dino_patchmax_screen | selected / seed=42 / metrics.score | 12.695682 | [JSON](dino_patchmax_screen/results.json) |
+| dino_patchmax_screen | selected / seed=43 / metrics.score | 13.077470 | [JSON](dino_patchmax_screen/results.json) |
+| dino_quality_bounds5 | selected / seed=42 / metrics.score | 13.163266 | [JSON](dino_quality_bounds5/results.json) |
+| dino_quality_bounds5 | selected / seed=43 / metrics.score | 13.128799 | [JSON](dino_quality_bounds5/results.json) |
+| dino_quality_bounds_control | selected / seed=42 / metrics.score | 13.355561 | [JSON](dino_quality_bounds_control/results.json) |
+| dino_quality_bounds_control | selected / seed=43 / metrics.score | 13.190331 | [JSON](dino_quality_bounds_control/results.json) |
+| dino_screen_backbone_control_extra_seeds | selected / seed=44 / metrics.score | 13.177087 | [JSON](dino_screen_backbone_control_extra_seeds/results.json) |
+| dino_screen_backbone_control_extra_seeds | selected / seed=45 / metrics.score | 13.044018 | [JSON](dino_screen_backbone_control_extra_seeds/results.json) |
+| dino_screen_geonorm | selected / seed=42 / metrics.score | 13.398267 | [JSON](dino_screen_geonorm/results.json) |
+| dino_screen_geonorm | selected / seed=43 / metrics.score | 13.358396 | [JSON](dino_screen_geonorm/results.json) |
+| dino_screen_mixup | selected / seed=42 / metrics.score | 13.456168 | [JSON](dino_screen_mixup/results.json) |
+| dino_screen_mixup | selected / seed=43 / metrics.score | 13.031577 | [JSON](dino_screen_mixup/results.json) |
+| dinol518_fusion_control_extra | selected / seed=44 / metrics.score | 13.558613 | [JSON](dinol518_fusion_control_extra/results.json) |
+| dinol518_fusion_control_extra | selected / seed=45 / metrics.score | 13.122534 | [JSON](dinol518_fusion_control_extra/results.json) |
+| dinol518_pca_catboost_control | 0 / seed=None / metrics.score | 12.775693 | [JSON](dinol518_pca_catboost_control/results.json) |
+| dinol518_pca_catboost_control | 1 / seed=None / metrics.score | 12.729913 | [JSON](dinol518_pca_catboost_control/results.json) |
+| dinol518_raw_catboost | 0 / seed=None / metrics.score | 13.222212 | [JSON](dinol518_raw_catboost/results.json) |
+| dinol518_raw_catboost | 1 / seed=None / metrics.score | 13.025380 | [JSON](dinol518_raw_catboost/results.json) |
+| dinol518_separate_fusion_norm | selected / seed=42 / metrics.score | 13.454222 | [JSON](dinol518_separate_fusion_norm/results.json) |
+| dinol518_separate_fusion_norm | selected / seed=43 / metrics.score | 13.498330 | [JSON](dinol518_separate_fusion_norm/results.json) |
+| dinol518_separate_fusion_norm_extra | selected / seed=44 / metrics.score | 13.312933 | [JSON](dinol518_separate_fusion_norm_extra/results.json) |
+| dinol518_separate_fusion_norm_extra | selected / seed=45 / metrics.score | 13.172661 | [JSON](dinol518_separate_fusion_norm_extra/results.json) |
+| dinolreg518_four_views_train | selected / seed=42 / metrics.score | 13.372556 | [JSON](dinolreg518_four_views_train/results.json) |
+| dinolreg518_four_views_train | selected / seed=43 / metrics.score | 13.358653 | [JSON](dinolreg518_four_views_train/results.json) |
+| dinolreg518_no_pca_logistic | 0 / seed=None / metrics.score | 13.032639 | [JSON](dinolreg518_no_pca_logistic/results.json) |
+| dinolreg518_no_pca_logistic | 1 / seed=None / metrics.score | 12.886954 | [JSON](dinolreg518_no_pca_logistic/results.json) |
+| dinolreg518_no_pca_logistic | 2 / seed=None / metrics.score | 12.309004 | [JSON](dinolreg518_no_pca_logistic/results.json) |
+| dinolreg518_pca_logistic_control | 0 / seed=None / metrics.score | 12.480019 | [JSON](dinolreg518_pca_logistic_control/results.json) |
+| dinolreg518_pca_logistic_control | 1 / seed=None / metrics.score | 12.285067 | [JSON](dinolreg518_pca_logistic_control/results.json) |
+| dinolreg518_pca_logistic_control | 2 / seed=None / metrics.score | 11.548685 | [JSON](dinolreg518_pca_logistic_control/results.json) |
+| dinolreg518_quality_balanced | selected / seed=42 / metrics.score | 12.958551 | [JSON](dinolreg518_quality_balanced/results.json) |
+| dinolreg518_quality_balanced | selected / seed=43 / metrics.score | 12.976364 | [JSON](dinolreg518_quality_balanced/results.json) |
+| dinolreg518_query_head | selected / seed=42 / metrics.score | 13.195138 | [JSON](dinolreg518_query_head/results.json) |
+| dinolreg518_query_head | selected / seed=43 / metrics.score | 12.912596 | [JSON](dinolreg518_query_head/results.json) |
+| dinolreg518_robust_gce | selected / seed=42 / metrics.score | 13.433039 | [JSON](dinolreg518_robust_gce/results.json) |
+| dinolreg518_robust_gce | selected / seed=43 / metrics.score | 13.112367 | [JSON](dinolreg518_robust_gce/results.json) |
+| dinolreg518_standardization_control_extra | selected / seed=44 / metrics.score | 13.558613 | [JSON](dinolreg518_standardization_control_extra/results.json) |
+| dinolreg518_standardization_control_extra | selected / seed=45 / metrics.score | 13.122534 | [JSON](dinolreg518_standardization_control_extra/results.json) |
+| dinolreg518_standardization_extra | selected / seed=44 / metrics.score | 13.364474 | [JSON](dinolreg518_standardization_extra/results.json) |
+| dinolreg518_standardization_extra | selected / seed=45 / metrics.score | 13.563110 | [JSON](dinolreg518_standardization_extra/results.json) |
+| dinolreg518_visual_standardization | selected / seed=42 / metrics.score | 13.429477 | [JSON](dinolreg518_visual_standardization/results.json) |
+| dinolreg518_visual_standardization | selected / seed=43 / metrics.score | 13.516287 | [JSON](dinolreg518_visual_standardization/results.json) |
+| dinolreg_multilayer_control | selected / seed=42 / metrics.score | 12.765026 | [JSON](dinolreg_multilayer_control/results.json) |
+| dinolreg_multilayer_control | selected / seed=43 / metrics.score | 13.153508 | [JSON](dinolreg_multilayer_control/results.json) |
+| dinolreg_multilayer_probe | selected / seed=42 / metrics.score | 13.031226 | [JSON](dinolreg_multilayer_probe/results.json) |
+| dinolreg_multilayer_probe | selected / seed=43 / metrics.score | 13.095559 | [JSON](dinolreg_multilayer_probe/results.json) |
+| dinolreg_patchstd_screen | selected / seed=42 / metrics.score | 13.351007 | [JSON](dinolreg_patchstd_screen/results.json) |
+| dinolreg_patchstd_screen | selected / seed=43 / metrics.score | 13.158084 | [JSON](dinolreg_patchstd_screen/results.json) |
+| dinolreg_pca_catboost | 0 / seed=None / metrics.score | 12.803607 | [JSON](dinolreg_pca_catboost/results.json) |
+| dinolreg_pca_catboost | 1 / seed=None / metrics.score | 12.840967 | [JSON](dinolreg_pca_catboost/results.json) |
+| dinov2_giant_screen | selected / seed=42 / metrics.score | 13.222183 | [JSON](dinov2_giant_screen/results.json) |
+| dinov2_giant_screen | selected / seed=43 / metrics.score | 13.220043 | [JSON](dinov2_giant_screen/results.json) |
+| dinov2_lreg336_screen_v1 | images_only / seed=42 / metrics.score | 12.078669 | [JSON](dinov2_lreg336_screen_v1/results.json) |
+| dinov2_lreg336_screen_v1 | selected / seed=42 / metrics.score | 13.337997 | [JSON](dinov2_lreg336_screen_v1/results.json) |
+| dinov2_lreg336_screen_v1 | images_only / seed=43 / metrics.score | 12.190280 | [JSON](dinov2_lreg336_screen_v1/results.json) |
+| dinov2_lreg336_screen_v1 | selected / seed=43 / metrics.score | 13.285052 | [JSON](dinov2_lreg336_screen_v1/results.json) |
+| dinov2_lreg518_screen_v1 | images_only / seed=42 / metrics.score | 12.829423 | [JSON](dinov2_lreg518_screen_v1/results.json) |
+| dinov2_lreg518_screen_v1 | selected / seed=42 / metrics.score | 13.256482 | [JSON](dinov2_lreg518_screen_v1/results.json) |
+| dinov2_lreg518_screen_v1 | images_only / seed=43 / metrics.score | 13.147991 | [JSON](dinov2_lreg518_screen_v1/results.json) |
+| dinov2_lreg518_screen_v1 | selected / seed=43 / metrics.score | 13.491898 | [JSON](dinov2_lreg518_screen_v1/results.json) |
+| dinov3_384_groups | base / seed=42 / metrics.score | 13.241520 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_groups | base_tri / seed=42 / metrics.score | 13.339667 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_groups | base_render / seed=42 / metrics.score | 13.577249 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_groups | base_topology / seed=42 / metrics.score | 13.106105 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_groups | base_local / seed=42 / metrics.score | 13.441656 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_groups | base_ratio / seed=42 / metrics.score | 13.164833 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_groups | base / seed=43 / metrics.score | 13.361294 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_groups | base_tri / seed=43 / metrics.score | 13.102931 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_groups | base_render / seed=43 / metrics.score | 13.144117 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_groups | base_topology / seed=43 / metrics.score | 13.090273 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_groups | base_local / seed=43 / metrics.score | 13.037043 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_groups | base_ratio / seed=43 / metrics.score | 13.093536 | [JSON](dinov3_384_groups/results.json) |
+| dinov3_384_metric_screen | selected / seed=42 / metrics.score | 13.675171 | [JSON](dinov3_384_metric_screen/results.json) |
+| dinov3_384_metric_screen | selected / seed=43 / metrics.score | 13.402169 | [JSON](dinov3_384_metric_screen/results.json) |
+| dinov3_384_screen_extra_seeds | selected / seed=44 / metrics.score | 13.258606 | [JSON](dinov3_384_screen_extra_seeds/results.json) |
+| dinov3_384_screen_extra_seeds | selected / seed=45 / metrics.score | 13.307858 | [JSON](dinov3_384_screen_extra_seeds/results.json) |
+| dinov3_384_screen_v1 | images_only / seed=42 / metrics.score | 13.266800 | [JSON](dinov3_384_screen_v1/results.json) |
+| dinov3_384_screen_v1 | selected / seed=42 / metrics.score | 13.471348 | [JSON](dinov3_384_screen_v1/results.json) |
+| dinov3_384_screen_v1 | images_only / seed=43 / metrics.score | 12.784386 | [JSON](dinov3_384_screen_v1/results.json) |
+| dinov3_384_screen_v1 | selected / seed=43 / metrics.score | 13.631834 | [JSON](dinov3_384_screen_v1/results.json) |
+| dinov3_descriptor_cls | selected / seed=42 / metrics.score | 13.329589 | [JSON](dinov3_descriptor_cls/results.json) |
+| dinov3_descriptor_cls | selected / seed=43 / metrics.score | 13.209519 | [JSON](dinov3_descriptor_cls/results.json) |
+| dinov3_descriptor_patches | selected / seed=42 / metrics.score | 13.149886 | [JSON](dinov3_descriptor_patches/results.json) |
+| dinov3_descriptor_patches | selected / seed=43 / metrics.score | 12.823950 | [JSON](dinov3_descriptor_patches/results.json) |
+| dinov3_kernel_ridge | 0 / seed=None / metrics.score | 12.636331 | [JSON](dinov3_kernel_ridge/results.json) |
+| dinov3_kernel_ridge | 1 / seed=None / metrics.score | 12.805414 | [JSON](dinov3_kernel_ridge/results.json) |
+| dinov3_kernel_ridge | 2 / seed=None / metrics.score | 11.463402 | [JSON](dinov3_kernel_ridge/results.json) |
+| dinov3_pca_logistic | 0 / seed=None / metrics.score | 12.627894 | [JSON](dinov3_pca_logistic/results.json) |
+| dinov3_pca_logistic | 1 / seed=None / metrics.score | 12.444457 | [JSON](dinov3_pca_logistic/results.json) |
+| dinov3_pca_logistic | 2 / seed=None / metrics.score | 11.706544 | [JSON](dinov3_pca_logistic/results.json) |
+| dinov3_screen_v1 | images_only / seed=42 / metrics.score | 12.993212 | [JSON](dinov3_screen_v1/results.json) |
+| dinov3_screen_v1 | selected / seed=42 / metrics.score | 13.287190 | [JSON](dinov3_screen_v1/results.json) |
+| dinov3_screen_v1 | images_only / seed=43 / metrics.score | 12.835982 | [JSON](dinov3_screen_v1/results.json) |
+| dinov3_screen_v1 | selected / seed=43 / metrics.score | 13.016412 | [JSON](dinov3_screen_v1/results.json) |
+| dinov3_view_relations | selected / seed=42 / metrics.score | 13.255594 | [JSON](dinov3_view_relations/results.json) |
+| dinov3_view_relations | selected / seed=43 / metrics.score | 13.361506 | [JSON](dinov3_view_relations/results.json) |
+| dinov3_view_relations_control | selected / seed=42 / metrics.score | 13.298397 | [JSON](dinov3_view_relations_control/results.json) |
+| dinov3_view_relations_control | selected / seed=43 / metrics.score | 13.415749 | [JSON](dinov3_view_relations_control/results.json) |
+| knn_dino_screen | metrics.score | 11.131943 | [JSON](knn_dino_screen/results.json) |
+| dino_geonorm_full_comparison | results.baseline.cross_calibrated.score | 13.758287 | [JSON](dino_geonorm_full_comparison.json) |
+| dino_geonorm_full_comparison | results.baseline.same_rows_tuned.score | 13.998934 | [JSON](dino_geonorm_full_comparison.json) |
+| dino_geonorm_full_comparison | results.candidate.cross_calibrated.score | 13.833645 | [JSON](dino_geonorm_full_comparison.json) |
+| dino_geonorm_full_comparison | results.candidate.same_rows_tuned.score | 14.071898 | [JSON](dino_geonorm_full_comparison.json) |
+| dinov2_allblocks_epoch2_comparison | results.baseline.cross_calibrated.score | 13.994054 | [JSON](dinov2_allblocks_epoch2_comparison.json) |
+| dinov2_allblocks_epoch2_comparison | results.baseline.same_rows_tuned.score | 14.224991 | [JSON](dinov2_allblocks_epoch2_comparison.json) |
+| dinov2_allblocks_epoch2_comparison | results.candidate.cross_calibrated.score | 13.983090 | [JSON](dinov2_allblocks_epoch2_comparison.json) |
+| dinov2_allblocks_epoch2_comparison | results.candidate.same_rows_tuned.score | 14.195983 | [JSON](dinov2_allblocks_epoch2_comparison.json) |
+| dinov2_allblocks_final_comparison | results.baseline.cross_calibrated.score | 13.994054 | [JSON](dinov2_allblocks_final_comparison.json) |
+| dinov2_allblocks_final_comparison | results.baseline.same_rows_tuned.score | 14.224991 | [JSON](dinov2_allblocks_final_comparison.json) |
+| dinov2_allblocks_final_comparison | results.candidate.cross_calibrated.score | 13.954739 | [JSON](dinov2_allblocks_final_comparison.json) |
+| dinov2_allblocks_final_comparison | results.candidate.same_rows_tuned.score | 14.293259 | [JSON](dinov2_allblocks_final_comparison.json) |
+| dinov2_finetune_epoch1_comparison | results.baseline.cross_calibrated.score | 13.717273 | [JSON](dinov2_finetune_epoch1_comparison.json) |
+| dinov2_finetune_epoch1_comparison | results.baseline.same_rows_tuned.score | 13.960618 | [JSON](dinov2_finetune_epoch1_comparison.json) |
+| dinov2_finetune_epoch1_comparison | results.candidate.cross_calibrated.score | 13.777206 | [JSON](dinov2_finetune_epoch1_comparison.json) |
+| dinov2_finetune_epoch1_comparison | results.candidate.same_rows_tuned.score | 13.958955 | [JSON](dinov2_finetune_epoch1_comparison.json) |
+| dinov2_finetune_epoch2_comparison | results.baseline.cross_calibrated.score | 13.717273 | [JSON](dinov2_finetune_epoch2_comparison.json) |
+| dinov2_finetune_epoch2_comparison | results.baseline.same_rows_tuned.score | 13.960618 | [JSON](dinov2_finetune_epoch2_comparison.json) |
+| dinov2_finetune_epoch2_comparison | results.candidate.cross_calibrated.score | 13.995951 | [JSON](dinov2_finetune_epoch2_comparison.json) |
+| dinov2_finetune_epoch2_comparison | results.candidate.same_rows_tuned.score | 14.198799 | [JSON](dinov2_finetune_epoch2_comparison.json) |
+| dinov2_finetune_final_comparison | results.baseline.cross_calibrated.score | 13.994054 | [JSON](dinov2_finetune_final_comparison.json) |
+| dinov2_finetune_final_comparison | results.baseline.same_rows_tuned.score | 14.224991 | [JSON](dinov2_finetune_final_comparison.json) |
+| dinov2_finetune_final_comparison | results.candidate.cross_calibrated.score | 14.081487 | [JSON](dinov2_finetune_final_comparison.json) |
+| dinov2_finetune_final_comparison | results.candidate.same_rows_tuned.score | 14.250477 | [JSON](dinov2_finetune_final_comparison.json) |
+| dinov2_local_comparison | results.baseline.cross_calibrated.score | 13.717273 | [JSON](dinov2_local_comparison.json) |
+| dinov2_local_comparison | results.baseline.same_rows_tuned.score | 13.960618 | [JSON](dinov2_local_comparison.json) |
+| dinov2_local_comparison | results.candidate.cross_calibrated.score | 13.734533 | [JSON](dinov2_local_comparison.json) |
+| dinov2_local_comparison | results.candidate.same_rows_tuned.score | 14.010277 | [JSON](dinov2_local_comparison.json) |
+| dinov2_resolution_comparison | results.baseline.cross_calibrated.score | 13.717273 | [JSON](dinov2_resolution_comparison.json) |
+| dinov2_resolution_comparison | results.baseline.same_rows_tuned.score | 13.960618 | [JSON](dinov2_resolution_comparison.json) |
+| dinov2_resolution_comparison | results.candidate.cross_calibrated.score | 13.881448 | [JSON](dinov2_resolution_comparison.json) |
+| dinov2_resolution_comparison | results.candidate.same_rows_tuned.score | 14.087544 | [JSON](dinov2_resolution_comparison.json) |
+| dinov2_stat_bce_comparison | results.baseline.cross_calibrated.score | 13.994054 | [JSON](dinov2_stat_bce_comparison.json) |
+| dinov2_stat_bce_comparison | results.baseline.same_rows_tuned.score | 14.224991 | [JSON](dinov2_stat_bce_comparison.json) |
+| dinov2_stat_bce_comparison | results.candidate.cross_calibrated.score | 13.717273 | [JSON](dinov2_stat_bce_comparison.json) |
+| dinov2_stat_bce_comparison | results.candidate.same_rows_tuned.score | 13.960618 | [JSON](dinov2_stat_bce_comparison.json) |
+| dinov2_stat_metric_comparison | results.baseline.cross_calibrated.score | 13.994054 | [JSON](dinov2_stat_metric_comparison.json) |
+| dinov2_stat_metric_comparison | results.baseline.same_rows_tuned.score | 14.224991 | [JSON](dinov2_stat_metric_comparison.json) |
+| dinov2_stat_metric_comparison | results.candidate.cross_calibrated.score | 13.702114 | [JSON](dinov2_stat_metric_comparison.json) |
+| dinov2_stat_metric_comparison | results.candidate.same_rows_tuned.score | 13.925853 | [JSON](dinov2_stat_metric_comparison.json) |
+| dinov3_screen_comparison | Числовой score не извлечён; смотреть источник | — | [JSON](dinov3_screen_comparison.json) |
+
+</details>
+
+## Каталоги обученных моделей и служебных smoke-прогонов
+
+| Каталог | Config | History | OOF файлов |
+| --- | --- | --- | ---: |
+| [experiments/baseline_and_other/models/models](../models/) | False | False | 5 |
+| [experiments/tabular/models/models_base_no_stat_control_smoke](../models_base_no_stat_control_smoke/) | True | False | 0 |
+| [experiments/tabular/models/models_base_stat_fusion](../models_base_stat_fusion/) | True | True | 1 |
+| [experiments/tabular/models/models_base_stat_fusion_smoke](../models_base_stat_fusion_smoke/) | True | False | 0 |
+| [experiments/tabular/models/models_cat2](../models_cat2/) | False | False | 1 |
+| [experiments/clip/models/models_clip_shaded12_finetune](../models_clip_shaded12_finetune/) | True | True | 1 |
+| [experiments/clip/models/models_clip_shaded12_smoke](../models_clip_shaded12_smoke/) | True | False | 0 |
+| [experiments/clip/models/models_clip_shaded_bce](../models_clip_shaded_bce/) | True | True | 1 |
+| [experiments/clip/models/models_clip_shaded_finetune](../models_clip_shaded_finetune/) | True | True | 1 |
+| [experiments/clip/models/models_clip_shaded_gradient_smoke](../models_clip_shaded_gradient_smoke/) | True | False | 0 |
+| [experiments/geometry/models/models_dgcnn_finetune_gate](../models_dgcnn_finetune_gate/) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_allblocks](../models_dinov2_allblocks/) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_allblocks_smoke](../models_dinov2_allblocks_smoke/) | True | False | 0 |
+| [experiments/dino/models/models_dinov2_b336_linear](../models_dinov2_b336_linear/) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_b518_bce](../models_dinov2_b518_bce/) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_b518_linear](../models_dinov2_b518_linear/) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_finetune](../models_dinov2_finetune/) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_finetune_smoke](../models_dinov2_finetune_smoke/) | True | False | 0 |
+| [experiments/dino/models/models_dinov2_finetune_update_smoke](../models_dinov2_finetune_update_smoke/) | True | False | 0 |
+| [experiments/dino/models/models_dinov2_geonorm_bce](../models_dinov2_geonorm_bce/) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_geonorm_control](../models_dinov2_geonorm_control/) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_local_bce](../models_dinov2_local_bce/) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_stat_bce](../models_dinov2_stat_bce/) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_stat_metric](../models_dinov2_stat_metric/) | True | True | 1 |
+| [experiments/dino/models/models_dinov3_bce](../models_dinov3_bce/) | True | True | 1 |
+| [experiments/dino/models/models_dinov3_finetune](../models_dinov3_finetune/) | True | False | 0 |
+| [experiments/dino/models/models_dinov3_finetune_smoke](../models_dinov3_finetune_smoke/) | True | False | 0 |
+| [experiments/image_backbones/models/models_effnet](../models_effnet/) | False | False | 4 |
+| [experiments/geometry/models/models_geometry_logloss](../models_geometry_logloss/) | False | False | 1 |
+| [experiments/geometry/models/models_meshnet_gate](../models_meshnet_gate/) | True | True | 0 |
+| [models_research](../models_research/) | False | False | 0 |
+| [experiments/baseline_and_other/models/models_runA](../models_runA/) | False | False | 5 |
+| [experiments/ensembles/models/models_runB](../models_runB/) | False | False | 5 |
+| [experiments/siglip/models/models_siglip2_bce_fold1_v1](../models_siglip2_bce_fold1_v1/) | True | True | 1 |
+| [experiments/siglip/models/models_siglip2_finetune](../models_siglip2_finetune/) | True | True | 1 |
+| [experiments/siglip/models/models_siglip2_finetune_smoke](../models_siglip2_finetune_smoke/) | True | False | 0 |
+| [experiments/siglip/models/models_siglip2_fullblocks](../models_siglip2_fullblocks/) | True | True | 1 |
+| [experiments/siglip/models/models_siglip2_fullblocks_smoke](../models_siglip2_fullblocks_smoke/) | True | False | 0 |
+| [experiments/siglip/models/models_siglip2_metric_finetune_v1](../models_siglip2_metric_finetune_v1/) | True | True | 1 |
+| [experiments/siglip/models/models_siglip2_metric_smoke_v1](../models_siglip2_metric_smoke_v1/) | True | False | 0 |
+| [experiments/siglip/models/models_siglip2_metric_smoke_v2](../models_siglip2_metric_smoke_v2/) | True | False | 0 |
+| [experiments/siglip/models/models_siglip2_metric_smoke_v3](../models_siglip2_metric_smoke_v3/) | True | False | 0 |
+| [experiments/siglip/models/models_siglip2_rank_head_v1](../models_siglip2_rank_head_v1/) | True | True | 1 |
+| [experiments/siglip/models/models_siglip2_so400m_bce](../models_siglip2_so400m_bce/) | True | True | 1 |
+| [experiments/ensembles/models/models_stacking](../models_stacking/) | False | False | 2 |
+| [experiments/tabular/models/models_stat_v1](../models_stat_v1/) | False | False | 1 |
+| [experiments/geometry/models/models_topology](../models_topology/) | False | False | 1 |
+| [experiments/geometry/models/models_topology_logloss](../models_topology_logloss/) | False | False | 1 |
+| [experiments/baseline_and_other/models/models_v8](../models_v8/) | False | False | 1 |
+
+Полнота: 219 записей results/comparison и 49 корневых model-каталогов. Это не число независимых гипотез: сравнения и seed-повторы связаны исходными идентификаторами. Остальные форматы и logs-only запуски перечислены в [инвентаре](experiment_inventory.csv); их результат автоматически не выдумывается.
+
+## Дополненные CPU-проверки текущей кампании
+
+| ID | Состояние | Свидетельство |
+| --- | --- | --- |
+| `single19_fcgf_cpu` | **blocked**, CPU-проверка завершена | 8 meshes; score не измерялся, native/GPU не проверены. [Карточка](single19_fcgf_cpu/experiment.json), [результат](single19_fcgf_cpu/decision.json) |
+| `single19_pointmamba_cpu` | **blocked**, CPU-проверка завершена | 8 meshes; score не измерялся, native/GPU не проверены. [Карточка](single19_pointmamba_cpu/experiment.json), [результат](single19_pointmamba_cpu/decision.json) |
+| `single19_ptv3_cpu` | **blocked**, CPU-проверка завершена | 8 meshes; score не измерялся, native/GPU не проверены. [Карточка](single19_ptv3_cpu/experiment.json), [результат](single19_ptv3_cpu/decision.json) |
+
+Point-SAM v2: [повторный независимый аудит](single19_pointsam_t4_smoke_package_v2_independent_reaudit.json) прошёл; T4 forward ещё не выполнялся.
+
+## Выбор улучшений для бленда — 2026-09-07
+
+`20260907_blend_evidence_review_r01`: обзор 219 зарегистрированных результатов и пяти LB-артефактов завершён; выполнена одинаковая cached-проверка восьми рецептов. [Карточка](../experiments/ensembles/reports/20260907_blend_evidence_review_r01/experiment.json), [обзор](../experiments/ensembles/reports/20260907_blend_evidence_review_r01/README.md).
+
+`20260907_blend_selection_fold0_r01`: **historical / completed**, fixed 50/50 SigLIP+DINO baseline **14.370635**; normal-reflection **14.413551** (+0.042915, 3/3 части положительны), DINO allblocks **14.418960** (+0.048325, 2/3), +10% stat **14.409456** (+0.038821, 2/3). Все conditional CI включают 0; automatic advance=false. Приоритет подтверждения: reflection → allblocks → stat. [Карточка](../experiments/ensembles/reports/20260907_blend_selection_fold0_r01/experiment.json), [первичные результаты](../experiments/ensembles/reports/20260907_blend_selection_fold0_r01/results.json). Текущий LB-рецепт сохранён.
+
+## Формула и новые сабмиты — 2026-09-07
+
+[Декомпозиция и план](../experiments/ensembles/reports/20260907_metric_decomposition_r01/README.md): проверены F1, supports, TP/FP/FN и label consistency. Binary forcing quality ухудшает все8 рецептов.
+
+| ID | Статус | Итог |
+|---|---|---|
+| `20260907_fullrefit_stat_pair_r01` | completed | stat10 **14.409456**, +.038821; stat05 **14.329862**, отклонён. [Карточка](../experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/experiment.json) |
+| `20260907_stat10_defects_only_r01` | completed | **14.389713**, +.019077; quality LB baseline сохранён. [Карточка](../experiments/ensembles/reports/20260907_stat10_defects_only_r01/experiment.json) |
+| `20260907_label_semantics_plan_r01` | prepared | Quality/noisy/simple-lowpoly/open-set hypotheses, обучение не запускалось. [План](../experiments/ensembles/reports/20260907_label_semantics_plan_r01/README.md) |
+
+Новые CSV подготовлены локально, на платформу не отправлялись; их LB неизвестен.
+
+## LB обновление — 07.09.2026 01:05 MSK
+
+| Вариант | LB пользователя | Δ к прежнему лучшему 14.577610 | Решение |
+|---|---:|---:|---|
+| stat10 во всех каналах | 14.517882132039732 | −0.059727688 | Не выбирать |
+| stat10 только для дефектов, прежний quality | **14.583071180279628** | **+0.005461360** | Текущий лучший записанный LB |
+
+[Первый результат](../experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/leaderboard_result.json), [второй результат](../experiments/ensembles/reports/20260907_stat10_defects_only_r01/leaderboard_result.json). CSV SHA256 проверены. Десять defect-столбцов двух отправок побитово одинаковы; отличаются ровно4 quality-решения (stat10-all переключает0→1). Поэтому при одинаковой платформенной выборке разница score −0.065189048 между ними полностью относится к quality: ΔF1_quality=−0.006518905. Без test labels не определяем правильность отдельных4 объектов. Малый прирост лучшего CSV не является доказательством устойчивой статистической значимости.
+
+## Двухэтапный quality — 2026-09-07
+
+`20260907_quality_two_stage_fold0_r01`: prepared. Quality из named defect probabilities; logistic/CatBoost, defects-only и hybrid с прямым quality, disjoint meta-fit/calibration/held, seeds42/43. Все defect-решения фиксированы. [Карточка](../experiments/ensembles/reports/20260907_quality_two_stage_fold0_r01/experiment.json). Первичный hybrid-only r01 завершён и заменён отдельным corrected r02; не является независимой репликацией.
+
+`20260907_quality_two_stage_fold0_r02`: **rejected / completed** для продвижения. Чистые defects→quality Logistic/CatBoost хуже контроля на обоих seeds. Augmented CatBoost mean Δscore+.038607, но [−.010391,+.087606] по seeds и оба95%CI включают0. Все дефекты фиксированы; текущее LB решение сохранено. [Карточка](../experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/experiment.json), [результаты и вывод](../experiments/ensembles/reports/20260907_quality_two_stage_fold0_r02/README.md).
+
+## Stacking всех 11 целей — 2026-09-07
+
+`20260907_full_oof_stacking_r01`: **rejected / completed**, 8964 full-OOF строк и 132 meta-модели. Исходный positional historical control в `results.json` недействителен из-за перестановки runB/geometry. Независимый пересчёт по именам источников даёт CatBoost Δscore **−0.062572 / −0.016416** для seeds42/43; paired95% CI `[−0.178533, 0.058218]` / `[−0.121591, 0.094683]`. Logistic существенно хуже. [Карточка](../experiments/ensembles/reports/20260907_full_oof_stacking_r01/experiment.json), [authoritative correction](../experiments/ensembles/reports/20260907_full_oof_stacking_r01/baseline_correction.json).
+
+`20260907_current_full_stacking_fold0_r01`: **rejected / completed**, 3003 текущих fold0 OOF строк и 198 meta-моделей. Same-label Logistic: Δscore **+0.091942 / −0.034692**, mean `+0.028625`, conditional95% CI `[−0.103869, 0.176329]`; cross-label Logistic `−0.055317 / −0.250131`, CatBoost `+0.077622 / −0.119467`. Ни один метод не устойчив по двум seeds. [Карточка](../experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/experiment.json), [результаты](../experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/results.json).
+
+## Полный OOF сильных компонентов — 2026-09-07
+
+`20260907_strong_full_oof_queue_r01`: **historical/completed**, SigLIP and DINO OOF8964 each assembled; all newtraining stages exit0. [Карточка](../experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/experiment.json).
+
+`20260907_siglip_full_oof_fold2_s42_r01`: **historical / completed**;3epochs завершены, exit0. Лучший validation-selected score14.479082 (epoch2); не независимая оценка. [Карточка](../experiments/siglip/reports/20260907_siglip_full_oof_fold2_s42_r01/experiment.json).
+
+`20260907_dino_full_oof_fold1_s42_r01`: **historical/completed**, 3epochs fine-tuning exit0. [Результаты](../experiments/dino/reports/20260907_dino_full_oof_fold1_s42_r01/results.json).
+
+`20260907_dino_full_oof_fold2_s42_r01`: **historical/completed**, best ownfold validation-selected score14.421314 epoch3. [Карточка](../experiments/dino/reports/20260907_dino_full_oof_fold2_s42_r01/experiment.json).
+
+`20260907_data_structure_audit_r03`: **historical / completed**. Raw-feature domain OOF AUC0.496757,95%CI[0.474082,0.517303]; correct aligned quality groups and cooccurrence lift. [Карточка](../experiments/ensembles/reports/20260907_data_structure_audit_r03/experiment.json).
+
+## Находки по данным и quality calibration — 2026-09-07
+
+Единый документ пользователя: [ANALYSIS.md](../ANALYSIS.md).
+
+| ID | Статус | Вывод |
+|---|---|---|
+| `20260907_error_headroom_audit_r01` | historical/completed | Quality deficit2.663–3.134; truth-aware current-source oracle16.862/16.994, не достижимая модель. [Карточка](../experiments/ensembles/reports/20260907_error_headroom_audit_r01/experiment.json) |
+| `20260907_semantic_error_audit_r01` | historical/completed |10 PNG просмотрены: thinness/faces не определяют дефекты; semantic exceptions, не доказанный label noise. [Карточка](../experiments/ensembles/reports/20260907_semantic_error_audit_r01/experiment.json) |
+| `20260907_quality_calibration_stability_r01` | rejected/completed | Parameter consensus Δ+.297513/−.221797; vote+.268892/−.100404. Стабилизация частично подтверждена, устойчивого gain нет. [Карточка](../experiments/ensembles/reports/20260907_quality_calibration_stability_r01/experiment.json) |
+
+Data-structure r01/r02 содержат invalid diagnostics, сохранены с INVALIDATED.json; использовать только r03.
+
+`20260907_semantic_neighbors_audit_r01`: **historical/completed**. Exact frozen-neighbor audit, currentbaseline bothseeds. Missed good objects have only22–27%good among5SigLIP neighbors; within-predicted-good error AUC.604/.615. No measured score gain. [Карточка](../experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/experiment.json).
+
+`20260907_simple_lowpoly_gate_r02`: **rejected/completed**, exact stat10-block gate,24tinyCPU models; Logistic Δ−.001913/0, CatBoost+.007040/−.003322, no stable improvement. r01 invalid (wrong baseline and calibration leakage); preserved, not used. [Карточка](../experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/experiment.json).
+
+## Геометрия относительно семантических соседей — 2026-09-07
+
+`20260907_relative_geometry_features_r01`: completed CPU cache8964x108, fixed36raw columns, reference5961fold1/2, self0, fold0refs0. [Карточка](../experiments/geometry/reports/20260907_relative_geometry_features_r01/experiment.json).
+
+`20260907_relative_geometry_head_r01`: **rejected/completed** CPU single-head comparison,8fixedepochs,seeds42/43. Δscore−.031082/+.127701 vs same-width zero108control; both95%CIs cross0. [Карточка](../experiments/siglip/reports/20260907_relative_geometry_head_r01/experiment.json).
+
+`20260907_neighbor_quality_residual_r01`: **rejected/completed**, neighbor81 versus matched control77 quality head: Δ+.023181/−.028000; bothCIcross0,10defects fixed. [Карточка](../experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/experiment.json).
+
+`20260907_relative_geometry_features_fold1_r01`: completed, same108features, refs5999fold0/2, self0/heldfold1refs0. [Карточка](../experiments/geometry/reports/20260907_relative_geometry_features_fold1_r01/experiment.json).
+
+`20260907_relative_geometry_head_fold1_r01`: **rejected / completed**; exact8epoch replication, seed42/43 Δscore−.003634/−.020311, оба95%CI включают0; прирост на другом fold не подтверждён. [Карточка](../experiments/siglip/reports/20260907_relative_geometry_head_fold1_r01/experiment.json).
+
+`20260907_normal_structure_diagnostic_r01`: **historical / completed**, descriptive100objects/66fixedfeatures. Noisy morphology SMD после шести controls: density+1.184/coherence+1.044; F1 не измерен, нужен split-isolated model test. [Карточка](../experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01/experiment.json).
+
+`20260907_normal_structure_confound_audit_r01`: **historical/completed**; occupancy correlation.8801; noisy density residual SMD1.184→.471 after area controls; no model/F1. [Карточка](../experiments/image_backbones/reports/20260907_normal_structure_confound_audit_r01/experiment.json).
+
+`20260907_normal_structure_full_cache_r01`: **historical/completed**,8964×66 features, independentauditPASS. [Карточка](../experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/experiment.json).
+
+`20260907_normal_structure_head_r01`: **rejected/completed**, Δscore+.021432/−.107447 both95%CIinclude0; independentauditPASS. [Карточка](../experiments/siglip/reports/20260907_normal_structure_head_r01/experiment.json).
+
+`20260907_siglip_full_oof_diagnostics_r01`: **historical/completed**; full8964 SigLIP crosscal score14.189070 qF1.724101 defectF1.694806; calibrated probability drift and ownfold checkpoint selection caveat. [Карточка](../experiments/siglip/reports/20260907_siglip_full_oof_diagnostics_r01/experiment.json).
+
+`20260907_strong_full_oof_stacking_r01`: **historical/completed**;198 classifiers. Δscore seeds42/43: same-labelLogistic+.038608/+.053191; cross-labelLogistic+.000497/−.003273; CB+.039040/+.009189. All95%CIs include0; exploratorysameLabelrefit, no confirmedgain. [Результаты](../experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/results.json).
+
+`20260907_strong_stack_logistic_refit_r01`: **historical/completed**,11Logistic models fitall8964→669test, fullmetaOOFcalibration. Exploratory candidate; no newlocal/LBclaim. 101objects/108cells differfrombest (quality8). [Submission](../experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/submission.csv), [аудит](../experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/independent_audit.json).
+
+**LB update07.09.2026 03:27 MSK:** `20260907_strong_stack_logistic_refit_r01` — **rejected**, user score **14.267863**, Δbest **-0.315208**. Best stat10-defects-only14.583071 remains. [Запись](../experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/leaderboard_result.json).
+
+`20260907_old_siglip_new_dino_stack_r01`: **historical/completed**, isolate newDINO meanfold1/2 test predictions insideunchanged learnedstack; oldSigLIPfixed. [Карточка](../experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/experiment.json).
+
+`20260907_dino_fold12_test_inference_r01`: **historical/completed** GPU inference only, no retraining; ownheldreplay then669test/fold. [Карточка](../experiments/dino/reports/20260907_dino_fold12_test_inference_r01/experiment.json).
+
+`20260907_old_siglip_new_dino_ablation_r01`: **historical/completed**, oldbestblend byte-exactcontrol; replaceDINOonly candidate669rows,86objects102cells changed. No scoreclaim. [Candidate](../experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/candidate_old_siglip_new_dino.csv).
+
+**LB07.09.2026 03:37:** `20260907_old_siglip_new_dino_ablation_r01` score **14.581879**, Δbest **-0.001192**. Near-equal aggregate, no promotion. [Запись](../experiments/ensembles/reports/20260907_old_siglip_new_dino_ablation_r01/leaderboard_result.json).
+
+**LB07.09.2026 03:39:** `20260907_old_siglip_new_dino_stack_r01` **rejected**, score **14.209516**, Δoldstack **-0.058348**, Δbest **-0.373556**. [Запись](../experiments/ensembles/reports/20260907_old_siglip_new_dino_stack_r01/leaderboard_result.json).
+
+## Геометрические методы дефектов — 2026-09-07
+
+`20260907_hpr_visibility_probe_r01`: **historical/completed**, HPR feasibility на 48 SHA256-selected original-fold1/2 объектах, 512 area-weighted surface points, 6 осевых камер и radii10/100. Обработано 48/48 за 2.76s; fold0=0; synthetic contracts прошли. В выборке только 1 partial, 4 open и 0 scale positives, поэтому F1 и discrimination не заявляются. Это sampled-point visibility, а не exact triangle visibility. [Карточка](../experiments/geometry/reports/20260907_hpr_visibility_probe_r01/experiment.json), [результаты](../experiments/geometry/reports/20260907_hpr_visibility_probe_r01/results.json), [независимый аудит](../experiments/geometry/reports/20260907_hpr_visibility_probe_r01/independent_audit.json).
+
+[Обзор topology/volume/visibility методов](../experiments/geometry/reports/20260907_defect_methods_review_r01/research_topology_volume_metric_audit.md): для `intersection` приоритетен bounded CGAL exact-predicate self-intersection probe без repair; для `open` generalized winding дополняет уже имеющиеся boundary/welded-topology признаки, но малая проба не дала основания для F1 claim; для `partial` HPR требует более крупного label-blind cache и split-isolated проверки, желательно с фактическими render cameras.

@@ -1,0 +1,61 @@
+{
+  "id": "20260907_siglip_full_oof_fold2_s42_r01",
+  "card": "experiments/siglip/reports/20260907_siglip_full_oof_fold2_s42_r01/experiment.json",
+  "model_output": "experiments/siglip/models/20260907_siglip_full_oof_fold2_s42_r01/finetune",
+  "stages": [
+    {
+      "name": "frozen_head",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/train_frozen_views.py",
+        "--cache",
+        "data/siglip2_so400m384",
+        "--data",
+        "data/AIC_data",
+        "--output",
+        "experiments/siglip/models/20260907_siglip_full_oof_fold2_s42_r01/head",
+        "--fold",
+        "2",
+        "--epochs",
+        "40",
+        "--loss",
+        "bce",
+        "--seed",
+        "42",
+        "--device",
+        "cuda"
+      ],
+      "log": "experiments/siglip/reports/20260907_siglip_full_oof_fold2_s42_r01/head.log"
+    },
+    {
+      "name": "finetune",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/finetune_dinov2.py",
+        "--data",
+        "data/AIC_data",
+        "--head",
+        "experiments/siglip/models/20260907_siglip_full_oof_fold2_s42_r01/head/fold_2.pt",
+        "--backbone",
+        "vit_so400m_patch16_siglip_384.v2_webli",
+        "--output",
+        "experiments/siglip/models/20260907_siglip_full_oof_fold2_s42_r01/finetune",
+        "--epochs",
+        "3",
+        "--unfreeze-blocks",
+        "4",
+        "--grad-scale",
+        "1024",
+        "--batch-size",
+        "1",
+        "--accumulation",
+        "8",
+        "--workers",
+        "2"
+      ],
+      "log": "experiments/siglip/reports/20260907_siglip_full_oof_fold2_s42_r01/train.log"
+    }
+  ]
+}

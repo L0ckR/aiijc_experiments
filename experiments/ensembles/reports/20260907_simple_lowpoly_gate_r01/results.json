@@ -1,0 +1,685 @@
+{
+  "run_id": "20260907_simple_lowpoly_gate_r01",
+  "rows": 3003,
+  "ids_sha256": "396ec6b4212dfbf680999bdab5339068f6cdc4c0328a592ac884873ef2517106",
+  "summaries": [
+    {
+      "seed": 42,
+      "method": "logistic_gate",
+      "baseline_metrics": {
+        "quality_f1": 0.6866002214839424,
+        "artefacts_f1": 0.7035970641238057,
+        "score": 13.901972856077482
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.6866002214839424,
+        "artefacts_f1": 0.7032777519689161,
+        "score": 13.898779734528585
+      },
+      "score_delta": -0.003193121548896727,
+      "target_f1": {
+        "OUTPUT:lowpoly": {
+          "baseline": 0.6559571619812584,
+          "candidate": 0.6532797858099063,
+          "delta": -0.0026773761713521083
+        },
+        "OUTPUT:simple": {
+          "baseline": 0.7590808005930318,
+          "candidate": 0.7590808005930318,
+          "delta": 0.0
+        }
+      },
+      "changed_cells": 2,
+      "paired_row_bootstrap_95": [
+        -0.008690855549422283,
+        0.0
+      ],
+      "outer_score_deltas": [
+        0.0,
+        0.0,
+        -0.01043469408531017
+      ]
+    },
+    {
+      "seed": 42,
+      "method": "catboost_gate",
+      "baseline_metrics": {
+        "quality_f1": 0.6866002214839424,
+        "artefacts_f1": 0.7035970641238057,
+        "score": 13.901972856077482
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.6866002214839424,
+        "artefacts_f1": 0.7032648243513091,
+        "score": 13.898650458352515
+      },
+      "score_delta": -0.0033223977249665637,
+      "target_f1": {
+        "OUTPUT:lowpoly": {
+          "baseline": 0.6559571619812584,
+          "candidate": 0.6531713900134952,
+          "delta": -0.0027857719677631954
+        },
+        "OUTPUT:simple": {
+          "baseline": 0.7590808005930318,
+          "candidate": 0.7590808005930318,
+          "delta": 0.0
+        }
+      },
+      "changed_cells": 6,
+      "paired_row_bootstrap_95": [
+        -0.012024410938811592,
+        0.0037743546456558952
+      ],
+      "outer_score_deltas": [
+        -0.009451803658034663,
+        0.0,
+        -0.00041738776341126993
+      ]
+    },
+    {
+      "seed": 43,
+      "method": "logistic_gate",
+      "baseline_metrics": {
+        "quality_f1": 0.7336585365853658,
+        "artefacts_f1": 0.7060879937461373,
+        "score": 14.39746530331503
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7336585365853658,
+        "artefacts_f1": 0.7048421232027271,
+        "score": 14.38500659788093
+      },
+      "score_delta": -0.012458705434100992,
+      "target_f1": {
+        "OUTPUT:lowpoly": {
+          "baseline": 0.65,
+          "candidate": 0.6471371504660453,
+          "delta": -0.00286284953395477
+        },
+        "OUTPUT:simple": {
+          "baseline": 0.7552650689905592,
+          "candidate": 0.7509130752373996,
+          "delta": -0.004351993753159644
+        }
+      },
+      "changed_cells": 29,
+      "paired_row_bootstrap_95": [
+        -0.029320498756763413,
+        0.0010787901961647162
+      ],
+      "outer_score_deltas": [
+        -0.008440058944874096,
+        0.0,
+        -0.030960374711709093
+      ]
+    },
+    {
+      "seed": 43,
+      "method": "catboost_gate",
+      "baseline_metrics": {
+        "quality_f1": 0.7336585365853658,
+        "artefacts_f1": 0.7060879937461373,
+        "score": 14.39746530331503
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7336585365853658,
+        "artefacts_f1": 0.7052448481674228,
+        "score": 14.389033847527886
+      },
+      "score_delta": -0.00843145578714477,
+      "target_f1": {
+        "OUTPUT:lowpoly": {
+          "baseline": 0.65,
+          "candidate": 0.6469798657718121,
+          "delta": -0.0030201342281879207
+        },
+        "OUTPUT:simple": {
+          "baseline": 0.7552650689905592,
+          "candidate": 0.7529411764705882,
+          "delta": -0.0023238925199710048
+        }
+      },
+      "changed_cells": 44,
+      "paired_row_bootstrap_95": [
+        -0.030654835240077817,
+        0.01160691912534339
+      ],
+      "outer_score_deltas": [
+        -0.004721093533488485,
+        -0.029164921789783804,
+        0.008740139647800405
+      ]
+    }
+  ],
+  "per_outer": [
+    {
+      "outer": 0,
+      "seed": 42,
+      "method": "logistic_gate",
+      "fit_rows": 1396,
+      "calibration_rows": 599,
+      "held_rows": 1008,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 138,
+          "stat_correct": 53,
+          "baseline_correct": 85
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 126,
+          "stat_correct": 37,
+          "baseline_correct": 89
+        }
+      ],
+      "group_threshold": 1.01,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 0,
+        "OUTPUT:simple": 0
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.7220630372492837,
+        "artefacts_f1": 0.69744923099009,
+        "score": 14.195122682393738
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7220630372492837,
+        "artefacts_f1": 0.69744923099009,
+        "score": 14.195122682393738
+      },
+      "score_delta": 0.0,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o0_s42_lowpoly.joblib",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o0_s42_simple.joblib"
+      ]
+    },
+    {
+      "outer": 0,
+      "seed": 42,
+      "method": "catboost_gate",
+      "fit_rows": 1396,
+      "calibration_rows": 599,
+      "held_rows": 1008,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 138,
+          "stat_correct": 53,
+          "baseline_correct": 85
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 126,
+          "stat_correct": 37,
+          "baseline_correct": 89
+        }
+      ],
+      "group_threshold": 0.7,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 3,
+        "OUTPUT:simple": 0
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.7220630372492837,
+        "artefacts_f1": 0.69744923099009,
+        "score": 14.195122682393738
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7220630372492837,
+        "artefacts_f1": 0.6965040506242867,
+        "score": 14.185670878735703
+      },
+      "score_delta": -0.009451803658034663,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o0_s42_lowpoly.cbm",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o0_s42_simple.cbm"
+      ]
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "method": "logistic_gate",
+      "fit_rows": 1396,
+      "calibration_rows": 599,
+      "held_rows": 1008,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 100,
+          "stat_correct": 38,
+          "baseline_correct": 62
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 99,
+          "stat_correct": 27,
+          "baseline_correct": 72
+        }
+      ],
+      "group_threshold": 1.01,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 0,
+        "OUTPUT:simple": 0
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.7119741100323624,
+        "artefacts_f1": 0.7001884567274734,
+        "score": 14.121625667598359
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7119741100323624,
+        "artefacts_f1": 0.7001884567274734,
+        "score": 14.121625667598359
+      },
+      "score_delta": 0.0,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o1_s42_lowpoly.joblib",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o1_s42_simple.joblib"
+      ]
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "method": "catboost_gate",
+      "fit_rows": 1396,
+      "calibration_rows": 599,
+      "held_rows": 1008,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 100,
+          "stat_correct": 38,
+          "baseline_correct": 62
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 99,
+          "stat_correct": 27,
+          "baseline_correct": 72
+        }
+      ],
+      "group_threshold": 1.01,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 0,
+        "OUTPUT:simple": 0
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.7119741100323624,
+        "artefacts_f1": 0.7001884567274734,
+        "score": 14.121625667598359
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7119741100323624,
+        "artefacts_f1": 0.7001884567274734,
+        "score": 14.121625667598359
+      },
+      "score_delta": 0.0,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o1_s42_lowpoly.cbm",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o1_s42_simple.cbm"
+      ]
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "method": "logistic_gate",
+      "fit_rows": 1411,
+      "calibration_rows": 605,
+      "held_rows": 987,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 135,
+          "stat_correct": 49,
+          "baseline_correct": 86
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 120,
+          "stat_correct": 41,
+          "baseline_correct": 79
+        }
+      ],
+      "group_threshold": 0.9,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 2,
+        "OUTPUT:simple": 0
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.6040816326530613,
+        "artefacts_f1": 0.7070284558314713,
+        "score": 13.111100884845326
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.6040816326530613,
+        "artefacts_f1": 0.7059849864229404,
+        "score": 13.100666190760016
+      },
+      "score_delta": -0.01043469408531017,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o2_s42_lowpoly.joblib",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o2_s42_simple.joblib"
+      ]
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "method": "catboost_gate",
+      "fit_rows": 1411,
+      "calibration_rows": 605,
+      "held_rows": 987,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 135,
+          "stat_correct": 49,
+          "baseline_correct": 86
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 120,
+          "stat_correct": 41,
+          "baseline_correct": 79
+        }
+      ],
+      "group_threshold": 0.7,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 3,
+        "OUTPUT:simple": 0
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.6040816326530613,
+        "artefacts_f1": 0.7070284558314713,
+        "score": 13.111100884845326
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.6040816326530613,
+        "artefacts_f1": 0.7069867170551302,
+        "score": 13.110683497081915
+      },
+      "score_delta": -0.00041738776341126993,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o2_s42_lowpoly.cbm",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o2_s42_simple.cbm"
+      ]
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "method": "logistic_gate",
+      "fit_rows": 1396,
+      "calibration_rows": 599,
+      "held_rows": 1008,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 124,
+          "stat_correct": 53,
+          "baseline_correct": 71
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 140,
+          "stat_correct": 41,
+          "baseline_correct": 99
+        }
+      ],
+      "group_threshold": 0.9,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 1,
+        "OUTPUT:simple": 2
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.7346938775510204,
+        "artefacts_f1": 0.7118708202513363,
+        "score": 14.465646978023567
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7346938775510204,
+        "artefacts_f1": 0.7110268143568488,
+        "score": 14.457206919078693
+      },
+      "score_delta": -0.008440058944874096,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o0_s43_lowpoly.joblib",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o0_s43_simple.joblib"
+      ]
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "method": "catboost_gate",
+      "fit_rows": 1396,
+      "calibration_rows": 599,
+      "held_rows": 1008,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 124,
+          "stat_correct": 53,
+          "baseline_correct": 71
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 140,
+          "stat_correct": 41,
+          "baseline_correct": 99
+        }
+      ],
+      "group_threshold": 0.5,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 16,
+        "OUTPUT:simple": 3
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.7346938775510204,
+        "artefacts_f1": 0.7118708202513363,
+        "score": 14.465646978023567
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7346938775510204,
+        "artefacts_f1": 0.7113987108979876,
+        "score": 14.460925884490079
+      },
+      "score_delta": -0.004721093533488485,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o0_s43_lowpoly.cbm",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o0_s43_simple.cbm"
+      ]
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "method": "logistic_gate",
+      "fit_rows": 1396,
+      "calibration_rows": 599,
+      "held_rows": 1008,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 104,
+          "stat_correct": 29,
+          "baseline_correct": 75
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 107,
+          "stat_correct": 32,
+          "baseline_correct": 75
+        }
+      ],
+      "group_threshold": 1.01,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 0,
+        "OUTPUT:simple": 0
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.7257142857142858,
+        "artefacts_f1": 0.7018211448111631,
+        "score": 14.275354305254488
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7257142857142858,
+        "artefacts_f1": 0.7018211448111631,
+        "score": 14.275354305254488
+      },
+      "score_delta": 0.0,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o1_s43_lowpoly.joblib",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o1_s43_simple.joblib"
+      ]
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "method": "catboost_gate",
+      "fit_rows": 1396,
+      "calibration_rows": 599,
+      "held_rows": 1008,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 104,
+          "stat_correct": 29,
+          "baseline_correct": 75
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 107,
+          "stat_correct": 32,
+          "baseline_correct": 75
+        }
+      ],
+      "group_threshold": 0.5,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 8,
+        "OUTPUT:simple": 9
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.7257142857142858,
+        "artefacts_f1": 0.7018211448111631,
+        "score": 14.275354305254488
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7257142857142858,
+        "artefacts_f1": 0.6989046526321846,
+        "score": 14.246189383464705
+      },
+      "score_delta": -0.029164921789783804,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o1_s43_lowpoly.cbm",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o1_s43_simple.cbm"
+      ]
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "method": "logistic_gate",
+      "fit_rows": 1411,
+      "calibration_rows": 605,
+      "held_rows": 987,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 125,
+          "stat_correct": 48,
+          "baseline_correct": 77
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 140,
+          "stat_correct": 55,
+          "baseline_correct": 85
+        }
+      ],
+      "group_threshold": 0.7,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 8,
+        "OUTPUT:simple": 18
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.7409638554216867,
+        "artefacts_f1": 0.7027376763238087,
+        "score": 14.437015317454955
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7409638554216867,
+        "artefacts_f1": 0.699641638852638,
+        "score": 14.406054942743246
+      },
+      "score_delta": -0.030960374711709093,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o2_s43_lowpoly.joblib",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/logistic_gate_o2_s43_simple.joblib"
+      ]
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "method": "catboost_gate",
+      "fit_rows": 1411,
+      "calibration_rows": 605,
+      "held_rows": 987,
+      "gate_fit_counts": [
+        {
+          "target": "OUTPUT:lowpoly",
+          "fit_disagreements": 125,
+          "stat_correct": 48,
+          "baseline_correct": 77
+        },
+        {
+          "target": "OUTPUT:simple",
+          "fit_disagreements": 140,
+          "stat_correct": 55,
+          "baseline_correct": 85
+        }
+      ],
+      "group_threshold": 0.7,
+      "zero_change_enabled": true,
+      "changed_rows_by_target": {
+        "OUTPUT:lowpoly": 3,
+        "OUTPUT:simple": 5
+      },
+      "baseline_metrics": {
+        "quality_f1": 0.7409638554216867,
+        "artefacts_f1": 0.7027376763238087,
+        "score": 14.437015317454955
+      },
+      "candidate_metrics": {
+        "quality_f1": 0.7409638554216867,
+        "artefacts_f1": 0.7036116902885887,
+        "score": 14.445755457102756
+      },
+      "score_delta": 0.008740139647800405,
+      "model_files": [
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o2_s43_lowpoly.cbm",
+        "experiments/ensembles/models/20260907_simple_lowpoly_gate_r01/catboost_gate_o2_s43_simple.cbm"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv": "5f41e72ef0a1f4f7048e61f3a75eb8319f4e7610503c46f6139b973754e4a249",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv": "7d9bb4dba119922fbed7142fb90c499cf61b564fa4c6c2d408c10c6c5334bc44",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/predictions.npz": "7d2593693a422ddd57495a97e8348ef2f7c49be776b63a290dd2ed15b9c54821",
+    "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/splits.npz": "7061683dbbdfa041ef2d6ef0bb2816f9793db6eaef352b492158daad86486380"
+  },
+  "config_sha256": "9a82222ff4b7b6005a5f87abf84231733a072f1bbff9c5b06736be2ddc092904",
+  "script_sha256": "fb94c1c32bb73e812a130596ec53acceaaa2624ea09e0c12cf36c69a737ddd19",
+  "note": "Exploratory reused fold0. Only lowpoly/simple may change; exact current baseline is matched on held. Gate-label decisions are cross-fitted inside fit; group threshold/disable uses calibration only; no held selection."
+}

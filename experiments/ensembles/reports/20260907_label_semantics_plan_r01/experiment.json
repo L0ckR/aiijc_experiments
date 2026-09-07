@@ -1,0 +1,67 @@
+{
+  "id": "20260907_label_semantics_plan_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Semantics-conditioned quality/noisy/simple/lowpoly/open/set experts may add information beyond existing SigLIP+DINO probabilities; four distinct proposals only",
+  "baseline_id": "full_refit_blend_latest",
+  "created_at": "2026-09-06T21:58:03.543546+00:00",
+  "updated_at": "2026-09-06T21:58:03.543546+00:00",
+  "state": "prepared",
+  "execution_status": "prepared",
+  "decision": {
+    "status": "PLAN_ONLY",
+    "reason": "No training or inference; proposals require concrete matched protocol and leakage audit before execution"
+  },
+  "protocol": {
+    "data": "AIC_data existing labeled train",
+    "target": "quality and 10 defect labels",
+    "split": null,
+    "split_source": "Existing splits must be pinned per future run; no new split created",
+    "fold": null,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "proposed train-only semantic neighborhoods and raw-mesh diagnostics; details in README",
+    "calibration": "disjoint fit/calibration/evaluation; residual source predictions OOF",
+    "metric": "10 * F1(quality) + 10 * support-weighted F1(defects)",
+    "metric_weights_source": "reports/single19_error_oracle_audit/audit.json:folds.0.score_weight"
+  },
+  "provenance": {
+    "commit": null,
+    "command": null,
+    "config": null,
+    "dependencies": null,
+    "compute": "documentation only",
+    "registry_read_sha256": "aa64d59d6f3642c09deb6d6d8268d3daafaa7dba849b4a3ecd10de153828150d",
+    "user_definitions": "Provided by parent agent from user on this turn; preserved in README; no label changes"
+  },
+  "artifacts": {
+    "plan": "experiments/ensembles/reports/20260907_label_semantics_plan_r01/README.md",
+    "results": null,
+    "predictions": null,
+    "weights": null
+  },
+  "ensemble": {
+    "component_ids": [
+      "full_refit_blend_latest"
+    ],
+    "additional_experts": "four planned hypotheses; not trained",
+    "prediction_sources": null,
+    "sample_target_alignment": "must verify before any blend; not performed in this planning-only task",
+    "weights": "future alpha grid 0,0.1,0.2 on calibration only",
+    "meta_training": "OOF only; do not use in-sample base predictions",
+    "independent_evaluation": null
+  },
+  "observations": {
+    "measured_new_results": false,
+    "old_rejected_recipes": "listed with source metrics in README",
+    "limitations": [
+      "historical folds reused",
+      "no semantic category or part annotations",
+      "no claimed score gain",
+      "registry owned by parent and not edited"
+    ],
+    "next_step": "Select one proposal, define matched immutable run and train-only diagnostic review"
+  }
+}

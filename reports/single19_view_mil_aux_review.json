@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "artifact_manifest_sha256": "7b09c9d93339af0bd6925ce0f415d32040e485ec7bd046d7edc8906e11375afd",
+  "verified": "all artifact/source hashes; exact calibration+screen IDs; calibration-only thresholds; all4 score/AP results; both init hashes;1000 paired bootstrap",
+  "decision": {
+    "mean_delta": 0.0012691817595404942,
+    "seed_deltas": [
+      0.01374666881110187,
+      -0.011208305292020881
+    ],
+    "quality_ap_deltas": [
+      0.0037726456799103136,
+      -0.0013601478045194293
+    ],
+    "ci95": [
+      -0.1800912467814832,
+      0.18385378400382707
+    ],
+    "advance": false,
+    "seconds": 65.82841259802808
+  },
+  "quality_f1_deltas": [
+    0.008115236356258881,
+    0.012997903563941371
+  ],
+  "defect_f1_deltas": [
+    -0.006740569475149005,
+    -0.014118734093143348
+  ],
+  "tests": "3 PASS; zero original AdamW+RNG exact; permutation/geometry exclusion; uniform-token identity"
+}

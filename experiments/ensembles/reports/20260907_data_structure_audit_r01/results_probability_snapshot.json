@@ -1,0 +1,215 @@
+{
+  "rows_train": 8964,
+  "rows_test": 669,
+  "prevalence": {
+    "OUTPUT:abstract": 0.13319946452476572,
+    "OUTPUT:artifacts": 0.04852744310575636,
+    "OUTPUT:intersection": 0.011936635430611334,
+    "OUTPUT:lowpoly": 0.12349397590361445,
+    "OUTPUT:noisy": 0.284359660865685,
+    "OUTPUT:open": 0.0606871932173137,
+    "OUTPUT:partial": 0.04194556001784917,
+    "OUTPUT:scale": 0.011936635430611334,
+    "OUTPUT:set": 0.10441767068273092,
+    "OUTPUT:simple": 0.21519410977242304,
+    "OUTPUT:quality": 0.1530566711289603
+  },
+  "defect_cooccurrence_counts": [
+    [
+      1194,
+      25,
+      17,
+      50,
+      41,
+      62,
+      20,
+      12,
+      102,
+      180
+    ],
+    [
+      25,
+      435,
+      25,
+      82,
+      172,
+      43,
+      29,
+      16,
+      41,
+      31
+    ],
+    [
+      17,
+      25,
+      107,
+      28,
+      23,
+      16,
+      22,
+      13,
+      15,
+      20
+    ],
+    [
+      50,
+      82,
+      28,
+      1107,
+      101,
+      58,
+      49,
+      16,
+      82,
+      101
+    ],
+    [
+      41,
+      172,
+      23,
+      101,
+      2549,
+      98,
+      40,
+      16,
+      64,
+      98
+    ],
+    [
+      62,
+      43,
+      16,
+      58,
+      98,
+      544,
+      27,
+      18,
+      59,
+      214
+    ],
+    [
+      20,
+      29,
+      22,
+      49,
+      40,
+      27,
+      376,
+      21,
+      44,
+      35
+    ],
+    [
+      12,
+      16,
+      13,
+      16,
+      16,
+      18,
+      21,
+      107,
+      25,
+      19
+    ],
+    [
+      102,
+      41,
+      15,
+      82,
+      64,
+      59,
+      44,
+      25,
+      936,
+      70
+    ],
+    [
+      180,
+      31,
+      20,
+      101,
+      98,
+      214,
+      35,
+      19,
+      70,
+      1929
+    ]
+  ],
+  "stat_oof_ap": {
+    "OUTPUT:abstract": 0.718679287865027,
+    "OUTPUT:artifacts": 0.19437438274081198,
+    "OUTPUT:intersection": 0.041875259756169764,
+    "OUTPUT:lowpoly": 0.6162991887752516,
+    "OUTPUT:noisy": 0.884479780623374,
+    "OUTPUT:open": 0.23092347920461825,
+    "OUTPUT:partial": 0.5619194738010704,
+    "OUTPUT:scale": 0.16603069615082722,
+    "OUTPUT:set": 0.6187728525838802,
+    "OUTPUT:simple": 0.7778601980467438,
+    "OUTPUT:quality": 0.6483309261360384
+  },
+  "stat_probability_train_test_shift": {
+    "OUTPUT:abstract": {
+      "train_mean_probability": 0.13540386247894107,
+      "test_mean_probability": 0.13701573529740038,
+      "delta": 0.0016118728184593145
+    },
+    "OUTPUT:artifacts": {
+      "train_mean_probability": 0.018504318152779742,
+      "test_mean_probability": 0.029498279133370015,
+      "delta": 0.010993960980590273
+    },
+    "OUTPUT:intersection": {
+      "train_mean_probability": 0.0008972695146996731,
+      "test_mean_probability": 0.000928902326256876,
+      "delta": 3.163281155720292e-05
+    },
+    "OUTPUT:lowpoly": {
+      "train_mean_probability": 0.11341037508303287,
+      "test_mean_probability": 0.13051966839875154,
+      "delta": 0.01710929331571867
+    },
+    "OUTPUT:noisy": {
+      "train_mean_probability": 0.29040843347024,
+      "test_mean_probability": 0.2831714355998483,
+      "delta": -0.00723699787039167
+    },
+    "OUTPUT:open": {
+      "train_mean_probability": 0.03527247886501669,
+      "test_mean_probability": 0.05445897411176667,
+      "delta": 0.01918649524674998
+    },
+    "OUTPUT:partial": {
+      "train_mean_probability": 0.03075661754325626,
+      "test_mean_probability": 0.037779392815971174,
+      "delta": 0.007022775272714915
+    },
+    "OUTPUT:scale": {
+      "train_mean_probability": 0.0034246209451419766,
+      "test_mean_probability": 0.0046070734976163714,
+      "delta": 0.0011824525524743949
+    },
+    "OUTPUT:set": {
+      "train_mean_probability": 0.10000968104281996,
+      "test_mean_probability": 0.12587953861439452,
+      "delta": 0.02586985757157456
+    },
+    "OUTPUT:simple": {
+      "train_mean_probability": 0.2222838345950157,
+      "test_mean_probability": 0.23272364399053191,
+      "delta": 0.010439809395516225
+    },
+    "OUTPUT:quality": {
+      "train_mean_probability": 0.15249067709739533,
+      "test_mean_probability": 0.16973855041474678,
+      "delta": 0.017247873317351448
+    }
+  },
+  "directions": [
+    "Use joint defect-aware heads/calibration for frequent co-occurring defect blocks; validate on untouched folds.",
+    "Investigate quality-conditioned thresholds only with split-isolated calibration.",
+    "Largest train/test probability shifts are exploratory covariate signals, not test-label evidence."
+  ],
+  "caveat": "Read-only descriptive audit; OOF/stat model selection reused development labels; no test labels used."
+}

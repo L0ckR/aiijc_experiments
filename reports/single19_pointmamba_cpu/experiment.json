@@ -1,0 +1,59 @@
+{
+  "id": "single19_pointmamba_cpu",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Bounded raw-mesh input feasibility for pointmamba; not classifier validation",
+  "baseline_id": null,
+  "created_at": "2026-09-06T21:33:44.537785+00:00",
+  "updated_at": "2026-09-06T21:33:44.537785+00:00",
+  "state": "blocked",
+  "execution_status": "completed",
+  "decision": {
+    "summary": "CPU reference completed; native pretrained/GPU not validated",
+    "source": "reports/single19_pointmamba_cpu/decision.json"
+  },
+  "protocol": {
+    "dataset": "AIC_data/train",
+    "target": "3D mesh defects and quality; no classification scores measured",
+    "split_source": "reports/single19_pointsam_cpu/audit.json",
+    "split_sha256": "55789f138dc378d99924e69a0a696ddea4558b020b18445b71e827c17499dbd4",
+    "fold": 2,
+    "seed": null,
+    "preprocessing": "4096 surface XYZ, FPS2048, 128x32 grouping, Hilbert order",
+    "calibration": null,
+    "metric": "10 * (F1 quality + support-weighted F1 defects)",
+    "metric_source": "src/metrics.py",
+    "weights": [
+      10,
+      10
+    ]
+  },
+  "provenance": {
+    "commit": null,
+    "source_hashes": {
+      "src/single19_pointmamba_cpu.py": "c848f6b4386fb0aaf5f704a0b5d3abb8a41138c52845a49f69d134e1ec501f59",
+      "scripts/single19_pointmamba_cpu_audit.py": "b6fd333aeee1c6eba59e2e26f4525592af61fd19c8334fd2f15a4738c3a68f7b",
+      "tests/test_single19_pointmamba_cpu.py": "616529d7f1e07ab15178aa6e018abbddb222da5c50e0d865528fb1329bf5254a",
+      "reports/single19_pointmamba_candidate/metadata/converted_hilbert.py": "55f3993f83ac5f8add4826597d848db94843f46593574b5b8df21ceb3fa737e8",
+      "reports/single19_pointmamba_candidate/metadata/converted_model.py": "79fcd17b6bdb6503ea4080c45e3e0c6e6f9ffa3c0c84bc209fe9cc7a29b770e4"
+    },
+    "command": null,
+    "reproduction_command": ".venv/bin/python scripts/single19_pointmamba_cpu_audit.py",
+    "configuration": "scripts/single19_pointmamba_cpu_audit.py",
+    "dependencies": null,
+    "device": "CPU",
+    "path_exception": "Existing single19 campaign pinned paths preserved",
+    "registration_note": "Retrospective registration; exact original shell invocation and start time not recorded; created_at is card creation time"
+  },
+  "artifacts": {
+    "result": "reports/single19_pointmamba_cpu/audit.json",
+    "decision": "reports/single19_pointmamba_cpu/decision.json",
+    "report": "reports/single19_pointmamba_cpu/README.md"
+  },
+  "observations": {
+    "processed_meshes": 8,
+    "seconds": 14.783492370013846,
+    "score": null,
+    "limitations": "Eight training meshes, no pretrained forward or classifier score. See primary decision for blockers."
+  }
+}

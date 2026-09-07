@@ -1,0 +1,32 @@
+{
+  "scores": {
+    "pretrained": {
+      "42": 13.342924850112155,
+      "43": 13.78005370182144
+    },
+    "random": {
+      "42": 13.450330615133787,
+      "43": 13.61862095583762
+    },
+    "zero": {
+      "42": 13.423466285274266,
+      "43": 13.70375284163077
+    }
+  },
+  "pretraining_deltas": {
+    "random": {
+      "42": -0.1074057650216318,
+      "43": 0.16143274598382007
+    },
+    "zero": {
+      "42": -0.08054143516211099,
+      "43": 0.0763008601906705
+    }
+  },
+  "components": 64,
+  "original_siglip_baseline": {
+    "42": 13.625639349275325,
+    "43": 13.546129700983231
+  },
+  "note": "One SigLIP2+local3D-stem head per run. No prediction averaging. The 3D stem is not a full Mamba encoder. Reused development screen; verify any gain on expanded split."
+}

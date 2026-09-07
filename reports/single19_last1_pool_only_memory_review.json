@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-09-06T17:25:56.808499+00:00",
+  "source_status": {
+    "stage": "waiting_free_gpu",
+    "time": 1788715543.2770405,
+    "pipeline_pid": 449822,
+    "free_bytes": 2584739840,
+    "required_bytes": 4294967296
+  },
+  "source_review": "Before smoke wait_memory(4GiB); after smoke wait_memory(max(4GiB,max(allocated,reserved)+.75GiB)); cap3.5GiB; no forced launch on last1 exit.",
+  "current_memory_condition_satisfied": false,
+  "no_gpu_query_or_action_by_reviewer": true
+}

@@ -1,0 +1,71 @@
+{
+  "status": "fail",
+  "decision": "NO_GO_PRIORITY_AND_SHARED_LEASE_PROOF_NOT_FAIL_CLOSED",
+  "audit_type": "independent_read_only_static_and_cpu_contract_audit",
+  "package": "reports/single19_pointsam_t4_smoke_package_v2",
+  "package_manifest_sha256": "16c785aff049aae1607637eee74c7d6b0b0f60f050027e08427d1c45dfa17876",
+  "runner_sha256": "4cebb9a42a7ee55280da9bd371e0e1c46822f6ecb1dd572f5bbd80a2dc1b6ddf",
+  "checks": {
+    "manifest_inventory_and_all_hashes_exact": true,
+    "manifest_paths_relative_contained_and_nonsymlink": true,
+    "runner_syntax_valid_and_inert_without_execute": true,
+    "package_verified_before_any_network_action": true,
+    "checkpoint_url_revision_size_and_sha_pinned": true,
+    "strict_484_pc_encoder_subset_guard_present": true,
+    "strict_encoder_load_present": true,
+    "direct_encoder_only_1024x256_forward_contract_present": true,
+    "two_inference_forwards_shape_finite_exact_repeat_gates_present": true,
+    "source_config_hash_and_1024x256_literals_pinned": true,
+    "readme_512x64_override_not_selected": true,
+    "pointsam_torkit3d_apex_commits_clean_checkout_guards_present": true,
+    "native_wheels_built_only_from_pinned_sources_exact_count_two": true,
+    "native_wheel_hashes_recorded_in_result": true,
+    "native_extension_import_and_semantic_checks_present": true,
+    "raw_fixture_hash_valid_shapes_indices_and_finite": true,
+    "raw_fixture_bitwise_matches_aic_source": true,
+    "deterministic_10000_surface_xyz_neutral_rgb_fixture_contract": true,
+    "no_decoder_prompt_mask_model_construction": true,
+    "no_feature_or_dataset_cache": true,
+    "no_optimizer_training_or_backward": true,
+    "internal_285_second_alarm_present": true,
+    "documented_external_300_second_timeout_present": true,
+    "t4_free_11gib_and_peak_12gib_gates_present": true,
+    "lease_acquired_before_network": true,
+    "lease_is_exclusive_nonblocking": true,
+    "priority_json_schema_and_order_fields_checked": true,
+    "shared_lease_path_is_authoritatively_bound": false,
+    "priority_proof_contains_verifiable_predecessor_evidence": false
+  },
+  "fixture": {
+    "package_sha256": "af4af160bfb64ad117369c184594f2bd1426e89ad665a0975ecfdff4801f8363",
+    "aic_source": "data/AIC_data/train/76c12ae0-9528-4dea-9f11-d21dba9c3a2b.npz",
+    "aic_source_sha256": "af4af160bfb64ad117369c184594f2bd1426e89ad665a0975ecfdff4801f8363",
+    "vertices": [1858, 3],
+    "faces": [3712, 3],
+    "arrays_bitwise_equal": true
+  },
+  "blocking_findings": [
+    {
+      "id": "shared_lease_path_not_bound",
+      "evidence": "verify_priority_and_lock checks only lease_path.name and is_file; an arbitrary /tmp/single19_gpu_start.lease is accepted instead of the required shared /content/reports lease",
+      "impact": "execution can acquire an unrelated lock and run concurrently with the actual shared GPU owner"
+    },
+    {
+      "id": "priority_proof_is_self_assertion",
+      "evidence": "the proof checks four caller-supplied JSON fields only and has no predecessor process identities, terminal status paths, artifact hashes, signatures, or trusted manifest binding",
+      "impact": "a newly created JSON file can claim all five predecessors complete without proving any completion"
+    }
+  ],
+  "negative_reproduction": {
+    "temporary_unrelated_lease_basename": "accepted",
+    "temporary_self_asserted_priority_json": "accepted",
+    "gpu_used": false,
+    "network_used": false
+  },
+  "limitations": [
+    "No CUDA/native build/forward was executed; this audit verifies the executable contract and its fail-closed guards only.",
+    "Actual checkpoint bytes and future wheel bytes are intentionally absent from this prepared package."
+  ],
+  "no_gpu_colab_network": true,
+  "package_persistently_unchanged": true
+}

@@ -1,0 +1,61 @@
+{
+  "verdict": "reject_fixed_curriculum",
+  "results": [
+    {
+      "seed": 42,
+      "zero": {
+        "score": 13.325875148188402,
+        "quality_f1": 0.6774193548387096,
+        "quality_ap": 0.7402393827642434,
+        "selected_FP": 18,
+        "selected_FN": 9
+      },
+      "curriculum": {
+        "score": 13.309796055247036,
+        "quality_f1": 0.6754966887417219,
+        "quality_ap": 0.7508159815967347,
+        "selected_FP": 18,
+        "selected_FN": 9
+      }
+    },
+    {
+      "seed": 43,
+      "zero": {
+        "score": 13.6197483379381,
+        "quality_f1": 0.6981132075471698,
+        "quality_ap": 0.7529707270611621,
+        "selected_FP": 27,
+        "selected_FN": 5
+      },
+      "curriculum": {
+        "score": 13.335236102670379,
+        "quality_f1": 0.6755852842809364,
+        "quality_ap": 0.7526187137074618,
+        "selected_FP": 27,
+        "selected_FN": 5
+      }
+    }
+  ],
+  "decision": {
+    "mean_delta": -0.15029566410454365,
+    "seed_deltas": [
+      -0.016079092941366113,
+      -0.2845122352677212
+    ],
+    "quality_ap_deltas": [
+      0.01057659883249129,
+      -0.00035201335370027564
+    ],
+    "ci95": [
+      -0.38239770602918716,
+      0.038385316969692065
+    ],
+    "advance": false,
+    "seconds": 47.92648611200275
+  },
+  "independent_replay": "Every artifactSHA, train1553miningID/weight/membership/classbudget, pairedwarmupprobabilityequality, all4savedscore/AP verified.",
+  "tests_passed": 3,
+  "novelty": "Delayed one-shot model-error mining after2epochs, unlike prelabel strataweighting, onlineASL or scalarpairranking.",
+  "protocol": "Topquarter actualFP andFN usingfixedp.5 afterwarmup,rawfactor2,class-populationmean1,remaining6epochsstatic. Same8epochs64batch1553/500/1021 andseeds42/43; onlycalibrationthresholds,1000pairedscreenbootstrap. No hyperparameter rescue.",
+  "note": "Inputfeature std is retained as unused provenance from previous runner; no feature perturbation is applied. Both qualityF1 deltas negative; QAP mixed. Reuseddevelopmentfold,notpristinevalidation."
+}

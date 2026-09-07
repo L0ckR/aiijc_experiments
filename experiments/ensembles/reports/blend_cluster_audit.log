@@ -1,0 +1,556 @@
+{
+  "method": "8 KMeans clusters over PCA-32 of label-free stat_v1 features; all source thresholds cross-fit by fold",
+  "cluster_summary": {
+    "0": {
+      "train": 1735,
+      "test": 128,
+      "scores": {
+        "base_image": 13.362949262333743,
+        "runA_image": 12.919766774138314,
+        "geometry": 11.039914675800734,
+        "runB_image": 13.356113513412819,
+        "blend": 13.779748778815936,
+        "best_source_minus_blend": -0.41679951648219316
+      }
+    },
+    "1": {
+      "train": 1119,
+      "test": 85,
+      "scores": {
+        "base_image": 13.648993500275974,
+        "runA_image": 13.193221344190693,
+        "geometry": 10.740900572851654,
+        "runB_image": 13.837780908866346,
+        "blend": 14.1960930521379,
+        "best_source_minus_blend": -0.35831214327155436
+      }
+    },
+    "2": {
+      "train": 1295,
+      "test": 100,
+      "scores": {
+        "base_image": 13.509085047104923,
+        "runA_image": 12.324780172128463,
+        "geometry": 10.82909182267031,
+        "runB_image": 13.081194921803139,
+        "blend": 14.043696106360448,
+        "best_source_minus_blend": -0.5346110592555249
+      }
+    },
+    "3": {
+      "train": 1584,
+      "test": 122,
+      "scores": {
+        "base_image": 14.640408695526299,
+        "runA_image": 14.216694903609701,
+        "geometry": 12.190118257846972,
+        "runB_image": 15.01741928930465,
+        "blend": 15.286065656912227,
+        "best_source_minus_blend": -0.26864636760757676
+      }
+    },
+    "4": {
+      "train": 463,
+      "test": 28,
+      "scores": {
+        "base_image": 11.74422695220958,
+        "runA_image": 10.966586321762248,
+        "geometry": 6.944117010634092,
+        "runB_image": 11.661517914340955,
+        "blend": 11.784295429509504,
+        "best_source_minus_blend": -0.0400684772999238
+      }
+    },
+    "5": {
+      "train": 453,
+      "test": 31,
+      "scores": {
+        "base_image": 11.925596886881863,
+        "runA_image": 11.68509190216552,
+        "geometry": 10.300340533379455,
+        "runB_image": 12.689853158175925,
+        "blend": 13.09298037356749,
+        "best_source_minus_blend": -0.4031272153915655
+      }
+    },
+    "6": {
+      "train": 1666,
+      "test": 127,
+      "scores": {
+        "base_image": 13.569632163361248,
+        "runA_image": 13.357901648609678,
+        "geometry": 10.690615129482353,
+        "runB_image": 14.039254547086175,
+        "blend": 14.346105021462051,
+        "best_source_minus_blend": -0.3068504743758762
+      }
+    },
+    "7": {
+      "train": 649,
+      "test": 48,
+      "scores": {
+        "base_image": 14.748778776214362,
+        "runA_image": 14.2725179093059,
+        "geometry": 12.274847078630437,
+        "runB_image": 14.451596430787767,
+        "blend": 15.01695361515656,
+        "best_source_minus_blend": -0.2681748389421976
+      }
+    }
+  },
+  "overall_crossfit": {
+    "base_image": {
+      "quality_f1": 0.7008431703204048,
+      "artefacts_f1": 0.6891183936301468,
+      "score": 13.899615639505516
+    },
+    "runA_image": {
+      "quality_f1": 0.6699060576611597,
+      "artefacts_f1": 0.6695024859488246,
+      "score": 13.394085436099843
+    },
+    "geometry": {
+      "quality_f1": 0.5421994884910486,
+      "artefacts_f1": 0.5995944919641506,
+      "score": 11.417939804551992
+    },
+    "runB_image": {
+      "quality_f1": 0.7114514444831187,
+      "artefacts_f1": 0.6878890902266108,
+      "score": 13.993405347097294
+    },
+    "blend": {
+      "quality_f1": 0.7364157948025649,
+      "artefacts_f1": 0.7069105754266276,
+      "score": 14.433263702291924
+    }
+  },
+  "exploratory_cluster_gate": {
+    "free": {
+      "quality_f1": 0.7294277006434134,
+      "artefacts_f1": 0.7033270664802049,
+      "score": 14.327547671236186
+    },
+    "shrunk_600": {
+      "quality_f1": 0.7336956521739131,
+      "artefacts_f1": 0.7042665994009909,
+      "score": 14.37962251574904
+    }
+  },
+  "gate_choices": [
+    {
+      "held_fold": 0,
+      "cluster": 0,
+      "fit_rows": 1172,
+      "valid_rows": 563,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 13.846808609739734,
+        "runA_image": 13.949926760790126,
+        "geometry": 11.231848899527069,
+        "runB_image": 14.028073916399295,
+        "blend": 14.382001113499058
+      },
+      "held_score": 12.918530857168093,
+      "held_blend_score": 12.918530857168093
+    },
+    {
+      "held_fold": 0,
+      "cluster": 1,
+      "fit_rows": 760,
+      "valid_rows": 359,
+      "choice": "runB_image",
+      "shrunk_choice": "runB_image",
+      "fit_scores": {
+        "base_image": 13.770269094063856,
+        "runA_image": 13.795361224436018,
+        "geometry": 11.457919753652114,
+        "runB_image": 14.351070587758388,
+        "blend": 14.190841839246616
+      },
+      "held_score": 13.623249719553968,
+      "held_blend_score": 14.295014318705523
+    },
+    {
+      "held_fold": 0,
+      "cluster": 2,
+      "fit_rows": 839,
+      "valid_rows": 456,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 13.764477388295898,
+        "runA_image": 13.554436568412708,
+        "geometry": 11.14993424908401,
+        "runB_image": 13.686454007240986,
+        "blend": 14.158789102716781
+      },
+      "held_score": 13.917984625614356,
+      "held_blend_score": 13.917984625614356
+    },
+    {
+      "held_fold": 0,
+      "cluster": 3,
+      "fit_rows": 1066,
+      "valid_rows": 518,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 14.887660247295676,
+        "runA_image": 15.11406181113248,
+        "geometry": 12.810954365436674,
+        "runB_image": 15.424328743151927,
+        "blend": 15.58840730142029
+      },
+      "held_score": 14.937559789472095,
+      "held_blend_score": 14.937559789472095
+    },
+    {
+      "held_fold": 0,
+      "cluster": 4,
+      "fit_rows": 294,
+      "valid_rows": 169,
+      "choice": "base_image",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 13.28626102066917,
+        "runA_image": 11.581086629757493,
+        "geometry": 7.896050539575869,
+        "runB_image": 10.59344983717162,
+        "blend": 11.74470521407709
+      },
+      "held_score": 7.180492888725927,
+      "held_blend_score": 6.996391571919471
+    },
+    {
+      "held_fold": 0,
+      "cluster": 5,
+      "fit_rows": 311,
+      "valid_rows": 142,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 12.970472336105452,
+        "runA_image": 12.497644381580225,
+        "geometry": 9.974283473661906,
+        "runB_image": 13.234101621420152,
+        "blend": 13.552395615209347
+      },
+      "held_score": 12.27594551348179,
+      "held_blend_score": 12.27594551348179
+    },
+    {
+      "held_fold": 0,
+      "cluster": 6,
+      "fit_rows": 1071,
+      "valid_rows": 595,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 13.753115328857913,
+        "runA_image": 13.939911082059771,
+        "geometry": 10.805145149870985,
+        "runB_image": 14.099583920608637,
+        "blend": 14.466132256379725
+      },
+      "held_score": 14.307488787693083,
+      "held_blend_score": 14.307488787693083
+    },
+    {
+      "held_fold": 0,
+      "cluster": 7,
+      "fit_rows": 448,
+      "valid_rows": 201,
+      "choice": "runB_image",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 14.285594784510756,
+        "runA_image": 14.564000691035336,
+        "geometry": 12.235098584131165,
+        "runB_image": 14.605853576213832,
+        "blend": 14.598766759064441
+      },
+      "held_score": 15.140157911920165,
+      "held_blend_score": 16.289769885061407
+    },
+    {
+      "held_fold": 1,
+      "cluster": 0,
+      "fit_rows": 1160,
+      "valid_rows": 575,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 13.127331519911959,
+        "runA_image": 13.298326469813485,
+        "geometry": 11.023394049473737,
+        "runB_image": 13.290885195583048,
+        "blend": 13.580958984262805
+      },
+      "held_score": 14.494285297830277,
+      "held_blend_score": 14.494285297830277
+    },
+    {
+      "held_fold": 1,
+      "cluster": 1,
+      "fit_rows": 740,
+      "valid_rows": 379,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 13.893411787589404,
+        "runA_image": 13.999848841990108,
+        "geometry": 11.2174207545848,
+        "runB_image": 14.138809294271109,
+        "blend": 14.385234487288479
+      },
+      "held_score": 13.937786049507979,
+      "held_blend_score": 13.937786049507979
+    },
+    {
+      "held_fold": 1,
+      "cluster": 2,
+      "fit_rows": 869,
+      "valid_rows": 426,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 13.64938546225737,
+        "runA_image": 12.98912984351469,
+        "geometry": 11.181147700578773,
+        "runB_image": 13.6424397325872,
+        "blend": 14.006981160186022
+      },
+      "held_score": 14.017010612065025,
+      "held_blend_score": 14.017010612065025
+    },
+    {
+      "held_fold": 1,
+      "cluster": 3,
+      "fit_rows": 1049,
+      "valid_rows": 535,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 14.904366363797044,
+        "runA_image": 13.967730749951986,
+        "geometry": 12.284319785136905,
+        "runB_image": 14.992887573510076,
+        "blend": 15.30809415503251
+      },
+      "held_score": 15.55002682791913,
+      "held_blend_score": 15.55002682791913
+    },
+    {
+      "held_fold": 1,
+      "cluster": 4,
+      "fit_rows": 309,
+      "valid_rows": 154,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 13.61551890950983,
+        "runA_image": 14.820218644356885,
+        "geometry": 7.88997819833715,
+        "runB_image": 10.935440337162735,
+        "blend": 14.97226626865714
+      },
+      "held_score": 6.588752036897393,
+      "held_blend_score": 6.588752036897393
+    },
+    {
+      "held_fold": 1,
+      "cluster": 5,
+      "fit_rows": 302,
+      "valid_rows": 151,
+      "choice": "runB_image",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 10.830679240339842,
+        "runA_image": 10.596245595895535,
+        "geometry": 8.165118809632327,
+        "runB_image": 13.074306599171797,
+        "blend": 12.066437960735932
+      },
+      "held_score": 12.906855364543407,
+      "held_blend_score": 14.273415959625721
+    },
+    {
+      "held_fold": 1,
+      "cluster": 6,
+      "fit_rows": 1144,
+      "valid_rows": 522,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 14.113366442545523,
+        "runA_image": 13.96969837618527,
+        "geometry": 10.964256927494159,
+        "runB_image": 14.335876420095294,
+        "blend": 14.583004416821225
+      },
+      "held_score": 14.092063126140552,
+      "held_blend_score": 14.092063126140552
+    },
+    {
+      "held_fold": 1,
+      "cluster": 7,
+      "fit_rows": 426,
+      "valid_rows": 223,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 14.50147447390934,
+        "runA_image": 15.051518472172539,
+        "geometry": 13.13645209281215,
+        "runB_image": 14.962798546605134,
+        "blend": 15.287677860168504
+      },
+      "held_score": 14.498104718812003,
+      "held_blend_score": 14.498104718812003
+    },
+    {
+      "held_fold": 2,
+      "cluster": 0,
+      "fit_rows": 1138,
+      "valid_rows": 597,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 13.502325686224824,
+        "runA_image": 13.363415838810509,
+        "geometry": 11.126010700045253,
+        "runB_image": 13.588270102648057,
+        "blend": 13.943859110536625
+      },
+      "held_score": 13.895939408376453,
+      "held_blend_score": 13.895939408376453
+    },
+    {
+      "held_fold": 2,
+      "cluster": 1,
+      "fit_rows": 738,
+      "valid_rows": 381,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 13.911143655919139,
+        "runA_image": 13.831491228159926,
+        "geometry": 10.79874107400125,
+        "runB_image": 13.97150312810163,
+        "blend": 14.42380912190114
+      },
+      "held_score": 14.242556157327954,
+      "held_blend_score": 14.242556157327954
+    },
+    {
+      "held_fold": 2,
+      "cluster": 2,
+      "fit_rows": 882,
+      "valid_rows": 413,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 13.384782980293984,
+        "runA_image": 13.133700326985384,
+        "geometry": 10.950826332786026,
+        "runB_image": 13.577758106435969,
+        "blend": 14.0102290056441
+      },
+      "held_score": 14.273575917194922,
+      "held_blend_score": 14.273575917194922
+    },
+    {
+      "held_fold": 2,
+      "cluster": 3,
+      "fit_rows": 1053,
+      "valid_rows": 531,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 14.789178118668902,
+        "runA_image": 14.986167816744073,
+        "geometry": 12.573638064262667,
+        "runB_image": 15.129049853396936,
+        "blend": 15.252163488565307
+      },
+      "held_score": 15.308802963744554,
+      "held_blend_score": 15.308802963744554
+    },
+    {
+      "held_fold": 2,
+      "cluster": 4,
+      "fit_rows": 323,
+      "valid_rows": 140,
+      "choice": "blend",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 6.749316654195042,
+        "runA_image": 6.58285082976785,
+        "geometry": 5.966178372610859,
+        "runB_image": 6.847176256065932,
+        "blend": 6.894641203541952
+      },
+      "held_score": 11.778278646535087,
+      "held_blend_score": 11.778278646535087
+    },
+    {
+      "held_fold": 2,
+      "cluster": 5,
+      "fit_rows": 293,
+      "valid_rows": 160,
+      "choice": "runB_image",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 12.791619187328438,
+        "runA_image": 12.864370328752848,
+        "geometry": 10.788257690906264,
+        "runB_image": 13.423543414536246,
+        "blend": 12.637026179143355
+      },
+      "held_score": 10.595004777523588,
+      "held_blend_score": 12.369338368720628
+    },
+    {
+      "held_fold": 2,
+      "cluster": 6,
+      "fit_rows": 1117,
+      "valid_rows": 549,
+      "choice": "runB_image",
+      "shrunk_choice": "runB_image",
+      "fit_scores": {
+        "base_image": 13.641182841197864,
+        "runA_image": 13.70349857356048,
+        "geometry": 10.959508950823245,
+        "runB_image": 14.461596541890342,
+        "blend": 14.246304522022111
+      },
+      "held_score": 14.180712967301679,
+      "held_blend_score": 14.615697367903657
+    },
+    {
+      "held_fold": 2,
+      "cluster": 7,
+      "fit_rows": 424,
+      "valid_rows": 225,
+      "choice": "base_image",
+      "shrunk_choice": "blend",
+      "fit_scores": {
+        "base_image": 15.659344681002668,
+        "runA_image": 15.349843791232761,
+        "geometry": 12.793723095013405,
+        "runB_image": 15.109577882186379,
+        "blend": 15.558577740065267
+      },
+      "held_score": 13.636862740126015,
+      "held_blend_score": 14.486102202737797
+    }
+  ],
+  "test_disagreement": {
+    "mean": 0.08816060387022272,
+    "p90": 0.11403357032582949,
+    "high_disagreement_items": 67
+  },
+  "warning": "Development diagnostic, NOT nested validation: original blend weights and checkpoint selection used all OOF labels; base learners are not outer-refitted. Clustering uses all train covariates. Gate selection and calibration now exclude outer validation labels, but gate training scores are in-sample calibrated. No LB projection is justified."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "20260907_defect_expert_audit_r01",
+  "family": "tabular",
+  "kind": "diagnostic",
+  "hypothesis": "Feature-family experts expose which measurable geometry/render signals are useful for each defect and clarify the deterministic dependency of quality on defect labels.",
+  "baseline_id": "train_labels_descriptive_audit",
+  "created_at": "2026-09-07T00:00:00Z",
+  "updated_at": "2026-09-07T00:00:00Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Keep as diagnostic evidence; do not promote any feature expert directly to submission without nested cross-fit validation.",
+  "protocol": {
+    "data": "data/AIC_data/train.csv and data/AIC_data/train_stat_v1.csv",
+    "rows": 8964,
+    "targets": "10 defects; quality used only for deterministic dependency audit",
+    "features": "647 numeric features in tri, local and render families",
+    "split": "3 deterministic stratified folds per defect target",
+    "model": "HistGradientBoostingClassifier, fit-only median imputation, 80 iterations, 15 leaves",
+    "metrics": ["AUROC", "average_precision"]
+  },
+  "provenance": {
+    "command": "experiments/tabular/reports/20260907_defect_expert_audit_r01/command.txt",
+    "script": "scripts/defect_expert_audit.py",
+    "device": "CPU",
+    "training": true
+  },
+  "artifacts": {
+    "config": "experiments/tabular/reports/20260907_defect_expert_audit_r01/config.json",
+    "command": "experiments/tabular/reports/20260907_defect_expert_audit_r01/command.txt",
+    "results": "experiments/tabular/reports/20260907_defect_expert_audit_r01/results.json",
+    "report": "experiments/tabular/reports/20260907_defect_expert_audit_r01/README.md"
+  },
+  "observations": {
+    "measured": "Quality equals one exactly when the defect sum is zero; render has the highest mean AUROC (0.836), while tri has the highest mean AP (0.373 versus local 0.333 and render 0.391; AP values are family averages across targets).",
+    "limitations": "These are family-level diagnostic OOF scores, not causal feature attribution, not a full 11-head expert ensemble, and not a leaderboard estimate. Quality must not be trained from same-row hard defect labels without cross-fitting.",
+    "next_step": "Build cross-fit defect probability experts and evaluate a quality meta-head on held rows, with the fixed defect recipe kept as a separate control."
+  }
+}

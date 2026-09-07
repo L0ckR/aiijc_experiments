@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "armed_by_reviewer": false,
+  "package_sha256": "0c6a102261a9c0012882ba5d46ee2341af0ca426c9068b971b5d59cfc75ac308",
+  "source_sha256": {
+    "scripts/single19_giant_colab_watch.py": "21a280e4deede63113aa6265e4479a1951f92ecf4702a48d6c7668c0e72dff85",
+    "scripts/single19_giant_colab_dispatch.py": "945c20ee3834a400416e83de1c770a7c91f688c8a3407d0f46cd84eebcb733c1",
+    "scripts/single19_colab_fresh_transport.py": "85de133de341e92b1292268a2dfe834abc5ba4da7fd09f0742b7480f8d1055fb",
+    "scripts/single19_colab_bounded.py": "fe2345fc6b1ad418ad11e91047859bc4ad7b6978585db378e026505bfd7c1f11",
+    "scripts/single19_colab_fresh_proxy.py": "9686c7a97a89ea65b298a85160faf0d9c8cde4e9a05cbdb9e49fd1c3bdea18fd",
+    "scripts/single19_colab_contents_monitor.py": "32e6f5e5e7a335d597f4394f9813695f075c21f692ec1fbba8fe9fb96ab4a415"
+  },
+  "fresh_transport_tests_passed": 4,
+  "giant_tests_passed": 8,
+  "real_sdk_temporary_state_bytes_unchanged": true,
+  "stale_saved_proxy_not_used": true,
+  "injected_exec_timeout_single_attempt_no_kernel_shutdown": true,
+  "network_calls": 0,
+  "gpu_calls": 0,
+  "note": "Direct runtime uses existing kernel/session IDs, no CLIapp or state sync/client getter. SDK may retry connection establishment before sending code; no submitted execution replay. Runtime close uses shutdown_kernel=False. Claims and caller deadline stop ambiguous dispatch retries. No live watcher was rearmed."
+}

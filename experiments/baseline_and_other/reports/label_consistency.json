@@ -1,0 +1,89 @@
+{
+  "results": [
+    {
+      "policy": "unchanged",
+      "metrics": {
+        "quality_f1": 0.7394557823129252,
+        "artefacts_f1": 0.7069105754266276,
+        "score": 14.463663577395529
+      },
+      "changed_labels": 0,
+      "good_with_defects": 373,
+      "low_without_defects": 124,
+      "fold_metrics": [
+        {
+          "quality_f1": 0.7261538461538461,
+          "artefacts_f1": 0.7038391545299637,
+          "score": 14.2999300068381
+        },
+        {
+          "quality_f1": 0.7532467532467533,
+          "artefacts_f1": 0.706101942296465,
+          "score": 14.593486955432182
+        },
+        {
+          "quality_f1": 0.7385892116182573,
+          "artefacts_f1": 0.709299943932786,
+          "score": 14.478891555510431
+        }
+      ]
+    },
+    {
+      "policy": "good_clears_defects",
+      "metrics": {
+        "quality_f1": 0.7394557823129252,
+        "artefacts_f1": 0.7040573711951157,
+        "score": 14.435131535080409
+      },
+      "changed_labels": 397,
+      "good_with_defects": 0,
+      "low_without_defects": 124,
+      "fold_metrics": [
+        {
+          "quality_f1": 0.7261538461538461,
+          "artefacts_f1": 0.7015207982683638,
+          "score": 14.276746444222098
+        },
+        {
+          "quality_f1": 0.7532467532467533,
+          "artefacts_f1": 0.7027691769263452,
+          "score": 14.560159301730984
+        },
+        {
+          "quality_f1": 0.7385892116182573,
+          "artefacts_f1": 0.7065815483281697,
+          "score": 14.45170759946427
+        }
+      ]
+    },
+    {
+      "policy": "quality_from_defects",
+      "metrics": {
+        "quality_f1": 0.6919360832404311,
+        "artefacts_f1": 0.7069105754266276,
+        "score": 13.988466586670587
+      },
+      "changed_labels": 497,
+      "good_with_defects": 0,
+      "low_without_defects": 0,
+      "fold_metrics": [
+        {
+          "quality_f1": 0.6521739130434783,
+          "artefacts_f1": 0.7038391545299637,
+          "score": 13.560130675734419
+        },
+        {
+          "quality_f1": 0.708113804004215,
+          "artefacts_f1": 0.706101942296465,
+          "score": 14.1421574630068
+        },
+        {
+          "quality_f1": 0.7111597374179431,
+          "artefacts_f1": 0.709299943932786,
+          "score": 14.20459681350729
+        }
+      ]
+    }
+  ],
+  "note": "Threshold fitting held out across original folds, but original model and weight selection used OOF labels. Fixed postprocessing diagnostics only; no test data used, no final submission changed."
+}

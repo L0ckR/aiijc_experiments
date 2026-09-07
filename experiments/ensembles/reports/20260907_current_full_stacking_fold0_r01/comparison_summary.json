@@ -1,0 +1,47 @@
+{
+  "comparisons": [
+    {
+      "method": "logistic_same_label",
+      "seed_deltas": [
+        0.09194190356797272,
+        -0.034691666750978456
+      ],
+      "mean_delta": 0.02862511840849713,
+      "mean_conditional_bootstrap95": [
+        -0.10386852986036656,
+        0.17632891903547776
+      ]
+    },
+    {
+      "method": "logistic_cross_label",
+      "seed_deltas": [
+        -0.0553165754150271,
+        -0.25013136169646977
+      ],
+      "mean_delta": -0.15272396855574843,
+      "mean_conditional_bootstrap95": [
+        -0.3185880148983091,
+        0.007502091028431496
+      ]
+    },
+    {
+      "method": "catboost_cross_label",
+      "seed_deltas": [
+        0.07762156052975833,
+        -0.11946704483022508
+      ],
+      "mean_delta": -0.020922742150233375,
+      "mean_conditional_bootstrap95": [
+        -0.20078202933489545,
+        0.15891411352935067
+      ]
+    }
+  ],
+  "bootstrap": {
+    "replicates": 500,
+    "seed": 20260907,
+    "note": "Same paired row indices across repeated seeds; conditional post-evaluation uncertainty, not model-selection-adjusted or independent data"
+  },
+  "pooled_scores_independently_verified": 8,
+  "advance": false
+}

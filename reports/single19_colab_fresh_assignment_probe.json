@@ -1,0 +1,59 @@
+{
+  "time": "2026-09-06T16:38:47.276308+00:00",
+  "session": "single19-ui",
+  "method": "one assignments GET; Contents GET only; no state writes",
+  "server_assignments": 1,
+  "same_endpoint_count": 1,
+  "local_running_flag": true,
+  "local_last_execution": [
+    "scripts/single19_colab_fast_dispatch.py",
+    null,
+    "2026-09-06 18:43:10"
+  ],
+  "creation_metadata_available": false,
+  "server_accelerator": "T4",
+  "server_variant": "GPU",
+  "proxy_url_matches_saved": true,
+  "proxy_token_matches_saved": false,
+  "proxy_expires_in_seconds": 3600,
+  "files": {
+    "job_status.json": {
+      "ok": true,
+      "last_modified": "2026-09-06T15:56:39.282383Z",
+      "data": {
+        "stage": "training_fold0",
+        "time": 1788710199.2827475,
+        "training_rows": 5961,
+        "validation_rows": 3003
+      }
+    },
+    "job.log": {
+      "ok": true,
+      "last_modified": "2026-09-06T16:32:57.387545Z",
+      "tail": [
+        "epoch=1 step=4900/5961 loss=0.27715 seconds=1770.3",
+        "epoch=1 step=5000/5961 loss=0.27629 seconds=1806.5",
+        "epoch=1 step=5100/5961 loss=0.27583 seconds=1842.8",
+        "epoch=1 step=5200/5961 loss=0.27487 seconds=1879.0",
+        "epoch=1 step=5300/5961 loss=0.27564 seconds=1915.3",
+        "epoch=1 step=5400/5961 loss=0.27472 seconds=1951.5",
+        "epoch=1 step=5500/5961 loss=0.27323 seconds=1987.8",
+        "epoch=1 step=5600/5961 loss=0.27482 seconds=2024.2",
+        "epoch=1 step=5700/5961 loss=0.27623 seconds=2060.4",
+        "epoch=1 step=5800/5961 loss=0.27593 seconds=2096.7",
+        "epoch=1 step=5900/5961 loss=0.27568 seconds=2133.1",
+        "epoch=1 step=5961/5961 loss=0.27553 seconds=2155.2"
+      ]
+    },
+    "result/history.json": {
+      "ok": false,
+      "error": "http_status",
+      "status_code": 404
+    },
+    "complete.json": {
+      "ok": false,
+      "error": "http_status",
+      "status_code": 404
+    }
+  }
+}

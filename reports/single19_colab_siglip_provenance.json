@@ -1,0 +1,26 @@
+{
+  "observed_cache": {
+    "siglip_hf_cache": "/root/.cache/huggingface/hub/models--timm--vit_so400m_patch16_siglip_384.v2_webli",
+    "exists": true,
+    "main_revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+    "snapshots": [
+      {
+        "revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+        "weight_files": [
+          {
+            "name": "model.safetensors",
+            "bytes": 1713059536
+          }
+        ]
+      }
+    ]
+  },
+  "expected_revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+  "revision_matches": true,
+  "source_observation": "reports/single19_colab_runtime_05.log",
+  "training_started": {
+    "stage": "training_fold0",
+    "time": 1788701908.2027464
+  },
+  "note": "Observed runtime cache main ref and sole available snapshot; training uses pretrained timm main. Config itself did not enforce this revision, so this is contemporaneous provenance, not an enforced pin."
+}

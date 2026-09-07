@@ -1,0 +1,29 @@
+{
+  "rows": 8964,
+  "features": 699,
+  "folds": [
+    {
+      "fold": 0,
+      "quality_f1": 0.0
+    },
+    {
+      "fold": 1,
+      "quality_f1": 0.0
+    },
+    {
+      "fold": 2,
+      "quality_f1": 0.0
+    }
+  ],
+  "oof_quality_f1": 0.0,
+  "note": "Meta head used expert probabilities but experts are not nested within meta train; exploratory.",
+  "quality_probability_summary": {
+    "min": 0.016181791120095552,
+    "max": 0.39166679474015725,
+    "mean": 0.14309936090318576,
+    "positive_rate_threshold_0_5": 0.0,
+    "true_positive_rate": 0.1530566711289603
+  },
+  "decision": "REJECT: fixed 0.5 threshold produced no positive quality predictions and quality F1=0 on all folds. No threshold tuning or submission export was performed.",
+  "caveat": "Expert probabilities are outer-fold OOF, but the quality meta-head fit uses their pooled outer-train values rather than a fully nested inner expert refit."
+}

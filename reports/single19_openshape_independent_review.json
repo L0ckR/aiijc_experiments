@@ -1,0 +1,66 @@
+{
+  "status": "pass",
+  "package_manifest_sha256": "5b0b063c83e1967733b9e5f9b7876ef7695ee475e12ffaf0ce3c46d9e8cf8087",
+  "package_files_verified": 47,
+  "rows": 3074,
+  "part_lengths": [
+    1553,
+    500,
+    1021
+  ],
+  "all3074_raw_npz_sha_verified": true,
+  "raw_npz_bytes_hashed": 8035229280,
+  "reference_labels_folds_exact": true,
+  "train_only_geometry_scaler_exact": true,
+  "real_raw_geometry_rechecked": 3,
+  "point_cache_exists": true,
+  "point_cache_contract": "Precomputed immutable float32 3074x6x10000; runtime verifies complete SHA, full file and every row, exact loader copies prepared rows",
+  "weight_sha256": "b2063df60de050a039bba694920157ae6ce942991fe463ce76f5b89d95a2e0cb",
+  "support_sha256_matches_prior_dirty_review": true,
+  "largest_cpu_evidence": {
+    "item_id": "d30b17bf-258a-4250-a280-01b3d8e79f0f",
+    "fold": 1,
+    "purpose": "unlabeled largest-mesh memory feasibility, no fitting/evaluation predictions",
+    "face_count": 7716438,
+    "point_shape": [
+      6,
+      10000
+    ],
+    "finite": true,
+    "seconds": 5.650803223019466,
+    "peak_rss_mib": 877.35546875,
+    "single_worker": true,
+    "chunk_faces": 65536,
+    "gpu": false
+  },
+  "gpu_used": false,
+  "producer_artifacts_changed": false,
+  "elapsed_seconds": 19.340585553989513,
+  "limitations": [
+    "No encoder forward, CUDA smoke, GPU allocation or training performed; memory feasibility remains conditional on future capped smoke",
+    "Stored points are surface samples, not verified original mesh connectivity; support contains explicitly pinned optional-DGL fallback"
+  ],
+  "package_archive_sha256": "89292915d68c08e7248bae572f7888df229a60b46ef00098177fbbbc98c60e20",
+  "point_cache": "/home/lockr/projects/ai_challenge_main_stage/data/single19_openshape_points/63c14e5e7534ac1c84d47514d3d985c7fdf67c11884c2441967e2774e317167c",
+  "point_cache_content_key": "63c14e5e7534ac1c84d47514d3d985c7fdf67c11884c2441967e2774e317167c",
+  "point_cache_manifest_sha256": "a89ce0081be65064726675bc26b454d9ffc842ca1bc3520e2fc0343db9551e4a",
+  "points_sha256": "cbe762c090bc26f2af0875b3f46a4276d15c8636d72165398a509baa1f6aabf1",
+  "points_bytes": 737760128,
+  "loader_rows_bit_exact": 3074,
+  "real_train_sampling_bit_exact": 3,
+  "cache_peak_rss_mib": 1545.671875,
+  "cache_seconds": 238.00793124100892,
+  "source_sha256": {
+    "scripts/single19_openshape_launch.py": "c9b6e0cfd7cb340a02048be29574fbb5042d5447211f658d59b2202437a7ab47",
+    "src/single19_gpu_lease.py": "e4c5b2e4d04a6bf26eacb16c48d93857785c74710a10645ccb6ab66a86daacbf",
+    "scripts/single19_openshape_compact.py": "f0d1e872414b1e600045a3cdb1ccd5796e11a7aefb607f3498304ac3d0fa3034",
+    "src/single19_openshape_gate.py": "7d121a0761d51c2d47a4bda93d396f077d501c489b323deb663fdaf4e9fb6a23",
+    "tests/test_single19_openshape.py": "077e1f731bc7b86f0bd22d0062c9d5fd2f604ddb734d956e0c47c6b0a6f14b2e",
+    "src/single19_openshape_cache.py": "07d1901555ef02271d0c579dc35c9b9fdd68efb5fcd855ea14a7c18b4b44456b",
+    "scripts/single19_openshape_cache.py": "f505ab37c77f680bdc2335ad8229efa43af9398caa752f48f0947c7b6e39b5a2",
+    "tests/test_single19_openshape_cache.py": "87dfbb6cd1b8272c9a86e75ff48b59685f5f5279a48f67542493fda70c58961c"
+  },
+  "archive_safe_members": 53,
+  "tests_passed": 10,
+  "launcher_negative_cases_passed": 3
+}

@@ -1,0 +1,47 @@
+{
+  "id": "20260907_strong_full_oof_stacking_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Full8964 strong SigLIP/DINO/stat OOF permits better learned all11 target stacking than fixed blend",
+  "baseline_id": "20260907_current_full_stacking_fold0_r01",
+  "created_at": "2026-09-07T00:18:05.197842+00:00",
+  "updated_at": "2026-09-07T00:22:24.135820+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "rows": 8964,
+    "split": "3outer MultilabelStratifiedKFold2026; outertrain70/30 meta-fit/cal seed42/43; disjoint held",
+    "models": "sameLabelLogisticC.1/crossLabelLogisticC.1/CatBoostdepth3trees250lr.03l2=10",
+    "baseline": "defects.45Sig+.45Dino+.10stat; qualitycalibratedold.5Sig+.5Dino with old raw defectcontext",
+    "preprocessing": "source ID/target named alignment, logit clip1e-5; fit-only scaler",
+    "metric": "10F1quality+10weightedF1defects;cal-only thresholds;500pairedconditionalbootstrap",
+    "limitation": "Base originalfold training overlaps outermetaheld; checkpoint selection ownfold. Development stacking screen, not nested independent validation."
+  },
+  "provenance": {
+    "script": "scripts/strong_full_oof_stacking.py",
+    "script_sha256": "a8a8d32fc032b8d06f4e31291c36e82f82b67085f3556d5b0efd7f67e0ebee99",
+    "device": "CPU2",
+    "config": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/command.txt"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/command.txt",
+    "launcher": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/launcher.json",
+    "log": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/train.log",
+    "preflight": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/independent_preflight.json",
+    "results": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/predictions.npz",
+    "raw_probabilities": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/raw_probabilities.npz",
+    "splits": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/splits.npz",
+    "readme": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/README.md"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/results.json",
+    "models": "experiments/ensembles/models/20260907_strong_full_oof_stacking_r01"
+  },
+  "decision": {
+    "status": "EXPLORATORY_SAME_LABEL_REFIT",
+    "reason": "Same-label logistic positive bothseed .038608/.053191; intervals include0, no confirmed improvement. Crosslabel logistic mixed; no label cherry-picking."
+  }
+}

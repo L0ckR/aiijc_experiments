@@ -1,0 +1,47 @@
+{
+  "id": "20260907_data_structure_audit_r03",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Explain score failures using aligned label structure and raw-feature shift, correcting prior diagnostic alignment/lift errors",
+  "baseline_id": "20260907_current_full_stacking_fold0_r01",
+  "created_at": "2026-09-06T23:06:31.477852+00:00",
+  "updated_at": "2026-09-06T23:11:01.459256+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "train8964/test669 raw features; fold03003 baseline",
+    "target": "domain membership and descriptive defect/quality labels",
+    "split": "StratifiedKFold(3,shuffle=True,random_state=42)",
+    "preprocessing": "fold-fit median with missing indicators",
+    "metric": "Domain ROC AUC; true cardinality counts; quality TP/FP/FN; proper lift P(A,B)/(P(A)P(B))",
+    "calibration": "No new challenge predictor calibration; saved baseline decisions only"
+  },
+  "provenance": {
+    "script": "scripts/deep_data_audit.py",
+    "script_sha256": "799505056379bc3956febfc9c84e58dd9e4bafb42136585b3a9ebff224175caa",
+    "command": "experiments/ensembles/reports/20260907_data_structure_audit_r03/command.txt",
+    "config": "experiments/ensembles/reports/20260907_data_structure_audit_r03/config.json",
+    "device": "CPU2threads",
+    "commit": null,
+    "dependencies": {
+      "numpy": "2.5.2",
+      "pandas": "3.0.5",
+      "torch": "2.14.0",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "timm": "1.0.29"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_data_structure_audit_r03/config.json",
+    "command": "experiments/ensembles/reports/20260907_data_structure_audit_r03/command.txt",
+    "results": "experiments/ensembles/reports/20260907_data_structure_audit_r03/results.json",
+    "domain_oof": "experiments/ensembles/reports/20260907_data_structure_audit_r03/domain_oof.npz",
+    "log": "experiments/ensembles/reports/20260907_data_structure_audit_r03/train.log",
+    "analysis": "ANALYSIS.md"
+  },
+  "observations": [
+    "r01/r02 expanded audits invalid: alignment/lift/schema issues; preserved, not used as evidence. No new GPU or challenge candidate trained."
+  ],
+  "decision": "Diagnostic only: no measured raw-feature domain separation; prioritize quality lowpoly/simple groups. No promotion."
+}

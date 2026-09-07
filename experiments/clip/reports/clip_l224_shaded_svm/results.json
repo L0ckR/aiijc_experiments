@@ -1,0 +1,31 @@
+{
+  "cache": "data/clip_l224_shaded_screen",
+  "runs": [
+    {
+      "model": "svm",
+      "C": 0.1,
+      "metrics": {
+        "quality_f1": 0.641399416909621,
+        "artefacts_f1": 0.6088016552889287,
+        "score": 12.502010721985497
+      },
+      "max_iterations": null,
+      "seconds": 10.674154830980115
+    },
+    {
+      "model": "svm",
+      "C": 1.0,
+      "metrics": {
+        "quality_f1": 0.6538461538461539,
+        "artefacts_f1": 0.6229566284941143,
+        "score": 12.768027823402681
+      },
+      "max_iterations": null,
+      "seconds": 18.502010618976783
+    }
+  ],
+  "pca_components": 128,
+  "pca_variance_retained": 0.5787800550460815,
+  "tabicl_checkpoint": null,
+  "note": "All transforms fit on train only. Thresholds fit on calibration. Reused development screening, not independent validation. Regularization sweep is model selection, not evidence of final score. Kernel ridge predictions clipped to [0,1]; not calibrated probabilities."
+}

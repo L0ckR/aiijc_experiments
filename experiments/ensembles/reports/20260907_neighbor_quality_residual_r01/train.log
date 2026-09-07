@@ -1,0 +1,132 @@
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/neighbor_quality_residual.py", line 208, in <module>
+    main()
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/neighbor_quality_residual.py", line 153, in main
+    "held_quality": qstats(y[held, -1], q_held),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/neighbor_quality_residual.py", line 59, in qstats
+    "support": int(support), "tp": int(((y == 1) & (pred == 1)).sum()),
+               ^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+[
+  {
+    "variant": "control77",
+    "seed": 42,
+    "metrics": {
+      "quality_f1": 0.7196819085487077,
+      "artefacts_f1": 0.7035970641238057,
+      "score": 14.232789726725134
+    },
+    "quality": {
+      "f1": 0.7196819085487077,
+      "precision": 0.6593806921675774,
+      "recall": 0.7921225382932167,
+      "support": 457,
+      "tp": 362,
+      "fp": 187,
+      "fn": 95
+    },
+    "delta_from_matched_control": 0.0,
+    "delta_from_original_fixed_block_baseline": 0.3308168706476522,
+    "paired_ci95_vs_control": [
+      0.0,
+      0.0
+    ],
+    "paired_ci95_vs_original": [
+      0.0713975520932342,
+      0.6060852136030598
+    ],
+    "quality_cell_changes_vs_control": 0,
+    "quality_cell_changes_vs_original": 183
+  },
+  {
+    "variant": "neighbor81",
+    "seed": 42,
+    "metrics": {
+      "quality_f1": 0.722,
+      "artefacts_f1": 0.7035970641238057,
+      "score": 14.255970641238056
+    },
+    "quality": {
+      "f1": 0.722,
+      "precision": 0.6648250460405156,
+      "recall": 0.7899343544857768,
+      "support": 457,
+      "tp": 361,
+      "fp": 182,
+      "fn": 96
+    },
+    "delta_from_matched_control": 0.023180914512922257,
+    "delta_from_original_fixed_block_baseline": 0.35399778516057445,
+    "paired_ci95_vs_control": [
+      -0.060931285452302,
+      0.11342349231900212
+    ],
+    "paired_ci95_vs_original": [
+      0.08853566076838115,
+      0.6220261171754442
+    ],
+    "quality_cell_changes_vs_control": 22,
+    "quality_cell_changes_vs_original": 185
+  },
+  {
+    "variant": "control77",
+    "seed": 43,
+    "metrics": {
+      "quality_f1": 0.7181996086105675,
+      "artefacts_f1": 0.7060879937461373,
+      "score": 14.242876023567048
+    },
+    "quality": {
+      "f1": 0.7181996086105675,
+      "precision": 0.6495575221238938,
+      "recall": 0.8030634573304157,
+      "support": 457,
+      "tp": 367,
+      "fp": 198,
+      "fn": 90
+    },
+    "delta_from_matched_control": 0.0,
+    "delta_from_original_fixed_block_baseline": -0.15458927974798264,
+    "paired_ci95_vs_control": [
+      0.0,
+      0.0
+    ],
+    "paired_ci95_vs_original": [
+      -0.3465712386849305,
+      0.02321395320606601
+    ],
+    "quality_cell_changes_vs_control": 0,
+    "quality_cell_changes_vs_original": 111
+  },
+  {
+    "variant": "neighbor81",
+    "seed": 43,
+    "metrics": {
+      "quality_f1": 0.7153996101364523,
+      "artefacts_f1": 0.7060879937461373,
+      "score": 14.214876038825896
+    },
+    "quality": {
+      "f1": 0.7153996101364523,
+      "precision": 0.6449912126537786,
+      "recall": 0.8030634573304157,
+      "support": 457,
+      "tp": 367,
+      "fp": 202,
+      "fn": 90
+    },
+    "delta_from_matched_control": -0.027999984741152062,
+    "delta_from_original_fixed_block_baseline": -0.1825892644891347,
+    "paired_ci95_vs_control": [
+      -0.10830680366759787,
+      0.05372987899242754
+    ],
+    "paired_ci95_vs_original": [
+      -0.3869293195954665,
+      0.014129471064040099
+    ],
+    "quality_cell_changes_vs_control": 18,
+    "quality_cell_changes_vs_original": 125
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+    "-u",
+    "scripts/run_normal_structure_chain.py",
+    "--head-config",
+    "experiments/siglip/reports/20260907_normal_structure_head_r01/config.json",
+    "--cache-config",
+    "experiments/image_backbones/reports/20260907_normal_structure_full_cache_r01/config.json",
+    "--extractor-pid",
+    "577423"
+  ],
+  "extractor_pid": 577423,
+  "chain_script_sha256": "44dd25738bc6a3767ee8d5817832261b2ef8360ffba04c73320595d2d73e975c",
+  "conditions": [
+    "completed extractor results",
+    "independent audit process exit0",
+    "audit PASS and exact cache SHA256",
+    "fixed prereg config with audited hash populated"
+  ],
+  "failure_behavior": "Stop and preserve journal; never automatically restart extractor or training",
+  "test_command": ".venv/bin/python -m unittest discover -s tests -p test_normal_structure_chain.py -q",
+  "tests_passed": 2
+}

@@ -1,0 +1,80 @@
+WAITING_BCE_HISTORY3 397845
+{
+  "snapshot": {
+    "source": "models_research/single19_siglip_bce_fold1",
+    "captured_at": "2026-09-06T16:28:43.136191+00:00",
+    "completed_epochs": [
+      1,
+      2,
+      3
+    ],
+    "selected_best_epoch": 2,
+    "probability_sha256": "b3888f07bf51c98484e691ab75026d4c31bfc6e0f4c8f7737a4c7454c7243a16",
+    "baseline": "reports/single19_metric_fold1_final/oof_image_fold_1.csv",
+    "baseline_selected_best_epoch": 1,
+    "baseline_probability_sha256": "69ada7b0e94d33a2163810eb016d48779437c1ac4bfead828dc9fc3e3fea51ac",
+    "same_as_metric_final_snapshot": false,
+    "equal_training_budget_and_config_except_loss": true,
+    "source_head_sha256": "3bd8da852797d84611c00a3da89f33392f156391d8fc9fcefdfca4cf24576999",
+    "audit_source_sha256": "e85f21704569caf8afa59cf6bbd7e72f81b34186d335984afdb424901689750f",
+    "note": "Each loss evaluated using its best checkpoint after the same three-epoch training budget. Positive delta means BCE minus metric. Same-fold cross-calibration and paired bootstrap, not pristine validation; no weights copied."
+  },
+  "results": {
+    "baseline": {
+      "cross_calibrated": {
+        "quality_f1": 0.7326086956521739,
+        "artefacts_f1": 0.6906781775015242,
+        "score": 14.23286873153698
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7488888888888889,
+        "artefacts_f1": 0.704786292106107,
+        "score": 14.536751809949958
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7505773672055427,
+        "OUTPUT:artifacts": 0.32,
+        "OUTPUT:intersection": 0.1037037037037037,
+        "OUTPUT:lowpoly": 0.6314363143631436,
+        "OUTPUT:noisy": 0.855031267765776,
+        "OUTPUT:open": 0.34649122807017546,
+        "OUTPUT:partial": 0.6041666666666666,
+        "OUTPUT:scale": 0.27450980392156865,
+        "OUTPUT:set": 0.6507936507936508,
+        "OUTPUT:simple": 0.7436823104693141,
+        "OUTPUT:quality": 0.7326086956521739
+      }
+    },
+    "candidate": {
+      "cross_calibrated": {
+        "quality_f1": 0.7369565217391304,
+        "artefacts_f1": 0.6852343744513192,
+        "score": 14.221908961904495
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7440860215053764,
+        "artefacts_f1": 0.6971341337204017,
+        "score": 14.41220155225778
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7568208778173191,
+        "OUTPUT:artifacts": 0.3142857142857143,
+        "OUTPUT:intersection": 0.0851063829787234,
+        "OUTPUT:lowpoly": 0.6421568627450981,
+        "OUTPUT:noisy": 0.8455284552845529,
+        "OUTPUT:open": 0.3258426966292135,
+        "OUTPUT:partial": 0.5764192139737991,
+        "OUTPUT:scale": 0.28888888888888886,
+        "OUTPUT:set": 0.6565656565656566,
+        "OUTPUT:simple": 0.7299787384833452,
+        "OUTPUT:quality": 0.7369565217391304
+      }
+    }
+  },
+  "delta": -0.010959769632485461,
+  "paired_bootstrap_95": [
+    -0.21454178522318873,
+    0.19671112511863745
+  ]
+}
+ 

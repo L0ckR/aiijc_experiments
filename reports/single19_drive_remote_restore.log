@@ -1,0 +1,141 @@
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/colab_cli/commands/execution.py:185 in exec_command                      │
+│                                                                              │
+│   182 │   │   │   )                                                          │
+│   183 │   │   │   state.prune_session(name)                                  │
+│   184 │   │   │   raise typer.Exit(1)                                        │
+│ ❱ 185 │   │   raise e                                                        │
+│   186 │                                                                      │
+│   187 │   try:                                                               │
+│   188 │   │   is_nb = file and file.endswith(".ipynb")                       │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/colab_cli/commands/execution.py:175 in exec_command                      │
+│                                                                              │
+│   172 │   )                                                                  │
+│   173 │   try:                                                               │
+│   174 │   │   # Ensure we are in /content which is the standard Colab        │
+│       working directory                                                      │
+│ ❱ 175 │   │   runtime.execute_code(                                          │
+│   176 │   │   │   "import os; os.makedirs('/content', exist_ok=True);        │
+│       os.chdir('/content')"                                                  │
+│   177 │   │   )                                                              │
+│   178 │   except Exception as e:                                             │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/colab_cli/runtime.py:227 in execute_code                                 │
+│                                                                              │
+│   224 │   │   │   # execute_interactive returns the raw reply message        │
+│   225 │   │   │   reply_content = reply["content"] if reply else {"status":  │
+│       "error"}                                                               │
+│   226 │   │   else:                                                          │
+│ ❱ 227 │   │   │   reply = self.kernel_client.execute(code, **kwargs)         │
+│   228 │   │   │   if not reply:                                              │
+│   229 │   │   │   │   return []                                              │
+│   230 │   │   │   outputs = reply.get("outputs", [])                         │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/jupyter_kernel_client/client.py:287 in execute                           │
+│                                                                              │
+│   284 │   │   """                                                            │
+│   285 │   │   outputs = []                                                   │
+│   286 │   │   self._set_variables(variables)                                 │
+│ ❱ 287 │   │   reply = self._manager.client.execute_interactive(              │
+│   288 │   │   │   code,                                                      │
+│   289 │   │   │   silent=silent,                                             │
+│   290 │   │   │   store_history=store_history,                               │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/jupyter_kernel_client/wsclient.py:1061 in execute_interactive            │
+│                                                                              │
+│   1058 │   │   │   if self.iopub_channel.msg_ready():                        │
+│   1059 │   │   │   │   # Flush the message                                   │
+│   1060 │   │   │   │   self.iopub_channel.get_msgs()                         │
+│ ❱ 1061 │   │   │   msg_id = self.execute(                                    │
+│   1062 │   │   │   │   code,                                                 │
+│   1063 │   │   │   │   silent=silent,                                        │
+│   1064 │   │   │   │   store_history=store_history,                          │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/jupyter_kernel_client/wsclient.py:975 in execute                         │
+│                                                                              │
+│    972 │   │   │   "stop_on_error": stop_on_error,                           │
+│    973 │   │   }                                                             │
+│    974 │   │   msg = self.session.msg("execute_request", content)            │
+│ ❱  975 │   │   self.shell_channel.send(msg)                                  │
+│    976 │   │   return msg["header"]["msg_id"]                                │
+│    977 │                                                                     │
+│    978 │   def execute_interactive(  # noqa: C901                            │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/jupyter_kernel_client/wsclient.py:391 in send                            │
+│                                                                              │
+│    388 │   │   │   msg["msg_id"],                                            │
+│    389 │   │   │   msg["msg_type"],                                          │
+│    390 │   │   )                                                             │
+│ ❱  391 │   │   self.session.send(self.socket, self.channel_name, msg)        │
+│    392 │                                                                     │
+│    393 │   def get_msg(self, timeout: float | None = None) -> dict:          │
+│    394 │   │   """Return the next message in the queue.                      │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/jupyter_kernel_client/wsclient.py:267 in send                            │
+│                                                                              │
+│    264 │   │   │   if 'buffers' in msg and len(msg['buffers']) > 0:          │
+│    265 │   │   │   │   stream.send_bytes(serialize_msg_to_ws_default(msg))   │
+│    266 │   │   │   else:                                                     │
+│ ❱  267 │   │   │   │   stream.send_text(serialize_msg_to_ws_json(msg))       │
+│    268 │   │                                                                 │
+│    269 │   │   self.log.debug("WSSession.send\n%s\n%s\n%s", msg, to_send,    │
+│        buffers)                                                              │
+│    270                                                                       │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/websocket/_app.py:193 in send_text                                       │
+│                                                                              │
+│   190 │   │   """                                                            │
+│   191 │   │   Sends UTF-8 encoded text.                                      │
+│   192 │   │   """                                                            │
+│ ❱ 193 │   │   if not self.sock or self.sock.send(text_data,                  │
+│       ABNF.OPCODE_TEXT) == 0:                                                │
+│   194 │   │   │   raise WebSocketConnectionClosedException("Connection is    │
+│       already closed.")                                                      │
+│   195 │                                                                      │
+│   196 │   def send_bytes(self, data: Union[bytes, bytearray]) -> None:       │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/websocket/_core.py:338 in send                                           │
+│                                                                              │
+│   335 │   │   """                                                            │
+│   336 │   │                                                                  │
+│   337 │   │   frame = ABNF.create_frame(payload, opcode)                     │
+│ ❱ 338 │   │   return self.send_frame(frame)                                  │
+│   339 │                                                                      │
+│   340 │   def send_text(self, text_data: str) -> int:                        │
+│   341 │   │   """                                                            │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/websocket/_core.py:378 in send_frame                                     │
+│                                                                              │
+│   375 │   │   │   trace(f"++Sent decoded: {frame.__str__()}")                │
+│   376 │   │   with self.lock:                                                │
+│   377 │   │   │   while data:                                                │
+│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │
+│   379 │   │   │   │   data = data[bytes_sent:]                               │
+│   380 │   │                                                                  │
+│   381 │   │   return length                                                  │
+│                                                                              │
+│ /home/lockr/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-packa │
+│ ges/websocket/_core.py:636 in _send                                          │
+│                                                                              │
+│   633 │                                                                      │
+│   634 │   def _send(self, data: Union[str, bytes]) -> int:                   │
+│   635 │   │   if self.sock is None:                                          │
+│ ❱ 636 │   │   │   raise WebSocketConnectionClosedException("socket is        │
+│       already closed.")                                                      │
+│   637 │   │   if self.dispatcher:                                            │
+│   638 │   │   │   return self.dispatcher.send(self.sock, data)               │
+│   639 │   │   return send(self.sock, data)                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+WebSocketConnectionClosedException: socket is already closed.

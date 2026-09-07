@@ -1,0 +1,21 @@
+{
+  "run_id": "20260907_normal_structure_diagnostic_r01",
+  "output": "experiments/image_backbones/reports/20260907_normal_structure_diagnostic_r01",
+  "labels": "data/AIC_data/train.csv",
+  "existing_features": "data/AIC_data/train_stat_v1.csv",
+  "image_directory": "data/AIC_data/train",
+  "sample_seed": 20260907,
+  "rows_per_stratum": 25,
+  "strata": ["quality", "lowpoly", "noisy", "other"],
+  "case_ids": [
+    "c9ccc90f-8e8c-48af-bd62-9c1ca1252694",
+    "688d3a6e-0303-4a05-b31c-117be42493cf",
+    "87b47435-435a-4dd6-800f-3d2738820024",
+    "9b8cdcb3-4f44-4d83-a8ea-b674e8e5870c"
+  ],
+  "fixed_scales": [1, 2, 4],
+  "fixed_directions": ["horizontal", "vertical", "diag_down", "diag_up"],
+  "cpu_threads": 2,
+  "training": false,
+  "feature_selection": false
+}

@@ -1,0 +1,456 @@
+{
+  "baseline": "SigLIP metric fold0 single; not the newer full-OOF blend",
+  "rows": 3003,
+  "selection": "one median raw-target-probability item per FP/FN stratum of fixed crosscal decisions for quality/noisy/simple/set/open; deterministic, non-random and not representative prevalence",
+  "records": [
+    {
+      "item_id": "00979a9c-fe46-43c3-804c-391f33e0a203",
+      "label": "quality",
+      "error": "FP",
+      "stratum_count": 146,
+      "raw_probability": 0.7928365,
+      "positive_labels": [
+        "lowpoly"
+      ],
+      "image_path": "data/AIC_data/train/00979a9c-fe46-43c3-804c-391f33e0a203.png",
+      "image_sha256": "712222b91d6e6cc62da7f43c17ad761aa6f7d25f54fa339ff865ee47382e14fa",
+      "geometry": {
+        "shapes": {
+          "vertices": [
+            7712,
+            3
+          ],
+          "faces": [
+            17190,
+            3
+          ]
+        },
+        "face_array_loaded": false,
+        "vertex_extent": [
+          141.2689971923828,
+          109.55799865722656,
+          24.0
+        ],
+        "vertex_loading_cap": 500000,
+        "bbox_thinnest_longest_ratio": 0.1698886603116989
+      },
+      "foreground_fraction": [
+        0.18705368041992188,
+        0.17644882202148438,
+        0.1869964599609375,
+        0.17653274536132812,
+        0.15593719482421875,
+        0.15593719482421875
+      ],
+      "foreground_min_max_ratio": 0.8336494340776996,
+      "viewed_by_assistant": true,
+      "other_models_correct_target": [
+        "convnext_large",
+        "dinov2_allblocks",
+        "dgcnn"
+      ]
+    },
+    {
+      "item_id": "e070c56f-10c5-4dd2-b652-69bbf30cdea7",
+      "label": "quality",
+      "error": "FN",
+      "stratum_count": 114,
+      "raw_probability": 0.10249889,
+      "positive_labels": [
+        "quality"
+      ],
+      "image_path": "data/AIC_data/train/e070c56f-10c5-4dd2-b652-69bbf30cdea7.png",
+      "image_sha256": "2dbb1d989387379fa1dd56cf0c70332119456a945894cdedf6f614942f4642a1",
+      "geometry": {
+        "shapes": {
+          "vertices": [
+            1676520,
+            3
+          ],
+          "faces": [
+            3351243,
+            3
+          ]
+        },
+        "face_array_loaded": false,
+        "vertex_extent": null,
+        "vertex_loading_cap": 500000
+      },
+      "foreground_fraction": [
+        0.22289276123046875,
+        0.15430068969726562,
+        0.22350311279296875,
+        0.15208053588867188,
+        0.3558807373046875,
+        0.35594940185546875
+      ],
+      "foreground_min_max_ratio": 0.42725324188189906,
+      "viewed_by_assistant": true,
+      "other_models_correct_target": [
+        "topology_tabular"
+      ]
+    },
+    {
+      "item_id": "9b8cdcb3-4f44-4d83-a8ea-b674e8e5870c",
+      "label": "noisy",
+      "error": "FP",
+      "stratum_count": 116,
+      "raw_probability": 0.8379481,
+      "positive_labels": [
+        "open"
+      ],
+      "image_path": "data/AIC_data/train/9b8cdcb3-4f44-4d83-a8ea-b674e8e5870c.png",
+      "image_sha256": "8222d63b20697373ecb8b2ff3533ec4b6df20ade0ab86fe8b83908b8baff5ef1",
+      "geometry": {
+        "shapes": {
+          "vertices": [
+            40518,
+            3
+          ],
+          "faces": [
+            77894,
+            3
+          ]
+        },
+        "face_array_loaded": false,
+        "vertex_extent": [
+          0.6501979827880859,
+          0.5594900250434875,
+          1.0
+        ],
+        "vertex_loading_cap": 500000,
+        "bbox_thinnest_longest_ratio": 0.5594900250434875
+      },
+      "foreground_fraction": [
+        0.3225593566894531,
+        0.2762260437011719,
+        0.28774261474609375,
+        0.24130630493164062,
+        0.081390380859375,
+        0.08132171630859375
+      ],
+      "foreground_min_max_ratio": 0.2521139586314557,
+      "viewed_by_assistant": true,
+      "other_models_correct_target": []
+    },
+    {
+      "item_id": "87b47435-435a-4dd6-800f-3d2738820024",
+      "label": "noisy",
+      "error": "FN",
+      "stratum_count": 130,
+      "raw_probability": 0.12645838,
+      "positive_labels": [
+        "noisy"
+      ],
+      "image_path": "data/AIC_data/train/87b47435-435a-4dd6-800f-3d2738820024.png",
+      "image_sha256": "cf673d991195f2b9214e8d259da3a5be80324752969f34c98ab892a33c517caf",
+      "geometry": {
+        "shapes": {
+          "vertices": [
+            26784,
+            3
+          ],
+          "faces": [
+            21524,
+            3
+          ]
+        },
+        "face_array_loaded": false,
+        "vertex_extent": [
+          0.6376879811286926,
+          1.0,
+          0.5965679883956909
+        ],
+        "vertex_loading_cap": 500000,
+        "bbox_thinnest_longest_ratio": 0.5965679883956909
+      },
+      "foreground_fraction": [
+        0.11414337158203125,
+        0.11304473876953125,
+        0.127044677734375,
+        0.11428070068359375,
+        0.0690460205078125,
+        0.06910324096679688
+      ],
+      "foreground_min_max_ratio": 0.5434782608695652,
+      "viewed_by_assistant": true,
+      "other_models_correct_target": [
+        "convnext_large",
+        "dinov2_allblocks"
+      ]
+    },
+    {
+      "item_id": "a43d5643-c28d-455c-b720-77b1968ea498",
+      "label": "simple",
+      "error": "FP",
+      "stratum_count": 185,
+      "raw_probability": 0.7579981,
+      "positive_labels": [
+        "abstract",
+        "open"
+      ],
+      "image_path": "data/AIC_data/train/a43d5643-c28d-455c-b720-77b1968ea498.png",
+      "image_sha256": "4ef7ba1f95b8f0b2277a7f3416a43d7590825963a1997bfd43caf5896170d2cb",
+      "geometry": {
+        "shapes": {
+          "vertices": [
+            22179,
+            3
+          ],
+          "faces": [
+            29588,
+            3
+          ]
+        },
+        "face_array_loaded": false,
+        "vertex_extent": [
+          1.0,
+          0.020447999238967896,
+          0.07224799692630768
+        ],
+        "vertex_loading_cap": 500000,
+        "bbox_thinnest_longest_ratio": 0.020447999238967896
+      },
+      "foreground_fraction": [
+        0.04552459716796875,
+        0.006519317626953125,
+        0.045444488525390625,
+        0.006999969482421875,
+        0.02159881591796875,
+        0.021610260009765625
+      ],
+      "foreground_min_max_ratio": 0.1432042902631138,
+      "viewed_by_assistant": true,
+      "other_models_correct_target": [
+        "clip_shaded12"
+      ]
+    },
+    {
+      "item_id": "bfe1d655-1e3b-4d4c-9490-040ee548535c",
+      "label": "simple",
+      "error": "FN",
+      "stratum_count": 144,
+      "raw_probability": 0.25391784,
+      "positive_labels": [
+        "simple"
+      ],
+      "image_path": "data/AIC_data/train/bfe1d655-1e3b-4d4c-9490-040ee548535c.png",
+      "image_sha256": "df764a27b555f366c1b352d9809637b113d8cfb49dad13821f7bc0418c703060",
+      "geometry": {
+        "shapes": {
+          "vertices": [
+            100000,
+            3
+          ],
+          "faces": [
+            200000,
+            3
+          ]
+        },
+        "face_array_loaded": false,
+        "vertex_extent": [
+          0.9789086580276489,
+          0.9421536922454834,
+          0.13306161761283875
+        ],
+        "vertex_loading_cap": 500000,
+        "bbox_thinnest_longest_ratio": 0.13592852652072906
+      },
+      "foreground_fraction": [
+        0.3083686828613281,
+        0.3036689758300781,
+        0.3088340759277344,
+        0.30352020263671875,
+        0.8748931884765625,
+        0.874908447265625
+      ],
+      "foreground_min_max_ratio": 0.34691653004987966,
+      "viewed_by_assistant": true,
+      "other_models_correct_target": []
+    },
+    {
+      "item_id": "005699bd-d0bf-4088-8b5f-6ce2bfe7f6a8",
+      "label": "set",
+      "error": "FP",
+      "stratum_count": 112,
+      "raw_probability": 0.90063715,
+      "positive_labels": [
+        "lowpoly"
+      ],
+      "image_path": "data/AIC_data/train/005699bd-d0bf-4088-8b5f-6ce2bfe7f6a8.png",
+      "image_sha256": "8fb7d641b6135a83166c0d308cb8d256a5d22e6b140781f1a9fd4b2243d02834",
+      "geometry": {
+        "shapes": {
+          "vertices": [
+            806023,
+            3
+          ],
+          "faces": [
+            1228531,
+            3
+          ]
+        },
+        "face_array_loaded": false,
+        "vertex_extent": null,
+        "vertex_loading_cap": 500000
+      },
+      "foreground_fraction": [
+        0.20644760131835938,
+        0.18813323974609375,
+        0.19609451293945312,
+        0.18909454345703125,
+        0.19043350219726562,
+        0.19042205810546875
+      ],
+      "foreground_min_max_ratio": 0.9112880873630334,
+      "viewed_by_assistant": true,
+      "other_models_correct_target": [
+        "dinov2_allblocks"
+      ]
+    },
+    {
+      "item_id": "210007b4-69be-4bed-9707-88a340fad262",
+      "label": "set",
+      "error": "FN",
+      "stratum_count": 95,
+      "raw_probability": 0.4767246,
+      "positive_labels": [
+        "intersection",
+        "scale",
+        "set"
+      ],
+      "image_path": "data/AIC_data/train/210007b4-69be-4bed-9707-88a340fad262.png",
+      "image_sha256": "809281f3ac63f998494c0d3d7182bd10a0c091f51e014179fa6e7ae6a3e11c48",
+      "geometry": {
+        "shapes": {
+          "vertices": [
+            593085,
+            3
+          ],
+          "faces": [
+            841127,
+            3
+          ]
+        },
+        "face_array_loaded": false,
+        "vertex_extent": null,
+        "vertex_loading_cap": 500000
+      },
+      "foreground_fraction": [
+        0.04962158203125,
+        0.0884246826171875,
+        0.04051971435546875,
+        0.08837890625,
+        0.11143875122070312,
+        0.11138916015625
+      ],
+      "foreground_min_max_ratio": 0.36360524424057783,
+      "viewed_by_assistant": true,
+      "other_models_correct_target": [
+        "dgcnn",
+        "topology_tabular"
+      ]
+    },
+    {
+      "item_id": "44e87229-e4cd-43e0-a3df-3f08178bde57",
+      "label": "open",
+      "error": "FP",
+      "stratum_count": 144,
+      "raw_probability": 0.5457199,
+      "positive_labels": [
+        "quality"
+      ],
+      "image_path": "data/AIC_data/train/44e87229-e4cd-43e0-a3df-3f08178bde57.png",
+      "image_sha256": "bef0422636d8c752c5045c74f299e49b56c05c6334d685a13c8f2717a758355f",
+      "geometry": {
+        "shapes": {
+          "vertices": [
+            1040,
+            3
+          ],
+          "faces": [
+            2076,
+            3
+          ]
+        },
+        "face_array_loaded": false,
+        "vertex_extent": [
+          6.0,
+          317.9373474121094,
+          72.43870544433594
+        ],
+        "vertex_loading_cap": 500000,
+        "bbox_thinnest_longest_ratio": 0.018871642649173737
+      },
+      "foreground_fraction": [
+        0.00588226318359375,
+        0.09262466430664062,
+        0.00569915771484375,
+        0.0926666259765625,
+        0.017261505126953125,
+        0.017093658447265625
+      ],
+      "foreground_min_max_ratio": 0.061501728964268074,
+      "viewed_by_assistant": true,
+      "other_models_correct_target": [
+        "convnext_large",
+        "clip_shaded12",
+        "topology_tabular"
+      ]
+    },
+    {
+      "item_id": "f3f37141-d9ff-4fca-8b4a-49974cc1c0df",
+      "label": "open",
+      "error": "FN",
+      "stratum_count": 110,
+      "raw_probability": 0.12049423,
+      "positive_labels": [
+        "open",
+        "simple"
+      ],
+      "image_path": "data/AIC_data/train/f3f37141-d9ff-4fca-8b4a-49974cc1c0df.png",
+      "image_sha256": "f0452e42d390b8129993e52ce82a51c50e71f0d5452483dd0c63a889d7a0bc49",
+      "geometry": {
+        "shapes": {
+          "vertices": [
+            199826,
+            3
+          ],
+          "faces": [
+            400000,
+            3
+          ]
+        },
+        "face_array_loaded": false,
+        "vertex_extent": [
+          0.9788949489593506,
+          0.9670848846435547,
+          0.031030727550387383
+        ],
+        "vertex_loading_cap": 500000,
+        "bbox_thinnest_longest_ratio": 0.03169975429773331
+      },
+      "foreground_fraction": [
+        0.19548797607421875,
+        0.22726821899414062,
+        0.19599533081054688,
+        0.2281341552734375,
+        0.5215492248535156,
+        0.5208740234375
+      ],
+      "foreground_min_max_ratio": 0.37482171721973945,
+      "viewed_by_assistant": true,
+      "other_models_correct_target": []
+    }
+  ],
+  "no_gpu": true,
+  "no_training": true,
+  "no_mesh_modification": true,
+  "no_label_changes": true,
+  "source_hashes": {
+    "experiments/siglip/models/models_siglip2_metric_finetune_v1/oof_image_fold_0.csv": "b72ebcc3c579bcb2c631bbcdc042b31ea3d5fb0881973c852cd0ae781bd91ac3",
+    "reports/single19_error_oracle_audit/fold0_cross_calibrated.npz": "812fd6fc93c674fa31fa91b1d10b5e077a8026a21fc86fa61e4a9163cd92f724",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "/home/lockr/projects/ai_challenge_main_stage/experiments/ensembles/reports/20260907_semantic_error_audit_r01/audit.py": "e11a12283f152fde1ab645ee3ddb03606f7ff779bfc1b7263ef92d3fcc99c739"
+  }
+}

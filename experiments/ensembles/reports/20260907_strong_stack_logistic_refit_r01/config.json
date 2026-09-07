@@ -1,0 +1,30 @@
+{
+  "output": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01",
+  "models": "experiments/ensembles/models/20260907_strong_stack_logistic_refit_r01",
+  "labels": "data/AIC_data/train.csv",
+  "test_ids": "data/test.csv",
+  "train_sources": [
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+  ],
+  "test_sources": [
+    "outputs/full_refit/siglip/result/probabilities.csv",
+    "outputs/full_refit/dino/result/probabilities.csv",
+    "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv"
+  ],
+  "audited_stack": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/independent_audit.json",
+  "audit_sha256": "7674c9de0459012c8c124e3e12b028873cf2eb8a2c18c34ee36ac21266308d07",
+  "meta_oof_raw": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/raw_probabilities.npz",
+  "meta_oof_splits": "experiments/ensembles/reports/20260907_strong_full_oof_stacking_r01/splits.npz",
+  "meta_method": "logistic_same_label",
+  "C": 0.1,
+  "max_iter": 1500,
+  "fit_seed": 42,
+  "calibration_source_seeds": [
+    42,
+    43
+  ],
+  "cpu_threads": 2,
+  "best_submission_comparator": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv"
+}

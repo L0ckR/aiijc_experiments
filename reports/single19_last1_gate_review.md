@@ -1,0 +1,7 @@
+# Last1 fold1: no promotion
+
+Independent immutable snapshot: reports/single19_last1_fold1_independent. Last1 crosscal14.34117804459412 (quality.7430406852248393, defects.6910771192345728), same-row14.547494328994903. Compared with matched metric last4 epoch1, score delta+.10830931305714, paired95%CI[-.06999930028897,+.26547734504622], but qualityAP declines.00575522561821 (.82872831227270 versus.83448353789091). Compared with last4+pool, score delta-.03647732870691, CI[-.21269224700320,+.12810223174545], qualityAP declines.00746316806857.
+
+Classification: inconclusive score improvement over last4, worse quality ranking, no evidence to promote or replicate as a stronger recipe. Last1 vs last4 with frozen pool is the causal contrast. Comparison against last4+pool changes two modules and ranks completed models, not projection of a causal pool effect. Per-label deltas, source/probability hashes and exact config differences are saved in review.json. Actual executed budget is one epoch with scheduler horizon3; metric control config was recovered from the completed run only after proving its best epoch1 OOF byte-identical to the original epoch1 snapshot.
+
+Pool-only dependency respected the memory condition after last1 exited: it stayed waiting_free_gpu below4GiB. Source requires4GiB before smoke and max(4GiB,measured allocated/reserved peak+.75GiB) before full run, cap3.5GiB. The observed status is preserved in single19_last1_pool_only_memory_review.json. No GPU action or training restart was performed.

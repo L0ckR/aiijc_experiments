@@ -1,0 +1,21 @@
+{
+  "results": [
+    {
+      "seed": 42,
+      "zero_score": 13.584363831973647,
+      "dense_score": 13.614086975661635,
+      "delta": 0.02972314368798834,
+      "quality_ap_delta": 0.008257875452167829
+    },
+    {
+      "seed": 43,
+      "zero_score": 13.40445434759328,
+      "dense_score": 13.388646537818016,
+      "delta": -0.015807809775264303,
+      "quality_ap_delta": 0.0086798105117869
+    }
+  ],
+  "mean_delta": 0.006957666956362019,
+  "conclusion": "No stable F1 gain at original batch64; do not promote to expanded extraction/end-to-end GPU. Quality AP gains alone are insufficient for competition metric.",
+  "protocol": "Only batch32\u219264 changed in both arms, same cached images/geometry/model/loss/8epochs/seeds42,43. Historical screen is reused."
+}

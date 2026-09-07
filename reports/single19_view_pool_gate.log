@@ -1,0 +1,40 @@
+{"seed": 42, "variant": "zero", "metrics": {"quality_f1": 0.6733333333333333, "artefacts_f1": 0.6558125472135617, "score": 13.291458805468949}, "quality_ap": 0.7400835961577238, "artefacts_weighted_ap": 0.7050277322391346, "seconds": 9.279690898983972, "training_loss": [0.5479360520839691, 0.37658126294612887, 0.29883391201496123, 0.24799276769161224, 0.19774357438087464, 0.1649457597732544, 0.1456677320599556, 0.13744063824415206]}
+{"seed": 42, "variant": "covariance", "metrics": {"quality_f1": 0.6534653465346535, "artefacts_f1": 0.6508350292481709, "score": 13.043003757828245}, "quality_ap": 0.7353097359810751, "artefacts_weighted_ap": 0.7068082660632395, "seconds": 10.463429141993402, "training_loss": [0.5469632756710052, 0.3723889797925949, 0.28993884921073915, 0.2345535773038864, 0.18239654421806337, 0.1526320132613182, 0.13361200273036958, 0.1254292532801628]}
+{"seed": 43, "variant": "zero", "metrics": {"quality_f1": 0.7047619047619048, "artefacts_f1": 0.6646037170922532, "score": 13.69365621854158}, "quality_ap": 0.7529153154617926, "artefacts_weighted_ap": 0.7032363747277428, "seconds": 8.014129835995845, "training_loss": [0.5632760071754456, 0.38838867902755736, 0.3148401254415512, 0.2531592208147049, 0.2079823911190033, 0.17132666647434236, 0.15463874727487564, 0.14837198376655578]}
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_view_pool_gate.py", line 128, in <module>
+    main()
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/single19_view_pool_gate.py", line 98, in main
+    loss = (torch.nn.functional.binary_cross_entropy_with_logits(model(xb, gb), yb, pos_weight=pw,reduction='none')*loss_weights).sum(1).mean()
+                                                                 ^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/src/single19_view_pool.py", line 25, in forward
+    base=super().forward(views,geometry)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/src/frozen_view_head.py", line 75, in forward
+    encoded=self.project(views)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

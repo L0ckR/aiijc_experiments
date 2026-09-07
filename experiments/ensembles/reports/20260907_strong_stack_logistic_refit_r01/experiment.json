@@ -1,0 +1,85 @@
+{
+  "id": "20260907_strong_stack_logistic_refit_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Materialize exploratory same-label logistic candidate consistently positive in two saved development seeds, with explicit calibration/refit limitations.",
+  "baseline_id": "20260907_strong_full_oof_stacking_r01",
+  "created_at": "2026-09-07T00:24:06.215224+00:00",
+  "updated_at": "2026-09-07T00:29:17.312303+00:00",
+  "state": "rejected",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC8964 train /669test",
+    "target": "all11 originaltraincolumnorder",
+    "split": "Fit all8964 baseOOF rows; fulltest669. Calibrate averaged saved meta-held probs eachrowonce perseed. No independent evaluation of fullcalrecipe.",
+    "fold": null,
+    "seed": 42,
+    "preprocessing": "pclip[1e-5,1-1e-5]→logits; pertarget3sourceScaler+LogisticC.1",
+    "calibration": "average metaheldrawseed42/43 then optimize_quality_blend onall8964 labels",
+    "metric": "No independent score for refit. Prior deltas+.038608/+.053191; both CIsinclude0."
+  },
+  "ensemble": {
+    "components": [
+      "siglip",
+      "dino",
+      "stat"
+    ],
+    "prediction_sources": [
+      "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv",
+      "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv",
+      "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+    ],
+    "inference_sources": [
+      "outputs/full_refit/siglip/result/probabilities.csv",
+      "outputs/full_refit/dino/result/probabilities.csv",
+      "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv"
+    ],
+    "source_order": [
+      "siglip",
+      "dino",
+      "stat"
+    ],
+    "weights": "11 separately learned scaler+logisticC.1 models",
+    "fit_ids": "all8964",
+    "alignment": "exact unique IDs, canonical11targetorder"
+  },
+  "provenance": {
+    "commit": null,
+    "script": "scripts/refit_strong_same_label_stack.py",
+    "config": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/command.txt",
+    "cpu_threads": 2,
+    "gpu": false,
+    "final_stack_audit_sha256": "7674c9de0459012c8c124e3e12b028873cf2eb8a2c18c34ee36ac21266308d07",
+    "script_sha256": "a99268ad57a0a17eaabeb101ad023f6c8394f432d6ccfabbae9e52ad942c5a71"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/results.json",
+    "calibration": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/calibration.json",
+    "probabilities": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/probabilities.csv",
+    "submission": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/submission.csv",
+    "fit_ids": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/fit_ids.csv",
+    "test_ids": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/test_ids.csv",
+    "meta_oof_calibration": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/meta_oof_calibration.npz",
+    "independent_audit": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/independent_audit.json",
+    "audit": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/audit.py",
+    "runner_snapshot": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/runner_snapshot.py",
+    "execution_snapshot": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/execution_snapshot.py",
+    "README": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/README.md",
+    "manifest": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/manifest.json",
+    "models": "experiments/ensembles/models/20260907_strong_stack_logistic_refit_r01",
+    "leaderboard_result": "experiments/ensembles/reports/20260907_strong_stack_logistic_refit_r01/leaderboard_result.json"
+  },
+  "observations": [
+    "11 models fitted on8964 in1.06sCPU2,669binary rows exported.",
+    "All models reloaded, scaler sample counts/means verified; savedseed42/43metaOOF held reconstruction and fullcalrecipe exact.",
+    "Submission platform header corrected with unchanged predictions; original internal-header CSV and execution source retained.",
+    "Diff versus accepted best:108cells across101objects, including8quality cells. No testlabel performance implied."
+  ],
+  "decision": {
+    "status": "REJECTED_BY_LEADERBOARD",
+    "reason": "User LB 14.267863462242612; delta -0.31520771803701564 versus best accepted blend. Local exploratory positive delta did not transfer."
+  }
+}

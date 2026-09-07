@@ -1,0 +1,9 @@
+# CPU result collector watcher
+
+Explicitly authorized dependency: exact live Giant watcher PID469686, captured /proc starttime and command SHA, its immutable provenance/assignment endpoint SHA and package identity. This collector does not contact network while that exact process is live, even if a complete status appears early. A failed prerequisite, PID reuse, mismatched status owner, terminal process without statuscomplete/exitcode0, source drift or timeout fails closed.
+
+Wait deadline12hours, local polling30seconds. After exact terminal success, exactly one bounded fresh-proxy collection is attempted: no automatic retry on ambiguous transport, no auth flow, no state/token writes, no kernel command, no GPU. Collection additionally requires the locally saved session endpoint hash to match the prerequisite assignment, preventing an identically named replacement runtime from being silently used. Inner Contents collection deadline300seconds, outer subprocess330seconds. Collection log contains only sanitized collector JSON; raw stderr is suppressed.
+
+Pinned at arm: watcher/collector/fresh proxy/small-file transport/metric source hashes, exact local package archive+manifest and all43 package file hashes, prerequisite source/provenance and endpoint identity. Successful audit snapshots all local result file SHA values, creates immutable_manifest.json, chmods files0444 and output0555. It never modifies the Giant watcher, its claims or remote training.
+
+Tests: three watcher tests cover inert default, no dispatch while owner lives, terminal/failed/reused-PID/status mismatch conditions. Four existing collector tests are rerun after adding expected endpoint pinning. Live arm provenance/status/log are single19_giant_collect_watch_provenance.json, single19_giant_collect_watch_status.json and single19_giant_collect_watch.log. No network access occurs just by importing or testing this module.

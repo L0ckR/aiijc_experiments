@@ -1,0 +1,96 @@
+{
+  "prediction_source": "models_siglip2_finetune/oof_image_fold_0.csv",
+  "baseline": 14.163814641651179,
+  "rows": 3003,
+  "labels": [
+    {
+      "label": "OUTPUT:quality",
+      "support": 457,
+      "false_positive": 184,
+      "false_negative": 98,
+      "f1": 0.718,
+      "oracle_gain": 2.8200000000000003
+    },
+    {
+      "label": "OUTPUT:simple",
+      "support": 643,
+      "false_positive": 193,
+      "false_negative": 135,
+      "f1": 0.7559523809523809,
+      "oracle_gain": 0.507183642687842
+    },
+    {
+      "label": "OUTPUT:lowpoly",
+      "support": 369,
+      "false_positive": 147,
+      "false_negative": 129,
+      "f1": 0.6349206349206349,
+      "oracle_gain": 0.43540493120324797
+    },
+    {
+      "label": "OUTPUT:noisy",
+      "support": 849,
+      "false_positive": 153,
+      "false_negative": 111,
+      "f1": 0.8482758620689655,
+      "oracle_gain": 0.4163341729264616
+    },
+    {
+      "label": "OUTPUT:open",
+      "support": 181,
+      "false_positive": 132,
+      "false_negative": 117,
+      "f1": 0.3395225464190981,
+      "oracle_gain": 0.3863814450489418
+    },
+    {
+      "label": "OUTPUT:set",
+      "support": 312,
+      "false_positive": 106,
+      "false_negative": 92,
+      "f1": 0.6896551724137931,
+      "oracle_gain": 0.3129527673138206
+    },
+    {
+      "label": "OUTPUT:abstract",
+      "support": 398,
+      "false_positive": 122,
+      "false_negative": 79,
+      "f1": 0.7604290822407628,
+      "oracle_gain": 0.3081746130193128
+    },
+    {
+      "label": "OUTPUT:artifacts",
+      "support": 145,
+      "false_positive": 107,
+      "false_negative": 91,
+      "f1": 0.35294117647058826,
+      "oracle_gain": 0.3032434693334327
+    },
+    {
+      "label": "OUTPUT:partial",
+      "support": 126,
+      "false_positive": 47,
+      "false_negative": 56,
+      "f1": 0.5761316872427984,
+      "oracle_gain": 0.17261605496899435
+    },
+    {
+      "label": "OUTPUT:intersection",
+      "support": 35,
+      "false_positive": 97,
+      "false_negative": 24,
+      "f1": 0.15384615384615385,
+      "oracle_gain": 0.09571876087712994
+    },
+    {
+      "label": "OUTPUT:scale",
+      "support": 36,
+      "false_positive": 71,
+      "false_negative": 15,
+      "f1": 0.328125,
+      "oracle_gain": 0.0781755009696159
+    }
+  ],
+  "note": "Development diagnostic only. Oracle replaces one output with true labels, no quality-consistency propagation; not model predictions, not achievable validation score. Checkpoint selection used this fold."
+}

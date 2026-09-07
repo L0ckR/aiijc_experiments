@@ -1,0 +1,47 @@
+{
+  "id": "20260907_simple_lowpoly_gate_r02",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Exact-block, leakage-bounded gates can retain uniquely correct stat decisions for simple/lowpoly without accepting unconditional stat errors.",
+  "baseline_id": "20260907_current_full_stacking_fold0_r01",
+  "created_at": "2026-09-06T23:18:00Z",
+  "updated_at": "2026-09-06T23:21:26Z",
+  "state": "rejected",
+  "execution_status": "completed",
+  "decision": "NO-GO: Logistic is negative/zero; CatBoost is +0.007040/-0.003322 across seeds and both intervals cross zero. Do not select a seed. r01 is invalid and must not be used.",
+  "protocol": {
+    "data": "current fold0 OOF block; exact saved baseline and outer partitions; 3003 rows",
+    "targets": ["OUTPUT:lowpoly", "OUTPUT:simple"],
+    "gate_label": "among internally cross-fitted exact-block baseline/stat disagreements inside fit, 1 iff stat is correct",
+    "exact_baseline": ".45 SigLIP + .45 DINO + .10 stat for defect decisions",
+    "leakage_control": "gate models fit only fit disagreements; baseline held recipe fitted on calibration and asserted exact; stat threshold fit only; group threshold and calibration supports use calibration only; held untouched",
+    "methods": "prespecified LogisticRegression gate and depth-2 150-tree CatBoost gate only",
+    "invariant": "quality and other eight defect labels copied exactly",
+    "metric": "challenge score, target F1, outer deltas and 1000-replicate paired row-bootstrap CI"
+  },
+  "provenance": {
+    "command": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/command.txt",
+    "configuration": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/config.json",
+    "script": "scripts/simple_lowpoly_gate_recalibrate.py",
+    "device": "CPU",
+    "training": "24 small gate fits; no backbone training",
+    "script_sha256": "43aa6f575feb558c18e5e9572b9ab90d5afb56755cf6de0609ee833cb6efb035",
+    "config_sha256": "669647befac3e6ff286e7233ba43cedb39c755a24aad02ce9f6fb5eec8a37aed"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/config.json",
+    "command": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/command.txt",
+    "results": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/predictions.npz",
+    "raw_gate_probabilities": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/raw_gate_probabilities.npz",
+    "splits": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/splits.npz",
+    "models": "experiments/ensembles/models/20260907_simple_lowpoly_gate_r02",
+    "failed_recalibration_attempt": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/failed_recalibration_attempt.json",
+    "readme": "experiments/ensembles/reports/20260907_simple_lowpoly_gate_r02/README.md"
+  },
+  "observations": {
+    "measured": "Logistic deltas -0.001913/0.000000; CatBoost +0.007040/-0.003322 for seeds42/43. Eight of twelve block calibrations select zero-change.",
+    "limitations": "Exploratory follow-up chosen from reused fold0 error analysis; no independent validation or LB estimate.",
+    "next_step": "Do not advance this gate family with current probability features."
+  }
+}

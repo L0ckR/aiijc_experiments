@@ -1,0 +1,45 @@
+{
+  "id": "20260907_normal_diffusion_probe_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Test whether graph diffusion distinguishes structured facet steps from random vector noise, then measure label-free raw-normal response.",
+  "baseline_id": "20260907_normal_structure_head_r01",
+  "created_at": "2026-09-07T00:58:09.863667+00:00",
+  "updated_at": "2026-09-07T00:58:09.863667+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "GO_MEASUREMENT_ONLY",
+    "reason": "No trained classifier or new independent performance result."
+  },
+  "protocol": {
+    "dataset": "16fixedIDobjects originalfold1/2;96views",
+    "target": "No labels accessed in probe",
+    "fold": [
+      1,
+      2
+    ],
+    "seed": 42,
+    "preprocessing": "config.json",
+    "calibration": null,
+    "metric": "synthetic energy response, determinism, runtime; noF1"
+  },
+  "provenance": {
+    "commit": null,
+    "cpu_threads": 2,
+    "gpu": false,
+    "script": "scripts/normal_diffusion_probe.py",
+    "script_sha256": "8bde7f1b8097dfcf54a9b65bfdc1821a49f9f4af771202a98c0cfd8bb774f1a6"
+  },
+  "artifacts": {
+    "readme": "experiments/geometry/reports/20260907_normal_diffusion_probe_r01/README.md",
+    "results": "experiments/geometry/reports/20260907_normal_diffusion_probe_r01/results.json",
+    "config": "experiments/geometry/reports/20260907_normal_diffusion_probe_r01/config.json",
+    "command": "experiments/geometry/reports/20260907_normal_diffusion_probe_r01/command.txt",
+    "measurements": "experiments/geometry/reports/20260907_normal_diffusion_probe_r01/view_measurements.csv"
+  },
+  "observations": [
+    "No heavy training, rawlabel modifications, central docs or registry edits.",
+    "Synthetic separation is not demonstrated discrimination on real defects."
+  ]
+}

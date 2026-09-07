@@ -1,0 +1,29 @@
+{
+  "source": "models_siglip2_metric_finetune_v1/oof_image_fold_0.csv",
+  "selection": "Two extreme raw quality probability errors on development fold0; not representative random sample.",
+  "examples": [
+    {
+      "item_id": "fa83b228-46e9-4822-aa1a-6c372add36bf",
+      "label": [
+        "lowpoly"
+      ],
+      "raw_quality_probability": 0.999172,
+      "log_faces": 12.041982,
+      "adjacent_normal_cos_median": 0.999492,
+      "visual_observation": "Mechanical radial part with smooth normal gradients, repeated side views and curved hooks. Label is retained; visual smoothness and face count do not settle lowpoly quality."
+    },
+    {
+      "item_id": "42d325bb-fea8-453e-89a7-e60d8ef06a76",
+      "label": [
+        "quality"
+      ],
+      "raw_quality_probability": 0.0010376726,
+      "predicted_lowpoly_probability": 0.9742,
+      "log_faces": 11.216593,
+      "adjacent_normal_cos_median": 0.988968,
+      "visual_observation": "Detailed armored character with visibly faceted normal-map regions. Faceting can coexist with the supplied quality label."
+    }
+  ],
+  "inference": "Simple universal smoothness/triangle-count heuristics are insufficient on these two examples. Semantic context may affect appropriate geometric complexity. These examples do not prove mislabeled data or an accuracy ceiling.",
+  "actions": "Keep labels unchanged; test targeted negative weighting and visual-conditioned geometry usage on fixed development protocol."
+}

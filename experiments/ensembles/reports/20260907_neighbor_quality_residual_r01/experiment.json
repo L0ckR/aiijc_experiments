@@ -1,0 +1,47 @@
+{
+  "id": "20260907_neighbor_quality_residual_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Fixed k=5 SigLIP and DINO semantic-neighbor quality fractions and cosine similarities add stable held quality signal beyond the same 77-feature logistic head.",
+  "baseline_id": "20260907_current_full_stacking_fold0_r01",
+  "created_at": "2026-09-06T23:29:21Z",
+  "updated_at": "2026-09-06T23:29:21Z",
+  "state": "completed",
+  "execution_status": "completed",
+  "decision": "NO-GO: neighbor81 delta versus matched control is +0.023181 for seed42 and -0.028000 for seed43; both paired intervals cross zero.",
+  "protocol": {
+    "data": "train.csv fold0 OOF, 3003 rows",
+    "target": "OUTPUT:quality only; ten defect predictions frozen from exact current baseline",
+    "split": "three saved outer partitions from current_full_stacking; within each outer train, saved 70/30 fit/cal for seeds 42 and 43",
+    "preprocessing": "fit-only StandardScaler",
+    "model": "LogisticRegression C=0.1, max_iter=1500",
+    "control_features": "77 current-stack features: 33 source logits and 44 per-label source aggregates",
+    "added_features": "SigLIP and DINO k5 quality-positive fraction plus nn1 cosine; reference IDs only from folds1/2 and disjoint from fold0",
+    "calibration": "quality probability threshold selected on cal only; no whole-matrix recalibration",
+    "metric": "10*quality F1 + 10*support-weighted defect F1; frozen defects imply delta=10*quality-F1 delta",
+    "selection": "two prespecified variants and seeds; no held-based variant selection"
+  },
+  "provenance": {
+    "command": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/command.txt",
+    "config": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/config.json",
+    "script": "scripts/neighbor_quality_residual.py",
+    "cpu_threads": 2,
+    "gpu": false,
+    "implementation_failures": "train.log records two pre-result code failures; the successful run started from an empty model directory and wrote the authoritative artifacts"
+  },
+  "artifacts": {
+    "results": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/predictions.npz",
+    "raw_quality_probabilities": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/raw_quality_probabilities.npz",
+    "splits": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/splits.npz",
+    "models": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01",
+    "log": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/train.log",
+    "manifest": "experiments/ensembles/reports/20260907_neighbor_quality_residual_r01/manifest.json"
+  },
+  "observations": {
+    "measured": "12 logistic fits: two variants x three outer partitions x two seeds; 3003 pooled held predictions per seed",
+    "neighbor_delta_seed42": 0.023180914512922257,
+    "neighbor_delta_seed43": -0.027999984741152062,
+    "limitation": "Previously selected base checkpoints and labeled fold1/2 reference neighbors make this a development result, not independent validation or an LB estimate."
+  }
+}

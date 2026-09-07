@@ -1,0 +1,60 @@
+{
+  "source_columns": {
+    "base": [
+      "log_faces",
+      "planarity",
+      "linearity",
+      "adjacent_normal_cos_mean",
+      "adjacent_normal_cos_std",
+      "adjacent_normal_cos_q10",
+      "render_detail_mean",
+      "render_detail_std",
+      "render_detail_max"
+    ],
+    "stat": [
+      "render_gradient1_mean",
+      "render_gradient1_max",
+      "render_gradient1_std",
+      "render_gradient2_mean",
+      "render_gradient2_max",
+      "render_gradient2_std",
+      "render_gradient4_mean",
+      "render_gradient4_max",
+      "render_gradient4_std",
+      "tri_log_aspect_mean",
+      "tri_log_aspect_iqr",
+      "tri_log_aspect_q90",
+      "tri_log_area_mean",
+      "tri_log_area_iqr",
+      "tri_log_area_q90",
+      "local_k8_variation_mean",
+      "local_k8_variation_iqr",
+      "local_k8_roughness_mean",
+      "local_k8_roughness_iqr",
+      "local_k24_variation_mean",
+      "local_k24_variation_iqr",
+      "local_k24_roughness_mean",
+      "local_k24_roughness_iqr",
+      "local_k64_variation_mean",
+      "local_k64_variation_iqr",
+      "local_k64_roughness_mean",
+      "local_k64_roughness_iqr"
+    ]
+  },
+  "query_count": 8964,
+  "reference_folds": [
+    0,
+    2
+  ],
+  "held_fold": 1,
+  "k": 15,
+  "batch_size": 256,
+  "threads": 2,
+  "normalization": "raw six-view mean then L2",
+  "self_exclusion": "mask exact item_id before stable sort",
+  "nonfinite": "reference-only per-column median; all-reference-missing fallback0",
+  "scale": "IQR of median-imputed reference; <=1e-12 fallback1",
+  "features": "3 blocks: (query-neighbor median)/reference IQR; neighbor IQR/reference IQR; (count<query + .5 count=query)/15",
+  "clipping": null,
+  "labels_read": false
+}

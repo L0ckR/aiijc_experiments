@@ -1,0 +1,35 @@
+{
+  "observed_at": 1788717880.821596,
+  "status": "individual_gates_passed_but_shared_reservation_absent",
+  "read_only_runtime_audit": true,
+  "process_actions": false,
+  "pipelines": {
+    "pool_only": {
+      "status": {
+        "stage": "gpu_smoke",
+        "time": 1788717798.2988865,
+        "pipeline_pid": 449822,
+        "free_bytes": 6537871360
+      },
+      "launch_at": "2026-09-06T18:03:18.297751+00:00",
+      "free_bytes_before_smoke": 6537871360,
+      "allocator_cap_gib": 3.5,
+      "source_hashes_match": true
+    },
+    "resolution512": {
+      "status": {
+        "stage": "gpu_smoke",
+        "time": 1788717800.7729409,
+        "pipeline_pid": 457429,
+        "free_bytes": 6523191296
+      },
+      "launch_at": "2026-09-06T18:03:20.770815+00:00",
+      "free_bytes_before_smoke": 6523191296,
+      "allocator_cap_gib": 5.0,
+      "source_hashes_match": true
+    }
+  },
+  "gpu_memory_mib": "15217, 845, 16376",
+  "finding": "Independent prelaunch free-memory checks are not atomic reservations. Concurrent smokes started 2.47 seconds apart against nearly the same free memory. Per-process allocator caps do not prevent aggregate oversubscription; no OOM inferred solely from low free memory. Full stages recheck fresh free memory but share the same race.",
+  "next_action": "For future launches use one shared GPU reservation/launch lock with accounted pending budgets, or serialize admission until preceding process allocations stabilize. Do not edit already protected source while live."
+}

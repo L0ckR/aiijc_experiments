@@ -1,0 +1,29 @@
+{
+  "method": "one-shot delayed quality FP/FN mining; only train; separate positive/negative weight budgets preserved",
+  "mining_epoch": 2,
+  "hard_error_fraction": 0.25,
+  "raw_factor": 2,
+  "arms": [
+    "zero",
+    "curriculum"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "epochs": 8,
+  "batch": 64,
+  "lr": 0.0005,
+  "train": 1553,
+  "calibration": 500,
+  "screen": 1021,
+  "package_manifest_sha256": "96e219374e1330883317f7f6137bfdff641117cd0882cfaa06e88258d03f7d62",
+  "source_sha256": {
+    "scripts/single19_quality_curriculum.py": "987994cc7ca63d86be87ffaf643fff1fea4483b1606a5d822330dde7359d177d",
+    "src/single19_quality_curriculum.py": "98c3c9ad149839a69bb688620f387e6ba4833d3d1a16f90d6fdbc258a7f228f0",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+  },
+  "advance": "mean score delta>=.15, both seeds positive and quality AP nondeclining both",
+  "selection": "No factor/quantile/seed sweep; final epoch only; same architecture/init/order. Botharms mine train afterepoch2; controlweights1. Reused development screen."
+}

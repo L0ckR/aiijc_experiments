@@ -1,0 +1,59 @@
+{
+  "status": "pass",
+  "review_scope": "Prepared package plus exact external bounded dispatcher; no live launch authorization implied",
+  "observed_at": 1788723507.1130528,
+  "package_manifest_sha256": "a7c9f78b7fa896f1fbd03374db0485a5be56e4636bd1fa298fd38b25080e9968",
+  "package_archive_sha256": "6479286c4d65cb7a31681ba8b9fc0c3f2c7cdd86a63f5f0ed62c11c1e82766a7",
+  "manifest_members": 53,
+  "tar_regular_files": 54,
+  "all_source_package_tar_hashes_pass": true,
+  "metadata_identity_license_LFS_SHA_pass": true,
+  "weight_bytes_not_downloaded_or_verified": true,
+  "IDs_labels_folds_match_original": true,
+  "geometry_matches_reviewed_Giant_package_bitwise": true,
+  "dispatcher_sha256": "b10c67794f32261530b8a47de5ad47b67583ba9a4e57947fead8c2e22c64902f",
+  "tests": {
+    "original_eva": 7,
+    "added_adversarial": 6,
+    "extra_eval_throughput_in_discovery": 3,
+    "all_passed": true,
+    "actual_bounded_child_timeout": {
+      "status": "pass",
+      "dispatch_sha256": "b10c67794f32261530b8a47de5ad47b67583ba9a4e57947fead8c2e22c64902f",
+      "actual_child_timeout_seconds": 0.15,
+      "elapsed_seconds": 0.15180994098773226,
+      "own_child_terminal": true,
+      "watcher_or_GPU_launched": false
+    }
+  },
+  "negative_cases": [
+    "Unpinned revision",
+    "Wrong weight filename",
+    "Corrupt bytes at valid snapshot path rejected by actual run checksum loop",
+    "Duplicate IDs",
+    "Fold contamination",
+    "Unique ID substitution rejected by config order check",
+    "Missing output artifact",
+    "Tampered artifact bytes",
+    "Existing partial output rejected"
+  ],
+  "protocol_review": {
+    "model": "EVA02-L448 MIM38M ftIN22kIN1k, fae13da496eea422cb162dfdb693dc125b68f04d, savedofficialmetadata MIT,1220365908-byte safetensors LFS1b54182f\u2026",
+    "control": "SigLIPSO400M same448fullframe; ownnativeCLIPnormalization forEVA vs.5SigLIP;2048descriptor normalizednativeavgpool+CLS-excludedpatchmean vs2304attentionpool+patchmean. Architecturetreatment includesdifferentpool/norm/patchgrid and parametercount.",
+    "trainability": "Last4blocks + actual norm/fc_norm/poolmodules; earlyblocks/patchprojectionfrozen. Actualmetafullshapes and narrowrealEVAgradienttestPASS. BothGPU2stepsmokes required beforefull extraction/fits.",
+    "initialization": "Same sharedheadtensorvalues and restoredRNG; unequalinputprojection naturallyarchitecture-specific. Own8epochheads, thenonefineepoch/horizon3,seed42/43,minibatch1accum8.",
+    "split_selection": "Exact1553fold2train/500fold1calibration/1021screen. Labels andgeometrybitwise equalpriorreviewedGiantpackage. Train-only transforms/weights; calonlythreshold/rule; fixedfinalcheckpoint,noepochselection.",
+    "resources": "28GB diskbeforeweights; runner8GiBfree/7GiBallocatorcap; bothsmokes andstage checks. Outerdispatcherpreflight300s,download2400s,runner14400s deadlines independentlybounded.",
+    "downloads": "Runneroffline; dispatcherprestageexactrevisions allowmodel.safetensors/config.json only. No weight downloads byreviewer.",
+    "failure": "FreshROOT/claim/output; noautooverwrite/retry. Partial/incomplete14artifactinventoryrejected; atomicmanifestbeforecomplete. Timeoutkillsownchildgroup, dispatcherfailed; original partialoutput remainsreviewable."
+  },
+  "blockers": [],
+  "resolved_provisional_blocker": "Runner alone lacks deadline; newlyprovided exactdispatcher b10c6779\u2026 enforces14400s and passedactual.15s ownchildtimeout. Use this boundeddispatcher rather than directfuturecommand frompreparationprotocol.",
+  "limitations": [
+    "No downloadedEVAweightbytes; identity/license/SHA auditedfromsavedpinnedmetadata and executablewholefileSHAguard.",
+    "No actualGPUmemory/AMPsmoke validated; executablegates mustpassatfuturelaunch.",
+    "Reuse ofdevelopment screen/historicalgeometryselection prevents pristineLBclaim."
+  ],
+  "no_producer_package_edits": true,
+  "no_remote_calls_or_GPU": true
+}

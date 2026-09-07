@@ -1,0 +1,397 @@
+{
+  "run_id": "20260907_neighbor_quality_residual_r01",
+  "rows": 3003,
+  "feature_schemas": {
+    "control77": "33 source logits + per-label source mean/std/min/max",
+    "neighbor81_added": [
+      "siglip_quality_knn5_positive_fraction",
+      "siglip_nn1_cosine",
+      "dino_quality_knn5_positive_fraction",
+      "dino_nn1_cosine"
+    ]
+  },
+  "reference_contract": "Neighbor labels come only from folds 1/2; query fold0 IDs are excluded from reference IDs.",
+  "fixed_defect_invariant": true,
+  "per_outer_seed": [
+    {
+      "variant": "control77",
+      "outer": 0,
+      "seed": 42,
+      "fit_rows": 1396,
+      "cal_rows": 599,
+      "held_rows": 1008,
+      "threshold": 0.29989298973100015,
+      "calibration_quality_f1": 0.71875,
+      "held_quality": {
+        "f1": 0.7375,
+        "precision": 0.7023809523809523,
+        "recall": 0.7763157894736842,
+        "support": 152,
+        "tp": 118,
+        "fp": 50,
+        "fn": 34
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/control77_outer0_seed42.joblib"
+    },
+    {
+      "variant": "control77",
+      "outer": 1,
+      "seed": 42,
+      "fit_rows": 1396,
+      "cal_rows": 599,
+      "held_rows": 1008,
+      "threshold": 0.378002750124914,
+      "calibration_quality_f1": 0.7422680412371134,
+      "held_quality": {
+        "f1": 0.7041420118343196,
+        "precision": 0.6397849462365591,
+        "recall": 0.7828947368421053,
+        "support": 152,
+        "tp": 119,
+        "fp": 67,
+        "fn": 33
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/control77_outer1_seed42.joblib"
+    },
+    {
+      "variant": "control77",
+      "outer": 2,
+      "seed": 42,
+      "fit_rows": 1411,
+      "cal_rows": 605,
+      "held_rows": 987,
+      "threshold": 0.20724652728565723,
+      "calibration_quality_f1": 0.7009345794392523,
+      "held_quality": {
+        "f1": 0.7183908045977011,
+        "precision": 0.6410256410256411,
+        "recall": 0.8169934640522876,
+        "support": 153,
+        "tp": 125,
+        "fp": 70,
+        "fn": 28
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/control77_outer2_seed42.joblib"
+    },
+    {
+      "variant": "neighbor81",
+      "outer": 0,
+      "seed": 42,
+      "fit_rows": 1396,
+      "cal_rows": 599,
+      "held_rows": 1008,
+      "threshold": 0.33711306485359605,
+      "calibration_quality_f1": 0.7157894736842105,
+      "held_quality": {
+        "f1": 0.7435897435897436,
+        "precision": 0.725,
+        "recall": 0.7631578947368421,
+        "support": 152,
+        "tp": 116,
+        "fp": 44,
+        "fn": 36
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/neighbor81_outer0_seed42.joblib"
+    },
+    {
+      "variant": "neighbor81",
+      "outer": 1,
+      "seed": 42,
+      "fit_rows": 1396,
+      "cal_rows": 599,
+      "held_rows": 1008,
+      "threshold": 0.37144749291050055,
+      "calibration_quality_f1": 0.7487179487179487,
+      "held_quality": {
+        "f1": 0.7020648967551623,
+        "precision": 0.6363636363636364,
+        "recall": 0.7828947368421053,
+        "support": 152,
+        "tp": 119,
+        "fp": 68,
+        "fn": 33
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/neighbor81_outer1_seed42.joblib"
+    },
+    {
+      "variant": "neighbor81",
+      "outer": 2,
+      "seed": 42,
+      "fit_rows": 1411,
+      "cal_rows": 605,
+      "held_rows": 987,
+      "threshold": 0.21508138365412227,
+      "calibration_quality_f1": 0.7009345794392523,
+      "held_quality": {
+        "f1": 0.7220630372492837,
+        "precision": 0.6428571428571429,
+        "recall": 0.8235294117647058,
+        "support": 153,
+        "tp": 126,
+        "fp": 70,
+        "fn": 27
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/neighbor81_outer2_seed42.joblib"
+    },
+    {
+      "variant": "control77",
+      "outer": 0,
+      "seed": 43,
+      "fit_rows": 1396,
+      "cal_rows": 599,
+      "held_rows": 1008,
+      "threshold": 0.32772144912544454,
+      "calibration_quality_f1": 0.7307692307692307,
+      "held_quality": {
+        "f1": 0.7414330218068536,
+        "precision": 0.7041420118343196,
+        "recall": 0.7828947368421053,
+        "support": 152,
+        "tp": 119,
+        "fp": 50,
+        "fn": 33
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/control77_outer0_seed43.joblib"
+    },
+    {
+      "variant": "control77",
+      "outer": 1,
+      "seed": 43,
+      "fit_rows": 1396,
+      "cal_rows": 599,
+      "held_rows": 1008,
+      "threshold": 0.4081303568752975,
+      "calibration_quality_f1": 0.7912087912087912,
+      "held_quality": {
+        "f1": 0.7023809523809523,
+        "precision": 0.6413043478260869,
+        "recall": 0.7763157894736842,
+        "support": 152,
+        "tp": 118,
+        "fp": 66,
+        "fn": 34
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/control77_outer1_seed43.joblib"
+    },
+    {
+      "variant": "control77",
+      "outer": 2,
+      "seed": 43,
+      "fit_rows": 1411,
+      "cal_rows": 605,
+      "held_rows": 987,
+      "threshold": 0.19386878694841006,
+      "calibration_quality_f1": 0.7027027027027027,
+      "held_quality": {
+        "f1": 0.7123287671232876,
+        "precision": 0.6132075471698113,
+        "recall": 0.8496732026143791,
+        "support": 153,
+        "tp": 130,
+        "fp": 82,
+        "fn": 23
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/control77_outer2_seed43.joblib"
+    },
+    {
+      "variant": "neighbor81",
+      "outer": 0,
+      "seed": 43,
+      "fit_rows": 1396,
+      "cal_rows": 599,
+      "held_rows": 1008,
+      "threshold": 0.31690773893269525,
+      "calibration_quality_f1": 0.7307692307692307,
+      "held_quality": {
+        "f1": 0.7384615384615385,
+        "precision": 0.6936416184971098,
+        "recall": 0.7894736842105263,
+        "support": 152,
+        "tp": 120,
+        "fp": 53,
+        "fn": 32
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/neighbor81_outer0_seed43.joblib"
+    },
+    {
+      "variant": "neighbor81",
+      "outer": 1,
+      "seed": 43,
+      "fit_rows": 1396,
+      "cal_rows": 599,
+      "held_rows": 1008,
+      "threshold": 0.41999232997003005,
+      "calibration_quality_f1": 0.7888888888888889,
+      "held_quality": {
+        "f1": 0.7044776119402985,
+        "precision": 0.644808743169399,
+        "recall": 0.7763157894736842,
+        "support": 152,
+        "tp": 118,
+        "fp": 65,
+        "fn": 34
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/neighbor81_outer1_seed43.joblib"
+    },
+    {
+      "variant": "neighbor81",
+      "outer": 2,
+      "seed": 43,
+      "fit_rows": 1411,
+      "cal_rows": 605,
+      "held_rows": 987,
+      "threshold": 0.19038174483811673,
+      "calibration_quality_f1": 0.6995515695067265,
+      "held_quality": {
+        "f1": 0.7049180327868853,
+        "precision": 0.6056338028169014,
+        "recall": 0.8431372549019608,
+        "support": 153,
+        "tp": 129,
+        "fp": 84,
+        "fn": 24
+      },
+      "model": "experiments/ensembles/models/20260907_neighbor_quality_residual_r01/neighbor81_outer2_seed43.joblib"
+    }
+  ],
+  "pooled": [
+    {
+      "variant": "control77",
+      "seed": 42,
+      "metrics": {
+        "quality_f1": 0.7196819085487077,
+        "artefacts_f1": 0.7035970641238057,
+        "score": 14.232789726725134
+      },
+      "quality": {
+        "f1": 0.7196819085487077,
+        "precision": 0.6593806921675774,
+        "recall": 0.7921225382932167,
+        "support": 457,
+        "tp": 362,
+        "fp": 187,
+        "fn": 95
+      },
+      "delta_from_matched_control": 0.0,
+      "delta_from_original_fixed_block_baseline": 0.3308168706476522,
+      "paired_ci95_vs_control": [
+        0.0,
+        0.0
+      ],
+      "paired_ci95_vs_original": [
+        0.0713975520932342,
+        0.6060852136030598
+      ],
+      "quality_cell_changes_vs_control": 0,
+      "quality_cell_changes_vs_original": 183
+    },
+    {
+      "variant": "neighbor81",
+      "seed": 42,
+      "metrics": {
+        "quality_f1": 0.722,
+        "artefacts_f1": 0.7035970641238057,
+        "score": 14.255970641238056
+      },
+      "quality": {
+        "f1": 0.722,
+        "precision": 0.6648250460405156,
+        "recall": 0.7899343544857768,
+        "support": 457,
+        "tp": 361,
+        "fp": 182,
+        "fn": 96
+      },
+      "delta_from_matched_control": 0.023180914512922257,
+      "delta_from_original_fixed_block_baseline": 0.35399778516057445,
+      "paired_ci95_vs_control": [
+        -0.060931285452302,
+        0.11342349231900212
+      ],
+      "paired_ci95_vs_original": [
+        0.08853566076838115,
+        0.6220261171754442
+      ],
+      "quality_cell_changes_vs_control": 22,
+      "quality_cell_changes_vs_original": 185
+    },
+    {
+      "variant": "control77",
+      "seed": 43,
+      "metrics": {
+        "quality_f1": 0.7181996086105675,
+        "artefacts_f1": 0.7060879937461373,
+        "score": 14.242876023567048
+      },
+      "quality": {
+        "f1": 0.7181996086105675,
+        "precision": 0.6495575221238938,
+        "recall": 0.8030634573304157,
+        "support": 457,
+        "tp": 367,
+        "fp": 198,
+        "fn": 90
+      },
+      "delta_from_matched_control": 0.0,
+      "delta_from_original_fixed_block_baseline": -0.15458927974798264,
+      "paired_ci95_vs_control": [
+        0.0,
+        0.0
+      ],
+      "paired_ci95_vs_original": [
+        -0.3465712386849305,
+        0.02321395320606601
+      ],
+      "quality_cell_changes_vs_control": 0,
+      "quality_cell_changes_vs_original": 111
+    },
+    {
+      "variant": "neighbor81",
+      "seed": 43,
+      "metrics": {
+        "quality_f1": 0.7153996101364523,
+        "artefacts_f1": 0.7060879937461373,
+        "score": 14.214876038825896
+      },
+      "quality": {
+        "f1": 0.7153996101364523,
+        "precision": 0.6449912126537786,
+        "recall": 0.8030634573304157,
+        "support": 457,
+        "tp": 367,
+        "fp": 202,
+        "fn": 90
+      },
+      "delta_from_matched_control": -0.027999984741152062,
+      "delta_from_original_fixed_block_baseline": -0.1825892644891347,
+      "paired_ci95_vs_control": [
+        -0.10830680366759787,
+        0.05372987899242754
+      ],
+      "paired_ci95_vs_original": [
+        -0.3869293195954665,
+        0.014129471064040099
+      ],
+      "quality_cell_changes_vs_control": 18,
+      "quality_cell_changes_vs_original": 125
+    }
+  ],
+  "seconds": 58.226868087018374,
+  "source_sha256": {
+    "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/predictions.npz": "7d2593693a422ddd57495a97e8348ef2f7c49be776b63a290dd2ed15b9c54821",
+    "experiments/ensembles/reports/20260907_current_full_stacking_fold0_r01/splits.npz": "7061683dbbdfa041ef2d6ef0bb2816f9793db6eaef352b492158daad86486380",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv": "5f41e72ef0a1f4f7048e61f3a75eb8319f4e7610503c46f6139b973754e4a249",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv": "7d9bb4dba119922fbed7142fb90c499cf61b564fa4c6c2d408c10c6c5334bc44",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/siglip_queries.csv": "e3444ca1c2542f71beb540295e42641bb3ad134363d0071ae7c1c1ed0bb36cd6",
+    "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/siglip_neighbors.npz": "8cfe839bd6160405b68bf8403ceeda7a4671cdf1400bdebaed38002ec77ffa6a",
+    "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/dino_queries.csv": "7c9cd936b6c4057b48c0a7ec2451a87e34ff322c401aa9e9f4d3eb56c61a925e",
+    "experiments/ensembles/reports/20260907_semantic_neighbors_audit_r01/dino_neighbors.npz": "c95faaf09ca39ae2453595530f7e9b3cb0572dd45aff2e12381882e9fccd064f"
+  },
+  "config_sha256": "19291fa48dc8962bd466146295617f720b49be8452b44e0a6cfcdc916b4ca233",
+  "script_sha256": "4d0c4dc2fd56a51ef0a29925702a5a9294e6051dd4e3888f1a424a2faefd7ebc",
+  "decision": "No held-based variant selection; assess neighbor81 only against its matched control on both prespecified seeds.",
+  "limitation": "Fold0 development screen using previously selected base checkpoints and labeled fold1/2 reference neighbors; it is not independent validation or an LB estimate."
+}

@@ -1,0 +1,14 @@
+{
+  "output": "experiments/dino/reports/20260907_dino_fold12_test_inference_r01",
+  "data": "data/AIC_data",
+  "test_ids": "data/test.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "cache_config": "data/dinov2_b336/config.json",
+  "checkpoints": [
+    "experiments/dino/models/20260907_dino_full_oof_fold1_s42_r01/finetune/fold_1.pt",
+    "experiments/dino/models/20260907_dino_full_oof_fold2_s42_r01/finetune/fold_2.pt"
+  ],
+  "held_max_abs_tolerance": 0.0001,
+  "batch_size": 1,
+  "workers": 2
+}

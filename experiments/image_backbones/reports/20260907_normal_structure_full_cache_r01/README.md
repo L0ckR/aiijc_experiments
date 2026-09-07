@@ -1,0 +1,5 @@
+# Completed normal-structure cache
+
+Historical/completed, **GO cache contract**. All8964 original PNG composites converted to66 fixed label-free per-object measurements. Independent audit PASS validates exactIDs/names, finite values, complete nonduplicated chunk coverage, exact chunk-to-cache values, source hashes and all8964 actual PNG hashes. Twenty fixed PNGs (four diagnostic plus16 deterministic ID-hash-ranked) were recomputed twice with pinned object_features; exact matches. This reuses the pinned formula and is not an independent mathematical reimplementation.
+
+See results.json and independent_audit.json for timings/hashes; feature cache schema item_id/features/feature_names, no labels or neighbor fields. Existing occupancy confound remains: high-residual density is frame-normalized and correlated with foreground area. The downstream normal_structure_head_r01 was rejected for inconsistent +.02143/−.10745 score deltas; that does not invalidate cache reproducibility. No further extraction or training occurred during card finalization.

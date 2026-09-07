@@ -1,0 +1,54 @@
+SCREEN original {'quality_f1': 0.5611650485436893, 'artefacts_f1': 0.5840282581794259, 'score': 11.451933067231153} [11.246968511113714, 11.648507980196229] seconds 8.4
+SCREEN clean_topology {'quality_f1': 0.55435847208619, 'artefacts_f1': 0.5939415939813512, 'score': 11.483000660675412} [11.284607285529642, 11.64554498450489] seconds 8.5
+SCREEN add_tri {'quality_f1': 0.5641025641025641, 'artefacts_f1': 0.6018615790512517, 'score': 11.659641431538157} [11.587663066206485, 11.718114523186603] seconds 15.4
+SCREEN add_local {'quality_f1': 0.5678233438485805, 'artefacts_f1': 0.5997905783314881, 'score': 11.676139221800685} [11.498236470337307, 11.822805677198149] seconds 35.0
+SCREEN add_render {'quality_f1': 0.6181818181818182, 'artefacts_f1': 0.6308002481068438, 'score': 12.489820662886618} [12.432350715074989, 12.528338983694262] seconds 26.6
+SCREEN add_ratio {'quality_f1': 0.6217303822937625, 'artefacts_f1': 0.6307965618129191, 'score': 12.525269441066818} [12.347251661771741, 12.700111538648136] seconds 28.0
+CONTROL {'name': 'baseline', 'metrics': {'quality_f1': 0.5405405405405406, 'artefacts_f1': 0.6052750317801252, 'score': 11.458155723206659}}
+CONTROL {'name': 'selected', 'metrics': {'quality_f1': 0.6072423398328691, 'artefacts_f1': 0.6371580073990479, 'score': 12.44400347231917}}
+CV 0 OUTPUT:abstract
+CV 0 OUTPUT:artifacts
+CV 0 OUTPUT:intersection
+CV 0 OUTPUT:lowpoly
+CV 0 OUTPUT:noisy
+CV 0 OUTPUT:open
+CV 0 OUTPUT:partial
+CV 0 OUTPUT:scale
+CV 0 OUTPUT:set
+CV 0 OUTPUT:simple
+CV 0 OUTPUT:quality
+CV 1 OUTPUT:abstract
+CV 1 OUTPUT:artifacts
+CV 1 OUTPUT:intersection
+CV 1 OUTPUT:lowpoly
+CV 1 OUTPUT:noisy
+CV 1 OUTPUT:open
+CV 1 OUTPUT:partial
+CV 1 OUTPUT:scale
+CV 1 OUTPUT:set
+CV 1 OUTPUT:simple
+CV 1 OUTPUT:quality
+CV 2 OUTPUT:abstract
+CV 2 OUTPUT:artifacts
+CV 2 OUTPUT:intersection
+CV 2 OUTPUT:lowpoly
+CV 2 OUTPUT:noisy
+CV 2 OUTPUT:open
+CV 2 OUTPUT:partial
+CV 2 OUTPUT:scale
+CV 2 OUTPUT:set
+CV 2 OUTPUT:simple
+CV 2 OUTPUT:quality
+OOF {'quality_alpha': 0.65, 'quality_rule': 'product', 'thresholds': [0.364679217338562, 0.04328998178243637, 0.0021209039259701967, 0.2949187755584717, 0.38369765877723694, 0.07015286386013031, 0.37963688373565674, 0.06407710909843445, 0.2768549621105194, 0.3680000901222229, 0.3254980742931366], 'metrics': {'quality_f1': 0.6309787773202408, 'artefacts_f1': 0.6517724141656971, 'score': 12.827511914859379}, 'cross_calibrated_metrics': {'quality_f1': 0.6240722813810907, 'artefacts_f1': 0.6442957693040592, 'score': 12.6836805068515}, 'per_label_f1': {'OUTPUT:abstract': 0.6986460348162475, 'OUTPUT:artifacts': 0.25790754257907544, 'OUTPUT:intersection': 0.093841642228739, 'OUTPUT:lowpoly': 0.5600691443388073, 'OUTPUT:noisy': 0.8155776071896649, 'OUTPUT:open': 0.310567936736161, 'OUTPUT:partial': 0.5269461077844312, 'OUTPUT:scale': 0.2755102040816326, 'OUTPUT:set': 0.6194251734390486, 'OUTPUT:simple': 0.6998349445885405, 'OUTPUT:quality': 0.6240722813810907}, 'caveat': 'OOF after feature selection, not nested validation. Control fold confirms screening model only.'}
+FULL OUTPUT:abstract
+FULL OUTPUT:artifacts
+FULL OUTPUT:intersection
+FULL OUTPUT:lowpoly
+FULL OUTPUT:noisy
+FULL OUTPUT:open
+FULL OUTPUT:partial
+FULL OUTPUT:scale
+FULL OUTPUT:set
+FULL OUTPUT:simple
+FULL OUTPUT:quality
+DONE models_stat_v1/full_train/submission.csv

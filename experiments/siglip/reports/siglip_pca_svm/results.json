@@ -1,0 +1,31 @@
+{
+  "cache": "data/siglip2_so400m384",
+  "runs": [
+    {
+      "model": "svm",
+      "C": 0.1,
+      "metrics": {
+        "quality_f1": 0.6344410876132931,
+        "artefacts_f1": 0.6062018157420069,
+        "score": 12.406429033553001
+      },
+      "max_iterations": null,
+      "seconds": 15.986667548015248
+    },
+    {
+      "model": "svm",
+      "C": 1.0,
+      "metrics": {
+        "quality_f1": 0.668769716088328,
+        "artefacts_f1": 0.6211003969909445,
+        "score": 12.898701130792727
+      },
+      "max_iterations": null,
+      "seconds": 27.182540042995242
+    }
+  ],
+  "pca_components": 128,
+  "pca_variance_retained": 0.5777068138122559,
+  "tabicl_checkpoint": null,
+  "note": "All transforms fit on train only. Thresholds fit on calibration. Reused development screening, not independent validation. Regularization sweep is model selection, not evidence of final score. Kernel ridge predictions clipped to [0,1]; not calibrated probabilities."
+}

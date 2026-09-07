@@ -1,0 +1,37 @@
+{
+  "status": "completed_no_new_best_no_promotion",
+  "completed_epochs": 3,
+  "selected_best_epoch": 2,
+  "final_oof_is_epoch2_bitwise": true,
+  "probability_sha256": {
+    "epoch1": "ef6b9747bac1ad62bd107f1c2466039266bcf933dde3cb8f2daeab08e3c0b040",
+    "epoch2": "b8cea106c4aaadf5d3a4312e147632d2d031a9ab63b11d23acb5ab2d7d8ec203",
+    "final": "b8cea106c4aaadf5d3a4312e147632d2d031a9ab63b11d23acb5ab2d7d8ec203"
+  },
+  "quality_ap": {
+    "epoch1": 0.8002454772329699,
+    "epoch2": 0.7972374533257063,
+    "final": 0.7972374533257063
+  },
+  "crosscal": {
+    "quality_f1": 0.7253886010362695,
+    "artefacts_f1": 0.7034340749495701,
+    "score": 14.288226759858397
+  },
+  "vs_epoch1": {
+    "delta": -0.050872523241114465,
+    "ci95": [
+      -0.2665888548867386,
+      0.16270374088437098
+    ]
+  },
+  "vs_epoch2": {
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "last_epoch3_same_row_score": 14.413060959387014,
+  "limitation": "No separate epoch3 probabilities emitted by producer: final OOF belongs to best epoch2. Cannot compute crosscal/AP for last epoch3 itself. Strict separation of calibration/evaluation within reused development fold, not independent checkpoint selection."
+}

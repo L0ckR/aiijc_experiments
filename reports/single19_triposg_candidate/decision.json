@@ -1,0 +1,137 @@
+{
+  "model": "VAST-AI/TripoSG",
+  "component": "VAE encoder + quant only",
+  "candidate_decision": "GO_BOUNDED_CPU_FEASIBILITY",
+  "gpu_execution": "NO-GO",
+  "evidence_for_score_above_19": false,
+  "new_in_local_registry": true,
+  "code_revision": "fc5c40990181e2a756c4e0b1c2f4d6b5202faf8c",
+  "weight_revision": "2c1c516d22d58db486a058d98d31bb6177344e06",
+  "weight_file": {
+    "rfilename": "vae/diffusion_pytorch_model.safetensors",
+    "blobId": "68924328a3b62f48d807c9b89076d1646eda43f1",
+    "size": 970685468,
+    "lfs": {
+      "sha256": "a2e667c24927a5a35e5f19fcb4c75890e9399aa966b6db8131d7df733a750c8b",
+      "size": 970685468,
+      "pointerSize": 134
+    }
+  },
+  "licenses": {
+    "code": "MIT",
+    "weights_card": "MIT"
+  },
+  "weights_locally_verified": false,
+  "downloaded_checkpoint_prefix_bytes": 65536,
+  "header": {
+    "url": "https://huggingface.co/VAST-AI/TripoSG/resolve/2c1c516d22d58db486a058d98d31bb6177344e06/vae/diffusion_pytorch_model.safetensors",
+    "http_status": 206,
+    "content_range": "bytes 0-65535/970685468",
+    "bytes_read": 65536,
+    "header_bytes": 37392,
+    "groups": {
+      "decoder": {
+        "tensors": 229,
+        "elements": 214141953,
+        "bytes": 856567812
+      },
+      "encoder": {
+        "tensors": 123,
+        "elements": 28387840,
+        "bytes": 113551360
+      },
+      "post_quant": {
+        "tensors": 2,
+        "elements": 66560,
+        "bytes": 266240
+      },
+      "quant": {
+        "tensors": 2,
+        "elements": 65664,
+        "bytes": 262656
+      }
+    },
+    "prefix_sha256": "17cc3e3386dd8b118efeb8fbcc0a02f247cb055badf14fdc5d2d63406483131d"
+  },
+  "parameters_encoder_quant": 28453504,
+  "tensor_count_encoder_quant": 125,
+  "input_shape": [
+    1,
+    204800,
+    6
+  ],
+  "query_tokens": 2048,
+  "posterior_mean_shape": [
+    1,
+    2048,
+    64
+  ],
+  "memory_estimates_gib": {
+    "fp32_parameters": 0.10599756240844727,
+    "fp16_parameters": 0.05299878120422363,
+    "fp32_adam_base": 0.42399024963378906,
+    "dense_fp16_cross_attention_scores": 6.25,
+    "dense_fp32_cross_attention_scores": 12.5,
+    "one_fp16_kv_tensor": 0.1953125,
+    "proposed_cap": 8,
+    "required_free": 9
+  },
+  "memory_peak_measured": false,
+  "blockers": [
+    "No verified 204800-point raw-domain sampler across face-size range; exact normalization unverified",
+    "Native FPS import disabled upstream and compatible runtime unverified",
+    "Strict checkpoint load/CPU forward/gradient not performed",
+    "T4 efficient SDPA/FP16 training peak unmeasured",
+    "Watertight/interior-removed pretraining differs from raw defect inputs"
+  ],
+  "protocol": {
+    "train": 1553,
+    "calibration": 500,
+    "screen": 1021,
+    "seeds": [
+      42,
+      43
+    ],
+    "head": "posterior mean pool mean/max/std192 + raw6 ->256->11",
+    "warm_head_epochs": 8,
+    "matched_frozen_vs_full_epochs": 3,
+    "batch": 1,
+    "accumulation": 16,
+    "lr_encoder": 1e-05,
+    "lr_head": 5e-05,
+    "advance_mean_score_gain": 0.3,
+    "advance_positive_seeds": 2,
+    "require_no_quality_ap_decline": true,
+    "require_absolute_competitive_compact_score": true,
+    "full_fold_above_19_required_to_claim_goal": true
+  },
+  "actions": {
+    "gpu": false,
+    "colab": false,
+    "active_jobs_modified": false,
+    "full_checkpoint_download": false,
+    "model_run": false
+  },
+  "sources": {
+    "code_license": "https://github.com/VAST-AI-Research/TripoSG/blob/fc5c40990181e2a756c4e0b1c2f4d6b5202faf8c/LICENSE",
+    "weight_card": "https://huggingface.co/VAST-AI/TripoSG/blob/2c1c516d22d58db486a058d98d31bb6177344e06/README.md",
+    "paper": "https://arxiv.org/html/2502.06608v1"
+  },
+  "metadata_sha256": {
+    "metadata/LICENSE": "0fc2acd0176b345d3da59f466861ad09b78698de4200739aeaa2ffc9ae7a6842",
+    "metadata/README.md": "87024a832f6dc1e81ba3078485b282095fb31941898f81b1c6bfe02d5454288d",
+    "metadata/config.json": "2fb6ba9b364d42c9681879dca0f7edcb978f2db974a1ca4b15d28f9b15a5baed",
+    "metadata/github.json": "2abcdf24152fca753c61390d59b2fa8133eafdd4ca4d7d87cd78cf40f91864ef",
+    "metadata/header_audit.json": "51a24173766bc6b3b13aa54200930bc050d90cfc7c3306d29299665fd4585933",
+    "metadata/hf.json": "97bf7788da28957bddb16b5befd8dbf3b908d1a72a57688dfb2d6a2d20982442",
+    "metadata/model_card.md": "0f4c34a1a17acdbcff02c259d7f4f7b5df1b8956395c625c28da97930eb82ef3",
+    "metadata/requirements.txt": "6a6190c6ce15b7f9ca2a2e952d9c78037caa25701ca4a77caee8c67bc0007921",
+    "metadata/safetensors_header.json": "9f9e76e3a060bd23866cfec96c0d66161a0c27b18e1aeb0fbc63ce145210daa8",
+    "metadata/scripts__inference_vae.py": "460468322c0738608556d61debd5d1c58fb80a135aaaad3ef516bc821b7bfee3",
+    "metadata/triposg__models__attention_processor.py": "ace9e1e66a14a8b10a6ccf6e25c848fd44bd26ba38f5d6a0b4905d45fafe5ed6",
+    "metadata/triposg__models__autoencoders__autoencoder_kl_triposg.py": "ce038158925c87bd8f5b33919458d72a32299e031d2e43b99437e678edd03547",
+    "metadata/triposg__models__autoencoders__vae.py": "309195e744d71b349e0fd450b17a065172daac693afa43e22865231b25590dab",
+    "metadata/triposg__models__embeddings.py": "fd5ef3792bf1620b0f41a0001e229f39eb91f6d7ea3b4a25a828e5c9e004e343",
+    "metadata/triposg__models__transformers__triposg_transformer.py": "21d9ff8bea0067c7e03532f3dd91e71dfc5b915a2c0c4fd35ec0502ba6cb57ff"
+  }
+}
