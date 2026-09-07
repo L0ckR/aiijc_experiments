@@ -1,0 +1,45 @@
+{
+  "id": "20260908_mesh_geometry_v2_resource_r01",
+  "family": "geometry",
+  "kind": "single",
+  "baseline_id": "20260908_shared_audit_review_r01",
+  "hypothesis": "Full-face topology and centered additive geometry with explicit validity replace misleading sampled proxies only in a new versioned cache.",
+  "created_at": "2026-09-07T22:12:59.761601+00:00",
+  "updated_at": "2026-09-07T22:46:57.488525+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "rows": 16,
+    "split": "first16 knowntrain IDs",
+    "labels_read": false,
+    "seed": null,
+    "calibration": null,
+    "metric": null,
+    "topology_guard": "Above2M usablefaces topologyavailable0; additivegeometryallvalidfaces remainscomplete.",
+    "synthetic_tests": "5passed incl131072face torus, cube translation/scale/reversal,open/nonmanifold/invalid,pinchedvertex"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260908_mesh_geometry_v2_resource_r01/config.json",
+    "command": "experiments/geometry/reports/20260908_mesh_geometry_v2_resource_r01/command.txt",
+    "helper": "src/mesh_geometry_v2.py",
+    "runner": "scripts/extract_mesh_geometry_v2.py",
+    "results": "experiments/geometry/reports/20260908_mesh_geometry_v2_resource_r01/results.json",
+    "features": "experiments/geometry/reports/20260908_mesh_geometry_v2_resource_r01/features.npz",
+    "resource_audit": "experiments/geometry/reports/20260908_mesh_geometry_v2_resource_r01/resource_audit.json"
+  },
+  "observations": [
+    "Completed16 meshes in11.352428s: eight exceed120k input faces, all full topology available, five valid closed-oriented-volume integrals.",
+    "Independent repeat first3 exact. No labels read or challenge score measured."
+  ],
+  "provenance": {
+    "runner": "scripts/extract_mesh_geometry_v2.py",
+    "runner_sha256": "ae0a72ec609a54a74e53938b05cad03e5e270fbe40cb74e64ea5c7ff96c41588",
+    "config_sha256": "5bb2872314faadffcadce10e7ddbfa639dc5c00313cf15c6dca5d78612f6645d",
+    "source_sha256": {
+      "src/mesh_geometry_v2.py": "cfc19c2d57eabcb6ebf435f0c71d4cffa0d4a4c3077a7781a007419610a8cd0e",
+      "scripts/extract_mesh_geometry_v2.py": "ae0a72ec609a54a74e53938b05cad03e5e270fbe40cb74e64ea5c7ff96c41588",
+      "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f"
+    },
+    "device": "CPU, sequential resource extraction"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "updated_at": "2026-09-07T22:46:57.488525+00:00",
+  "unit_tests": {
+    "passed": 64,
+    "command": "PYTHONPATH=tests:. .venv/bin/python -m unittest test_calibration_workflow_v2 test_reflection_protocol test_normal_reflection test_legacy_pipeline_guards test_inference_contract test_block_calibration_v2 test_calibration_thresholds test_mesh_geometry_v2 test_stat_features_v2 test_prediction_outputs test_prediction_inputs test_core",
+    "collection_note": "Initial tests.* names failed collection because tests is not a package; corrected PYTHONPATH command passed64."
+  },
+  "legacy_models_runB_preflight": "PASS; image-only, legacy TTA, expected folds",
+  "test_input_coverage": {
+    "expected_ids": 669,
+    "PNG": 669,
+    "geometry": 669
+  },
+  "preserved_submission_sha256": {
+    "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+    "experiments/ensembles/reports/20260908_production_new_signals_blend_r02/submission.csv": "7f48d3cfd82e4440875fcb06ddc76cc2291fea63042756e93222ec0557ae618b"
+  },
+  "experiment_checks": {
+    "20260908_mesh_geometry_v2_resource_r01": "source/config pins, artifacts and recorded metrics PASS",
+    "20260908_mesh_geometry_v2_screen_r01": "source/config pins, artifacts and recorded metrics PASS",
+    "20260908_stat_global_area_resource_r01": "source/config pins, artifacts and recorded metrics PASS",
+    "20260908_stat_global_area_screen_features_r01": "source/config pins, artifacts and recorded metrics PASS",
+    "20260908_foreground_reflection_replay_r01": "source/config pins, artifacts and recorded metrics PASS",
+    "20260908_stat_global_area_matched_head_r01": "source/config pins, artifacts and recorded metrics PASS"
+  },
+  "current_source_sha256": {
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_workflow_v2.py": "d648364339dda823b150904b92817dab10a3026f977e33bba72eeb280878faa6",
+    "src/inference_contract.py": "defe84d810d9af4a7ab40b7f4bf9728196172f799c3e5d954182a5da1dcc59f6",
+    "src/prediction_inputs.py": "bc6510242e420c3410818b54b32fd5226e8eb7656576ccfc0d3994bd7f0584ea",
+    "src/reflection_protocol.py": "45346d7466500214c647f2a91076190e446c5c283919dcfaf6be7634557cae6d",
+    "src/mesh_geometry_v2.py": "cfc19c2d57eabcb6ebf435f0c71d4cffa0d4a4c3077a7781a007419610a8cd0e",
+    "src/stat_features_v2.py": "c875fe0c4ce7f3eb90ad18baea6b4487e58fb5e8ea9dc86d0c54e1a0c91d057f",
+    "src/inference_preflight.py": "0fb8581686a19eec0ce9de97ece1b97ae0a1733b38cfb0e61118f72ba8f12f92",
+    "src/label_schema.py": "5968123dd54e60bc7b19f4f1f03a9ed03f1c678dd7d06f73d587cbe5b21dd1f4",
+    "src/normal_reflection.py": "6df4127d5ea83e8932a3fcd3ba9444f2f67d4cbc83b9bb42679b03a4f8deb464",
+    "src/data.py": "a4e0717bf02d4c6c5e8c2eb8762cbd12a4ed96bf11412c0af7605150601df93b",
+    "scripts/train.py": "4dacf113188e0dbca9c94450b32ab0e80bb1f7b6cc894754a80d3327b3ba6dab",
+    "scripts/predict.py": "0ca25267db1d0c1c6521409b853f23dc04098f9c3d2838815aaafb87de430f62",
+    "scripts/calibrate.py": "084f11e83e9a7efee7c29ff6d4d37a9e7238fc2e45ceaf616c7a69f909c6ada8"
+  },
+  "not_executed": [
+    "Full Colab replay",
+    "GPU training comparison legacy/none/foreground",
+    "Independent nested outer evaluation",
+    "Production blend using global-area local features"
+  ]
+}

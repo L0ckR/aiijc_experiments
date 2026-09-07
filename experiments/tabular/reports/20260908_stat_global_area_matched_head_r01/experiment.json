@@ -1,0 +1,61 @@
+{
+  "id": "20260908_stat_global_area_matched_head_r01",
+  "family": "tabular",
+  "kind": "single",
+  "baseline_id": "stat_v1_local_covariance",
+  "hypothesis": "Given a fixed legacy numerical/render base, global-area local covariance replaces only the 357 same-named legacy local features and is compared at equal width/capacity.",
+  "created_at": "2026-09-07T22:14:21.455969+00:00",
+  "updated_at": "2026-09-07T22:42:26.690284+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "split": "fixed manifest train1553/cal500/screen1021",
+    "arms": "Equal-width no_local (357 zero columns), legacy_local, global_area_local; canonical local feature-name set/order is taken from v2 cache then applied to legacy.",
+    "model": "CatBoost MultiLogloss fixed300/depth6/lr.05/l2=10/random_strength=.5, seeds42/43, threads4",
+    "calibration": "src.block_calibration_v2 fit/apply identically per arm on cal500 only.",
+    "metric": "challenge score plus raw/binary artifacts saved",
+    "limitations": "development screen reuse; no HPO, no test export.",
+    "affected_rows": "Global local values are applied only for rows where historical legacy `tri_sampled > 0`; all other rows copy exact legacy locals to remove algebraic point-construction roundoff.",
+    "v2_area_guard": "Global sampling includes faces with normalized double area >1e-12, matching the existing non-degenerate threshold."
+  },
+  "provenance": {
+    "runner": "scripts/benchmark_stat_global_area_v2.py",
+    "runner_sha256": "3b11e096576e6f54b3024c99548290dcfb7a04277f90e95a2abf22d9e0ef7d5e",
+    "config_sha256": "92494aad0f5c7eec49a80dac7de9d82419baecec767cdc9dd9027d985b7e583a",
+    "command": ".venv/bin/python -u scripts/benchmark_stat_global_area_v2.py --config experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/config.json > experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/train.log 2>&1",
+    "block_calibration_v2_sha256": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "v2_cache_sha256": "d063dacaab8edafeb402089292e6e68d17ca44fba8137e2263eb14772daf79c2",
+    "v2_complete_sha256": "3f21be7c461529994053273bc1fdf247d71018f51eec329370209cf045a34ab9",
+    "results_sha256": "a4dd4edbe543dd69ae309721d5ae5c10dedfb04c2474248126604842613202af",
+    "predictions_sha256": "e226d7faf0429f46db47ebee8df69b8aa8fc7003e2fbbfaffc9763a9ed44aa39",
+    "runtime_versions": {
+      "numpy": "2.5.2",
+      "scipy": "1.18.1",
+      "torch": "2.14.0+cu130",
+      "catboost": "1.2.10",
+      "sklearn": "1.9.0"
+    },
+    "hardware": "CPU, four CatBoost threads; no GPU training."
+  },
+  "artifacts": {
+    "config": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/config.json",
+    "command": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/command.txt",
+    "results": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/results.json",
+    "predictions": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/predictions.npz",
+    "preprocessing": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/preprocessing.npz",
+    "partial_results": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/partial_results.json",
+    "models": "experiments/tabular/models/20260908_stat_global_area_matched_head_r01",
+    "independent_audit": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/INDEPENDENT_AUDIT.json",
+    "sampler_review": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/SAMPLER_REVIEW.md",
+    "report": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/README.md",
+    "log": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/train.log"
+  },
+  "planned_artifacts": {},
+  "observations": [
+    "Completed six fixed fits in 293.968s. Global-area minus legacy-local: +0.259662/+0.110932, but both conditional bootstrap intervals include zero. Global-area minus no-local: +0.578952 (CI excludes zero) / -0.022466 (CI includes zero). No stable promotion."
+  ],
+  "decision": {
+    "status": "not_promoted",
+    "reason": "Both seeds improve over legacy local point estimate but conditional intervals span zero; global versus no_local disagrees across seeds."
+  }
+}

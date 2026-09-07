@@ -1,5 +1,18 @@
 # Статус single-model кампании
 
+## Исправление геометрии и воспроизводимости (2026-09-08)
+
+Все перечисленные запуски завершены. Обучение новых признаков не меняло готовые submissions. Разбор — в [ANALYSIS.md](../ANALYSIS.md).
+
+| Эксперимент | Результат / решение |
+|---|---|
+| [Global-area matched head](../experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/experiment.json) | 6 fits: исправленные local против старых **+0.259662/+0.110932**; оба CI через ноль. Против no-local +0.578952/−0.022466. Quality/lowpoly выросли, общий defect F1 ниже. Ветка сохранена, в production не продвинута; независимый replay PASS. |
+| [Global-area cache3074](../experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/experiment.json) | 3074×487 за239.45с; known16 exact, 1646 face-capped. Small-mesh roundoff исключён из head-контроля копированием старых local. |
+| [Global-area resource16](../experiments/geometry/reports/20260908_stat_global_area_resource_r01/experiment.json) | 16×487 за1.23с; nonlocal exact, отдельно измерена малая разница local из-за арифметики. Без score. |
+| [Geometry v2 cache3074](../experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/experiment.json) | 3074×26 за645.90с; full topology3001, closed-oriented-volume674, known16 exact. Недоступность обозначена явно. Голова ещё не обучалась. |
+| [Geometry v2 resource16](../experiments/geometry/reports/20260908_mesh_geometry_v2_resource_r01/experiment.json) | Полная площадь/топология, замкнутость и ориентация: 16 реальных мешей; синтетические куб, тор, открытые и неманифолдные случаи. |
+| [Foreground reflection replay](../experiments/baseline_and_other/reports/20260908_foreground_reflection_replay_r01/experiment.json) | 96 видов: legacy меняет1121751 пиксель фона, исправление0; train/TTA ошибка≤2.38e-7. Без GPU-обучения и score. |
+
 ## Новый бленд, полный refit и аудит замечаний (2026-09-08)
 
 Лучший подтверждённый LB остаётся **14.583071**. Новый [submission.csv](../experiments/ensembles/reports/20260908_production_new_signals_blend_r02/submission.csv) — кандидат с небольшим локальным улучшением, без подтверждения на LB. Полный разбор и приоритеты — [ANALYSIS.md](../ANALYSIS.md).
@@ -8,7 +21,7 @@
 |---|---|---|
 | [20260908_production_new_signals_blend_r02](../experiments/ensembles/reports/20260908_production_new_signals_blend_r02/experiment.json) | completed | PAQA quality-only 14.389713 → 14.420484; Δ+0.030771, CI[−0.104471;0.165696]. Четыре quality-ячейки, дефекты точные. Full refit и независимый аудит PASS. |
 | [20260908_complementarity_baseline_replay_r02](../experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/experiment.json) | completed | Legacy comparator:16/106 quality-ответов и Δ−0.012150/−0.028173. Положительный 7-vs-3 +0.148939/+0.154858 сохранён; сравнение описательное. |
-| [20260908_shared_audit_review_r01](../experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/experiment.json) | completed | Все замечания ссылки сопоставлены с исходниками; legacy CLI, входные схемы и preflight исправлены, sampler/topology/flip-повторы запланированы. |
+| [20260908_shared_audit_review_r01](../experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/experiment.json) | completed | Все замечания ссылки сопоставлены с исходниками; legacy CLI, входные схемы и preflight исправлены; sampler/topology/flip-проверки завершены выше. GPU augmentation ablation остаётся открытой. |
 | [20260908_new_signal_oof_refit_r01](../experiments/ensembles/reports/20260908_new_signal_oof_refit_r01/experiment.json) | completed | Surface:8 новых fits за59.13с, объединены20 OOF/full fits. Все train/held IDs, train-only scalers, Unicode и base parity проверены. |
 | [20260908_zero_paqa_oof_refit_r01](../experiments/ensembles/reports/20260908_zero_paqa_oof_refit_r01/experiment.json) | completed | PAQA+zero40:12 fits за129.62с, три OOF-фолда и full8964; независимый replay PASS. |
 | [20260908_paqa_all_features_r01](../experiments/geometry/reports/20260908_paqa_all_features_r01/experiment.json) | completed | PAQA train8964/test669;6077 reuse+3556 новых, label-blind, feature extraction382.85с без startup. |

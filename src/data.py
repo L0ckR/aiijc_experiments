@@ -9,13 +9,15 @@ from torch.utils.data import Dataset
 from torchvision.transforms import v2
 
 from .config import TARGET_COLUMNS
+from .normal_reflection import RandomForegroundNormalFlip, flip_normalized_foreground
+from .reflection_protocol import validate_mode
 
 IMAGENET_MEAN = (.485, .456, .406)
 IMAGENET_STD = (.229, .224, .225)
 
 
 class RandomNormalMapHorizontalFlip(torch.nn.Module):
-    """Horizontal flip with the physically correct inversion of the normal-x channel."""
+    """Legacy reflection, including background inversion; retained for replay."""
     def forward(self, image: torch.Tensor) -> torch.Tensor:
         if torch.rand(()) >= .5: return image
         image = image.flip(-1).clone()
@@ -23,8 +25,13 @@ class RandomNormalMapHorizontalFlip(torch.nn.Module):
         return image
 
 
-def flip_normalized_normal_maps(images: torch.Tensor) -> torch.Tensor:
-    """Deterministic horizontal TTA for already ImageNet-normalized normal maps."""
+def flip_normalized_normal_maps(images: torch.Tensor, mode='legacy') -> torch.Tensor:
+    """Explicit reflection mode; legacy default preserves historical callers."""
+    validate_mode(mode)
+    if mode == 'none':
+        return images
+    if mode == 'foreground':
+        return flip_normalized_foreground(images, IMAGENET_MEAN, IMAGENET_STD)
     result = images.flip(-1).clone()
     result[:, :, 0] = (1 - 2 * IMAGENET_MEAN[0]) / IMAGENET_STD[0] - result[:, :, 0]
     return result
@@ -45,11 +52,14 @@ def split_six_views(image: Image.Image) -> list[Image.Image]:
     return views
 
 
-def build_transform(image_size: int, train: bool):
+def build_transform(image_size: int, train: bool, normal_flip_mode='legacy'):
     # Object occupancy is itself a target (`scale`), so geometric crop/scale augmentation
     # would corrupt labels. Photometric augmentation and reflection preserve all defects.
+    validate_mode(normal_flip_mode)
     augmentation = [v2.Resize((image_size, image_size), antialias=True)]
-    if train: augmentation += [RandomNormalMapHorizontalFlip()]
+    if train and normal_flip_mode != 'none':
+        augmentation += [RandomForegroundNormalFlip() if normal_flip_mode == 'foreground'
+                         else RandomNormalMapHorizontalFlip()]
     return v2.Compose([
         v2.ToImage(), *augmentation, v2.ToDtype(torch.float32, scale=True),
         v2.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
@@ -58,9 +68,10 @@ def build_transform(image_size: int, train: bool):
 
 class MultiViewDataset(Dataset):
     def __init__(self, frame: pd.DataFrame, image_index: dict[str, Path], geometry: pd.DataFrame,
-                 image_size: int = 224, train: bool = False):
+                 image_size: int = 224, train: bool = False, normal_flip_mode='legacy'):
         self.frame = frame.reset_index(drop=True).copy(); self.frame["item_id"] = self.frame.item_id.astype(str)
-        self.image_index, self.transform = image_index, build_transform(image_size, train)
+        self.image_index = image_index
+        self.transform = build_transform(image_size, train, normal_flip_mode)
         geometry = geometry.copy(); geometry["item_id"] = geometry.item_id.astype(str)
         geometry = geometry.set_index("item_id").replace([np.inf, -np.inf], 0)
         self.feature_names = [c for c in geometry.columns if c != "feature_error"]

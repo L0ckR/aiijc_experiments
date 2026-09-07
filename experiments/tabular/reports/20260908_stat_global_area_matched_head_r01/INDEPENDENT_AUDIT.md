@@ -1,0 +1,5 @@
+# Independent audit
+
+Status: **PASS**. Replayed all six saved calibration recipes and binaries exactly on 1,021 screen rows; labels and manifest IDs align exactly, and the 1,553/500/1,021 partitions are disjoint. All pinned input, runner, config, preprocessing, and model hashes match. The preprocessing artifact records exactly the 1,553 training IDs. Reloading every CatBoost checkpoint reproduced its first 16 raw screen predictions with maximum absolute errors recorded in `INDEPENDENT_AUDIT.json` (all below 2e-7). Per-label AP and competition scores match `results.json`; the stored 1,000-resample conditional intervals also replay exactly.
+
+Global-area local minus legacy local is +0.259662 for seed 42 (95% conditional bootstrap [-0.185173, 0.750971]) and +0.110932 for seed 43 ([-0.322291, 0.534385]). Against no-local it is +0.578952 ([0.018721, 1.108646]) and -0.022466 ([-0.525284, 0.488101]). Thus the replacement is directionally positive against legacy local in both seeds, but uncertainty includes zero; its advantage over removing the local block is inconsistent. This reused development screen does not establish benefit in the strong production blend.

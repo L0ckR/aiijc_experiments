@@ -1,0 +1,9 @@
+# Independent reflection protocol review
+
+Reviewed current src/data.py, src/normal_reflection.py, src/reflection_protocol.py, scripts/train.py, scripts/predict.py, scripts/calibrate.py and tests/test_reflection_protocol.py. No edits to those sources by this review.
+
+PASS contract: new train CLI defaults foreground for training augmentation and final OOF TTA; explicit none/legacy remain selectable. Checkpoints persist normal_flip_mode and oof_tta_mode, calibration persists image_tta_mode, and ensemble calibration carries image mode forward. Inference resolves mode from calibration and verifies checkpoint compatibility. Old absent metadata defaults legacy, matching old base training final OOF; mismatched override/no-TTA requires matching recalibration and fails rather than silently changing probabilities. Historical callers of build_transform/MultiViewDataset/flip_normalized_normal_maps retain legacy defaults. Frozen cached embeddings are not regenerated.
+
+Foreground uint8 and normalized implementations use the same <245 mask; rounding de-normalized uint8-origin values avoids threshold-boundary numerical changes. White background is retained and valid foreground red is inverted. This is a renderer-background mask heuristic, not a separate alpha channel; no stronger geometric segmentation claim is made.
+
+Independent test command loaded test_reflection_protocol.py, test_normal_reflection.py, test_legacy_pipeline_guards.py and test_prediction_outputs.py with unittest discovery:25 tests passed. It covers exact legacy and none behavior, normalized-vs-uint8 foreground parity, white background, explicit mode configuration, mismatched checkpoint/calibration rejection and train/predict inference agreement. No GPU training or dataset score measured. Source controls and split-safe calibration remain necessary for future performance claims.

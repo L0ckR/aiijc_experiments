@@ -1,0 +1,17 @@
+{
+  "output": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01",
+  "cache_dir": "data/stat_global_area_v2_screen_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "mesh_root": "data/AIC_data/train",
+  "sample_ids": null,
+  "seed": 42,
+  "workers": 4,
+  "labels_read": false,
+  "schema": "legacy nonlocal mesh_statistics values; local_k{8,24,64} covariance values replaced by v2 global-area samples4096",
+  "input_sha256": {
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "src/stat_features.py": "8bfd1cf6649c8cab0ee3508eb6a5ea510ceed41050ec1ca357aaa111193cabc8",
+    "src/stat_features_v2.py": "c875fe0c4ce7f3eb90ad18baea6b4487e58fb5e8ea9dc86d0c54e1a0c91d057f",
+    "scripts/extract_stat_features_v2.py": "c8667a59a45be8d07ab1be079e2ff181930539b2de8ab73c437234c69b9e50ba"
+  }
+}

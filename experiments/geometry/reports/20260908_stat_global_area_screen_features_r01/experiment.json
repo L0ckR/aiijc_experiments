@@ -1,0 +1,49 @@
+{
+  "id": "20260908_stat_global_area_screen_features_r01",
+  "family": "geometry",
+  "kind": "single",
+  "baseline_id": "20260907_stat_features_r01",
+  "hypothesis": "Replace only the legacy face-cap local surface covariance sampler with deterministic global area sampling across all valid non-degenerate triangles; preserve non-local triangle descriptors exactly.",
+  "created_at": "2026-09-07T22:13:13.746986+00:00",
+  "updated_at": "2026-09-07T22:34:33.543835+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "rows": 3074,
+    "labels_read": false,
+    "sampling": "4096 points; global normalized double-area >1e-12 distribution across all valid faces; seed42; local k8/24/64 formulas preserved.",
+    "control": "Nonlocal descriptors replay exactly; small-mesh local roundoff quantified in sampler_precision_audit and excluded by predeclared affected-row head control.",
+    "guards": "finite vertices/faces, valid index filtering, degenerate-area rejection, item-ID coverage and source hashes.",
+    "metric": "resource/cache only; no challenge score."
+  },
+  "provenance": {
+    "runner": "scripts/extract_stat_features_v2.py",
+    "runner_sha256": "c8667a59a45be8d07ab1be079e2ff181930539b2de8ab73c437234c69b9e50ba",
+    "config_sha256": "237e84ab87d244f2f247e5487465eeeb24c090a0b8f4189c804f02781ae897b8",
+    "command": ".venv/bin/python -u scripts/extract_stat_features_v2.py --config experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/config.json > experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/train.log 2>&1",
+    "device": "CPU4, label-free."
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/config.json",
+    "command": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/command.txt",
+    "features": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz",
+    "complete": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/complete.json",
+    "progress": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/progress.json",
+    "object_cache": "data/stat_global_area_v2_screen_r01",
+    "primary_results": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/complete.json",
+    "log": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/train.log",
+    "resource_replay_audit": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/resource_replay_audit.json"
+  },
+  "planned_artifacts": {},
+  "observations": [
+    "Completed 3074 x 487 features in 239.446476s, no labels.",
+    "Resource first16 replay matches full cache exactly. No model score is measured by extraction."
+  ],
+  "decision": "Keep corrected versioned artifacts for matched evaluation; no challenge-score claim from extraction or pixel checks.",
+  "documentation_corrections": [
+    {
+      "previous_claim": "nonlocal mesh_statistics keys originate from byte-preserved src/stat_features.py; on meshes <=50k faces all local keys must replay legacy exactly.",
+      "correction": "Nonlocal descriptors replay exactly. Local values for <=50k faces have small expression-order floating differences; measured separately and excluded from head by copying exact legacy vectors on tri_sampled==0."
+    }
+  ]
+}

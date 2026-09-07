@@ -7,7 +7,10 @@ from .config import TARGET_COLUMNS
 
 def read_target_csv(path, *, probabilities=False):
     with open(path, newline='', encoding='utf-8-sig') as stream:
-        header = next(csv.reader(stream))
+        try:
+            header = next(csv.reader(stream))
+        except StopIteration as error:
+            raise ValueError('Empty CSV') from error
     if len(header) != len(set(header)):
         raise ValueError('Duplicate CSV column names')
     frame = pd.read_csv(path, dtype={'item_id': str})

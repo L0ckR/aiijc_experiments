@@ -1,0 +1,43 @@
+{
+  "id": "20260908_mesh_geometry_v2_screen_r01",
+  "family": "geometry",
+  "kind": "single",
+  "baseline_id": "20260908_mesh_geometry_v2_resource_r01",
+  "hypothesis": "Prepare full fixed3074 corrected geometry cache with original16 exact replay for future matched feature comparison.",
+  "created_at": "2026-09-07T22:16:51.760163+00:00",
+  "updated_at": "2026-09-07T22:34:33.543835+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "rows": 3074,
+    "parts": [
+      "train",
+      "calibration",
+      "screen"
+    ],
+    "workers": 4,
+    "labels_read": false,
+    "metric": null,
+    "calibration": null,
+    "known16": "exact includingNaNavailability"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/config.json",
+    "command": "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/command.txt",
+    "runner": "scripts/extract_mesh_geometry_v2_screen.py",
+    "audit": "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/artifact_audit.json",
+    "primary_results": "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/complete.json",
+    "log": "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/train.log",
+    "features": "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/features.npz"
+  },
+  "observations": [
+    "Completed 3074 x 26 in 645.900132s with four CPU workers; known16 replay exact.",
+    "Full topology available for 3001; 73 exceed the declared 2M-face topology limit and carry unavailable indicators.",
+    "Closed-oriented-volume integral available for674. This is not a self-intersection-free physical union volume; semantic defect labels cannot be inferred directly from topology."
+  ],
+  "provenance": {
+    "config_sha256": "d8c3b85cfcd7984db369a8426193281d826d604ec999282a4ca14f771bc0b93d",
+    "runner_sha256": "849d15293f178631ac1c73e3f38b7f881c97f90c5ed651189b5f320739418b2c"
+  },
+  "decision": "Keep corrected versioned artifacts for matched evaluation; no challenge-score claim from extraction or pixel checks."
+}

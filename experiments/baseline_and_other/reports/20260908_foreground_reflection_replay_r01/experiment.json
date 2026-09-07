@@ -1,0 +1,37 @@
+{
+  "id": "20260908_foreground_reflection_replay_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "hypothesis": "Foreground-only reflection preserves background and has matching uint8 train and normalized TTA transformations on real maps.",
+  "baseline_id": "20260908_shared_audit_review_r01",
+  "created_at": "2026-09-07T22:21:04.803797+00:00",
+  "updated_at": "2026-09-07T22:34:33.543835+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "rows": 16,
+    "views_per_object": 6,
+    "labels_read": false,
+    "training_run": false,
+    "seed": null,
+    "metric": "Pixel transformation parity only; no challenge score.",
+    "calibration": "No fit; synthetic metadata guards tested separately."
+  },
+  "provenance": {
+    "runner_sha256": "6555f61756b1b55c82c043ff9d34f5106dc4638f4149bbe774c9ade2b2458024",
+    "config_sha256": "fc9df7d04b94fc2b3daa960fffa26f9f209bbd6804c785010311297de5104893"
+  },
+  "artifacts": {
+    "config": "experiments/baseline_and_other/reports/20260908_foreground_reflection_replay_r01/config.json",
+    "command": "experiments/baseline_and_other/reports/20260908_foreground_reflection_replay_r01/command.txt",
+    "results": "experiments/baseline_and_other/reports/20260908_foreground_reflection_replay_r01/results.json",
+    "log": "experiments/baseline_and_other/reports/20260908_foreground_reflection_replay_r01/train.log",
+    "primary_results": "experiments/baseline_and_other/reports/20260908_foreground_reflection_replay_r01/results.json"
+  },
+  "planned_artifacts": {},
+  "decision": "Keep corrected versioned artifacts for matched evaluation; no challenge-score claim from extraction or pixel checks.",
+  "observations": [
+    "96 real views: legacy reflection changes 1121751 background pixels; foreground-only changes zero.",
+    "uint8 training versus normalized TTA max absolute error 2.384185791015625e-7 (tolerance5e-7). No model training or score measurement."
+  ]
+}

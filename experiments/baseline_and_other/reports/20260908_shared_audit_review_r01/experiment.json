@@ -5,7 +5,7 @@
   "hypothesis": "Map every user-provided section4-7 finding to current code and affected branches before deciding fixes or remeasurement.",
   "baseline_id": null,
   "created_at": "2026-09-07T21:41:21.015712+00:00",
-  "updated_at": "2026-09-07T21:54:05.602510+00:00",
+  "updated_at": "2026-09-07T22:46:57.488525+00:00",
   "state": "historical",
   "execution_status": "completed",
   "protocol": {
@@ -36,9 +36,14 @@
     "source_review": "experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/SOURCE_REVIEW.md",
     "source_audit": "experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/source_audit.json",
     "preserved_user_source": "experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/USER_PROVIDED_AUDIT.md",
-    "maintenance": "experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/MAINTENANCE.md"
+    "maintenance": "experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/MAINTENANCE.md",
+    "fix_validation": "experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/FIX_VALIDATION.json",
+    "reflection_review": "experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/REFLECTION_REVIEW.md",
+    "infrastructure_followup": "experiments/ensembles/reports/20260908_production_new_signals_blend_r02/INFRASTRUCTURE_FIX.md"
   },
   "observations": [
-    "Draft source audit only. Counterexamples require root registration before execution."
+    "Source audit completed; original scope and source snapshot preserved.",
+    "Follow-up bug fixes, six completed geometry/reflection/head runs, 64 unit tests and legacy/test-input guards documented in FIX_VALIDATION.json and ANALYSIS.md.",
+    "Controlled GPU augmentation, nested outer validation and full Colab replay remain outstanding."
   ]
 }

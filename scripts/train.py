@@ -14,7 +14,9 @@ from tqdm.auto import tqdm
 from src.label_schema import read_target_csv
 from src.config import TARGET_COLUMNS
 from src.data import MultiViewDataset, flip_normalized_normal_maps
-from src.metrics import competition_score, optimize_quality_blend, optimize_thresholds
+from src.metrics import competition_score
+from src.calibration_thresholds import optimize_f1_thresholds as optimize_thresholds
+from src.calibration_workflow_v2 import optimize_quality_blend_exact as optimize_quality_blend
 from src.model import MultiViewNet
 from src.paths import build_file_index, resolve_data_root, resolve_split_dir
 from scripts.experiment_paths import model_default, model_path
@@ -33,12 +35,13 @@ def loader(dataset, batch_size, workers, shuffle=False, seed=42):
 
 
 @torch.inference_mode()
-def infer(model, data_loader, device, tta=False):
+def infer(model, data_loader, device, tta=False, tta_mode='legacy'):
     model.eval(); predictions = []
     for batch in data_loader:
         images, geometry = batch["images"].to(device, non_blocking=True), batch["geometry"].to(device, non_blocking=True)
         logits = model(images, geometry)
-        if tta: logits = (logits + model(flip_normalized_normal_maps(images), geometry)) / 2
+        if tta and tta_mode != 'none':
+            logits = (logits + model(flip_normalized_normal_maps(images, tta_mode), geometry)) / 2
         predictions.append(torch.sigmoid(logits).float().cpu().numpy())
     return np.concatenate(predictions)
 
@@ -51,6 +54,9 @@ def main():
     ap.add_argument("--batch-size", type=int, default=4); ap.add_argument("--image-size", type=int, default=320)
     ap.add_argument("--accumulation", type=int, default=2)
     ap.add_argument("--lr", type=float, default=3e-4); ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument('--normal-flip-mode', choices=('foreground', 'none', 'legacy'), default='foreground')
+    ap.add_argument('--tta-mode', choices=('foreground', 'none', 'legacy'), default='foreground',
+                    help='Reflection used for final OOF and its calibration')
     ap.add_argument("--seed", type=int, default=42); ap.add_argument("--fold", type=int, default=-1,
                     help="Train only this fold; -1 trains all and creates OOF calibration")
     args = ap.parse_args(); seed_everything(args.seed)
@@ -72,7 +78,8 @@ def main():
     folds_to_train = range(args.folds) if args.fold < 0 else [args.fold]
     for fold in folds_to_train:
         train_idx, val_idx = splits[fold]; seed_everything(args.seed + fold)
-        train_ds = MultiViewDataset(frame.iloc[train_idx], image_index, geometry, args.image_size, train=True)
+        train_ds = MultiViewDataset(frame.iloc[train_idx], image_index, geometry, args.image_size,
+                                    train=True, normal_flip_mode=args.normal_flip_mode)
         val_ds = MultiViewDataset(frame.iloc[val_idx], image_index, geometry, args.image_size, train=False)
         mean, std = train_ds.geometry.mean(0), train_ds.geometry.std(0).clip(1e-6)
         train_ds.geometry = (train_ds.geometry - mean) / std; val_ds.geometry = (val_ds.geometry - mean) / std
@@ -109,9 +116,11 @@ def main():
                 best_score = metrics["score"]
                 torch.save({"model": model.state_dict(), "backbone": args.backbone, "image_size": args.image_size,
                             "geometry_mean": mean, "geometry_std": std, "feature_names": train_ds.feature_names,
-                            "columns": TARGET_COLUMNS, "fold": fold, "seed": args.seed, "val_score": metrics}, checkpoint_path)
+                            "columns": TARGET_COLUMNS, "fold": fold, "seed": args.seed, "val_score": metrics,
+                            "normal_flip_mode": args.normal_flip_mode, "oof_tta_mode": args.tta_mode}, checkpoint_path)
         saved = torch.load(checkpoint_path, map_location=device, weights_only=False); model.load_state_dict(saved["model"])
-        fold_probability = infer(model, val_loader, device, tta=True); oof[val_idx] = fold_probability
+        fold_probability = infer(model, val_loader, device, tta=True, tta_mode=args.tta_mode)
+        oof[val_idx] = fold_probability
         fold_oof = pd.DataFrame(fold_probability, columns=[f"p_{c}" for c in TARGET_COLUMNS])
         fold_oof.insert(0, "item_id", frame.iloc[val_idx].item_id.to_numpy())
         fold_oof.to_csv(output / f"oof_image_fold_{fold}.csv", index=False)
@@ -122,6 +131,7 @@ def main():
         oof_frame.to_csv(output / "oof_image.csv", index=False)
         alpha, rule, thresholds, metrics = optimize_quality_blend(y, oof)
         calibration = {"quality_alpha": alpha, "quality_rule": rule,
+                       "image_tta_mode": args.tta_mode, "threshold_optimizer": "float64_v2",
                        "thresholds": dict(zip(TARGET_COLUMNS, thresholds.tolist())), "oof_metrics": metrics}
         (output / "calibration.json").write_text(json.dumps(calibration, indent=2), encoding="utf-8")
         print("OOF", calibration)

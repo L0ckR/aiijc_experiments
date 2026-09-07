@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "rows": {
+    "train": 1553,
+    "calibration": 500,
+    "screen": 1021
+  },
+  "id_alignment_exact": true,
+  "split_disjoint": true,
+  "labels_exact": true,
+  "source_hashes_exact": true,
+  "training_only_preprocessing_ids_exact": true,
+  "six_fits": [
+    {
+      "seed": 42,
+      "arm": "no_local",
+      "score": 11.193118163219289,
+      "quality_ap": 0.5436988223296659,
+      "binary_exact": true,
+      "calibration_exact": true
+    },
+    {
+      "seed": 42,
+      "arm": "legacy_local",
+      "score": 11.512408456952636,
+      "quality_ap": 0.5676962458985411,
+      "binary_exact": true,
+      "calibration_exact": true
+    },
+    {
+      "seed": 42,
+      "arm": "global_area_local",
+      "score": 11.772070033579274,
+      "quality_ap": 0.5785835920658314,
+      "binary_exact": true,
+      "calibration_exact": true
+    },
+    {
+      "seed": 43,
+      "arm": "no_local",
+      "score": 11.790993674295915,
+      "quality_ap": 0.5533031508020565,
+      "binary_exact": true,
+      "calibration_exact": true
+    },
+    {
+      "seed": 43,
+      "arm": "legacy_local",
+      "score": 11.657596134654291,
+      "quality_ap": 0.5552876658355873,
+      "binary_exact": true,
+      "calibration_exact": true
+    },
+    {
+      "seed": 43,
+      "arm": "global_area_local",
+      "score": 11.768527976454969,
+      "quality_ap": 0.5742081172803133,
+      "binary_exact": true,
+      "calibration_exact": true
+    }
+  ],
+  "checkpoint_raw_first16_max_abs": {
+    "no_local_42": 2.397575238344274e-08,
+    "legacy_local_42": 2.4886953498004516e-08,
+    "global_area_local_42": 2.9537676304869365e-08,
+    "no_local_43": 2.2894029561015827e-08,
+    "legacy_local_43": 2.4568873047137174e-08,
+    "global_area_local_43": 1.8834173332038517e-08
+  },
+  "paired": [
+    {
+      "seed": 42,
+      "reference": "legacy_local",
+      "delta_score": 0.25966157662663747,
+      "ci95": [
+        -0.1851733101591963,
+        0.7509713286183963
+      ]
+    },
+    {
+      "seed": 42,
+      "reference": "no_local",
+      "delta_score": 0.578951870359985,
+      "ci95": [
+        0.018720973501280287,
+        1.1086459470088013
+      ]
+    },
+    {
+      "seed": 43,
+      "reference": "legacy_local",
+      "delta_score": 0.11093184180067794,
+      "ci95": [
+        -0.322291201066373,
+        0.5343853988298117
+      ]
+    },
+    {
+      "seed": 43,
+      "reference": "no_local",
+      "delta_score": -0.02246569784094632,
+      "ci95": [
+        -0.5252844651327344,
+        0.48810119883796327
+      ]
+    }
+  ],
+  "interpretation": "Global-area local is positive versus legacy local for both seeds, but both conditional CIs include zero. Versus no-local it is positive only for seed42; this is reused development screen and not evidence for a production blend."
+}

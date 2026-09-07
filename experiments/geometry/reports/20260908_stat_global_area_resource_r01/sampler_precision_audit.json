@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "read-only recomputation on the 16 resource meshes",
+  "nonlocal": "All nonlocal feature values are bit-exact legacy/v2/saved for all 16.",
+  "local_point_expression": "v2 barycentric weighted-sum and legacy affine expression differ by floating arithmetic on small meshes; they are not claimed bit-exact.",
+  "resource_counts": {
+    "meshes": 16,
+    "legacy_tri_sampled_0": 8,
+    "legacy_tri_sampled_1": 8,
+    "small_local_max_abs": 2.565644541263623e-08,
+    "small_local_float32_changed_entries": 20
+  },
+  "consequence": "Matched head will copy legacy local values for every predeclared legacy tri_sampled==0 row. Thus global-vs-legacy differs only where the legacy face-cap was active.",
+  "global_area_guard": "Sampling includes only faces whose legacy-normalized double area is >1e-12; it does not claim to include every strictly-positive floating area.",
+  "source_sha256": {
+    "resource_features": "b4a44a91cd00a9fae9c5670b499d8cb61aea88d293b364df1b05fd4c2e28e21d",
+    "legacy": "8bfd1cf6649c8cab0ee3508eb6a5ea510ceed41050ec1ca357aaa111193cabc8",
+    "v2": "c875fe0c4ce7f3eb90ad18baea6b4487e58fb5e8ea9dc86d0c54e1a0c91d057f"
+  }
+}

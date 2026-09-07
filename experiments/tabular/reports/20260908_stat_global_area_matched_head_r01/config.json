@@ -1,0 +1,45 @@
+{
+  "output": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01",
+  "models": "experiments/tabular/models/20260908_stat_global_area_matched_head_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "legacy_stat": "data/AIC_data/train_stat_v1.csv",
+  "v2_cache": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz",
+  "labels": "data/AIC_data/train.csv",
+  "seeds": [
+    42,
+    43
+  ],
+  "threads": 4,
+  "input_sha256": {
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "scripts/benchmark_stat_global_area_v2.py": "3b11e096576e6f54b3024c99548290dcfb7a04277f90e95a2abf22d9e0ef7d5e",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz": "d063dacaab8edafeb402089292e6e68d17ca44fba8137e2263eb14772daf79c2",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/complete.json": "3f21be7c461529994053273bc1fdf247d71018f51eec329370209cf045a34ab9",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/stat_features.py": "8bfd1cf6649c8cab0ee3508eb6a5ea510ceed41050ec1ca357aaa111193cabc8",
+    "src/stat_features_v2.py": "c875fe0c4ce7f3eb90ad18baea6b4487e58fb5e8ea9dc86d0c54e1a0c91d057f",
+    "scripts/extract_stat_features_v2.py": "c8667a59a45be8d07ab1be079e2ff181930539b2de8ab73c437234c69b9e50ba"
+  },
+  "calibration": "src.block_calibration_v2 fit/apply separately for all three arms on cal500 only",
+  "arms": [
+    "no_local",
+    "legacy_local",
+    "global_area_local"
+  ],
+  "v2_cache_complete": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/complete.json",
+  "affected_rows_rule": "legacy train_stat_v1 tri_sampled > 0; v2 cache local values are replaced by exact legacy local values when tri_sampled == 0",
+  "cache_contract": {
+    "rows": 3074,
+    "columns": 487,
+    "feature_sha256": "d063dacaab8edafeb402089292e6e68d17ca44fba8137e2263eb14772daf79c2",
+    "complete_sha256": "3f21be7c461529994053273bc1fdf247d71018f51eec329370209cf045a34ab9",
+    "affected_rows": 1646,
+    "unaffected_rows": 1428,
+    "affected_rule": "legacy tri_sampled > 0"
+  }
+}
