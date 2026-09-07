@@ -1,0 +1,54 @@
+{
+  "id": "20260907_multikernel_svm_screen_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Nonlinear SVM on uncompressed pretrained descriptors and additive/product geometry kernels may exploit interactions missed by shallow heads or PCA/CatBoost.",
+  "baseline_id": "siglip_quality_rank_control",
+  "created_at": "2026-09-07T11:29:56.298927+00:00",
+  "updated_at": "2026-09-07T11:48:32.518084+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data/train.csv 8964",
+    "target": "11 official targets",
+    "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "fold": "train1553 originalfold2;cal500/screen1021 originalfold1;originalfold0excluded",
+    "seed": 2026,
+    "preprocessing": "Full descriptor mean/max/std, separately L2; package train-only geometry normalization,clip5; train-pairmedian RBFscale",
+    "calibration": "C/gamma and quality consistency thresholds selected on500cal only",
+    "metric": "10 * F1(quality=1) + 10 * support-weighted F1(defects)",
+    "weights": [
+      10,
+      10
+    ]
+  },
+  "provenance": {
+    "commit": "f11091bb0c378aa5345a8271be27f0a746a45567",
+    "source_sha256": "de094845fee3d28560c1d2add204d721a4c0ec451adcdf2b6d7f53468fa5f562",
+    "command": "OPENBLAS_NUM_THREADS=3 OMP_NUM_THREADS=3 .venv/bin/python scripts/screen_multikernel_svm.py --config experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/config.json",
+    "cpu_threads": 3,
+    "gpu": false
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/selected_predictions.npz",
+    "margins": "experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/decision_margins.npz",
+    "audit": "experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/independent_audit.json",
+    "log": "experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/train.log"
+  },
+  "observations": [
+    "Full descriptors, no PCA. Semantic kernel and geometry kernel combination are feature fusion; no model probability stacking. Historical selected geometry columns are development-selected.",
+    "Prior siglip_pca_svm/kernel_ridge existed; newtest retainedallpooleddimensions andseparate additive/productgeometrykernels. Nooutperformance."
+  ],
+  "components": [
+    "frozen_siglip_so400m384",
+    "frozen_dinov2_b336",
+    "train_only_geometry"
+  ],
+  "decision": {
+    "status": "not_promoted",
+    "reason": "All four calibration-selected variants below exact same1021 baseline; best13.330841 vs13.625639/13.546130."
+  }
+}

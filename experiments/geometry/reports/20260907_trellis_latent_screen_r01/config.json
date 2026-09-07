@@ -1,0 +1,17 @@
+{
+  "manifest": "reports/siglip_quality_rank_control/manifest.json",
+  "rows": 3074,
+  "workers": 4,
+  "batch_size": 1,
+  "posterior": "mean",
+  "raw_shape": [
+    8,
+    16,
+    16,
+    16
+  ],
+  "raw_dtype": "float16",
+  "pooled": "avgpool4^3 flattened512 + perchannel mean/max/std24",
+  "cache": "data/trellis_latent_screen_r01",
+  "checkpoint": "data/pretrained/trellis/ss_enc_conv3d_16l8_fp16.safetensors"
+}

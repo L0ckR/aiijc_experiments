@@ -1,0 +1,17 @@
+{
+  "output": "experiments/ensembles/reports/20260907_strong_complementarity_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "sources": [
+    {"name":"siglip_current","path":"experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv"},
+    {"name":"dino_current","path":"experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv"},
+    {"name":"stat_current","path":"experiments/tabular/models/models_stat_v1/oof_geometry.csv"},
+    {"name":"convnext_base","path":"experiments/baseline_and_other/models/models/oof_image.csv"},
+    {"name":"convnext_run_a","path":"experiments/baseline_and_other/models/models_runA/oof_image.csv"},
+    {"name":"convnext_geometry","path":"experiments/baseline_and_other/models/models/oof_geometry.csv"},
+    {"name":"convnext_run_b","path":"experiments/ensembles/models/models_runB/oof_image.csv"}
+  ],
+  "seeds":[42,43],
+  "regularization":[0.03,0.1],
+  "protocol_note":"Predeclared current 0.45/0.45/0.10 baseline versus seven-source same-label logistic C in {0.03,0.1}; outer held and inner fit/cal. CPU only."
+}

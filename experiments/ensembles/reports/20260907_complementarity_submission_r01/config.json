@@ -1,0 +1,20 @@
+{
+  "output":"experiments/ensembles/reports/20260907_complementarity_submission_r01",
+  "models":"experiments/ensembles/models/20260907_complementarity_submission_r01",
+  "labels":"data/AIC_data/train.csv",
+  "test_ids":"data/test.csv",
+  "crosscal_results":"experiments/ensembles/reports/20260907_strong_complementarity_r02/results.json",
+  "train_sources":[
+    {"name":"siglip_current","path":"experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv","test_path":"outputs/full_refit/siglip/result/probabilities.csv","provenance":"OOF queue vs full-refit test inference; source model identity differs by expected full-data refit."},
+    {"name":"dino_current","path":"experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv","test_path":"outputs/full_refit/dino/result/probabilities.csv","provenance":"OOF queue vs full-refit test inference; source model identity differs by expected full-data refit."},
+    {"name":"stat_current","path":"experiments/tabular/models/models_stat_v1/oof_geometry.csv","test_path":"experiments/tabular/models/models_stat_v1/full_train/probabilities.csv","provenance":"OOF CatBoost versus full-train CatBoost test inference."},
+    {"name":"convnext_base","path":"experiments/baseline_and_other/models/models/oof_image.csv","test_path":"experiments/baseline_and_other/models/models/test_image_probabilities.csv","provenance":"Fold OOF image ensemble versus saved test image inference."},
+    {"name":"convnext_run_a","path":"experiments/baseline_and_other/models/models_runA/oof_image.csv","test_path":"experiments/baseline_and_other/models/models_runA/test_image_probabilities.csv","provenance":"Fold OOF image ensemble versus saved test image inference."},
+    {"name":"convnext_geometry","path":"experiments/baseline_and_other/models/models/oof_geometry.csv","test_path":"experiments/baseline_and_other/models/models/test_geometry_probabilities.csv","provenance":"Fold OOF geometry model versus saved test geometry inference."},
+    {"name":"convnext_run_b","path":"experiments/ensembles/models/models_runB/oof_image.csv","test_path":"experiments/ensembles/models/models_runB/test_image_probabilities.csv","provenance":"Fold OOF image ensemble versus saved test image inference."}
+  ],
+  "C":0.1,
+  "fit_seed":42,
+  "calibration":{"source":"unweighted six outer calibration partitions in 20260907_strong_complementarity_r02/results.json, method same_label_7source","quality_alpha":0.75,"quality_rule":"product","thresholds":[0.35259923338890076,0.1843365803360939,0.08357045985758305,0.27458324035008747,0.32181541870037716,0.18183073649803796,0.33627040435870487,0.17878973484039307,0.3310011501113574,0.3603212336699168,0.37518931925296783],"selection":"alpha is median of six values; each threshold is arithmetic mean; product is deterministic lexical tie-break because selected rule count was 3 product and 3 max. No all-label OOF threshold optimization."},
+  "best_submission_comparator":"experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv"
+}

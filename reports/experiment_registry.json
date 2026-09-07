@@ -15,15 +15,254 @@
     "historical"
   ],
   "experiments": [
-    {"id":"20260907_nested_quality_hardcases_r01","family":"siglip","kind":"single","state":"historical","execution_status":"completed","report":"experiments/siglip/reports/20260907_nested_quality_hardcases_r01/experiment.json","decision":"692/5999 hardcase weights from inner-only OOF and fresh fixed warm head prepared"},
-    {"id":"20260907_nested_hardcase_finetune_fold1_r01","family":"siglip","kind":"single","state":"historical","execution_status":"completed","report":"experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/experiment.json","decision":"+.038332 vs control but below frozen warm head, quality AP decreases; no promotion"},
-    {"id":"20260907_dino_patch_normality_screen_r01","family":"dino","kind":"single","state":"historical","execution_status":"completed","report":"experiments/dino/reports/20260907_dino_patch_normality_screen_r01/experiment.json","decision":"Small positive development candidate; bootstrap intervals include zero, no large gain"},
-    {"id":"20260907_dino_conditional_patchmaps_screen_r01","family":"dino","kind":"single","state":"historical","execution_status":"completed","report":"experiments/dino/reports/20260907_dino_conditional_patchmaps_screen_r01/experiment.json","decision":"No measured benefit from this conditional map recipe; aligned and shuffled quality decisions identical"},
-    {"id":"20260907_global_normal_reference_probe_r01","family":"dino","kind":"single","state":"historical","execution_status":"completed","report":"experiments/dino/reports/20260907_global_normal_reference_probe_r01/experiment.json","decision":"Independent reference retrieval signal, feature-only diagnostic"},
-    {"id":"20260907_large_gain_strategy_audit_r01","family":"baseline_and_other","kind":"single","state":"historical","execution_status":"completed","report":"experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/experiment.json","decision":"Two-sided quality error budget; dense patch normality proposed; no achieved improvement"},
-    {"id":"20260907_dino_only_submission_r01","family":"dino","kind":"single","state":"historical","execution_status":"completed","report":"experiments/dino/reports/20260907_dino_only_submission_r01/experiment.json","decision":"Requested single DINO CSV,669 test rows validated; no LB score yet"},
-    {"id":"20260907_neargood_submission_r01","family":"siglip","kind":"single","state":"historical","execution_status":"completed","report":"experiments/siglip/reports/20260907_neargood_submission_r01/experiment.json","decision":"User LB14.2531559311, -.329915 versus previous best; not promoted"},
-    {"id":"20260907_neargood_fold2_r01","family":"siglip","kind":"single","state":"historical","execution_status":"completed","report":"experiments/siglip/reports/20260907_neargood_fold2_r01/experiment.json","decision":"Epoch1 score14.5247745, baseline14.5338205; no measured improvement"},
+    {
+      "id": "20260907_vlm_linear_screen_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_linear_screen_r01/experiment.json"
+    },
+    {
+      "id": "20260907_neargood_blend_comparison_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/experiment.json",
+      "decision": {
+        "status": "no_test_export",
+        "reason": "The matched pooled comparison is positive but calibration stability is insufficient: one of three held partitions is negative and the paired interval includes zero. Old fold2 SigLIP epoch2 versus near-good epoch1 is an additional attribution caveat."
+      }
+    },
+    {
+      "id": "20260907_vlm_semantic_experts_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_vlm_semantic_experts_r01/experiment.json"
+    },
+    {
+      "id": "20260907_vlm_semantic_head_screen_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/experiment.json"
+    },
+    {
+      "id": "20260907_fundamental_pipeline_audit_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260907_fundamental_pipeline_audit_r01/experiment.json",
+      "decision": "No target/metric/preprocessing defect found. Refresh stale fold-0 calibration from completed full OOF as a versioned CPU-only candidate; require LB validation."
+    },
+    {
+      "id": "20260907_new_signal_research_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260907_new_signal_research_r01/experiment.json"
+    },
+    {
+      "id": "20260907_trellis_latent_screen_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_trellis_latent_screen_r01/experiment.json"
+    },
+    {
+      "id": "20260907_trellis_spatialcnn_screen_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/experiment.json",
+      "decision": {
+        "advance": false,
+        "reason": "negative score and quality AP deltas both seeds"
+      }
+    },
+    {
+      "id": "20260907_trellis_head_screen_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_trellis_head_screen_r01/experiment.json",
+      "decision": {
+        "advance": false,
+        "reason": "negative score andqualityAPdeltasbothseeds; pooled536concatrecipe rejected"
+      }
+    },
+    {
+      "id": "20260907_strong_complementarity_r02",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_strong_complementarity_r02/experiment.json",
+      "decision": {
+        "status": "supports_reviewable_candidate_export",
+        "reason": "The seven-source increment is positive in both predeclared split seeds with conditional intervals excluding zero. Component provenance caveats remain, and no LB conclusion follows."
+      }
+    },
+    {
+      "id": "20260907_trellis_defect_experts_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_trellis_defect_experts_r01/experiment.json"
+    },
+    {
+      "id": "20260907_complementarity_submission_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_complementarity_submission_r01/experiment.json",
+      "decision": {
+        "status": "candidate_ready_for_review_not_submission",
+        "reason": "Materialized local candidate passed source and submission contracts, but no test-label or leaderboard evidence exists. The rejected three-source stack and observed OOF-to-test shifts make review necessary before any promotion."
+      }
+    },
+    {
+      "id": "20260907_complementarity_defects_submission_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_complementarity_defects_submission_r01/experiment.json",
+      "decision": "Versioned local candidate; no LB. Exact oldquality retained."
+    },
+    {
+      "id": "20260907_vlm_semantic_features_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/experiment.json",
+      "decision": "3074 frozen VLM descriptors extracted; heads evaluated separately, no extraction metric claim."
+    },
+    {
+      "id": "20260907_trellis_local_smoke_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_trellis_local_smoke_r01/experiment.json"
+    },
+    {
+      "id": "20260907_strong_complementarity_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_strong_complementarity_r01/experiment.json",
+      "decision": {
+        "status": "superseded_for_best_baseline_comparison",
+        "reason": "This control also mixedstatintoquality. Correctedr02usesexactLBbestsemantics and a3sourceLRcontrol; use r02 forpromotionjudgments."
+      }
+    },
+    {
+      "id": "20260907_multikernel_svm_screen_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/experiment.json",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "All four calibration-selected variants below exact same1021 baseline; best13.330841 vs13.625639/13.546130."
+      }
+    },
+    {
+      "id": "20260907_nested_quality_hardcases_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_nested_quality_hardcases_r01/experiment.json",
+      "decision": "692/5999 hardcase weights from inner-only OOF and fresh fixed warm head prepared"
+    },
+    {
+      "id": "20260907_nested_hardcase_finetune_fold1_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/experiment.json",
+      "decision": "+.038332 vs control but below frozen warm head, quality AP decreases; no promotion"
+    },
+    {
+      "id": "20260907_dino_patch_normality_screen_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/experiment.json",
+      "decision": "Small positive development candidate; bootstrap intervals include zero, no large gain"
+    },
+    {
+      "id": "20260907_dino_conditional_patchmaps_screen_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260907_dino_conditional_patchmaps_screen_r01/experiment.json",
+      "decision": "No measured benefit from this conditional map recipe; aligned and shuffled quality decisions identical"
+    },
+    {
+      "id": "20260907_global_normal_reference_probe_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260907_global_normal_reference_probe_r01/experiment.json",
+      "decision": "Independent reference retrieval signal, feature-only diagnostic"
+    },
+    {
+      "id": "20260907_large_gain_strategy_audit_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/experiment.json",
+      "decision": "Two-sided quality error budget; dense patch normality proposed; no achieved improvement"
+    },
+    {
+      "id": "20260907_dino_only_submission_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260907_dino_only_submission_r01/experiment.json",
+      "decision": "Requested single DINO CSV,669 test rows validated; no LB score yet"
+    },
+    {
+      "id": "20260907_neargood_submission_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_neargood_submission_r01/experiment.json",
+      "decision": "User LB14.2531559311, -.329915 versus previous best; not promoted"
+    },
+    {
+      "id": "20260907_neargood_fold2_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_neargood_fold2_r01/experiment.json",
+      "decision": "Epoch1 score14.5247745, baseline14.5338205; no measured improvement"
+    },
     {
       "id": "single19_openshape_compact",
       "state": "rejected",
@@ -35,13 +274,19 @@
       "id": "single19_giant",
       "state": "active",
       "kind": "Colab Giant SigLIP",
-      "evidence": "reports/single19_giant_colab_terminal_rearm_status.json"
+      "evidence": "reports/single19_giant_colab_terminal_rearm_status.json",
+      "execution_status": "unknown",
+      "execution_status_checked_at": "2026-09-07T11:48:32.518084+00:00",
+      "execution_status_evidence": "Local process review in20260907_fundamental session: historicalwatchers absent; no currentremoteGPUevidence. Preservehistoricaldispatchstate."
     },
     {
       "id": "single19_eva",
       "state": "queued",
       "kind": "Colab EVA02-L",
-      "evidence": "reports/single19_eva_colab_watch_status.json"
+      "evidence": "reports/single19_eva_colab_watch_status.json",
+      "execution_status": "unknown",
+      "execution_status_checked_at": "2026-09-07T11:48:32.518084+00:00",
+      "execution_status_evidence": "Local process review in20260907_fundamental session: historicalwatchers absent; no currentremoteGPUevidence. Preservehistoricaldispatchstate."
     },
     {
       "id": "single19_trellis",
@@ -665,7 +910,7 @@
       "decision": "Abstract-only OCR replacement mean delta +0.016582; no promotion"
     }
   ],
-  "updated_at": "2026-09-07T10:26:30.268261+00:00",
+  "updated_at": "2026-09-07T12:00:59.802060+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -685,7 +930,17 @@
     }
   },
   "leaderboard_results": [
-    {"name":"siglip_neargood_single_fold2","experiment_id":"20260907_neargood_submission_r01","submission":"experiments/siglip/reports/20260907_neargood_submission_r01/submission_siglip_neargood.csv","submission_sha256":"7b30c316f9965cfa661810ff488cc0ddb22763de8de61c1625e1b9440d64464e","leaderboard_score":14.25315593108785,"platform_reported_at":"2026-09-07T12:13:00+03:00","source":"User-reported following requested export","delta_vs_previous_best_lb":-0.3299152491917776,"kind":"single-fold SigLIP near-good, not full refit"},
+    {
+      "name": "siglip_neargood_single_fold2",
+      "experiment_id": "20260907_neargood_submission_r01",
+      "submission": "experiments/siglip/reports/20260907_neargood_submission_r01/submission_siglip_neargood.csv",
+      "submission_sha256": "7b30c316f9965cfa661810ff488cc0ddb22763de8de61c1625e1b9440d64464e",
+      "leaderboard_score": 14.25315593108785,
+      "platform_reported_at": "2026-09-07T12:13:00+03:00",
+      "source": "User-reported following requested export",
+      "delta_vs_previous_best_lb": -0.3299152491917776,
+      "kind": "single-fold SigLIP near-good, not full refit"
+    },
     {
       "name": "stat_full_catboost",
       "submission": "experiments/tabular/models/models_stat_v1/full_train/submission.csv",
@@ -788,14 +1043,939 @@
     }
   ],
   "recorded_experiments": [
-    {"id":"20260907_nested_hardcase_finetune_fold1_r01","source":"experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/results.json","runs":[{"variant":"control","seed":42,"metric_key":"evaluations.control.cross_calibrated.score","score":13.47110444123432},{"variant":"weighted","seed":42,"metric_key":"evaluations.weighted.cross_calibrated.score","score":13.509436107021928}],"metrics":[["comparisons.weighted.delta_score",0.038331665787607605],["comparisons.weighted_quality_fixed_defects.delta_score",0.062343343132001294]],"protocol":"Fixed one-epoch matched pair on originalfold1, shared three-way cross-calibration; historical development features; no new best or LB claim"},
-    {"id":"20260907_dino_conditional_patchmaps_screen_r01","source":"experiments/dino/reports/20260907_dino_conditional_patchmaps_screen_r01/results.json","runs":[],"metrics":[["comparisons.aligned_vs_shuffled.quality_f1_times10_mean_delta",0.0],["comparisons.aligned_vs_zero.quality_f1_times10_mean_delta",-0.029976058735293187]],"protocol":"Fixed reused screen with paired map arms; identical final aligned/shuffled quality decisions, not proof of identical representations"},
-    {"id":"20260907_dino_patch_normality_screen_r01","source":"experiments/dino/reports/20260907_dino_patch_normality_screen_r01/screen_results.json","runs":[],"metrics":[["comparisons.patch_vs_global_reference.quality_f1_times10_mean_delta",0.04065678167474551],["comparisons.patch_vs_zero.quality_f1_times10_mean_delta",0.019961583764357416]],"protocol":"Matched fixed development screen, identical defect decisions; two positive seeds but bootstrap intervals include zero"},
-    {"id":"20260907_nested_quality_hardcases_r01","source":"experiments/siglip/reports/20260907_nested_quality_hardcases_r01/results.json","runs":[],"metrics":[["rows",5999]],"protocol":"Inner-OOF teacher mining and warmstart preparation only; no student score"},
-    {"id":"20260907_global_normal_reference_probe_r01","source":"experiments/dino/reports/20260907_global_normal_reference_probe_r01/results.json","runs":[],"metrics":[["screen_quality.average_precision",0.5890844149915347],["screen_quality.roc_auc",0.8900979004482189],["screen_quality.f1",0.5901639344262295]],"protocol":"Feature-only quality retrieval probe, train1553/cal500/screen1021, independent reference bank; no competition-score improvement claim"},
-    {"id":"20260907_large_gain_strategy_audit_r01","source":"experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/results.json","runs":[],"metrics":[["quality_confusion.fp",146],["quality_confusion.fn",114],["near_good_weight_audit.selected_fraction",0.8622654155495979]],"protocol":"Diagnostic oracle error budgets on reused fold0 OOF; no new model or score claim"},
-    {"id":"20260907_dino_only_submission_r01","source":"experiments/dino/reports/20260907_dino_only_submission_r01/results.json","runs":[],"metrics":[],"protocol":"Test export only; hashed fold1 DINO predictions, saved calibration; no new local or LB score"},
-    {"id":"20260907_neargood_fold2_r01","source":"experiments/siglip/models/20260907_neargood_fold2_r01/history.json","runs":[{"seed":42,"variant":"epoch1","metric_key":"[0].metrics.score","score":14.524774515230934}],"metrics":[],"protocol":"fold2 same-held threshold calibration diagnostic, not independent test"},
+    {
+      "id": "20260907_vlm_semantic_features_r01",
+      "source": "experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": {
+        "data": "AIC_data original six-view normal contact sheets",
+        "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "seed": 42,
+        "preprocessing": "PIL RGB full contact sheet; official Qwenprocessor 256-384visualtokens; no labels or supervised examples in prompt",
+        "calibration": "none in feature extraction; downstream split train1553/cal500/screen1021",
+        "metric": "No score from extraction; downstream10*F1quality+10*weightedF1defects"
+      }
+    },
+    {
+      "id": "20260907_vlm_linear_screen_r01",
+      "source": "experiments/image_backbones/reports/20260907_vlm_linear_screen_r01/results.json",
+      "runs": [
+        {
+          "variant": "linear",
+          "seed": null,
+          "score": 12.59558749692484,
+          "metric_key": "metrics.score"
+        }
+      ],
+      "metrics": [],
+      "protocol": {
+        "dataset": "AIC_data train",
+        "target": "11outputs",
+        "split": "train1553/cal500/screen1021",
+        "fold": 1,
+        "seed": 42,
+        "preprocessing": "threeorderedVLMslots flatten4608 plus selectedgeometry766; train-only column mean/std",
+        "calibration": "500rows only threshold andqualityrule",
+        "metric": "10qualityF1+10supportweighteddefectF1;perlabelAP",
+        "model": "independentL2logistic C=.01,maxiter1000,lbfgs,class_weightNone; nosearch"
+      }
+    },
+    {
+      "id": "20260907_vlm_semantic_head_screen_r01",
+      "source": "experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/results.json",
+      "runs": [
+        {
+          "variant": "baseline",
+          "seed": 42,
+          "score": 13.325875148188402,
+          "metric_key": "runs.0.metrics.score"
+        },
+        {
+          "variant": "zero",
+          "seed": 42,
+          "score": 13.205323493172312,
+          "metric_key": "runs.1.metrics.score"
+        },
+        {
+          "variant": "conditioned",
+          "seed": 42,
+          "score": 13.37489096709865,
+          "metric_key": "runs.2.metrics.score"
+        },
+        {
+          "variant": "standalone",
+          "seed": 42,
+          "score": 12.83514413132239,
+          "metric_key": "runs.3.metrics.score"
+        },
+        {
+          "variant": "baseline",
+          "seed": 43,
+          "score": 13.6197483379381,
+          "metric_key": "runs.4.metrics.score"
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "score": 13.701320902493062,
+          "metric_key": "runs.5.metrics.score"
+        },
+        {
+          "variant": "conditioned",
+          "seed": 43,
+          "score": 13.618013158462947,
+          "metric_key": "runs.6.metrics.score"
+        },
+        {
+          "variant": "standalone",
+          "seed": 43,
+          "score": 12.875003362510817,
+          "metric_key": "runs.7.metrics.score"
+        }
+      ],
+      "metrics": [],
+      "protocol": {
+        "dataset": "AIC_data train",
+        "target": "11outputs",
+        "split": "fixed train1553/cal500/screen1021",
+        "fold": 1,
+        "seed": [
+          42,
+          43
+        ],
+        "preprocessing": "train-only per-slot/per-channel mean/std of VLM3x1536 features;clip8; ordered slots not viewattention",
+        "calibration": "500rows only; fixed final8epochs",
+        "metric": "10qualityF1+10supportweighteddefectF1, perlabelAP",
+        "arms": [
+          "baselineSigLIP",
+          "matchedzero",
+          "VLMconditionedSigLIP",
+          "VLMstandalone+geometry"
+        ]
+      }
+    },
+    {
+      "id": "20260907_neargood_blend_comparison_r01",
+      "source": "experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/results.json",
+      "runs": [
+        {
+          "variant": "old_siglip",
+          "seed": null,
+          "score": 14.341237499500428,
+          "metric_key": "pooled.0.metrics.score"
+        },
+        {
+          "variant": "near_good_siglip",
+          "seed": null,
+          "score": 14.518141396203504,
+          "metric_key": "pooled.1.metrics.score"
+        }
+      ],
+      "metrics": [],
+      "protocol": {
+        "data": "exact 2996 fold2 IDs from near-good OOF",
+        "comparison": "old queue SigLIP fold2 versus near-good SigLIP fold2; DINO/stat matched by ID",
+        "fixed_recipe": "defects=.45 SigLIP+.45 DINO+.1 stat; quality=.5 SigLIP+.5 DINO",
+        "split": "three complementary calibration/held partitions within fold2, no fitting",
+        "calibration": "each arm independently selects thresholds and quality reconciliation using only its complementary calibration rows",
+        "metric": "10*F1(quality)+10*support-weighted F1(defects)",
+        "limitation": "old queue fold2 uses SigLIP epoch2; near-good fold2 uses epoch1. The comparison measures source replacement, not causal effect of weighting alone."
+      }
+    },
+    {
+      "id": "20260907_vlm_semantic_experts_r01",
+      "source": "experiments/ensembles/reports/20260907_vlm_semantic_experts_r01/results.json",
+      "runs": [
+        {
+          "variant": "abstract vs zero",
+          "seed": 42,
+          "score": 13.230669731811311,
+          "metric_key": "runs.0.metrics.score"
+        },
+        {
+          "variant": "partial vs zero",
+          "seed": 42,
+          "score": 13.226317774225361,
+          "metric_key": "runs.1.metrics.score"
+        },
+        {
+          "variant": "set vs zero",
+          "seed": 42,
+          "score": 13.216971449172657,
+          "metric_key": "runs.2.metrics.score"
+        },
+        {
+          "variant": "simple vs zero",
+          "seed": 42,
+          "score": 13.208223193206528,
+          "metric_key": "runs.3.metrics.score"
+        },
+        {
+          "variant": "abstract+partial vs zero",
+          "seed": 42,
+          "score": 13.25166401286436,
+          "metric_key": "runs.4.metrics.score"
+        },
+        {
+          "variant": "abstract+set vs zero",
+          "seed": 42,
+          "score": 13.242317687811656,
+          "metric_key": "runs.5.metrics.score"
+        },
+        {
+          "variant": "abstract+simple vs zero",
+          "seed": 42,
+          "score": 13.233569431845524,
+          "metric_key": "runs.6.metrics.score"
+        },
+        {
+          "variant": "partial+set vs zero",
+          "seed": 42,
+          "score": 13.237965730225705,
+          "metric_key": "runs.7.metrics.score"
+        },
+        {
+          "variant": "partial+simple vs zero",
+          "seed": 42,
+          "score": 13.229217474259576,
+          "metric_key": "runs.8.metrics.score"
+        },
+        {
+          "variant": "set+simple vs zero",
+          "seed": 42,
+          "score": 13.21987114920687,
+          "metric_key": "runs.9.metrics.score"
+        },
+        {
+          "variant": "abstract+partial+set+simple vs zero",
+          "seed": 42,
+          "score": 13.266211668898919,
+          "metric_key": "runs.10.metrics.score"
+        },
+        {
+          "variant": "abstract vs baseline",
+          "seed": 42,
+          "score": 13.363121567336012,
+          "metric_key": "runs.11.metrics.score"
+        },
+        {
+          "variant": "partial vs baseline",
+          "seed": 42,
+          "score": 13.337306790249606,
+          "metric_key": "runs.12.metrics.score"
+        },
+        {
+          "variant": "set vs baseline",
+          "seed": 42,
+          "score": 13.349688212597988,
+          "metric_key": "runs.13.metrics.score"
+        },
+        {
+          "variant": "simple vs baseline",
+          "seed": 42,
+          "score": 13.302701388239084,
+          "metric_key": "runs.14.metrics.score"
+        },
+        {
+          "variant": "abstract+partial vs baseline",
+          "seed": 42,
+          "score": 13.374553209397213,
+          "metric_key": "runs.15.metrics.score"
+        },
+        {
+          "variant": "abstract+set vs baseline",
+          "seed": 42,
+          "score": 13.386934631745595,
+          "metric_key": "runs.16.metrics.score"
+        },
+        {
+          "variant": "abstract+simple vs baseline",
+          "seed": 42,
+          "score": 13.33994780738669,
+          "metric_key": "runs.17.metrics.score"
+        },
+        {
+          "variant": "partial+set vs baseline",
+          "seed": 42,
+          "score": 13.36111985465919,
+          "metric_key": "runs.18.metrics.score"
+        },
+        {
+          "variant": "partial+simple vs baseline",
+          "seed": 42,
+          "score": 13.314133030300287,
+          "metric_key": "runs.19.metrics.score"
+        },
+        {
+          "variant": "set+simple vs baseline",
+          "seed": 42,
+          "score": 13.326514452648667,
+          "metric_key": "runs.20.metrics.score"
+        },
+        {
+          "variant": "abstract+partial+set+simple vs baseline",
+          "seed": 42,
+          "score": 13.375192513857478,
+          "metric_key": "runs.21.metrics.score"
+        },
+        {
+          "variant": "abstract vs zero",
+          "seed": 43,
+          "score": 13.716376204520195,
+          "metric_key": "runs.22.metrics.score"
+        },
+        {
+          "variant": "partial vs zero",
+          "seed": 43,
+          "score": 13.729344140857801,
+          "metric_key": "runs.23.metrics.score"
+        },
+        {
+          "variant": "set vs zero",
+          "seed": 43,
+          "score": 13.666710352051306,
+          "metric_key": "runs.24.metrics.score"
+        },
+        {
+          "variant": "simple vs zero",
+          "seed": 43,
+          "score": 13.720633284992246,
+          "metric_key": "runs.25.metrics.score"
+        },
+        {
+          "variant": "abstract+partial vs zero",
+          "seed": 43,
+          "score": 13.744399442884934,
+          "metric_key": "runs.26.metrics.score"
+        },
+        {
+          "variant": "abstract+set vs zero",
+          "seed": 43,
+          "score": 13.681765654078436,
+          "metric_key": "runs.27.metrics.score"
+        },
+        {
+          "variant": "abstract+simple vs zero",
+          "seed": 43,
+          "score": 13.735688587019377,
+          "metric_key": "runs.28.metrics.score"
+        },
+        {
+          "variant": "partial+set vs zero",
+          "seed": 43,
+          "score": 13.694733590416044,
+          "metric_key": "runs.29.metrics.score"
+        },
+        {
+          "variant": "partial+simple vs zero",
+          "seed": 43,
+          "score": 13.748656523356985,
+          "metric_key": "runs.30.metrics.score"
+        },
+        {
+          "variant": "set+simple vs zero",
+          "seed": 43,
+          "score": 13.686022734550487,
+          "metric_key": "runs.31.metrics.score"
+        },
+        {
+          "variant": "abstract+partial+set+simple vs zero",
+          "seed": 43,
+          "score": 13.729101274942359,
+          "metric_key": "runs.32.metrics.score"
+        },
+        {
+          "variant": "abstract vs baseline",
+          "seed": 43,
+          "score": 13.626054601250317,
+          "metric_key": "runs.33.metrics.score"
+        },
+        {
+          "variant": "partial vs baseline",
+          "seed": 43,
+          "score": 13.642003635323633,
+          "metric_key": "runs.34.metrics.score"
+        },
+        {
+          "variant": "set vs baseline",
+          "seed": 43,
+          "score": 13.636735487390798,
+          "metric_key": "runs.35.metrics.score"
+        },
+        {
+          "variant": "simple vs baseline",
+          "seed": 43,
+          "score": 13.610308297089901,
+          "metric_key": "runs.36.metrics.score"
+        },
+        {
+          "variant": "abstract+partial vs baseline",
+          "seed": 43,
+          "score": 13.648309898635848,
+          "metric_key": "runs.37.metrics.score"
+        },
+        {
+          "variant": "abstract+set vs baseline",
+          "seed": 43,
+          "score": 13.643041750703016,
+          "metric_key": "runs.38.metrics.score"
+        },
+        {
+          "variant": "abstract+simple vs baseline",
+          "seed": 43,
+          "score": 13.61661456040212,
+          "metric_key": "runs.39.metrics.score"
+        },
+        {
+          "variant": "partial+set vs baseline",
+          "seed": 43,
+          "score": 13.65899078477633,
+          "metric_key": "runs.40.metrics.score"
+        },
+        {
+          "variant": "partial+simple vs baseline",
+          "seed": 43,
+          "score": 13.632563594475434,
+          "metric_key": "runs.41.metrics.score"
+        },
+        {
+          "variant": "set+simple vs baseline",
+          "seed": 43,
+          "score": 13.627295446542602,
+          "metric_key": "runs.42.metrics.score"
+        },
+        {
+          "variant": "abstract+partial+set+simple vs baseline",
+          "seed": 43,
+          "score": 13.655857007240348,
+          "metric_key": "runs.43.metrics.score"
+        }
+      ],
+      "metrics": [],
+      "protocol": {
+        "dataset": "AIC_data train",
+        "target": "selectedsemanticdefects; qualityfixed",
+        "split": "cal500/screen1021 fromfixed3074manifest",
+        "fold": 1,
+        "seed": [
+          42,
+          43
+        ],
+        "preprocessing": "align saved IDs exactly; originalqualityconsistency applied before replacement",
+        "calibration": "candidate perlabel thresholds oncal500; untouchedcontrolbinaries frozen",
+        "metric": "10qualityF1+10supportweighteddefectF1",
+        "selection": "posthoc4labels selectedfrom priorAP; allsingles,pairs,all4reported; notindependentvalidation"
+      }
+    },
+    {
+      "id": "20260907_fundamental_pipeline_audit_r01",
+      "source": "experiments/baseline_and_other/reports/20260907_fundamental_pipeline_audit_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": {
+        "data": "AIC_data train 8964 rows and test submission contract 669 rows",
+        "target": "Ten defects plus quality in src.config.TARGET_COLUMNS order",
+        "split": "Original folds for diagnostics; three-way multilabel split seed 2026 for split-isolated calibration check",
+        "fold": null,
+        "seed": 2026,
+        "preprocessing": "Read-only source/code audit and saved-probability recomputation; no image inference",
+        "calibration": "Compare frozen historical fold-0 recipe with optimize_quality_blend on completed 8964-row 50/50 OOF blend",
+        "metric": "10 * F1(quality) + 10 * support-weighted F1(defects)"
+      }
+    },
+    {
+      "id": "20260907_trellis_latent_screen_r01",
+      "source": "experiments/geometry/reports/20260907_trellis_latent_screen_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": {
+        "dataset": "AIC_data train",
+        "target": null,
+        "split": "fixed train/calibration/screen manifest3074; no labels used in extraction",
+        "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+        "fold": null,
+        "seed": null,
+        "preprocessing": "C++64^3 raw triangle surface SAT occupancy; no fill,repair,welding; bit equality32 cachedmeshes and2fixtures",
+        "calibration": null,
+        "metric": "cache extraction resource/coverage; no taskscore"
+      }
+    },
+    {
+      "id": "20260907_trellis_spatialcnn_screen_r01",
+      "source": "experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "score": 13.275402996043642,
+          "metric_key": "0.metrics.score"
+        },
+        {
+          "variant": "trellis",
+          "seed": 42,
+          "score": 12.956666270557054,
+          "metric_key": "1.metrics.score"
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "score": 13.438797087006979,
+          "metric_key": "2.metrics.score"
+        },
+        {
+          "variant": "trellis",
+          "seed": 43,
+          "score": 12.81024819552802,
+          "metric_key": "3.metrics.score"
+        }
+      ],
+      "metrics": [],
+      "protocol": {
+        "dataset": "AIC_data train",
+        "target": "11outputs",
+        "split": "train1553fold2/cal500fold1/screen1021fold1",
+        "fold": 1,
+        "seed": [
+          42,
+          43
+        ],
+        "preprocessing": "train-only perchannel latent mean/std;clip8;raw8x16³ CNN16/32/128",
+        "calibration": "500rows only; final8epochs",
+        "metric": "10qualityF1+10supportweighteddefectF1",
+        "selection": "fixed arms"
+      }
+    },
+    {
+      "id": "20260907_trellis_head_screen_r01",
+      "source": "experiments/geometry/reports/20260907_trellis_head_screen_r01/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "score": 13.448786370714265,
+          "metric_key": "0.metrics.score"
+        },
+        {
+          "variant": "trellis",
+          "seed": 42,
+          "score": 13.437368638209499,
+          "metric_key": "1.metrics.score"
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "score": 13.46639981102136,
+          "metric_key": "2.metrics.score"
+        },
+        {
+          "variant": "trellis",
+          "seed": 43,
+          "score": 13.155780919148635,
+          "metric_key": "3.metrics.score"
+        }
+      ],
+      "metrics": [],
+      "protocol": {
+        "dataset": "AIC_data train fixed3074screen",
+        "target": "11outputs",
+        "split": "train1553 fold2/calibration500 fold1/screen1021 fold1",
+        "fold": 1,
+        "seed": [
+          42,
+          43
+        ],
+        "preprocessing": "cachedSigLIP6views plus frozengeometry; train-onlyTRELLISfeature mean/std clip8",
+        "calibration": "qualityrule and thresholds on500calibration rows only",
+        "metric": "10*qualityF1+10*supportweighteddefectF1; perlabelAP",
+        "training": "8finalepochs batch64 lr.0005 AdamW .01 metriclabelweights"
+      }
+    },
+    {
+      "id": "20260907_trellis_local_smoke_r01",
+      "source": "experiments/geometry/reports/20260907_trellis_local_smoke_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": {
+        "dataset": "AIC_data train",
+        "target": null,
+        "split": "one prepared real mesh; no labels",
+        "fold": null,
+        "seed": null,
+        "preprocessing": "raw triangle surface occupancy64^3, no fill/repair",
+        "calibration": null,
+        "metric": "latency, finite output, exact repeat, GPU memory; no quality score"
+      }
+    },
+    {
+      "id": "20260907_strong_complementarity_r02",
+      "source": "experiments/ensembles/reports/20260907_strong_complementarity_r02/results.json",
+      "runs": [
+        {
+          "variant": "baseline_best_s42",
+          "seed": null,
+          "score": 14.279704098022911,
+          "metric_key": "pooled.0.metrics.score"
+        },
+        {
+          "variant": "baseline_best_s43",
+          "seed": null,
+          "score": 14.309066488255572,
+          "metric_key": "pooled.1.metrics.score"
+        },
+        {
+          "variant": "same_label_3source_s42",
+          "seed": null,
+          "score": 14.33024881599815,
+          "metric_key": "pooled.2.metrics.score"
+        },
+        {
+          "variant": "same_label_3source_s43",
+          "seed": null,
+          "score": 14.321319628280785,
+          "metric_key": "pooled.3.metrics.score"
+        },
+        {
+          "variant": "same_label_7source_s42",
+          "seed": null,
+          "score": 14.47918736583003,
+          "metric_key": "pooled.4.metrics.score"
+        },
+        {
+          "variant": "same_label_7source_s43",
+          "seed": null,
+          "score": 14.47617778658175,
+          "metric_key": "pooled.5.metrics.score"
+        }
+      ],
+      "metrics": [],
+      "protocol": {
+        "data": "8964 complete unique train IDs",
+        "baseline": "defects=.45 SigLIP+.45 DINO+.10 stat; quality=.5 SigLIP+.5 DINO",
+        "comparison": "same-label LogisticRegression C=.1 on either first 3 or all 7 sources",
+        "split": "three outer held partitions, inner 70% fit/30% calibration, seeds42/43",
+        "calibration": "thresholds and quality reconciliation selected only on inner calibration rows",
+        "metric": "10*F1(quality)+10*support-weighted F1(defects)",
+        "limitation": "Component source histories may have train/checkpoint-selection overlap with held labels, so this is descriptive cross-calibration."
+      }
+    },
+    {
+      "id": "20260907_multikernel_svm_screen_r01",
+      "source": "experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/results.json",
+      "runs": [
+        {
+          "variant": "siglip",
+          "seed": null,
+          "score": 13.023789781454475,
+          "metric_key": "selected_screen.0.screen_metrics.score"
+        },
+        {
+          "variant": "siglip_geometry_add",
+          "seed": null,
+          "score": 13.279181948091061,
+          "metric_key": "selected_screen.1.screen_metrics.score"
+        },
+        {
+          "variant": "siglip_geometry_product",
+          "seed": null,
+          "score": 13.204769276407507,
+          "metric_key": "selected_screen.2.screen_metrics.score"
+        },
+        {
+          "variant": "siglip_dino_geometry",
+          "seed": null,
+          "score": 13.330841070363007,
+          "metric_key": "selected_screen.3.screen_metrics.score"
+        }
+      ],
+      "metrics": [],
+      "protocol": {
+        "dataset": "AIC_data/train.csv 8964",
+        "target": "11 official targets",
+        "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "fold": "train1553 originalfold2;cal500/screen1021 originalfold1;originalfold0excluded",
+        "seed": 2026,
+        "preprocessing": "Full descriptor mean/max/std, separately L2; package train-only geometry normalization,clip5; train-pairmedian RBFscale",
+        "calibration": "C/gamma and quality consistency thresholds selected on500cal only",
+        "metric": "10 * F1(quality=1) + 10 * support-weighted F1(defects)",
+        "weights": [
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "20260907_strong_complementarity_r01",
+      "source": "experiments/ensembles/reports/20260907_strong_complementarity_r01/results.json",
+      "runs": [
+        {
+          "variant": "baseline_s42",
+          "seed": null,
+          "score": 14.317882882461483,
+          "metric_key": "pooled.0.metrics.score"
+        },
+        {
+          "variant": "baseline_s43",
+          "seed": null,
+          "score": 14.335541529678622,
+          "metric_key": "pooled.1.metrics.score"
+        },
+        {
+          "variant": "same_label_c0.03_s42",
+          "seed": null,
+          "score": 14.465439636756017,
+          "metric_key": "pooled.2.metrics.score"
+        },
+        {
+          "variant": "same_label_c0.03_s43",
+          "seed": null,
+          "score": 14.396795106915317,
+          "metric_key": "pooled.3.metrics.score"
+        },
+        {
+          "variant": "same_label_c0.1_s42",
+          "seed": null,
+          "score": 14.47918736583003,
+          "metric_key": "pooled.4.metrics.score"
+        },
+        {
+          "variant": "same_label_c0.1_s43",
+          "seed": null,
+          "score": 14.47617778658175,
+          "metric_key": "pooled.5.metrics.score"
+        }
+      ],
+      "metrics": [],
+      "protocol": {
+        "data": "data/AIC_data/train.csv, complete 8964 unique IDs",
+        "target": "11 targets",
+        "split": "3 outer held partitions from calibration_splits; outer train 70% fit / 30% calibration stratified by quality; seeds 42,43",
+        "sources": "Current strong SigLIP/DINO/stat plus ConvNeXt base/runA/geometry/runB, each checked against the full label ID set",
+        "calibration": "thresholds and product/max quality reconciliation selected only on calibration rows",
+        "methods": "fixed current .45/.45/.10 baseline; seven-source same-label LogisticRegression C=.03,.1",
+        "metric": "10*F1(quality)+10*support-weighted F1(defects)",
+        "limitation": "new fit/cal/held partitions prevent ensemble/threshold selection on held rows, but component OOF histories have source-training/checkpoint-selection overlap risks; descriptive cross-calibration only"
+      }
+    },
+    {
+      "id": "20260907_complementarity_defects_submission_r01",
+      "source": "experiments/ensembles/reports/20260907_complementarity_defects_submission_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": {
+        "dataset": "AIC test669",
+        "target": "10 defects;qualitycopiedverbatim",
+        "split": "No testlabels; developmentestimatesinstrong_complementarity_r02",
+        "calibration": "Fixed seven-source sourceCSV; no thresholdsearchhere",
+        "metric": "10*F1quality+10*support-weightedF1defects"
+      }
+    },
+    {
+      "id": "20260907_trellis_defect_experts_r01",
+      "source": "experiments/ensembles/reports/20260907_trellis_defect_experts_r01/results.json",
+      "runs": [
+        {
+          "variant": "simple",
+          "seed": 42,
+          "score": 13.461878231600382,
+          "metric_key": "runs.0.metrics.score"
+        },
+        {
+          "variant": "scale",
+          "seed": 42,
+          "score": 13.448786370714265,
+          "metric_key": "runs.1.metrics.score"
+        },
+        {
+          "variant": "simple+scale",
+          "seed": 42,
+          "score": 13.461878231600382,
+          "metric_key": "runs.2.metrics.score"
+        },
+        {
+          "variant": "simple",
+          "seed": 43,
+          "score": 13.423690908481497,
+          "metric_key": "runs.3.metrics.score"
+        },
+        {
+          "variant": "scale",
+          "seed": 43,
+          "score": 13.467344226709557,
+          "metric_key": "runs.4.metrics.score"
+        },
+        {
+          "variant": "simple+scale",
+          "seed": 43,
+          "score": 13.424635324169696,
+          "metric_key": "runs.5.metrics.score"
+        }
+      ],
+      "metrics": [],
+      "protocol": {
+        "dataset": "AIC_data train",
+        "target": "11outputs",
+        "split": "train1553fold2/cal500fold1/screen1021fold1",
+        "fold": 1,
+        "seed": [
+          42,
+          43
+        ],
+        "preprocessing": "Saved aligned predictions from pooled TRELLIS andzerohead",
+        "calibration": "500row thresholds for replacedlabels; original calibratedquality/allotherbinary preserved",
+        "metric": "10qualityF1+10supportweighteddefectF1",
+        "selection": "posthoc development AP-led simple/scale selection; not independent validation"
+      }
+    },
+    {
+      "id": "20260907_complementarity_submission_r01",
+      "source": "experiments/ensembles/reports/20260907_complementarity_submission_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": {
+        "data": "8964 train OOF rows and 669 test IDs",
+        "target": "canonical TARGET_COLUMNS ordering",
+        "fit": "11 independent same-label LogisticRegression models on seven clipped-logit OOF sources, C=.1",
+        "calibration": "fixed median alpha=.75; deterministic product rule after a 3/3 rule tie; mean six calibration-only threshold vectors from corrected r02",
+        "metric": "No test score available; corrected descriptive crosscal 14.479187/14.476178 versus exact stat10-semantics 14.279704/14.309066 baselines; seven-source increment over three-source LR +.148939/+.154858",
+        "submission": "local artifact only; no upload",
+        "limitation": "Full-refit test sources differ from OOF source identities and calibration transfer is unvalidated; prior three-source all-label OOF calibration stack received LB14.267863 and was rejected."
+      }
+    },
+    {
+      "id": "20260907_nested_hardcase_finetune_fold1_r01",
+      "source": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/results.json",
+      "runs": [
+        {
+          "variant": "control",
+          "seed": 42,
+          "metric_key": "evaluations.control.cross_calibrated.score",
+          "score": 13.47110444123432
+        },
+        {
+          "variant": "weighted",
+          "seed": 42,
+          "metric_key": "evaluations.weighted.cross_calibrated.score",
+          "score": 13.509436107021928
+        }
+      ],
+      "metrics": [
+        [
+          "comparisons.weighted.delta_score",
+          0.038331665787607605
+        ],
+        [
+          "comparisons.weighted_quality_fixed_defects.delta_score",
+          0.062343343132001294
+        ]
+      ],
+      "protocol": "Fixed one-epoch matched pair on originalfold1, shared three-way cross-calibration; historical development features; no new best or LB claim"
+    },
+    {
+      "id": "20260907_dino_conditional_patchmaps_screen_r01",
+      "source": "experiments/dino/reports/20260907_dino_conditional_patchmaps_screen_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "comparisons.aligned_vs_shuffled.quality_f1_times10_mean_delta",
+          0.0
+        ],
+        [
+          "comparisons.aligned_vs_zero.quality_f1_times10_mean_delta",
+          -0.029976058735293187
+        ]
+      ],
+      "protocol": "Fixed reused screen with paired map arms; identical final aligned/shuffled quality decisions, not proof of identical representations"
+    },
+    {
+      "id": "20260907_dino_patch_normality_screen_r01",
+      "source": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/screen_results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "comparisons.patch_vs_global_reference.quality_f1_times10_mean_delta",
+          0.04065678167474551
+        ],
+        [
+          "comparisons.patch_vs_zero.quality_f1_times10_mean_delta",
+          0.019961583764357416
+        ]
+      ],
+      "protocol": "Matched fixed development screen, identical defect decisions; two positive seeds but bootstrap intervals include zero"
+    },
+    {
+      "id": "20260907_nested_quality_hardcases_r01",
+      "source": "experiments/siglip/reports/20260907_nested_quality_hardcases_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "rows",
+          5999
+        ]
+      ],
+      "protocol": "Inner-OOF teacher mining and warmstart preparation only; no student score"
+    },
+    {
+      "id": "20260907_global_normal_reference_probe_r01",
+      "source": "experiments/dino/reports/20260907_global_normal_reference_probe_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "screen_quality.average_precision",
+          0.5890844149915347
+        ],
+        [
+          "screen_quality.roc_auc",
+          0.8900979004482189
+        ],
+        [
+          "screen_quality.f1",
+          0.5901639344262295
+        ]
+      ],
+      "protocol": "Feature-only quality retrieval probe, train1553/cal500/screen1021, independent reference bank; no competition-score improvement claim"
+    },
+    {
+      "id": "20260907_large_gain_strategy_audit_r01",
+      "source": "experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "quality_confusion.fp",
+          146
+        ],
+        [
+          "quality_confusion.fn",
+          114
+        ],
+        [
+          "near_good_weight_audit.selected_fraction",
+          0.8622654155495979
+        ]
+      ],
+      "protocol": "Diagnostic oracle error budgets on reused fold0 OOF; no new model or score claim"
+    },
+    {
+      "id": "20260907_dino_only_submission_r01",
+      "source": "experiments/dino/reports/20260907_dino_only_submission_r01/results.json",
+      "runs": [],
+      "metrics": [],
+      "protocol": "Test export only; hashed fold1 DINO predictions, saved calibration; no new local or LB score"
+    },
+    {
+      "id": "20260907_neargood_fold2_r01",
+      "source": "experiments/siglip/models/20260907_neargood_fold2_r01/history.json",
+      "runs": [
+        {
+          "seed": 42,
+          "variant": "epoch1",
+          "metric_key": "[0].metrics.score",
+          "score": 14.524774515230934
+        }
+      ],
+      "metrics": [],
+      "protocol": "fold2 same-held threshold calibration diagnostic, not independent test"
+    },
     {
       "id": "clip_l224_head",
       "source": "reports/clip_l224_head/results.json",
@@ -6256,104 +7436,293 @@
       "id": "20260907_supervised_pls_catboost_screen_r01",
       "source": "experiments/tabular/reports/20260907_supervised_pls_catboost_screen_r01/results.json",
       "runs": [
-        {"variant": "pca11", "seed": 42, "metric_key": "records[0].metrics.score", "score": 12.92824336444478},
-        {"variant": "pls11", "seed": 42, "metric_key": "records[1].metrics.score", "score": 12.737742720133953}
+        {
+          "variant": "pca11",
+          "seed": 42,
+          "metric_key": "records[0].metrics.score",
+          "score": 12.92824336444478
+        },
+        {
+          "variant": "pls11",
+          "seed": 42,
+          "metric_key": "records[1].metrics.score",
+          "score": 12.737742720133953
+        }
       ],
-      "metrics": [["delta_pls_minus_pca", -0.19050064431082703]],
+      "metrics": [
+        [
+          "delta_pls_minus_pca",
+          -0.19050064431082703
+        ]
+      ],
       "protocol": "Train1553/calibration500/screen1021; joint frozen SigLIP+DINO plus geometry; reducers fit train only"
     },
     {
       "id": "20260907_supervised_mlp_catboost_screen_r01",
       "source": "experiments/tabular/reports/20260907_supervised_mlp_catboost_screen_r01/results.json",
       "runs": [
-        {"variant": "pca64", "seed": 42, "metric_key": "records[0].metrics.score", "score": 12.909271187826603},
-        {"variant": "mlp64", "seed": 42, "metric_key": "records[1].metrics.score", "score": 13.109430620619428}
+        {
+          "variant": "pca64",
+          "seed": 42,
+          "metric_key": "records[0].metrics.score",
+          "score": 12.909271187826603
+        },
+        {
+          "variant": "mlp64",
+          "seed": 42,
+          "metric_key": "records[1].metrics.score",
+          "score": 13.109430620619428
+        }
       ],
-      "metrics": [["delta_candidate_minus_pca", 0.2001594327928249]],
+      "metrics": [
+        [
+          "delta_candidate_minus_pca",
+          0.2001594327928249
+        ]
+      ],
       "protocol": "Train1553/calibration500/screen1021; fixed30epoch metric-weighted MLP bottleneck; CatBoost and calibration isolated"
     },
     {
       "id": "20260907_render_view_anomaly_partialscale_r01",
       "source": "experiments/tabular/reports/20260907_render_view_anomaly_partialscale_r01/results.json",
       "runs": [],
-      "metrics": [["partial_f1_control", 0.08051391862955032], ["partial_f1_anomaly", 0.18270799347471453], ["scale_f1_control", 0.023591665747988093], ["scale_f1_anomaly", 0.11224489795918367]],
+      "metrics": [
+        [
+          "partial_f1_control",
+          0.08051391862955032
+        ],
+        [
+          "partial_f1_anomaly",
+          0.18270799347471453
+        ],
+        [
+          "scale_f1_control",
+          0.023591665747988093
+        ],
+        [
+          "scale_f1_anomaly",
+          0.11224489795918367
+        ]
+      ],
       "protocol": "Three-fold split-isolated weak-learner feature screen; no challenge-score claim"
     },
     {
       "id": "20260907_render_anomaly_current_stack_partialscale_r01",
       "source": "experiments/ensembles/reports/20260907_render_anomaly_current_stack_partialscale_r01/results.json",
-      "runs": [{"variant": "candidate", "seed": 42, "metric_key": "results[0].candidate.score", "score": 13.691323366848916}, {"variant": "candidate", "seed": 43, "metric_key": "results[1].candidate.score", "score": 14.18267541659217}],
-      "metrics": [["delta_seed42", -0.2106494892285653], ["delta_seed43", -0.21478988672286015]],
+      "runs": [
+        {
+          "variant": "candidate",
+          "seed": 42,
+          "metric_key": "results[0].candidate.score",
+          "score": 13.691323366848916
+        },
+        {
+          "variant": "candidate",
+          "seed": 43,
+          "metric_key": "results[1].candidate.score",
+          "score": 14.18267541659217
+        }
+      ],
+      "metrics": [
+        [
+          "delta_seed42",
+          -0.2106494892285653
+        ],
+        [
+          "delta_seed43",
+          -0.21478988672286015
+        ]
+      ],
       "protocol": "Frozen current-stack baseline; replace partial/scale only through split-isolated HGB"
     },
     {
       "id": "20260907_textness_morphology_screen_r01",
       "source": "experiments/siglip/reports/20260907_textness_morphology_screen_r01/results.json",
-      "runs": [{"variant": "morphology", "seed": 42, "metric_key": "runs[1].metrics.score", "score": 13.304446}, {"variant": "morphology", "seed": 43, "metric_key": "runs[3].metrics.score", "score": 13.566462}],
-      "metrics": [["mean_delta", -0.05972448288006049]],
+      "runs": [
+        {
+          "variant": "morphology",
+          "seed": 42,
+          "metric_key": "runs[1].metrics.score",
+          "score": 13.304446
+        },
+        {
+          "variant": "morphology",
+          "seed": 43,
+          "metric_key": "runs[3].metrics.score",
+          "score": 13.566462
+        }
+      ],
+      "metrics": [
+        [
+          "mean_delta",
+          -0.05972448288006049
+        ]
+      ],
       "protocol": "Matched frozen-SigLIP residual screen, 52 fixed morphology proxy features; no OCR"
     },
     {
       "id": "20260907_flat_smooth_lowpoly_probe_r01",
       "source": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r01/results.json",
       "runs": [],
-      "metrics": [["best_oriented_auc", 0.6944444444444444], ["best_oriented_ap", 0.6221245723946095]],
+      "metrics": [
+        [
+          "best_oriented_auc",
+          0.6944444444444444
+        ],
+        [
+          "best_oriented_ap",
+          0.6221245723946095
+        ]
+      ],
       "protocol": "48-row descriptive flat/smooth normal diagnostic; nonfold0, lowpoly versus quality-good"
     },
     {
       "id": "20260907_flat_smooth_lowpoly_probe_r02",
       "source": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r02/results.json",
       "runs": [],
-      "metrics": [["best_oriented_auc", 0.734375], ["best_oriented_ap", 0.7444117196467682]],
+      "metrics": [
+        [
+          "best_oriented_auc",
+          0.734375
+        ],
+        [
+          "best_oriented_ap",
+          0.7444117196467682
+        ]
+      ],
       "protocol": "Same 48 rows, coincident-position welding before smooth normals"
     },
     {
       "id": "20260907_flat_smooth_lowpoly_probe_r03",
       "source": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r03/results.json",
       "runs": [],
-      "metrics": [["best_oriented_auc", 0.7517361111111112], ["best_oriented_ap", 0.7934666359753166]],
+      "metrics": [
+        [
+          "best_oriented_auc",
+          0.7517361111111112
+        ],
+        [
+          "best_oriented_ap",
+          0.7934666359753166
+        ]
+      ],
       "protocol": "48-row descriptive diagnostic, face-count-matched non-lowpoly controls; no F1/score claim"
     },
     {
       "id": "20260907_flat_smooth_lowpoly_probe_r04",
       "source": "experiments/geometry/reports/20260907_flat_smooth_lowpoly_probe_r04/results.json",
       "runs": [],
-      "metrics": [["best_oriented_auc", 0.6612955729166667], ["best_oriented_ap", 0.5761627672357936]],
+      "metrics": [
+        [
+          "best_oriented_auc",
+          0.6612955729166667
+        ],
+        [
+          "best_oriented_ap",
+          0.5761627672357936
+        ]
+      ],
       "protocol": "192-row descriptive replication, face-count-matched non-lowpoly controls; r03 effect not retained"
     },
     {
       "id": "20260907_exact_cgal_intersection_probe_r01",
       "source": "experiments/geometry/reports/20260907_exact_cgal_intersection_probe_r01/results.json",
       "runs": [],
-      "metrics": [["completed_meshes", 11], ["failed_meshes", 1]],
+      "metrics": [
+        [
+          "completed_meshes",
+          11
+        ],
+        [
+          "failed_meshes",
+          1
+        ]
+      ],
       "protocol": "Exact CGAL self-intersection feasibility, 6 intersection/6 control raw meshes, <=5000 feature-derived faces"
     },
     {
       "id": "20260907_real_ocr_textness_probe_r01",
       "source": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r01/results.json",
       "runs": [],
-      "metrics": [["best_oriented_auc", 0.7361111111111112], ["best_oriented_ap", 0.7224631230808565]],
+      "metrics": [
+        [
+          "best_oriented_auc",
+          0.7361111111111112
+        ],
+        [
+          "best_oriented_ap",
+          0.7224631230808565
+        ]
+      ],
       "protocol": "Real English OCR descriptive gate, 48 abstract/48 nonabstract renders outside fold0"
     },
     {
       "id": "20260907_real_ocr_textness_probe_r02",
       "source": "experiments/geometry/reports/20260907_real_ocr_textness_probe_r02/results.json",
       "runs": [],
-      "metrics": [["character_count_auc", 0.7253689236111112], ["character_count_ap", 0.7061550595069612]],
+      "metrics": [
+        [
+          "character_count_auc",
+          0.7253689236111112
+        ],
+        [
+          "character_count_ap",
+          0.7061550595069612
+        ]
+      ],
       "protocol": "Predefined 96/96 doubled replication of real English OCR gate"
     },
     {
       "id": "20260907_ocr_residual_screen_r01",
       "source": "experiments/siglip/reports/20260907_ocr_residual_screen_r01/results.json",
-      "runs": [{"variant": "ocr", "seed": 42, "metric_key": "results[1].metrics.score", "score": 13.371524881435244}, {"variant": "ocr", "seed": 43, "metric_key": "results[3].metrics.score", "score": 13.645339607041201}],
-      "metrics": [["delta_seed42", 0.009740223166852857], ["delta_seed43", 0.08907216084202396], ["mean_delta", 0.04940619200443841]],
+      "runs": [
+        {
+          "variant": "ocr",
+          "seed": 42,
+          "metric_key": "results[1].metrics.score",
+          "score": 13.371524881435244
+        },
+        {
+          "variant": "ocr",
+          "seed": 43,
+          "metric_key": "results[3].metrics.score",
+          "score": 13.645339607041201
+        }
+      ],
+      "metrics": [
+        [
+          "delta_seed42",
+          0.009740223166852857
+        ],
+        [
+          "delta_seed43",
+          0.08907216084202396
+        ],
+        [
+          "mean_delta",
+          0.04940619200443841
+        ]
+      ],
       "protocol": "Real OCR cache3074; matched zero-feature residual train1553/cal500/screen1021"
     },
     {
       "id": "20260907_ocr_abstract_only_ablation_r01",
       "source": "experiments/ensembles/reports/20260907_ocr_abstract_only_ablation_r01/results.json",
       "runs": [],
-      "metrics": [["delta_seed42", 0.017055711173359356], ["delta_seed43", 0.016108784624831785], ["mean_delta", 0.01658224789909557]],
+      "metrics": [
+        [
+          "delta_seed42",
+          0.017055711173359356
+        ],
+        [
+          "delta_seed43",
+          0.016108784624831785
+        ],
+        [
+          "mean_delta",
+          0.01658224789909557
+        ]
+      ],
       "protocol": "Fixed trained OCR residual; only abstract probability replaced; calibration refit on 500 rows"
     }
   ],

@@ -1,0 +1,17 @@
+{
+  "id":"20260907_strong_complementarity_r02",
+  "family":"ensembles",
+  "kind":"ensemble",
+  "hypothesis":"The legacy ConvNeXt base/runA/geometry/runB OOF sources add information beyond a three-source same-label logistic blend when compared with the actual stat10/LB baseline semantics.",
+  "baseline_id":"20260907_stat10_defects_only_r01",
+  "created_at":"2026-09-07T00:15:00+00:00",
+  "updated_at":"2026-09-07T00:20:00+00:00",
+  "state":"historical",
+  "execution_status":"completed",
+  "protocol":{"data":"8964 complete unique train IDs","baseline":"defects=.45 SigLIP+.45 DINO+.10 stat; quality=.5 SigLIP+.5 DINO","comparison":"same-label LogisticRegression C=.1 on either first 3 or all 7 sources","split":"three outer held partitions, inner 70% fit/30% calibration, seeds42/43","calibration":"thresholds and quality reconciliation selected only on inner calibration rows","metric":"10*F1(quality)+10*support-weighted F1(defects)","limitation":"Component source histories may have train/checkpoint-selection overlap with held labels, so this is descriptive cross-calibration."},
+  "provenance":{"script":"scripts/strong_complementarity_corrected.py","config":"experiments/ensembles/reports/20260907_strong_complementarity_r02/config.json","command":"experiments/ensembles/reports/20260907_strong_complementarity_r02/command.txt","device":"CPU at most 4 threads"},
+  "artifacts":{"config":"experiments/ensembles/reports/20260907_strong_complementarity_r02/config.json","command":"experiments/ensembles/reports/20260907_strong_complementarity_r02/command.txt","log":"experiments/ensembles/reports/20260907_strong_complementarity_r02/train.log","results":"experiments/ensembles/reports/20260907_strong_complementarity_r02/results.json","predictions":"experiments/ensembles/reports/20260907_strong_complementarity_r02/predictions.npz","splits":"experiments/ensembles/reports/20260907_strong_complementarity_r02/splits.npz","gain_breakdown":"experiments/ensembles/reports/20260907_strong_complementarity_r02/analysis_gain_breakdown.json","gain_breakdown_readme":"experiments/ensembles/reports/20260907_strong_complementarity_r02/analysis_gain_breakdown.md"},
+  "planned_artifacts":{"results":"experiments/ensembles/reports/20260907_strong_complementarity_r02/results.json","predictions":"experiments/ensembles/reports/20260907_strong_complementarity_r02/predictions.npz","splits":"experiments/ensembles/reports/20260907_strong_complementarity_r02/splits.npz"},
+  "observations":"Corrected baseline scores: seed42 14.279704 and seed43 14.309066. Seven-source LR scores 14.479187/+0.199483 (bootstrap95 [.073231,.322640]) and 14.476178/+0.167111 ([.059089,.282974]). The direct seven-minus-three-source LR increments are +.148939 ([.031467,.269786]) and +.154858 ([.042111,.265387]); the three-source LR gain itself is inconclusive. r01 incorrectly applied stat to quality and must not support export decisions.",
+  "decision":{"status":"supports_reviewable_candidate_export","reason":"The seven-source increment is positive in both predeclared split seeds with conditional intervals excluding zero. Component provenance caveats remain, and no LB conclusion follows."}
+}

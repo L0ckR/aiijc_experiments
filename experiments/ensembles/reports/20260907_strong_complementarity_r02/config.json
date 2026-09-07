@@ -1,0 +1,16 @@
+{
+  "output":"experiments/ensembles/reports/20260907_strong_complementarity_r02",
+  "labels":"data/AIC_data/train.csv",
+  "folds":"experiments/baseline_and_other/models/models/folds.csv",
+  "sources":[
+    {"name":"siglip_current","path":"experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv"},
+    {"name":"dino_current","path":"experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv"},
+    {"name":"stat_current","path":"experiments/tabular/models/models_stat_v1/oof_geometry.csv"},
+    {"name":"convnext_base","path":"experiments/baseline_and_other/models/models/oof_image.csv"},
+    {"name":"convnext_run_a","path":"experiments/baseline_and_other/models/models_runA/oof_image.csv"},
+    {"name":"convnext_geometry","path":"experiments/baseline_and_other/models/models/oof_geometry.csv"},
+    {"name":"convnext_run_b","path":"experiments/ensembles/models/models_runB/oof_image.csv"}
+  ],
+  "seeds":[42,43],
+  "methods":"Exact LB-best-stat10 semantics fixed baseline; same-label LogisticRegression C=.1 with 3 and 7 sources."
+}

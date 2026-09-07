@@ -1,0 +1,62 @@
+{
+  "status": "completed_candidate_for_review",
+  "train_rows": 8964,
+  "test_rows": 669,
+  "model_count": 11,
+  "source_order": [
+    "siglip_current",
+    "dino_current",
+    "stat_current",
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
+  ],
+  "target_order": [
+    "OUTPUT:abstract",
+    "OUTPUT:artifacts",
+    "OUTPUT:intersection",
+    "OUTPUT:lowpoly",
+    "OUTPUT:noisy",
+    "OUTPUT:open",
+    "OUTPUT:partial",
+    "OUTPUT:scale",
+    "OUTPUT:set",
+    "OUTPUT:simple",
+    "OUTPUT:quality"
+  ],
+  "test_positive_counts": {
+    "OUTPUT:abstract": 97,
+    "OUTPUT:artifacts": 50,
+    "OUTPUT:intersection": 27,
+    "OUTPUT:lowpoly": 95,
+    "OUTPUT:noisy": 200,
+    "OUTPUT:open": 58,
+    "OUTPUT:partial": 38,
+    "OUTPUT:scale": 15,
+    "OUTPUT:set": 84,
+    "OUTPUT:simple": 167,
+    "OUTPUT:quality": 112
+  },
+  "changed_cells_vs_best_stat10": 144,
+  "changed_objects_vs_best_stat10": 128,
+  "changed_cells_by_target_vs_best_stat10": {
+    "OUTPUT:abstract": 10,
+    "OUTPUT:artifacts": 8,
+    "OUTPUT:intersection": 12,
+    "OUTPUT:lowpoly": 14,
+    "OUTPUT:noisy": 9,
+    "OUTPUT:open": 19,
+    "OUTPUT:partial": 9,
+    "OUTPUT:scale": 8,
+    "OUTPUT:set": 17,
+    "OUTPUT:simple": 15,
+    "OUTPUT:quality": 23
+  },
+  "independent_validation_score": null,
+  "leaderboard_score": null,
+  "auto_submitted": false,
+  "submission_sha256": "7f5aa938c8f007cfb56770222902f6dda407feffec912fa64f9165a59db1d874",
+  "probabilities_sha256": "f98b7275d04085c7ba4940c86cb562cf6a923ac1f51d8c2fe0bdd511d71d5c97",
+  "limitation": "No test labels and no LB result. Component OOF-to-test model identities differ; fixed cross-calibration transfer is unvalidated. This export avoids the rejected three-source stack\u2019s all-8964-label threshold optimization but cannot establish that its local gain transfers."
+}

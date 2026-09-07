@@ -1,0 +1,54 @@
+{
+  "status": "completed",
+  "contracts": {
+    "target_order_matches_submission": true,
+    "metric_formula_matches_documentation": true,
+    "train_rows": 8964,
+    "quality_equals_zero_defects_rows": 8964,
+    "label_contradictions": 0,
+    "selected_submission_rows": 669,
+    "selected_submission_unique_ids": 669,
+    "selected_submission_quality_defect_contradictions": 36
+  },
+  "principal_finding": {
+    "type": "stale_nontransferable_calibration",
+    "detail": "The selected full-refit submission is thresholded with a recipe fitted on the same 3003 fold-0 rows used throughout model selection. Completed 8964-row SigLIP and DINO OOF predictions now exist but were not used to refresh the full-refit threshold recipe.",
+    "stale_recipe_on_completed_full_oof": {
+      "quality_f1": 0.7351832819458719,
+      "artefacts_f1": 0.710253133202744,
+      "score": 14.454364151486159
+    },
+    "full_oof_refit_recipe_same_rows": {
+      "alpha": 0.4,
+      "rule": "product",
+      "thresholds": [0.5404636263847351, 0.4660680890083313, 0.22216670215129852, 0.4257047772407532, 0.48517680168151855, 0.4216781258583069, 0.6332517862319946, 0.28926345705986023, 0.5016297698020935, 0.487147718667984, 0.31335631012916565],
+      "quality_f1": 0.7371581054036024,
+      "artefacts_f1": 0.7135135801580847,
+      "score": 14.506716855616872,
+      "delta_vs_stale_recipe_on_same_probabilities": 0.05235270413071302
+    },
+    "split_isolated_crosscal_score": 14.335587022909122,
+    "limitations": "The +0.052353 is a same-row recalibration result and is not an independent gain or expected LB gain. The completed full OOF itself contains historically selected checkpoints."
+  },
+  "fold_diagnostic_for_stale_recipe": {
+    "fold_0": 14.60112655775383,
+    "fold_1": 14.470668996623758,
+    "fold_2": 14.286868034754105
+  },
+  "concurrent_stack_audit": {
+    "blocking_comparison_error": "scripts/strong_complementarity.py defines its baseline as .45 SigLIP + .45 DINO + .10 stat for all 11 labels. The 14.583071 LB reference uses that blend only for ten defects and keeps quality at .50 SigLIP + .50 DINO.",
+    "implication": "Reported +0.161304/+0.140636 stack deltas are against a mismatched baseline and do not establish improvement over the current LB-best recipe.",
+    "required_fix": "Rerun the saved-probability cross-calibration with stat weight zero and SigLIP/DINO weights .50/.50 for quality, while retaining .45/.45/.10 for defects. Compare the identical candidate against this exact control before promotion."
+  },
+  "remedy": "Freeze the completed 8964-row OOF probabilities, fit one final all-OOF calibration recipe, apply it to the already-computed full-refit test probabilities, then combine its defect block with the current best quality block. Export as a new versioned candidate and validate IDs/schema. Preserve the current LB-best CSV. Do not claim the local +0.052353 as independent evidence.",
+  "source_sha256": {
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "scripts/train_full_refit.py": "ad4ebe4ca8326b555ad7ccd5e34c9d6ff0f10d62c1f777ac6bb584d3993e0f9a",
+    "scripts/export_full_refit_pair.py": "bb29c887fbf20a5148819e1d63a5ea6e6c3ab20c638b6bfaa852b6a7c13b9fc8",
+    "outputs/full_refit/calibration.json": "2ee2e9570a43f5aa50b5480b9f3953bfebdb93209e292c54c465bd48f61fc712",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv": "59bb1838d306469ff0f0ea3f7274e09adc0e3069b2094dec24fc7b611f74d2d5",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv": "03388b967e712adfa4e82c7c05ad607b0430ba4b40a47ffa78be32e8a7c77f13",
+    "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720"
+  }
+}

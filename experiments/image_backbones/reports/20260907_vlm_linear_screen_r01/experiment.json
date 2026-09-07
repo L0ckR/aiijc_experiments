@@ -1,0 +1,37 @@
+{
+  "id": "20260907_vlm_linear_screen_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "Fixed L2-logistic control tests whether low-capacity task-conditioned Qwen features avoid MLP overfit.",
+  "baseline_id": "20260907_vlm_semantic_head_screen_r01",
+  "created_at": "2026-09-07T11:54:26.223191+00:00",
+  "updated_at": "2026-09-07T11:56:32.448684+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "11outputs",
+    "split": "train1553/cal500/screen1021",
+    "fold": 1,
+    "seed": 42,
+    "preprocessing": "threeorderedVLMslots flatten4608 plus selectedgeometry766; train-only column mean/std",
+    "calibration": "500rows only threshold andqualityrule",
+    "metric": "10qualityF1+10supportweighteddefectF1;perlabelAP",
+    "model": "independentL2logistic C=.01,maxiter1000,lbfgs,class_weightNone; nosearch"
+  },
+  "provenance": {
+    "command": ".venv/bin/python experiments/image_backbones/reports/20260907_vlm_linear_screen_r01/train.py",
+    "device": "CPU3threads"
+  },
+  "artifacts": {
+    "runner": "experiments/image_backbones/reports/20260907_vlm_linear_screen_r01/train.py",
+    "log": "/home/lockr/projects/ai_challenge_main_stage/experiments/image_backbones/reports/20260907_vlm_linear_screen_r01/train.log",
+    "results": "experiments/image_backbones/reports/20260907_vlm_linear_screen_r01/results.json",
+    "report": "experiments/image_backbones/reports/20260907_vlm_linear_screen_r01/README.md",
+    "predictions": "experiments/image_backbones/reports/20260907_vlm_linear_screen_r01/predictions.npz"
+  },
+  "observations": [
+    "Predeclared before MLPresults; fixed regularization no search.",
+    "Score12.595587; qualityAP.672281; no convergence warnings."
+  ]
+}

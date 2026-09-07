@@ -1,0 +1,49 @@
+{
+  "id": "20260907_trellis_head_screen_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Joint FrozenViewHead with536 pretrainedTRELLIS geometryfeatures improves over matched zero536 controls.",
+  "baseline_id": "20260907_trellis_latent_screen_r01",
+  "created_at": "2026-09-07T11:32:27.339993+00:00",
+  "updated_at": "2026-09-07T11:34:03.771960+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train fixed3074screen",
+    "target": "11outputs",
+    "split": "train1553 fold2/calibration500 fold1/screen1021 fold1",
+    "fold": 1,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "cachedSigLIP6views plus frozengeometry; train-onlyTRELLISfeature mean/std clip8",
+    "calibration": "qualityrule and thresholds on500calibration rows only",
+    "metric": "10*qualityF1+10*supportweighteddefectF1; perlabelAP",
+    "training": "8finalepochs batch64 lr.0005 AdamW .01 metriclabelweights"
+  },
+  "provenance": {
+    "command": ".venv/bin/python experiments/geometry/reports/20260907_trellis_head_screen_r01/train.py --output experiments/geometry/reports/20260907_trellis_head_screen_r01 --models experiments/geometry/models/20260907_trellis_head_screen_r01 > experiments/geometry/reports/20260907_trellis_head_screen_r01/train.log 2>&1",
+    "device": "CPU2threads",
+    "source": "adapted screen_textness_morphology.py controls to concatenate536features before geometrybranch"
+  },
+  "artifacts": {
+    "command": "experiments/geometry/reports/20260907_trellis_head_screen_r01/command.txt",
+    "runner": "experiments/geometry/reports/20260907_trellis_head_screen_r01/train.py",
+    "log": "experiments/geometry/reports/20260907_trellis_head_screen_r01/train.log",
+    "results": "experiments/geometry/reports/20260907_trellis_head_screen_r01/results.json",
+    "decision": "experiments/geometry/reports/20260907_trellis_head_screen_r01/decision.json",
+    "report": "experiments/geometry/reports/20260907_trellis_head_screen_r01/README.md",
+    "config": "experiments/geometry/reports/20260907_trellis_head_screen_r01/config.json"
+  },
+  "observations": [
+    "Historicalscreen reused; no independence claim.",
+    "Same initialization and optimizer recipe in zero and realfeatures; expandedhead dimensions mean original historicalbaseline is contextonly.",
+    "Measuredscore deltas\u2212.011418/\u2212.310619;mean\u2212.161018;qualityAPdecreasedboth.",
+    "Models andcal/screenprobabilities saved."
+  ],
+  "decision": {
+    "advance": false,
+    "reason": "negative score andqualityAPdeltasbothseeds; pooled536concatrecipe rejected"
+  }
+}

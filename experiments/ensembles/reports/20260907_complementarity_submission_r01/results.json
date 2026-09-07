@@ -1,0 +1,437 @@
+{
+  "status": "completed_candidate_for_review",
+  "train_rows": 8964,
+  "test_rows": 669,
+  "model_count": 11,
+  "source_order": [
+    "siglip_current",
+    "dino_current",
+    "stat_current",
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
+  ],
+  "target_order": [
+    "OUTPUT:abstract",
+    "OUTPUT:artifacts",
+    "OUTPUT:intersection",
+    "OUTPUT:lowpoly",
+    "OUTPUT:noisy",
+    "OUTPUT:open",
+    "OUTPUT:partial",
+    "OUTPUT:scale",
+    "OUTPUT:set",
+    "OUTPUT:simple",
+    "OUTPUT:quality"
+  ],
+  "calibration": {
+    "source": "unweighted six outer calibration partitions in 20260907_strong_complementarity_r02/results.json, method same_label_7source",
+    "quality_alpha": 0.75,
+    "quality_rule": "product",
+    "thresholds": [
+      0.35259923338890076,
+      0.1843365803360939,
+      0.08357045985758305,
+      0.27458324035008747,
+      0.32181541870037716,
+      0.18183073649803796,
+      0.33627040435870487,
+      0.17878973484039307,
+      0.3310011501113574,
+      0.3603212336699168,
+      0.37518931925296783
+    ],
+    "selection": "alpha is median of six values; each threshold is arithmetic mean; product is deterministic lexical tie-break because selected rule count was 3 product and 3 max. No all-label OOF threshold optimization.",
+    "recipes_used": 6,
+    "selected_rule_counts": {
+      "max": 3,
+      "product": 3
+    },
+    "validation": "mean thresholds and median alpha reconstructed from the six calibration-only partitions; product is the declared lexical tie-break"
+  },
+  "models": [
+    {
+      "target": "OUTPUT:abstract",
+      "path": "experiments/ensembles/models/20260907_complementarity_submission_r01/target_00.joblib",
+      "sha256": "d3f6fa220fe1ade36e0e6279d2ba01ce285a246f8e83db57bcd4e5ea78f22ba3",
+      "feature_order": [
+        "siglip_current",
+        "dino_current",
+        "stat_current",
+        "convnext_base",
+        "convnext_run_a",
+        "convnext_geometry",
+        "convnext_run_b"
+      ],
+      "coef": [
+        [
+          0.19504044829918044,
+          0.24393352859626075,
+          0.04496860844605778,
+          0.12788112771304508,
+          0.16238927705902792,
+          -0.10977363412920947,
+          0.05711154331828889
+        ]
+      ],
+      "intercept": [
+        -0.5863531592560909
+      ],
+      "n_iter": [
+        20
+      ]
+    },
+    {
+      "target": "OUTPUT:artifacts",
+      "path": "experiments/ensembles/models/20260907_complementarity_submission_r01/target_01.joblib",
+      "sha256": "835a2fe66ec8b4ed07bbe2a7485d9a63f0389b9e79d25b6e3ae2aba8cbce3020",
+      "feature_order": [
+        "siglip_current",
+        "dino_current",
+        "stat_current",
+        "convnext_base",
+        "convnext_run_a",
+        "convnext_geometry",
+        "convnext_run_b"
+      ],
+      "coef": [
+        [
+          0.2679578272646157,
+          0.13517636624121676,
+          0.07650990283768477,
+          0.07046334147888682,
+          0.11186175865543198,
+          -0.03917623998886217,
+          0.1338414699187309
+        ]
+      ],
+      "intercept": [
+        -0.9950376118751793
+      ],
+      "n_iter": [
+        19
+      ]
+    },
+    {
+      "target": "OUTPUT:intersection",
+      "path": "experiments/ensembles/models/20260907_complementarity_submission_r01/target_02.joblib",
+      "sha256": "94b349e5c609515dee7fadc68a424be38d9309f23f1489b21511958550068a0b",
+      "feature_order": [
+        "siglip_current",
+        "dino_current",
+        "stat_current",
+        "convnext_base",
+        "convnext_run_a",
+        "convnext_geometry",
+        "convnext_run_b"
+      ],
+      "coef": [
+        [
+          0.33030664040405977,
+          0.03199463810321762,
+          0.13919753573135848,
+          0.026528213521489954,
+          0.058133515741584894,
+          0.10359876465108182,
+          0.23395644975454122
+        ]
+      ],
+      "intercept": [
+        -0.6986903918891791
+      ],
+      "n_iter": [
+        23
+      ]
+    },
+    {
+      "target": "OUTPUT:lowpoly",
+      "path": "experiments/ensembles/models/20260907_complementarity_submission_r01/target_03.joblib",
+      "sha256": "7f273af1ed7d3b7b3e6aa02b84be924392009fef5e6ef645503020124c816a84",
+      "feature_order": [
+        "siglip_current",
+        "dino_current",
+        "stat_current",
+        "convnext_base",
+        "convnext_run_a",
+        "convnext_geometry",
+        "convnext_run_b"
+      ],
+      "coef": [
+        [
+          0.2986412922659903,
+          0.12983667548218208,
+          0.037186127631178165,
+          0.06346286691903219,
+          0.17982969600622847,
+          -0.019771652211005464,
+          0.1558586828961082
+        ]
+      ],
+      "intercept": [
+        -0.5581158595195488
+      ],
+      "n_iter": [
+        22
+      ]
+    },
+    {
+      "target": "OUTPUT:noisy",
+      "path": "experiments/ensembles/models/20260907_complementarity_submission_r01/target_04.joblib",
+      "sha256": "c950735f1ae19ed4a488066a86548f5534905cf2515b1aef83bee595da3f2bae",
+      "feature_order": [
+        "siglip_current",
+        "dino_current",
+        "stat_current",
+        "convnext_base",
+        "convnext_run_a",
+        "convnext_geometry",
+        "convnext_run_b"
+      ],
+      "coef": [
+        [
+          0.2327519409024351,
+          0.20654421387449462,
+          0.02923103879834974,
+          0.04239651449449501,
+          0.07026154938775718,
+          0.06531467597641642,
+          0.19896212405422495
+        ]
+      ],
+      "intercept": [
+        -0.5361612808493685
+      ],
+      "n_iter": [
+        19
+      ]
+    },
+    {
+      "target": "OUTPUT:open",
+      "path": "experiments/ensembles/models/20260907_complementarity_submission_r01/target_05.joblib",
+      "sha256": "ce26c918187254d232cfb80c190188e5f3b748f743781fc777deea849f6e6f0e",
+      "feature_order": [
+        "siglip_current",
+        "dino_current",
+        "stat_current",
+        "convnext_base",
+        "convnext_run_a",
+        "convnext_geometry",
+        "convnext_run_b"
+      ],
+      "coef": [
+        [
+          0.17395554418388723,
+          0.13352686242300751,
+          0.16317582601210928,
+          0.02900530011252473,
+          0.13549183103451676,
+          -0.0795492509039003,
+          0.15744249121813636
+        ]
+      ],
+      "intercept": [
+        -0.892128432103896
+      ],
+      "n_iter": [
+        25
+      ]
+    },
+    {
+      "target": "OUTPUT:partial",
+      "path": "experiments/ensembles/models/20260907_complementarity_submission_r01/target_06.joblib",
+      "sha256": "067526143806efe79816460801f98c607651fba9f143096db675cf32af8caf81",
+      "feature_order": [
+        "siglip_current",
+        "dino_current",
+        "stat_current",
+        "convnext_base",
+        "convnext_run_a",
+        "convnext_geometry",
+        "convnext_run_b"
+      ],
+      "coef": [
+        [
+          0.3345167908929733,
+          0.041340962840490846,
+          0.06518725908387357,
+          0.0848883810754001,
+          0.11602012570816465,
+          0.02821148457298802,
+          0.1449557300270023
+        ]
+      ],
+      "intercept": [
+        -0.7894865045549021
+      ],
+      "n_iter": [
+        15
+      ]
+    },
+    {
+      "target": "OUTPUT:scale",
+      "path": "experiments/ensembles/models/20260907_complementarity_submission_r01/target_07.joblib",
+      "sha256": "6c09ccdf82bfcf785a88e9bc8ee86a76d3b75f8ce07d7199a41b4eecb6525576",
+      "feature_order": [
+        "siglip_current",
+        "dino_current",
+        "stat_current",
+        "convnext_base",
+        "convnext_run_a",
+        "convnext_geometry",
+        "convnext_run_b"
+      ],
+      "coef": [
+        [
+          0.34282761502272685,
+          0.0915074452407475,
+          0.1144476136507812,
+          -0.003853419715513257,
+          0.15807840119652714,
+          0.11638821657987297,
+          0.14606889850563007
+        ]
+      ],
+      "intercept": [
+        -0.4995783763367922
+      ],
+      "n_iter": [
+        14
+      ]
+    },
+    {
+      "target": "OUTPUT:set",
+      "path": "experiments/ensembles/models/20260907_complementarity_submission_r01/target_08.joblib",
+      "sha256": "c330631153f7a7d5347fa29db228543a1f2fac54da7b8eb319aacb3cb10b3024",
+      "feature_order": [
+        "siglip_current",
+        "dino_current",
+        "stat_current",
+        "convnext_base",
+        "convnext_run_a",
+        "convnext_geometry",
+        "convnext_run_b"
+      ],
+      "coef": [
+        [
+          0.23103847079511075,
+          0.13264825109398654,
+          0.1348699672175936,
+          0.03375805731999556,
+          0.08144940839069001,
+          -0.005208998279502782,
+          0.19963822999653885
+        ]
+      ],
+      "intercept": [
+        -0.5781598178155462
+      ],
+      "n_iter": [
+        14
+      ]
+    },
+    {
+      "target": "OUTPUT:simple",
+      "path": "experiments/ensembles/models/20260907_complementarity_submission_r01/target_09.joblib",
+      "sha256": "b6c6c2f9bb71099c6052be31d98fe74840ccd326dd0b5fb601c692fdeed5f808",
+      "feature_order": [
+        "siglip_current",
+        "dino_current",
+        "stat_current",
+        "convnext_base",
+        "convnext_run_a",
+        "convnext_geometry",
+        "convnext_run_b"
+      ],
+      "coef": [
+        [
+          0.26010780576220677,
+          0.12525330712981414,
+          0.11808257336960629,
+          0.06600826048436109,
+          0.08949219333290968,
+          -0.010939283063596837,
+          0.20239511678262384
+        ]
+      ],
+      "intercept": [
+        -0.47233662974709306
+      ],
+      "n_iter": [
+        16
+      ]
+    },
+    {
+      "target": "OUTPUT:quality",
+      "path": "experiments/ensembles/models/20260907_complementarity_submission_r01/target_10.joblib",
+      "sha256": "01c3fb3e6d12b9fe422aa7562aa9201ac8db3ad16d3114f4327af01b19e4540b",
+      "feature_order": [
+        "siglip_current",
+        "dino_current",
+        "stat_current",
+        "convnext_base",
+        "convnext_run_a",
+        "convnext_geometry",
+        "convnext_run_b"
+      ],
+      "coef": [
+        [
+          0.2740492723623383,
+          0.07871210707503443,
+          0.1852629918482102,
+          0.020279841600369528,
+          0.13127669602846623,
+          -0.12449316412542027,
+          0.2798535573614871
+        ]
+      ],
+      "intercept": [
+        -0.6811037033681195
+      ],
+      "n_iter": [
+        14
+      ]
+    }
+  ],
+  "test_positive_counts": {
+    "OUTPUT:abstract": 97,
+    "OUTPUT:artifacts": 50,
+    "OUTPUT:intersection": 27,
+    "OUTPUT:lowpoly": 95,
+    "OUTPUT:noisy": 200,
+    "OUTPUT:open": 58,
+    "OUTPUT:partial": 38,
+    "OUTPUT:scale": 15,
+    "OUTPUT:set": 84,
+    "OUTPUT:simple": 167,
+    "OUTPUT:quality": 112
+  },
+  "changed_cells_vs_best_stat10": 144,
+  "changed_objects_vs_best_stat10": 128,
+  "changed_cells_by_target_vs_best_stat10": {
+    "OUTPUT:abstract": 10,
+    "OUTPUT:artifacts": 8,
+    "OUTPUT:intersection": 12,
+    "OUTPUT:lowpoly": 14,
+    "OUTPUT:noisy": 9,
+    "OUTPUT:open": 19,
+    "OUTPUT:partial": 9,
+    "OUTPUT:scale": 8,
+    "OUTPUT:set": 17,
+    "OUTPUT:simple": 15,
+    "OUTPUT:quality": 23
+  },
+  "independent_validation_score": null,
+  "leaderboard_score": null,
+  "auto_submitted": false,
+  "source_sha256": {
+    "experiments/ensembles/reports/20260907_complementarity_submission_r01/config.json": "f2b87a238bf023bcd36fe0687ac8c46bfc60947b4a2f2d440420c536e47def55",
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/refit_complementarity_submission.py": "0dffee66a963876defbe7d5d8d19c93cdbeedb165af014cd9fc93feafbb05fe9",
+    "experiments/ensembles/reports/20260907_strong_complementarity_r02/results.json": "1ddf05698923091a89053cd162d86d1d0cbcd7a3c0b9f1203ca1024f8752b701",
+    "experiments/ensembles/reports/20260907_complementarity_submission_r01/source_audit.json": "f7e36ab8f929f7c5536dd9f297738b72b814c40d7f4426e29a8683194d534554",
+    "experiments/ensembles/reports/20260907_complementarity_submission_r01/calibration.json": "7bea7a0987524c58ab5f097ae6dbfe3a847e5b2e96da9f23c4b58b11062dfab7"
+  },
+  "submission_sha256": "7f5aa938c8f007cfb56770222902f6dda407feffec912fa64f9165a59db1d874",
+  "probabilities_sha256": "f98b7275d04085c7ba4940c86cb562cf6a923ac1f51d8c2fe0bdd511d71d5c97",
+  "limitation": "No test labels and no LB result. Component OOF-to-test model identities differ; fixed cross-calibration transfer is unvalidated. This export avoids the rejected three-source stack\u2019s all-8964-label threshold optimization but cannot establish that its local gain transfers."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "20260907_trellis_spatialcnn_screen_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Spatial3DCNN on raw TRELLIS latents recovers details lost in pooled536 features.",
+  "baseline_id": "20260907_trellis_head_screen_r01",
+  "created_at": "2026-09-07T11:36:29.324314+00:00",
+  "updated_at": "2026-09-07T11:37:12.677902+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "11outputs",
+    "split": "train1553fold2/cal500fold1/screen1021fold1",
+    "fold": 1,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "train-only perchannel latent mean/std;clip8;raw8x16\u00b3 CNN16/32/128",
+    "calibration": "500rows only; final8epochs",
+    "metric": "10qualityF1+10supportweighteddefectF1",
+    "selection": "fixed arms"
+  },
+  "provenance": {
+    "command": "timeout 300s .venv/bin/python experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/train.py --output experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01 --models experiments/geometry/models/20260907_trellis_spatialcnn_screen_r01 > experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/train.log 2>&1",
+    "device": "RTX4070TiSUPER",
+    "commit": null
+  },
+  "artifacts": {
+    "command": "experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/command.txt",
+    "runner": "experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/train.py",
+    "results": "experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/results.json",
+    "decision": "experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/decision.json",
+    "report": "experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/README.md",
+    "config": "experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/config.json",
+    "log": "experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/train.log"
+  },
+  "observations": [
+    "No fold0 orLB evaluation.",
+    "Identical initial parameter hashes asserted for both arms per seed.",
+    "Both independent seeds worsened on reused screen; no fold0 orLB promotion."
+  ],
+  "decision": {
+    "advance": false,
+    "reason": "negative score and quality AP deltas both seeds"
+  }
+}

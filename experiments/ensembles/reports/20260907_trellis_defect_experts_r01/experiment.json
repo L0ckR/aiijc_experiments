@@ -1,0 +1,44 @@
+{
+  "id": "20260907_trellis_defect_experts_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Simple/scale AP improvements may benefit selected defects with quality decisions fixed.",
+  "baseline_id": "20260907_trellis_head_screen_r01",
+  "created_at": "2026-09-07T11:36:29.324083+00:00",
+  "updated_at": "2026-09-07T11:36:29.324089+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "11outputs",
+    "split": "train1553fold2/cal500fold1/screen1021fold1",
+    "fold": 1,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "Saved aligned predictions from pooled TRELLIS andzerohead",
+    "calibration": "500row thresholds for replacedlabels; original calibratedquality/allotherbinary preserved",
+    "metric": "10qualityF1+10supportweighteddefectF1",
+    "selection": "posthoc development AP-led simple/scale selection; not independent validation"
+  },
+  "provenance": {
+    "command": ".venv/bin/python experiments/ensembles/reports/20260907_trellis_defect_experts_r01/evaluate.py",
+    "device": "CPU",
+    "commit": null
+  },
+  "artifacts": {
+    "command": "experiments/ensembles/reports/20260907_trellis_defect_experts_r01/command.txt",
+    "runner": "experiments/ensembles/reports/20260907_trellis_defect_experts_r01/evaluate.py",
+    "results": "experiments/ensembles/reports/20260907_trellis_defect_experts_r01/results.json",
+    "report": "experiments/ensembles/reports/20260907_trellis_defect_experts_r01/README.md"
+  },
+  "observations": [
+    "No fold0 orLB evaluation.",
+    "Quality unchanged exactly, including previous consistency adjustment. Simple deltas+.013092/\u2212.042709;scale0/+.000944."
+  ],
+  "components": [
+    "20260907_trellis_head_screen_r01/zero",
+    "20260907_trellis_head_screen_r01/trellis"
+  ]
+}

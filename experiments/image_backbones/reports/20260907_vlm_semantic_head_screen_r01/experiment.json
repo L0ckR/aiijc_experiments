@@ -1,0 +1,58 @@
+{
+  "id": "20260907_vlm_semantic_head_screen_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "Frozen task-conditioned VLM semantic representations add information through learned conditioning, compared with matched zero features and original SigLIP baseline.",
+  "baseline_id": "20260907_trellis_head_screen_r01",
+  "created_at": "2026-09-07T11:40:49.881262+00:00",
+  "updated_at": "2026-09-07T11:56:32.448368+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "11outputs",
+    "split": "fixed train1553/cal500/screen1021",
+    "fold": 1,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "train-only per-slot/per-channel mean/std of VLM3x1536 features;clip8; ordered slots not viewattention",
+    "calibration": "500rows only; fixed final8epochs",
+    "metric": "10qualityF1+10supportweighteddefectF1, perlabelAP",
+    "arms": [
+      "baselineSigLIP",
+      "matchedzero",
+      "VLMconditionedSigLIP",
+      "VLMstandalone+geometry"
+    ]
+  },
+  "provenance": {
+    "command": [
+      "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+      "/home/lockr/projects/ai_challenge_main_stage/experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/train.py",
+      "--cache",
+      "/home/lockr/projects/ai_challenge_main_stage/data/qwen2_vl_semantic_screen_r01",
+      "--output",
+      "/home/lockr/projects/ai_challenge_main_stage/experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01",
+      "--models",
+      "/home/lockr/projects/ai_challenge_main_stage/experiments/image_backbones/models/20260907_vlm_semantic_head_screen_r01"
+    ],
+    "device": "CPU2threads",
+    "code_sha256": "b2cd603d3bf167ea2f62b69c495796f924d51678ba5dd6b754cdf1aabc4c78d9"
+  },
+  "artifacts": {
+    "runner": "experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/train.py",
+    "checks": "experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/checks.py",
+    "log": "experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/train.log",
+    "watch_status": "experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/watch_status.json",
+    "results": "experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/results.json",
+    "report": "experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/README.md",
+    "config": "experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/config.json"
+  },
+  "observations": [
+    "Eight arms completed; paired initial hashes identical.",
+    "Paired delta+.169567/\u2212.083308,mean+.043130; mixed seeds.",
+    "All finite3074features validated; no fold0 orLB."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "20260907_vlm_semantic_features_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "A language-conditioned multimodal encoder may capture object meaning, decorative text, naturally thin parts and relations missed by generic pooled image/mesh features.",
+  "baseline_id": "siglip_quality_rank_control",
+  "created_at": "2026-09-07T11:39:13.486713+00:00",
+  "updated_at": "2026-09-07T12:00:59.802060+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "AIC_data original six-view normal contact sheets",
+    "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "seed": 42,
+    "preprocessing": "PIL RGB full contact sheet; official Qwenprocessor 256-384visualtokens; no labels or supervised examples in prompt",
+    "calibration": "none in feature extraction; downstream split train1553/cal500/screen1021",
+    "metric": "No score from extraction; downstream10*F1quality+10*weightedF1defects"
+  },
+  "provenance": {
+    "model": "Qwen/Qwen2-VL-2B-Instruct",
+    "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+    "weight_license": "Apache-2.0",
+    "code_license": "Apache-2.0",
+    "device": "RTX4070TiSUPER",
+    "runtime": "isolated /tmp/ai_challenge_vlm_runtime transformers4.51.3 accelerate1.6.0",
+    "license_source": "https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/raw/895c3a49bc3fa70a340399125c650a463535e71c/README.md"
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/config.json",
+    "full_config": "experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/full_config.json",
+    "smoke_results": "experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/smoke_results.json",
+    "command": "experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/command.txt",
+    "log": "experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/train.log",
+    "results": "experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/results.json",
+    "weights_manifest": "experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/weights_manifest.json",
+    "runtime": "experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/runtime.md",
+    "cache": "data/qwen2_vl_semantic_screen_r01/complete.json",
+    "independent_audit": "experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/independent_audit.json"
+  },
+  "observations": [
+    "New VLM features, not just text prompts against the old SigLIP image tower. Cached Qwen2.5-VL-3B excluded because qwen-research weights conflict with project permissive-license policy. Qwen2-VL-2B exact model host explicitly Apache2.",
+    "Smoke4 exact replay, peak4.7458GB, ~.16s/object atbatch2. Full extraction usesbatch8, frozen model,3ordereddescriptor slots.",
+    "All3074 finite descriptors extracted in700.354s, CUDA peak5.254GB. Current semantic heads show mixed overall deltas, semantic defect experts preserved separately.",
+    "Same-batch smoke repeat is exactly equal. Across smoke batch2 and full batch8, first4 feature cosines are .99975-.99989 with relativeL2 differences1.48%-2.24%; cross-batch extraction is not bitwise invariant. The entire training cache used batch8 except the finalshortbatch."
+  ],
+  "decision": "3074 frozen VLM descriptors extracted; heads evaluated separately, no extraction metric claim."
+}

@@ -1,0 +1,123 @@
+{
+  "posthoc": true,
+  "selection": "simple/scale chosen using previous screen AP deltas; descriptive development ablation, not independent validation",
+  "calibration": "500 rows for each replaced label threshold; all other binary outputs including quality retain original calibrated zero head decisions",
+  "runs": [
+    {
+      "seed": 42,
+      "arm": "simple",
+      "baseline": {
+        "quality_f1": 0.6825938566552902,
+        "artefacts_f1": 0.6622847804161364,
+        "score": 13.448786370714265
+      },
+      "metrics": {
+        "quality_f1": 0.6825938566552902,
+        "artefacts_f1": 0.663593966504748,
+        "score": 13.461878231600382
+      },
+      "delta_score": 0.013091860886117246,
+      "thresholds": [
+        0.3694748878479004
+      ],
+      "quality_binary_identical": true
+    },
+    {
+      "seed": 42,
+      "arm": "scale",
+      "baseline": {
+        "quality_f1": 0.6825938566552902,
+        "artefacts_f1": 0.6622847804161364,
+        "score": 13.448786370714265
+      },
+      "metrics": {
+        "quality_f1": 0.6825938566552902,
+        "artefacts_f1": 0.6622847804161364,
+        "score": 13.448786370714265
+      },
+      "delta_score": 0.0,
+      "thresholds": [
+        0.17062009871006012
+      ],
+      "quality_binary_identical": true
+    },
+    {
+      "seed": 42,
+      "arm": "simple+scale",
+      "baseline": {
+        "quality_f1": 0.6825938566552902,
+        "artefacts_f1": 0.6622847804161364,
+        "score": 13.448786370714265
+      },
+      "metrics": {
+        "quality_f1": 0.6825938566552902,
+        "artefacts_f1": 0.663593966504748,
+        "score": 13.461878231600382
+      },
+      "delta_score": 0.013091860886117246,
+      "thresholds": [
+        0.3694748878479004,
+        0.17062009871006012
+      ],
+      "quality_binary_identical": true
+    },
+    {
+      "seed": 43,
+      "arm": "simple",
+      "baseline": {
+        "quality_f1": 0.6973684210526315,
+        "artefacts_f1": 0.6492715600495044,
+        "score": 13.46639981102136
+      },
+      "metrics": {
+        "quality_f1": 0.6973684210526315,
+        "artefacts_f1": 0.6450006697955182,
+        "score": 13.423690908481497
+      },
+      "delta_score": -0.04270890253986259,
+      "thresholds": [
+        0.26583123207092285
+      ],
+      "quality_binary_identical": true
+    },
+    {
+      "seed": 43,
+      "arm": "scale",
+      "baseline": {
+        "quality_f1": 0.6973684210526315,
+        "artefacts_f1": 0.6492715600495044,
+        "score": 13.46639981102136
+      },
+      "metrics": {
+        "quality_f1": 0.6973684210526315,
+        "artefacts_f1": 0.649366001618324,
+        "score": 13.467344226709557
+      },
+      "delta_score": 0.0009444156881972532,
+      "thresholds": [
+        0.10887080430984497
+      ],
+      "quality_binary_identical": true
+    },
+    {
+      "seed": 43,
+      "arm": "simple+scale",
+      "baseline": {
+        "quality_f1": 0.6973684210526315,
+        "artefacts_f1": 0.6492715600495044,
+        "score": 13.46639981102136
+      },
+      "metrics": {
+        "quality_f1": 0.6973684210526315,
+        "artefacts_f1": 0.645095111364338,
+        "score": 13.424635324169696
+      },
+      "delta_score": -0.04176448685166356,
+      "thresholds": [
+        0.26583123207092285,
+        0.10887080430984497
+      ],
+      "quality_binary_identical": true
+    }
+  ]
+}

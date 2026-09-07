@@ -1,0 +1,33 @@
+{
+  "decision": "GO_GPU_ENCODER_ONLY_SMOKE",
+  "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "free_bytes_at_gate": 15817768960,
+  "total_bytes": 17170956288,
+  "checkpoint_sha256": "107874eeaa0feb82f51b19db5da7db534fb7e7f19e5a122b9ff1bc2e258bfc6d",
+  "strict_tensors": 74,
+  "input_shape": [
+    1,
+    1,
+    64,
+    64,
+    64
+  ],
+  "output_shape": [
+    1,
+    8,
+    16,
+    16,
+    16
+  ],
+  "output_dtype": "torch.float32",
+  "finite": true,
+  "logvar_finite": true,
+  "mean_equals_return": true,
+  "repeat_exact": true,
+  "posterior_mean_sha256": "00f4a2914c4c837b57e449bc32d45fbaed46fe51ffecbd2b02d8a34719241bf1",
+  "first_seconds": 0.4667244320153259,
+  "repeat_seconds": 0.015191940998192877,
+  "peak_allocated_bytes": 244111360,
+  "elapsed_seconds": 1.326437160023488,
+  "scope": "encoder posterior mean only; no decoder, full cache, training, watcher, or remote dispatch"
+}

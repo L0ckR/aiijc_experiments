@@ -1,0 +1,11 @@
+{
+  "output":"experiments/ensembles/reports/20260907_neargood_blend_comparison_r01",
+  "labels":"data/AIC_data/train.csv",
+  "folds":"experiments/baseline_and_other/models/models/folds.csv",
+  "old_siglip":"experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv",
+  "near_siglip":"experiments/siglip/models/20260907_neargood_fold2_r01/oof_image_fold_2.csv",
+  "dino":"experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv",
+  "stat":"experiments/tabular/models/models_stat_v1/oof_geometry.csv",
+  "expected_rows":2996,
+  "recipe":"defects .45 SigLIP + .45 DINO + .10 stat; quality .5 SigLIP + .5 DINO; separate calibration-only thresholds/quality reconciliation per arm and held partition"
+}

@@ -1,5 +1,56 @@
 # Статус single-model кампании
 
+## Результаты текущего цикла (2026-09-07)
+
+| Проверка | Сопоставимое измерение | Решение |
+|---|---|---|
+| [7-source stack, исправленный контроль](../experiments/ensembles/reports/20260907_strong_complementarity_r02/README.md) | 14.279704/14.309066 → 14.479187/14.476178; +.199483/+.167111 | Два CSV готовы, LB неизвестен; epoch transfer остаётся риском |
+| [Только новые дефекты](../experiments/ensembles/reports/20260907_complementarity_defects_submission_r01/README.md) | +.053968/+.063193 при фиксированном quality | Отдельный кандидат с прежним quality |
+| [Near-good в фиксированном blend](../experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/README.md) | +.176904 на fold2, CI включает 0 | Сохранить перспективную ветку, нужен другой fold |
+| [SVM без PCA](../experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/README.md) | Лучший 13.330841 < 13.625639/13.546130 | Не продвигать |
+| [TRELLIS pooled](../experiments/geometry/reports/20260907_trellis_head_screen_r01/README.md) / [spatial CNN](../experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/README.md) | Mean Δ −.161018 / −.473643 | Проверено на 3074 объектах; эти рецепты не улучшают |
+| [Qwen2-VL conditioning](../experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/README.md) | +.169567/−.083308 к matched zero | Нет устойчивого общего выигрыша |
+| [VLM semantic experts](../experiments/ensembles/reports/20260907_vlm_semantic_experts_r01/README.md) | +.060888/+.027780 к matched zero, quality фиксирован | Сохранить небольшой posthoc сигнал, нужна независимая проверка |
+
+Все локальные GPU/CPU запуски этого цикла завершены. Development screens, полное meta-OOF и LB — разные протоколы.
+
+`20260907_vlm_semantic_experts_r01`: historical/completed; [карточка](../experiments/ensembles/reports/20260907_vlm_semantic_experts_r01/experiment.json).
+
+`20260907_neargood_blend_comparison_r01`: historical/completed; [карточка](../experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/experiment.json).
+
+`20260907_vlm_linear_screen_r01`: historical/completed; [карточка](../experiments/image_backbones/reports/20260907_vlm_linear_screen_r01/experiment.json).
+
+
+`20260907_complementarity_submission_r01`: historical/completed; [карточка](../experiments/ensembles/reports/20260907_complementarity_submission_r01/experiment.json).
+
+`20260907_trellis_defect_experts_r01`: historical/completed; [карточка](../experiments/ensembles/reports/20260907_trellis_defect_experts_r01/experiment.json).
+
+`20260907_strong_complementarity_r02`: historical/completed; [карточка](../experiments/ensembles/reports/20260907_strong_complementarity_r02/experiment.json).
+
+`20260907_trellis_head_screen_r01`: historical/completed; [карточка](../experiments/geometry/reports/20260907_trellis_head_screen_r01/experiment.json).
+
+`20260907_trellis_spatialcnn_screen_r01`: historical/completed; [карточка](../experiments/geometry/reports/20260907_trellis_spatialcnn_screen_r01/experiment.json).
+
+`20260907_trellis_latent_screen_r01`: historical/completed; [карточка](../experiments/geometry/reports/20260907_trellis_latent_screen_r01/experiment.json).
+
+`20260907_new_signal_research_r01`: historical/completed; [карточка](../experiments/baseline_and_other/reports/20260907_new_signal_research_r01/experiment.json).
+
+`20260907_fundamental_pipeline_audit_r01`: historical/completed; [карточка](../experiments/baseline_and_other/reports/20260907_fundamental_pipeline_audit_r01/experiment.json).
+
+`20260907_vlm_semantic_head_screen_r01`: historical/completed; [карточка](../experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01/experiment.json).
+
+
+`20260907_complementarity_defects_submission_r01`: historical/completed; [карточка](../experiments/ensembles/reports/20260907_complementarity_defects_submission_r01/experiment.json).
+
+`20260907_vlm_semantic_features_r01`: historical/completed; [карточка](../experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/experiment.json).
+
+`20260907_multikernel_svm_screen_r01`: historical/completed; [карточка](../experiments/ensembles/reports/20260907_multikernel_svm_screen_r01/experiment.json).
+
+`20260907_strong_complementarity_r01`: historical/completed; [карточка](../experiments/ensembles/reports/20260907_strong_complementarity_r01/experiment.json).
+
+`20260907_trellis_local_smoke_r01`: historical/completed; [карточка](../experiments/geometry/reports/20260907_trellis_local_smoke_r01/experiment.json).
+
+
 `20260907_nested_quality_hardcases_r01`: historical/completed; CPU inner-OOF teachers exclude outer fold1. Weights emphasize692/5999 rows, with mean1 separately by class. A fresh40epoch warm head uses no held-fold evaluation. [Card](../experiments/siglip/reports/20260907_nested_quality_hardcases_r01/experiment.json).
 
 `20260907_nested_hardcase_finetune_fold1_r01`: historical/completed; crosscal13.509436 vs13.471104 control, Δ+.038332, CI[-.152222,+.238595]. Frozen warm head13.532080 is better; quality AP falls.757592→.749634. No promotion or submission. [Results and error tradeoff](../experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/README.md).
@@ -44,8 +95,8 @@ LB перенесён из [leaderboard_results.json](leaderboard_results.json),
 | ID | Статус | Что происходит | Авторитетный источник |
 | --- | --- | --- | --- |
 | `single19_openshape_compact` | **rejected** | Все 4 запуска завершены. Средний full score **11.021082**, advance=false. | [финальный независимый аудит](single19_openshape_fixed4_independent_audit.json), [результаты](../models_research/single19_openshape_compact/results.json) |
-| `single19_giant` | **active** | Giant SigLIP Colab pipeline был dispatch; локальный watcher и transport живы. Терминального артефакта ещё нет. | [watch status](single19_giant_colab_terminal_rearm_status.json), [collector status](single19_giant_collect_terminal481437_status.json) |
-| `single19_eva` | **queued** | EVA02-L T4 watcher ждёт terminal Giant и collector; `network_started=false`. | [watch status](single19_eva_colab_watch_status.json), [independent review](single19_eva_watch_independent_review.json) |
+| `single19_giant` | **active** | Исторический dispatch; сейчас локальные watcher/transport не подтверждены, удалённая GPU — unknown. | [watch status](single19_giant_colab_terminal_rearm_status.json), [collector status](single19_giant_collect_terminal481437_status.json) |
+| `single19_eva` | **queued** | Историческая очередь после Giant; сейчас watcher не подтверждён, удалённое исполнение — unknown. | [watch status](single19_eva_colab_watch_status.json), [independent review](single19_eva_watch_independent_review.json) |
 
 ## Подготовленные T4 smoke-пакеты
 

@@ -1,0 +1,70 @@
+{
+  "arguments": {
+    "cache": "/home/lockr/projects/ai_challenge_main_stage/data/qwen2_vl_semantic_screen_r01",
+    "features": "features.npy",
+    "ids": "ids.csv",
+    "output": "/home/lockr/projects/ai_challenge_main_stage/experiments/image_backbones/reports/20260907_vlm_semantic_head_screen_r01",
+    "models": "/home/lockr/projects/ai_challenge_main_stage/experiments/image_backbones/models/20260907_vlm_semantic_head_screen_r01"
+  },
+  "arms": [
+    "baseline",
+    "zero",
+    "conditioned",
+    "standalone"
+  ],
+  "epochs": 8,
+  "seeds": [
+    42,
+    43
+  ],
+  "batch_size": 64,
+  "learning_rate": 0.0005,
+  "weight_decay": 0.01,
+  "metric_loss": true,
+  "cache_metadata": {
+    "rows": 3074,
+    "shape": [
+      3074,
+      3,
+      1536
+    ],
+    "finite": true,
+    "labels_read": false,
+    "seconds": 700.353512673988,
+    "peak_allocated_bytes": 5254362112,
+    "repeat_max_abs_delta": null,
+    "initial_input_shapes": [
+      {
+        "input_ids": [
+          8,
+          617
+        ],
+        "attention_mask": [
+          8,
+          617
+        ],
+        "pixel_values": [
+          12288,
+          1176
+        ],
+        "image_grid_thw": [
+          8,
+          3
+        ]
+      }
+    ],
+    "prompt_sha256": "4e70500142ecf5b1c298202ddc2f2770b191de5d92fe4a9dcf03c969d7fbd761",
+    "script_sha256": "68a0cb8ef50694ce6e0e5f9e53ebbf51aa7df29df98c4b6d4288a6143902fb43",
+    "config_sha256": "f1f6f747f9b843c39625960ac9e17cdca7ef7fff83e6d22ecf2ed4bbd28ed059",
+    "manifest_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "model": "Qwen/Qwen2-VL-2B-Instruct",
+    "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+    "cache": "data/qwen2_vl_semantic_screen_r01",
+    "extraction_only": true
+  },
+  "split_manifest_sha256": "944494873b33a826ffb068e0d549c75f17fefd6717bec3471f331305fd9fbccb",
+  "feature_semantics": "ordered three slots, not interchangeable camera views",
+  "normalization": "train-only per-slot/per-channel mean/std, clip8",
+  "device": "CPU2threads",
+  "selection": "fixed final epoch; calibration-only thresholds; reused development screen"
+}

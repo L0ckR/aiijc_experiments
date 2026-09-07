@@ -178,3 +178,10 @@ Native file downloaded to data/pretrained/dgcnn/model.cls.1024.t7, SHA256
 d663bda244ab0c40bc5585e540e2b406051f29200438d4dad3b0a108acc6f651.
 Safe weights-only load succeeds (70state entries). No network compatibility,
 inference result or transfer-quality claim yet; adapted code must retain notices.
+
+
+## Qwen2-VL semantic feature probe (2026-09-07)
+
+Approved exact `Qwen/Qwen2-VL-2B-Instruct`, revision `895c3a49bc3fa70a340399125c650a463535e71c`: [official model card](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/blob/895c3a49bc3fa70a340399125c650a463535e71c/README.md) declares Apache-2.0; downloaded LICENSE confirms Apache-2.0. Transformers4.51.3 implementation is Apache-2.0. Frozen local inference only; no remote inference service or label upload. [Exact local hashes](../experiments/image_backbones/reports/20260907_vlm_semantic_features_r01/weights_manifest.json).
+
+The separately cached Qwen2.5-VL-3B checkpoint has custom qwen-research terms and was not used. This review does not extend to other Qwen weights.

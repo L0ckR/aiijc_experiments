@@ -1,0 +1,46 @@
+{
+  "id": "20260907_strong_complementarity_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "The historical ConvNeXt-base/runA/runB/geometry OOF family has per-label information complementary to current SigLIP/DINO/stat, recoverable by strongly regularized same-label blending.",
+  "baseline_id": "20260907_strong_full_oof_stacking_r01",
+  "created_at": "2026-09-07T00:00:00+00:00",
+  "updated_at": "2026-09-07T11:48:32.518084+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "data/AIC_data/train.csv, complete 8964 unique IDs",
+    "target": "11 targets",
+    "split": "3 outer held partitions from calibration_splits; outer train 70% fit / 30% calibration stratified by quality; seeds 42,43",
+    "sources": "Current strong SigLIP/DINO/stat plus ConvNeXt base/runA/geometry/runB, each checked against the full label ID set",
+    "calibration": "thresholds and product/max quality reconciliation selected only on calibration rows",
+    "methods": "fixed current .45/.45/.10 baseline; seven-source same-label LogisticRegression C=.03,.1",
+    "metric": "10*F1(quality)+10*support-weighted F1(defects)",
+    "limitation": "new fit/cal/held partitions prevent ensemble/threshold selection on held rows, but component OOF histories have source-training/checkpoint-selection overlap risks; descriptive cross-calibration only"
+  },
+  "provenance": {
+    "script": "scripts/strong_complementarity.py",
+    "config": "experiments/ensembles/reports/20260907_strong_complementarity_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_strong_complementarity_r01/command.txt",
+    "device": "CPU at most 4 threads",
+    "git_commit": "f11091bb0c378aa5345a8271be27f0a746a45567"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_strong_complementarity_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_strong_complementarity_r01/command.txt",
+    "log": "experiments/ensembles/reports/20260907_strong_complementarity_r01/train.log",
+    "results": "experiments/ensembles/reports/20260907_strong_complementarity_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_strong_complementarity_r01/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260907_strong_complementarity_r01/splits.npz"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260907_strong_complementarity_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_strong_complementarity_r01/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260907_strong_complementarity_r01/splits.npz"
+  },
+  "observations": "All seven inputs had the same 8964 unique IDs. C=.1 improved the fixed current baseline on both seeds: 14.479187 vs 14.317883 (+.161304, conditional bootstrap95 [.042328,.284244]) and 14.476178 vs 14.335542 (+.140636, [.037314,.242384]). The pooled score is 14.477683. Both quality F1 and support-weighted defect F1 improved on both pooled runs. This is a promising descriptive candidate, not evidence of an independent or LB gain.",
+  "decision": {
+    "status": "superseded_for_best_baseline_comparison",
+    "reason": "This control also mixedstatintoquality. Correctedr02usesexactLBbestsemantics and a3sourceLRcontrol; use r02 forpromotionjudgments."
+  }
+}

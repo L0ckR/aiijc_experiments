@@ -1,0 +1,81 @@
+{
+  "status": "passed_with_material_transfer_risk",
+  "scope": "Independent replay of corrected OOF comparisons, calibration aggregation, saved estimators, output schema and comparator differences",
+  "corrected_oof_contract": {
+    "rows": 8964,
+    "ids_and_targets_exact": true,
+    "split_protocol": "Three outer held partitions; within each outer-train, 70/30 fit/cal split separately for seeds 42 and 43; fit, calibration and held indices disjoint.",
+    "exact_best_baseline_formula": "Ten defects = .45 SigLIP + .45 DINO + .10 stat; quality = .50 SigLIP + .50 DINO.",
+    "baseline_matches_lb_recipe_semantics": true,
+    "seven_source_vs_best": {
+      "seed_42": {"baseline": 14.279704098022911, "candidate": 14.47918736583003, "delta": 0.19948326780711945, "conditional_bootstrap95": [0.07323125062970677, 0.3226395438695168]},
+      "seed_43": {"baseline": 14.309066488255572, "candidate": 14.47617778658175, "delta": 0.16711129832617821, "conditional_bootstrap95": [0.05908892152409942, 0.2829744411336607]}
+    },
+    "seven_source_vs_three_source_lr": {
+      "seed_42_delta": 0.1489385498318807,
+      "seed_43_delta": 0.15485815830096605
+    },
+    "direct_prediction_replay_exact": true,
+    "interpretation": "The saved OOF claims are numerically correct, but component checkpoint selection is not nested and remains descriptive."
+  },
+  "export_contract": {
+    "train_rows": 8964,
+    "test_rows": 669,
+    "target_order_exact": true,
+    "submission_columns_exact": true,
+    "test_id_order_matches_data_test": true,
+    "probabilities_replayed_from_11_joblib_models_max_abs_error": 1.1102230246251565e-16,
+    "binary_replay_exact": true,
+    "calibration_recipes": 6,
+    "recipe_alphas": [0.8500000000000001, 0.9, 0.65, 0.9500000000000001, 0.6000000000000001, 0.5],
+    "recipe_rules": ["product", "product", "max", "product", "max", "max"],
+    "median_alpha": 0.75,
+    "mean_thresholds_exact": true,
+    "tie_break_rule": "product",
+    "changed_cells_vs_lb_best": 144,
+    "changed_objects_vs_lb_best": 128,
+    "changed_cells_by_target": [10, 8, 12, 14, 9, 19, 9, 8, 17, 15, 23]
+  },
+  "source_identity": {
+    "siglip": "The OOF assembly and full-refit test model share backbone, preprocessing and intended recipe, and fold 0 OOF is the exact historical source used for the old full-refit calibration. They are not the same fitted estimator. OOF folds use validation-selected epochs: fold0 epoch1, fold1 epoch2, fold2 epoch2; the test full-refit freezes epoch1.",
+    "dino": "The OOF assembly and full-refit test model share backbone, preprocessing and intended recipe, and fold 0 OOF is the historical source family. They are not the same fitted estimator. OOF fold1/fold2 selected epoch3; the test full-refit freezes epoch3.",
+    "conclusion": "DINO transfer is reasonably recipe-aligned. SigLIP has a concrete epoch-mixture mismatch in addition to expected OOF-versus-full-refit identity change."
+  },
+  "oof_to_test_mean_shift": {
+    "siglip_max_abs_target_shift": 0.05806570046423276,
+    "siglip_quality_shift": 0.006733870957251448,
+    "dino_max_abs_target_shift": 0.04547371768730274,
+    "dino_quality_shift": -0.030064068912192043,
+    "stat_max_abs_target_shift": 0.02586985757157456,
+    "legacy_base_max_abs_target_shift": 0.0191591668925305,
+    "legacy_run_a_max_abs_target_shift": 0.0180415329819317,
+    "legacy_geometry_max_abs_target_shift": 0.0076385254021979765,
+    "legacy_run_b_max_abs_target_shift": 0.013513087147600161,
+    "implication": "Absolute mean thresholds transferred from OOF to full-refit probabilities are exposed to material source shift, especially SigLIP partial/set and DINO simple/quality. Test labels are unavailable, so this cannot be corrected by target prevalence assumptions."
+  },
+  "safer_single_alternative": {
+    "recipe": "Use the seven-source candidate for the ten defect columns and copy quality exactly from the verified 14.583071 submission.",
+    "reason": "It preserves the strongest observed LB quality decisions and isolates the more stable local defect improvement while avoiding 23 unvalidated quality changes under the largest quality-source shift.",
+    "oof_delta_vs_exact_best_with_quality_frozen": {"seed_42": 0.05396787378978729, "seed_43": 0.06319327620035509},
+    "conditional_bootstrap95_500_seed7": {"seed_42": [0.020204268856274687, 0.09100912564937773], "seed_43": [0.02542064478752657, 0.10254992554921392]},
+    "test_changes_vs_lb_best": {"cells": 121, "objects": 112, "quality_cells": 0},
+    "decision": "If only one candidate is evaluated, prefer this defects-only variant over the wholesale 11-label stack. This remains unvalidated on LB and should be versioned without overwriting either CSV."
+  },
+  "artifact_sha256": {
+    "r02_config": "7f34624bdfe459ca12b614fb917d381f88817c645d815366429dc7a9f9ce8c9f",
+    "r02_results": "1ddf05698923091a89053cd162d86d1d0cbcd7a3c0b9f1203ca1024f8752b701",
+    "r02_predictions": "d52fec8e5aa47c69dabe93774ea8a27febaf9add85e10a2a12ab714bc25a557a",
+    "r02_splits": "29bc2000743a6e20db9cfbac0e330e982ddb8818dff2ffcc29aaa72a0019eef0",
+    "export_config": "f2b87a238bf023bcd36fe0687ac8c46bfc60947b4a2f2d440420c536e47def55",
+    "export_calibration": "7bea7a0987524c58ab5f097ae6dbfe3a847e5b2e96da9f23c4b58b11062dfab7",
+    "export_source_audit": "f7e36ab8f929f7c5536dd9f297738b72b814c40d7f4426e29a8683194d534554",
+    "export_probabilities": "f98b7275d04085c7ba4940c86cb562cf6a923ac1f51d8c2fe0bdd511d71d5c97",
+    "export_submission": "7f5aa938c8f007cfb56770222902f6dda407feffec912fa64f9165a59db1d874",
+    "export_runner": "0dffee66a963876defbe7d5d8d19c93cdbeedb165af014cd9fc93feafbb05fe9"
+  },
+  "limitations": [
+    "No independent labels or leaderboard result exist for either export.",
+    "Bootstrap intervals are conditional on the historically selected OOF probability artifacts.",
+    "The proposed defects-only export is specified and counted here but was not materialized by this audit."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "status": "passed_outputs_with_replica_caveat",
+  "cache": {
+    "rows": 3074,
+    "shape": [3074, 3, 1536],
+    "dtype": "float16",
+    "finite": true,
+    "all_rows_nonzero": true,
+    "ids_unique": true,
+    "ids_exact_manifest_order": true,
+    "labels_read_by_extractor": false,
+    "complete_sentinel_valid": true,
+    "guards_reviewed": ["missing sentinel", "wrong row count", "explicit incomplete", "duplicate/incomplete IDs", "wrong shape", "nonfinite", "all-zero row"],
+    "feature_semantics": "Three ordered Qwen language-layer descriptors; downstream code preserves slot order."
+  },
+  "smoke_vs_full_first_four": {
+    "ids_exact": true,
+    "smoke_batch_size": 2,
+    "full_batch_size": 8,
+    "smoke_repeat_same_batch_max_abs_delta": 0.0,
+    "cross_batch_max_abs_delta_by_row": [1.25, 0.8154296875, 2.140625, 1.25],
+    "cross_batch_relative_l2_by_row": [0.018456051443425835, 0.014814791485466364, 0.022358893905852942, 0.02149599382234485],
+    "cross_batch_cosine_by_row": [0.9998296766394903, 0.9998902557686968, 0.9997507490753718, 0.9997689351761591],
+    "decision": "The same-batch deterministic replay passes, but smoke batch2 and full batch8 are not exact replicas. No cross-batch tolerance was predeclared. Their directions are highly similar, yet the report must not call smoke4 an exact replay of the full cache."
+  },
+  "head_protocol": {
+    "split": [1553, 500, 1021],
+    "train_only_vlm_mean_std": true,
+    "vlm_clip": 8,
+    "calibration_only_rows": 500,
+    "screen_rows": 1021,
+    "loss": "metric_label_weights plus train-only sqrt positive weights",
+    "baseline_warning": "Current head baseline uses metric-weighted loss. It is not the older BCE control scoring 13.625639/13.546130 and must not be described as an exact reproduction of it."
+  },
+  "saved_probability_replay": {
+    "baseline_42": 13.325875148188402,
+    "zero_42": 13.205323493172312,
+    "conditioned_42": 13.37489096709865,
+    "standalone_42": 12.83514413132239,
+    "baseline_43": 13.6197483379381,
+    "zero_43": 13.701320902493062,
+    "conditioned_43": 13.618013158462947,
+    "standalone_43": 12.875003362510817,
+    "metric_exact_all_eight": true,
+    "per_label_ap_max_abs_error_all_eight": 0.0,
+    "conditioned_minus_zero": [0.16956747392633886, -0.08330774403011532],
+    "decision": "Conditioning is mixed across seeds and does not advance."
+  },
+  "linear_control": {
+    "score": 12.59558749692484,
+    "quality_f1": 0.6422535211267606,
+    "weighted_defect_f1": 0.6173052285657232,
+    "metric_exact": true,
+    "per_label_ap_max_abs_error": 0.0,
+    "decision": "Reject."
+  },
+  "conservative_submission": {
+    "path": "experiments/ensembles/reports/20260907_complementarity_defects_submission_r01/submission.csv",
+    "rows": 669,
+    "columns_and_id_order_exact": true,
+    "quality_byte_values_equal_lb_best": true,
+    "changed_cells": 121,
+    "changed_objects": 112,
+    "changed_quality_cells": 0
+  },
+  "overall_decision": "The VLM cache is complete and downstream metrics are reproducible, but the semantic heads show no consistent gain. Correct the feature experiment wording from exact smoke replay to same-batch deterministic smoke plus close cross-batch agreement. Preserve the conservative defects-only CSV as the only current stack candidate."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "20260907_vlm_semantic_experts_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "AP-selected semantic-label experts improve defects while preserving all control quality decisions.",
+  "baseline_id": "20260907_vlm_semantic_head_screen_r01",
+  "created_at": "2026-09-07T11:58:23.754224+00:00",
+  "updated_at": "2026-09-07T11:58:23.754230+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "selectedsemanticdefects; qualityfixed",
+    "split": "cal500/screen1021 fromfixed3074manifest",
+    "fold": 1,
+    "seed": [
+      42,
+      43
+    ],
+    "preprocessing": "align saved IDs exactly; originalqualityconsistency applied before replacement",
+    "calibration": "candidate perlabel thresholds oncal500; untouchedcontrolbinaries frozen",
+    "metric": "10qualityF1+10supportweighteddefectF1",
+    "selection": "posthoc4labels selectedfrom priorAP; allsingles,pairs,all4reported; notindependentvalidation"
+  },
+  "provenance": {
+    "command": ".venv/bin/python experiments/ensembles/reports/20260907_vlm_semantic_experts_r01/evaluate.py",
+    "device": "CPU",
+    "commit": null
+  },
+  "components": [
+    "20260907_vlm_semantic_head_screen_r01/conditioned",
+    "20260907_vlm_semantic_head_screen_r01/zero",
+    "20260907_vlm_semantic_head_screen_r01/baseline"
+  ],
+  "artifacts": {
+    "runner": "experiments/ensembles/reports/20260907_vlm_semantic_experts_r01/evaluate.py",
+    "command": "experiments/ensembles/reports/20260907_vlm_semantic_experts_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_vlm_semantic_experts_r01/results.json",
+    "report": "experiments/ensembles/reports/20260907_vlm_semantic_experts_r01/README.md"
+  },
+  "observations": [
+    "All4 \u0394+.060888/+.027780 versusmatchedzero, +.049317/+.036109 versusoriginalmetricweightedbaseline.",
+    "Qualitybinary andalluntouchedoutputs assertbitidentical for44 evaluatedcases.",
+    "Positivecase preserved, noLBclaim orsubmission.",
+    "Originalbaseline usesmetricweightedloss13.325875/13.619748, not historicalBCE13.625639/13.546130."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id":"20260907_neargood_blend_comparison_r01",
+  "family":"ensembles",
+  "kind":"ensemble",
+  "hypothesis":"The near-good fold2 SigLIP predictor may improve the established nonlearned SigLIP/DINO/stat blend despite the single near-good submission not beating the historical multi-model LB best.",
+  "baseline_id":"20260907_neargood_submission_r01",
+  "created_at":"2026-09-07T00:30:00+00:00",
+  "updated_at":"2026-09-07T00:35:00+00:00",
+  "state":"historical",
+  "execution_status":"completed",
+  "protocol":{"data":"exact 2996 fold2 IDs from near-good OOF","comparison":"old queue SigLIP fold2 versus near-good SigLIP fold2; DINO/stat matched by ID","fixed_recipe":"defects=.45 SigLIP+.45 DINO+.1 stat; quality=.5 SigLIP+.5 DINO","split":"three complementary calibration/held partitions within fold2, no fitting","calibration":"each arm independently selects thresholds and quality reconciliation using only its complementary calibration rows","metric":"10*F1(quality)+10*support-weighted F1(defects)","limitation":"old queue fold2 uses SigLIP epoch2; near-good fold2 uses epoch1. The comparison measures source replacement, not causal effect of weighting alone."},
+  "provenance":{"script":"scripts/neargood_blend_comparison.py","config":"experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/config.json","command":"experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/command.txt","device":"CPU at most 4 threads"},
+  "artifacts":{"config":"experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/config.json","command":"experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/command.txt","log":"experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/train.log","results":"experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/results.json","predictions":"experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/predictions.npz"},
+  "planned_artifacts":{"results":"experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/results.json","predictions":"experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/predictions.npz"},
+  "observations":"Near-good replacement scores 14.518141 versus old SigLIP 14.341237, Δ+.176904, with quality F1 +.012763 and weighted defect F1 +.004928. However, held-partition deltas are +.245807, −.024571 and +.305548, and the conditional bootstrap95 is [−.009618,.391610]. The gain is not stable enough for a test CSV."
+  ,"decision":{"status":"no_test_export","reason":"The matched pooled comparison is positive but calibration stability is insufficient: one of three held partitions is negative and the paired interval includes zero. Old fold2 SigLIP epoch2 versus near-good epoch1 is an additional attribution caveat."}
+}

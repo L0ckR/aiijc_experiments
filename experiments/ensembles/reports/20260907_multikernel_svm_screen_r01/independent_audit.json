@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "scope": "Read-only contract and metric replay; no fitting or screen-label selection",
+  "screen_rows": 1021,
+  "contracts": {
+    "manifest_split_sizes": [1553, 500, 1021],
+    "manifest_ids_unique_and_disjoint": true,
+    "package_id_order_matches_manifest": true,
+    "package_labels_match_train_csv_target_order": true,
+    "selected_prediction_ids_match_manifest_screen_order": true,
+    "selected_prediction_labels_match_train_csv": true,
+    "selected_predictions_binary_shape_1021x11": true,
+    "candidate_selection_uses_calibration_rows_only": true,
+    "screen_labels_read_only_after_locked_choices_written": true
+  },
+  "direct_metric_replay": {
+    "siglip": 13.023789781454475,
+    "siglip_geometry_add": 13.279181948091061,
+    "siglip_geometry_product": 13.204769276407507,
+    "siglip_dino_geometry": 13.330841070363007
+  },
+  "matched_historical_controls_replayed_on_same_1021_ids": {
+    "seed_42": 13.625639349275325,
+    "seed_43": 13.546129700983231
+  },
+  "decision": "Reject all four selected SVM arms. The best arm, siglip_dino_geometry at 13.330841, is below both exact matched controls by 0.294798 and 0.215289 points. The results file, NPZ predictions, IDs, labels and metric agree exactly.",
+  "kernel_contract": {
+    "distance_scaling_fit_rows": 1553,
+    "distance_train_medians": {"siglip": 0.37033709949030813, "dino": 0.7271121689019455, "geometry": 625.8889998467345},
+    "geometry_median_interpretation": "Expected squared Euclidean distance magnitude for 766 standardized/clipped coordinates; not evidence of missing normalization.",
+    "rbf_inputs": "Nonnegative squared distances divided by train-only pair median; additive kernels are nonnegative convex combinations and product kernel preserves the intended conjunction."
+  },
+  "trellis_input_audit": {
+    "prepared_shape": [64, 64, 64],
+    "prepared_dtype": "uint8",
+    "unique_values": [0, 1],
+    "occupied_voxels": 6551,
+    "encoder_input_shape": [1, 1, 64, 64, 64],
+    "semantic_result": "No input semantic error found. Voxelizer preserves raw triangle faces, marks intersected surface cells as binary occupancy, does not fill interiors, and the encoder receives float32 values exactly 0 or 1.",
+    "limitation": "The NumPy SAT voxelizer matches the documented upstream surface-occupancy contract but is not claimed bit-identical to Open3D."
+  },
+  "sha256": {
+    "config.json": "04cbefd154e46272900307b464c39dc490180d969c06cf8af9f0b01772def978",
+    "results.json": "3df8ed3c2ee59574817be94f0a19edff0d313e690d4b56e81042f02a24563ade",
+    "locked_calibration_choices.json": "7cd7e7c6b56cef92dc64447f089a60aaa0c652c16b6ee7eda1983f072c117d34",
+    "selected_predictions.npz": "4f4a9b2feab205acba4adf6669dd05c60a671fdd16c1c89ec56dc52ddae00bc9",
+    "decision_margins.npz": "5c3b02004cc6b319a98169490de050b3c19462427dd2ff48673b35697ce596a1",
+    "control_manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "control_selected_42.npz": "8cab72ff600ecae397dd6494f345cc4cef662ec98de39de1054444e3d663726a",
+    "control_selected_43.npz": "3da774ef16cfb306031216a84b3897fe3479e52c91dbdb4f9058241c7088ee2b",
+    "trellis_occupancy.npz": "cbfe8a643e95551c95ea484eb051c88339232a15bf93f8196bd2a5160869dff3",
+    "src/single19_trellis_voxel.py": "ca1b6881161fde8fff99a39b35ba2d441d90abab62928cc42d7f7a21f3546ecc",
+    "trellis_results.json": "1d711fc488dcf41b5332043e4f8a8462ff9a7621cb58324e02a28697abc67e76"
+  }
+}

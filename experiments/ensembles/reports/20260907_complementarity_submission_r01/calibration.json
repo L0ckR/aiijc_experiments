@@ -1,0 +1,25 @@
+{
+  "source": "unweighted six outer calibration partitions in 20260907_strong_complementarity_r02/results.json, method same_label_7source",
+  "quality_alpha": 0.75,
+  "quality_rule": "product",
+  "thresholds": [
+    0.35259923338890076,
+    0.1843365803360939,
+    0.08357045985758305,
+    0.27458324035008747,
+    0.32181541870037716,
+    0.18183073649803796,
+    0.33627040435870487,
+    0.17878973484039307,
+    0.3310011501113574,
+    0.3603212336699168,
+    0.37518931925296783
+  ],
+  "selection": "alpha is median of six values; each threshold is arithmetic mean; product is deterministic lexical tie-break because selected rule count was 3 product and 3 max. No all-label OOF threshold optimization.",
+  "recipes_used": 6,
+  "selected_rule_counts": {
+    "max": 3,
+    "product": 3
+  },
+  "validation": "mean thresholds and median alpha reconstructed from the six calibration-only partitions; product is the declared lexical tie-break"
+}

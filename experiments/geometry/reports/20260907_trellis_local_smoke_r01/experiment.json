@@ -1,0 +1,38 @@
+{
+  "id": "20260907_trellis_local_smoke_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Cached pretrained TRELLIS surface occupancy encoder provides feasible new raw3D representation on local RTX; this smoke measures feasibility only.",
+  "baseline_id": "single19_trellis_encoder_smoke",
+  "created_at": "2026-09-07T11:26:56.654446+00:00",
+  "updated_at": "2026-09-07T11:26:56.654452+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": null,
+    "split": "one prepared real mesh; no labels",
+    "fold": null,
+    "seed": null,
+    "preprocessing": "raw triangle surface occupancy64^3, no fill/repair",
+    "calibration": null,
+    "metric": "latency, finite output, exact repeat, GPU memory; no quality score"
+  },
+  "provenance": {
+    "command": "timeout 300s .venv/bin/python experiments/geometry/reports/20260907_trellis_local_smoke_r01/run_smoke.py > experiments/geometry/reports/20260907_trellis_local_smoke_r01/train.log 2>&1",
+    "torch": "2.14.0+cu130",
+    "GPU": "RTX4070TiSUPER16GB",
+    "commit": null,
+    "source": "isolated pinned TRELLIS encoder; local device adaptation"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260907_trellis_local_smoke_r01/config.json",
+    "command": "experiments/geometry/reports/20260907_trellis_local_smoke_r01/command.txt",
+    "log": "experiments/geometry/reports/20260907_trellis_local_smoke_r01/train.log",
+    "results": "experiments/geometry/reports/20260907_trellis_local_smoke_r01/results.json"
+  },
+  "observations": [
+    "Local GPU authorized by parent; historical T4 package remains unchanged.",
+    "Measured first .466724 s, repeat .015192 s; peak244111360 bytes; strict load, finite and exact repeat pass. No task quality measured."
+  ]
+}

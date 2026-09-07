@@ -1,0 +1,40 @@
+{
+  "id": "20260907_trellis_latent_screen_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Pretrained dense raw3D occupancy latent adds structural information missing in six-view frozen embeddings. Extraction only; downstream matched classifier will test gain.",
+  "baseline_id": "20260907_trellis_local_smoke_r01",
+  "created_at": "2026-09-07T11:30:17.364854+00:00",
+  "updated_at": "2026-09-07T11:32:58.335338+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": null,
+    "split": "fixed train/calibration/screen manifest3074; no labels used in extraction",
+    "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "fold": null,
+    "seed": null,
+    "preprocessing": "C++64^3 raw triangle surface SAT occupancy; no fill,repair,welding; bit equality32 cachedmeshes and2fixtures",
+    "calibration": null,
+    "metric": "cache extraction resource/coverage; no taskscore"
+  },
+  "provenance": {
+    "command": ".venv/bin/python experiments/geometry/reports/20260907_trellis_latent_screen_r01/extract.py > experiments/geometry/reports/20260907_trellis_latent_screen_r01/train.log 2>&1",
+    "torch": "2.14.0+cu130",
+    "GPU": "RTX4070TiSUPER16GB",
+    "commit": null,
+    "code_sha256": "26fe94b45545d1e59c3d46502c01b9c36a0af9b0153844569fc8d927eb51bf49"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260907_trellis_latent_screen_r01/config.json",
+    "command": "experiments/geometry/reports/20260907_trellis_latent_screen_r01/command.txt",
+    "log": "experiments/geometry/reports/20260907_trellis_latent_screen_r01/train.log",
+    "results": "experiments/geometry/reports/20260907_trellis_latent_screen_r01/results.json"
+  },
+  "observations": [
+    "C++ kernel verified32 cachedmeshes and2fixtures; voxel output bit identical to prior Pythonimplementation.",
+    "Historical32sample cap<=10000faces does not predict extreme-mesh preprocessing.",
+    "3074/3074 finite output;141.416s total, peak244111360bytes; all latent and pooled outputs retained."
+  ]
+}
