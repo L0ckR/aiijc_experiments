@@ -1,0 +1,32 @@
+{
+  "status": "pass_with_protocol_limitations",
+  "runner_sha256": "674678ca5f8bdfc428247f1ab9a497615e6d359c53f60730c4f246ec7b6299b7",
+  "verified_fixes": {
+    "fixed_quality_formula": ".5 SigLIP + .5 DINO; stat excluded",
+    "same_label_lr_scaler": "StandardScaler present inside fit-only pipeline",
+    "defect_only_quality": "exact fixed control for all three method/seed records",
+    "defect_only_quality_contribution_delta": 0.0
+  },
+  "numeric_replay": {
+    "all_six_scores_exact": true,
+    "all_six_deltas_exact": true,
+    "max_abs_contribution_sum_error": 4.1772141301521515e-15,
+    "fixed_baseline_score": 14.419716181693886,
+    "same_label_lr_seed42_defect_only_delta": 0.01313496697515859,
+    "extra_trees_seed42_defect_only_delta": -0.0062910815908985285,
+    "extra_trees_seed43_defect_only_delta": -0.011045126146282058
+  },
+  "split_contract": {
+    "outer_fit_eval_disjoint": true,
+    "outer_union_full_8964": true,
+    "outer_eval_sizes": [3003, 2965, 2996],
+    "inner_meta_train_calibration_disjoint": true,
+    "inner_calibration_coverage_once": true,
+    "inner_excludes_outer_eval": true
+  },
+  "limitations": [
+    "Nesting protects meta-model fitting and calibration only. Base OOF producers and checkpoint selection may already have used labels in rows treated as outer held here.",
+    "DINO OOF provenance differs between historical fold0 and reconstructed folds1/2, so fold variation cannot isolate the meta method from source-version variation.",
+    "The +0.01313 same-label defect-only result is a development estimate and is not a leaderboard or pristine validation gain."
+  ]
+}

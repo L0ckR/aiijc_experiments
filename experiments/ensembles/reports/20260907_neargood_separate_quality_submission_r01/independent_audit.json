@@ -1,0 +1,51 @@
+{
+  "status": "pass",
+  "source_hashes_unchanged": true,
+  "ids": {
+    "calibration_exact_fold2": true,
+    "calibration_rows": 2996,
+    "test_rows": 669,
+    "test_unique": true,
+    "columns": [
+      "abstract",
+      "artifacts",
+      "intersection",
+      "lowpoly",
+      "noisy",
+      "open",
+      "partial",
+      "scale",
+      "set",
+      "simple",
+      "quality"
+    ]
+  },
+  "recipe_exact_refit": true,
+  "raw_reconstruction": {
+    "quality_all11_formula_exact": true,
+    "defects10_formula_exact": true
+  },
+  "submissions": {
+    "full_exact_manual": true,
+    "quality_only_quality_exact_manual": true,
+    "quality_only_defects_exact_best": true,
+    "full_defects_exact_previous_coupled": true
+  },
+  "changes_vs_best": {
+    "submission_neargood_separate.csv": {
+      "cells": 174,
+      "objects": 139,
+      "quality": 35,
+      "defects": 139,
+      "sha256": "d72dfdd96cceb02fdbfc01f691d86139eb5685c9e57bd3873192a27cd1398826"
+    },
+    "submission_neargood_quality_only.csv": {
+      "cells": 35,
+      "objects": 35,
+      "quality": 35,
+      "defects": 0,
+      "sha256": "7b520fde4f78200cb3ec325fbef50f91842bc25f8f77664d386792dd57402703"
+    }
+  },
+  "interpretation": "Exact exploratory export reproduction only; no test labels, LB result, or expected gain."
+}

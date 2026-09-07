@@ -1,0 +1,31 @@
+{
+  "id": "20260907_siglip_semantic_pair_resource_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Semantic matched good anchors create harder pairwise supervision for sole-lowpoly/simple objects than generic all-good/all-bad ranking.",
+  "baseline_id": "20260907_quality_rank_siglip_r03",
+  "created_at": "2026-09-07T17:28:24.637149Z",
+  "updated_at": "2026-09-07T18:09:46.176670+00:00",
+  "state": "rejected",
+  "execution_status": "completed",
+  "protocol": {
+    "scope": "fixed1553 train IDs only",
+    "pairing": "nearest good by normalized six-view mean cached SigLIP first1152 cosine",
+    "control": "fixed-seed random good anchor for every same negative",
+    "targets": "sole OUTPUT:lowpoly or OUTPUT:simple negatives versus true-good anchors",
+    "exclusions": "no calibration/screen labels, no model training, no score"
+  },
+  "provenance": {
+    "device": "CPU",
+    "runner": "scripts/build_siglip_semantic_quality_pairs.py",
+    "command": "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r01/command.txt"
+  },
+  "difference_from_prior": "Existing quality_ranking_loss averages all good/bad pairs in each batch on a frozen-view head. This resource fixes one visually nearest good anchor per sole-lowpoly/simple negative and is intended for a visual-model ranking update, with a random-anchor pair-loss control.",
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r01/config.json",
+    "runner": "scripts/build_siglip_semantic_quality_pairs.py",
+    "planned_pairs": "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r01/pairs.npz",
+    "planned_results": "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r01/results.json"
+  },
+  "decision": "INVALID resource: unreachable normalization; original source and arrays preserved; use r02."
+}

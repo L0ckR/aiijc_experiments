@@ -1,0 +1,62 @@
+{
+  "id": "20260907_paired_siglip_quality_screen_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Train-only nearest-good pairs for solelowpoly/simple negatives may teach quality distinctions beyond generic BCE or randompairs. This quick frozen-feature test precedes any visual fine-tuning.",
+  "baseline_id": "20260907_siglip_selected_unseen_replay_gate_r03",
+  "created_at": "2026-09-07T17:33:25.175177+00:00",
+  "updated_at": "2026-09-07T17:37:28.856404+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "3074fixed originalmanifest train1553/cal500/screen1021",
+    "target": "Quality from adaptedSighead; ten defects exactselectedSigbaseline",
+    "seeds": [
+      42,
+      43
+    ],
+    "training": "8extraepochs quality-only sqrtposweightedBCE, 64 baseobjects+16good/16bad pair examples perstep; AdamWlr1e-4 wd.01 cosine8, clip5. Pairsforwarded evenBCEcontrol; pairlossweight0/.25. Sameorder/init/dropoutseed acrossarms.",
+    "pair_resource": "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r02/pairs.npz",
+    "pair_sampling": "Uniform negative pairs with replacement every minibatch; repeated good anchors allowed; same pairindices acrossarms. Semantic vs random good anchors are the sole causal difference between rankarms.",
+    "calibration": "candidatequalitydirect threshold oncalibration500only; allten historicaldefectbinaries unchanged. Historicalwarm retainsselectedoriginalqualityreconciliation; main semantic/random/BCEcontrol contrast uses same newthresholdprocedure.",
+    "metric": "10*F1quality+10*supportweightedF1defects",
+    "gate": "semantic score improves >=.15 vs warm for bothseeds, and semantic score/AP better than both BCE/random controls inbothseeds; else no visualscaleup",
+    "limitations": "Reused development screen; pretrainedfeatures fixed, no visualencoderupdated. Semantic proximity proxy only; original selectedhead developmentartifact.",
+    "warm_control": "Include additional warm direct-quality-calibration control using identicalcal500thresholdprocedure; preserve historicalwarm as secondaryreference."
+  },
+  "provenance": {
+    "commit": null,
+    "device": "CPU2threads",
+    "source_sha256": {
+      "scripts/paired_siglip_quality_screen.py": "eed604ab27d709ed8909b6e51c8d452b7559b80dd887af5e09ca8195b982a5f4",
+      "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/config.json": "98035eb7296b3bf4dcac730fbfd1df1f15e5e9b4eb8936c2c0c1c1c2706818e4",
+      "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+      "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+      "tests/test_paired_quality_loss.py": "c382c46c2f3389cbf622ba06230fac893011127a4f6b15ede7331b17457d885d"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/command.txt",
+    "runner": "scripts/paired_siglip_quality_screen.py",
+    "results": "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/predictions.npz",
+    "binaries": "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/binaries.npz",
+    "train_order": "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/train_order.json",
+    "log": "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/train.log"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/predictions.npz",
+    "binaries": "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/binaries.npz",
+    "models": "experiments/ensembles/models/20260907_paired_siglip_quality_screen_r01"
+  },
+  "observations": [
+    "Prepared before any head adaptation or screenmeasurement; three pairgradient/invariancetests pass.",
+    "Independent Sol source review passed indexing, train-only pairs and matched order; warmdirect control added beforeexecution to separate reconciliation from training. Sharedheadtrunk updated by quality loss."
+  ],
+  "decision": {
+    "status": "not_promoted",
+    "reason": "Semanticpairs improve vs BCE/random controls, but both quality AP contrasts are negative and originalwarm score notsurpassed; gatefails. No GPUscaleup for this recipe."
+  }
+}

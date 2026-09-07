@@ -1,0 +1,75 @@
+{
+  "complete": true,
+  "rows": 2996,
+  "metrics": {
+    "old_siglip_coupled": {
+      "quality_f1": 0.7251828631138976,
+      "artefacts_f1": 0.7089408868361452,
+      "score": 14.341237499500428
+    },
+    "old_siglip_separate": {
+      "quality_f1": 0.7249466950959488,
+      "artefacts_f1": 0.7089408868361452,
+      "score": 14.33887581932094
+    },
+    "near_siglip_coupled": {
+      "quality_f1": 0.7379454926624738,
+      "artefacts_f1": 0.7138686469578766,
+      "score": 14.518141396203504
+    },
+    "near_siglip_separate": {
+      "quality_f1": 0.7448869752421959,
+      "artefacts_f1": 0.7138686469578766,
+      "score": 14.587556222000725
+    }
+  },
+  "comparisons": [
+    {
+      "protocol": "coupled",
+      "delta_neargood_minus_old": 0.1769038967030756,
+      "quality_contribution_delta": 0.1276262954857621,
+      "defect_contribution_delta": 0.049277601217313505,
+      "conditional_bootstrap500_95": [
+        -0.005776487188498879,
+        0.39544813263277734
+      ]
+    },
+    {
+      "protocol": "separate",
+      "delta_neargood_minus_old": 0.24868040267978486,
+      "quality_contribution_delta": 0.19940280146247158,
+      "defect_contribution_delta": 0.049277601217313505,
+      "conditional_bootstrap500_95": [
+        0.055642262172643835,
+        0.4398644318751895
+      ]
+    }
+  ],
+  "coupled_binary_replay_exact": true,
+  "defects_same_across_protocols": true,
+  "quality_cells_changed_by_separation": {
+    "old_siglip": 87,
+    "near_siglip": 53
+  },
+  "source_sha256": {
+    "experiments/ensembles/reports/20260907_neargood_quality_block_audit_fold2_r01/config.json": "686721ff5586a05866f31e8347aa7e5eea6fd0f87a7656f1de7d8339ff3d3f71",
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/neargood_quality_block_audit.py": "c5e99593f558d59c65822f817b3918bc4fa4c4c4159b27dbfdf41637f6cdb240",
+    "experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/config.json": "6b7e829e9e136938a9b3016fdbbbc7eba39ff0899b42b3363100508eb9d524d9",
+    "experiments/ensembles/reports/20260907_neargood_blend_comparison_r01/predictions.npz": "c1057996d1672e08ce31a72939c59f4c097759e661587d5d648695e7e9ec0e8a",
+    "src/block_calibration.py": "c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "scripts/neargood_blend_comparison.py": "a7acb945b1b218c7f897b666f77535e55d359ecac5276cd5c3578871286adf39",
+    "scripts/evaluate_image_candidate.py": "53804853a74e16888e8028745ad0050aa401e9bd88b01e9924e88b1aadde5d83",
+    "scripts/production_text_softblend.py": "d9877d66d27e7030773d309b204dc701f59ba8ea0d24649c82c75685ce7528a4",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv": "59bb1838d306469ff0f0ea3f7274e09adc0e3069b2094dec24fc7b611f74d2d5",
+    "experiments/siglip/models/20260907_neargood_fold2_r01/oof_image_fold_2.csv": "e2a42250d25c23d750a8bdfc42c1730b1975f2dfd2e4517894d1c2747f721ec7",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv": "03388b967e712adfa4e82c7c05ad607b0430ba4b40a47ffa78be32e8a7c77f13",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae"
+  },
+  "limitations": [
+    "Reused fold2 development labels; old SigLIP epoch2 versus near-good epoch1 remains confounded.",
+    "Historical coupled rule is replayed exactly; separate rule matches the production block recipe but has fold2 calibration, not a measured LB score."
+  ]
+}

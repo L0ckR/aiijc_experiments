@@ -1,0 +1,63 @@
+{
+  "complete": true,
+  "test_rows": 669,
+  "calibration_rows": 2996,
+  "calibration_fold": 2,
+  "recipe": {
+    "quality_alpha": 0.1,
+    "quality_rule": "product",
+    "quality_threshold": 0.30359944701194763,
+    "defect_thresholds": [
+      0.5351290702819824,
+      0.3890747129917145,
+      0.12432803213596344,
+      0.5098219513893127,
+      0.4623876214027405,
+      0.4393708407878876,
+      0.6230818033218384,
+      0.15920041501522064,
+      0.5118743777275085,
+      0.6523154377937317
+    ]
+  },
+  "submissions": [
+    {
+      "file": "experiments/ensembles/reports/20260907_neargood_separate_quality_submission_r01/submission_neargood_separate.csv",
+      "sha256": "d72dfdd96cceb02fdbfc01f691d86139eb5685c9e57bd3873192a27cd1398826",
+      "changed_cells_vs_best": 174,
+      "changed_objects_vs_best": 139,
+      "quality_changes_vs_best": 35,
+      "defect_changes_vs_best": 139
+    },
+    {
+      "file": "experiments/ensembles/reports/20260907_neargood_separate_quality_submission_r01/submission_neargood_quality_only.csv",
+      "sha256": "7b520fde4f78200cb3ec325fbef50f91842bc25f8f77664d386792dd57402703",
+      "changed_cells_vs_best": 35,
+      "changed_objects_vs_best": 35,
+      "quality_changes_vs_best": 35,
+      "defect_changes_vs_best": 0
+    }
+  ],
+  "source_sha256": {
+    "experiments/ensembles/reports/20260907_neargood_separate_quality_submission_r01/config.json": "413dbb32f4c37cab7d234207b7ce2cc2b74532a6ae081af223d421026e3b317b",
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/export_neargood_separate_quality.py": "5492eacc921c201585d87677afcdfd1e13b0794be0daa605abc5b49fd6de8e17",
+    "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/config.json": "270afb70135abdf800cf708356eb5602b16411840063ece3529a8ff71868e9d2",
+    "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+    "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/submission.csv": "23db05dcca103b2075b59274a2cdfbf30d8f14ac7498a275f3281df6618c16f5",
+    "scripts/export_neargood_fixed_blend.py": "70b808fca1bfafa9c0185db943a27a9353014e4c20b79b51cca4af4f68947087",
+    "src/block_calibration.py": "c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "experiments/siglip/models/20260907_neargood_fold2_r01/oof_image_fold_2.csv": "e2a42250d25c23d750a8bdfc42c1730b1975f2dfd2e4517894d1c2747f721ec7",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv": "03388b967e712adfa4e82c7c05ad607b0430ba4b40a47ffa78be32e8a7c77f13",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "experiments/siglip/reports/20260907_neargood_submission_r01/probabilities.csv": "ac478ef6f495a475a3de9b65ee6e5b452dfc67127dd8b2c9ae6182f40b572c49",
+    "outputs/full_refit/dino/result/probabilities.csv": "77768214869e77bd4428721c548a980c1a57fd507e57d69da9f110a58df61cb9",
+    "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv": "0fff0d7bfc5d7b11396cd4dc0df21c8a0f6dd749fe00aee6e12b7d4cd2932250"
+  },
+  "quality_only_defects_exact_best": true,
+  "full_defects_exact_previous_coupled": true,
+  "note": "Exploratory candidates from existing fold2 near-good model. No new training, no fitted calibration score reported, no LB upload or claim. Local fold2 evidence mixes old epoch2 and near-good epoch1; OOF/test model transfer remains unproven."
+}

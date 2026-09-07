@@ -1,0 +1,51 @@
+{
+  "id": "20260907_normal_diffusion_response_screen_r02",
+  "family": "geometry",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "response vs raw score +.032195/-.018881 and quality AP fell both seeds."
+  },
+  "created_at": "2026-09-07T18:00:00Z",
+  "updated_at": "2026-09-07T18:10:00Z",
+  "hypothesis": "Normal-diffusion response ratios add label-free local surface-frequency information beyond occupancy and initial energy.",
+  "protocol": {
+    "features": "6 views \u00d7 [area, valid, log1p(E0), E1/E0, E2/E0, E4/E0, E8/E0, E16/E0] =48; 64px, foreground erosion2, fixed helper.",
+    "arms": "zero48, raw18 plus zero response30, full raw+response48; same FrozenViewHead2304/g766+48 width.",
+    "training": "fixed8 epochs B64 AdamW5e-4/.01 cosine, BCE sqrt-positive weights, seeds42/43, train1553/cal500/screen1021; train-only feature standardization.",
+    "guards": "finite/range and nonincreasing diffusion energy per view; no GPU/PCA/HPO."
+  },
+  "provenance": {
+    "runner_sha256": "7c8c39aa26f208a2a91495a8cdd173cfc4e2412643ed199325995f62dce1677f",
+    "diffusion_helper_sha256": "8bde7f1b8097dfcf54a9b65bfdc1821a49f9f4af771202a98c0cfd8bb774f1a6",
+    "source_hashes": {
+      "runner": "7c8c39aa26f208a2a91495a8cdd173cfc4e2412643ed199325995f62dce1677f",
+      "diffusion_helper": "8bde7f1b8097dfcf54a9b65bfdc1821a49f9f4af771202a98c0cfd8bb774f1a6",
+      "head": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+      "metrics": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/config.json",
+    "command": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/command.txt",
+    "runner": "scripts/normal_diffusion_response_screen.py",
+    "log": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/train.log",
+    "results": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/results.json",
+    "response_features": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/response_features.npy",
+    "standardization": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/response_standardization.npz",
+    "per_label_diagnostic": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/per_label_diagnostic.json",
+    "models": "experiments/geometry/models/20260907_normal_diffusion_response_screen_r02"
+  },
+  "planned_artifacts": {
+    "results": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/results.json",
+    "response_cache": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/response_features.npy",
+    "models": "experiments/geometry/models/20260907_normal_diffusion_response_screen_r02"
+  },
+  "observations": [
+    "raw channel identity passed: channels0:3 per view unchanged and channels3:8 zeroed in raw-only.",
+    "response_standardization.npz stores train1553 mean/std arrays; checkpoints store train order and standardization summaries.",
+    "Per-label descriptive signals: F1 lowpoly,set and AP intersection,open are positive in both seeds against raw-only and zero; posthoc, not a promoted expert."
+  ]
+}

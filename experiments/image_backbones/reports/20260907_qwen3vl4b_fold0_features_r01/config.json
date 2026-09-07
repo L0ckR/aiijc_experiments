@@ -1,0 +1,31 @@
+{
+  "model": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "weights": "/mnt/c/Users/doly2/ai_challenge_model_cache/qwen3_vl_4b_ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "cache": "data/qwen3vl4b_fold0_features_r01",
+  "output": "experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_features_r01",
+  "max_pixels": 301056,
+  "min_pixels": 200704,
+  "batch_size": 1,
+  "seed": 42,
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "runtime": "/tmp/ai_challenge_qwen3vl_runtime",
+  "transformers_version": "4.57.3",
+  "accelerate_version": "1.6.0",
+  "fallback": "No automatic quantization/offload. Stop on OOM; separately register CPU offload if required.",
+  "readout": [
+    "last_nonpadding_prompt_token",
+    "last_eight_nonpadding_text_tokens_mean",
+    "image_tokens_mean_at_last_language_layer"
+  ],
+  "hidden_size": 2560,
+  "max_seconds": 1200,
+  "full_extraction_budget_seconds": 2700,
+  "resource_gate": "first16train only; finite nonzero descriptors, exact repeat same batch, peak GPU memory and throughput; no labels/quality metrics",
+  "render": "same original six-view normal-map contact sheet as Qwen2; same min/max pixels; native patch32 merged tokens differ from Qwen2 patch28 and must be measured, not asserted equal",
+  "known_cache": "data/qwen3vl4b_semantic_smoke_r01",
+  "known_replay_tolerance": 0.0,
+  "folds": "experiments/baseline_and_other/models/models/folds.csv"
+}

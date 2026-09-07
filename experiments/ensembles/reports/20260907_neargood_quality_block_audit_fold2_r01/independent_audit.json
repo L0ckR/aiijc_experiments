@@ -1,0 +1,78 @@
+{
+  "status": "pass",
+  "ids_unique_fold2": true,
+  "source_hashes_unchanged": true,
+  "methods": {
+    "old_siglip_coupled": {
+      "binary_exact": true,
+      "score_error": 0.0,
+      "metric": {
+        "quality_f1": 0.7251828631138976,
+        "artefacts_f1": 0.7089408868361452,
+        "score": 14.341237499500428
+      }
+    },
+    "old_siglip_separate": {
+      "binary_exact": true,
+      "score_error": 0.0,
+      "metric": {
+        "quality_f1": 0.7249466950959488,
+        "artefacts_f1": 0.7089408868361452,
+        "score": 14.33887581932094
+      }
+    },
+    "near_siglip_coupled": {
+      "binary_exact": true,
+      "score_error": 0.0,
+      "metric": {
+        "quality_f1": 0.7379454926624738,
+        "artefacts_f1": 0.7138686469578766,
+        "score": 14.518141396203504
+      }
+    },
+    "near_siglip_separate": {
+      "binary_exact": true,
+      "score_error": 0.0,
+      "metric": {
+        "quality_f1": 0.7448869752421959,
+        "artefacts_f1": 0.7138686469578766,
+        "score": 14.587556222000725
+      }
+    }
+  },
+  "split": {
+    "old_siglip_coupled": {
+      "parts": 3,
+      "held_coverage_once": true
+    },
+    "old_siglip_separate": {
+      "parts": 3,
+      "held_coverage_once": true
+    },
+    "near_siglip_coupled": {
+      "parts": 3,
+      "held_coverage_once": true
+    },
+    "near_siglip_separate": {
+      "parts": 3,
+      "held_coverage_once": true
+    }
+  },
+  "defects_same_protocol": true,
+  "comparisons": [
+    {
+      "protocol": "coupled",
+      "delta_error": 0.0,
+      "quality_error": 0.0,
+      "defect_error": 0.0,
+      "bootstrap_max_abs_error": 0.0
+    },
+    {
+      "protocol": "separate",
+      "delta_error": 0.0,
+      "quality_error": 0.0,
+      "defect_error": 0.0,
+      "bootstrap_max_abs_error": 0.0
+    }
+  ]
+}

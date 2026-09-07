@@ -1,0 +1,28 @@
+{
+  "output": "experiments/tabular/reports/20260907_qwen3vl4b_catboost_screen_r01",
+  "models": "experiments/tabular/models/20260907_qwen3vl4b_catboost_screen_r01",
+  "split_manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "geometry_package": "reports/single19_sam_package/data.npz",
+  "qwen2_cache": "data/qwen2_vl_multiview_semantic_screen_r01",
+  "qwen3_cache": "data/qwen3vl4b_semantic_screen_r01",
+  "seeds": [42, 43],
+  "arms": {
+    "geometry_only": {"dimensions": 766},
+    "qwen2_4608_plus_geometry": {"dimensions": 5374, "features": "3x1536 flattened Qwen2 plus geometry"},
+    "qwen3_7680_plus_geometry": {"dimensions": 8446, "features": "3x2560 flattened Qwen3 plus geometry"}
+  },
+  "catboost": {
+    "loss_function": "MultiLogloss",
+    "iterations": 300,
+    "depth": 5,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10,
+    "border_count": 64,
+    "rsm": 1.0,
+    "thread_count": 4,
+    "task_type": "CPU",
+    "early_stopping": false
+  },
+  "calibration": "Per arm and seed, optimize_quality_blend only on calibration500. Screen1021 is descriptive only; no HPO or screen-driven choice."
+}

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/qwen3vl4b_defects_production_fold0.py", line 64, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/qwen3vl4b_defects_production_fold0.py", line 44, in main
+    expert=expertprob(spec['path'],ids,spec['key']);rawsave['expert_seed'+seed]=expert
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/qwen3vl4b_defects_production_fold0.py", line 23, in expertprob
+    z=np.load(p,allow_pickle=False);key='item_id' if 'item_id' in z else 'ids';sid=z[key].astype(str);pr=z[probability_key];
+                                                                                   ~^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 257, in __getitem__
+    return format.read_array(
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 833, in read_array
+    raise ValueError("Object arrays cannot be loaded when "
+ValueError: Object arrays cannot be loaded when allow_pickle=False

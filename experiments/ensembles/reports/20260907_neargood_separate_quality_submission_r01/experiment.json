@@ -1,0 +1,40 @@
+{
+  "id": "20260907_neargood_separate_quality_submission_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "created_at": "2026-09-07T18:01:17.765033+00:00",
+  "updated_at": "2026-09-07T18:05:20.913553+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "hypothesis": "Export independently-calibrated quality block motivated by audited positive fold2 evidence; isolate quality-only export versus all near-good blocks.",
+  "baseline_id": "20260907_neargood_quality_block_audit_fold2_r01",
+  "protocol": {
+    "calibration": "All2996fold2 fitonly, no training score reported. Separate quality and defect sources exactlypinned.",
+    "outputs": [
+      "full separated near-good blend",
+      "samequality with bestLB submission10defects exact"
+    ],
+    "test": "669labelsunknown, exact item/target alignment; no leaderboardupload",
+    "metric_evidence": "Developmentfold2 audit only: no score directly measured for exportedtest; original selectedepochconfounding."
+  },
+  "provenance": {
+    "source_sha256": {
+      "scripts/export_neargood_separate_quality.py": "5492eacc921c201585d87677afcdfd1e13b0794be0daa605abc5b49fd6de8e17",
+      "src/block_calibration.py": "c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412",
+      "experiments/ensembles/reports/20260907_neargood_separate_quality_submission_r01/config.json": "413dbb32f4c37cab7d234207b7ce2cc2b74532a6ae081af223d421026e3b317b"
+    },
+    "device": "CPU"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_neargood_separate_quality_submission_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_neargood_separate_quality_submission_r01/command.txt",
+    "runner": "scripts/export_neargood_separate_quality.py",
+    "results": "experiments/ensembles/reports/20260907_neargood_separate_quality_submission_r01/results.json",
+    "audit": "experiments/ensembles/reports/20260907_neargood_separate_quality_submission_r01/independent_audit.json",
+    "readme": "experiments/ensembles/reports/20260907_neargood_separate_quality_submission_r01/INDEPENDENT_AUDIT.md"
+  },
+  "observations": [
+    "Localblockaudit independentlypassed; preparingexploratoryfiles withinprevious userauthorizedsubmissionscope."
+  ],
+  "decision": "Two audited exploratory CSVs exported; not leaderboard-tested."
+}

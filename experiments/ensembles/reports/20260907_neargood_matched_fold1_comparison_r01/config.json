@@ -1,0 +1,14 @@
+{
+  "output": "experiments/ensembles/reports/20260907_neargood_matched_fold1_comparison_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "matched_control": "/mnt/c/Users/doly2/ai_challenge_experiment_models/20260907_neargood_matched_fold1_r01/control/oof_image_fold_1.csv",
+  "near_good": "/mnt/c/Users/doly2/ai_challenge_experiment_models/20260907_neargood_matched_fold1_r01/neargood/oof_image_fold_1.csv",
+  "historical_siglip": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv",
+  "dino": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv",
+  "stat": "experiments/tabular/models/models_stat_v1/oof_geometry.csv",
+  "blend_recipes": {
+    "historical_coupled": "defects .45/.45/.10; reconciliation defect channels same coupled mix, direct quality .5/.5",
+    "production_separate": "defects .45/.45/.10; reconciliation all11 source channels .5Sig/.5DINO"
+  }
+}

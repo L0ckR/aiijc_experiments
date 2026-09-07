@@ -1,0 +1,33 @@
+{
+  "id": "20260907_siglip_semantic_pair_resource_r02",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Correctly normalized semantic matched good anchors create harder pairwise supervision for sole-lowpoly/simple objects than generic all-good/all-bad ranking.",
+  "baseline_id": "20260907_siglip_semantic_pair_resource_r01",
+  "created_at": "2026-09-07T17:30:45.102933Z",
+  "updated_at": "2026-09-07T17:33:00Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "scope": "fixed1553 train IDs only",
+    "pairing": "nearest good by cosine of explicitly L2-normalized six-view mean cached SigLIP first1152 dimensions",
+    "control": "fixed-seed random good anchor for every same negative",
+    "targets": "sole OUTPUT:lowpoly or OUTPUT:simple negatives versus true-good anchors",
+    "guards": "post-normalization row norms allclose1 and all similarities must be within cosine range",
+    "exclusions": "no calibration/screen labels, no model training, no score"
+  },
+  "provenance": {
+    "device": "CPU",
+    "runner": "scripts/build_siglip_semantic_quality_pairs.py",
+    "command": "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r02/command.txt"
+  },
+  "correction": "r01 is invalid because its normalization statement was unreachable for valid data; r02 moves normalization outside the if suite and asserts unit norms.",
+  "difference_from_prior": "Existing quality_ranking_loss averages all good/bad pairs in each minibatch on a frozen-view head. This resource fixes one correctly cosine-nearest good per sole-lowpoly/simple negative and supports matched-vs-random pair loss.",
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r02/config.json",
+    "runner": "scripts/build_siglip_semantic_quality_pairs.py",
+    "pairs": "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r02/pairs.npz",
+    "results": "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r02/results.json",
+    "readme": "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r02/README.md"
+  }
+}

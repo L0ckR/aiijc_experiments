@@ -1,0 +1,38 @@
+{
+  "id": "20260907_quality_data_priority_audit_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "hypothesis": "Fold/domain or duplicate-group structure may expose a reusable data-quality issue behind production quality errors that is distinct from previously rejected pooled probability gates.",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "created_at": "2026-09-07T17:13:26.364877Z",
+  "updated_at": "2026-09-07T17:24:00Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "target": "OUTPUT:quality plus metric decomposition",
+    "split": "original folds; production error analysis restricted to fold0",
+    "calibration": "none",
+    "metric": "repository competition_score plus independent manual parity"
+  },
+  "provenance": {
+    "device": "CPU",
+    "training": false,
+    "command": "PYTHONPATH=. .venv/bin/python experiments/baseline_and_other/reports/20260907_quality_data_priority_audit_r01/audit.py"
+  },
+  "artifacts": {
+    "config": "experiments/baseline_and_other/reports/20260907_quality_data_priority_audit_r01/config.json",
+    "script": "experiments/baseline_and_other/reports/20260907_quality_data_priority_audit_r01/audit.py",
+    "results": "experiments/baseline_and_other/reports/20260907_quality_data_priority_audit_r01/results.json",
+    "readme": "experiments/baseline_and_other/reports/20260907_quality_data_priority_audit_r01/README.md",
+    "log": "experiments/baseline_and_other/reports/20260907_quality_data_priority_audit_r01/run.log"
+  },
+  "observations": [
+    "17,928 files hashed; no exact duplicates.",
+    "Production quality FP concentrate in sole lowpoly/simple: 89/187.",
+    "No claim of new score gain."
+  ],
+  "decision": {
+    "status": "completed_audit",
+    "reason": "Prioritize label-specific quality residual; no duplicate/fold-label defect found."
+  }
+}

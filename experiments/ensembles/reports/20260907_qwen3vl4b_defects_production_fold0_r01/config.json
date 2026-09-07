@@ -1,0 +1,32 @@
+{
+  "output": "experiments/ensembles/reports/20260907_qwen3vl4b_defects_production_fold0_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "production_raw_sources": [
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+  ],
+  "production_binary": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+  "affected_labels": [
+    "OUTPUT:abstract",
+    "OUTPUT:set"
+  ],
+  "expert_predictions": {
+    "42": {
+      "path": "experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_head_replay_r01/predictions.npz",
+      "key": "conditioned_p_42"
+    },
+    "43": {
+      "path": "experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_head_replay_r01/predictions.npz",
+      "key": "conditioned_p_43"
+    }
+  },
+  "weight": 0.1,
+  "primary": "joint",
+  "secondary": [
+    "abstract_only",
+    "set_only"
+  ],
+  "bootstrap": 500
+}

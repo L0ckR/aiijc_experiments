@@ -1,0 +1,26 @@
+{
+  "feature_width": 2560,
+  "cache": "data/qwen3vl4b_semantic_screen_r01",
+  "output": "experiments/image_backbones/reports/20260907_qwen3vl4b_semantic_head_screen_r01",
+  "models": "experiments/image_backbones/models/20260907_qwen3vl4b_semantic_head_screen_r01",
+  "arms": [
+    "baseline",
+    "zero",
+    "conditioned",
+    "standalone"
+  ],
+  "epochs": 8,
+  "seeds": [
+    42,
+    43
+  ],
+  "batch_size": 64,
+  "learning_rate": 0.0005,
+  "weight_decay": 0.01,
+  "metric_loss": true,
+  "normalization": "train1553 only per slot/channel mean/std, floor1e-5 clip8",
+  "calibration": "cal500 optimize_quality_blend; screen1021 fixed finalepoch",
+  "geometry": "full766 reports/single19_sam_package/data.npz",
+  "paired_control": "zero and conditioned same architecture and initialization seed; semantic zeros vs Qwen3 features",
+  "baseline_comparison": "current matched zero primary; current baseline FrozenViewHead secondary; historical Qwen2 head different width onlycontext"
+}

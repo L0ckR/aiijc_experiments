@@ -1,0 +1,24 @@
+{
+  "output": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r01",
+  "models": "experiments/geometry/models/20260907_normal_diffusion_response_screen_r01",
+  "response_cache": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r01/response_features.npy",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "package": "reports/single19_sam_package/data.npz",
+  "labels": "data/AIC_data/train.csv",
+  "image_cache": "data/siglip2_so400m384",
+  "image_root": "data/AIC_data/train",
+  "arms": [
+    "zero_all",
+    "raw_only",
+    "raw_plus_response"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "threads": 2,
+  "deadline_seconds": 300,
+  "bootstrap_seed": 2026,
+  "bootstrap_draws": 1000,
+  "training_order": "One fixed seed-specific train permutation reused for all 8 epochs and all arms; intentionally differs from original advancing DataLoader shuffle."
+}

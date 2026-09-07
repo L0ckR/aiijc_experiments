@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "train_rows": 1553,
+  "good_rows": 234,
+  "sole_lowpoly_simple_rows": 389,
+  "protocol": "For each sole-lowpoly/simple negative in fixed1553 train, nearest good by cosine of L2-normalized six-view mean of cached SigLIP first1152 dimensions. Random control uses fixed-seed independently sampled good. Labels used only inside training resource; no calibration/screen IDs considered.",
+  "similarity": {
+    "semantic_quantiles": [
+      118.84882354736328,
+      163.03043212890626,
+      206.8285369873047,
+      234.69578857421874,
+      263.2972106933594
+    ],
+    "random_quantiles": [
+      84.84906005859375,
+      127.46710510253907,
+      163.1863250732422,
+      193.58520202636717,
+      246.69775390625
+    ]
+  },
+  "counts": {
+    "negative_label": {
+      "OUTPUT:lowpoly": 134,
+      "OUTPUT:simple": 255
+    }
+  },
+  "limitations": [
+    "Embedding proximity is visual/semantic proxy, not category ground truth.",
+    "Repeated good anchors are allowed and reported in pairs; the training runner must account for unequal anchor frequency.",
+    "Resource is tied to fixed1553 manifest and same SigLIP cache; no inference-time pairing is defined."
+  ],
+  "source_sha256": {
+    "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r01/config.json": "1df56194a5ca540eb00c36a91f94c45f0302885507dd5ca7cca70f885e3c8cb9",
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/build_siglip_semantic_quality_pairs.py": "62fcde7ae8a54f0f72a00f2dd0f8643b9beba45fa7310d7e67dc579f217666a7",
+    "reports/single19_metric_rank_control/manifest.json": "944494873b33a826ffb068e0d549c75f17fefd6717bec3471f331305fd9fbccb",
+    "reports/single19_sam_package/data.npz": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e"
+  }
+}

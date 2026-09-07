@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "independent_implementation": "Root replay using separate src.block_calibration helper and sklearn metrics; candidate evaluation implements calibration locally. All 27 fit/evaluate recipes reproduced exact binaries.",
+  "checks": [
+    {
+      "name": "control_standalone",
+      "score": 14.251909465424802,
+      "exact_block_helper_replay": true
+    },
+    {
+      "name": "candidate_standalone",
+      "score": 14.299177730479613,
+      "exact_block_helper_replay": true
+    },
+    {
+      "name": "historical_standalone",
+      "score": 14.221908961904495,
+      "exact_block_helper_replay": true
+    },
+    {
+      "name": "control_blend_coupled",
+      "score": 14.348694103297642,
+      "exact_block_helper_replay": true
+    },
+    {
+      "name": "control_blend_production",
+      "score": 14.413140934661769,
+      "exact_block_helper_replay": true
+    },
+    {
+      "name": "candidate_blend_coupled",
+      "score": 14.393825511415148,
+      "exact_block_helper_replay": true
+    },
+    {
+      "name": "candidate_blend_production",
+      "score": 14.405127001541786,
+      "exact_block_helper_replay": true
+    },
+    {
+      "name": "historical_blend_coupled",
+      "score": 14.425479889392413,
+      "exact_block_helper_replay": true
+    },
+    {
+      "name": "historical_blend_production",
+      "score": 14.435075430751825,
+      "exact_block_helper_replay": true
+    }
+  ],
+  "source_sha256": {
+    "experiments/ensembles/reports/20260907_neargood_matched_fold1_comparison_r01/results.json": "1e0bbbee52fd3c0f02a721d2a84f310ca36cd13ffc104d4fe8b8c4be5608c45f",
+    "experiments/ensembles/reports/20260907_neargood_matched_fold1_comparison_r01/probabilities.npz": "a0b1dcaf69b38b966b99a2d4c95d95f8fb0998460b47cb622fb1ee7f03183cad",
+    "experiments/ensembles/reports/20260907_neargood_matched_fold1_comparison_r01/binaries.npz": "e58c6c4811d33934791304208638b7c8aba86329fcbde21702b55a6dc055f3b5",
+    "experiments/ensembles/reports/20260907_neargood_matched_fold1_comparison_r01/split_ids.json": "cf770005f306af516e6c38355ba1cac3232ddae3a45be0e49a224176b9eb0221"
+  }
+}

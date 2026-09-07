@@ -1,0 +1,55 @@
+{
+  "id": "20260907_qwen3vl4b_defects_production_fold0_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "The posthoc Qwen3 abstract/set signal adds to the actual stat10 production raw predictions at a fixed 10% weight.",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "created_at": "2026-09-07T18:20:00Z",
+  "updated_at": "2026-09-07T18:35:37.847581+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "rows": "3003 original fold0",
+    "baseline": "actual stat10 saved binaries and .45Sig+.45DINO+.10stat raw",
+    "primary": "joint abstract+set .90production+.10Qwen3",
+    "secondary": [
+      "abstract only .10",
+      "set only .10"
+    ],
+    "calibration": "fixed calibration_splits seed2026; affected-label thresholds fit on complementary 2/3 only; every row held once",
+    "frozen": "quality and every nonselected defect exact actual production",
+    "seeds": [
+      42,
+      43
+    ],
+    "bootstrap": "500 paired conditional draws for joint",
+    "selection": "no weights, labels, methods or threshold grids"
+  },
+  "provenance": {
+    "runner": "scripts/qwen3vl4b_defects_production_fold0.py",
+    "command": "experiments/ensembles/reports/20260907_qwen3vl4b_defects_production_fold0_r01/command.txt",
+    "device": "CPU2"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_qwen3vl4b_defects_production_fold0_r01/config.json",
+    "runner": "scripts/qwen3vl4b_defects_production_fold0.py",
+    "planned_results": "experiments/ensembles/reports/20260907_qwen3vl4b_defects_production_fold0_r01/results.json",
+    "results": "experiments/ensembles/reports/20260907_qwen3vl4b_defects_production_fold0_r01/results.json",
+    "independent_audit": "experiments/ensembles/reports/20260907_qwen3vl4b_defects_production_fold0_r01/independent_audit.json",
+    "preflight_failure": "experiments/ensembles/reports/20260907_qwen3vl4b_defects_production_fold0_r01/preflight_failure.log",
+    "failed_runner_snapshot": "experiments/ensembles/reports/20260907_qwen3vl4b_defects_production_fold0_r01/runner_preflight_failed.py"
+  },
+  "limitations": [
+    "Fold0 and abstract/set choice are reused development evidence, not pristine validation.",
+    "No test inference or leaderboard claim."
+  ],
+  "preflight_revisions": [
+    {
+      "status": "before_any_metric",
+      "reason": "trusted local NPZ stores item_id as object-dtype strings; original allow_pickle=False rejected it",
+      "failed_runner_sha256": "bd7919defe3367dda272d36ba28ef1302bb2db9cf9c82ba1a43ed483947d098e",
+      "revised_runner_sha256": "fdb6c66b769d31baa18079be79acb1568488395a5ee755f1aaad20912238e72a",
+      "revision": "allow_pickle=True plus strict 1D/all-Python-str ID validation before cast/alignment"
+    }
+  ]
+}

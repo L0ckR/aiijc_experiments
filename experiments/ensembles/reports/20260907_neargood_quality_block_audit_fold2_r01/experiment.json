@@ -1,0 +1,37 @@
+{
+  "id": "20260907_neargood_quality_block_audit_fold2_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "created_at": "2026-09-07T17:55:39.936081+00:00",
+  "updated_at": "2026-09-07T18:05:20.913553+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "hypothesis": "Historical near-good rawquality weights omitstat, but reconciliation consumedstatdefects. Quantify whether the positive historical delta persists after quality calibration from a separate .5Sig+.5DINO all-label source.",
+  "baseline_id": "20260907_neargood_blend_comparison_r01",
+  "protocol": {
+    "data": "2996originalfold2, sameIDsasoldrun",
+    "calibration": "same3parts2026, fit2/3only, perarm/perrecipe. Coupledoldbinaryreplayrequired; separatedquality .5/.5all11, defects.45/.45/.1 independentlythresholded.",
+    "metric": "10qualityF1+10weighteddefectF1",
+    "limitations": "No retraining; oldSigselectedepoch2 vs near1, reuseddevelopment. No causal nearweight claim."
+  },
+  "provenance": {
+    "source_sha256": {
+      "scripts/neargood_quality_block_audit.py": "c5e99593f558d59c65822f817b3918bc4fa4c4c4159b27dbfdf41637f6cdb240",
+      "src/block_calibration.py": "c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412",
+      "experiments/ensembles/reports/20260907_neargood_quality_block_audit_fold2_r01/config.json": "686721ff5586a05866f31e8347aa7e5eea6fd0f87a7656f1de7d8339ff3d3f71"
+    },
+    "device": "CPU"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_neargood_quality_block_audit_fold2_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_neargood_quality_block_audit_fold2_r01/command.txt",
+    "runner": "scripts/neargood_quality_block_audit.py",
+    "results": "experiments/ensembles/reports/20260907_neargood_quality_block_audit_fold2_r01/results.json",
+    "audit": "experiments/ensembles/reports/20260907_neargood_quality_block_audit_fold2_r01/independent_audit.json",
+    "readme": "experiments/ensembles/reports/20260907_neargood_quality_block_audit_fold2_r01/INDEPENDENT_AUDIT.md"
+  },
+  "observations": [
+    "Prepared beforeauditmetrics;4 synthetic blockseparationtests pass."
+  ],
+  "decision": "Positive development delta with separate quality calibration; independent arithmetic replay passed. Requires matched epoch check on other fold."
+}

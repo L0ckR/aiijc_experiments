@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-09-07T18:37:00.791021+00:00",
+  "base_commit": "02665aee3eedb1610f80865347db598512c543ab",
+  "new_experiment_cards": 19,
+  "new_experiment_ids": [
+    "20260907_full_oof_refit_repair_r01",
+    "20260907_neargood_matched_fold1_comparison_r01",
+    "20260907_neargood_matched_fold1_r01",
+    "20260907_neargood_quality_block_audit_fold2_r01",
+    "20260907_neargood_separate_quality_submission_r01",
+    "20260907_normal_diffusion_response_screen_r01",
+    "20260907_normal_diffusion_response_screen_r02",
+    "20260907_paired_siglip_quality_screen_r01",
+    "20260907_quality_data_priority_audit_r01",
+    "20260907_qwen3vl4b_catboost_screen_r01",
+    "20260907_qwen3vl4b_catboost_screen_r02",
+    "20260907_qwen3vl4b_defects_production_fold0_r01",
+    "20260907_qwen3vl4b_fold0_features_r01",
+    "20260907_qwen3vl4b_fold0_head_replay_r01",
+    "20260907_qwen3vl4b_resource_r01",
+    "20260907_qwen3vl4b_semantic_features_r01",
+    "20260907_qwen3vl4b_semantic_head_screen_r01",
+    "20260907_siglip_semantic_pair_resource_r01",
+    "20260907_siglip_semantic_pair_resource_r02"
+  ],
+  "registered_metric_values_verified": 80,
+  "small_file_provenance_hashes_verified": 35,
+  "schema_or_secret_errors": [],
+  "warnings": [],
+  "targeted_tests": "test_block_calibration.py: 4 passed; test_paired_quality_loss.py: 3 passed; 22 new Python files compiled before last loader revision, which was separately compiled by its author.",
+  "independent_audits": "Fold2 source/recipe replay; fold1 coordinator 27 independent block-helper recipes; Qwen3 fold0 independent source, recipe, metrics and bootstrap; full OOF, paired head, Qwen3 screen and diffusion independent checks saved in their cards.",
+  "foreign_untracked_paths_preserved": [
+    "experiments/baseline_and_other/reports/20260907_single_model_oof_audit_r01/",
+    "scripts/audit_single_model_oof.py"
+  ],
+  "limitations": "No new leaderboard result. Large model weights and input caches remain outside Git with paths and provenance in experiment cards."
+}

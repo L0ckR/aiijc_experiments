@@ -1,0 +1,332 @@
+{
+  "created_at": "2026-09-07T17:23:16.846793+00:00",
+  "production": {
+    "rows": 3003,
+    "metrics": {
+      "quality_f1": 0.7285291214215203,
+      "artefacts_f1": 0.7104421408694632,
+      "score": 14.389712622909837
+    },
+    "manual_score": 14.389712622909835,
+    "per_label_f1": {
+      "OUTPUT:abstract": 0.7971014492753623,
+      "OUTPUT:artifacts": 0.34812286689419797,
+      "OUTPUT:intersection": 0.15517241379310345,
+      "OUTPUT:lowpoly": 0.6455696202531646,
+      "OUTPUT:noisy": 0.8566629339305711,
+      "OUTPUT:open": 0.3673469387755102,
+      "OUTPUT:partial": 0.5573770491803278,
+      "OUTPUT:scale": 0.3764705882352941,
+      "OUTPUT:set": 0.6975308641975309,
+      "OUTPUT:simple": 0.7644305772230889,
+      "OUTPUT:quality": 0.7285291214215203
+    },
+    "quality_confusion": {
+      "tp": 369,
+      "fp": 187,
+      "fn": 88
+    },
+    "quality_error_by_true_defect_count": [
+      {
+        "true_defect_count": 0,
+        "n": 457,
+        "errors": 88,
+        "error_rate": 0.1925601750547046,
+        "fp": 0,
+        "fn": 88
+      },
+      {
+        "true_defect_count": 1,
+        "n": 2149,
+        "errors": 153,
+        "error_rate": 0.07119590507212657,
+        "fp": 153,
+        "fn": 0
+      },
+      {
+        "true_defect_count": 2,
+        "n": 289,
+        "errors": 14,
+        "error_rate": 0.04844290657439446,
+        "fp": 14,
+        "fn": 0
+      },
+      {
+        "true_defect_count": 3,
+        "n": 80,
+        "errors": 17,
+        "error_rate": 0.2125,
+        "fp": 17,
+        "fn": 0
+      },
+      {
+        "true_defect_count": 4,
+        "n": 15,
+        "errors": 2,
+        "error_rate": 0.13333333333333333,
+        "fp": 2,
+        "fn": 0
+      },
+      {
+        "true_defect_count": 5,
+        "n": 11,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "true_defect_count": 6,
+        "n": 2,
+        "errors": 1,
+        "error_rate": 0.5,
+        "fp": 1,
+        "fn": 0
+      }
+    ],
+    "sole_defect_quality_fp": [
+      {
+        "label": "OUTPUT:abstract",
+        "n": 287,
+        "quality_fp": 1,
+        "fp_rate": 0.003484320557491289
+      },
+      {
+        "label": "OUTPUT:artifacts",
+        "n": 56,
+        "quality_fp": 3,
+        "fp_rate": 0.05357142857142857
+      },
+      {
+        "label": "OUTPUT:intersection",
+        "n": 9,
+        "quality_fp": 2,
+        "fp_rate": 0.2222222222222222
+      },
+      {
+        "label": "OUTPUT:lowpoly",
+        "n": 268,
+        "quality_fp": 45,
+        "fp_rate": 0.16791044776119404
+      },
+      {
+        "label": "OUTPUT:noisy",
+        "n": 700,
+        "quality_fp": 30,
+        "fp_rate": 0.04285714285714286
+      },
+      {
+        "label": "OUTPUT:open",
+        "n": 57,
+        "quality_fp": 4,
+        "fp_rate": 0.07017543859649122
+      },
+      {
+        "label": "OUTPUT:partial",
+        "n": 73,
+        "quality_fp": 11,
+        "fp_rate": 0.1506849315068493
+      },
+      {
+        "label": "OUTPUT:scale",
+        "n": 7,
+        "quality_fp": 0,
+        "fp_rate": 0.0
+      },
+      {
+        "label": "OUTPUT:set",
+        "n": 214,
+        "quality_fp": 13,
+        "fp_rate": 0.06074766355140187
+      },
+      {
+        "label": "OUTPUT:simple",
+        "n": 478,
+        "quality_fp": 44,
+        "fp_rate": 0.09205020920502092
+      }
+    ]
+  },
+  "truth_contract": {
+    "quality_equals_zero_defects_all8964": true
+  },
+  "fold_label_prevalence": [
+    {
+      "fold": 0,
+      "n": 3003,
+      "prevalence": {
+        "OUTPUT:abstract": 0.13253413253413254,
+        "OUTPUT:artifacts": 0.04828504828504829,
+        "OUTPUT:intersection": 0.011655011655011656,
+        "OUTPUT:lowpoly": 0.12287712287712288,
+        "OUTPUT:noisy": 0.2827172827172827,
+        "OUTPUT:open": 0.06027306027306027,
+        "OUTPUT:partial": 0.04195804195804196,
+        "OUTPUT:scale": 0.011988011988011988,
+        "OUTPUT:set": 0.1038961038961039,
+        "OUTPUT:simple": 0.2141192141192141,
+        "OUTPUT:quality": 0.1521811521811522
+      }
+    },
+    {
+      "fold": 1,
+      "n": 2965,
+      "prevalence": {
+        "OUTPUT:abstract": 0.1342327150084317,
+        "OUTPUT:artifacts": 0.048903878583473864,
+        "OUTPUT:intersection": 0.012141652613827993,
+        "OUTPUT:lowpoly": 0.12445193929173694,
+        "OUTPUT:noisy": 0.2866779089376054,
+        "OUTPUT:open": 0.06138279932546374,
+        "OUTPUT:partial": 0.04215851602023609,
+        "OUTPUT:scale": 0.012141652613827993,
+        "OUTPUT:set": 0.10522765598650928,
+        "OUTPUT:simple": 0.21686340640809443,
+        "OUTPUT:quality": 0.15446880269814503
+      }
+    },
+    {
+      "fold": 2,
+      "n": 2996,
+      "prevalence": {
+        "OUTPUT:abstract": 0.1328437917222964,
+        "OUTPUT:artifacts": 0.048397863818424564,
+        "OUTPUT:intersection": 0.012016021361815754,
+        "OUTPUT:lowpoly": 0.12316421895861149,
+        "OUTPUT:noisy": 0.28371161548731644,
+        "OUTPUT:open": 0.06041388518024032,
+        "OUTPUT:partial": 0.04172229639519359,
+        "OUTPUT:scale": 0.011682242990654205,
+        "OUTPUT:set": 0.1041388518024032,
+        "OUTPUT:simple": 0.21461949265687583,
+        "OUTPUT:quality": 0.15253671562082777
+      }
+    }
+  ],
+  "raw_quality_by_fold": {
+    "siglip": [
+      {
+        "fold": 0,
+        "n": 3003,
+        "prevalence": 0.1521811521811522,
+        "ap": 0.7922710378005826,
+        "auc": 0.9554232751937652
+      },
+      {
+        "fold": 1,
+        "n": 2965,
+        "prevalence": 0.15446880269814503,
+        "ap": 0.8131373232816439,
+        "auc": 0.9531347162442977
+      },
+      {
+        "fold": 2,
+        "n": 2996,
+        "prevalence": 0.15253671562082777,
+        "ap": 0.7795190307309078,
+        "auc": 0.9492037992869227
+      }
+    ],
+    "dino": [
+      {
+        "fold": 0,
+        "n": 3003,
+        "prevalence": 0.1521811521811522,
+        "ap": 0.7654143719442017,
+        "auc": 0.9488845075555082
+      },
+      {
+        "fold": 1,
+        "n": 2965,
+        "prevalence": 0.15446880269814503,
+        "ap": 0.7981788967539404,
+        "auc": 0.948936863245794
+      },
+      {
+        "fold": 2,
+        "n": 2996,
+        "prevalence": 0.15253671562082777,
+        "ap": 0.7757618338401265,
+        "auc": 0.9495830040428397
+      }
+    ],
+    "stat": [
+      {
+        "fold": 0,
+        "n": 3003,
+        "prevalence": 0.1521811521811522,
+        "ap": 0.6217690475336523,
+        "auc": 0.9093992206421538
+      },
+      {
+        "fold": 1,
+        "n": 2965,
+        "prevalence": 0.15446880269814503,
+        "ap": 0.6722955522451693,
+        "auc": 0.9130713478243452
+      },
+      {
+        "fold": 2,
+        "n": 2996,
+        "prevalence": 0.15253671562082777,
+        "ap": 0.6552358183214267,
+        "auc": 0.9125372848767112
+      }
+    ]
+  },
+  "fold0_source_disagreement": {
+    "names": [
+      "siglip",
+      "dino",
+      "stat"
+    ],
+    "pairwise_probability_correlation": [
+      [
+        1.0,
+        0.8985312077638693,
+        0.7628148272661015
+      ],
+      [
+        0.8985312077638694,
+        1.0,
+        0.7481320795594587
+      ],
+      [
+        0.7628148272661015,
+        0.7481320795594587,
+        1.0
+      ]
+    ],
+    "threshold05_disagreement_n": 437,
+    "production_error_rate_disagree": 0.34324942791762014,
+    "production_error_rate_agree": 0.04871395167575994,
+    "mean_std_error": 0.18097735831045167,
+    "mean_std_correct": 0.05339860240009007
+  },
+  "exact_duplicate_audit": {
+    "png": {
+      "duplicate_groups": 0,
+      "duplicate_objects": 0,
+      "cross_fold_groups": 0,
+      "label_conflict_groups": 0,
+      "conflicts": []
+    },
+    "npz": {
+      "duplicate_groups": 0,
+      "duplicate_objects": 0,
+      "cross_fold_groups": 0,
+      "label_conflict_groups": 0,
+      "conflicts": []
+    }
+  },
+  "source_sha256": {
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz": "06534b20256ab45765b9e93a699f395f83151c8856559bc9cb36c1f30a890e11",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv": "59bb1838d306469ff0f0ea3f7274e09adc0e3069b2094dec24fc7b611f74d2d5",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv": "03388b967e712adfa4e82c7c05ad607b0430ba4b40a47ffa78be32e8a7c77f13",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2"
+  },
+  "script_sha256": "d80e63d761f5800efdcca0608c95f79a031c1031155d0a3a108c7fffa2b3ecd5",
+  "interpretation": "Descriptive only; no fitted candidate, oracle correction, or score claim."
+}

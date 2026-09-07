@@ -1,0 +1,29 @@
+{
+  "output": "experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_head_replay_r01",
+  "head_source": "experiments/image_backbones/reports/20260907_qwen3vl4b_semantic_head_screen_r01/train.py",
+  "package": "reports/single19_sam_package/data.npz",
+  "known_cache": "data/qwen3vl4b_semantic_screen_r01",
+  "fold0_cache": "data/qwen3vl4b_fold0_features_r01",
+  "image_cache": "data/siglip2_so400m384",
+  "geometry_all": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "heads": {
+    "42": "experiments/image_backbones/models/20260907_qwen3vl4b_semantic_head_screen_r01/conditioned_42.pt",
+    "43": "experiments/image_backbones/models/20260907_qwen3vl4b_semantic_head_screen_r01/conditioned_43.pt"
+  },
+  "known_predictions": {
+    "42": "experiments/image_backbones/reports/20260907_qwen3vl4b_semantic_head_screen_r01/conditioned_42.npz",
+    "43": "experiments/image_backbones/reports/20260907_qwen3vl4b_semantic_head_screen_r01/conditioned_43.npz"
+  },
+  "protocol": "No fitting. All3074 geometry/scaler replay. Historical rawreference only1521cal/screen, replay<=1e-6 and screenbinaryexact. No historicaltrain1553rawexists. Newfold3003 inferenceonly afterallknown gates; frozencheckpointscaler/alpha/rule/thresholds, no newlabels.",
+  "hashes": {
+    "experiments/image_backbones/reports/20260907_qwen3vl4b_semantic_head_screen_r01/train.py": "74e783e7ef2ea99f7ee51961e1b5264eaee9b0ff81d5b5809c63f3a9fe7e6d6c",
+    "reports/single19_sam_package/data.npz": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+    "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz": "77cf0d137d70a36b67738e61628f24b736e096c3db0b752c707179ebb9a38cc1",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/image_backbones/models/20260907_qwen3vl4b_semantic_head_screen_r01/conditioned_42.pt": "cf612d89ff56cb9b8e0e61a5bff843052c4ed8e4ee0a48511e056bd3d86807a4",
+    "experiments/image_backbones/models/20260907_qwen3vl4b_semantic_head_screen_r01/conditioned_43.pt": "b9229943c74537d24c9d3869c08bc1c31e1a666183b164d0a147ff76d83a0f59",
+    "experiments/image_backbones/reports/20260907_qwen3vl4b_semantic_head_screen_r01/conditioned_42.npz": "e0bcdaf3eb13c533ea6eb3b8704cd8b9c577fa93612a5a8dd93de09fec83c034",
+    "experiments/image_backbones/reports/20260907_qwen3vl4b_semantic_head_screen_r01/conditioned_43.npz": "14a933f0c6469d5fd17cc0e47a1495925ebfbcc4e2d78a6ce4da790dd34db385"
+  }
+}

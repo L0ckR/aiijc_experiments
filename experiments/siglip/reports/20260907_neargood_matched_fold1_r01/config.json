@@ -1,0 +1,43 @@
+{
+  "fold": 1,
+  "seed": 42,
+  "head": "experiments/siglip/models/models_siglip2_bce_fold1_v1/fold_1.pt",
+  "arms": {
+    "control": 1,
+    "neargood": 2
+  },
+  "epochs_executed": 1,
+  "scheduler_horizon": 3,
+  "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+  "unfreeze_blocks": 4,
+  "gradient_checkpointing": true,
+  "batch_size": 1,
+  "accumulation": 8,
+  "loss": "metric",
+  "quality_weight_normalized_train_population": true,
+  "image_size": 384,
+  "mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "gpu_memory_gib": 10,
+  "workers": 2,
+  "output_models": "/mnt/c/Users/doly2/ai_challenge_experiment_models/20260907_neargood_matched_fold1_r01",
+  "split": "experiments/baseline_and_other/models/models/folds.csv",
+  "train_rows": 5999,
+  "held_rows": 2965,
+  "evaluation": "raw held probabilities compared using fixed calibration_splits3 random2026: thresholds/qualityblend fit2/3 evaluate1/3; runner same-held optimized score diagnostic only; no epochselection",
+  "budget": "smoke2trainsteps then two full1epochs; historicalsamefold5999steps539s plusinference; estimated24minpair,not newlymeasured",
+  "commands": {
+    "smoke": "HF_HUB_OFFLINE=1 .venv/bin/python scripts/neargood_matched_fold1_finetune.py --head experiments/siglip/models/models_siglip2_bce_fold1_v1/fold_1.pt --backbone vit_so400m_patch16_siglip_384.v2_webli --epochs 3 --stop-after-epochs 1 --accumulation 8 --batch-size 1 --unfreeze-blocks 4 --gradient-checkpointing --loss metric --workers 2 --gpu-memory-gib 10 --near-good-weight 2 --output /mnt/c/Users/doly2/ai_challenge_experiment_models/20260907_neargood_matched_fold1_r01/smoke --smoke-steps 2",
+    "control": "HF_HUB_OFFLINE=1 .venv/bin/python scripts/neargood_matched_fold1_finetune.py --head experiments/siglip/models/models_siglip2_bce_fold1_v1/fold_1.pt --backbone vit_so400m_patch16_siglip_384.v2_webli --epochs 3 --stop-after-epochs 1 --accumulation 8 --batch-size 1 --unfreeze-blocks 4 --gradient-checkpointing --loss metric --workers 2 --gpu-memory-gib 10 --near-good-weight 1 --output /mnt/c/Users/doly2/ai_challenge_experiment_models/20260907_neargood_matched_fold1_r01/control",
+    "neargood": "HF_HUB_OFFLINE=1 .venv/bin/python scripts/neargood_matched_fold1_finetune.py --head experiments/siglip/models/models_siglip2_bce_fold1_v1/fold_1.pt --backbone vit_so400m_patch16_siglip_384.v2_webli --epochs 3 --stop-after-epochs 1 --accumulation 8 --batch-size 1 --unfreeze-blocks 4 --gradient-checkpointing --loss metric --workers 2 --gpu-memory-gib 10 --near-good-weight 2 --output /mnt/c/Users/doly2/ai_challenge_experiment_models/20260907_neargood_matched_fold1_r01/neargood"
+  },
+  "storage_exception": "Two measured1.7177GBfullcheckpoints exceedext4free3.2689GB; dedicatedpersistentWindowsdriveartifactpath, no existingmodeldeletion."
+}

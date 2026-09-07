@@ -1,0 +1,61 @@
+{
+  "id": "20260907_qwen3vl4b_fold0_features_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T18:18:48.184599+00:00",
+  "updated_at": "2026-09-07T18:30:00.593471+00:00",
+  "hypothesis": "Extend frozen Qwen3VL4B features to originalfold0 unseen by currentheads for separate fixeddefect confirmation.",
+  "baseline_id": "20260907_qwen3vl4b_semantic_features_r01",
+  "protocol": {
+    "model": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "weights": "/mnt/c/Users/doly2/ai_challenge_model_cache/qwen3_vl_4b_ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "cache": "data/qwen3vl4b_fold0_features_r01",
+    "output": "experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_features_r01",
+    "max_pixels": 301056,
+    "min_pixels": 200704,
+    "batch_size": 1,
+    "seed": 42,
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "runtime": "/tmp/ai_challenge_qwen3vl_runtime",
+    "transformers_version": "4.57.3",
+    "accelerate_version": "1.6.0",
+    "fallback": "No automatic quantization/offload. Stop on OOM; separately register CPU offload if required.",
+    "readout": [
+      "last_nonpadding_prompt_token",
+      "last_eight_nonpadding_text_tokens_mean",
+      "image_tokens_mean_at_last_language_layer"
+    ],
+    "hidden_size": 2560,
+    "max_seconds": 1200,
+    "full_extraction_budget_seconds": 2700,
+    "resource_gate": "first16train only; finite nonzero descriptors, exact repeat same batch, peak GPU memory and throughput; no labels/quality metrics",
+    "render": "same original six-view normal-map contact sheet as Qwen2; same min/max pixels; native patch32 merged tokens differ from Qwen2 patch28 and must be measured, not asserted equal",
+    "known_cache": "data/qwen3vl4b_semantic_smoke_r01",
+    "known_replay_tolerance": 0.0,
+    "folds": "experiments/baseline_and_other/models/models/folds.csv"
+  },
+  "provenance": {
+    "source_sha256": {
+      "scripts/extract_qwen3vl4b_fold0_features.py": "fc7f3142919521e38452625d9682921a485f71b92ca322c045b2500a1c20f467",
+      "experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_features_r01/config.json": "32e04e4524ccb05ff23d8c9360dc404c64d94998323575a5a47cda195fef7ca7"
+    }
+  },
+  "artifacts": {
+    "runner": "scripts/extract_qwen3vl4b_fold0_features.py",
+    "config": "experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_features_r01/config.json",
+    "command": "experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_features_r01/command.txt",
+    "log": "experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_features_r01/train.log",
+    "results": "experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_features_r01/results.json",
+    "archive_manifest": "experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_features_r01/archive_manifest.json"
+  },
+  "observations": [
+    "Preparednoexecution. First16knowntrainsemantic replayexact before3003fold0; finalcache contains onlyfold0 rows.",
+    "Labelblind readsfoldmembershiponly; model/prompt/pixels/batch1 identicalcompletedresource. Expected~500s, deadline1200s.",
+    "Completed481.778s,3003rowsfinite,known16maxabs0/repeat0,peak8.39GiB. Source/configunchanged."
+  ]
+}

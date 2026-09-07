@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "audited_at": "2026-09-07T18:16:56.657847+00:00",
+  "decision": "no promotion",
+  "six_records": [
+    {
+      "arm": "zero_all",
+      "seed": 42,
+      "score": 13.5186808931531
+    },
+    {
+      "arm": "raw_only",
+      "seed": 42,
+      "score": 13.56247898006549
+    },
+    {
+      "arm": "raw_plus_response",
+      "seed": 42,
+      "score": 13.594674062427865
+    },
+    {
+      "arm": "zero_all",
+      "seed": 43,
+      "score": 13.637022040540218
+    },
+    {
+      "arm": "raw_only",
+      "seed": 43,
+      "score": 13.366946025845136
+    },
+    {
+      "arm": "raw_plus_response",
+      "seed": 43,
+      "score": 13.348064826383713
+    }
+  ],
+  "primary_response_vs_raw_score_deltas": {
+    "42": 0.03219508236237445,
+    "43": -0.018881199461423748
+  },
+  "train_only_scaler": "bitexact first1553",
+  "channel_layout": "6views x8; raw_only keepsfirst3 perview, zeroslast5; normalizedrawchannels identical",
+  "calibration": "all6 cal500 alpha/rule/threshold exact; held1021 metrics/AP/F1 replay1e-12",
+  "paired_initialization_and_train_order": "savedcheckpointsPASS",
+  "per_label_diagnostic": "allstored10defect AP/F1 deltas replay1e-12",
+  "positive_both": {
+    "f1": [
+      "OUTPUT:lowpoly",
+      "OUTPUT:set"
+    ],
+    "ap": [
+      "OUTPUT:intersection",
+      "OUTPUT:open"
+    ]
+  },
+  "caveats": [
+    "Reuseddevelopment, seedsnotindependentdatasets.",
+    "No newlabels/modeltraining.",
+    "Positive F1 labels andpositive AP labels differ."
+  ],
+  "source_sha256": "7c8c39aa26f208a2a91495a8cdd173cfc4e2412643ed199325995f62dce1677f"
+}

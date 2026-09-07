@@ -1,0 +1,20 @@
+{
+  "run_id": "20260907_quality_data_priority_audit_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "production_fold0": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+  "raw_oof": {
+    "siglip": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv",
+    "dino": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv",
+    "stat": "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+  },
+  "duplicate_sources": ["data/AIC_data/train/*.png", "data/AIC_data/train/*.npz"],
+  "fixed_analyses": [
+    "manual metric parity against src.metrics",
+    "production fold0 quality errors by true defect count and sole-defect label",
+    "raw quality AP/AUC and prevalence by original fold",
+    "source quality disagreement and conditional error rates on production fold0",
+    "byte-identical PNG/NPZ groups, cross-fold membership, and label consistency"
+  ],
+  "note": "Descriptive audit only. No classifier, threshold fit, HPO, oracle correction, or model selection. Raw probability diagnostics are not candidate scores."
+}

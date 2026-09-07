@@ -1,0 +1,30 @@
+{
+  "output": "experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01",
+  "models": "experiments/ensembles/models/20260907_paired_siglip_quality_screen_r01",
+  "package": "reports/single19_sam_package/data.npz",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "cache": "data/siglip2_so400m384",
+  "pairs": "experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r02/pairs.npz",
+  "seeds": [
+    42,
+    43
+  ],
+  "epochs": 8,
+  "learning_rate": 0.0001,
+  "pair_coefficient": 0.25,
+  "pairs_per_step": 16,
+  "arms": [
+    "bce_only",
+    "random_pairs",
+    "semantic_pairs"
+  ],
+  "checkpoints": {
+    "42": "experiments/siglip/models/20260907_siglip_selected_unseen_replay_gate_r03/selected_seed42.pt",
+    "43": "experiments/siglip/models/20260907_siglip_selected_unseen_replay_gate_r03/selected_seed43.pt"
+  },
+  "selected_predictions": {
+    "42": "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz",
+    "43": "experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz"
+  },
+  "gate": "semantic score improves >=.15 vs warm for bothseeds, and semantic score/AP better than both BCE/random controls inbothseeds; else no visualscaleup"
+}

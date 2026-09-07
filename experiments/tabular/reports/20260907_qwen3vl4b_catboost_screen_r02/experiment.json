@@ -1,0 +1,23 @@
+{
+  "id": "20260907_qwen3vl4b_catboost_screen_r02",
+  "family": "tabular",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {"status": "not_promoted", "reason": "Qwen3 score is lower than exact contact-sheet Qwen2 in both seeds (-0.428090/-0.515811), and quality AP also falls in both seeds. No strong-SigLIP splice is justified."},
+  "created_at": "2026-09-07T17:40:41.152428Z",
+  "updated_at": "2026-09-07T17:50:00Z",
+  "baseline_id": "20260907_vlm_catboost_screen_r01",
+  "replaces": "20260907_qwen3vl4b_catboost_screen_r01",
+  "hypothesis": "Frozen Qwen3-VL4B descriptors may improve fixed geometry-conditioned CatBoost relative to the exact old contact-sheet Qwen2 descriptor, with identical 1553/500/1021 split and fixed model settings.",
+  "protocol": {
+    "cache_identity": "Qwen2 is fail-closed to contact-sheet cache data/qwen2_vl_semantic_screen_r01, complete hash 02d029...16a3 and metadata including cache path, model revision and fixed manifest. Qwen3 is likewise pinned to its completed cache hash 5290b5...a40c.",
+    "arms": ["geometry 766", "contact-sheet Qwen2 4608 + geometry = 5374", "Qwen3 7680 + geometry = 8446"],
+    "training": "CatBoost MultiLogloss fixed300/depth5/lr.05/l2=10/border64/rsm1/CPU4; seeds42/43; no PCA, HPO, early stopping or backbone training.",
+    "calibration_and_evaluation": "Calibration500 only uses optimize_quality_blend per arm/seed. Screen1021 reports score, quality F1/AP, weighted defect F1 and per-label F1/AP deltas, without screen-driven selection.",
+    "control_gate": "Before Qwen3 interpretation, geometry and contact-sheet Qwen2 raw probabilities and binaries must exact-replay 20260907_vlm_catboost_screen_r01; mismatch requires investigation."
+  },
+  "provenance": {"command": ".venv/bin/python scripts/vlm_qwen3vl4b_catboost_screen.py --config experiments/tabular/reports/20260907_qwen3vl4b_catboost_screen_r02/config.json", "runner_sha256": "064b911e8db7fca6da75a90395c43fc9a1e3e07849f060829aa42b08060b1417", "metrics_sha256": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846", "manifest_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f"},
+  "artifacts": {"config": "experiments/tabular/reports/20260907_qwen3vl4b_catboost_screen_r02/config.json", "command": "experiments/tabular/reports/20260907_qwen3vl4b_catboost_screen_r02/command.txt", "runner": "scripts/vlm_qwen3vl4b_catboost_screen.py", "log": "experiments/tabular/reports/20260907_qwen3vl4b_catboost_screen_r02/train.log", "results": "experiments/tabular/reports/20260907_qwen3vl4b_catboost_screen_r02/results.json", "predictions": "experiments/tabular/reports/20260907_qwen3vl4b_catboost_screen_r02/primary_predictions.npz", "control_replay": "experiments/tabular/reports/20260907_qwen3vl4b_catboost_screen_r02/control_replay.json", "models": "experiments/tabular/models/20260907_qwen3vl4b_catboost_screen_r02", "report": "experiments/tabular/reports/20260907_qwen3vl4b_catboost_screen_r02/README.md"},
+  "observations": ["Qwen2 controls exact-replayed historical raw probabilities (maxabs0) and binaries for both arms/seeds; control_replay.json is the primary gate.", "Qwen3 minus contact-sheet Qwen2 score: -0.428090362 (seed42), -0.515810892 (seed43); quality AP: -0.012549399/-0.021945667.", "Qwen3 width is 8446 versus Qwen2 width5374. rsm=1.0 is fixed, so timing differs; this is not an equal-width capacity control."]
+}

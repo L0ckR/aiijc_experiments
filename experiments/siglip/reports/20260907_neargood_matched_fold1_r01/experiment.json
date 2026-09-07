@@ -1,0 +1,91 @@
+{
+  "id": "20260907_neargood_matched_fold1_r01",
+  "family": "siglip",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T17:43:03.612825+00:00",
+  "updated_at": "2026-09-07T18:10:44.299589+00:00",
+  "hypothesis": "Replicate preserved near-good emphasis on originalfold1 with strictly matched one-epoch uniform-quality control; distinguish effect from old mixedepochblend.",
+  "baseline_id": "20260907_neargood_fold2_r01",
+  "protocol": {
+    "fold": 1,
+    "seed": 42,
+    "head": "experiments/siglip/models/models_siglip2_bce_fold1_v1/fold_1.pt",
+    "arms": {
+      "control": 1,
+      "neargood": 2
+    },
+    "epochs_executed": 1,
+    "scheduler_horizon": 3,
+    "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+    "unfreeze_blocks": 4,
+    "gradient_checkpointing": true,
+    "batch_size": 1,
+    "accumulation": 8,
+    "loss": "metric",
+    "quality_weight_normalized_train_population": true,
+    "image_size": 384,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "gpu_memory_gib": 10,
+    "workers": 2,
+    "output_models": "/mnt/c/Users/doly2/ai_challenge_experiment_models/20260907_neargood_matched_fold1_r01",
+    "split": "experiments/baseline_and_other/models/models/folds.csv",
+    "train_rows": 5999,
+    "held_rows": 2965,
+    "evaluation": "raw held probabilities compared using fixed calibration_splits3 random2026: thresholds/qualityblend fit2/3 evaluate1/3; runner same-held optimized score diagnostic only; no epochselection",
+    "budget": "smoke2trainsteps then two full1epochs; historicalsamefold5999steps539s plusinference; estimated24minpair,not newlymeasured",
+    "commands": {
+      "smoke": "HF_HUB_OFFLINE=1 .venv/bin/python scripts/neargood_matched_fold1_finetune.py --head experiments/siglip/models/models_siglip2_bce_fold1_v1/fold_1.pt --backbone vit_so400m_patch16_siglip_384.v2_webli --epochs 3 --stop-after-epochs 1 --accumulation 8 --batch-size 1 --unfreeze-blocks 4 --gradient-checkpointing --loss metric --workers 2 --gpu-memory-gib 10 --near-good-weight 2 --output /mnt/c/Users/doly2/ai_challenge_experiment_models/20260907_neargood_matched_fold1_r01/smoke --smoke-steps 2",
+      "control": "HF_HUB_OFFLINE=1 .venv/bin/python scripts/neargood_matched_fold1_finetune.py --head experiments/siglip/models/models_siglip2_bce_fold1_v1/fold_1.pt --backbone vit_so400m_patch16_siglip_384.v2_webli --epochs 3 --stop-after-epochs 1 --accumulation 8 --batch-size 1 --unfreeze-blocks 4 --gradient-checkpointing --loss metric --workers 2 --gpu-memory-gib 10 --near-good-weight 1 --output /mnt/c/Users/doly2/ai_challenge_experiment_models/20260907_neargood_matched_fold1_r01/control",
+      "neargood": "HF_HUB_OFFLINE=1 .venv/bin/python scripts/neargood_matched_fold1_finetune.py --head experiments/siglip/models/models_siglip2_bce_fold1_v1/fold_1.pt --backbone vit_so400m_patch16_siglip_384.v2_webli --epochs 3 --stop-after-epochs 1 --accumulation 8 --batch-size 1 --unfreeze-blocks 4 --gradient-checkpointing --loss metric --workers 2 --gpu-memory-gib 10 --near-good-weight 2 --output /mnt/c/Users/doly2/ai_challenge_experiment_models/20260907_neargood_matched_fold1_r01/neargood"
+    },
+    "storage_exception": "Two measured1.7177GBfullcheckpoints exceedext4free3.2689GB; dedicatedpersistentWindowsdriveartifactpath, no existingmodeldeletion."
+  },
+  "provenance": {
+    "source_sha256": {
+      "scripts/neargood_matched_fold1_finetune.py": "14c4ec7a2803f76fefce39055f1557343c87e59dd9bbd1bebeea19ea711224e9",
+      "experiments/siglip/reports/20260907_neargood_matched_fold1_r01/config.json": "e899647645448f07a4458ba189a14dbe72cf4bf7f2b68197811e40d7c7870c34",
+      "experiments/siglip/models/models_siglip2_bce_fold1_v1/fold_1.pt": "3bd8da852797d84611c00a3da89f33392f156391d8fc9fcefdfca4cf24576999",
+      "src/dino_stat_net.py": "6c6d2dbe9e33fe8d4a678b9dc91405c2afef91c955b249ff2bf53b7984019f5e",
+      "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+      "scripts/train.py": "388fbf087496597c588771a10b95a49d197426031ab856f9e92acda5124babe0",
+      "data/siglip2_so400m384/config.json": "623d206bbfb4c02c2cd54e69713b5eff065a32530adb5050c8b07d2077dc9647"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_neargood_matched_fold1_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_neargood_matched_fold1_r01/command.txt",
+    "runner": "scripts/neargood_matched_fold1_finetune.py",
+    "smoke_log": "experiments/siglip/reports/20260907_neargood_matched_fold1_r01/smoke.log",
+    "control_log": "experiments/siglip/reports/20260907_neargood_matched_fold1_r01/control.log",
+    "neargood_log": "experiments/siglip/reports/20260907_neargood_matched_fold1_r01/neargood.log",
+    "results": "experiments/siglip/reports/20260907_neargood_matched_fold1_r01/results.json",
+    "archive_manifest": "experiments/siglip/reports/20260907_neargood_matched_fold1_r01/archive_manifest.json",
+    "control_archive": "experiments/siglip/reports/20260907_neargood_matched_fold1_r01/control_metadata",
+    "neargood_archive": "experiments/siglip/reports/20260907_neargood_matched_fold1_r01/neargood_metadata"
+  },
+  "observations": [
+    "No exactexisting1epochcontrol withsamehead found: metricfold1 trained3epochs and nested1epoch useddifferentwarmstart. Trainbothfresh.",
+    "Originalfold1 previouslyuseddevelopment, notpristineholdout. No testexport/LB.",
+    "Bothfixed1epochs completed; training541.4/540.8seconds. Metadata/OOFs bytearchived inrepo; fullweights external. Source/config/helperhashes unchanged.",
+    "Sameheldoptimizedscores14.559426/14.566486 are calibrationdiagnostics, not heldoutgain; independent crossfitcomparison separate."
+  ],
+  "execution_evidence": {
+    "stage": "both_arms_completed",
+    "started_observed": "2026-09-07T17:45:08.339993+00:00",
+    "weighted_session": 45029,
+    "control_exit_code": 0,
+    "neargood_exit_code": 0,
+    "completed_observed_utc": "2026-09-07T18:10:44.299589+00:00"
+  }
+}

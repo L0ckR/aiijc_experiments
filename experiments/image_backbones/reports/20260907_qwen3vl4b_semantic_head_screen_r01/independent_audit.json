@@ -1,0 +1,187 @@
+{
+  "status": "pass",
+  "source_sha": "74e783e7ef2ea99f7ee51961e1b5264eaee9b0ff81d5b5809c63f3a9fe7e6d6c",
+  "config_sha": "a3a70b9af40f1b754909b569448e9b7c66049c8037d9b31968c8cc368d51fec2",
+  "normalization": {
+    "mean_max_abs": 0.0,
+    "std_max_abs": 0.0
+  },
+  "initial_identity": {
+    "42": {
+      "zero_equals_conditioned": true
+    },
+    "43": {
+      "zero_equals_conditioned": true
+    }
+  },
+  "runs": {
+    "baseline_42": {
+      "metric_error": 0.0,
+      "max_ap_error": 0.0,
+      "contribution_sum_error": 1.7763568394002505e-15
+    },
+    "zero_42": {
+      "metric_error": 0.0,
+      "max_ap_error": 0.0,
+      "contribution_sum_error": -1.7763568394002505e-15
+    },
+    "conditioned_42": {
+      "metric_error": 0.0,
+      "max_ap_error": 0.0,
+      "contribution_sum_error": -1.7763568394002505e-15
+    },
+    "standalone_42": {
+      "metric_error": 0.0,
+      "max_ap_error": 0.0,
+      "contribution_sum_error": 0.0
+    },
+    "baseline_43": {
+      "metric_error": 0.0,
+      "max_ap_error": 0.0,
+      "contribution_sum_error": 0.0
+    },
+    "zero_43": {
+      "metric_error": 0.0,
+      "max_ap_error": 0.0,
+      "contribution_sum_error": 1.7763568394002505e-15
+    },
+    "conditioned_43": {
+      "metric_error": 0.0,
+      "max_ap_error": 0.0,
+      "contribution_sum_error": 1.7763568394002505e-15
+    },
+    "standalone_43": {
+      "metric_error": 0.0,
+      "max_ap_error": 0.0,
+      "contribution_sum_error": 1.7763568394002505e-15
+    }
+  },
+  "selected_comparison": {
+    "42": {
+      "selected_score": 13.625639349275325,
+      "selected_ap": {
+        "OUTPUT:abstract": 0.7501393128651807,
+        "OUTPUT:artifacts": 0.24589849491605395,
+        "OUTPUT:intersection": 0.042080159881179545,
+        "OUTPUT:lowpoly": 0.6729470462675476,
+        "OUTPUT:noisy": 0.9228551731605226,
+        "OUTPUT:open": 0.24829202838000908,
+        "OUTPUT:partial": 0.7012306308459081,
+        "OUTPUT:scale": 0.16779079039870856,
+        "OUTPUT:set": 0.7042869833148488,
+        "OUTPUT:simple": 0.7886778680687149,
+        "OUTPUT:quality": 0.7361155526286416
+      },
+      "conditioned_score_delta": -0.19676996833165816,
+      "conditioned_label_delta": {
+        "OUTPUT:abstract": {
+          "f1_contribution": 0.04427169075056404,
+          "ap_delta": 0.04006221020087142
+        },
+        "OUTPUT:artifacts": {
+          "f1_contribution": 0.05448939380285906,
+          "ap_delta": -0.010976696940692032
+        },
+        "OUTPUT:intersection": {
+          "f1_contribution": 0.0,
+          "ap_delta": -0.008299571060210571
+        },
+        "OUTPUT:lowpoly": {
+          "f1_contribution": -0.019187637368762122,
+          "ap_delta": -0.0032566473948588692
+        },
+        "OUTPUT:noisy": {
+          "f1_contribution": -0.0368962649442702,
+          "ap_delta": -0.003446061290462543
+        },
+        "OUTPUT:open": {
+          "f1_contribution": -0.016809988112419596,
+          "ap_delta": -0.053243764277901284
+        },
+        "OUTPUT:partial": {
+          "f1_contribution": -0.04413911879063612,
+          "ap_delta": -0.12923029998446212
+        },
+        "OUTPUT:scale": {
+          "f1_contribution": -0.01641148411425245,
+          "ap_delta": -0.056435260883941546
+        },
+        "OUTPUT:set": {
+          "f1_contribution": 0.00950253243599529,
+          "ap_delta": 0.0035926885941662823
+        },
+        "OUTPUT:simple": {
+          "f1_contribution": 0.015910908009260774,
+          "ap_delta": 0.01002676158259852
+        },
+        "OUTPUT:quality": {
+          "f1_contribution": -0.18749999999999933,
+          "ap_delta": -0.020388052291692382
+        }
+      }
+    },
+    "43": {
+      "selected_score": 13.546129700983231,
+      "selected_ap": {
+        "OUTPUT:abstract": 0.7293689279470101,
+        "OUTPUT:artifacts": 0.24318468004846788,
+        "OUTPUT:intersection": 0.03605061179388134,
+        "OUTPUT:lowpoly": 0.6685917162098226,
+        "OUTPUT:noisy": 0.9132328691779139,
+        "OUTPUT:open": 0.24647298611087406,
+        "OUTPUT:partial": 0.6787827802469207,
+        "OUTPUT:scale": 0.1614428955518024,
+        "OUTPUT:set": 0.6945666537416753,
+        "OUTPUT:simple": 0.7949666762163501,
+        "OUTPUT:quality": 0.7423579266740088
+      },
+      "conditioned_score_delta": -0.2597539241445599,
+      "conditioned_label_delta": {
+        "OUTPUT:abstract": {
+          "f1_contribution": 0.03512313929080736,
+          "ap_delta": 0.05652716658087953
+        },
+        "OUTPUT:artifacts": {
+          "f1_contribution": 0.01672019765985017,
+          "ap_delta": -0.0006518580770614735
+        },
+        "OUTPUT:intersection": {
+          "f1_contribution": 0.0,
+          "ap_delta": -0.01003212235670553
+        },
+        "OUTPUT:lowpoly": {
+          "f1_contribution": 0.016441814425426467,
+          "ap_delta": 0.0056055525288750685
+        },
+        "OUTPUT:noisy": {
+          "f1_contribution": 0.02172539186848951,
+          "ap_delta": 0.007096467865802647
+        },
+        "OUTPUT:open": {
+          "f1_contribution": -0.020091367509207873,
+          "ap_delta": -0.04452637798959316
+        },
+        "OUTPUT:partial": {
+          "f1_contribution": -0.006875099928778024,
+          "ap_delta": -0.07959258761155685
+        },
+        "OUTPUT:scale": {
+          "f1_contribution": -0.006159903141794486,
+          "ap_delta": -0.023838388723593368
+        },
+        "OUTPUT:set": {
+          "f1_contribution": 0.008742078163553052,
+          "ap_delta": 7.933591672504292e-05
+        },
+        "OUTPUT:simple": {
+          "f1_contribution": 0.021085100642167228,
+          "ap_delta": 0.0034327516655593415
+        },
+        "OUTPUT:quality": {
+          "f1_contribution": -0.3464652756150721,
+          "ap_delta": -0.03862290392584411
+        }
+      }
+    }
+  }
+}

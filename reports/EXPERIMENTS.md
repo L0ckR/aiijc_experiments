@@ -2,6 +2,41 @@
 
 ## Результаты текущего цикла (2026-09-07)
 
+[20260907_qwen3vl4b_defects_production_fold0_r01](../experiments/ensembles/reports/20260907_qwen3vl4b_defects_production_fold0_r01/experiment.json) **historical/completed**: 10% Qwen3 для abstract/set дали **−.014453/−.010670** к production; обе отдельные метки также отрицательны. Quality точный, новые пороги fit-only, original fold0 development. No promotion.
+
+[20260907_qwen3vl4b_fold0_features_r01](../experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_features_r01/experiment.json) **historical/completed**: Qwen3 fold0, 3003 объекта; known16 features и known1521 head probabilities совпали точно. Label-blind inference готов, оценка вынесена отдельно.
+
+[20260907_qwen3vl4b_fold0_head_replay_r01](../experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_head_replay_r01/experiment.json) **historical/completed**: Qwen3 fold0, 3003 объекта; known16 features и known1521 head probabilities совпали точно. Label-blind inference готов, оценка вынесена отдельно.
+
+[20260907_normal_diffusion_response_screen_r02](../experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/experiment.json) **historical/completed**: 48 признаков реакции нормалей на сглаживание; response против raw Δ +.032195/−.018881, quality AP снизился в обоих seeds. Устойчивого общего прироста нет.
+
+[20260907_neargood_separate_quality_submission_r01](../experiments/ensembles/reports/20260907_neargood_separate_quality_submission_r01/experiment.json) **historical/completed**: два CSV669rows audited, full174cells139objects; quality-only35cells, defects exact best. LB unknown; matched fold1 не подтвердил улучшение этой ветки.
+
+[20260907_normal_diffusion_response_screen_r01](../experiments/geometry/reports/20260907_normal_diffusion_response_screen_r01/experiment.json) **historical/failed**: исходные PNG1536×1024, неверное предположение384×256 остановило запуск до cache/models; source сохранён.
+
+[20260907_neargood_quality_block_audit_fold2_r01](../experiments/ensembles/reports/20260907_neargood_quality_block_audit_fold2_r01/experiment.json) **historical/completed**: coupled +.176904 exact; separate 14.338876→14.587556, Δ+.248680; conditionalCI[.055642,.439864]. Epoch2-vs-1 caveat; audit PASS.
+
+[20260907_neargood_matched_fold1_comparison_r01](../experiments/ensembles/reports/20260907_neargood_matched_fold1_comparison_r01/experiment.json) **historical/completed**: matched standalone Δ+.047268; coupled+.045131; production-separate **−.008014**, CI[−.087598,.071180]. Положительный fold2 не подтвердился; no promotion.
+
+[20260907_neargood_matched_fold1_r01](../experiments/siglip/reports/20260907_neargood_matched_fold1_r01/experiment.json) **historical/completed**: оба сопоставимых обучения по одной эпохе завершены; 5999 train / 2965 held, 541.4/540.8 с на обучение. Оценка с раздельной калибровкой записывается отдельно.
+
+[20260907_qwen3vl4b_catboost_screen_r02](../experiments/tabular/reports/20260907_qwen3vl4b_catboost_screen_r02/experiment.json) **historical/completed**: exact old controls; Qwen3 12.367707/12.423723 vs Qwen2 12.795797/12.939533, Δ−.428090/−.515811.
+
+[20260907_qwen3vl4b_semantic_head_screen_r01](../experiments/image_backbones/reports/20260907_qwen3vl4b_semantic_head_screen_r01/experiment.json) **historical/completed**: conditioned vs zero −.239624/−.027339; abstract/set positive versus selectedSig, posthoc only. Independent audit PASS.
+
+[20260907_paired_siglip_quality_screen_r01](../experiments/ensembles/reports/20260907_paired_siglip_quality_screen_r01/experiment.json) **historical/completed**: semantic-minus-BCE+.046594/+.040891; semantic-minus-random+.023377/+.061750, но qualityAP ниже обоихконтролей. Vs originalwarm−.150685/−.020042; gateнепройден, visualscaleupневыбран.
+
+[Pair resource r02](../experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r02/experiment.json) **historical/completed**:389train-onlypairs134lowpoly/255simple,234eligiblegood; unitnorm and cosinerangeguardsPASS. r01 INVALID.
+
+[20260907_qwen3vl4b_catboost_screen_r01](../experiments/tabular/reports/20260907_qwen3vl4b_catboost_screen_r01/experiment.json) **historical/interrupted**: выбран старый six-image Qwen2 cache вместо contact sheet; остановлен до Qwen3, исходные artifacts сохранены; correctr02 ниже.
+[20260907_siglip_semantic_pair_resource_r01](../experiments/siglip/reports/20260907_siglip_semantic_pair_resource_r01/experiment.json) **rejected/completed INVALID**: cosine normalization была пропущена; исходный код и ошибочные pairs сохранены, использовать r02.
+
+[20260907_qwen3vl4b_semantic_features_r01](../experiments/image_backbones/reports/20260907_qwen3vl4b_semantic_features_r01/experiment.json) **historical/completed**:3074×3×2560,514.87с,known16 exact,peak8.39GiB; label-blind cache complete.
+
+[20260907_qwen3vl4b_resource_r01](../experiments/image_backbones/reports/20260907_qwen3vl4b_resource_r01/experiment.json) **historical/completed**:16train PASS, exactrepeat0,60.26с,peak8.39GiB; только resourcegate.
+[20260907_full_oof_refit_repair_r01](../experiments/ensembles/reports/20260907_full_oof_refit_repair_r01/experiment.json) **historical/completed**: pooled fixed no-reconciliation control14.419716. Same-label LR full Δ−.116163, defect-only+.013135; ExtraTrees full−.063731/−.115608, defect-only−.006291/−.011045. Нет устойчивого прироста по folds; это development meta-OOF, не exact production replay.
+[20260907_quality_data_priority_audit_r01](../experiments/baseline_and_other/reports/20260907_quality_data_priority_audit_r01/experiment.json) **historical/completed**: production TP/FP/FN369/187/88; solelowpoly45+simple44 дают89/187qualityFP. 17,928PNG/NPZ файлов:0exactduplicategroups; no candidatefit.
+
 [Аудит старых источников и кандидатов](../experiments/ensembles/reports/20260907_production_text_softblend_r01/source_version_audit.md), [12 веток экспертов](../experiments/ensembles/reports/20260907_production_text_softblend_r01/retrospective_expert_audit.md): доказанной случайной stale-source ошибки нет. Старые DINO counterfactuals переносили прежнюю калибровку/метамодель; контроль strong_complementarity_r01 исправлен в r02. Defects-only Stack7 файл проверен: 121 defect-ячейка, quality exact. [Независимая проверка новых весов](../experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/audit.md) прошла.
 
 [Веса по конкурсному F1](../experiments/ensembles/reports/20260907_production_defect_f1_weights_r01/experiment.json) **historical/completed**: zero replay и quality exact; learned simplex3 Δ−.063353, с text42/43 −.059418/−.054806. Все три условных CI ниже 0; сетка не уточнялась. 48 наборов коэффициентов и порогов сохранены.
@@ -870,54 +905,54 @@ LB перенесён из [leaderboard_results.json](leaderboard_results.json),
 | Каталог | Config | History | OOF файлов |
 | --- | --- | --- | ---: |
 | [experiments/baseline_and_other/models/models](../models/) | False | False | 5 |
-| [experiments/tabular/models/models_base_no_stat_control_smoke](../models_base_no_stat_control_smoke/) | True | False | 0 |
-| [experiments/tabular/models/models_base_stat_fusion](../models_base_stat_fusion/) | True | True | 1 |
-| [experiments/tabular/models/models_base_stat_fusion_smoke](../models_base_stat_fusion_smoke/) | True | False | 0 |
-| [experiments/tabular/models/models_cat2](../models_cat2/) | False | False | 1 |
-| [experiments/clip/models/models_clip_shaded12_finetune](../models_clip_shaded12_finetune/) | True | True | 1 |
-| [experiments/clip/models/models_clip_shaded12_smoke](../models_clip_shaded12_smoke/) | True | False | 0 |
-| [experiments/clip/models/models_clip_shaded_bce](../models_clip_shaded_bce/) | True | True | 1 |
-| [experiments/clip/models/models_clip_shaded_finetune](../models_clip_shaded_finetune/) | True | True | 1 |
-| [experiments/clip/models/models_clip_shaded_gradient_smoke](../models_clip_shaded_gradient_smoke/) | True | False | 0 |
-| [experiments/geometry/models/models_dgcnn_finetune_gate](../models_dgcnn_finetune_gate/) | True | True | 1 |
-| [experiments/dino/models/models_dinov2_allblocks](../models_dinov2_allblocks/) | True | True | 1 |
-| [experiments/dino/models/models_dinov2_allblocks_smoke](../models_dinov2_allblocks_smoke/) | True | False | 0 |
-| [experiments/dino/models/models_dinov2_b336_linear](../models_dinov2_b336_linear/) | True | True | 1 |
-| [experiments/dino/models/models_dinov2_b518_bce](../models_dinov2_b518_bce/) | True | True | 1 |
-| [experiments/dino/models/models_dinov2_b518_linear](../models_dinov2_b518_linear/) | True | True | 1 |
-| [experiments/dino/models/models_dinov2_finetune](../models_dinov2_finetune/) | True | True | 1 |
-| [experiments/dino/models/models_dinov2_finetune_smoke](../models_dinov2_finetune_smoke/) | True | False | 0 |
-| [experiments/dino/models/models_dinov2_finetune_update_smoke](../models_dinov2_finetune_update_smoke/) | True | False | 0 |
-| [experiments/dino/models/models_dinov2_geonorm_bce](../models_dinov2_geonorm_bce/) | True | True | 1 |
-| [experiments/dino/models/models_dinov2_geonorm_control](../models_dinov2_geonorm_control/) | True | True | 1 |
-| [experiments/dino/models/models_dinov2_local_bce](../models_dinov2_local_bce/) | True | True | 1 |
-| [experiments/dino/models/models_dinov2_stat_bce](../models_dinov2_stat_bce/) | True | True | 1 |
-| [experiments/dino/models/models_dinov2_stat_metric](../models_dinov2_stat_metric/) | True | True | 1 |
-| [experiments/dino/models/models_dinov3_bce](../models_dinov3_bce/) | True | True | 1 |
-| [experiments/dino/models/models_dinov3_finetune](../models_dinov3_finetune/) | True | False | 0 |
-| [experiments/dino/models/models_dinov3_finetune_smoke](../models_dinov3_finetune_smoke/) | True | False | 0 |
-| [experiments/image_backbones/models/models_effnet](../models_effnet/) | False | False | 4 |
-| [experiments/geometry/models/models_geometry_logloss](../models_geometry_logloss/) | False | False | 1 |
-| [experiments/geometry/models/models_meshnet_gate](../models_meshnet_gate/) | True | True | 0 |
+| [experiments/tabular/models/models_base_no_stat_control_smoke](../experiments/tabular/models/models_base_no_stat_control_smoke) | True | False | 0 |
+| [experiments/tabular/models/models_base_stat_fusion](../experiments/tabular/models/models_base_stat_fusion) | True | True | 1 |
+| [experiments/tabular/models/models_base_stat_fusion_smoke](../experiments/tabular/models/models_base_stat_fusion_smoke) | True | False | 0 |
+| [experiments/tabular/models/models_cat2](../experiments/tabular/models/models_cat2) | False | False | 1 |
+| [experiments/clip/models/models_clip_shaded12_finetune](../experiments/clip/models/models_clip_shaded12_finetune) | True | True | 1 |
+| [experiments/clip/models/models_clip_shaded12_smoke](../experiments/clip/models/models_clip_shaded12_smoke) | True | False | 0 |
+| [experiments/clip/models/models_clip_shaded_bce](../experiments/clip/models/models_clip_shaded_bce) | True | True | 1 |
+| [experiments/clip/models/models_clip_shaded_finetune](../experiments/clip/models/models_clip_shaded_finetune) | True | True | 1 |
+| [experiments/clip/models/models_clip_shaded_gradient_smoke](../experiments/clip/models/models_clip_shaded_gradient_smoke) | True | False | 0 |
+| [experiments/geometry/models/models_dgcnn_finetune_gate](../experiments/geometry/models/models_dgcnn_finetune_gate) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_allblocks](../experiments/dino/models/models_dinov2_allblocks) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_allblocks_smoke](../experiments/dino/models/models_dinov2_allblocks_smoke) | True | False | 0 |
+| [experiments/dino/models/models_dinov2_b336_linear](../experiments/dino/models/models_dinov2_b336_linear) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_b518_bce](../experiments/dino/models/models_dinov2_b518_bce) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_b518_linear](../experiments/dino/models/models_dinov2_b518_linear) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_finetune](../experiments/dino/models/models_dinov2_finetune) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_finetune_smoke](../experiments/dino/models/models_dinov2_finetune_smoke) | True | False | 0 |
+| [experiments/dino/models/models_dinov2_finetune_update_smoke](../experiments/dino/models/models_dinov2_finetune_update_smoke) | True | False | 0 |
+| [experiments/dino/models/models_dinov2_geonorm_bce](../experiments/dino/models/models_dinov2_geonorm_bce) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_geonorm_control](../experiments/dino/models/models_dinov2_geonorm_control) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_local_bce](../experiments/dino/models/models_dinov2_local_bce) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_stat_bce](../experiments/dino/models/models_dinov2_stat_bce) | True | True | 1 |
+| [experiments/dino/models/models_dinov2_stat_metric](../experiments/dino/models/models_dinov2_stat_metric) | True | True | 1 |
+| [experiments/dino/models/models_dinov3_bce](../experiments/dino/models/models_dinov3_bce) | True | True | 1 |
+| [experiments/dino/models/models_dinov3_finetune](../experiments/dino/models/models_dinov3_finetune) | True | False | 0 |
+| [experiments/dino/models/models_dinov3_finetune_smoke](../experiments/dino/models/models_dinov3_finetune_smoke) | True | False | 0 |
+| [experiments/image_backbones/models/models_effnet](../experiments/image_backbones/models/models_effnet) | False | False | 4 |
+| [experiments/geometry/models/models_geometry_logloss](../experiments/geometry/models/models_geometry_logloss) | False | False | 1 |
+| [experiments/geometry/models/models_meshnet_gate](../experiments/geometry/models/models_meshnet_gate) | True | True | 0 |
 | [models_research](../models_research/) | False | False | 0 |
-| [experiments/baseline_and_other/models/models_runA](../models_runA/) | False | False | 5 |
-| [experiments/ensembles/models/models_runB](../models_runB/) | False | False | 5 |
-| [experiments/siglip/models/models_siglip2_bce_fold1_v1](../models_siglip2_bce_fold1_v1/) | True | True | 1 |
-| [experiments/siglip/models/models_siglip2_finetune](../models_siglip2_finetune/) | True | True | 1 |
-| [experiments/siglip/models/models_siglip2_finetune_smoke](../models_siglip2_finetune_smoke/) | True | False | 0 |
-| [experiments/siglip/models/models_siglip2_fullblocks](../models_siglip2_fullblocks/) | True | True | 1 |
-| [experiments/siglip/models/models_siglip2_fullblocks_smoke](../models_siglip2_fullblocks_smoke/) | True | False | 0 |
-| [experiments/siglip/models/models_siglip2_metric_finetune_v1](../models_siglip2_metric_finetune_v1/) | True | True | 1 |
-| [experiments/siglip/models/models_siglip2_metric_smoke_v1](../models_siglip2_metric_smoke_v1/) | True | False | 0 |
-| [experiments/siglip/models/models_siglip2_metric_smoke_v2](../models_siglip2_metric_smoke_v2/) | True | False | 0 |
-| [experiments/siglip/models/models_siglip2_metric_smoke_v3](../models_siglip2_metric_smoke_v3/) | True | False | 0 |
-| [experiments/siglip/models/models_siglip2_rank_head_v1](../models_siglip2_rank_head_v1/) | True | True | 1 |
-| [experiments/siglip/models/models_siglip2_so400m_bce](../models_siglip2_so400m_bce/) | True | True | 1 |
-| [experiments/ensembles/models/models_stacking](../models_stacking/) | False | False | 2 |
+| [experiments/baseline_and_other/models/models_runA](../experiments/baseline_and_other/models/models_runA) | False | False | 5 |
+| [experiments/ensembles/models/models_runB](../experiments/ensembles/models/models_runB) | False | False | 5 |
+| [experiments/siglip/models/models_siglip2_bce_fold1_v1](../experiments/siglip/models/models_siglip2_bce_fold1_v1) | True | True | 1 |
+| [experiments/siglip/models/models_siglip2_finetune](../experiments/siglip/models/models_siglip2_finetune) | True | True | 1 |
+| [experiments/siglip/models/models_siglip2_finetune_smoke](../experiments/siglip/models/models_siglip2_finetune_smoke) | True | False | 0 |
+| [experiments/siglip/models/models_siglip2_fullblocks](../experiments/siglip/models/models_siglip2_fullblocks) | True | True | 1 |
+| [experiments/siglip/models/models_siglip2_fullblocks_smoke](../experiments/siglip/models/models_siglip2_fullblocks_smoke) | True | False | 0 |
+| [experiments/siglip/models/models_siglip2_metric_finetune_v1](../experiments/siglip/models/models_siglip2_metric_finetune_v1) | True | True | 1 |
+| [experiments/siglip/models/models_siglip2_metric_smoke_v1](../experiments/siglip/models/models_siglip2_metric_smoke_v1) | True | False | 0 |
+| [experiments/siglip/models/models_siglip2_metric_smoke_v2](../experiments/siglip/models/models_siglip2_metric_smoke_v2) | True | False | 0 |
+| [experiments/siglip/models/models_siglip2_metric_smoke_v3](../experiments/siglip/models/models_siglip2_metric_smoke_v3) | True | False | 0 |
+| [experiments/siglip/models/models_siglip2_rank_head_v1](../experiments/siglip/models/models_siglip2_rank_head_v1) | True | True | 1 |
+| [experiments/siglip/models/models_siglip2_so400m_bce](../experiments/siglip/models/models_siglip2_so400m_bce) | True | True | 1 |
+| [experiments/ensembles/models/models_stacking](../experiments/ensembles/models/models_stacking) | False | False | 2 |
 | [experiments/tabular/models/models_stat_v1](../models_stat_v1/) | False | False | 1 |
-| [experiments/geometry/models/models_topology](../models_topology/) | False | False | 1 |
-| [experiments/geometry/models/models_topology_logloss](../models_topology_logloss/) | False | False | 1 |
-| [experiments/baseline_and_other/models/models_v8](../models_v8/) | False | False | 1 |
+| [experiments/geometry/models/models_topology](../experiments/geometry/models/models_topology) | False | False | 1 |
+| [experiments/geometry/models/models_topology_logloss](../experiments/geometry/models/models_topology_logloss) | False | False | 1 |
+| [experiments/baseline_and_other/models/models_v8](../experiments/baseline_and_other/models/models_v8) | False | False | 1 |
 
 Полнота: 219 записей results/comparison и 49 корневых model-каталогов. Это не число независимых гипотез: сравнения и seed-повторы связаны исходными идентификаторами. Остальные форматы и logs-only запуски перечислены в [инвентаре](experiment_inventory.csv); их результат автоматически не выдумывается.
 

@@ -10,6 +10,8 @@ Before preparing, running, or documenting experiments, read and apply the `chall
 
 New independent runs use `experiments/<family>/reports/<unique_run_id>/experiment.json`, actual configuration/command and primary results, plus `experiments/<family>/models/<unique_run_id>/` only when needed. Register preparation and results centrally. Record protocol, metric source/key, provenance and actual execution status; never invent scores or equate a live local watcher with remote GPU activity. Do not save credentials in artifacts.
 
+For a blend that uses stat only for defects, keep separate probability tensors through calibration and inference: all 11 columns of the SigLIP/DINO mixture for quality reconciliation, and 10 columns of the stat-augmented mixture for defect thresholds. Use `src/block_calibration.py`. Replacing only the raw quality column does not isolate quality: `enforce_quality_consistency` also reads the defect columns. Historical coupled recipes remain valid experimental alternatives, but must be named explicitly and must not be described as the production separate-block recipe.
+
 The current `reports/single19_*` and `models_research/` campaign is an explicit path exception: preserve its pinned paths, document the exception in cards, and do not move its artifacts or rerun `scripts/unify_experiment_paths.py`. Do not stop live jobs for cleanup. Subagents follow the same skill; coordinate ownership of shared registry edits.
 
 ## Data Analysis Findings

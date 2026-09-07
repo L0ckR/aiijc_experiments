@@ -1,0 +1,40 @@
+{
+  "id": "20260907_neargood_matched_fold1_comparison_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Near-good weighting improves a one-epoch SigLIP model and its fixed production-style blend versus a fresh otherwise matched one-epoch control on fold1.",
+  "baseline_id": "20260907_neargood_matched_fold1_r01",
+  "created_at": "2026-09-07T17:45:35.552976Z",
+  "updated_at": "2026-09-07T18:16:07.922952Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "evaluation": "2965 fold1 OOF rows",
+    "causal_arms": "fresh matched one-epoch control versus near-good one-epoch candidate",
+    "scopes": [
+      "SigLIP standalone",
+      "historical coupled blend reconciliation",
+      "production-separate blend reconciliation"
+    ],
+    "calibration": "fresh per-arm 3-way calibration_splits seed2026; historical coupled and production-separate quality recipes both fixed before execution; every row held once",
+    "bootstrap": "500 conditional row resamples of saved cross-calibrated binaries",
+    "historical": "old queue SigLIP descriptive only; selected epoch differs",
+    "exclusions": "no HPO, training, test inference, export or held-driven choice"
+  },
+  "provenance": {
+    "runner": "scripts/neargood_matched_fold1_evaluation.py",
+    "command": "experiments/ensembles/reports/20260907_neargood_matched_fold1_comparison_r01/command.txt",
+    "device": "CPU2"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_neargood_matched_fold1_comparison_r01/config.json",
+    "runner": "scripts/neargood_matched_fold1_evaluation.py",
+    "results": "experiments/ensembles/reports/20260907_neargood_matched_fold1_comparison_r01/results.json",
+    "readme": "experiments/ensembles/reports/20260907_neargood_matched_fold1_comparison_r01/README.md",
+    "independent_audit": "experiments/ensembles/reports/20260907_neargood_matched_fold1_comparison_r01/independent_audit.json"
+  },
+  "decision": {
+    "status": "rejected",
+    "reason": "Production-separate matched fold1 delta -0.008014; standalone/coupled CIs cross zero."
+  }
+}

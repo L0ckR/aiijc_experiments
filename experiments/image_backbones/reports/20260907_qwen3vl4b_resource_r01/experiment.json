@@ -1,0 +1,71 @@
+{
+  "id": "20260907_qwen3vl4b_resource_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T17:12:26.350484+00:00",
+  "updated_at": "2026-09-07T17:27:10.366532+00:00",
+  "hypothesis": "A newer Qwen3-VL4B pretrained representation with DeepStack may capture semantic/local geometry missed by frozen Qwen2-VL2B; no challenge gain measured.",
+  "baseline_id": "20260907_vlm_semantic_features_r01",
+  "protocol": {
+    "model": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "weights": "/mnt/c/Users/doly2/ai_challenge_model_cache/qwen3_vl_4b_ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "cache": "data/qwen3vl4b_semantic_smoke_r01",
+    "output": "experiments/image_backbones/reports/20260907_qwen3vl4b_resource_r01",
+    "max_pixels": 301056,
+    "min_pixels": 200704,
+    "batch_size": 1,
+    "seed": 42,
+    "smoke_rows": 16,
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "runtime": "/tmp/ai_challenge_qwen3vl_runtime",
+    "transformers_version": "4.57.3",
+    "accelerate_version": "1.6.0",
+    "fallback": "No automatic quantization/offload. Stop on OOM; separately register CPU offload if required.",
+    "readout": [
+      "last_nonpadding_prompt_token",
+      "last_eight_nonpadding_text_tokens_mean",
+      "image_tokens_mean_at_last_language_layer"
+    ],
+    "hidden_size": 2560,
+    "max_seconds": 180,
+    "full_extraction_budget_seconds": 2700,
+    "resource_gate": "first16train only; finite nonzero descriptors, exact repeat same batch, peak GPU memory and throughput; no labels/quality metrics",
+    "render": "same original six-view normal-map contact sheet as Qwen2; same min/max pixels; native patch32 merged tokens differ from Qwen2 patch28 and must be measured, not asserted equal"
+  },
+  "provenance": {
+    "config_sha256": "f8c4b4701635fa071e0bd799e4c669f2030e3c49967cd9c24349583daa11210f",
+    "official_model_url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/tree/ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "runtime_status": "new isolated Transformers4.57.3 required; existing isolated runtime4.51.3 lacks qwen3_vl; no install yet",
+    "source_sha256": {
+      "scripts/qwen3vl4b_resource_smoke.py": "4ac85853e32c4d22675641080122362d94c9d23d8d5ece24a6be67b909c8a44b"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260907_qwen3vl4b_resource_r01/config.json",
+    "research": "experiments/image_backbones/reports/20260907_qwen3vl4b_resource_r01/README.md",
+    "official_file_manifest": "experiments/image_backbones/reports/20260907_qwen3vl4b_resource_r01/official_files.json",
+    "runner": "scripts/qwen3vl4b_resource_smoke.py",
+    "command": "experiments/image_backbones/reports/20260907_qwen3vl4b_resource_r01/command.txt",
+    "smoke_results": "experiments/image_backbones/reports/20260907_qwen3vl4b_resource_r01/smoke_results.json",
+    "integrity": "experiments/image_backbones/reports/20260907_qwen3vl4b_resource_r01/download_integrity.json",
+    "runtime": "experiments/image_backbones/reports/20260907_qwen3vl4b_resource_r01/runtime.json",
+    "log": "experiments/image_backbones/reports/20260907_qwen3vl4b_resource_r01/train.log"
+  },
+  "observations": [
+    "Read-only system inspection: /dev/shm30GiB free, RAM57GiB available, /mnt/c166GiB free, ext4 3.3GiB free.",
+    "GPU16376MiB total/4456MiB used external; BF16 model8.27GiB plus activations estimated fits batch1 but not measured.",
+    "No large download/install/GPU execution yet. Existing experiment weights and 211GiB HF cache left untouched.",
+    "PASS16train finite descriptors; repeat maxabs0; total60.261s, peak9008410112bytes. Last15rows2.050s (~.1366s/object), estimate full3074~420s plusload, not measured full runtime.",
+    "Actual294 visual tokens, prefix516; same448x672 imagepixels asQwen2, native mergedpatch differs."
+  ],
+  "execution_evidence": {
+    "stage": "official_download_and_isolated_runtime",
+    "download_session": 20220,
+    "install_session": 69875
+  }
+}
