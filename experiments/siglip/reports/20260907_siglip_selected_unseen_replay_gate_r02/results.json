@@ -1,0 +1,28 @@
+{
+  "status": "known3074_batching_diagnostic",
+  "scope": "only fixed manifest 3074 IDs; no 5890 IDs, labels, or predictions read",
+  "seed": 42,
+  "reference": "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz",
+  "warm_checkpoint": "experiments/siglip/models/20260907_siglip_visual_lora_depth_r01/warm_head.pt",
+  "r01_split49_max_abs_delta": 0.0022197961807250977,
+  "historical_contiguous64_max_abs_delta": 0.0022197961807250977,
+  "split49_vs_contiguous64_max_abs_delta": 2.9802322387695312e-08,
+  "r01_split49_binary_exact": false,
+  "historical_contiguous64_binary_exact": false,
+  "gate_tolerance_unchanged": 1e-06,
+  "diagnostic_predictions": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/known3074_batching_diagnostic.npz",
+  "mode": "diagnostic",
+  "cpu_threads": 4,
+  "interop_threads": 1,
+  "source_sha256": {
+    "config": "6ff6d7e2165dcf31fb0f96c98a97094b9f75a7ec5452ff940eb55fc14a695b4e",
+    "runner": "759abcd4cc0ee0485c031e74745e8040991cf1ab1ac4ab274781e47c1badcbbd",
+    "original_runner": "84c2d3aa6d333511a334138f393dd7e967391f8095446006c5d24f52af7ac597",
+    "manifest": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "package": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+    "cache_ids": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "warm42": "237337766c3d4b5f13784e97b6f72932f95f7bb4805a59d1245f62270cf2a5ea",
+    "selected42": "8cab72ff600ecae397dd6494f345cc4cef662ec98de39de1054444e3d663726a",
+    "selected43": "3da774ef16cfb306031216a84b3897fe3479e52c91dbdb4f9058241c7088ee2b"
+  }
+}

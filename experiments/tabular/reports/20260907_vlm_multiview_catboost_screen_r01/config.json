@@ -1,0 +1,32 @@
+{
+  "output": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01",
+  "models": "experiments/tabular/models/20260907_vlm_multiview_catboost_screen_r01",
+  "split_manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "qwen_cache": "data/qwen2_vl_multiview_semantic_screen_r01",
+  "geometry_package": "reports/single19_sam_package/data.npz",
+  "seeds": [
+    42,
+    43
+  ],
+  "arms": {
+    "geometry_only": {
+      "features": "pre-cleaned fullmask geometry g, 766 columns"
+    },
+    "qwen4608_plus_geometry": {
+      "features": "direct frozen Qwen2-VL 3x1536 flattened (no PCA) plus same 766 geometry columns"
+    }
+  },
+  "catboost": {
+    "loss_function": "MultiLogloss",
+    "iterations": 300,
+    "depth": 5,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10,
+    "border_count": 64,
+    "thread_count": 4,
+    "task_type": "CPU",
+    "early_stopping": false
+  },
+  "calibration": "Per arm and seed, optimize_quality_blend fit solely on calibration 500 labels. No weights, features, or hyperparameters are selected on screen."
+}

@@ -1,0 +1,67 @@
+{
+  "audit_status": "blocked_before_run",
+  "scope": "Read-only pre-run audit of the fixed set/noisy/partial defect holdout and saved stat10 fold0 comparator.",
+  "material_blockers": [
+    {
+      "severity": "fatal",
+      "condition": "The configured baseline_gate must exist with status gate_passed before prediction.",
+      "finding": "The configured results.json does not exist. Its completed predecessor failure.json records seed42 raw-probability max_abs=0.0022197961807250977 versus the predeclared 1e-6 limit; no canonical replay head was saved. The configured base-head paths therefore are not valid completed gate artifacts.",
+      "remedy": "Do not run this prepared command. Create a separately registered reconstruction/gate with an explained numerical recipe and predeclared acceptance criteria; point a new holdout run at its passed immutable artifacts. Do not relax this failed gate in place."
+    }
+  ],
+  "audit_matrix": [
+    {
+      "reference": "reconstructed selected SigLIP baseline",
+      "evaluation_group": "primary_fold0",
+      "rows": 3003,
+      "arms": ["set_w0.25", "noisy_w1", "partial_w1", "union"],
+      "quality": "frozen per seed to reconstructed selected-baseline binary",
+      "defect_thresholds": "reused from calibration500 for the corresponding fixed source arm",
+      "interpretation": "Transfer diagnostic on rows unseen by these heads, but the three labels were chosen post hoc from old screen1021 and fold0 has informed the wider project. Report descriptive deltas and conditional intervals only."
+    },
+    {
+      "reference": "reconstructed selected SigLIP baseline",
+      "evaluation_group": "secondary_unseen5890",
+      "rows": 5890,
+      "arms": ["set_w0.25", "noisy_w1", "partial_w1", "union"],
+      "quality": "frozen per seed to reconstructed selected-baseline binary",
+      "defect_thresholds": "same frozen calibration500 thresholds",
+      "interpretation": "Broader transfer diagnostic. It contains all 3003 primary fold0 rows, so it is not an independent replication of primary_fold0."
+    },
+    {
+      "reference": "saved stat10 crossfit decisions",
+      "evaluation_group": "secondary_production_fold0",
+      "rows": 3003,
+      "arms": ["set_w0.25", "noisy_w1", "partial_w1", "union"],
+      "quality": "exact saved stat10-reference quality column",
+      "defects": "only selected expert columns spliced; every other saved stat10 column exact",
+      "interpretation": "Most operationally relevant local comparator, but binary-only: F1/score deltas are valid; probability AP and recalibration comparisons are unavailable."
+    }
+  ],
+  "conditions_verified_in_source": {
+    "prediction_phase_reads_no_target_labels": true,
+    "evaluation_requires_committed_prediction_hash_and_source_hashes": true,
+    "fixed_weights": {"OUTPUT:set": 0.25, "OUTPUT:noisy": 1.0, "OUTPUT:partial": 1.0},
+    "quality_binary_asserted_exact_for_each_arm": true,
+    "nonselected_columns_asserted_exact_for_production_splices": true,
+    "contribution_formula": "10 * label_support / total_defect_support * (arm_F1 - baseline_F1)",
+    "contribution_sum_condition": "With exact quality and unchanged nonselected defects, the ten defect contributions must sum to score delta up to floating-point tolerance; this must be checked after evaluation."
+  },
+  "selection_and_inference_limits": [
+    "The candidate labels set/noisy/partial are post-hoc survivors from screen1021. Their holdout estimates must not be presented as if the labels were chosen before all development outcomes.",
+    "Seeds 42 and 43 are two trained heads evaluated on the same rows, not independent validation datasets. Agreement across them is a robustness check only.",
+    "Paired row bootstrap intervals condition on the trained heads, frozen thresholds, post-hoc label choice, and dataset. They omit training, calibration, and selection uncertainty and are not promotion-grade confidence intervals.",
+    "primary_fold0 is a subset of secondary_unseen5890; do not combine their intervals or call them two independent confirmations.",
+    "No threshold refit occurs in this runner. The inherited per-label thresholds came from calibration500, while the decision to retain these three labels came from screen1021."
+  ],
+  "production_reference_lineage": {
+    "path": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+    "sha256": "06534b20256ab45765b9e93a699f395f83151c8856559bc9cb36c1f30a890e11",
+    "contract": "3003 unique item IDs and an int8 binary matrix [3003,11] in TARGET_COLUMNS order",
+    "origin": "Derived by export_defect_only_stat.py from 20260907_fullrefit_stat_pair_r01 crossfit predictions: stat10 defect decisions plus the baseline quality decisions.",
+    "calibration_lineage": "The upstream stat-pair report documents three-part fit-only crossfit calibration on fold0. Thus each saved crossfit row is evaluated under a recipe calibrated outside its held partition.",
+    "replayed_local_score": 14.389712622909837,
+    "comparability": "Suitable as a saved fold0 binary production-recipe comparator after exact ID reindexing and score replay. It is not the 669-row leaderboard submission and does not carry raw probabilities. The stat10 choice itself was a prior post-hoc development choice."
+  },
+  "decision": "Blocked: the current configured baseline reconstruction gate has already failed, so the runner cannot validly reach prediction. The evaluation design is otherwise internally guarded, subject to the stated post-hoc and dependence limits."
+}

@@ -1,0 +1,70 @@
+{
+  "id": "20260907_siglip_visual_lora_depth_smoke_r02",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Test larger microbatch at the same effective4objects/update using only first16train; choose runtime setting before any full-run score.",
+  "baseline_id": "20260907_siglip_visual_lora_depth_smoke_r01",
+  "created_at": "2026-09-07T14:11:33.075113+00:00",
+  "updated_at": "2026-09-07T14:21:51.579442+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "11labels BCEsqrtposweights",
+    "split": "first16train only",
+    "fold": 2,
+    "seed": 42,
+    "preprocessing": "six originalviews,384bicubic,mean/std.5; noflip/crop; selectedgeometry766masked408active, fitted ontrain",
+    "warm_start": "smoke only16train1CPUepoch",
+    "training": "rank4 last4/all27, batch4 accumulation1 = effective4, evalbatch8; first16train only",
+    "calibration": null,
+    "metric": "throughput/peakmemory/noheldscores",
+    "gate": "Resource-only feasibility; no task metric"
+  },
+  "provenance": {
+    "command": "HF_HUB_OFFLINE=1 .venv/bin/python scripts/visual_lora_screen.py --config experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/config.json",
+    "device": "RTX4070TiSUPER16GB, not launched",
+    "code_entry": "scripts/visual_lora_screen.py",
+    "backbone_parameters": 428256704,
+    "all_adapter_parameters": 746496,
+    "last4_adapter_parameters": 110592,
+    "deadline_seconds": 300,
+    "sha256": {
+      "scripts/visual_lora_screen.py": "24cbf3d859caf0f935501f5eef3fcc89df0590a6cfab3f09b71161a2c366b897",
+      "src/visual_lora.py": "6adb160085b65c5ad656b1ac2991041703666b30ecf9651cc45a2997448de3d7",
+      "tests/test_visual_lora.py": "cd53213ebafdc233f73832c6834a9cccef50ad6ec4f9e42840466b81570cd6e2",
+      "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/config.json": "839f0f10006ba3d6c2002def6ce067ae8832acf69720c8a8cfa04f64ba27a767",
+      "src/pretrained_policy.py": "7de4974afad380fe3d54e3c63bee9f6329de3c7dd5a0ecdb85ccb676ac467a37"
+    },
+    "pretrained_revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+    "source_sha256": {
+      "scripts/visual_lora_screen.py": "24cbf3d859caf0f935501f5eef3fcc89df0590a6cfab3f09b71161a2c366b897",
+      "src/visual_lora.py": "6adb160085b65c5ad656b1ac2991041703666b30ecf9651cc45a2997448de3d7",
+      "tests/test_visual_lora.py": "cd53213ebafdc233f73832c6834a9cccef50ad6ec4f9e42840466b81570cd6e2",
+      "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/config.json": "839f0f10006ba3d6c2002def6ce067ae8832acf69720c8a8cfa04f64ba27a767",
+      "src/pretrained_policy.py": "7de4974afad380fe3d54e3c63bee9f6329de3c7dd5a0ecdb85ccb676ac467a37",
+      "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/config.json": "82bb568c0bea88a4b0bb9ae76baadb1febc114a34df8dece663dd6fc297df655"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/command.txt",
+    "runner": "scripts/visual_lora_screen.py",
+    "helper": "src/visual_lora.py",
+    "tests": "tests/test_visual_lora.py",
+    "smoke_results_json": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/smoke_results.json",
+    "progress_json": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/progress.json",
+    "train_log": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/train.log",
+    "provenance_json": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/provenance.json",
+    "train_last4_json": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/train_last4.json",
+    "train_all_json": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/train_all.json"
+  },
+  "observations": [
+    "Resource adjustment at unchanged effectivebatch4 before any held/model score.",
+    "Priorbatch1/accum4 smoke completed: all median.2271s/object,peak2.43GB; largerbatch8inference may improvethroughput."
+  ],
+  "decision": {
+    "status": "resource_pass",
+    "reason": "Both adapter depths fit memory on16train rows; no held rows or task score. Original batch1/accum4 retained for full comparison."
+  }
+}

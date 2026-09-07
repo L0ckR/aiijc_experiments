@@ -1,0 +1,20 @@
+{
+  "output": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01",
+  "models": "experiments/siglip/models/20260907_siglip_head_update_regime_cpu_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "package": "reports/single19_sam_package/data.npz",
+  "labels": "data/AIC_data/train.csv",
+  "cache": "data/siglip2_so400m384",
+  "seed42_warm_checkpoint": "experiments/siglip/models/20260907_siglip_visual_lora_depth_r01/warm_head.pt",
+  "seed42_cached_warm_predictions": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_r01/cached_warm_cpu.npz",
+  "seeds": [42, 43],
+  "arms": {
+    "microbatch1_acc4": {"batch_size": 1, "accumulation": 4, "expected_updates": 389},
+    "microbatch1_acc64": {"batch_size": 1, "accumulation": 64, "expected_updates": 25}
+  },
+  "threads": 4,
+  "deadline_seconds": 180,
+  "bootstrap_draws": 500,
+  "bootstrap_seed": 20260907,
+  "protocol": "CPU only. Fixed8epoch warm BCE sqrt-posweight FrozenViewHead then one extra head-only epoch at lr1e-4/wd.01, same fixed seed-specific row order and microbatch1. Accumulation window and update count vary together; this is an optimization-regime check, not isolated batch-size attribution."
+}

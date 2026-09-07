@@ -1,0 +1,45 @@
+{
+  "id": "20260907_siglip_head_update_regime_cpu_r02",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Correcting seed43 warm DataLoader shuffling to the original fixed8epoch recipe validates whether the conservative B1/acc64 update regime remains preferable to B1/acc4.",
+  "baseline_id": "20260907_siglip_head_update_regime_cpu_r01 corrected warm43",
+  "created_at": "2026-09-07T15:02:09.070454Z",
+  "updated_at": "2026-09-07T15:32:12.953064+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "candidate fixed regime only; not promoted",
+  "protocol": {
+    "correction": "r01 repeated one fixed seed43 order across eight warm epochs; r02 uses original visual_lora_screen DataLoader(shuffle=True, generator=seed) whose generator advances each epoch. Seed42 remains exact saved warm.",
+    "data": "CPU cached SigLIP2304+geometry766; train1553/cal500/screen1021",
+    "arms": "same fixed B1/acc4=389 versus B1/acc64=25 extra-head updates; no HPO",
+    "calibration": "cal500-only optimize_quality_blend"
+  },
+  "provenance": {
+    "runner": "scripts/siglip_head_update_regime_cpu_r02.py",
+    "config": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/command.txt",
+    "r01": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/results.json",
+    "post_run_runner_sha256": "63dc017756e90724bb125b0175c9ab9a0b30d7c02e38548209358cfc8e8798ef",
+    "post_run_hash_observed_at": "2026-09-07T15:32:12.953064+00:00"
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/command.txt",
+    "results": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/results.json",
+    "predictions": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/predictions.npz",
+    "log": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/train.log",
+    "models": "experiments/siglip/models/20260907_siglip_head_update_regime_cpu_r02",
+    "independent_audit.json": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/independent_audit.json",
+    "INDEPENDENT_AUDIT.md": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/INDEPENDENT_AUDIT.md",
+    "README.md": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/README.md"
+  },
+  "observations": [
+    "Completed in 31.214 CPU seconds. Seed42 warm is the exact saved head (score 13.625639); reconstructed seed43 original-shuffle warm is 13.546130, matching the historical selected baseline.",
+    "Corrected warm score deltas: B1/acc4 -0.155754 (seed42), -0.145053 (seed43); B1/acc64 +0.028812 (seed42), -0.053188 (seed43).",
+    "Direct B1/acc64 minus B1/acc4 is +0.184566 (seed42) and +0.091865 (seed43), but both paired-bootstrap 95% CIs include zero. Both extra arms are below corrected warm for seed43.",
+    "Use B1/acc64 only as a conservative fixed regime candidate for a subsequent visual-LoRA run; this measures accumulation and update count together, not a causal batch-size effect.",
+    "r01 remains preserved as within-seed paired evidence but is not an exact original warm43 reproduction.",
+    "r02 results source_sha256 inherits the r01 helper sources; corrected r02 runner itself was not separately hash-pinned before execution. Its current bytes are recorded post-run, and shuffle correction/warm-output parity independently audited. Do not describe the post-run hash as a pre-run pin."
+  ]
+}

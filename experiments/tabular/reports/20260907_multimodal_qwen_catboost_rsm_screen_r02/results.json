@@ -1,0 +1,164 @@
+{
+  "protocol": "Fixed matched development screen. Unlabelled mean/max/sample-std pooling over frozen six-view SigLIP and DINO descriptors; no PCA or probability-level compression. CatBoost trains only 1553 rows; per-arm calibration-only optimize_quality_blend on 500 rows.",
+  "rows": {
+    "train": 1553,
+    "calibration": 500,
+    "screen": 1021
+  },
+  "records": [
+    {
+      "seed": 42,
+      "arm": "siglip_dino_geometry",
+      "input_dimensions": 13822,
+      "screen_metrics": {
+        "quality_f1": 0.6876971608832808,
+        "artefacts_f1": 0.6358186061440453,
+        "score": 13.23515767027326
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.6000000000000001,
+        "rule": "product",
+        "thresholds": [
+          0.2419208586215973,
+          0.19672700762748718,
+          0.0127814169973135,
+          0.12876076996326447,
+          0.09541456401348114,
+          0.026770692318677902,
+          0.1269206702709198,
+          0.014928659424185753,
+          0.11853761970996857,
+          0.11208567023277283,
+          0.38572248816490173
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7730061349693251,
+          "artefacts_f1": 0.6727562217898331,
+          "score": 14.457623567591583
+        }
+      },
+      "model_sha256": "63d24494c4ab52d04b0ab4afacf1ea5a1e5621e408d7f5dd7e242b41f64d48dc"
+    },
+    {
+      "seed": 42,
+      "arm": "siglip_dino_geometry_qwen",
+      "input_dimensions": 18430,
+      "screen_metrics": {
+        "quality_f1": 0.6631016042780749,
+        "artefacts_f1": 0.6583861135280635,
+        "score": 13.214877178061384
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.9,
+        "rule": "max",
+        "thresholds": [
+          0.1804734766483307,
+          0.03478904813528061,
+          0.009689150378108025,
+          0.09342750906944275,
+          0.27755093574523926,
+          0.05515865236520767,
+          0.0976044237613678,
+          0.02677236869931221,
+          0.19236883521080017,
+          0.23148241639137268,
+          0.16928866505622864
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7309644670050761,
+          "artefacts_f1": 0.6780708238118914,
+          "score": 14.090352908169677
+        }
+      },
+      "model_sha256": "1d596db7a5f7616b3d0af60285f424567f02ba082bbf531b56092fb8a92bccd9"
+    },
+    {
+      "seed": 43,
+      "arm": "siglip_dino_geometry",
+      "input_dimensions": 13822,
+      "screen_metrics": {
+        "quality_f1": 0.6819672131147541,
+        "artefacts_f1": 0.6558885351417947,
+        "score": 13.378557482565487
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.5,
+        "rule": "max",
+        "thresholds": [
+          0.11340586096048355,
+          0.03162015974521637,
+          0.006975711323320866,
+          0.10991786420345306,
+          0.22427773475646973,
+          0.05399743467569351,
+          0.07091319561004639,
+          0.02097921073436737,
+          0.210933119058609,
+          0.19034196436405182,
+          0.5025799870491028
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7421383647798742,
+          "artefacts_f1": 0.6789753813728245,
+          "score": 14.211137461526988
+        }
+      },
+      "model_sha256": "191ddd98021097d921a3126c86907b7412250cbe0d6abec25bec611effb90047"
+    },
+    {
+      "seed": 43,
+      "arm": "siglip_dino_geometry_qwen",
+      "input_dimensions": 18430,
+      "screen_metrics": {
+        "quality_f1": 0.6666666666666666,
+        "artefacts_f1": 0.6471029702265668,
+        "score": 13.137696368932335
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.65,
+        "rule": "max",
+        "thresholds": [
+          0.34002506732940674,
+          0.18237142264842987,
+          0.011063391342759132,
+          0.15640240907669067,
+          0.33881479501724243,
+          0.048762209713459015,
+          0.16493865847587585,
+          0.03584272414445877,
+          0.3293227255344391,
+          0.1309119313955307,
+          0.40376242995262146
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7664670658682635,
+          "artefacts_f1": 0.6766060039909114,
+          "score": 14.430730698591749
+        }
+      },
+      "model_sha256": "ae29f77ac7e465d13899830474cb798eb4a6ccf204c605fbb1a140eaf22e6827"
+    }
+  ],
+  "delta_qwen_minus_control": {
+    "42": -0.020280492211876222,
+    "43": -0.24086111363315155
+  },
+  "mean_delta": -0.13057080292251388,
+  "seconds": 452.8551759959664,
+  "source_sha256": {
+    "manifest": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "labels": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "siglip_features": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "siglip_ids": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "dino_features": "21fda91e099a0f5cb0f594e2b6c1f9023df33ecf148d63c8ff1acc1855f4895f",
+    "dino_ids": "fe6c0a42739ebdc930df999b3ae1f555a0057c8879a12ba59c3bbf173edf3c5e",
+    "qwen_features": "a67cd1c546665c1a924a3387c5fa6e996e9db1b9c76a0a8ea255de43bdc9f1ef",
+    "qwen_ids": "296976cdd1f9f196bf0a6abb7bfa3681b98bef83bcc2951f6386eee92f89ee11",
+    "geometry_package": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8"
+  },
+  "primary_predictions_sha256": "c19ce6e336a4e9624dd258ddd0c1700e48e137ae8e3fc981d7922091a32b0ddb"
+}

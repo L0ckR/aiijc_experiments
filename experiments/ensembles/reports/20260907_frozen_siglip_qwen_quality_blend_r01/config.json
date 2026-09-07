@@ -1,0 +1,20 @@
+{
+  "output": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "baseline": {
+    "42": "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz",
+    "43": "experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz"
+  },
+  "qwen_quality_expert": {
+    "42": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/siglip_dino_geometry_qwen_seed42.npz",
+    "43": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/siglip_dino_geometry_qwen_seed43.npz"
+  },
+  "seeds": [42, 43],
+  "recipes": {
+    "A_siglip_090_qwen_quality_010": {"siglip": 0.9, "qwen_quality_only": 0.1},
+    "B_siglip_080_qwen_quality_020": {"siglip": 0.8, "qwen_quality_only": 0.2}
+  },
+  "calibration": "For every predeclared recipe and seed, rerun existing calibration500-only optimize_quality_blend on frozen SigLIP defects plus the mixed quality p11. Screen1021 is evaluation only.",
+  "bootstrap": {"draws": 1000, "seed": 20260907, "kind": "paired conditional screen bootstrap"}
+}

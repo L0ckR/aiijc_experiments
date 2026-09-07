@@ -1,0 +1,65 @@
+{
+  "id": "20260907_siglip_visual_lora_head_control_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "The extra jointly trained head epoch explains part or all of visual-LoRA arms relative to warm; a head-only matched control isolates adapter contribution.",
+  "baseline_id": "20260907_siglip_visual_lora_depth_r01",
+  "created_at": "2026-09-07T14:23:22.415292+00:00",
+  "updated_at": "2026-09-07T14:43:18.052638+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "diagnostic_completed",
+    "reason": "Head-only extra epoch score13.530833 vswarm13.669082 (-.138249); last4LoRA adds+.016568 overheadonly, allLoRA-.205351. Does not establish an improvement."
+  },
+  "protocol": {
+    "data": "same 1553train/500cal/1021screen package and actual six-view PNGs",
+    "initialization": "exact depth-r01 warm_head.pt",
+    "training": "head only; frozen backbone and disabled LoRA; batch1 accumulation4; one epoch; 389 optimizer steps; lr1e-4 wd.01 BCE sqrt train-only pos weights",
+    "order": "exact depth-r01 train_order.json",
+    "evaluation": "image path eval batch2 before and after head epoch; cal500 optimize_quality_blend; screen1021 once",
+    "comparisons": "warm, last4, all depth-r01; fixed, no HPO"
+  },
+  "provenance": {
+    "device": "GPU planned, not launched",
+    "source_sha256": {
+      "experiments/siglip/models/20260907_siglip_visual_lora_depth_r01/warm_head.pt": "237337766c3d4b5f13784e97b6f72932f95f7bb4805a59d1245f62270cf2a5ea",
+      "experiments/siglip/reports/20260907_siglip_visual_lora_depth_r01/train_order.json": "b7d2e63b8b9d5512899e31f7492137be910d606bf969ab79f7a50284f735199e",
+      "reports/single19_sam_package/data.npz": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+      "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+      "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+      "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f"
+    },
+    "config": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/command.txt",
+    "runner_sha256": "35447b24a16d42879635b844387ec1e67b7af1a57326c52ac658bd453ae3ae75",
+    "execution_check": {
+      "pid": 709401,
+      "started_at": "2026-09-07T14:32:21.680000+00:00",
+      "checked_at": "2026-09-07T14:34:58.682520+00:00"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/command.txt",
+    "planned_runner": "scripts/visual_lora_head_control.py",
+    "planned_results": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/results.json",
+    "planned_checkpoint": "experiments/siglip/models/20260907_siglip_visual_lora_head_control_r01/head_only.pt",
+    "planned_probabilities": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/head_only.npz",
+    "runner": "scripts/visual_lora_head_control.py",
+    "results_json": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/results.json",
+    "train_log": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/train.log",
+    "provenance_json": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/provenance.json",
+    "progress_json": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/progress.json",
+    "warm_replay_npz": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/warm_replay.npz",
+    "head_only_npz": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/head_only.npz",
+    "readme": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/README.md",
+    "INDEPENDENT_AUDIT_md": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/INDEPENDENT_AUDIT.md",
+    "independent_audit_json": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/independent_audit.json"
+  },
+  "observations": [
+    "Prepared only. GPU execution is intentionally deferred while depth-r01 is active.",
+    "CPU alignment check confirms exact 1553-row train order and 389 accumulation groups. Python compilation passed.",
+    "RNG matches depth arms: explicit DataLoader generator and torch.manual_seed immediately before model.train. Warm replay must have exact-zero probability delta and exact IDs/labels before training."
+  ]
+}

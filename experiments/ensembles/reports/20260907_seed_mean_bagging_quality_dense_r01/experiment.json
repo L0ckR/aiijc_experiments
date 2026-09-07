@@ -1,0 +1,40 @@
+{
+  "id": "20260907_seed_mean_bagging_quality_dense_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Averaging two seed probability outputs before calibration may reduce threshold instability where quality AP consistently improved but single-seed F1 effects disagreed.",
+  "baseline_id": "mean raw selected SigLIP42/43 and mean raw dense-zero42/43",
+  "created_at": "2026-09-07T14:59:18.684295Z",
+  "updated_at": "2026-09-07T15:27:59.997150+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "All three raw-probability seed-mean candidates improve quality AP but reduce screen score; fixed Qwen .1/ .2 deltas are -.044182/-.088667 and dense top8 delta is -.106052."
+  },
+  "protocol": {
+    "split": "calibration500/screen1021 fixed manifest",
+    "checks": "fixed .1/.2 Qwen p11 mixtures with exact mean-SigLIP defects; separate all-target dense top8-vs-zero check",
+    "averaging": "raw probabilities first; then independent calibration500-only optimize_quality_blend; thresholds/binaries never averaged",
+    "evaluation": "screen score, quality AP, FP/FN and paired bootstrap; no HPO or best-weight selection"
+  },
+  "provenance": {
+    "runner": "scripts/seed_mean_bagging_quality_dense.py",
+    "config": "experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/command.txt"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/command.txt",
+    "log": "experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/train.log",
+    "results": "experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/results.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/results.json"
+  },
+  "observations": [
+    "Completed from existing NPZ files; no model training or GPU use.",
+    "Raw seed averaging improved quality AP +.004882/+ .002627 for Qwen .1/.2 and +.003656 for dense top8, but score deltas are negative. Ten SigLIP defect binaries remain exact for both Qwen blends.",
+    "This is variance-reduction evaluation on reused development predictions, not a claim that averaging per-seed scores makes a new model."
+  ]
+}

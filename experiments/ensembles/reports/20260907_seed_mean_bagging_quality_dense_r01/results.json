@@ -1,0 +1,272 @@
+{
+  "status": "completed",
+  "protocol": "Arithmetic mean of two raw probability matrices is formed before any calibration. Each baseline/candidate receives its own calibration500-only optimize_quality_blend; screen1021 is evaluation only and binary decisions/thresholds are never averaged.",
+  "rows": {
+    "calibration": 500,
+    "screen": 1021
+  },
+  "checks": [
+    {
+      "check": "siglip090_qwen010",
+      "baseline": {
+        "metrics": {
+          "quality_f1": 0.7098976109215017,
+          "artefacts_f1": 0.6614719809826578,
+          "score": 13.713695919041594
+        },
+        "quality_ap": 0.746424205452949,
+        "quality_confusion": {
+          "fp": 32,
+          "fn": 53,
+          "tp": 104,
+          "tn": 832
+        },
+        "calibration": {
+          "alpha": 0.8500000000000001,
+          "rule": "max",
+          "thresholds": [
+            0.5790175199508667,
+            0.4607551693916321,
+            0.5841132402420044,
+            0.2553844749927521,
+            0.5107734203338623,
+            0.4602621793746948,
+            0.6469802856445312,
+            0.1994009017944336,
+            0.6876082420349121,
+            0.470805823802948,
+            0.6198500394821167
+          ],
+          "metrics_reused_for_threshold_selection": {
+            "quality_f1": 0.76,
+            "artefacts_f1": 0.6868396837720071,
+            "score": 14.468396837720071
+          }
+        }
+      },
+      "candidate": {
+        "metrics": {
+          "quality_f1": 0.7054794520547946,
+          "artefacts_f1": 0.6614719809826578,
+          "score": 13.669514330374524
+        },
+        "quality_ap": 0.7513065949696575,
+        "quality_confusion": {
+          "fp": 32,
+          "fn": 54,
+          "tp": 103,
+          "tn": 832
+        },
+        "calibration": {
+          "alpha": 0.8500000000000001,
+          "rule": "max",
+          "thresholds": [
+            0.5790175199508667,
+            0.4607551693916321,
+            0.5841132402420044,
+            0.2553844749927521,
+            0.5107734203338623,
+            0.4602621793746948,
+            0.6469802856445312,
+            0.1994009017944336,
+            0.6876082420349121,
+            0.470805823802948,
+            0.5802973508834839
+          ],
+          "metrics_reused_for_threshold_selection": {
+            "quality_f1": 0.76,
+            "artefacts_f1": 0.6868396837720071,
+            "score": 14.468396837720071
+          }
+        }
+      },
+      "score_delta": -0.04418158866707067,
+      "quality_f1_delta": -0.004418158866707156,
+      "quality_ap_delta": 0.004882389516708496,
+      "paired_screen_bootstrap95": [
+        -0.15011012927061032,
+        0.0
+      ],
+      "defect_screen_binaries_exact": true
+    },
+    {
+      "check": "siglip080_qwen020",
+      "baseline": {
+        "metrics": {
+          "quality_f1": 0.7098976109215017,
+          "artefacts_f1": 0.6614719809826578,
+          "score": 13.713695919041594
+        },
+        "quality_ap": 0.746424205452949,
+        "quality_confusion": {
+          "fp": 32,
+          "fn": 53,
+          "tp": 104,
+          "tn": 832
+        },
+        "calibration": {
+          "alpha": 0.8500000000000001,
+          "rule": "max",
+          "thresholds": [
+            0.5790175199508667,
+            0.4607551693916321,
+            0.5841132402420044,
+            0.2553844749927521,
+            0.5107734203338623,
+            0.4602621793746948,
+            0.6469802856445312,
+            0.1994009017944336,
+            0.6876082420349121,
+            0.470805823802948,
+            0.6198500394821167
+          ],
+          "metrics_reused_for_threshold_selection": {
+            "quality_f1": 0.76,
+            "artefacts_f1": 0.6868396837720071,
+            "score": 14.468396837720071
+          }
+        }
+      },
+      "candidate": {
+        "metrics": {
+          "quality_f1": 0.7010309278350515,
+          "artefacts_f1": 0.6614719809826578,
+          "score": 13.625029088177092
+        },
+        "quality_ap": 0.7490515573305444,
+        "quality_confusion": {
+          "fp": 32,
+          "fn": 55,
+          "tp": 102,
+          "tn": 832
+        },
+        "calibration": {
+          "alpha": 0.8500000000000001,
+          "rule": "max",
+          "thresholds": [
+            0.5790175199508667,
+            0.4607551693916321,
+            0.5841132402420044,
+            0.2553844749927521,
+            0.5107734203338623,
+            0.4602621793746948,
+            0.6469802856445312,
+            0.1994009017944336,
+            0.6876082420349121,
+            0.470805823802948,
+            0.5374998450279236
+          ],
+          "metrics_reused_for_threshold_selection": {
+            "quality_f1": 0.76,
+            "artefacts_f1": 0.6868396837720071,
+            "score": 14.468396837720071
+          }
+        }
+      },
+      "score_delta": -0.08866683086450244,
+      "quality_f1_delta": -0.008866683086450222,
+      "quality_ap_delta": 0.0026273518775954408,
+      "paired_screen_bootstrap95": [
+        -0.3026530182780199,
+        0.08826366266627751
+      ],
+      "defect_screen_binaries_exact": true
+    },
+    {
+      "check": "dense_seedmean_top8_vs_zero",
+      "baseline": {
+        "metrics": {
+          "quality_f1": 0.7086092715231788,
+          "artefacts_f1": 0.6655785107445807,
+          "score": 13.741877822677594
+        },
+        "quality_ap": 0.755414298495485,
+        "quality_confusion": {
+          "fp": 38,
+          "fn": 50,
+          "tp": 107,
+          "tn": 826
+        },
+        "calibration": {
+          "alpha": 0.8,
+          "rule": "max",
+          "thresholds": [
+            0.652249276638031,
+            0.7587658166885376,
+            0.5149493217468262,
+            0.3016510009765625,
+            0.5192827582359314,
+            0.35454726219177246,
+            0.7159264087677002,
+            0.40468090772628784,
+            0.6600246429443359,
+            0.3732452094554901,
+            0.5759216547012329
+          ],
+          "metrics_reused_for_threshold_selection": {
+            "quality_f1": 0.7432432432432432,
+            "artefacts_f1": 0.6831096473760769,
+            "score": 14.263528906193201
+          }
+        }
+      },
+      "candidate": {
+        "metrics": {
+          "quality_f1": 0.7023411371237458,
+          "artefacts_f1": 0.6612414521939157,
+          "score": 13.635825893176614
+        },
+        "quality_ap": 0.7590703359942701,
+        "quality_confusion": {
+          "fp": 37,
+          "fn": 52,
+          "tp": 105,
+          "tn": 827
+        },
+        "calibration": {
+          "alpha": 0.9500000000000001,
+          "rule": "product",
+          "thresholds": [
+            0.5383878946304321,
+            0.775251030921936,
+            0.4635952115058899,
+            0.32182055711746216,
+            0.5190764665603638,
+            0.09637987613677979,
+            0.7241150140762329,
+            0.34316375851631165,
+            0.6426620483398438,
+            0.3606702983379364,
+            0.612031102180481
+          ],
+          "metrics_reused_for_threshold_selection": {
+            "quality_f1": 0.738255033557047,
+            "artefacts_f1": 0.6860086415019198,
+            "score": 14.242636750589668
+          }
+        }
+      },
+      "score_delta": -0.10605192950098008,
+      "quality_f1_delta": -0.0062681343994329675,
+      "quality_ap_delta": 0.0036560374987850697,
+      "paired_screen_bootstrap95": [
+        -0.3120455034436434,
+        0.09294176204218038
+      ],
+      "defect_screen_binaries_exact": false
+    }
+  ],
+  "source_sha256": {
+    "config": "0e20c7b8aee5bf4f023f123412c9b33f990867bcbd74fae5136490fb030eda6d",
+    "manifest": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "labels": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "siglip_42": "8cab72ff600ecae397dd6494f345cc4cef662ec98de39de1054444e3d663726a",
+    "qwen_42": "6639c66c73ab8ddada0eda1822977d7938a008430f7497f4c0d113afeb78bef1",
+    "dense_zero_42": "9b72679e6986363441b1a34f77f1e38147daab3c2b5f5468f3c73de1b1a566ea",
+    "dense_top8_42": "a35746984629982b06165e051506c306a00284b97bd588844d6494e5874ee8a0",
+    "siglip_43": "3da774ef16cfb306031216a84b3897fe3479e52c91dbdb4f9058241c7088ee2b",
+    "qwen_43": "d2b01f8a05f08726a7138a6da11cd19ccb0543fae4835170f33ec5f1250fb3bd",
+    "dense_zero_43": "0adb867983f174bfa8b8adb699998bd249e505994b4d4ec59edba3b9e7306f53",
+    "dense_top8_43": "3db4bf1f2cc1a7c8fef75abd027a932df733178f2b1c05b7df95636eb54056e6"
+  }
+}

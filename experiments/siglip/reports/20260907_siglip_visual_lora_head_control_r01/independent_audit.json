@@ -1,0 +1,79 @@
+{
+  "status": "pass",
+  "warm_parity": {
+    "max_abs_probability": 0.0,
+    "ids_exact": true,
+    "labels_exact": true
+  },
+  "optimizer_steps": 389,
+  "backbone_trainable_parameters": 0,
+  "arms": {
+    "warm_replay": {
+      "npz_sha256": "6d14881fa120850be23cca6c28910ab1253625c3880c77fac6aa3e0418b44ff4",
+      "ids_labels_exact": true,
+      "metrics": {
+        "quality_f1": 0.7019867549668874,
+        "artefacts_f1": 0.6649214675624484,
+        "score": 13.669082225293359
+      },
+      "metric_replay_exact": true
+    },
+    "head_only": {
+      "npz_sha256": "6850dca4a29fc3dbe34738d38bf710ffaf7c5f07773328d6fd402bb0724ca268",
+      "ids_labels_exact": true,
+      "metrics": {
+        "quality_f1": 0.689873417721519,
+        "artefacts_f1": 0.6632099269547626,
+        "score": 13.530833446762816
+      },
+      "metric_replay_exact": true
+    }
+  },
+  "source_hashes_unchanged": {
+    "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/config.json": true,
+    "experiments/siglip/models/20260907_siglip_visual_lora_depth_r01/warm_head.pt": true,
+    "experiments/siglip/reports/20260907_siglip_visual_lora_depth_r01/train_order.json": true,
+    "reports/single19_sam_package/data.npz": true,
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": true,
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/visual_lora_head_control.py": true,
+    "src/visual_lora.py": true,
+    "src/frozen_view_head.py": true,
+    "src/data.py": true,
+    "src/pretrained_policy.py": true,
+    "scripts/finetune_dinov2.py": true,
+    "data/siglip2_so400m384/config.json": true,
+    "data/siglip2_so400m384/train.npy": true,
+    "data/siglip2_so400m384/train_ids.csv": true
+  },
+  "checkpoint": {
+    "optimizer_steps": 389,
+    "warm_source_hash_exact": true,
+    "sha256": "6c5d041a5fcdd3ea7a68269d9d7328b3528c88961933a71820fa0206539a5f43"
+  },
+  "comparisons": {
+    "warm": {
+      "metrics": {
+        "quality_f1": 0.7019867549668874,
+        "artefacts_f1": 0.6649214675624484,
+        "score": 13.669082225293359
+      },
+      "head_only_delta": -0.13824877853054218
+    },
+    "last4": {
+      "metrics": {
+        "quality_f1": 0.6896551724137931,
+        "artefacts_f1": 0.6650849852381544,
+        "score": 13.547401576519476
+      },
+      "head_only_delta": -0.01656812975666
+    },
+    "all": {
+      "metrics": {
+        "quality_f1": 0.673992673992674,
+        "artefacts_f1": 0.6585555428343847,
+        "score": 13.325482168270586
+      },
+      "head_only_delta": 0.20535127849223045
+    }
+  }
+}

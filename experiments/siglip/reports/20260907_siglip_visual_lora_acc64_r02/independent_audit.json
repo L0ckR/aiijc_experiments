@@ -1,0 +1,70 @@
+{
+  "status": "pass",
+  "arms": {
+    "warm": {
+      "npz_sha256": "6d14881fa120850be23cca6c28910ab1253625c3880c77fac6aa3e0418b44ff4",
+      "ids_labels_exact": true,
+      "calibration_metric_replay_exact": true,
+      "metrics": {
+        "quality_f1": 0.7019867549668874,
+        "artefacts_f1": 0.6649214675624484,
+        "score": 13.669082225293359
+      },
+      "quality_ap": 0.7385610571133053
+    },
+    "last4": {
+      "npz_sha256": "0d12350e6f58e759133abaa8d021231ae4e17eb2aff502e21b7965f9d8e28634",
+      "ids_labels_exact": true,
+      "calibration_metric_replay_exact": true,
+      "metrics": {
+        "quality_f1": 0.6777408637873754,
+        "artefacts_f1": 0.662358380551841,
+        "score": 13.400992443392163
+      },
+      "quality_ap": 0.7386004224903028
+    },
+    "all": {
+      "npz_sha256": "294a4ddd46ae92c385a6269c5445e29907e08e8a7b7dce523a8b32a697559b23",
+      "ids_labels_exact": true,
+      "calibration_metric_replay_exact": true,
+      "metrics": {
+        "quality_f1": 0.6843853820598007,
+        "artefacts_f1": 0.660730989101993,
+        "score": 13.451163711617937
+      },
+      "quality_ap": 0.7382124536773674
+    }
+  },
+  "training": {
+    "last4": {
+      "microsteps": 1553,
+      "optimizer_steps": 25,
+      "final_window_rows": 17,
+      "row_count": 1553,
+      "train_order_sha256": "b7d2e63b8b9d5512899e31f7492137be910d606bf969ab79f7a50284f735199e"
+    },
+    "all": {
+      "microsteps": 1553,
+      "optimizer_steps": 25,
+      "final_window_rows": 17,
+      "row_count": 1553,
+      "train_order_sha256": "b7d2e63b8b9d5512899e31f7492137be910d606bf969ab79f7a50284f735199e"
+    }
+  },
+  "source_hashes_unchanged": {
+    "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/config.json": true,
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/visual_lora_screen.py": true,
+    "src/visual_lora.py": true,
+    "src/frozen_view_head.py": true,
+    "src/data.py": true,
+    "src/pretrained_policy.py": true,
+    "scripts/finetune_dinov2.py": true,
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": true,
+    "reports/single19_sam_package/data.npz": true,
+    "data/AIC_data/train.csv": true,
+    "data/siglip2_so400m384/config.json": true,
+    "data/siglip2_so400m384/train_ids.csv": true,
+    "data/siglip2_so400m384/train.npy": true
+  },
+  "gate_replay": true
+}

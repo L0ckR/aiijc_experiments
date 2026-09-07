@@ -1,0 +1,56 @@
+{
+  "id": "20260907_siglip_selected_unseen_replay_gate_r03",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Since r02 establishes that inference batching does not account for the saved-warm mismatch, a literal fresh reconstruction of both selected heads can either reproduce all known 3074 raw probabilities within 1e-6 and exact binaries or fail closed before any further inference.",
+  "baseline_id": "siglip_quality_rank_control",
+  "created_at": "2026-09-07T16:26:56.310095+00:00",
+  "updated_at": "2026-09-07T16:28:23.392285+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "passed",
+    "reason": "Fresh literal reconstructions reproduce both selected raw probability arrays exactly (maxabs 0.0) and their post-quality-consistency binaries exactly; the resulting heads are eligible only for a separately registered later inference phase."
+  },
+  "protocol": {
+    "dataset": "only the fixed known 3074 manifest IDs: 1553 train, 500 calibration, 1021 screen",
+    "target": "11-label BCE with original square-root positive weights",
+    "reconstruction": "literal relevant loop from scripts/screen_feature_ideas.py: torch manual seed per seed, FrozenViewHead(2304,766) defaults, explicit dropout .35 setter, B64 DataLoader shuffle with a single seeded generator advanced over eight epochs, AdamW lr5e-4 wd.01, CosineAnnealingLR(8), BCE reduction none then mean, gradient clipping 5",
+    "inference": "evaluation-mode strictly contiguous batch64, four Torch CPU threads and one interop thread",
+    "gate": "for each seed 42 and 43, all 3074 raw probabilities maxabs <= 1e-6 against selected NPZ and post-quality-consistency binaries exact; no tolerance relaxation",
+    "checkpoint_policy": "save selected_seed42.pt and selected_seed43.pt only after their respective gates pass",
+    "calibration_and_score": "no calibration refit and no score evaluation",
+    "unseen_data": "prohibited: no 5890 IDs, labels, features, predictions, or scores"
+  },
+  "provenance": {
+    "command": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/command.txt",
+    "runner": "scripts/siglip_selected_unseen_replay_gate_r02.py",
+    "original_runner": "scripts/screen_feature_ideas.py",
+    "device": "CPU four Torch threads, interop one",
+    "source_hashes": {
+      "shared_r02_runner": "759abcd4cc0ee0485c031e74745e8040991cf1ab1ac4ab274781e47c1badcbbd",
+      "original_runner": "84c2d3aa6d333511a334138f393dd7e967391f8095446006c5d24f52af7ac597",
+      "config_before_card_hash": "21be9948b04f00db9583ba657f02ec1aeaedc13e4795350b1cb40e4f8d99d46e",
+      "command": "872f1995a247a632e7a150c0eebebda06cacaaee65ee6c4718337cbbf021f1e9"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/command.txt",
+    "results": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/results.json",
+    "known_probabilities": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/replayed_selected_probabilities.npz",
+    "seed42_checkpoint": "experiments/siglip/models/20260907_siglip_selected_unseen_replay_gate_r03/selected_seed42.pt",
+    "seed43_checkpoint": "experiments/siglip/models/20260907_siglip_selected_unseen_replay_gate_r03/selected_seed43.pt"
+  },
+  "observations": [
+    "r01 saved-warm seed42 failed raw replay at 0.0022197961807250977.",
+    "r02 diagnostic showed split49 and contiguous64 differ by only 2.9802322387695312e-08 while both remain 0.0022197961807250977 from reference; batching is not the cause.",
+    "The r02 diagnostic readout covered known train/calibration/screen prediction differences only; it did not read labels or data outside the 3074 manifest.",
+    "Gate result: seed42 raw maxabs 0.0 and exact binary; seed43 raw maxabs 0.0 and exact binary. No 5890 IDs, labels, features, predictions, calibration, or score were read."
+  ],
+  "planned_artifacts": {
+    "results_planned": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/results.json",
+    "probabilities_planned_after_gate": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/replayed_selected_probabilities.npz",
+    "models_planned_only_after_individual_pass": "experiments/siglip/models/20260907_siglip_selected_unseen_replay_gate_r03/selected_seed42.pt and selected_seed43.pt"
+  }
+}

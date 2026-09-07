@@ -1,0 +1,381 @@
+{
+  "status": "completed",
+  "summary": [
+    {
+      "seed": 42,
+      "method": "same7",
+      "quality_f1": 0.7308781869688386,
+      "quality_score_contribution": 7.308781869688385,
+      "ap": 0.8199477059508239,
+      "auc": 0.9600562545505933
+    },
+    {
+      "seed": 42,
+      "method": "defect_consistency",
+      "quality_f1": 0.7302471284371737,
+      "quality_score_contribution": 7.3024712843717365,
+      "ap": 0.8194849637487612,
+      "auc": 0.95941053110993
+    },
+    {
+      "seed": 42,
+      "comparison": "defect_consistency_minus_same7",
+      "delta_quality_score": -0.0063105853166489645,
+      "conditional_bootstrap95": [
+        -0.09633139630087717,
+        0.08365784767111224
+      ],
+      "changed_rows": 171
+    },
+    {
+      "seed": 43,
+      "method": "same7",
+      "quality_f1": 0.7344481605351171,
+      "quality_score_contribution": 7.344481605351171,
+      "ap": 0.8193381739689123,
+      "auc": 0.9601608029934839
+    },
+    {
+      "seed": 43,
+      "method": "defect_consistency",
+      "quality_f1": 0.7354320160750167,
+      "quality_score_contribution": 7.354320160750167,
+      "ap": 0.818744033099079,
+      "auc": 0.9595917868125724
+    },
+    {
+      "seed": 43,
+      "comparison": "defect_consistency_minus_same7",
+      "delta_quality_score": 0.009838555398996585,
+      "conditional_bootstrap95": [
+        -0.06892829896206587,
+        0.09287817014683679
+      ],
+      "changed_rows": 190
+    }
+  ],
+  "per_partition": [
+    {
+      "outer": 0,
+      "seed": 42,
+      "method": "same7",
+      "fit_n": 4173,
+      "cal_n": 1789,
+      "held_n": 3002,
+      "threshold": 0.32018572092056274,
+      "held_f1": 0.7169811320754716,
+      "held_ap": 0.8138123535366878
+    },
+    {
+      "outer": 0,
+      "seed": 42,
+      "method": "defect_consistency",
+      "fit_n": 4173,
+      "cal_n": 1789,
+      "held_n": 3002,
+      "threshold": 0.32248544692993164,
+      "held_f1": 0.7206317867719645,
+      "held_ap": 0.8125988592730367
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "method": "same7",
+      "fit_n": 4173,
+      "cal_n": 1789,
+      "held_n": 3002,
+      "threshold": 0.2949903607368469,
+      "held_f1": 0.7240356083086054,
+      "held_ap": 0.8147140163756097
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "method": "defect_consistency",
+      "fit_n": 4173,
+      "cal_n": 1789,
+      "held_n": 3002,
+      "threshold": 0.2471499741077423,
+      "held_f1": 0.7138810198300283,
+      "held_ap": 0.8160098905946361
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "method": "same7",
+      "fit_n": 4177,
+      "cal_n": 1791,
+      "held_n": 2996,
+      "threshold": 0.4338245987892151,
+      "held_f1": 0.7219730941704036,
+      "held_ap": 0.8206458451034647
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "method": "defect_consistency",
+      "fit_n": 4177,
+      "cal_n": 1791,
+      "held_n": 2996,
+      "threshold": 0.4873000979423523,
+      "held_f1": 0.7124563445867288,
+      "held_ap": 0.8197608391998197
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "method": "same7",
+      "fit_n": 4177,
+      "cal_n": 1791,
+      "held_n": 2996,
+      "threshold": 0.442062646150589,
+      "held_f1": 0.7341490545050056,
+      "held_ap": 0.8202049301993894
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "method": "defect_consistency",
+      "fit_n": 4177,
+      "cal_n": 1791,
+      "held_n": 2996,
+      "threshold": 0.39513587951660156,
+      "held_f1": 0.7351351351351352,
+      "held_ap": 0.8176152339834748
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "method": "same7",
+      "fit_n": 4198,
+      "cal_n": 1800,
+      "held_n": 2966,
+      "threshold": 0.43121537566185,
+      "held_f1": 0.7545945945945945,
+      "held_ap": 0.8248731501678344
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "method": "defect_consistency",
+      "fit_n": 4198,
+      "cal_n": 1800,
+      "held_n": 2966,
+      "threshold": 0.3113880455493927,
+      "held_f1": 0.7552447552447552,
+      "held_ap": 0.8272999592722009
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "method": "same7",
+      "fit_n": 4198,
+      "cal_n": 1800,
+      "held_n": 2966,
+      "threshold": 0.21782559156417847,
+      "held_f1": 0.7444444444444445,
+      "held_ap": 0.8228383353362656
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "method": "defect_consistency",
+      "fit_n": 4198,
+      "cal_n": 1800,
+      "held_n": 2966,
+      "threshold": 0.31139734387397766,
+      "held_f1": 0.7584830339321357,
+      "held_ap": 0.8230953822189373
+    }
+  ],
+  "error_strata_and_oracles": [
+    {
+      "seed": 42,
+      "stratum": "true_no_defect",
+      "n": 1372,
+      "quality_prevalence": 1.0,
+      "error_rate": 0.2478134110787172,
+      "fp": 0,
+      "fn": 340
+    },
+    {
+      "seed": 42,
+      "stratum": "true_one_defect",
+      "n": 6372,
+      "quality_prevalence": 0.0,
+      "error_rate": 0.05116133082234777,
+      "fp": 326,
+      "fn": 0
+    },
+    {
+      "seed": 42,
+      "stratum": "true_many_defects",
+      "n": 1220,
+      "quality_prevalence": 0.0,
+      "error_rate": 0.07704918032786885,
+      "fp": 94,
+      "fn": 0
+    },
+    {
+      "seed": 42,
+      "stratum": "quality_model_high_disagreement",
+      "n": 1793,
+      "quality_prevalence": 0.40100390407138875,
+      "error_rate": 0.2788622420524261,
+      "fp": 294,
+      "fn": 206
+    },
+    {
+      "seed": 42,
+      "oracle": "correct_all_false_negatives",
+      "rows": 340,
+      "delta_quality_score": 1.3637845019930306
+    },
+    {
+      "seed": 42,
+      "oracle": "correct_all_false_positives",
+      "rows": 420,
+      "delta_quality_score": 1.276908646118603
+    },
+    {
+      "seed": 43,
+      "stratum": "true_no_defect",
+      "n": 1372,
+      "quality_prevalence": 1.0,
+      "error_rate": 0.19970845481049562,
+      "fp": 0,
+      "fn": 274
+    },
+    {
+      "seed": 43,
+      "stratum": "true_one_defect",
+      "n": 6372,
+      "quality_prevalence": 0.0,
+      "error_rate": 0.06324544883866917,
+      "fp": 403,
+      "fn": 0
+    },
+    {
+      "seed": 43,
+      "stratum": "true_many_defects",
+      "n": 1220,
+      "quality_prevalence": 0.0,
+      "error_rate": 0.0959016393442623,
+      "fp": 117,
+      "fn": 0
+    },
+    {
+      "seed": 43,
+      "stratum": "quality_model_high_disagreement",
+      "n": 1793,
+      "quality_prevalence": 0.40100390407138875,
+      "error_rate": 0.29392080312325713,
+      "fp": 375,
+      "fn": 152
+    },
+    {
+      "seed": 43,
+      "oracle": "correct_all_false_negatives",
+      "rows": 274,
+      "delta_quality_score": 1.0623811397468685
+    },
+    {
+      "seed": 43,
+      "oracle": "correct_all_false_positives",
+      "rows": 520,
+      "delta_quality_score": 1.546206653758141
+    }
+  ],
+  "interpretation": {
+    "learned_features": "Only OOF probabilities; no true defect labels are inputs.",
+    "oracle": "True defect counts and corrections are diagnostic only and unavailable at inference.",
+    "independence_limit": "fit/cal/held are disjoint, but component OOF model-selection histories may have used these labels; results are descriptive cross-calibration."
+  },
+  "source_sha256": {
+    "siglip_current": "59bb1838d306469ff0f0ea3f7274e09adc0e3069b2094dec24fc7b611f74d2d5",
+    "dino_current": "03388b967e712adfa4e82c7c05ad607b0430ba4b40a47ffa78be32e8a7c77f13",
+    "stat_current": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "convnext_base": "4fb3497d29156b221e516a1b7bcf2762047e8249318c1817b47a27163701c74a",
+    "convnext_run_a": "b9aec7e55056204fe586bea16871e5274ad60f4e9253f68211075ecb2706b219",
+    "convnext_geometry": "c470f2272ea8fb051d266459bef21e76ea142aaef1511c1d35c40f1faadeb0a9",
+    "convnext_run_b": "950077d0f19abfb26b9bb40432e8164eee2e14b9bae4e97d05dad2f596133fa8"
+  },
+  "targetable_oracle_budgets": [
+    {
+      "mechanism": "high_quality_disagreement_specialist",
+      "gate": "top 20% std across seven OOF quality probabilities; inference-available",
+      "rows": 1793,
+      "seed42_errors_in_gate": 520,
+      "seed43_errors_in_gate": 510,
+      "seed42_oracle_delta_quality_score": 1.657591235056024,
+      "seed43_oracle_delta_quality_score": 1.6487043554965553,
+      "warning": "Oracle uses y only to quantify ceiling; learned expert must use image/OOF features."
+    },
+    {
+      "mechanism": "single_defect_visual_specialist",
+      "gate": "predicted near-good/single-defect candidates; oracle table uses true defect count only for ceiling",
+      "seed42_true_single_defect_fp": 326,
+      "seed43_true_single_defect_fp": 403,
+      "warning": "True defect count is unavailable at inference and cannot be used as a gate."
+    }
+  ],
+  "binary_bases": {
+    "recomputed_quality_only": {
+      "definition": "This audit refits C=.1 LR on seven quality logits and chooses a direct quality threshold on each inner calibration partition.",
+      "seed42_total_errors": 760,
+      "seed42_top20_disagreement_errors": 500,
+      "seed43_total_errors": 794,
+      "seed43_top20_disagreement_errors": 527,
+      "use": "Basis for error_strata_and_oracles and learned diagnostic comparison. Predictions were generated by audit.py."
+    },
+    "saved_r02_reconciled": {
+      "definition": "Saved predictions.npz keys same_label_7source_s42/s43. Calibration jointly selected quality blend alpha/rule using predicted defects, so binaries differ from quality-only.",
+      "source": "experiments/ensembles/reports/20260907_strong_complementarity_r02/predictions.npz",
+      "seed42_total_errors": 783,
+      "seed42_top20_disagreement_errors": 520,
+      "seed43_total_errors": 780,
+      "seed43_top20_disagreement_errors": 510,
+      "use": "Basis only for targetable oracle ceilings +1.657591/+1.648704."
+    }
+  },
+  "cache_audit": {
+    "full_global_descriptor": {
+      "path": "data/dinov2_b336/train.npy",
+      "shape": [
+        8964,
+        6,
+        1536
+      ],
+      "ids": 8964,
+      "usable_for_three_outer_folds": true
+    },
+    "patch_caches": [
+      {
+        "path": "data/dino_b336_patchmax_screen/train.npy",
+        "shape": [
+          3074,
+          6,
+          1536
+        ]
+      },
+      {
+        "path": "data/dinov2_lreg336_patchstd_screen/train.npy",
+        "shape": [
+          3074,
+          6,
+          2048
+        ]
+      },
+      {
+        "path": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/patch_distance_maps.npz",
+        "shape": [
+          3074,
+          6,
+          24,
+          24
+        ]
+      }
+    ],
+    "conclusion": "No 8964-row raw patch cache exists. The previously proposed three-outer spatial-patch experiment is not ready without new GPU extraction."
+  }
+}

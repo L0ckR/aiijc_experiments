@@ -1,0 +1,13 @@
+{
+  "output": "experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "seeds": [42, 43],
+  "siglip_selected": {"42": "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz", "43": "experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz"},
+  "qwen_quality": {"42": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/siglip_dino_geometry_qwen_seed42.npz", "43": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/siglip_dino_geometry_qwen_seed43.npz"},
+  "dense_zero": {"42": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/zero_42.npz", "43": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/zero_43.npz"},
+  "dense_top8": {"42": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/top8_42.npz", "43": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/top8_43.npz"},
+  "qwen_weights": {"siglip090_qwen010": 0.1, "siglip080_qwen020": 0.2},
+  "bootstrap_seed": 20260907,
+  "protocol": "Two independent fixed checks. Mean raw SigLIP selected42/43 baseline plus mean raw Qwen quality-only42/43 at fixed .1/.2 p11 weights, with ten SigLIP defect screen binaries asserted exact. Separately, mean raw dense-zero42/43 versus mean raw dense-top8_42/43 across all 11 targets. Calibrate after averaging using calibration500 only."
+}

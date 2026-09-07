@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/multimodal_qwen_catboost_screen.py", line 54, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/multimodal_qwen_catboost_screen.py", line 44, in main
+    model.fit(x[:1553],y[:1553]);p=np.asarray(model.predict_proba(x[1553:]),dtype=np.float32)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/catboost/core.py", line 5547, in fit
+    self._fit(X, y, cat_features, text_features, embedding_features, None, graph, sample_weight, None, None, None, None, baseline, use_best_model,
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/catboost/core.py", line 2716, in _fit
+    self._train(
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/catboost/core.py", line 1824, in _train
+    self._object._train(train_pool, test_pool, params, allow_clear_pool, init_model._object if init_model else None)
+  File "_catboost.pyx", line 5430, in _catboost._CatBoost._train
+  File "_catboost.pyx", line 5479, in _catboost._CatBoost._train
+KeyboardInterrupt

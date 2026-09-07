@@ -1,0 +1,57 @@
+{
+  "id": "20260907_multimodal_catboost_quality_only_r01",
+  "family": "tabular",
+  "kind": "single",
+  "hypothesis": "Because quality is half of the challenge score, a binary Logloss CatBoost trained solely for quality can improve p11 while retaining all ten defect outputs from the matched r02 MultiLogloss models.",
+  "baseline_id": "20260907_multimodal_qwen_catboost_rsm_screen_r02",
+  "created_at": "2026-09-07T14:11:34.789233Z",
+  "updated_at": "2026-09-07T14:21:51.579442+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "The control arm regressed on both seeds; Qwen improved both matched r02 seeds but remains below strongfrozenSigselected. Mean over all four matched arm/seed comparisons is -0.020362."
+  },
+  "protocol": {
+    "dataset": "data/AIC_data/train.csv; fixed manifest 1553 train / 500 calibration / 1021 screen",
+    "target": "Binary OUTPUT:quality training target; evaluation remains official 11-target score",
+    "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "seeds": [
+      42,
+      43
+    ],
+    "features": "Raw direct pooled SigLIP+DINO+geometry 13822, and +Qwen 18430; same ordering as r02",
+    "fit": "CatBoost CPU Binary Logloss, 600 trees, depth6, lr.05, l2=10, border64, rsm=.125, threads4, no HPO or early stopping",
+    "calibration": "Same calibration500-only optimize_quality_blend after inserting quality p11 into the r02 ten-defect probability matrix",
+    "metric": "10*F1(quality)+10*weighted-F1(defects); primary delta is versus matching r02 arm and seed; historical strongfrozenSigselected is secondary only",
+    "invariants": "All ten defect probabilities and post-calibration binary decisions must equal their corresponding r02 source arm exactly"
+  },
+  "provenance": {
+    "runner": "scripts/multimodal_catboost_quality_only_screen.py",
+    "config": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/config.json",
+    "command": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/command.txt",
+    "device": "CPU, four threads, 300-second wall budget",
+    "source_r02": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02"
+  },
+  "artifacts": {
+    "config": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/config.json",
+    "command": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/command.txt",
+    "log": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/train.log",
+    "results": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/results.json",
+    "partial_results": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/partial_results.json",
+    "timings": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/timings.json",
+    "predictions": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/primary_predictions.npz",
+    "models": "experiments/tabular/models/20260907_multimodal_catboost_quality_only_r01",
+    "results_json": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/results.json",
+    "train_log": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/train.log",
+    "primary_predictions_npz": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/primary_predictions.npz",
+    "readme": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/README.md"
+  },
+  "planned_artifacts": {},
+  "observations": [
+    "Completed locally in 173.101601 seconds under the 300-second CPU4 budget.",
+    "All four r02 ten-defect probability arrays and ten-defect screen binary arrays independently replayed exact.",
+    "Matched r02 score deltas: control seed42 -0.287376, control seed43 -0.074110, Qwen seed42 +0.222567, Qwen seed43 +0.057471. The two Qwen scores remain below strongfrozenSigselected 13.625639/13.546130.",
+    "This differs from r02 only in the supervised objective for p11, not the frozen inputs, split, fixed CatBoost capacity, or defect predictions."
+  ]
+}

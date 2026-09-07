@@ -1,0 +1,31 @@
+{
+  "output": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01",
+  "models": "experiments/tabular/models/20260907_multimodal_catboost_quality_only_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "siglip_cache": "data/siglip2_so400m384",
+  "dino_cache": "data/dinov2_lreg336_screen",
+  "qwen_cache": "data/qwen2_vl_semantic_screen_r01",
+  "geometry_package": "reports/single19_sam_package/data.npz",
+  "r02_predictions": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02",
+  "seeds": [42, 43],
+  "catboost": {
+    "loss_function": "Logloss",
+    "iterations": 600,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10,
+    "border_count": 64,
+    "rsm": 0.125,
+    "thread_count": 4,
+    "task_type": "CPU",
+    "early_stopping": false
+  },
+  "feature_protocol": "Raw direct pooled SigLIP+DINO+geometry (13822) with or without Qwen4608 (18430), same ordering as r02; no PCA or probability features for the quality model.",
+  "prediction_protocol": "Copy all ten defect probabilities from the corresponding r02 MultiLogloss arm, replace only quality p11 with binary Logloss prediction, then rerun calibration500-only optimize_quality_blend on all eleven columns.",
+  "matched_r02_scores": {
+    "siglip_dino_geometry": {"42": 13.23515767027326, "43": 13.378557482565487},
+    "siglip_dino_geometry_qwen": {"42": 13.214877178061384, "43": 13.137696368932335}
+  },
+  "strongfrozen_siglip_selected_scores": {"42": 13.625639349275325, "43": 13.546129700983231}
+}

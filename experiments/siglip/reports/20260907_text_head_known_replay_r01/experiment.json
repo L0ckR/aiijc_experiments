@@ -1,0 +1,46 @@
+{
+  "id": "20260907_text_head_known_replay_r01",
+  "family": "siglip",
+  "kind": "single",
+  "state": "prepared",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T16:21:07.600133+00:00",
+  "hypothesis": "Reconstruct the fixed text prototype features, train-only normalization, and saved heads on known IDs before extended evaluation.",
+  "baseline_id": "20260907_siglip_aligned_text_prior_screen_r01",
+  "protocol": {
+    "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "geometry": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz",
+    "image_cache": "data/siglip2_so400m384",
+    "aux_cache": "data/siglip_text_prototypes_screen_r01",
+    "heads": {
+      "42": "experiments/siglip/models/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed42.pt",
+      "43": "experiments/siglip/models/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed43.pt"
+    },
+    "references": {
+      "42": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed42.npz",
+      "43": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed43.npz"
+    },
+    "max_abs": 1e-06,
+    "new_labels_allowed": false
+  },
+  "provenance": {
+    "script_sha256": "5a476770152d9c35dcaee98aa5b0dac440eda77f68d8d23c5ab32a5ded7cc657",
+    "config_sha256": "fd53c5d855a3fe725fbf0f881214409b0b93353b66df4ac785a933e59dfcfe25"
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_text_head_known_replay_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_text_head_known_replay_r01/command.txt",
+    "runner": "experiments/siglip/reports/20260907_text_head_known_replay_r01/replay.py",
+    "results": "experiments/siglip/reports/20260907_text_head_known_replay_r01/results.json",
+    "predictions": "experiments/siglip/reports/20260907_text_head_known_replay_r01/known_predictions.npz",
+    "log": "experiments/siglip/reports/20260907_text_head_known_replay_r01/replay.log"
+  },
+  "observations": [
+    "Semantic3074bitexact,maxabs0; savedtrain1553auxscalerreplayed.",
+    "Seed42known1521rawmaxabs5.960464477539063e-08;seed432.9802322387695312e-08;bothbelowfixed1e-6.",
+    "Cal/screenbinaryexactbothseeds. No labelsread,nonew5890rowsinferred,nomodelscore."
+  ],
+  "updated_at": "2026-09-07T16:23:17.103007+00:00",
+  "execution_observed_completed_utc": "2026-09-07T16:23:17.103027+00:00",
+  "result_file_mtime_utc": "2026-09-07T16:22:58.259749+00:00"
+}

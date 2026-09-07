@@ -1,0 +1,44 @@
+{
+  "id": "20260907_vlm_multiview_semantic_features_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T15:14:49.740610+00:00",
+  "hypothesis": "Six separate image coordinate systems instead of contact sheet; unchanged384visualtokens and frozen Qwen prompt/readout; no gain assumed",
+  "baseline_id": "20260907_vlm_semantic_features_r01",
+  "protocol": {
+    "rows": 3074,
+    "split": "1553train500cal1021screen; smoke first16train only",
+    "labels_read": false,
+    "SFT": false,
+    "PCA": false,
+    "preprocessing": "exactrowmajor6views,each224x224; perimage min=max50176",
+    "readout": "lastprompttoken,last8textmean,lastlayerimage-tokenmean;Nx3x1536FP16",
+    "deadline_seconds": 1200
+  },
+  "provenance": {
+    "command": "PYTHONPATH=/tmp/ai_challenge_vlm_runtime .venv/bin/python scripts/extract_vlm_multiview_semantic_features.py --config experiments/image_backbones/reports/20260907_vlm_multiview_semantic_features_r01/config.json",
+    "script_sha256": "1334fa6c5cd517baf830be6f22709d8ff569093b72036a4c33d053254773456d",
+    "revision": "895c3a49bc3fa70a340399125c650a463535e71c"
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260907_vlm_multiview_semantic_features_r01/config.json",
+    "command": "experiments/image_backbones/reports/20260907_vlm_multiview_semantic_features_r01/command.txt",
+    "cpu_contract": "experiments/image_backbones/reports/20260907_vlm_multiview_semantic_features_smoke_r01/cpu_contract.json",
+    "log": "experiments/image_backbones/reports/20260907_vlm_multiview_semantic_features_r01/train.log",
+    "results": "experiments/image_backbones/reports/20260907_vlm_multiview_semantic_features_r01/results.json",
+    "cache_completion": "data/qwen2_vl_multiview_semantic_screen_r01/complete.json",
+    "input_contracts": "data/qwen2_vl_multiview_semantic_screen_r01/input_contracts.json"
+  },
+  "observations": [
+    "Prepared; no GPU/extraction/quality metrics. Longer text sequence from image boundaries is intended; visual budget fixed.",
+    "CPU16train current identical semantic PROMPT passes:384visualtokens each,96grids[1,16,16],627prefix tokens, no padding. No GPU loaded.",
+    "Full extraction launched locally; GPU log confirms completed batches. Model metrics remain unmeasured."
+  ],
+  "updated_at": "2026-09-07T15:40:04.587618+00:00",
+  "decision": {
+    "status": "features_ready",
+    "reason": "Full3074 label-free extraction and input contracts completed. Classification remains a separate prepared CPU experiment."
+  }
+}

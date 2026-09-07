@@ -1,0 +1,223 @@
+{
+  "status": "completed",
+  "correction_of": "20260907_siglip_head_update_regime_cpu_r01",
+  "protocol": "r02 preserves r01 extra-epoch arms but corrects seed43 warm construction to original visual_lora_screen shuffled DataLoader whose generator advances every epoch. Both extra arms are microbatch1; acc4 vs acc64 changes accumulation/update count together.",
+  "rows": {
+    "train": 1553,
+    "calibration": 500,
+    "screen": 1021
+  },
+  "records": [
+    {
+      "seed": 42,
+      "arm": "warm",
+      "warm_source": "exact_saved_warm_head",
+      "metrics": {
+        "quality_f1": 0.7,
+        "artefacts_f1": 0.6625639349275325,
+        "score": 13.625639349275325
+      },
+      "quality_ap": 0.7361511143479449,
+      "quality_confusion": {
+        "fp": 38,
+        "fn": 52,
+        "tp": 105,
+        "tn": 826
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "microbatch1_acc4",
+      "training": {
+        "microbatch": 1,
+        "accumulation": 4,
+        "optimizer_steps": 389,
+        "same_fixed_order": true,
+        "final_window_rows": 1
+      },
+      "metrics": {
+        "quality_f1": 0.6757679180887372,
+        "artefacts_f1": 0.671220609226615,
+        "score": 13.46988527315352
+      },
+      "score_delta_vs_warm": -0.15575407612180392,
+      "quality_f1_delta_vs_warm": -0.024232081911262804,
+      "quality_ap": 0.7332833893584879,
+      "quality_confusion": {
+        "fp": 37,
+        "fn": 58,
+        "tp": 99,
+        "tn": 827
+      },
+      "model_sha256": "c285629a6eb8797f0bd287927f04851d1493ad4a85d65370696900a10bffd54b"
+    },
+    {
+      "seed": 42,
+      "arm": "microbatch1_acc64",
+      "training": {
+        "microbatch": 1,
+        "accumulation": 64,
+        "optimizer_steps": 25,
+        "same_fixed_order": true,
+        "final_window_rows": 17
+      },
+      "metrics": {
+        "quality_f1": 0.6959459459459459,
+        "artefacts_f1": 0.6694992280793588,
+        "score": 13.654451740253046
+      },
+      "score_delta_vs_warm": 0.02881239097772159,
+      "quality_f1_delta_vs_warm": -0.004054054054054013,
+      "quality_ap": 0.73531996234807,
+      "quality_confusion": {
+        "fp": 36,
+        "fn": 54,
+        "tp": 103,
+        "tn": 828
+      },
+      "model_sha256": "0579ba7057e60c1301d3742ca50c83a800a25ddbdd1566ecfb831a96115c83d1"
+    },
+    {
+      "seed": 43,
+      "arm": "warm",
+      "warm_source": "reconstructed_original_shuffle_per_epoch",
+      "metrics": {
+        "quality_f1": 0.6973684210526315,
+        "artefacts_f1": 0.6572445490456916,
+        "score": 13.546129700983231
+      },
+      "quality_ap": 0.7423042083689909,
+      "quality_confusion": {
+        "fp": 41,
+        "fn": 51,
+        "tp": 106,
+        "tn": 823
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "microbatch1_acc4",
+      "training": {
+        "microbatch": 1,
+        "accumulation": 4,
+        "optimizer_steps": 389,
+        "same_fixed_order": true,
+        "final_window_rows": 1
+      },
+      "metrics": {
+        "quality_f1": 0.6938775510204082,
+        "artefacts_f1": 0.6462301209045745,
+        "score": 13.401076719249827
+      },
+      "score_delta_vs_warm": -0.14505298173340364,
+      "quality_f1_delta_vs_warm": -0.00349087003222337,
+      "quality_ap": 0.7468778607327531,
+      "quality_confusion": {
+        "fp": 35,
+        "fn": 55,
+        "tp": 102,
+        "tn": 829
+      },
+      "model_sha256": "21cb95022b1ad7e79e72aae2cab9f9d1c734d9f3f754ae2f66634a4e81a583a0"
+    },
+    {
+      "seed": 43,
+      "arm": "microbatch1_acc64",
+      "training": {
+        "microbatch": 1,
+        "accumulation": 64,
+        "optimizer_steps": 25,
+        "same_fixed_order": true,
+        "final_window_rows": 17
+      },
+      "metrics": {
+        "quality_f1": 0.6868686868686869,
+        "artefacts_f1": 0.6624254542169655,
+        "score": 13.492941410856524
+      },
+      "score_delta_vs_warm": -0.053188290126707116,
+      "quality_f1_delta_vs_warm": -0.010499734183944676,
+      "quality_ap": 0.7411231507846405,
+      "quality_confusion": {
+        "fp": 38,
+        "fn": 55,
+        "tp": 102,
+        "tn": 826
+      },
+      "model_sha256": "dd71db555b1faddb3f2aef2ab02696571b2437ff5d9c4adcc0367f600fdd2e75"
+    }
+  ],
+  "paired": [
+    {
+      "arm": "microbatch1_acc4",
+      "per_seed": [
+        {
+          "seed": 42,
+          "paired_bootstrap95": [
+            -0.4612394544228104,
+            0.14409805463399508
+          ]
+        },
+        {
+          "seed": 43,
+          "paired_bootstrap95": [
+            -0.5078298262339405,
+            0.21509630428865556
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "microbatch1_acc64",
+      "per_seed": [
+        {
+          "seed": 42,
+          "paired_bootstrap95": [
+            -0.17101732456769583,
+            0.2334610894760788
+          ]
+        },
+        {
+          "seed": 43,
+          "paired_bootstrap95": [
+            -0.2911098917725777,
+            0.16653443333866114
+          ]
+        }
+      ]
+    }
+  ],
+  "direct_acc64_minus_acc4": {
+    "interpretation": "Both arms use microbatch 1; this contrast changes gradient accumulation and optimizer-step count together.",
+    "per_seed": [
+      {
+        "seed": 42,
+        "score_delta": 0.1845664670995255,
+        "paired_bootstrap95": [
+          -0.11742848191959827,
+          0.5027907905675247
+        ]
+      },
+      {
+        "seed": 43,
+        "score_delta": 0.09186469160669652,
+        "paired_bootstrap95": [
+          -0.30909563456132083,
+          0.48679972334209937
+        ]
+      }
+    ],
+    "mean_score_delta": 0.138215579353111
+  },
+  "source_sha256": {
+    "config": "448e2743a42fe354136ed0c71da2cfdf2b89f978a1f207203bbd5ad7c5d82a7a",
+    "warm_seed42": "237337766c3d4b5f13784e97b6f72932f95f7bb4805a59d1245f62270cf2a5ea",
+    "source_r01_runner": "101b62051c112f6c1b2b2de475757b72ee3643293ded5c18887bec3dd3585180",
+    "manifest": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "package": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+    "labels": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "cache_ids": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "helper": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a"
+  },
+  "elapsed_seconds": 31.213630503974855
+}

@@ -1,0 +1,23 @@
+{
+  "output": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02",
+  "models": "experiments/siglip/models/20260907_siglip_visual_lora_acc64_r02",
+  "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+  "cache": "data/siglip2_so400m384",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "seed": 42,
+  "smoke_only": false,
+  "batch_size": 1,
+  "accumulation": 64,
+  "eval_batch_size": 2,
+  "cuda_memory_fraction": 0.65,
+  "deadline_seconds": 1800,
+  "epochs": 1,
+  "rank": 4,
+  "alpha": 8,
+  "adapter_learning_rate": 0.0001,
+  "head_learning_rate": 0.0001,
+  "note": "Fixed follow-up after CPU matched update-regime audit. Same microbatch1 and LR; accumulation64 changes effective batch and optimizer updates from389 to25 together. No held HPO.",
+  "advance_gate": "all score at least+.15 against bothwarm andlast4, qualityAP strictlyhigherthanboth; only then requestseed43",
+  "pretrained_revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+  "train_order": "fixed torch.randperm(seed), shared acrossarms"
+}

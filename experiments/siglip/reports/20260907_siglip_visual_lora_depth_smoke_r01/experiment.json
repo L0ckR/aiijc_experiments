@@ -1,0 +1,79 @@
+{
+  "id": "20260907_siglip_visual_lora_depth_smoke_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Supervised rank4 visualattention adaptation throughout27blocks recovers normal-map information inaccessible to last4 adaptation, while avoiding full earlyblock updates and reconstruction objective.",
+  "baseline_id": "siglip_quality_rank_control",
+  "created_at": "2026-09-07T13:51:33.749511+00:00",
+  "updated_at": "2026-09-07T14:21:51.579442+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "11labels BCEsqrtposweights",
+    "split": "first16train only",
+    "fold": 2,
+    "seed": 42,
+    "preprocessing": "six originalviews,384bicubic,mean/std.5; noflip/crop; selectedgeometry766masked408active, fitted ontrain",
+    "warm_start": "smoke only16train1CPUepoch",
+    "training": "last4rank4qkv/proj vsall27rank4 samehead sameepoch sameoptimizer; batch1accum4 lastgroupsizecorrect; LR1e-4 head+adapter,wd.01; checkpointnonreentrant; BF16frozenbackbone/FP32adapter",
+    "calibration": null,
+    "metric": "throughput/peakmemory/noheldscores",
+    "gate": "all score at least+.15 against bothwarm andlast4, qualityAP strictlyhigherthanboth; only then requestseed43"
+  },
+  "provenance": {
+    "command": "HF_HUB_OFFLINE=1 .venv/bin/python scripts/visual_lora_screen.py --config experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/config.json",
+    "device": "RTX4070TiSUPER16GB, not launched",
+    "code_entry": "scripts/visual_lora_screen.py",
+    "backbone_parameters": 428256704,
+    "all_adapter_parameters": 746496,
+    "last4_adapter_parameters": 110592,
+    "deadline_seconds": 300,
+    "sha256": {
+      "scripts/visual_lora_screen.py": "24cbf3d859caf0f935501f5eef3fcc89df0590a6cfab3f09b71161a2c366b897",
+      "src/visual_lora.py": "6adb160085b65c5ad656b1ac2991041703666b30ecf9651cc45a2997448de3d7",
+      "tests/test_visual_lora.py": "cd53213ebafdc233f73832c6834a9cccef50ad6ec4f9e42840466b81570cd6e2",
+      "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/config.json": "839f0f10006ba3d6c2002def6ce067ae8832acf69720c8a8cfa04f64ba27a767",
+      "src/pretrained_policy.py": "7de4974afad380fe3d54e3c63bee9f6329de3c7dd5a0ecdb85ccb676ac467a37"
+    },
+    "pretrained_revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+    "source_sha256": {
+      "scripts/visual_lora_screen.py": "24cbf3d859caf0f935501f5eef3fcc89df0590a6cfab3f09b71161a2c366b897",
+      "src/visual_lora.py": "6adb160085b65c5ad656b1ac2991041703666b30ecf9651cc45a2997448de3d7",
+      "tests/test_visual_lora.py": "cd53213ebafdc233f73832c6834a9cccef50ad6ec4f9e42840466b81570cd6e2",
+      "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/config.json": "839f0f10006ba3d6c2002def6ce067ae8832acf69720c8a8cfa04f64ba27a767",
+      "src/pretrained_policy.py": "7de4974afad380fe3d54e3c63bee9f6329de3c7dd5a0ecdb85ccb676ac467a37"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/command.txt",
+    "runner": "scripts/visual_lora_screen.py",
+    "helper": "src/visual_lora.py",
+    "tests": "tests/test_visual_lora.py",
+    "results": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/smoke_results.json",
+    "smoke_results_json": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/smoke_results.json",
+    "progress_json": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/progress.json",
+    "train_log": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/train.log",
+    "provenance_json": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/provenance.json",
+    "train_last4_json": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/train_last4.json",
+    "train_all_json": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/train_all.json"
+  },
+  "observations": [
+    "Preparedonly, noGPU/metrics.",
+    "Controls allocate sameadapters and matchedinitiallast4 tensors; trainableparametercount differs by intendedadaptation scope.",
+    "Historicalearly2DINO reconstruction, patchprojection, last1/4fulltuning alreadytested; thisis lowrank visualall-depth supervised adaptation.",
+    "Runtime target15–30min unverified; first16train pairedsmoke mustvalidate projectionwithin1800s andmemorylimit.",
+    "CPUtests3passed: exactzero-adapterlogitparity, nonzerogradienttoearlyadapterthroughcheckpoint, frozenbasegradientsabsent, identicallast4initialization acrossscope.",
+    "Rawlabel/package exactalignment, unique cacheIDs andactualimagepaths checked beforewarmtraining.",
+    "Perarm memorypeakreset;16rowsmoke has4warmupmicrosteps+12measuredmicrosteps perarm.",
+    "Runtime provenance stores actualcachedweightsha256, allsource/config/cache/package/labelhashes, exacttrainorder+rowcounts.",
+    "Fullrun saves CPUcachedwarm predictions andscore asdiagnostic before imagepathfrozenwarm; fixedcalonly, not interchangeablebaseline.",
+    "Four CPU tests passed afterreviewfixes; noGPU execution.",
+    "Optional --warm-only exits after fixed8epoch CPUwarm andcached diagnostics, before anycuda call; noHPO."
+  ],
+  "decision": {
+    "status": "resource_pass",
+    "reason": "Both adapter depths fit memory on16train rows; no held rows or task score. Original batch1/accum4 retained for full comparison."
+  }
+}

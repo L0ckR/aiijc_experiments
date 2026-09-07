@@ -1,0 +1,751 @@
+{
+  "status": "completed",
+  "protocol": "Frozen cached SigLIP2304 plus matched geometry766+aux264 head. Each arm trains a new 1030-dimensional FrozenViewHead for fixed8 epochs/B64 using the same initialization, train order and seed within each seed. Aux standardization fits train1553 only; calibration500-only optimize_quality_blend; screen1021 evaluation only.",
+  "rows": {
+    "train": 1553,
+    "calibration": 500,
+    "screen": 1021
+  },
+  "records": [
+    {
+      "seed": 42,
+      "arm": "zero_aux",
+      "metrics": {
+        "quality_f1": 0.7086092715231788,
+        "artefacts_f1": 0.6483497696801618,
+        "score": 13.569590412033406
+      },
+      "quality_ap": 0.7532921153234626,
+      "screen_label_ap": {
+        "OUTPUT:abstract": 0.7465857617228949,
+        "OUTPUT:artifacts": 0.2345119348421612,
+        "OUTPUT:intersection": 0.03260793537611938,
+        "OUTPUT:lowpoly": 0.6814836622131597,
+        "OUTPUT:noisy": 0.9192863879649935,
+        "OUTPUT:open": 0.23105291188435925,
+        "OUTPUT:partial": 0.6854188857591907,
+        "OUTPUT:scale": 0.19393054591579273,
+        "OUTPUT:set": 0.6926849195415311,
+        "OUTPUT:simple": 0.779213815029702,
+        "OUTPUT:quality": 0.7532921153234626
+      },
+      "quality_confusion": {
+        "fp": 38,
+        "fn": 50,
+        "tp": 107,
+        "tn": 826
+      },
+      "screen_label_f1": {
+        "OUTPUT:abstract": 0.6931407942238267,
+        "OUTPUT:artifacts": 0.13559322033898305,
+        "OUTPUT:intersection": 0.0,
+        "OUTPUT:lowpoly": 0.5852272727272727,
+        "OUTPUT:noisy": 0.8490878938640133,
+        "OUTPUT:open": 0.2564102564102564,
+        "OUTPUT:partial": 0.5681818181818182,
+        "OUTPUT:scale": 0.24,
+        "OUTPUT:set": 0.5904059040590406,
+        "OUTPUT:simple": 0.723404255319149,
+        "OUTPUT:quality": 0.7086092715231788
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.65,
+        "rule": "max",
+        "thresholds": [
+          0.6535127758979797,
+          0.8299709558486938,
+          0.6598670482635498,
+          0.2586313486099243,
+          0.43342116475105286,
+          0.4726804792881012,
+          0.5815404653549194,
+          0.4650857746601105,
+          0.3045409023761749,
+          0.4420396387577057,
+          0.5890952348709106
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7586206896551724,
+          "artefacts_f1": 0.6839297433009032,
+          "score": 14.425504329560756
+        }
+      },
+      "invariants": {
+        "same_initial_basehead_within_seed": true,
+        "same_fixed_train_order_within_seed": true,
+        "auxiliary_width": 264,
+        "augmented_geometry_width": 1030
+      },
+      "standardization": {
+        "fit_rows": 1553,
+        "construction": "all zero auxiliary after the matched 1030-dimensional geometry input is allocated"
+      },
+      "model_sha256": "43a16428f044a8350d4352c0519ddd62542b1617f943b21fcf975927dfb06d73"
+    },
+    {
+      "seed": 42,
+      "arm": "random_direction",
+      "metrics": {
+        "quality_f1": 0.6594202898550725,
+        "artefacts_f1": 0.6535587041701111,
+        "score": 13.129789940251836
+      },
+      "quality_ap": 0.7321731972872533,
+      "screen_label_ap": {
+        "OUTPUT:abstract": 0.7496137020368164,
+        "OUTPUT:artifacts": 0.22718130815260684,
+        "OUTPUT:intersection": 0.03189282574227767,
+        "OUTPUT:lowpoly": 0.6798544954884524,
+        "OUTPUT:noisy": 0.919742210043619,
+        "OUTPUT:open": 0.22545271959909174,
+        "OUTPUT:partial": 0.6959945817457671,
+        "OUTPUT:scale": 0.16059896153868466,
+        "OUTPUT:set": 0.690448670561475,
+        "OUTPUT:simple": 0.7851455568410763,
+        "OUTPUT:quality": 0.7321731972872533
+      },
+      "quality_confusion": {
+        "fp": 28,
+        "fn": 66,
+        "tp": 91,
+        "tn": 836
+      },
+      "screen_label_f1": {
+        "OUTPUT:abstract": 0.6588235294117647,
+        "OUTPUT:artifacts": 0.13114754098360656,
+        "OUTPUT:intersection": 0.0,
+        "OUTPUT:lowpoly": 0.5882352941176471,
+        "OUTPUT:noisy": 0.86,
+        "OUTPUT:open": 0.27906976744186046,
+        "OUTPUT:partial": 0.6352941176470588,
+        "OUTPUT:scale": 0.1,
+        "OUTPUT:set": 0.6198347107438017,
+        "OUTPUT:simple": 0.7292110874200426,
+        "OUTPUT:quality": 0.6594202898550725
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.55,
+        "rule": "max",
+        "thresholds": [
+          0.7655887603759766,
+          0.8166037797927856,
+          0.6156342029571533,
+          0.3160926103591919,
+          0.4260026812553406,
+          0.44200193881988525,
+          0.6232173442840576,
+          0.4908311367034912,
+          0.4041728377342224,
+          0.4496372938156128,
+          0.6415045857429504
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.75,
+          "artefacts_f1": 0.6887829736225332,
+          "score": 14.387829736225331
+        }
+      },
+      "invariants": {
+        "same_initial_basehead_within_seed": true,
+        "same_fixed_train_order_within_seed": true,
+        "auxiliary_width": 264,
+        "augmented_geometry_width": 1030
+      },
+      "standardization": {
+        "fit_rows": 1553,
+        "mean_abs": 0.01945914700627327,
+        "scale_min": 0.013743716292083263,
+        "scale_max": 0.024517599493265152
+      },
+      "model_sha256": "ea1356a3517c6eaab0c7e07c9f75753dcc58796d4017be6235f9be9917683826"
+    },
+    {
+      "seed": 42,
+      "arm": "aligned_text",
+      "metrics": {
+        "quality_f1": 0.6964856230031949,
+        "artefacts_f1": 0.6505932521469182,
+        "score": 13.47078875150113
+      },
+      "quality_ap": 0.7263119623003853,
+      "screen_label_ap": {
+        "OUTPUT:abstract": 0.7402064527808895,
+        "OUTPUT:artifacts": 0.2176096787576383,
+        "OUTPUT:intersection": 0.03396820116481693,
+        "OUTPUT:lowpoly": 0.6826941451779377,
+        "OUTPUT:noisy": 0.9200719393299328,
+        "OUTPUT:open": 0.23278244803871462,
+        "OUTPUT:partial": 0.6770131647140541,
+        "OUTPUT:scale": 0.16747597793928262,
+        "OUTPUT:set": 0.6956007694564046,
+        "OUTPUT:simple": 0.7813459337893606,
+        "OUTPUT:quality": 0.7263119623003853
+      },
+      "quality_confusion": {
+        "fp": 47,
+        "fn": 48,
+        "tp": 109,
+        "tn": 817
+      },
+      "screen_label_f1": {
+        "OUTPUT:abstract": 0.6666666666666666,
+        "OUTPUT:artifacts": 0.2608695652173913,
+        "OUTPUT:intersection": 0.0,
+        "OUTPUT:lowpoly": 0.5370843989769821,
+        "OUTPUT:noisy": 0.8571428571428571,
+        "OUTPUT:open": 0.26229508196721313,
+        "OUTPUT:partial": 0.6111111111111112,
+        "OUTPUT:scale": 0.3076923076923077,
+        "OUTPUT:set": 0.6431718061674009,
+        "OUTPUT:simple": 0.6997742663656885,
+        "OUTPUT:quality": 0.6964856230031949
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.7000000000000001,
+        "rule": "max",
+        "thresholds": [
+          0.5407543182373047,
+          0.541084885597229,
+          0.6592193841934204,
+          0.21341541409492493,
+          0.44181787967681885,
+          0.472208708524704,
+          0.7172912359237671,
+          0.2592924237251282,
+          0.47557497024536133,
+          0.5159443616867065,
+          0.5514202117919922
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7248322147651006,
+          "artefacts_f1": 0.6896143385611966,
+          "score": 14.14446553326297
+        }
+      },
+      "invariants": {
+        "same_initial_basehead_within_seed": true,
+        "same_fixed_train_order_within_seed": true,
+        "auxiliary_width": 264,
+        "augmented_geometry_width": 1030
+      },
+      "standardization": {
+        "fit_rows": 1553,
+        "mean_abs": 0.10087388753890991,
+        "scale_min": 0.025044536218047142,
+        "scale_max": 0.049583978950977325
+      },
+      "model_sha256": "a2f283b8cb4f0dfc0285072244697460719be6b51123c8e1e3c7a68897da0833"
+    },
+    {
+      "seed": 43,
+      "arm": "zero_aux",
+      "metrics": {
+        "quality_f1": 0.693069306930693,
+        "artefacts_f1": 0.663422136931801,
+        "score": 13.564914438624939
+      },
+      "quality_ap": 0.7550202230208354,
+      "screen_label_ap": {
+        "OUTPUT:abstract": 0.7519191990387543,
+        "OUTPUT:artifacts": 0.23642470748357997,
+        "OUTPUT:intersection": 0.03486397509270193,
+        "OUTPUT:lowpoly": 0.67351404564114,
+        "OUTPUT:noisy": 0.9222984280467535,
+        "OUTPUT:open": 0.20963141446100228,
+        "OUTPUT:partial": 0.6855647788077198,
+        "OUTPUT:scale": 0.17797165708103815,
+        "OUTPUT:set": 0.6991078279517964,
+        "OUTPUT:simple": 0.7938040795826672,
+        "OUTPUT:quality": 0.7550202230208354
+      },
+      "quality_confusion": {
+        "fp": 41,
+        "fn": 52,
+        "tp": 105,
+        "tn": 823
+      },
+      "screen_label_f1": {
+        "OUTPUT:abstract": 0.6830985915492958,
+        "OUTPUT:artifacts": 0.18181818181818182,
+        "OUTPUT:intersection": 0.0,
+        "OUTPUT:lowpoly": 0.5797101449275363,
+        "OUTPUT:noisy": 0.8529411764705882,
+        "OUTPUT:open": 0.3111111111111111,
+        "OUTPUT:partial": 0.6021505376344086,
+        "OUTPUT:scale": 0.2608695652173913,
+        "OUTPUT:set": 0.6542056074766355,
+        "OUTPUT:simple": 0.735812133072407,
+        "OUTPUT:quality": 0.693069306930693
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.6000000000000001,
+        "rule": "max",
+        "thresholds": [
+          0.5588529109954834,
+          0.735600471496582,
+          0.5006347298622131,
+          0.24488253891468048,
+          0.37498435378074646,
+          0.2983973026275635,
+          0.5915639400482178,
+          0.48693355917930603,
+          0.6166118383407593,
+          0.3531557619571686,
+          0.5363049507141113
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7581699346405228,
+          "artefacts_f1": 0.6944641343450647,
+          "score": 14.526340689855877
+        }
+      },
+      "invariants": {
+        "same_initial_basehead_within_seed": true,
+        "same_fixed_train_order_within_seed": true,
+        "auxiliary_width": 264,
+        "augmented_geometry_width": 1030
+      },
+      "standardization": {
+        "fit_rows": 1553,
+        "construction": "all zero auxiliary after the matched 1030-dimensional geometry input is allocated"
+      },
+      "model_sha256": "6bcb2bc3c8c91f3ee96fdcf1d7b5cdd81b6fe413a93a07473f6de283d4acc32e"
+    },
+    {
+      "seed": 43,
+      "arm": "random_direction",
+      "metrics": {
+        "quality_f1": 0.6905537459283387,
+        "artefacts_f1": 0.6538796526222088,
+        "score": 13.444333985505477
+      },
+      "quality_ap": 0.7330274169812273,
+      "screen_label_ap": {
+        "OUTPUT:abstract": 0.7485957205597404,
+        "OUTPUT:artifacts": 0.23317493897418726,
+        "OUTPUT:intersection": 0.032117404988017594,
+        "OUTPUT:lowpoly": 0.6557920359686971,
+        "OUTPUT:noisy": 0.9206661491238912,
+        "OUTPUT:open": 0.21573235433228927,
+        "OUTPUT:partial": 0.6646281561489933,
+        "OUTPUT:scale": 0.13984681563240656,
+        "OUTPUT:set": 0.6891425105472205,
+        "OUTPUT:simple": 0.796948863294836,
+        "OUTPUT:quality": 0.7330274169812273
+      },
+      "quality_confusion": {
+        "fp": 44,
+        "fn": 51,
+        "tp": 106,
+        "tn": 820
+      },
+      "screen_label_f1": {
+        "OUTPUT:abstract": 0.6801346801346801,
+        "OUTPUT:artifacts": 0.18461538461538463,
+        "OUTPUT:intersection": 0.0,
+        "OUTPUT:lowpoly": 0.5402298850574713,
+        "OUTPUT:noisy": 0.8538205980066446,
+        "OUTPUT:open": 0.291970802919708,
+        "OUTPUT:partial": 0.6060606060606061,
+        "OUTPUT:scale": 0.09523809523809523,
+        "OUTPUT:set": 0.631578947368421,
+        "OUTPUT:simple": 0.7378640776699029,
+        "OUTPUT:quality": 0.6905537459283387
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.55,
+        "rule": "max",
+        "thresholds": [
+          0.5105298757553101,
+          0.7816792130470276,
+          0.567251443862915,
+          0.22496190667152405,
+          0.3846016228199005,
+          0.3999958634376526,
+          0.7838975191116333,
+          0.5153054594993591,
+          0.7818070650100708,
+          0.3500073552131653,
+          0.5472780466079712
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.76,
+          "artefacts_f1": 0.695308884421367,
+          "score": 14.553088844213669
+        }
+      },
+      "invariants": {
+        "same_initial_basehead_within_seed": true,
+        "same_fixed_train_order_within_seed": true,
+        "auxiliary_width": 264,
+        "augmented_geometry_width": 1030
+      },
+      "standardization": {
+        "fit_rows": 1553,
+        "mean_abs": 0.01945914700627327,
+        "scale_min": 0.013743716292083263,
+        "scale_max": 0.024517599493265152
+      },
+      "model_sha256": "f8ef5a79ead6f20f22cbb0a516436aac287f33885f4a523558910bb1470a4284"
+    },
+    {
+      "seed": 43,
+      "arm": "aligned_text",
+      "metrics": {
+        "quality_f1": 0.6713780918727915,
+        "artefacts_f1": 0.666217228392439,
+        "score": 13.375953202652306
+      },
+      "quality_ap": 0.7304112262826018,
+      "screen_label_ap": {
+        "OUTPUT:abstract": 0.7458631416733156,
+        "OUTPUT:artifacts": 0.22765985355567486,
+        "OUTPUT:intersection": 0.0327730704621613,
+        "OUTPUT:lowpoly": 0.6675684369441852,
+        "OUTPUT:noisy": 0.9232098622167367,
+        "OUTPUT:open": 0.21350093420555433,
+        "OUTPUT:partial": 0.6807976910861735,
+        "OUTPUT:scale": 0.14229100834738587,
+        "OUTPUT:set": 0.6917530942423089,
+        "OUTPUT:simple": 0.7948478632573942,
+        "OUTPUT:quality": 0.7304112262826018
+      },
+      "quality_confusion": {
+        "fp": 31,
+        "fn": 62,
+        "tp": 95,
+        "tn": 833
+      },
+      "screen_label_f1": {
+        "OUTPUT:abstract": 0.6875,
+        "OUTPUT:artifacts": 0.15151515151515152,
+        "OUTPUT:intersection": 0.0,
+        "OUTPUT:lowpoly": 0.6179401993355482,
+        "OUTPUT:noisy": 0.8543371522094927,
+        "OUTPUT:open": 0.2815884476534296,
+        "OUTPUT:partial": 0.6086956521739131,
+        "OUTPUT:scale": 0.24242424242424243,
+        "OUTPUT:set": 0.6403940886699507,
+        "OUTPUT:simple": 0.7443762781186094,
+        "OUTPUT:quality": 0.6713780918727915
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.65,
+        "rule": "max",
+        "thresholds": [
+          0.5646659135818481,
+          0.7484292387962341,
+          0.5562800168991089,
+          0.3590546250343323,
+          0.3541700839996338,
+          0.16159161925315857,
+          0.7834326028823853,
+          0.36824023723602295,
+          0.6698075532913208,
+          0.4238395094871521,
+          0.6381076574325562
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7464788732394366,
+          "artefacts_f1": 0.6875680964585484,
+          "score": 14.340469696979849
+        }
+      },
+      "invariants": {
+        "same_initial_basehead_within_seed": true,
+        "same_fixed_train_order_within_seed": true,
+        "auxiliary_width": 264,
+        "augmented_geometry_width": 1030
+      },
+      "standardization": {
+        "fit_rows": 1553,
+        "mean_abs": 0.10087388753890991,
+        "scale_min": 0.025044536218047142,
+        "scale_max": 0.049583978950977325
+      },
+      "model_sha256": "f0b7315cf3007ff8462cc634d41bfe63775efb74121e65172ec9b9bf92dd25c6"
+    }
+  ],
+  "comparisons": [
+    {
+      "arm": "random_direction",
+      "against": "zero_aux",
+      "comparison_role": "capacity_control",
+      "per_seed": [
+        {
+          "seed": 42,
+          "score_delta_vs_control": -0.4398004717815702,
+          "quality_f1_delta_vs_control": -0.04918898166810626,
+          "artefacts_f1_delta_vs_control": 0.005208934489949302,
+          "quality_ap_delta_vs_control": -0.021118918036209355,
+          "per_label_f1_delta_vs_control": {
+            "OUTPUT:abstract": -0.03431726481206199,
+            "OUTPUT:artifacts": -0.004445679355376486,
+            "OUTPUT:intersection": 0.0,
+            "OUTPUT:lowpoly": 0.0030080213903743713,
+            "OUTPUT:noisy": 0.010912106135986699,
+            "OUTPUT:open": 0.022659511031604074,
+            "OUTPUT:partial": 0.06711229946524055,
+            "OUTPUT:scale": -0.13999999999999999,
+            "OUTPUT:set": 0.02942880668476111,
+            "OUTPUT:simple": 0.005806832100893611,
+            "OUTPUT:quality": -0.04918898166810626
+          },
+          "per_label_ap_delta_vs_control": {
+            "OUTPUT:abstract": 0.0030279403139215066,
+            "OUTPUT:artifacts": -0.007330626689554365,
+            "OUTPUT:intersection": -0.0007151096338417137,
+            "OUTPUT:lowpoly": -0.0016291667247072539,
+            "OUTPUT:noisy": 0.0004558220786254896,
+            "OUTPUT:open": -0.005600192285267508,
+            "OUTPUT:partial": 0.010575695986576372,
+            "OUTPUT:scale": -0.033331584377108064,
+            "OUTPUT:set": -0.0022362489800561436,
+            "OUTPUT:simple": 0.005931741811374347,
+            "OUTPUT:quality": -0.021118918036209355
+          },
+          "paired_screen_bootstrap95": [
+            -0.8685758797609725,
+            -0.03940940548726316
+          ]
+        },
+        {
+          "seed": 43,
+          "score_delta_vs_control": -0.1205804531194623,
+          "quality_f1_delta_vs_control": -0.002515561002354283,
+          "artefacts_f1_delta_vs_control": -0.009542484309592147,
+          "quality_ap_delta_vs_control": -0.02199280603960807,
+          "per_label_f1_delta_vs_control": {
+            "OUTPUT:abstract": -0.0029639114146156054,
+            "OUTPUT:artifacts": 0.0027972027972028024,
+            "OUTPUT:intersection": 0.0,
+            "OUTPUT:lowpoly": -0.03948025987006498,
+            "OUTPUT:noisy": 0.0008794215360563573,
+            "OUTPUT:open": -0.01914030819140311,
+            "OUTPUT:partial": 0.003910068426197455,
+            "OUTPUT:scale": -0.16563146997929606,
+            "OUTPUT:set": -0.022626660108214458,
+            "OUTPUT:simple": 0.002051944597495914,
+            "OUTPUT:quality": -0.002515561002354283
+          },
+          "per_label_ap_delta_vs_control": {
+            "OUTPUT:abstract": -0.0033234784790138194,
+            "OUTPUT:artifacts": -0.0032497685093927087,
+            "OUTPUT:intersection": -0.0027465701046843344,
+            "OUTPUT:lowpoly": -0.017722009672442973,
+            "OUTPUT:noisy": -0.0016322789228623291,
+            "OUTPUT:open": 0.006100939871286987,
+            "OUTPUT:partial": -0.020936622658726534,
+            "OUTPUT:scale": -0.0381248414486316,
+            "OUTPUT:set": -0.009965317404575846,
+            "OUTPUT:simple": 0.0031447837121688638,
+            "OUTPUT:quality": -0.02199280603960807
+          },
+          "paired_screen_bootstrap95": [
+            -0.4164726652985942,
+            0.14429771593873725
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "aligned_text",
+      "against": "zero_aux",
+      "comparison_role": "architecture_control",
+      "per_seed": [
+        {
+          "seed": 42,
+          "score_delta_vs_control": -0.0988016605322759,
+          "quality_f1_delta_vs_control": -0.01212364851998382,
+          "artefacts_f1_delta_vs_control": 0.00224348246675643,
+          "quality_ap_delta_vs_control": -0.026980153023077325,
+          "per_label_f1_delta_vs_control": {
+            "OUTPUT:abstract": -0.026474127557160054,
+            "OUTPUT:artifacts": 0.12527634487840825,
+            "OUTPUT:intersection": 0.0,
+            "OUTPUT:lowpoly": -0.04814287375029058,
+            "OUTPUT:noisy": 0.008054963278843807,
+            "OUTPUT:open": 0.005884825556956741,
+            "OUTPUT:partial": 0.04292929292929293,
+            "OUTPUT:scale": 0.06769230769230772,
+            "OUTPUT:set": 0.052765902108360296,
+            "OUTPUT:simple": -0.023629988953460468,
+            "OUTPUT:quality": -0.01212364851998382
+          },
+          "per_label_ap_delta_vs_control": {
+            "OUTPUT:abstract": -0.006379308942005446,
+            "OUTPUT:artifacts": -0.01690225608452292,
+            "OUTPUT:intersection": 0.0013602657886975442,
+            "OUTPUT:lowpoly": 0.0012104829647779924,
+            "OUTPUT:noisy": 0.0007855513649392964,
+            "OUTPUT:open": 0.0017295361543553656,
+            "OUTPUT:partial": -0.008405721045136594,
+            "OUTPUT:scale": -0.026454567976510107,
+            "OUTPUT:set": 0.0029158499148734807,
+            "OUTPUT:simple": 0.0021321187596585744,
+            "OUTPUT:quality": -0.026980153023077325
+          },
+          "paired_screen_bootstrap95": [
+            -0.34702772103654544,
+            0.1333531819188272
+          ]
+        },
+        {
+          "seed": 43,
+          "score_delta_vs_control": -0.18896123597263248,
+          "quality_f1_delta_vs_control": -0.021691215057901503,
+          "artefacts_f1_delta_vs_control": 0.002795091460638055,
+          "quality_ap_delta_vs_control": -0.02460899673823358,
+          "per_label_f1_delta_vs_control": {
+            "OUTPUT:abstract": 0.004401408450704247,
+            "OUTPUT:artifacts": -0.030303030303030304,
+            "OUTPUT:intersection": 0.0,
+            "OUTPUT:lowpoly": 0.03823005440801197,
+            "OUTPUT:noisy": 0.001395975738904487,
+            "OUTPUT:open": -0.02952266345768151,
+            "OUTPUT:partial": 0.00654511453950446,
+            "OUTPUT:scale": -0.018445322793148866,
+            "OUTPUT:set": -0.013811518806684742,
+            "OUTPUT:simple": 0.008564145046202398,
+            "OUTPUT:quality": -0.021691215057901503
+          },
+          "per_label_ap_delta_vs_control": {
+            "OUTPUT:abstract": -0.006056057365438683,
+            "OUTPUT:artifacts": -0.008764853927905103,
+            "OUTPUT:intersection": -0.002090904630540631,
+            "OUTPUT:lowpoly": -0.005945608696954818,
+            "OUTPUT:noisy": 0.0009114341699831829,
+            "OUTPUT:open": 0.003869519744552047,
+            "OUTPUT:partial": -0.004767087721546326,
+            "OUTPUT:scale": -0.03568064873365229,
+            "OUTPUT:set": -0.007354733709487471,
+            "OUTPUT:simple": 0.0010437836747270168,
+            "OUTPUT:quality": -0.02460899673823358
+          },
+          "paired_screen_bootstrap95": [
+            -0.5896425877007169,
+            0.14227629221194293
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "aligned_text",
+      "against": "random_direction",
+      "comparison_role": "primary_semantic_prior",
+      "per_seed": [
+        {
+          "seed": 42,
+          "score_delta_vs_control": 0.3409988112492943,
+          "quality_f1_delta_vs_control": 0.03706533314812244,
+          "artefacts_f1_delta_vs_control": -0.0029654520231928716,
+          "quality_ap_delta_vs_control": -0.005861234986867969,
+          "per_label_f1_delta_vs_control": {
+            "OUTPUT:abstract": 0.007843137254901933,
+            "OUTPUT:artifacts": 0.12972202423378473,
+            "OUTPUT:intersection": 0.0,
+            "OUTPUT:lowpoly": -0.051150895140664954,
+            "OUTPUT:noisy": -0.0028571428571428914,
+            "OUTPUT:open": -0.016774685474647333,
+            "OUTPUT:partial": -0.024183006535947627,
+            "OUTPUT:scale": 0.2076923076923077,
+            "OUTPUT:set": 0.023337095423599186,
+            "OUTPUT:simple": -0.02943682105435408,
+            "OUTPUT:quality": 0.03706533314812244
+          },
+          "per_label_ap_delta_vs_control": {
+            "OUTPUT:abstract": -0.009407249255926953,
+            "OUTPUT:artifacts": -0.009571629394968556,
+            "OUTPUT:intersection": 0.002075375422539258,
+            "OUTPUT:lowpoly": 0.0028396496894852463,
+            "OUTPUT:noisy": 0.0003297292863138068,
+            "OUTPUT:open": 0.0073297284396228735,
+            "OUTPUT:partial": -0.018981417031712966,
+            "OUTPUT:scale": 0.006877016400597957,
+            "OUTPUT:set": 0.005152098894929624,
+            "OUTPUT:simple": -0.0037996230517157725,
+            "OUTPUT:quality": -0.005861234986867969
+          },
+          "paired_screen_bootstrap95": [
+            -0.11917907226066977,
+            0.7868798668711675
+          ]
+        },
+        {
+          "seed": 43,
+          "score_delta_vs_control": -0.06838078285317017,
+          "quality_f1_delta_vs_control": -0.01917565405554722,
+          "artefacts_f1_delta_vs_control": 0.012337575770230202,
+          "quality_ap_delta_vs_control": -0.002616190698625509,
+          "per_label_f1_delta_vs_control": {
+            "OUTPUT:abstract": 0.007365319865319853,
+            "OUTPUT:artifacts": -0.033100233100233106,
+            "OUTPUT:intersection": 0.0,
+            "OUTPUT:lowpoly": 0.07771031427807695,
+            "OUTPUT:noisy": 0.0005165542028481296,
+            "OUTPUT:open": -0.010382355266278398,
+            "OUTPUT:partial": 0.0026350461133070047,
+            "OUTPUT:scale": 0.1471861471861472,
+            "OUTPUT:set": 0.008815141301529716,
+            "OUTPUT:simple": 0.006512200448706484,
+            "OUTPUT:quality": -0.01917565405554722
+          },
+          "per_label_ap_delta_vs_control": {
+            "OUTPUT:abstract": -0.0027325788864248635,
+            "OUTPUT:artifacts": -0.005515085418512394,
+            "OUTPUT:intersection": 0.0006556654741437032,
+            "OUTPUT:lowpoly": 0.011776400975488155,
+            "OUTPUT:noisy": 0.002543713092845512,
+            "OUTPUT:open": -0.00223142012673494,
+            "OUTPUT:partial": 0.016169534937180208,
+            "OUTPUT:scale": 0.0024441927149793097,
+            "OUTPUT:set": 0.0026105836950883754,
+            "OUTPUT:simple": -0.002101000037441847,
+            "OUTPUT:quality": -0.002616190698625509
+          },
+          "paired_screen_bootstrap95": [
+            -0.4783222581664063,
+            0.2903196930400732
+          ]
+        }
+      ]
+    }
+  ],
+  "auxiliary_cache_metadata": {
+    "rows": 3074,
+    "shape": [
+      3074,
+      6,
+      44
+    ],
+    "labels_read": false,
+    "seconds": 9.21916927199345,
+    "peak_bytes": 2400897024,
+    "prompt_sha256": "472963b929f0fb14e8bb5a8fc06c2aad4f35d2a86ed171fdf5a99b32cd7e95b5",
+    "script_sha256": "e32a086964b727302ef6889d66d5a5db24a3e8691f89afcf7fbed1c5d56b6de7",
+    "revision": "dd658faac399427308559e2c3ac1e99cbe43845d",
+    "alignment_min_cosine": 0.9999640583992004
+  },
+  "source_sha256": {
+    "config": "cc0cf6753b0cb672a90f6e548a1cff26cbe3ef2e8caa6715a33aded1f7bd972b",
+    "runner": "d8a93eec34f5c8676cf19064e0bc982449dae2153b3c465b87cb2f96d1d506e7",
+    "manifest": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "package": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+    "labels": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "image_cache_ids": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "aux_complete": "690e1ae665a83f4852b6d5dac08e5e13f0c9c6663d67b270e6f76b2af3686c4c",
+    "aux_ids": "296976cdd1f9f196bf0a6abb7bfa3681b98bef83bcc2951f6386eee92f89ee11",
+    "semantic": "c1a03e69cf1ef6c27bf328ccd2fe4c3f5f1928f32820cb17d3a9ce2a84d4274f",
+    "random": "0ce70af57480588e34e3527aee9c21e377cce283aaeaf5e5a56eb3d72ad690b3",
+    "text": "bbb945a77c671c97f8564cdf8bd6a82791c2ca3396c0ea400402a8c16f052bdf",
+    "random_directions": "0a4a74840aba6b00c2a18584bc15d53d0d9114700370ecc952213e70dd3f8975",
+    "head": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a"
+  },
+  "elapsed_seconds": 43.17288191895932
+}

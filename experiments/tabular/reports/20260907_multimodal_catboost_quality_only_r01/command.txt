@@ -1,0 +1,1 @@
+timeout 300s env CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/multimodal_catboost_quality_only_screen.py --config experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/config.json

@@ -1,0 +1,1 @@
+timeout 180s env CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/seed_mean_bagging_quality_dense.py --config experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/config.json

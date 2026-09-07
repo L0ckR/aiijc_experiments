@@ -1,0 +1,64 @@
+{
+  "id": "20260907_siglip_visual_lora_acc64_r02",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "The CPU head-only audit favored accumulation64 over4 in both seeds; the same fixed optimization regime may preserve the trained classifier while testing all-depth visual adaptation. This does not establish GPU transfer.",
+  "baseline_id": "20260907_siglip_visual_lora_depth_r01",
+  "created_at": "2026-09-07T14:57:26.885189+00:00",
+  "updated_at": "2026-09-07T15:32:12.953064+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "Warm13.669082, last4 13.400992, all27 13.451164. Accumulation64 did not produce an improvement vswarm; gate false, no seed43 escalation."
+  },
+  "protocol": {
+    "dataset": "AIC_data train",
+    "target": "11labels, same BCEsqrt positiveweights",
+    "split": "fixed1553train/500cal/1021screen; reused developmentscreen",
+    "seed": 42,
+    "warm": "Same fixed8epoch train-onlyCPUhead as original; actualimage-path warm control",
+    "arms": "warm / last4rank4attention / all27rank4attention; original runner/helper unmodified",
+    "training": "oneepoch, microbatch1 accumulation64,25AdamWupdates(lastwindow17rows), same LR1e-4/WD.01; effectivebatch+updatecount changed jointly",
+    "calibration": "cal500 only optimize_quality_blend andthresholds",
+    "metric": "10qualityF1+10support-weighteddefectF1",
+    "gate": "all score at least+.15 against bothwarm andlast4, qualityAP strictlyhigherthanboth; only then requestseed43",
+    "limitations": "warm lacks extraheadepoch; allvslast4 sameheadtraining but differentadapterparametercounts; reusedscreen, no LB implication"
+  },
+  "provenance": {
+    "command": "HF_HUB_OFFLINE=1 .venv/bin/python scripts/visual_lora_screen.py --config experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/config.json",
+    "runner": "scripts/visual_lora_screen.py",
+    "source_sha256": {
+      "scripts/visual_lora_screen.py": "24cbf3d859caf0f935501f5eef3fcc89df0590a6cfab3f09b71161a2c366b897",
+      "src/visual_lora.py": "6adb160085b65c5ad656b1ac2991041703666b30ecf9651cc45a2997448de3d7",
+      "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/config.json": "cb0dc2bb6fda9c92465988524d2c956076b2b27e9811723e90e58bcbba0640f9"
+    },
+    "motivation_source": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/results.json",
+    "device": "Local RTX4070TiSUPER16GB",
+    "execution_check": {
+      "pid": 713445,
+      "started_at": "2026-09-07T14:57:26.580000+00:00",
+      "checked_at": "2026-09-07T15:02:31.862973+00:00"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/command.txt",
+    "runner": "scripts/visual_lora_screen.py",
+    "helper": "src/visual_lora.py",
+    "results_json": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/results.json",
+    "warm_npz": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/warm.npz",
+    "last4_npz": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/last4.npz",
+    "all_npz": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/all.npz",
+    "provenance_json": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/provenance.json",
+    "train_last4_json": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/train_last4.json",
+    "train_all_json": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/train_all.json",
+    "independent_audit.json": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/independent_audit.json",
+    "INDEPENDENT_AUDIT.md": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/INDEPENDENT_AUDIT.md",
+    "README.md": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/README.md"
+  },
+  "observations": [
+    "Prepared after completed CPU comparison, before any new GPU task score. Resource path is unchanged; original GPU smoke and completed execution verified memory.",
+    "Prior four-step-accumulation SigLIP andDINO recipes failed promotion. This new run isolates a fixed optimization regime in the samevisualdepth comparison."
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "status": "completed",
+  "protocol": "CPU cached SigLIP2304+geometry766 only. Fixed8epoch warm head, then one predeclared head-only extra epoch compares microbatch1/acc4 (389 updates) with microbatch1/acc64 (25 updates); forward/dropout shape is held at microbatch1 while accumulation/update count change together.",
+  "rows": {
+    "train": 1553,
+    "calibration": 500,
+    "screen": 1021
+  },
+  "records": [
+    {
+      "seed": 42,
+      "arm": "warm",
+      "warm_source": "exact_saved_warm_head",
+      "metrics": {
+        "quality_f1": 0.7,
+        "artefacts_f1": 0.6625639349275325,
+        "score": 13.625639349275325
+      },
+      "quality_ap": 0.7361511143479449,
+      "quality_confusion": {
+        "fp": 38,
+        "fn": 52,
+        "tp": 105,
+        "tn": 826
+      },
+      "calibration": {
+        "alpha": 0.65,
+        "rule": "product",
+        "thresholds": [
+          0.5838220119476318,
+          0.7984527349472046,
+          0.5602887868881226,
+          0.2889309525489807,
+          0.521375298500061,
+          0.5692814588546753,
+          0.5564975738525391,
+          0.3796810507774353,
+          0.6600884199142456,
+          0.34892886877059937,
+          0.48462748527526855
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.75,
+          "artefacts_f1": 0.6895416365820219,
+          "score": 14.39541636582022
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "microbatch1_acc4",
+      "training": {
+        "batch_size": 1,
+        "accumulation": 4,
+        "optimizer_steps": 389,
+        "fixed_order_exact_for_both_arms": true,
+        "final_batch_rows": 1,
+        "final_window_rows": 1
+      },
+      "metrics": {
+        "quality_f1": 0.6757679180887372,
+        "artefacts_f1": 0.671220609226615,
+        "score": 13.46988527315352
+      },
+      "score_delta_vs_warm": -0.15575407612180392,
+      "quality_f1_delta_vs_warm": -0.024232081911262804,
+      "quality_ap": 0.7332833893584879,
+      "quality_confusion": {
+        "fp": 37,
+        "fn": 58,
+        "tp": 99,
+        "tn": 827
+      },
+      "calibration": {
+        "alpha": 0.75,
+        "rule": "max",
+        "thresholds": [
+          0.731569766998291,
+          0.4144916534423828,
+          0.7415425181388855,
+          0.37201476097106934,
+          0.46220019459724426,
+          0.5134106278419495,
+          0.6745858192443848,
+          0.3064172863960266,
+          0.8316522240638733,
+          0.334142804145813,
+          0.47283387184143066
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7534246575342466,
+          "artefacts_f1": 0.6874980133460343,
+          "score": 14.409226708802809
+        }
+      },
+      "model_sha256": "3a6bbee9c52c56ef567fc662c744cba714bb5bbc59f509f2468ccd5eafbc446d"
+    },
+    {
+      "seed": 42,
+      "arm": "microbatch1_acc64",
+      "training": {
+        "batch_size": 1,
+        "accumulation": 64,
+        "optimizer_steps": 25,
+        "fixed_order_exact_for_both_arms": true,
+        "final_batch_rows": 1,
+        "final_window_rows": 17
+      },
+      "metrics": {
+        "quality_f1": 0.6959459459459459,
+        "artefacts_f1": 0.6694992280793588,
+        "score": 13.654451740253046
+      },
+      "score_delta_vs_warm": 0.02881239097772159,
+      "quality_f1_delta_vs_warm": -0.004054054054054013,
+      "quality_ap": 0.73531996234807,
+      "quality_confusion": {
+        "fp": 36,
+        "fn": 54,
+        "tp": 103,
+        "tn": 828
+      },
+      "calibration": {
+        "alpha": 0.6000000000000001,
+        "rule": "product",
+        "thresholds": [
+          0.6127505302429199,
+          0.28936767578125,
+          0.5535842180252075,
+          0.23009152710437775,
+          0.3266407251358032,
+          0.5930582284927368,
+          0.5678776502609253,
+          0.3877243399620056,
+          0.5612930655479431,
+          0.3097117245197296,
+          0.523808479309082
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.76,
+          "artefacts_f1": 0.6874182923883063,
+          "score": 14.474182923883063
+        }
+      },
+      "model_sha256": "75bd54cafaac9f4407ec0edf69319c57df98dd4a12bf0ba4fb111bbdf9be5e32"
+    },
+    {
+      "seed": 43,
+      "arm": "warm",
+      "warm_source": "reconstructed_fixed8epoch_warm",
+      "metrics": {
+        "quality_f1": 0.6756756756756757,
+        "artefacts_f1": 0.6632781534283384,
+        "score": 13.38953829104014
+      },
+      "quality_ap": 0.7483345616138127,
+      "quality_confusion": {
+        "fp": 39,
+        "fn": 57,
+        "tp": 100,
+        "tn": 825
+      },
+      "calibration": {
+        "alpha": 0.55,
+        "rule": "product",
+        "thresholds": [
+          0.5681580305099487,
+          0.5576103329658508,
+          0.44585877656936646,
+          0.2590331435203552,
+          0.33418846130371094,
+          0.35770559310913086,
+          0.7390405535697937,
+          0.134360671043396,
+          0.6893315315246582,
+          0.42008912563323975,
+          0.49047306180000305
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7210884353741497,
+          "artefacts_f1": 0.6889173153711923,
+          "score": 14.100057507453418
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "microbatch1_acc4",
+      "training": {
+        "batch_size": 1,
+        "accumulation": 4,
+        "optimizer_steps": 389,
+        "fixed_order_exact_for_both_arms": true,
+        "final_batch_rows": 1,
+        "final_window_rows": 1
+      },
+      "metrics": {
+        "quality_f1": 0.7147335423197492,
+        "artefacts_f1": 0.6471122862523487,
+        "score": 13.618458285720978
+      },
+      "score_delta_vs_warm": 0.22891999468083846,
+      "quality_f1_delta_vs_warm": 0.03905786664407351,
+      "quality_ap": 0.7459514324985039,
+      "quality_confusion": {
+        "fp": 48,
+        "fn": 43,
+        "tp": 114,
+        "tn": 816
+      },
+      "calibration": {
+        "alpha": 1.0,
+        "rule": "product",
+        "thresholds": [
+          0.5354069471359253,
+          0.8607454299926758,
+          0.5667301416397095,
+          0.07534182071685791,
+          0.3643670678138733,
+          0.27656811475753784,
+          0.7798616290092468,
+          0.12205308675765991,
+          0.2392522096633911,
+          0.5109078288078308,
+          0.45187437534332275
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7215189873417721,
+          "artefacts_f1": 0.6816272747893639,
+          "score": 14.03146262131136
+        }
+      },
+      "model_sha256": "7e80b1637d626521e8493e69e7446d8ed3a90226306a76fc0408d74244b0fa58"
+    },
+    {
+      "seed": 43,
+      "arm": "microbatch1_acc64",
+      "training": {
+        "batch_size": 1,
+        "accumulation": 64,
+        "optimizer_steps": 25,
+        "fixed_order_exact_for_both_arms": true,
+        "final_batch_rows": 1,
+        "final_window_rows": 17
+      },
+      "metrics": {
+        "quality_f1": 0.7151898734177216,
+        "artefacts_f1": 0.6493713640862119,
+        "score": 13.645612375039335
+      },
+      "score_delta_vs_warm": 0.25607408399919507,
+      "quality_f1_delta_vs_warm": 0.0395141977420459,
+      "quality_ap": 0.7463318946737906,
+      "quality_confusion": {
+        "fp": 46,
+        "fn": 44,
+        "tp": 113,
+        "tn": 818
+      },
+      "calibration": {
+        "alpha": 0.75,
+        "rule": "max",
+        "thresholds": [
+          0.5577989816665649,
+          0.5728901624679565,
+          0.4088616371154785,
+          0.11376921832561493,
+          0.27709323167800903,
+          0.362276554107666,
+          0.5493613481521606,
+          0.3284780979156494,
+          0.6783030033111572,
+          0.46963778138160706,
+          0.42197176814079285
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7295597484276729,
+          "artefacts_f1": 0.6867753404293293,
+          "score": 14.163350888570022
+        }
+      },
+      "model_sha256": "5fe463d683a7f80688c0afd8d1cc5f9d17847c8d6e678bebb4637ce7988d3052"
+    }
+  ],
+  "paired": [
+    {
+      "arm": "microbatch1_acc4",
+      "per_seed": [
+        {
+          "seed": 42,
+          "paired_bootstrap95": [
+            -0.4612394544228104,
+            0.14409805463399508
+          ]
+        },
+        {
+          "seed": 43,
+          "paired_bootstrap95": [
+            -0.1753399027205116,
+            0.6656699780715014
+          ]
+        }
+      ],
+      "mean_score_delta": 0.03658295927951727
+    },
+    {
+      "arm": "microbatch1_acc64",
+      "per_seed": [
+        {
+          "seed": 42,
+          "paired_bootstrap95": [
+            -0.17101732456769583,
+            0.2334610894760788
+          ]
+        },
+        {
+          "seed": 43,
+          "paired_bootstrap95": [
+            -0.07886548982098283,
+            0.5742220035645257
+          ]
+        }
+      ],
+      "mean_score_delta": 0.14244323748845833
+    }
+  ],
+  "source_sha256": {
+    "config": "627068e0614f8b3ffa14871b3e0e727ccde1fcfa5f6d2a22fe59c328492f0d02",
+    "manifest": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "package": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+    "labels": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "cache_ids": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "runner": "101b62051c112f6c1b2b2de475757b72ee3643293ded5c18887bec3dd3585180"
+  },
+  "elapsed_seconds": 23.945033269992564,
+  "direct_regime_comparison": {
+    "contrast": "microbatch1_acc64 minus microbatch1_acc4; same warm state, seed, fixed row order and microbatch shape; accumulation/update count differ",
+    "records": [
+      {
+        "seed": 42,
+        "acc64_minus_acc4_score_delta": 0.1845664670995255,
+        "quality_f1_delta": 0.02017802785720879,
+        "quality_ap_delta": 0.0020365729895820417,
+        "paired_bootstrap95": [
+          -0.1340471811380124,
+          0.4909832709783824
+        ]
+      },
+      {
+        "seed": 43,
+        "acc64_minus_acc4_score_delta": 0.02715408931835661,
+        "quality_f1_delta": 0.00045633109797238447,
+        "quality_ap_delta": 0.0003804621752866444,
+        "paired_bootstrap95": [
+          -0.3081834685466313,
+          0.3138100269998064
+        ]
+      }
+    ],
+    "mean_score_delta": 0.10586027820894106
+  }
+}

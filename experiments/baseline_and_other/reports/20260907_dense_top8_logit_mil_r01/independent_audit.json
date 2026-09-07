@@ -1,0 +1,85 @@
+{
+  "status": "pass",
+  "arms": {
+    "zero_42": {
+      "npz_sha256": "9b72679e6986363441b1a34f77f1e38147daab3c2b5f5468f3c73de1b1a566ea",
+      "metrics": {
+        "quality_f1": 0.6804123711340206,
+        "artefacts_f1": 0.6607201201130817,
+        "score": 13.411324912471024
+      },
+      "quality_ap": 0.7452375678713351,
+      "calibration_replay_exact": true,
+      "binary_replay_exact": true,
+      "finite_probabilities": true
+    },
+    "top8_42": {
+      "npz_sha256": "a35746984629982b06165e051506c306a00284b97bd588844d6494e5874ee8a0",
+      "metrics": {
+        "quality_f1": 0.6941580756013745,
+        "artefacts_f1": 0.6625340639297916,
+        "score": 13.566921395311661
+      },
+      "quality_ap": 0.7530224990188826,
+      "calibration_replay_exact": true,
+      "binary_replay_exact": true,
+      "finite_probabilities": true
+    },
+    "zero_43": {
+      "npz_sha256": "0adb867983f174bfa8b8adb699998bd249e505994b4d4ec59edba3b9e7306f53",
+      "metrics": {
+        "quality_f1": 0.7156549520766773,
+        "artefacts_f1": 0.6624228666827339,
+        "score": 13.780778187594112
+      },
+      "quality_ap": 0.7500781103795169,
+      "calibration_replay_exact": true,
+      "binary_replay_exact": true,
+      "finite_probabilities": true
+    },
+    "top8_43": {
+      "npz_sha256": "3db4bf1f2cc1a7c8fef75abd027a932df733178f2b1c05b7df95636eb54056e6",
+      "metrics": {
+        "quality_f1": 0.6936026936026936,
+        "artefacts_f1": 0.6581879206254376,
+        "score": 13.517906142281312
+      },
+      "quality_ap": 0.7560830559617155,
+      "calibration_replay_exact": true,
+      "binary_replay_exact": true,
+      "finite_probabilities": true
+    }
+  },
+  "paired_replay": [
+    {
+      "seed": 42,
+      "score_delta": 0.15559648284063776,
+      "quality_f1_delta": 0.013745704467353903,
+      "quality_average_precision_delta": 0.007784931147547525,
+      "paired_screen_bootstrap95": [
+        -0.02363260457441112,
+        0.3705844595142522
+      ]
+    },
+    {
+      "seed": 43,
+      "score_delta": -0.2628720453128004,
+      "quality_f1_delta": -0.022052258473983732,
+      "quality_average_precision_delta": 0.006004945582198662,
+      "paired_screen_bootstrap95": [
+        -0.5933359194674034,
+        0.030250835615746895
+      ]
+    }
+  ],
+  "top8_contract": {
+    "occupancy_finite": true,
+    "occupancy_min": 0.0,
+    "occupancy_max": 1.0,
+    "valid_cells_min": 16,
+    "valid_cells_max": 384,
+    "actual_less_than_8_rows": 0,
+    "implementation": "Per-label topk(8) across 384 cells after occupancy>0 mask; finite selected logits summed and divided by min(valid_count,8). All actual rows have >=16 valid cells.",
+    "zero_control": "dense and occupancy zero; fixed XY/view remain but all cells are masked, so local result is the sample-independent residual_bias (cell logits are all masked), not a sample-dependent spatial signal."
+  }
+}

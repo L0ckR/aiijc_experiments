@@ -1,0 +1,40 @@
+{
+  "comparison": "new six-image Qwen2-VL cache minus old 3x2-sheet Qwen2-VL cache; matching qwen4608_plus_geometry arm and seed",
+  "invariants": {
+    "screen_ids_exact": true,
+    "screen_labels_exact": true,
+    "calibration_ids_exact": true,
+    "calibration_labels_exact": true,
+    "geometry_only_score_replay_exact": {
+      "42": true,
+      "43": true
+    }
+  },
+  "per_seed": {
+    "42": {
+      "old": {"score": 12.79579732879859, "quality_f1": 0.6416184971098265, "artefacts_f1": 0.6379612357700326, "quality_ap": 0.6742128228149661},
+      "new": {"score": 12.43659139892772, "quality_f1": 0.6029411764705882, "artefacts_f1": 0.6407179634221837, "quality_ap": 0.6653928323357283},
+      "delta_new_minus_old": {
+        "score": -0.3592059298708712,
+        "quality_f1": -0.038677320639238344,
+        "artefacts_f1": 0.0027567276521510697,
+        "quality_ap": -0.00881999047923776,
+        "label_f1": {"OUTPUT:abstract": 0.005113859871497992, "OUTPUT:artifacts": 0.05467041549515775, "OUTPUT:intersection": -0.08888888888888889, "OUTPUT:lowpoly": 0.019239246803954946, "OUTPUT:noisy": -0.0013310401555373108, "OUTPUT:open": -0.058832588941937464, "OUTPUT:partial": 0.024805102763997167, "OUTPUT:scale": -0.1907894736842105, "OUTPUT:set": 0.03365882376824542, "OUTPUT:simple": 0.0002823548393602, "OUTPUT:quality": -0.038677320639238344},
+        "label_ap": {"OUTPUT:abstract": -0.046954965, "OUTPUT:artifacts": 0.017115219, "OUTPUT:intersection": -0.034790154, "OUTPUT:lowpoly": 0.038616883, "OUTPUT:noisy": 0.011183699, "OUTPUT:open": -0.035974134, "OUTPUT:partial": -0.033855507, "OUTPUT:scale": -0.088554239, "OUTPUT:set": -0.011428409, "OUTPUT:simple": -0.00808906, "OUTPUT:quality": -0.00881999047923776}
+      }
+    },
+    "43": {
+      "old": {"score": 12.939533405927879, "quality_f1": 0.6480446927374302, "artefacts_f1": 0.6459086478553576, "quality_ap": 0.6698992990032527},
+      "new": {"score": 12.653322655127601, "quality_f1": 0.6318681318681318, "artefacts_f1": 0.6334641336446283, "quality_ap": 0.658649070980456},
+      "delta_new_minus_old": {
+        "score": -0.2862107508002776,
+        "quality_f1": -0.016176560869298306,
+        "artefacts_f1": -0.01244451421072934,
+        "quality_ap": -0.011250228022796738,
+        "label_f1": {"OUTPUT:abstract": -0.0218219752613314, "OUTPUT:artifacts": 0.16714051878774093, "OUTPUT:intersection": 0.02897278329694399, "OUTPUT:lowpoly": 0.011360594795539, "OUTPUT:noisy": -0.023251824, "OUTPUT:open": -0.052994171, "OUTPUT:partial": -0.001833461, "OUTPUT:scale": -0.235294118, "OUTPUT:set": -0.038259442, "OUTPUT:simple": -0.014179507, "OUTPUT:quality": -0.016176560869298306},
+        "label_ap": {"OUTPUT:abstract": -0.045458571, "OUTPUT:artifacts": 0.086933952, "OUTPUT:intersection": 0.000805787, "OUTPUT:lowpoly": 0.02483644, "OUTPUT:noisy": 0.010152702, "OUTPUT:open": -0.052638656, "OUTPUT:partial": 0.000048516, "OUTPUT:scale": -0.194772894, "OUTPUT:set": 0.009643354, "OUTPUT:simple": 0.0151711, "OUTPUT:quality": -0.011250228022796738}
+      }
+    }
+  },
+  "limitation": "Both runs use the reused development screen. This is a fixed matched presentation comparison, not independent validation."
+}

@@ -1,0 +1,32 @@
+{
+  "records": [
+    {
+      "arm": "warm",
+      "alpha": 0.65,
+      "rule": "product",
+      "quality_threshold": 0.47941285371780396,
+      "raw_quality_ap": 0.7385610571133053,
+      "final_quality_ap": 0.7589187601209085,
+      "quality_calibration_f1_used_for_selection": 0.75
+    },
+    {
+      "arm": "last4",
+      "alpha": 0.9500000000000001,
+      "rule": "product",
+      "quality_threshold": 0.36181384325027466,
+      "raw_quality_ap": 0.7346223277633965,
+      "final_quality_ap": 0.7420590317378458,
+      "quality_calibration_f1_used_for_selection": 0.7354838709677419
+    },
+    {
+      "arm": "all",
+      "alpha": 0.9,
+      "rule": "max",
+      "quality_threshold": 0.6028308868408203,
+      "raw_quality_ap": 0.7424073462615144,
+      "final_quality_ap": 0.748179950217341,
+      "quality_calibration_f1_used_for_selection": 0.7246376811594203
+    }
+  ],
+  "note": "Posthoc interpretation of saved predictions only; no additional recipe, no thresholds changed."
+}

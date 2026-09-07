@@ -1,0 +1,1 @@
+timeout 300s env CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/frozen_siglip_qwen_quality_blend.py --config experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/config.json

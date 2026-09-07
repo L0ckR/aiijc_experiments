@@ -1,0 +1,354 @@
+{
+  "status": "completed",
+  "summary": [
+    {
+      "seed": 42,
+      "arm": "baseline",
+      "metrics": {
+        "quality_f1": 0.7392607392607392,
+        "artefacts_f1": 0.7086579973222639,
+        "score": 14.47918736583003
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "quality7",
+      "metrics": {
+        "quality_f1": 0.7369542066027689,
+        "artefacts_f1": 0.7086579973222639,
+        "score": 14.456122039250328
+      },
+      "delta_quality_f1": -0.002306532657970317,
+      "delta_score": -0.023065326579702727,
+      "changed_quality_rows": 200,
+      "conditional_bootstrap95": [
+        -0.127101887355064,
+        0.07231708346428585
+      ],
+      "fp_delta": -114,
+      "fn_delta": 72
+    },
+    {
+      "seed": 42,
+      "arm": "quality7_dino",
+      "metrics": {
+        "quality_f1": 0.7358821466152228,
+        "artefacts_f1": 0.7086579973222639,
+        "score": 14.445401439374868
+      },
+      "delta_quality_f1": -0.0033785926455164317,
+      "delta_score": -0.03378592645516321,
+      "changed_quality_rows": 198,
+      "conditional_bootstrap95": [
+        -0.12336192027921622,
+        0.0524004321082533
+      ],
+      "fp_delta": -91,
+      "fn_delta": 61
+    },
+    {
+      "seed": 43,
+      "arm": "baseline",
+      "metrics": {
+        "quality_f1": 0.7377269670477471,
+        "artefacts_f1": 0.709890811610428,
+        "score": 14.47617778658175
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "quality7",
+      "metrics": {
+        "quality_f1": 0.7308201058201058,
+        "artefacts_f1": 0.709890811610428,
+        "score": 14.40710917430534
+      },
+      "delta_quality_f1": -0.006906861227641281,
+      "delta_score": -0.06906861227641059,
+      "changed_quality_rows": 140,
+      "conditional_bootstrap95": [
+        -0.1431534846223113,
+        0.0059229003002835455
+      ],
+      "fp_delta": 42,
+      "fn_delta": -8
+    },
+    {
+      "seed": 43,
+      "arm": "quality7_dino",
+      "metrics": {
+        "quality_f1": 0.7322548695939254,
+        "artefacts_f1": 0.709890811610428,
+        "score": 14.421456812043534
+      },
+      "delta_quality_f1": -0.0054720974538217115,
+      "delta_score": -0.05472097453821689,
+      "changed_quality_rows": 127,
+      "conditional_bootstrap95": [
+        -0.12553842158491174,
+        0.012791771603164467
+      ],
+      "fp_delta": 43,
+      "fn_delta": -12
+    }
+  ],
+  "per_partition": [
+    {
+      "seed": 42,
+      "outer": 0,
+      "arm": "quality7",
+      "fit": 4173,
+      "cal": 1789,
+      "held": 3002,
+      "gate_cutoff": 0.19179715987137191,
+      "gate_fit": 835,
+      "gate_cal": 385,
+      "gate_held": 605,
+      "leave_baseline_selected": false,
+      "threshold": 0.3493744010885078,
+      "cal_quality_f1": 0.7759197324414716,
+      "held_quality_f1": 0.7254305977710233,
+      "held_fp_delta": -11,
+      "held_fn_delta": 7
+    },
+    {
+      "seed": 42,
+      "outer": 0,
+      "arm": "quality7_dino",
+      "fit": 4173,
+      "cal": 1789,
+      "held": 3002,
+      "gate_cutoff": 0.19179715987137191,
+      "gate_fit": 835,
+      "gate_cal": 385,
+      "gate_held": 605,
+      "leave_baseline_selected": false,
+      "threshold": 0.3180496245536985,
+      "cal_quality_f1": 0.7823240589198036,
+      "held_quality_f1": 0.7233201581027668,
+      "held_fp_delta": 6,
+      "held_fn_delta": -1
+    },
+    {
+      "seed": 42,
+      "outer": 1,
+      "arm": "quality7",
+      "fit": 4177,
+      "cal": 1791,
+      "held": 2996,
+      "gate_cutoff": 0.19175814655180953,
+      "gate_fit": 836,
+      "gate_cal": 379,
+      "gate_held": 611,
+      "leave_baseline_selected": false,
+      "threshold": 0.46772273556019706,
+      "cal_quality_f1": 0.7576301615798923,
+      "held_quality_f1": 0.7301587301587301,
+      "held_fp_delta": -64,
+      "held_fn_delta": 43
+    },
+    {
+      "seed": 42,
+      "outer": 1,
+      "arm": "quality7_dino",
+      "fit": 4177,
+      "cal": 1791,
+      "held": 2996,
+      "gate_cutoff": 0.19175814655180953,
+      "gate_fit": 836,
+      "gate_cal": 379,
+      "gate_held": 611,
+      "leave_baseline_selected": false,
+      "threshold": 0.49177740013586085,
+      "cal_quality_f1": 0.7605118829981719,
+      "held_quality_f1": 0.7216494845360825,
+      "held_fp_delta": -66,
+      "held_fn_delta": 50
+    },
+    {
+      "seed": 42,
+      "outer": 2,
+      "arm": "quality7",
+      "fit": 4198,
+      "cal": 1800,
+      "held": 2966,
+      "gate_cutoff": 0.19392543271941504,
+      "gate_fit": 840,
+      "gate_cal": 355,
+      "gate_held": 598,
+      "leave_baseline_selected": false,
+      "threshold": 0.414835364347879,
+      "cal_quality_f1": 0.7486631016042781,
+      "held_quality_f1": 0.7552742616033755,
+      "held_fp_delta": -39,
+      "held_fn_delta": 22
+    },
+    {
+      "seed": 42,
+      "outer": 2,
+      "arm": "quality7_dino",
+      "fit": 4198,
+      "cal": 1800,
+      "held": 2966,
+      "gate_cutoff": 0.19392543271941504,
+      "gate_fit": 840,
+      "gate_cal": 355,
+      "gate_held": 598,
+      "leave_baseline_selected": false,
+      "threshold": 0.3940101624449554,
+      "cal_quality_f1": 0.7477954144620811,
+      "held_quality_f1": 0.7619047619047619,
+      "held_fp_delta": -31,
+      "held_fn_delta": 12
+    },
+    {
+      "seed": 43,
+      "outer": 0,
+      "arm": "quality7",
+      "fit": 4173,
+      "cal": 1789,
+      "held": 3002,
+      "gate_cutoff": 0.19293187143148144,
+      "gate_fit": 835,
+      "gate_cal": 376,
+      "gate_held": 600,
+      "leave_baseline_selected": false,
+      "threshold": 0.28445352326351475,
+      "cal_quality_f1": 0.7612687813021702,
+      "held_quality_f1": 0.7185978578383642,
+      "held_fp_delta": -17,
+      "held_fn_delta": 16
+    },
+    {
+      "seed": 43,
+      "outer": 0,
+      "arm": "quality7_dino",
+      "fit": 4173,
+      "cal": 1789,
+      "held": 3002,
+      "gate_cutoff": 0.19293187143148144,
+      "gate_fit": 835,
+      "gate_cal": 376,
+      "gate_held": 600,
+      "leave_baseline_selected": false,
+      "threshold": 0.2790635104636233,
+      "cal_quality_f1": 0.7582781456953642,
+      "held_quality_f1": 0.7204610951008645,
+      "held_fp_delta": -9,
+      "held_fn_delta": 10
+    },
+    {
+      "seed": 43,
+      "outer": 1,
+      "arm": "quality7",
+      "fit": 4177,
+      "cal": 1791,
+      "held": 2996,
+      "gate_cutoff": 0.1913279374778894,
+      "gate_fit": 836,
+      "gate_cal": 385,
+      "gate_held": 612,
+      "leave_baseline_selected": false,
+      "threshold": 0.43563336871665076,
+      "cal_quality_f1": 0.7587412587412588,
+      "held_quality_f1": 0.7367256637168141,
+      "held_fp_delta": -3,
+      "held_fn_delta": 3
+    },
+    {
+      "seed": 43,
+      "outer": 1,
+      "arm": "quality7_dino",
+      "fit": 4177,
+      "cal": 1791,
+      "held": 2996,
+      "gate_cutoff": 0.1913279374778894,
+      "gate_fit": 836,
+      "gate_cal": 385,
+      "gate_held": 612,
+      "leave_baseline_selected": false,
+      "threshold": 0.4415306989294743,
+      "cal_quality_f1": 0.7592267135325131,
+      "held_quality_f1": 0.74,
+      "held_fp_delta": -7,
+      "held_fn_delta": 3
+    },
+    {
+      "seed": 43,
+      "outer": 2,
+      "arm": "quality7",
+      "fit": 4198,
+      "cal": 1800,
+      "held": 2966,
+      "gate_cutoff": 0.19359967433364308,
+      "gate_fit": 840,
+      "gate_cal": 360,
+      "gate_held": 600,
+      "leave_baseline_selected": false,
+      "threshold": 0.2091806770499437,
+      "cal_quality_f1": 0.7255520504731862,
+      "held_quality_f1": 0.737419945105215,
+      "held_fp_delta": 62,
+      "held_fn_delta": -27
+    },
+    {
+      "seed": 43,
+      "outer": 2,
+      "arm": "quality7_dino",
+      "fit": 4198,
+      "cal": 1800,
+      "held": 2966,
+      "gate_cutoff": 0.19359967433364308,
+      "gate_fit": 840,
+      "gate_cal": 360,
+      "gate_held": 600,
+      "leave_baseline_selected": false,
+      "threshold": 0.21375413179593908,
+      "cal_quality_f1": 0.7255520504731862,
+      "held_quality_f1": 0.7371323529411765,
+      "held_fp_delta": 59,
+      "held_fn_delta": -25
+    }
+  ],
+  "baseline_basis": {
+    "source": "experiments/ensembles/reports/20260907_strong_complementarity_r02/predictions.npz",
+    "keys": [
+      "same_label_7source_s42",
+      "same_label_7source_s43"
+    ],
+    "defects_unchanged_exact": true
+  },
+  "source_sha256": {
+    "experiments/ensembles/reports/20260907_strong_complementarity_r02/predictions.npz": "d52fec8e5aa47c69dabe93774ea8a27febaf9add85e10a2a12ab714bc25a557a",
+    "experiments/ensembles/reports/20260907_strong_complementarity_r02/splits.npz": "29bc2000743a6e20db9cfbac0e330e982ddb8818dff2ffcc29aaa72a0019eef0",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv": "59bb1838d306469ff0f0ea3f7274e09adc0e3069b2094dec24fc7b611f74d2d5",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv": "03388b967e712adfa4e82c7c05ad607b0430ba4b40a47ffa78be32e8a7c77f13",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "experiments/baseline_and_other/models/models/oof_image.csv": "4fb3497d29156b221e516a1b7bcf2762047e8249318c1817b47a27163701c74a",
+    "experiments/baseline_and_other/models/models_runA/oof_image.csv": "b9aec7e55056204fe586bea16871e5274ad60f4e9253f68211075ecb2706b219",
+    "experiments/baseline_and_other/models/models/oof_geometry.csv": "c470f2272ea8fb051d266459bef21e76ea142aaef1511c1d35c40f1faadeb0a9",
+    "experiments/ensembles/models/models_runB/oof_image.csv": "950077d0f19abfb26b9bb40432e8164eee2e14b9bae4e97d05dad2f596133fa8"
+  },
+  "seconds": 50.15163262997521,
+  "held_selection": "none; arms and settings fixed before run",
+  "direct_dino_increment": [
+    {
+      "seed": 42,
+      "delta_dino_minus_quality7": -0.01072059987546048,
+      "conditional_bootstrap95": [
+        -0.06073713575443813,
+        0.0440220079650702
+      ]
+    },
+    {
+      "seed": 43,
+      "delta_dino_minus_quality7": 0.014347637738193697,
+      "conditional_bootstrap95": [
+        -0.023328317017010526,
+        0.04725001048141535
+      ]
+    }
+  ]
+}

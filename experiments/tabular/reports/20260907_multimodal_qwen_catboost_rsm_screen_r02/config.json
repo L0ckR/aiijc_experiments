@@ -1,0 +1,9 @@
+{
+  "output":"experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02",
+  "models":"experiments/tabular/models/20260907_multimodal_qwen_catboost_rsm_screen_r02",
+  "manifest":"experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels":"data/AIC_data/train.csv","siglip_cache":"data/siglip2_so400m384","dino_cache":"data/dinov2_lreg336_screen","qwen_cache":"data/qwen2_vl_semantic_screen_r01","geometry_package":"reports/single19_sam_package/data.npz","seeds":[42,43],
+  "feature_protocol":"Same fixed direct unlabelled mean/max/sample-std pooling for SigLIP/DINO, Qwen4608 flatten, and 766 geometry as r01; no PCA or probability inputs.",
+  "catboost":{"loss_function":"MultiLogloss","iterations":600,"depth":6,"learning_rate":0.05,"l2_leaf_reg":10,"border_count":64,"rsm":0.125,"thread_count":4,"task_type":"CPU","early_stopping":false},
+  "calibration":"Same calibration500-only optimize_quality_blend per arm/seed. rsm is fixed before any r02 score and applied to both matched arms."
+}

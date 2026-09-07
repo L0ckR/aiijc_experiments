@@ -1,0 +1,49 @@
+{
+  "id": "20260907_multimodal_qwen_catboost_screen_r01",
+  "family": "tabular",
+  "kind": "single",
+  "hypothesis": "Direct fixed frozen SigLIP+DINO+geometry CatBoost benefits from adding Qwen4608 semantic vectors, beyond probability-level expert blending.",
+  "baseline_id": "paired siglip_dino_geometry arm in this run",
+  "created_at": "2026-09-07T13:45:21.485776Z",
+  "updated_at": "2026-09-07T14:00:35.100121+00:00",
+  "state": "historical",
+  "execution_status": "interrupted",
+  "decision": {
+    "status": "resource_infeasible",
+    "reason": "First of four fixed600/depth6 arms exceeded8min without a model/score, so the complete comparison could not fit900s. Interrupted before any score; not a negative model result."
+  },
+  "protocol": {
+    "split": "fixed 1553 train / 500 calibration / 1021 screen",
+    "features": "fixed unlabeled mean/max/sample-std pooling of six frozen SigLIP and DINO descriptors, existing 766 fullmask geometry, direct flattened Qwen4608; no PCA or probability-level compression",
+    "arms": "matched control SigLIP+DINO+geometry and candidate adding Qwen",
+    "fit": "fixed CPU MultiLogloss CatBoost 600 trees depth6, seeds42/43, fit train only, no early stopping/HPO",
+    "calibration": "same calibration-only optimize_quality_blend per arm and seed",
+    "metric": "src.metrics competition score",
+    "screen": "descriptive only"
+  },
+  "provenance": {
+    "runner": "scripts/multimodal_qwen_catboost_screen.py",
+    "config": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_screen_r01/config.json",
+    "command": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_screen_r01/command.txt",
+    "device": "CPU only, 4 threads",
+    "prior_art": "No prior exact CatBoost recipe combines direct SigLIP, direct DINO, geometry, and Qwen features. Historical raw CatBoost runs cover individual SigLIP/DINO; prior Qwen CatBoost covers Qwen+geometry only.",
+    "execution_check": {
+      "pid": 699897,
+      "script": "scripts/multimodal_qwen_catboost_screen.py",
+      "started_at": "2026-09-07T13:47:28.960000+00:00",
+      "checked_at": "2026-09-07T13:51:45.405546+00:00"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_screen_r01/config.json",
+    "command": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_screen_r01/command.txt",
+    "log": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_screen_r01/train.log",
+    "interruption": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_screen_r01/interruption.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_screen_r01/results.json",
+    "predictions": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_screen_r01/primary_predictions.npz",
+    "models": "experiments/tabular/models/20260907_multimodal_qwen_catboost_screen_r01"
+  },
+  "observations": "Prepared before any score. The weak geometry-only 12-point screen is not this control; this paired control contains SigLIP and DINO frozen descriptors."
+}

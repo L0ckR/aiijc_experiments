@@ -1,0 +1,171 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "seed": 42,
+      "arms": {
+        "bf16": {
+          "metrics": {
+            "quality_f1": 0.45579567779960706,
+            "artefacts_f1": 0.508698817862298,
+            "score": 9.64494495661905
+          },
+          "quality_ap": 0.39997228977528365,
+          "unique_screen_probabilities": {
+            "OUTPUT:abstract": 56,
+            "OUTPUT:artifacts": 37,
+            "OUTPUT:intersection": 22,
+            "OUTPUT:lowpoly": 38,
+            "OUTPUT:noisy": 58,
+            "OUTPUT:open": 19,
+            "OUTPUT:partial": 20,
+            "OUTPUT:scale": 18,
+            "OUTPUT:set": 20,
+            "OUTPUT:simple": 32,
+            "OUTPUT:quality": 22
+          },
+          "thresholds": [
+            0.17347097396850586,
+            0.14050571620464325,
+            0.024467363953590393,
+            0.0902242511510849,
+            0.39243704080581665,
+            0.05674498900771141,
+            0.06381666660308838,
+            0.02165486291050911,
+            0.10102003067731857,
+            0.14050571620464325,
+            0.1129467636346817
+          ]
+        },
+        "fp32_projection": {
+          "metrics": {
+            "quality_f1": 0.4557522123893805,
+            "artefacts_f1": 0.5142516186808465,
+            "score": 9.70003831070227
+          },
+          "quality_ap": 0.4209788371341543,
+          "unique_screen_probabilities": {
+            "OUTPUT:abstract": 1020,
+            "OUTPUT:artifacts": 1021,
+            "OUTPUT:intersection": 1018,
+            "OUTPUT:lowpoly": 1021,
+            "OUTPUT:noisy": 1021,
+            "OUTPUT:open": 1021,
+            "OUTPUT:partial": 1021,
+            "OUTPUT:scale": 1021,
+            "OUTPUT:set": 1021,
+            "OUTPUT:simple": 1021,
+            "OUTPUT:quality": 1020
+          },
+          "thresholds": [
+            0.15815332531929016,
+            0.1492275893688202,
+            0.028358493000268936,
+            0.0903605967760086,
+            0.38165563344955444,
+            0.05934225022792816,
+            0.07165607810020447,
+            0.022454513236880302,
+            0.09709805995225906,
+            0.14070817828178406,
+            0.12090988457202911
+          ]
+        }
+      },
+      "bf16_replay_max_abs": 0.0,
+      "delta_score": 0.0550933540832208
+    },
+    {
+      "seed": 43,
+      "arms": {
+        "bf16": {
+          "metrics": {
+            "quality_f1": 0.4496124031007752,
+            "artefacts_f1": 0.5068018859449417,
+            "score": 9.56414289045717
+          },
+          "quality_ap": 0.41982843768900235,
+          "unique_screen_probabilities": {
+            "OUTPUT:abstract": 68,
+            "OUTPUT:artifacts": 55,
+            "OUTPUT:intersection": 35,
+            "OUTPUT:lowpoly": 46,
+            "OUTPUT:noisy": 76,
+            "OUTPUT:open": 28,
+            "OUTPUT:partial": 29,
+            "OUTPUT:scale": 27,
+            "OUTPUT:set": 25,
+            "OUTPUT:simple": 34,
+            "OUTPUT:quality": 40
+          },
+          "thresholds": [
+            0.23389258980751038,
+            0.1260835826396942,
+            0.008077362552285194,
+            0.23389258980751038,
+            0.36309289932250977,
+            0.05041460320353508,
+            0.05041460320353508,
+            0.00713504571467638,
+            0.0902242511510849,
+            0.2570132315158844,
+            0.15628182888031006
+          ]
+        },
+        "fp32_projection": {
+          "metrics": {
+            "quality_f1": 0.4474708171206226,
+            "artefacts_f1": 0.5001696856548877,
+            "score": 9.476405027755103
+          },
+          "quality_ap": 0.4316587025914091,
+          "unique_screen_probabilities": {
+            "OUTPUT:abstract": 1021,
+            "OUTPUT:artifacts": 1021,
+            "OUTPUT:intersection": 1021,
+            "OUTPUT:lowpoly": 1021,
+            "OUTPUT:noisy": 1020,
+            "OUTPUT:open": 1021,
+            "OUTPUT:partial": 1021,
+            "OUTPUT:scale": 1021,
+            "OUTPUT:set": 1020,
+            "OUTPUT:simple": 1021,
+            "OUTPUT:quality": 1021
+          },
+          "thresholds": [
+            0.22244009375572205,
+            0.1382615566253662,
+            0.00880453921854496,
+            0.18612800538539886,
+            0.3813326358795166,
+            0.04275946691632271,
+            0.05295916646718979,
+            0.007177412509918213,
+            0.1281033307313919,
+            0.2568266987800598,
+            0.15646882355213165
+          ]
+        }
+      },
+      "bf16_replay_max_abs": 0.0,
+      "delta_score": -0.08773786270206685
+    }
+  ],
+  "seconds": 755.7533994209953,
+  "peak_allocated_bytes": 5258570752,
+  "source_sha256": {
+    "runner": "27211715227d7468f01ab8ba33c6b62f168e56e236db304134b820970b5f371f",
+    "config": "c0c6c26bfb2ad19b81f757b64c7eb03a47e685875677e54d645e6c6891bec110",
+    "source_config": "7b24e273565fbba37d5fb72ade558d93383b4033ba46dc317441000fca97b400",
+    "packed_helper": "d37a9ebbc51df6e1666a3e13b49d857761a42998e34bc3a6f17f50ad1f835d5c",
+    "lora_helper": "b43ed730c2a5686f5c747ba9138972a5d37f4ea21f858d0c94f06100929a7b29",
+    "manifest": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "labels": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "adapter_42": "d0e56a8c9c42b4ab71c10b5c422769b43859d581d1798528c75ff53cce494bd1",
+    "original_predictions_42": "91d1bb7a57fd2a8d17cd57563822a582e16a77df9e052d00e166dccbb11c2be3",
+    "adapter_43": "2ec40a7d7982eaf983840d3ab180459900ff123e1305297437438995f2eca3dc",
+    "original_predictions_43": "cc0821627acd992e9c493774efb74ff6753c6d2f68ba683fce7817e2a69845df"
+  },
+  "protocol": "No training. Same hidden states, binary weight rows and original batch8; only final matmul precision changes. Each arm fits thresholds only on calibration500; screen1021 reused, no HPO."
+}

@@ -1,0 +1,61 @@
+{
+  "id": "20260907_vlm_projection_precision_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "Coarse binary probabilities caused by BF16 answer projection hide ranking information recoverable with the same frozen model and FP32 final matmul.",
+  "baseline_id": "20260907_vlm_sft_packed_r01",
+  "created_at": "2026-09-07T13:51:00.105173+00:00",
+  "updated_at": "2026-09-07T14:21:51.579442+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "Exact BF16 replay for both seeds. FP32 improves probability resolution and quality AP but score deltas +0.055093/-0.087738 do not establish an improvement."
+  },
+  "protocol": {
+    "dataset": "AIC_data train.csv",
+    "split": "source manifest train1553/cal500/screen1021; inference only on1521 cal+screen",
+    "fold": 1,
+    "seeds": [
+      42,
+      43
+    ],
+    "preprocessing": "exact original sheet/prompt/branches/batch8/model; no training",
+    "arms": "BF16 and FP32 projection from each identical hidden state; original two vocabulary weight rows; TF32 disabled",
+    "calibration": "independent per-label thresholds fit only on500cal for each arm",
+    "metric": "10qualityF1+10support-weighted defectF1; qualityAP, unique values, BF16 exactreplay",
+    "limit": "reuseddevelopment screen; numerical diagnostic only; no thresholdHPO"
+  },
+  "provenance": {
+    "command": "PYTHONPATH=/tmp/ai_challenge_vlm_runtime:$PWD .venv/bin/python scripts/vlm_projection_precision.py --config experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/config.json",
+    "runner": "scripts/vlm_projection_precision.py",
+    "script_sha256": "27211715227d7468f01ab8ba33c6b62f168e56e236db304134b820970b5f371f",
+    "config_sha256": "c0c6c26bfb2ad19b81f757b64c7eb03a47e685875677e54d645e6c6891bec110",
+    "device": "RTX4070TiSUPER16GB",
+    "runtime": "previous isolated Transformers4.51.3/Torch2.14cu130 runtime",
+    "tests": "2CPU projection tests passed",
+    "execution_check": {
+      "pid": 700512,
+      "script": "scripts/vlm_projection_precision.py",
+      "started_at": "2026-09-07T13:50:59.750000+00:00",
+      "checked_at": "2026-09-07T13:51:45.405546+00:00"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/config.json",
+    "command": "experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/command.txt",
+    "runner": "scripts/vlm_projection_precision.py",
+    "tests": "tests/test_vlm_projection_precision.py",
+    "log": "experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/train.log",
+    "results_json": "experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/results.json",
+    "progress_json": "experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/progress.json",
+    "train_log": "experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/train.log",
+    "seed42_npz": "experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/seed42.npz",
+    "seed43_npz": "experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/seed43.npz",
+    "readme": "experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/README.md"
+  },
+  "observations": [
+    "Prepared before any paired result; expected~12min inference,1000s hard budget.",
+    "Previous adapters retained and unchanged; same BF16 model hidden states used for both projections."
+  ]
+}

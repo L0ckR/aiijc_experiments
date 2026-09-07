@@ -1,0 +1,126 @@
+{
+  "status": "pass_with_seed43_provenance_limit",
+  "arms": {
+    "microbatch1_acc4_seed42": {
+      "npz_sha256": "7440995735a6e1b20fe67629281271f157a5a5a76c839b6bf4a318b12a9da525",
+      "ids_labels_exact": true,
+      "calibration_and_metric_replay_exact": true,
+      "metrics": {
+        "quality_f1": 0.6757679180887372,
+        "artefacts_f1": 0.671220609226615,
+        "score": 13.46988527315352
+      },
+      "quality_ap": 0.7332833893584879,
+      "training": {
+        "batch_size": 1,
+        "accumulation": 4,
+        "optimizer_steps": 389,
+        "fixed_order_exact_for_both_arms": true,
+        "final_batch_rows": 1,
+        "final_window_rows": 1
+      }
+    },
+    "microbatch1_acc64_seed42": {
+      "npz_sha256": "775f06a136acd43e1268d0712b9f6794f6de9d3509082fdfc9f9b6d3d85a357f",
+      "ids_labels_exact": true,
+      "calibration_and_metric_replay_exact": true,
+      "metrics": {
+        "quality_f1": 0.6959459459459459,
+        "artefacts_f1": 0.6694992280793588,
+        "score": 13.654451740253046
+      },
+      "quality_ap": 0.73531996234807,
+      "training": {
+        "batch_size": 1,
+        "accumulation": 64,
+        "optimizer_steps": 25,
+        "fixed_order_exact_for_both_arms": true,
+        "final_batch_rows": 1,
+        "final_window_rows": 17
+      }
+    },
+    "microbatch1_acc4_seed43": {
+      "npz_sha256": "34abc218b05a2b1db73c447826f2b67e55461b7e8bb8386617670c1835aefc37",
+      "ids_labels_exact": true,
+      "calibration_and_metric_replay_exact": true,
+      "metrics": {
+        "quality_f1": 0.7147335423197492,
+        "artefacts_f1": 0.6471122862523487,
+        "score": 13.618458285720978
+      },
+      "quality_ap": 0.7459514324985039,
+      "training": {
+        "batch_size": 1,
+        "accumulation": 4,
+        "optimizer_steps": 389,
+        "fixed_order_exact_for_both_arms": true,
+        "final_batch_rows": 1,
+        "final_window_rows": 1
+      }
+    },
+    "microbatch1_acc64_seed43": {
+      "npz_sha256": "68e2651dc9075e5c85c680a104c568b4754ac18502831274ad3bee6ab2063853",
+      "ids_labels_exact": true,
+      "calibration_and_metric_replay_exact": true,
+      "metrics": {
+        "quality_f1": 0.7151898734177216,
+        "artefacts_f1": 0.6493713640862119,
+        "score": 13.645612375039335
+      },
+      "quality_ap": 0.7463318946737906,
+      "training": {
+        "batch_size": 1,
+        "accumulation": 64,
+        "optimizer_steps": 25,
+        "fixed_order_exact_for_both_arms": true,
+        "final_batch_rows": 1,
+        "final_window_rows": 17
+      }
+    }
+  },
+  "direct_comparison": {
+    "contrast": "microbatch1_acc64 minus microbatch1_acc4; same warm state, seed, fixed row order and microbatch shape; accumulation/update count differ",
+    "records": [
+      {
+        "seed": 42,
+        "acc64_minus_acc4_score_delta": 0.1845664670995255,
+        "quality_f1_delta": 0.02017802785720879,
+        "quality_ap_delta": 0.0020365729895820417,
+        "paired_bootstrap95": [
+          -0.1340471811380124,
+          0.4909832709783824
+        ]
+      },
+      {
+        "seed": 43,
+        "acc64_minus_acc4_score_delta": 0.02715408931835661,
+        "quality_f1_delta": 0.00045633109797238447,
+        "quality_ap_delta": 0.0003804621752866444,
+        "paired_bootstrap95": [
+          -0.3081834685466313,
+          0.3138100269998064
+        ]
+      }
+    ],
+    "mean_score_delta": 0.10586027820894106
+  },
+  "seed43_warm": {
+    "kind": "fresh reconstruction, not historical selected_43",
+    "reason": "Historical selected_43 was trained by the older screen runner with shuffle=True on the natural train sequence, producing a fresh generator-driven permutation each epoch. This audit makes one randperm once and repeats that fixed order for all eight warm epochs. It therefore cannot and does not claim byte/probability parity with historical selected_43.",
+    "implication": "Both update-regime arms still share this same reconstructed seed43 warm state, so their direct acc64-minus-acc4 contrast remains matched."
+  },
+  "causal_limit": "Both arms keep microbatch shape B=1 and the exact same examples/order/dropout reset. Accumulation changes from4 to64, reducing AdamW updates from389 to25 and changing gradient averaging/update frequency together. The result does not isolate nominal batch size, update count, optimizer trajectory, or weight-decay exposure.",
+  "seed42_warm": {
+    "exact_saved_probability_parity": true,
+    "checkpoint_sha256": "237337766c3d4b5f13784e97b6f72932f95f7bb4805a59d1245f62270cf2a5ea",
+    "source": "exact visual_lora_depth_r01 warm_head.pt"
+  },
+  "source_hashes_unchanged": {
+    "config": true,
+    "manifest": true,
+    "package": true,
+    "labels": true,
+    "cache_ids": true,
+    "runner": true
+  }
+}

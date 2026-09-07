@@ -1,0 +1,72 @@
+{
+  "status": "pass",
+  "shuffle_correction_verified": true,
+  "arms": {
+    "microbatch1_acc4_42": {
+      "metric_replay_exact": true,
+      "metrics": {
+        "quality_f1": 0.6757679180887372,
+        "artefacts_f1": 0.671220609226615,
+        "score": 13.46988527315352
+      },
+      "updates": 389,
+      "final_window_rows": 1
+    },
+    "microbatch1_acc64_42": {
+      "metric_replay_exact": true,
+      "metrics": {
+        "quality_f1": 0.6959459459459459,
+        "artefacts_f1": 0.6694992280793588,
+        "score": 13.654451740253046
+      },
+      "updates": 25,
+      "final_window_rows": 17
+    },
+    "microbatch1_acc4_43": {
+      "metric_replay_exact": true,
+      "metrics": {
+        "quality_f1": 0.6938775510204082,
+        "artefacts_f1": 0.6462301209045745,
+        "score": 13.401076719249827
+      },
+      "updates": 389,
+      "final_window_rows": 1
+    },
+    "microbatch1_acc64_43": {
+      "metric_replay_exact": true,
+      "metrics": {
+        "quality_f1": 0.6868686868686869,
+        "artefacts_f1": 0.6624254542169655,
+        "score": 13.492941410856524
+      },
+      "updates": 25,
+      "final_window_rows": 17
+    }
+  },
+  "historical_warm_binary_parity": {
+    "42": true,
+    "43": true
+  },
+  "direct": {
+    "interpretation": "Both arms use microbatch 1; this contrast changes gradient accumulation and optimizer-step count together.",
+    "per_seed": [
+      {
+        "seed": 42,
+        "score_delta": 0.1845664670995255,
+        "paired_bootstrap95": [
+          -0.11742848191959827,
+          0.5027907905675247
+        ]
+      },
+      {
+        "seed": 43,
+        "score_delta": 0.09186469160669652,
+        "paired_bootstrap95": [
+          -0.30909563456132083,
+          0.48679972334209937
+        ]
+      }
+    ],
+    "mean_score_delta": 0.138215579353111
+  }
+}

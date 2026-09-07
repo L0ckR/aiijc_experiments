@@ -2,6 +2,49 @@
 
 ## Результаты текущего цикла (2026-09-07)
 
+[Расширенная проверка трёх defect experts](../experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/experiment.json) **active/running**: fixed set .25 / noisy 1 / partial 1, singles+union, quality exact. Primary fold0 3003; secondary 5890 с пересечением; отдельный comparator — фактический stat10 fold0. Предсказания 8964 сохранены до labels, оба replay gate прошли; evaluate выполняется.
+
+[Точное восстановление голов, r03](../experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/experiment.json) **historical/completed, PASS**: исходный training loop восстановил probabilities и binaries обоих seeds точно, maxabs 0. Checkpoints сохранены после gate; новые labels не читались.
+
+[Диагностика исходной головы, r02](../experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/experiment.json) **historical/completed**: изменение inference batches даёт только 2.98e-8, расхождение с исторической моделью остаётся .002219796. Оно присутствует на train/calibration/screen; причиной не является нарезка inference. Score не измерялся.
+
+[Проверка текстовых голов на известных объектах](../experiments/siglip/reports/20260907_text_head_known_replay_r01/experiment.json) **historical/completed, PASS**: semantic maxabs 0; raw errors seeds42/43 — 5.96e-8/2.98e-8, calibration и screen binaries совпали точно. Новые labels не читались.
+
+[Восстановление selected SigLIP для расширенной проверки, r01](../experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r01/experiment.json) **historical/failed**: saved warm42 отличается от исторических probabilities на maxabs .002219796 при допуске .000001. Проверка остановлена до сохранения weights и оценки новых объектов. Это ошибка воспроизведения, а не измеренная деградация модели.
+
+[Geometry replay для расширенной проверки экспертов](../experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/experiment.json) **historical/completed**: strict exact replay3074,maxabs0; features8964,включая5890additionalIDs, finite; новые labels не читались, score отсутствует.
+
+[SigLIP text defect-only experts](../experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/README.md) **historical/completed**: quality exact; full replacementΔ−.119707/+.089727, weight.25−.073812/+.032011, cal-selected labels−.065557/+.089376. Whole blocks нестабильны. Отдельно сохраняемposthoc `set` с весом.25 (+.006304/+.006048 иAP+), `noisy` с1 (+.005275/+.028890), `partial` с1 (+.002804/+.001386) для расширенной проверки.
+
+[Near-good fixed-blend exploratory export](../experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/README.md) **historical/completed**:669rows valid, SHA23db05dc…c16f5;164changedcellsincl25quality. Это отдельный exploratory full blend, не text-defect-only; LB неизвестен. Историческая локальная+.176904 имеетCIчерез0.
+
+[SigLIP aligned text prototypes](../experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/experiment.json) **historical/completed**: matching96views cosine≥.999964; actual CPU43.17с. Text13.470789/13.375953 против zero13.569590/13.564914; Δ **−.098802/−.188961**. Primary text-versus-random+.340999/−.068381; quality AP ниже обоих контролей. Небольшой рост defect contribution+.022435/+.027951 сохранён, весь рецепт не продвигается.
+
+[Qwen с шестью отдельными ракурсами](../experiments/image_backbones/reports/20260907_vlm_multiview_semantic_features_r01/README.md) **historical/completed**:3074 объекта за901.39с, peak4.906GiB. [CatBoost screen](../experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01/experiment.json) completed189.44с:12.436591/12.653323 против прежней склейки12.795797/12.939533, Δ **−.359206/−.286211**. Geometry controls совпали точно; шесть отдельных images не продвигаются.
+
+[SigLIP visual LoRA с accumulation64](../experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/README.md) **historical/completed**, 793.78 с: warm **13.669082**, last4 **13.400992**, all27 **13.451164**. Режим с25 вместо389 обновлений за эпоху не улучшил исходную модель; gate не пройден.
+
+[CPU режим обновлений, corrected r02](../experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/experiment.json) completed: accumulation64 лучше4 на+.184566/+.091865, но относительно warm даёт лишь+.028812/−.053188. Все direct CI включают0. r01 сохранён с оговоркой: warm43 повторял одну перестановку вместо исходного epochwise shuffle; r02 это исправляет.
+
+[Visual LoRA SigLIP](../experiments/siglip/reports/20260907_siglip_visual_lora_depth_r01/README.md) **historical/completed**, 794.08 с: frozen image-path **13.669082**, last4 **13.547402**, all27 **13.325482**. Заранее заданный критерий +.15 не пройден; seed43 не запускается. Cached CPU diagnostic **13.625639** не подменяет image-path контроль. [Head-only контроль](../experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/README.md) completed за278.97с: **13.530833**, exact warm replay. Дополнительная эпоха головы снижает score на.138249, но all27 хуже и этого контроля на.205351.
+
+[DINO-L с регистрами, visual LoRA](../experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_r01/README.md) **historical/completed**,587.67с: warm13.321819, last4 12.615855, all24 12.732949; gate не пройден. Две попытки Colab T4 вернули HTTP503 и0VM; вторая17:40:32МСК. Причина квоты не установлена.
+
+| Завершённая проверка | Результат на seeds 42/43 | Решение |
+|---|---|---|
+| [FP32 answer projection](../experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/README.md) | 9.644945/9.564143 → 9.700038/9.476405 | Вернула разрешение вероятностей и повысила quality AP, устойчивого F1-прироста нет |
+| [Raw multimodal CatBoost](../experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/README.md) | SigLIP+DINO+geometry 13.235158/13.378557 → +Qwen 13.214877/13.137696 | Qwen ухудшил оба seed; r01 без rsm остановлен до score по времени |
+| [Отдельный quality CatBoost](../experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/README.md) | Qwen arm Δ +.222567/+.057471; без Qwen −.287376/−.074110 | Положительную Qwen-ветку сохраняем, но она ниже сильного frozen SigLIP |
+| [Эксперт на quality disagreements](../experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/README.md) | Gated LR −.023065/−.069069; +DINO statistics −.033786/−.054721 | Оба рецепта отклонены; все интервалы включают 0 |
+
+[Аудит quality](../experiments/baseline_and_other/reports/20260907_quality_error_mechanisms_r01/README.md) различает два baseline. Для сохранённого r02 верхние 20% disagreement содержат 520/510 из 783/780 ошибок; +1.657591/+1.648704 — только oracle при исправлении всех этих ошибок. На отдельно переобученном quality-only LR признаки predicted defect consistency дали −.006311/+.009839, без подтверждённого улучшения.
+
+[Qwen quality-эксперт в сильном SigLIP](../experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/results.json) завершён: вес .1 Δ+.081967/−.063385, вес .2 Δ−.003300/+.092562. Quality AP растёт во всех четырёх случаях, но все 95% CI score включают0; fixed recipe не выбран.
+
+[Усреднение двух seeds до калибровки](../experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/results.json) completed: Qwen quality при.1/.2 даёт−.044182/−.088667 к mean-SigLIP13.713696; mean-top8 даёт−.106052 к mean-zero13.741878. AP слегка выше, F1 не улучшился; bagging этих экспертов не продвигается.
+
+[Аудит dense patch pooling](../experiments/baseline_and_other/reports/20260907_dense_patch_mil_audit_r01/audit.md): supervised queries по384 пространственным tokens уже проверены. Batch32 mean+.251919 сохранён вместе с batch64 mean+.006958; это смешанное свидетельство. Отдельный [top8 patch-logit MIL](../experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/README.md) completed: **+.155596/−.262872**, mean−.053638, оба CI включают0. Независимый replay пройден; рецепт не продвигается.
+
 [Qwen-CatBoost в blend](../experiments/ensembles/reports/20260907_vlm_catboost_expert_complementarity_r01/README.md) completed: semantic4Δ+.016346/+.057396; all10Δ+.018237/+.086477, quality прежний. Все CI включают0; небольшой сигнал сохранён, продвижение не подтверждено.
 
 [CPU CatBoost на новых Qwen-векторах](../experiments/tabular/reports/20260907_vlm_catboost_screen_r01/README.md) completed: geometry12.020793/11.700866 → geometry+4608Qwen12.795797/12.939533, meanΔ+1.006836; fixed300trees,seeds42/43, безPCA. Сильный image baseline этим не превзойдён. [Шесть отдельных VLM views](../experiments/image_backbones/reports/20260907_vlm_multiview_input_probe_r01/README.md):CPU contract8/8,те же384visualtokens;classifier не запускался.

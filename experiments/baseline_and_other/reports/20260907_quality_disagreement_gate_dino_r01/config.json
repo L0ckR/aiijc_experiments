@@ -1,0 +1,23 @@
+{
+  "output":"experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01",
+  "labels":"data/AIC_data/train.csv",
+  "r02_predictions":"experiments/ensembles/reports/20260907_strong_complementarity_r02/predictions.npz",
+  "r02_splits":"experiments/ensembles/reports/20260907_strong_complementarity_r02/splits.npz",
+  "dino_cache":"data/dinov2_b336/train.npy",
+  "dino_ids":"data/dinov2_b336/train_ids.csv",
+  "quality_sources":[
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv",
+    "experiments/baseline_and_other/models/models/oof_image.csv",
+    "experiments/baseline_and_other/models/models_runA/oof_image.csv",
+    "experiments/baseline_and_other/models/models/oof_geometry.csv",
+    "experiments/ensembles/models/models_runB/oof_image.csv"
+  ],
+  "seeds":[42,43],
+  "gate_fit_quantile":0.8,
+  "classifier":"StandardScaler fit-only + LogisticRegression(C=0.1,max_iter=2000)",
+  "arms":{"quality7":"seven quality logits","quality7_dino":"seven quality logits + per-dimension mean/std/min/max over six DINO views, DINO group scaled by 1/sqrt(6144) after standardization"},
+  "deadline_seconds":600,
+  "threads":3
+}

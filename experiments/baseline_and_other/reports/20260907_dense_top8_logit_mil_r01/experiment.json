@@ -1,0 +1,57 @@
+{
+  "id": "20260907_dense_top8_logit_mil_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "hypothesis": "Foreground-masked top-8 averaging of label-specific per-cell logits can select sparse local defect evidence missed by the existing convex spatial query-attention pool.",
+  "baseline_id": "single19_dense_gate_batch64 zero-spatial protocol",
+  "created_at": "2026-09-07T14:29:21.487871Z",
+  "updated_at": "2026-09-07T14:43:18.052638+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "Top8 improves the matched parameterized-bias control in seed42 but regresses in seed43; mean score delta is -0.053638 and both paired intervals include zero."
+  },
+  "protocol": {
+    "data": "Existing data/single19_dense_screen spatial.npy (3074x6x64x1152 FP16), occupancy.npy and global.npy; no new cache, GPU, PCA, or backbone execution",
+    "split": "Fixed manifest train1553 / calibration500 / screen1021",
+    "model": "Global FrozenViewHead+geometry plus a zero-initialized trainable direct per-cell 11-logit residual. Dense arm top-8-means foreground cells across six views; parameterized-bias zero control zeros dense and occupancy while XY/view tensors remain masked, leaving only a trainable sample-independent residual bias.",
+    "training": "Same fixed batch64, AdamW lr=.0005 wd=.01, sqrt positive weights, gradient clip5, cosine scheduler and eight epochs as the batch64 dense control; seeds42/43; no HPO or early stopping",
+    "calibration": "optimize_quality_blend and thresholds use calibration500 only",
+    "evaluation": "screen1021 only; official score, per-label AP, quality confusion and 500-draw paired conditional bootstrap delta",
+    "resources": "CPU4, 480-second cap, memory-mapped cache, batch64, declared RAM limit below 6 GiB"
+  },
+  "provenance": {
+    "runner": "scripts/dense_top8_logit_mil_train.py",
+    "head": "src/dense_topk_mil.py",
+    "config": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/config.json",
+    "command": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/command.txt",
+    "audit": "experiments/baseline_and_other/reports/20260907_dense_patch_mil_audit_r01/audit.md"
+  },
+  "artifacts": {
+    "config": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/config.json",
+    "command": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/command.txt",
+    "log": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/train.log",
+    "results": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/results.json",
+    "partial_results": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/partial_results.json",
+    "predictions": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01",
+    "models": "experiments/baseline_and_other/models/20260907_dense_top8_logit_mil_r01",
+    "results_json": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/results.json",
+    "train_log": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/train.log",
+    "readme": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/README.md",
+    "INDEPENDENT_AUDIT_md": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/INDEPENDENT_AUDIT.md",
+    "independent_audit_json": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/independent_audit.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/results.json",
+    "partial_results": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/partial_results.json",
+    "models": "experiments/baseline_and_other/models/20260907_dense_top8_logit_mil_r01"
+  },
+  "observations": [
+    "Completed in 226.772 seconds with peak recorded RSS 4.562 GB, below the 6 GiB cap.",
+    "Cached 3074x6x2304 global FP16 descriptors were verified ID- and value-exact against data/siglip2_so400m384/train.npy before fitting.",
+    "Matched top8-minus-zero score deltas: seed42 +0.155596 (CI[-0.023633,+0.370584]), seed43 -0.262872 (CI[-0.593336,+0.030251]), mean -0.053638. Quality AP rose +.007785/+ .006005 but quality F1 changed +.013746/-.022052.",
+    "Top8 absolute scores 13.566921/13.517906 are secondary -0.058718/-0.028224 versus strong frozen selected scores13.625639/13.546130, because their graph and RNG history differ; this is not the matched primary comparison.",
+    "This is top-k logit pooling, distinct from the existing label-query spatial attention; it does not claim a new dense-attention representation."
+  ]
+}

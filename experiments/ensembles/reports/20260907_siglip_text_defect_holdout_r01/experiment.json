@@ -1,0 +1,71 @@
+{
+  "id": "20260907_siglip_text_defect_holdout_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "state": "active",
+  "execution_status": "running",
+  "created_at": "2026-09-07T16:11:10.492867+00:00",
+  "hypothesis": "The previously selected set (.25), noisy (1), and partial (1) experts improve fixed defect predictions outside the original 3074 IDs while leaving quality unchanged.",
+  "baseline_id": "20260907_siglip_text_defect_experts_r01",
+  "components": [
+    "siglip_quality_rank_control",
+    "20260907_siglip_aligned_text_prior_screen_r01"
+  ],
+  "protocol": {
+    "primary": "originalfold0N3003",
+    "secondary": "all5890outside3074 overlapsprimary",
+    "fixed_experts": {
+      "set": 0.25,
+      "noisy": 1.0,
+      "partial": 1.0
+    },
+    "arms": [
+      "baseline",
+      "set",
+      "noisy",
+      "partial",
+      "union"
+    ],
+    "thresholds": "Reusecompletedexpertblend025set andreplace100noisy/partial;no recalibration",
+    "prediction_before_labels": true,
+    "gates": "semantic3074<=1e-6,baseline3074p<=1e-6+binaryexact,text1521p<=1e-6+binaryexact",
+    "bootstrap": "1000pairedconditionalrowresamples pergroup/model;groups/seedsnotindependent",
+    "training": false,
+    "HPO": false,
+    "note": "Fold0notpristineinhistoricalproject,butunseenbycurrentheadsandselection.",
+    "secondary_production_comparator": "Actualsavedstat10fold0N3003binaryreference14.389712622909837;spliceonlyfixedexpertlabelbits;qualityandothercolumnsexact;no calibration",
+    "decision_interpretation": "A positive delta at both seeds on the primary group is a retained candidate, not proof from two independent datasets. Conditional bootstrap intervals excluding zero strengthen local evidence but do not establish LB improvement. Production changes require evidence against the actual production comparator; do not infer it from gains against the individual baseline."
+  },
+  "provenance": {
+    "script_sha256": "574b49aed264e331a7bfd53973abae5362784313213c7c567594814c8c1436a4",
+    "config_sha256": "eb9ad3aee700765b65c691d3cc38f516e9b3eeaed3adc6b121ab84a928a6ebeb",
+    "production_reference_sha256": "06534b20256ab45765b9e93a699f395f83151c8856559bc9cb36c1f30a890e11",
+    "baseline_gate_resolution": "Before any inference or evaluation, failed r01 pointers replaced by exactly replayed r03 checkpoints. No threshold, weight, model recipe or held labels changed."
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/command.txt",
+    "runner": "scripts/siglip_text_defect_holdout.py",
+    "pre_run_audit": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/independent_audit.json",
+    "existing_evidence": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/existing_evidence.md",
+    "prediction_gates": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/prediction_gates.json",
+    "predictions": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predictions.npz",
+    "predict_log": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/predict.log",
+    "evaluate_log": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/evaluate.log"
+  },
+  "observations": [
+    "Both original heads exactly replayed on known3074 in separate r03; text features and heads passed independent known-only replay.",
+    "Prepared before any extended prediction/label evaluation. Failed original gate remains recorded; first config replacement occurs before preregistration and execution.",
+    "Fixed candidate choices are post-hoc on old screen; no further threshold or weight tuning is allowed on the new evaluation."
+  ],
+  "updated_at": "2026-09-07T16:32:13.526689+00:00",
+  "execution_stage": "evaluate_fixed_bootstrap",
+  "execution_evidence": {
+    "unified_session": 31540,
+    "predict_exit_code": 0,
+    "predict_log_birth_utc": "2026-09-07T16:30:39.551019399+00:00",
+    "predictions_birth_utc": "2026-09-07T16:30:46.814838330+00:00",
+    "evaluate_log_birth_utc": "2026-09-07T16:30:55.774590505+00:00",
+    "last_tool_poll": "running"
+  }
+}

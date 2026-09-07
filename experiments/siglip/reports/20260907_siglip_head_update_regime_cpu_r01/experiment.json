@@ -1,0 +1,49 @@
+{
+  "id": "20260907_siglip_head_update_regime_cpu_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "The negative GPU head-only extra epoch may reflect the microbatch1/acc4 high-update regime; comparing it with microbatch1/acc64 (25 updates) from identical warm heads can choose a fixed conservative regime for future visual LoRA work.",
+  "baseline_id": "CPU cached fixed8epoch FrozenViewHead warm head",
+  "created_at": "2026-09-07T14:49:54.374321Z",
+  "updated_at": "2026-09-07T15:02:31.862973+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "exploratory_regime_candidate",
+    "reason": "Within-seed comparisons are valid, seed42 exactwarm; seed43 warm repeatedonepermutation instead oforiginalepochwise shuffle. Requires corrected separateCPUrun for exactprotocolconfirmation."
+  },
+  "protocol": {
+    "data": "Cached exact 2304D six-view SigLIP descriptors plus package geometry766; no image path, backbone, or GPU",
+    "split": "fixed train1553/calibration500/screen1021",
+    "warm": "Fixed8epoch BCE sqrt-positive-weight FrozenViewHead recipe. Seed42 loads exact saved warm_head.pt and checks CPU cached probability parity; seed43 reconstructs the same fixed warm recipe.",
+    "arms_predeclared": "head-only extra epoch lr1e-4/wd.01: microbatch1/acc4=389 updates versus microbatch1/acc64=25 updates; same per-seed reset, warm state, row order and forward/dropout shape",
+    "loss_calibration": "BCE sqrt positive weights from train only; cal500-only optimize_quality_blend",
+    "evaluation": "screen1021 score, quality AP, FP/FN and paired bootstrap; no HPO or screen-driven regime selection",
+    "budget": "CPU4, 180 seconds; preparation only if measured projection cannot fit"
+  },
+  "provenance": {
+    "runner": "scripts/siglip_head_update_regime_cpu.py",
+    "config": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/command.txt"
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/command.txt",
+    "log": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/train.log",
+    "results": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/results.json",
+    "predictions": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/predictions.npz",
+    "models": "experiments/siglip/models/20260907_siglip_head_update_regime_cpu_r01",
+    "independent_audit": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/INDEPENDENT_AUDIT.md"
+  },
+  "planned_artifacts": {
+    "results": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/results.json",
+    "models": "experiments/siglip/models/20260907_siglip_head_update_regime_cpu_r01"
+  },
+  "observations": [
+    "Completed CPU-only in 23.945 seconds. Two initial invocations stopped before training or score, first on import path and second on precreated report directory.",
+    "Seed42 exact saved warm head replayed CPU cached score13.625639 and probability parity. Seed43 is a reconstructed fixed8epoch warm baseline and scored13.389538; it is not interchangeable with the historical frozen selected seed43 score.",
+    "Microbatch1/acc64 is above microbatch1/acc4 in both seeds by +.184566/+ .027154, mean+.105860; direct bootstrap CIs include zero. Relative to warm, acc64 gives +.028812/+.256074, while acc4 gives -.155754/+.228920.",
+    "Before any score, the second arm was corrected from batch64/acc1 to microbatch1/acc64 so both arms retain the GPU-relevant microbatch/dropout shape. This compares accumulation/update count together and will not attribute an effect to accumulation alone or transfer causally to GPU without a matched GPU confirmation.",
+    "Independent audit found seed43 warm shuffle mismatch; see INDEPENDENT_AUDIT.md. Current GPU followup uses seed42, whose exactsavedwarm is unaffected."
+  ]
+}

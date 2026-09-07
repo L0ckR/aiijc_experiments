@@ -1,0 +1,33 @@
+{
+  "id": "20260907_dense_patch_mil_audit_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "hypothesis": "Audit whether dense supervised patch MIL is an untested representation gap",
+  "baseline_id": "single19_dense_gate_batch64",
+  "state": "prepared",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T14:27:12.910589+00:00",
+  "updated_at": "2026-09-07T14:27:12.910594+00:00",
+  "protocol": {
+    "audit_only": true,
+    "training": false,
+    "GPU": false,
+    "new_model_metrics": false
+  },
+  "provenance": {
+    "source_sha256": {
+      "src/single19_dense.py": "da2d958551a4493fa8acfcf420fb2647c25cd50c8d8ff0e46cd3860b70082ddb",
+      "scripts/single19_dense_extract.py": "dee98add795d40e93420d7ee8e7a486be280f1a59b60844f7f879e5ef1b31042",
+      "scripts/single19_dense_train.py": "3e50e870d4605eeef7f6acd2ac865eefc1d28b9bcaa2a05898cd236d80d2df57",
+      "reports/single19_dense_gate/paired_audit.json": "de451a34d1a0ce7bf26590f196e227c361a535ed22dfef419a44350501ad4afc",
+      "reports/single19_dense_gate_batch64/paired_audit.json": "03ed131c6d28f2c07cbfa1f6acd8afe83c0e0abb66a487fca854bba8224a63b4"
+    }
+  },
+  "artifacts": {
+    "report": "experiments/baseline_and_other/reports/20260907_dense_patch_mil_audit_r01/audit.md"
+  },
+  "observations": [
+    "Exact SigLIP spatial query method already tested; cache survives.",
+    "Distinct top-k spatial logits probe remains untested in searched src/scripts; no gain claimed."
+  ]
+}

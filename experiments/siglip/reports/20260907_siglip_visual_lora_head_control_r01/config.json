@@ -1,0 +1,22 @@
+{
+  "output":"experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01",
+  "models":"experiments/siglip/models/20260907_siglip_visual_lora_head_control_r01",
+  "depth_report":"experiments/siglip/reports/20260907_siglip_visual_lora_depth_r01",
+  "warm_checkpoint":"experiments/siglip/models/20260907_siglip_visual_lora_depth_r01/warm_head.pt",
+  "train_order":"experiments/siglip/reports/20260907_siglip_visual_lora_depth_r01/train_order.json",
+  "backbone":"vit_so400m_patch16_siglip_384.v2_webli",
+  "pretrained_revision":"5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+  "cache":"data/siglip2_so400m384",
+  "manifest":"experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "package":"reports/single19_sam_package/data.npz",
+  "seed":42,
+  "batch_size":1,
+  "accumulation":4,
+  "optimizer_steps":389,
+  "head_learning_rate":0.0001,
+  "weight_decay":0.01,
+  "eval_batch_size":2,
+  "cuda_memory_fraction":0.65,
+  "deadline_seconds":1200,
+  "protocol":"load exact warm head; frozen pretrained backbone with installed LoRA disabled; one head-only epoch; exact depth train order; cal-only quality blend/threshold"
+}

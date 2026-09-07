@@ -16,6 +16,270 @@
   ],
   "experiments": [
     {
+      "id": "20260907_siglip_head_update_regime_cpu_r02",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/experiment.json",
+      "registered_at": "2026-09-07T15:16:54.995318+00:00",
+      "decision": "candidate fixed regime only; not promoted"
+    },
+    {
+      "id": "20260907_expected_f1_decoder_audit_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260907_expected_f1_decoder_audit_r01/experiment.json",
+      "registered_at": "2026-09-07T15:16:54.995318+00:00"
+    },
+    {
+      "id": "20260907_vlm_multiview_catboost_screen_r01",
+      "family": "tabular",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01/experiment.json",
+      "registered_at": "2026-09-07T15:16:54.995318+00:00",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "Six-image Qwen scores are lower than the matched old-sheet Qwen arm for both fixed seeds: -0.359206/-0.286211."
+      }
+    },
+    {
+      "id": "20260907_vlm_multiview_semantic_features_smoke_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_multiview_semantic_features_smoke_r01/experiment.json",
+      "registered_at": "2026-09-07T15:16:54.995318+00:00",
+      "decision": {
+        "status": "resource_gate_passed",
+        "reason": "16 train objects, exact repeat, 384 visual tokens per object, finite 3x1536 descriptors; no classifier score."
+      }
+    },
+    {
+      "id": "20260907_vlm_multiview_semantic_features_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_multiview_semantic_features_r01/experiment.json",
+      "registered_at": "2026-09-07T15:16:54.995318+00:00",
+      "decision": {
+        "status": "features_ready",
+        "reason": "Full3074 label-free extraction and input contracts completed. Classification remains a separate prepared CPU experiment."
+      }
+    },
+    {
+      "id": "20260907_seed_mean_bagging_quality_dense_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/experiment.json",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "All three raw-probability seed-mean candidates improve quality AP but reduce screen score; fixed Qwen .1/ .2 deltas are -.044182/-.088667 and dense top8 delta is -.106052."
+      }
+    },
+    {
+      "id": "20260907_siglip_visual_lora_acc64_r02",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/experiment.json",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "Warm13.669082, last4 13.400992, all27 13.451164. Accumulation64 did not produce an improvement vswarm; gate false, no seed43 escalation."
+      }
+    },
+    {
+      "id": "20260907_siglip_head_update_regime_cpu_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/experiment.json",
+      "decision": {
+        "status": "exploratory_regime_candidate",
+        "reason": "Within-seed comparisons are valid, seed42 exactwarm; seed43 warm repeatedonepermutation instead oforiginalepochwise shuffle. Requires corrected separateCPUrun for exactprotocolconfirmation."
+      }
+    },
+    {
+      "id": "20260907_dense_top8_logit_mil_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/experiment.json",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "Top8 improves the matched parameterized-bias control in seed42 but regresses in seed43; mean score delta is -0.053638 and both paired intervals include zero."
+      }
+    },
+    {
+      "id": "20260907_dense_patch_mil_audit_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "prepared",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260907_dense_patch_mil_audit_r01/experiment.json"
+    },
+    {
+      "id": "20260907_siglip_visual_lora_head_control_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/experiment.json",
+      "decision": {
+        "status": "diagnostic_completed",
+        "reason": "Head-only extra epoch score13.530833 vswarm13.669082 (-.138249); last4LoRA adds+.016568 overheadonly, allLoRA-.205351. Does not establish an improvement."
+      }
+    },
+    {
+      "id": "20260907_frozen_siglip_qwen_quality_blend_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/experiment.json",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "Both fixed recipes improve quality AP in both seeds, but score deltas change sign across seeds and every paired bootstrap interval includes zero. No recipe is selected from screen results."
+      }
+    },
+    {
+      "id": "20260907_dino_lreg_visual_lora_depth_smoke_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_smoke_r01/experiment.json",
+      "decision": {
+        "status": "resource_pass",
+        "reason": "Local16train smoke completed11.31seconds, all-blocks median.16943seconds/object; no held metrics."
+      }
+    },
+    {
+      "id": "20260907_dino_lreg_visual_lora_depth_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_r01/experiment.json",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "Warm13.321819, last4 12.615855, all24 12.732949. All-depth fails both score andqualityAP gate vswarm; no seed43 escalation."
+      }
+    },
+    {
+      "id": "20260907_quality_disagreement_gate_dino_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/experiment.json",
+      "decision": "rejected"
+    },
+    {
+      "id": "20260907_multimodal_catboost_quality_only_r01",
+      "family": "tabular",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/experiment.json",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "The control arm regressed on both seeds; Qwen improved both matched r02 seeds but remains below strongfrozenSigselected. Mean over all four matched arm/seed comparisons is -0.020362."
+      }
+    },
+    {
+      "id": "20260907_siglip_visual_lora_depth_smoke_r02",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/experiment.json",
+      "decision": {
+        "status": "resource_pass",
+        "reason": "Both adapter depths fit memory on16train rows; no held rows or task score. Original batch1/accum4 retained for full comparison."
+      }
+    },
+    {
+      "id": "20260907_multimodal_qwen_catboost_rsm_screen_r02",
+      "family": "tabular",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/experiment.json",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "Qwen addition to SigLIP+DINO+geometry reduces screen score in both seeds; mean delta -0.130571."
+      }
+    },
+    {
+      "id": "20260907_siglip_visual_lora_depth_smoke_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/experiment.json",
+      "decision": {
+        "status": "resource_pass",
+        "reason": "Both adapter depths fit memory on16train rows; no held rows or task score. Original batch1/accum4 retained for full comparison."
+      }
+    },
+    {
+      "id": "20260907_siglip_visual_lora_depth_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_r01/experiment.json",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "All-blocks score13.325482 is below last4 13.547402 and warm image-path13.669082. Predeclared +.15 gate not met; no seed43 escalation."
+      }
+    },
+    {
+      "id": "20260907_quality_error_mechanisms_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260907_quality_error_mechanisms_r01/experiment.json",
+      "decision": "reject_probability_only_prepare_spatial_expert"
+    },
+    {
+      "id": "20260907_multimodal_qwen_catboost_screen_r01",
+      "family": "tabular",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "interrupted",
+      "report": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_screen_r01/experiment.json",
+      "decision": {
+        "status": "resource_infeasible",
+        "reason": "First of four fixed600/depth6 arms exceeded8min without a model/score, so the complete comparison could not fit900s. Interrupted before any score; not a negative model result."
+      }
+    },
+    {
+      "id": "20260907_vlm_projection_precision_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/experiment.json",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "Exact BF16 replay for both seeds. FP32 improves probability resolution and quality AP but score deltas +0.055093/-0.087738 do not establish an improvement."
+      }
+    },
+    {
       "id": "20260907_vlm_catboost_expert_complementarity_r01",
       "family": "ensembles",
       "kind": "ensemble",
@@ -1022,9 +1286,141 @@
       "report": "experiments/ensembles/reports/20260907_ocr_abstract_only_ablation_r01/README.md",
       "results": "experiments/ensembles/reports/20260907_ocr_abstract_only_ablation_r01/results.json",
       "decision": "Abstract-only OCR replacement mean delta +0.016582; no promotion"
+    },
+    {
+      "id": "20260907_next_semantic_source_feasibility_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "decision": {
+        "status": "research_complete",
+        "reason": "Prepare aligned SigLIP2 text-prototype prior with fail-closed image-space alignment; Qwen3-VL official BF16 exceeds current free disk and FP8 runtime compatibility not established."
+      },
+      "report": "experiments/baseline_and_other/reports/20260907_next_semantic_source_feasibility_r01/experiment.json"
+    },
+    {
+      "id": "20260907_siglip_text_prototype_resource_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/experiment.json",
+      "registered_at": "2026-09-07T15:33:50.391971+00:00",
+      "decision": {
+        "status": "features_ready",
+        "reason": "Exact identity gate, full download integrity,96-view min cosine.999964 and3074finite semantic/random feature rows completed."
+      }
+    },
+    {
+      "id": "20260907_siglip_aligned_text_prior_screen_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/experiment.json",
+      "registered_at": "2026-09-07T15:37:49.819558+00:00",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "The primary aligned-text minus random comparison changes score sign (+.340999/-.068381), lowers quality AP in both seeds, and both conditional paired intervals include zero. Aligned text is also below matched zero_aux in both seeds."
+      }
+    },
+    {
+      "id": "20260907_neargood_fixed_blend_submission_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "prepared",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/experiment.json",
+      "registered_at": "2026-09-07T15:52:32.753073+00:00",
+      "decision": "Exploratory candidate preserved, not promoted; no leaderboard result."
+    },
+    {
+      "id": "20260907_siglip_text_defect_experts_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/experiment.json",
+      "registered_at": "2026-09-07T15:57:06.008156+00:00",
+      "decision": {
+        "status": "not_promoted",
+        "reason": "All text-defect recipes are negative against strong seed42 and positive only in seed43; every nonzero conditional paired interval includes zero."
+      }
+    },
+    {
+      "id": "20260907_fixed_geometry_replay_resource_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/experiment.json",
+      "registered_at": "2026-09-07T16:05:07.510729+00:00",
+      "decision": {
+        "status": "geometry_ready",
+        "reason": "Bit-exact3074 replay, maxabs0,8964 finite geometry rows; newlabels not read."
+      }
+    },
+    {
+      "id": "20260907_siglip_selected_unseen_replay_gate_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "failed",
+      "report": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r01/experiment.json",
+      "registered_at": "2026-09-07T16:12:17.866017+00:00",
+      "decision": {
+        "status": "blocked",
+        "reason": "Seed42 all3074 raw-probability replay differs by 0.00221979618, above the fixed 1e-6 tolerance. No tolerance adjustment or unseen inference is valid."
+      }
+    },
+    {
+      "id": "20260907_text_head_known_replay_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "prepared",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_text_head_known_replay_r01/experiment.json",
+      "registered_at": "2026-09-07T16:22:36.344664+00:00",
+      "decision": null
+    },
+    {
+      "id": "20260907_siglip_selected_unseen_replay_gate_r02",
+      "family": "siglip",
+      "kind": "single",
+      "state": "prepared",
+      "execution_status": "prepared",
+      "report": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/experiment.json",
+      "registered_at": "2026-09-07T16:25:07.737752+00:00",
+      "decision": {
+        "status": "pending",
+        "reason": "Awaiting central preregistration before the known-3074 batching diagnostic."
+      }
+    },
+    {
+      "id": "20260907_siglip_selected_unseen_replay_gate_r03",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/experiment.json",
+      "registered_at": "2026-09-07T16:27:51.687111+00:00",
+      "decision": {
+        "status": "passed",
+        "reason": "Fresh literal reconstructions reproduce both selected raw probability arrays exactly (maxabs 0.0) and their post-quality-consistency binaries exactly; the resulting heads are eligible only for a separately registered later inference phase."
+      }
+    },
+    {
+      "id": "20260907_siglip_text_defect_holdout_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "active",
+      "execution_status": "running",
+      "report": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01/experiment.json",
+      "registered_at": "2026-09-07T16:30:20.477783+00:00"
     }
   ],
-  "updated_at": "2026-09-07T13:29:07.648327+00:00",
+  "updated_at": "2026-09-07T16:33:31.449997+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -1157,6 +1553,666 @@
     }
   ],
   "recorded_experiments": [
+    {
+      "id": "20260907_siglip_head_update_regime_cpu_r01",
+      "source": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r01/results.json",
+      "runs": [
+        {
+          "variant": "warm",
+          "seed": 42,
+          "metric_key": "records[0].metrics.score",
+          "score": 13.625639349275325
+        },
+        {
+          "variant": "microbatch1_acc4",
+          "seed": 42,
+          "metric_key": "records[1].metrics.score",
+          "score": 13.46988527315352
+        },
+        {
+          "variant": "microbatch1_acc64",
+          "seed": 42,
+          "metric_key": "records[2].metrics.score",
+          "score": 13.654451740253046
+        },
+        {
+          "variant": "warm",
+          "seed": 43,
+          "metric_key": "records[3].metrics.score",
+          "score": 13.38953829104014
+        },
+        {
+          "variant": "microbatch1_acc4",
+          "seed": 43,
+          "metric_key": "records[4].metrics.score",
+          "score": 13.618458285720978
+        },
+        {
+          "variant": "microbatch1_acc64",
+          "seed": 43,
+          "metric_key": "records[5].metrics.score",
+          "score": 13.645612375039335
+        }
+      ],
+      "metrics": [
+        [
+          "elapsed_seconds",
+          23.945033269992564
+        ]
+      ],
+      "protocol": "Within-seed accumulation4vs64. Seed42 exactwarm; seed43 uses different warmshuffling and is not exact GPUprotocol replication."
+    },
+    {
+      "id": "20260907_dino_lreg_visual_lora_depth_r01",
+      "source": "experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_r01/results.json",
+      "runs": [
+        {
+          "variant": "warm",
+          "seed": 42,
+          "metric_key": "runs[0].metrics.score",
+          "score": 13.32181927071833
+        },
+        {
+          "variant": "last4",
+          "seed": 42,
+          "metric_key": "runs[1].metrics.score",
+          "score": 12.615855029592106
+        },
+        {
+          "variant": "all",
+          "seed": 42,
+          "metric_key": "runs[2].metrics.score",
+          "score": 12.73294906365204
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          587.6658726049936
+        ]
+      ],
+      "protocol": {
+        "train": 1553,
+        "calibration": "cal-only optimize_quality_blend; repeated development screen",
+        "screen": 1021,
+        "seed": 42,
+        "fold": "train2 evaluation1 fixed development manifest",
+        "preprocessing": "336 ImageNet normalization; six row-major views; CLS plus patch mean excluding four registers",
+        "loss": "sqrt positive weighted BCE; fixed8epoch train-only warm, fixed1epoch each adaptation arm",
+        "metric": "src.metrics.competition_score"
+      }
+    },
+    {
+      "id": "20260907_dense_top8_logit_mil_r01",
+      "source": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/results.json",
+      "runs": [
+        {
+          "variant": "zero",
+          "seed": 42,
+          "metric_key": "records[0].metrics.score",
+          "score": 13.411324912471024
+        },
+        {
+          "variant": "top8",
+          "seed": 42,
+          "metric_key": "records[1].metrics.score",
+          "score": 13.566921395311661
+        },
+        {
+          "variant": "zero",
+          "seed": 43,
+          "metric_key": "records[2].metrics.score",
+          "score": 13.780778187594112
+        },
+        {
+          "variant": "top8",
+          "seed": 43,
+          "metric_key": "records[3].metrics.score",
+          "score": 13.517906142281312
+        }
+      ],
+      "metrics": [
+        [
+          "elapsed_seconds",
+          226.77216330199735
+        ],
+        [
+          "mean_score_delta",
+          -0.05363778123608132
+        ]
+      ],
+      "protocol": {
+        "data": "Existing data/single19_dense_screen spatial.npy (3074x6x64x1152 FP16), occupancy.npy and global.npy; no new cache, GPU, PCA, or backbone execution",
+        "split": "Fixed manifest train1553 / calibration500 / screen1021",
+        "model": "Global FrozenViewHead+geometry plus a zero-initialized trainable direct per-cell 11-logit residual. Dense arm top-8-means foreground cells across six views; parameterized-bias zero control zeros dense and occupancy while XY/view tensors remain masked, leaving only a trainable sample-independent residual bias.",
+        "training": "Same fixed batch64, AdamW lr=.0005 wd=.01, sqrt positive weights, gradient clip5, cosine scheduler and eight epochs as the batch64 dense control; seeds42/43; no HPO or early stopping",
+        "calibration": "optimize_quality_blend and thresholds use calibration500 only",
+        "evaluation": "screen1021 only; official score, per-label AP, quality confusion and 500-draw paired conditional bootstrap delta",
+        "resources": "CPU4, 480-second cap, memory-mapped cache, batch64, declared RAM limit below 6 GiB"
+      }
+    },
+    {
+      "id": "20260907_dino_lreg_visual_lora_depth_smoke_r01",
+      "source": "experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_smoke_r01/smoke_results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "seconds",
+          11.309006997966208
+        ],
+        [
+          "held_rows_used",
+          0
+        ],
+        [
+          "runs[0].training_seconds",
+          1.9090019959839992
+        ],
+        [
+          "runs[0].inference_seconds",
+          0.8287857869872823
+        ],
+        [
+          "runs[0].peak_allocated_bytes",
+          1538210304
+        ],
+        [
+          "runs[0].measured_microstep_seconds_median",
+          0.06531242351047695
+        ],
+        [
+          "runs[1].training_seconds",
+          3.0895875120186247
+        ],
+        [
+          "runs[1].inference_seconds",
+          0.9825558299780823
+        ],
+        [
+          "runs[1].peak_allocated_bytes",
+          1796444672
+        ],
+        [
+          "runs[1].measured_microstep_seconds_median",
+          0.16942761902464554
+        ]
+      ],
+      "protocol": {
+        "train": 16,
+        "calibration": "cal-only optimize_quality_blend; repeated development screen",
+        "screen": 0,
+        "seed": 42,
+        "fold": "train2 evaluation1 fixed development manifest",
+        "preprocessing": "336 ImageNet normalization; six row-major views; CLS plus patch mean excluding four registers",
+        "loss": "sqrt positive weighted BCE; fixed8epoch train-only warm, fixed1epoch each adaptation arm",
+        "metric": "src.metrics.competition_score"
+      }
+    },
+    {
+      "id": "20260907_siglip_visual_lora_head_control_r01",
+      "source": "experiments/siglip/reports/20260907_siglip_visual_lora_head_control_r01/results.json",
+      "runs": [
+        {
+          "variant": "warm_replay",
+          "seed": 42,
+          "metric_key": "warm_replay.metrics.score",
+          "score": 13.669082225293359
+        },
+        {
+          "variant": "head_only",
+          "seed": 42,
+          "metric_key": "head_only.metrics.score",
+          "score": 13.530833446762816
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          278.9717614770052
+        ]
+      ],
+      "protocol": {
+        "data": "same 1553train/500cal/1021screen package and actual six-view PNGs",
+        "initialization": "exact depth-r01 warm_head.pt",
+        "training": "head only; frozen backbone and disabled LoRA; batch1 accumulation4; one epoch; 389 optimizer steps; lr1e-4 wd.01 BCE sqrt train-only pos weights",
+        "order": "exact depth-r01 train_order.json",
+        "evaluation": "image path eval batch2 before and after head epoch; cal500 optimize_quality_blend; screen1021 once",
+        "comparisons": "warm, last4, all depth-r01; fixed, no HPO"
+      }
+    },
+    {
+      "id": "20260907_siglip_visual_lora_depth_r01",
+      "source": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_r01/results.json",
+      "runs": [
+        {
+          "variant": "warm",
+          "seed": 42,
+          "metric_key": "runs[0].metrics.score",
+          "score": 13.669082225293359
+        },
+        {
+          "variant": "last4",
+          "seed": 42,
+          "metric_key": "runs[1].metrics.score",
+          "score": 13.547401576519476
+        },
+        {
+          "variant": "all",
+          "seed": 42,
+          "metric_key": "runs[2].metrics.score",
+          "score": 13.325482168270586
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          794.0779666929739
+        ]
+      ],
+      "protocol": {
+        "dataset": "AIC_data train",
+        "target": "11labels BCEsqrtposweights",
+        "split": "fixed1553train/500cal/1021screen",
+        "fold": 1,
+        "seed": 42,
+        "preprocessing": "six originalviews,384bicubic,mean/std.5; noflip/crop; selectedgeometry766masked408active, fitted ontrain",
+        "warm_start": "shared train-only8finalepochs CPU FrozenViewHead, BCEsqrtpw,lr5e-4wd.01cosine8batch64, noselection",
+        "training": "last4rank4qkv/proj vsall27rank4 samehead sameepoch sameoptimizer; batch1accum4 lastgroupsizecorrect; LR1e-4 head+adapter,wd.01; checkpointnonreentrant; BF16frozenbackbone/FP32adapter",
+        "calibration": "500cal only threshold andqualityblend; screen1021 reused",
+        "metric": "10qualityF1+10weighteddefectF1; perlabelAP; frozenwarm imageinference samepath",
+        "gate": "all score at least+.15 against bothwarm andlast4, qualityAP strictlyhigherthanboth; only then requestseed43"
+      }
+    },
+    {
+      "id": "20260907_frozen_siglip_qwen_quality_blend_r01",
+      "source": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/results.json",
+      "runs": [
+        {
+          "variant": "A_siglip_090_qwen_quality_010",
+          "seed": 42,
+          "metric_key": "records[0].metrics.score",
+          "score": 13.707606562390078,
+          "delta_key": "records[0].score_delta",
+          "delta": 0.08196721311475308
+        },
+        {
+          "variant": "B_siglip_080_qwen_quality_020",
+          "seed": 42,
+          "metric_key": "records[1].metrics.score",
+          "score": 13.622339019242322,
+          "delta_key": "records[1].score_delta",
+          "delta": -0.003300330033003007
+        },
+        {
+          "variant": "A_siglip_090_qwen_quality_010",
+          "seed": 43,
+          "metric_key": "records[2].metrics.score",
+          "score": 13.482744493779176,
+          "delta_key": "records[2].score_delta",
+          "delta": -0.06338520720405505
+        },
+        {
+          "variant": "B_siglip_080_qwen_quality_020",
+          "seed": 43,
+          "metric_key": "records[3].metrics.score",
+          "score": 13.638691547239251,
+          "delta_key": "records[3].score_delta",
+          "delta": 0.09256184625601982
+        }
+      ],
+      "metrics": [],
+      "protocol": "Same fixed cal500/screen1021; quality-only fixed weights .1/.2; all10 strong baseline defect binaries exact; no held selection. Conditional bootstrap excludes model-selection uncertainty."
+    },
+    {
+      "id": "20260907_quality_error_mechanisms_r01",
+      "source": "experiments/baseline_and_other/reports/20260907_quality_error_mechanisms_r01/results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "summary[0].quality_score_contribution",
+          7.308781869688385
+        ],
+        [
+          "summary[1].quality_score_contribution",
+          7.3024712843717365
+        ],
+        [
+          "summary[2].delta_quality_score",
+          -0.0063105853166489645
+        ],
+        [
+          "summary[3].quality_score_contribution",
+          7.344481605351171
+        ],
+        [
+          "summary[4].quality_score_contribution",
+          7.354320160750167
+        ],
+        [
+          "summary[5].delta_quality_score",
+          0.009838555398996585
+        ]
+      ],
+      "protocol": {
+        "data": "8964 aligned seven-source OOF rows",
+        "split": "three outer held partitions; inner70/30 fit/cal; seeds42/43",
+        "metric": "quality contribution 10*F1 only; defects unchanged",
+        "oracle_policy": "true labels used only for ceilings/error strata",
+        "learned_diagnostic": "C=.1 LR; fixed predicted-defect aggregates; no screen selection"
+      }
+    },
+    {
+      "id": "20260907_quality_disagreement_gate_dino_r01",
+      "source": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/results.json",
+      "runs": [
+        {
+          "variant": "baseline",
+          "seed": 42,
+          "metric_key": "summary[0].metrics.score",
+          "score": 14.47918736583003
+        },
+        {
+          "variant": "quality7",
+          "seed": 42,
+          "metric_key": "summary[1].metrics.score",
+          "score": 14.456122039250328
+        },
+        {
+          "variant": "quality7_dino",
+          "seed": 42,
+          "metric_key": "summary[2].metrics.score",
+          "score": 14.445401439374868
+        },
+        {
+          "variant": "baseline",
+          "seed": 43,
+          "metric_key": "summary[3].metrics.score",
+          "score": 14.47617778658175
+        },
+        {
+          "variant": "quality7",
+          "seed": 43,
+          "metric_key": "summary[4].metrics.score",
+          "score": 14.40710917430534
+        },
+        {
+          "variant": "quality7_dino",
+          "seed": 43,
+          "metric_key": "summary[5].metrics.score",
+          "score": 14.421456812043534
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          50.15163262997521
+        ]
+      ],
+      "protocol": {
+        "baseline": "exact saved r02 reconciled binary arrays same_label_7source_s42/s43 for all 11 labels",
+        "split": "reuse exact r02 fit/cal/held arrays for each outer and seed",
+        "gate": "fit-only p80 standard deviation across seven OOF quality probabilities; no labels",
+        "calibration": "maximize whole-cal quality F1 with fixed outside-gate decisions; explicit leave-baseline option",
+        "metric": "10*quality F1 +10*weighted defect F1; defects always exact baseline",
+        "arms": [
+          "quality7",
+          "quality7_dino"
+        ],
+        "held_policy": "one read; no held-driven selection"
+      }
+    },
+    {
+      "id": "20260907_multimodal_catboost_quality_only_r01",
+      "source": "experiments/tabular/reports/20260907_multimodal_catboost_quality_only_r01/results.json",
+      "runs": [
+        {
+          "variant": "siglip_dino_geometry",
+          "seed": 42,
+          "metric_key": "records[0].screen_metrics.score",
+          "score": 12.947781437162998
+        },
+        {
+          "variant": "siglip_dino_geometry_qwen",
+          "seed": 42,
+          "metric_key": "records[1].screen_metrics.score",
+          "score": 13.437443689797771
+        },
+        {
+          "variant": "siglip_dino_geometry",
+          "seed": 43,
+          "metric_key": "records[2].screen_metrics.score",
+          "score": 13.304447481595464
+        },
+        {
+          "variant": "siglip_dino_geometry_qwen",
+          "seed": 43,
+          "metric_key": "records[3].screen_metrics.score",
+          "score": 13.195167633300152
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          173.1016011260217
+        ],
+        [
+          "mean_delta_vs_matched_r02",
+          -0.020362114494020478
+        ]
+      ],
+      "protocol": {
+        "dataset": "data/AIC_data/train.csv; fixed manifest 1553 train / 500 calibration / 1021 screen",
+        "target": "Binary OUTPUT:quality training target; evaluation remains official 11-target score",
+        "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "seeds": [
+          42,
+          43
+        ],
+        "features": "Raw direct pooled SigLIP+DINO+geometry 13822, and +Qwen 18430; same ordering as r02",
+        "fit": "CatBoost CPU Binary Logloss, 600 trees, depth6, lr.05, l2=10, border64, rsm=.125, threads4, no HPO or early stopping",
+        "calibration": "Same calibration500-only optimize_quality_blend after inserting quality p11 into the r02 ten-defect probability matrix",
+        "metric": "10*F1(quality)+10*weighted-F1(defects); primary delta is versus matching r02 arm and seed; historical strongfrozenSigselected is secondary only",
+        "invariants": "All ten defect probabilities and post-calibration binary decisions must equal their corresponding r02 source arm exactly"
+      }
+    },
+    {
+      "id": "20260907_siglip_visual_lora_depth_smoke_r02",
+      "source": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/smoke_results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "seconds",
+          16.110478894028347
+        ],
+        [
+          "held_rows_used",
+          0
+        ],
+        [
+          "runs[0].training_seconds",
+          2.403681757976301
+        ],
+        [
+          "runs[0].inference_seconds",
+          2.082415282027796
+        ],
+        [
+          "runs[0].peak_allocated_bytes",
+          3068655104
+        ],
+        [
+          "runs[0].measured_microstep_seconds_median",
+          0.3390062139951624
+        ],
+        [
+          "runs[1].training_seconds",
+          4.0761553309857845
+        ],
+        [
+          "runs[1].inference_seconds",
+          1.6253406560281292
+        ],
+        [
+          "runs[1].peak_allocated_bytes",
+          4264061440
+        ],
+        [
+          "runs[1].measured_microstep_seconds_median",
+          0.9431217189994641
+        ]
+      ],
+      "protocol": "Resource-only16train; no held task score."
+    },
+    {
+      "id": "20260907_siglip_visual_lora_depth_smoke_r01",
+      "source": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r01/smoke_results.json",
+      "runs": [],
+      "metrics": [
+        [
+          "seconds",
+          17.18186886201147
+        ],
+        [
+          "held_rows_used",
+          0
+        ],
+        [
+          "runs[0].training_seconds",
+          2.5702657909714617
+        ],
+        [
+          "runs[0].inference_seconds",
+          1.7089156079455279
+        ],
+        [
+          "runs[0].peak_allocated_bytes",
+          2097425920
+        ],
+        [
+          "runs[0].measured_microstep_seconds_median",
+          0.08590888700564392
+        ],
+        [
+          "runs[1].training_seconds",
+          4.125882463005837
+        ],
+        [
+          "runs[1].inference_seconds",
+          1.3729876200086437
+        ],
+        [
+          "runs[1].peak_allocated_bytes",
+          2428828672
+        ],
+        [
+          "runs[1].measured_microstep_seconds_median",
+          0.22711846700985916
+        ]
+      ],
+      "protocol": "Resource-only16train; no held task score."
+    },
+    {
+      "id": "20260907_multimodal_qwen_catboost_rsm_screen_r02",
+      "source": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/results.json",
+      "runs": [
+        {
+          "variant": "siglip_dino_geometry",
+          "seed": 42,
+          "metric_key": "records[0].screen_metrics.score",
+          "score": 13.23515767027326
+        },
+        {
+          "variant": "siglip_dino_geometry_qwen",
+          "seed": 42,
+          "metric_key": "records[1].screen_metrics.score",
+          "score": 13.214877178061384
+        },
+        {
+          "variant": "siglip_dino_geometry",
+          "seed": 43,
+          "metric_key": "records[2].screen_metrics.score",
+          "score": 13.378557482565487
+        },
+        {
+          "variant": "siglip_dino_geometry_qwen",
+          "seed": 43,
+          "metric_key": "records[3].screen_metrics.score",
+          "score": 13.137696368932335
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          452.8551759959664
+        ],
+        [
+          "mean_delta",
+          -0.13057080292251388
+        ]
+      ],
+      "protocol": {
+        "split": "fixed1553/500/1021",
+        "arms": "same SigLIP+DINO+geometry control and +Qwen candidate",
+        "features": "same direct pooled frozen features as r01; no PCA/probability compression",
+        "fit": "fixed MultiLogloss 600/depth6 with rsm=.125 applied identically, CPU4, seeds42/43",
+        "calibration": "calibration500 only",
+        "persistence": "per-arm CBM, NPZ, timing/partial_results after each completed arm"
+      }
+    },
+    {
+      "id": "20260907_vlm_projection_precision_r01",
+      "source": "experiments/image_backbones/reports/20260907_vlm_projection_precision_r01/results.json",
+      "runs": [
+        {
+          "variant": "bf16",
+          "seed": 42,
+          "metric_key": "records[0].arms.bf16.metrics.score",
+          "score": 9.64494495661905
+        },
+        {
+          "variant": "fp32_projection",
+          "seed": 42,
+          "metric_key": "records[0].arms.fp32_projection.metrics.score",
+          "score": 9.70003831070227
+        },
+        {
+          "variant": "bf16",
+          "seed": 43,
+          "metric_key": "records[1].arms.bf16.metrics.score",
+          "score": 9.56414289045717
+        },
+        {
+          "variant": "fp32_projection",
+          "seed": 43,
+          "metric_key": "records[1].arms.fp32_projection.metrics.score",
+          "score": 9.476405027755103
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          755.7533994209953
+        ],
+        [
+          "peak_allocated_bytes",
+          5258570752
+        ]
+      ],
+      "protocol": {
+        "dataset": "AIC_data train.csv",
+        "split": "source manifest train1553/cal500/screen1021; inference only on1521 cal+screen",
+        "fold": 1,
+        "seeds": [
+          42,
+          43
+        ],
+        "preprocessing": "exact original sheet/prompt/branches/batch8/model; no training",
+        "arms": "BF16 and FP32 projection from each identical hidden state; original two vocabulary weight rows; TF32 disabled",
+        "calibration": "independent per-label thresholds fit only on500cal for each arm",
+        "metric": "10qualityF1+10support-weighted defectF1; qualityAP, unique values, BF16 exactreplay",
+        "limit": "reuseddevelopment screen; numerical diagnostic only; no thresholdHPO"
+      }
+    },
     {
       "id": "20260907_vlm_sft_expert_complementarity_r01",
       "source": "experiments/ensembles/reports/20260907_vlm_sft_expert_complementarity_r01/results.json",
@@ -8118,6 +9174,630 @@
         ]
       ],
       "protocol": "Fixed trained OCR residual; only abstract probability replaced; calibration refit on 500 rows"
+    },
+    {
+      "id": "20260907_vlm_multiview_semantic_features_smoke_r01",
+      "source": "experiments/image_backbones/reports/20260907_vlm_multiview_semantic_features_smoke_r01/smoke_results.json",
+      "metrics": [
+        [
+          "rows",
+          16
+        ],
+        [
+          "seconds",
+          9.428733317996375
+        ],
+        [
+          "peak_allocated_bytes",
+          5713987072
+        ],
+        [
+          "repeat_max_abs_delta",
+          0.0
+        ]
+      ],
+      "protocol": {
+        "rows": 16,
+        "split": "1553train500cal1021screen; smoke first16train only",
+        "labels_read": false,
+        "SFT": false,
+        "PCA": false,
+        "preprocessing": "exactrowmajor6views,each224x224; perimage min=max50176",
+        "readout": "lastprompttoken,last8textmean,lastlayerimage-tokenmean;Nx3x1536FP16",
+        "deadline_seconds": 300
+      }
+    },
+    {
+      "id": "20260907_siglip_visual_lora_acc64_r02",
+      "source": "experiments/siglip/reports/20260907_siglip_visual_lora_acc64_r02/results.json",
+      "runs": [
+        {
+          "variant": "warm",
+          "seed": 42,
+          "metric_key": "runs[0].metrics.score",
+          "score": 13.669082225293359
+        },
+        {
+          "variant": "last4",
+          "seed": 42,
+          "metric_key": "runs[1].metrics.score",
+          "score": 13.400992443392163
+        },
+        {
+          "variant": "all",
+          "seed": 42,
+          "metric_key": "runs[2].metrics.score",
+          "score": 13.451163711617937
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          793.7835846139933
+        ]
+      ],
+      "protocol": {
+        "dataset": "AIC_data train",
+        "target": "11labels, same BCEsqrt positiveweights",
+        "split": "fixed1553train/500cal/1021screen; reused developmentscreen",
+        "seed": 42,
+        "warm": "Same fixed8epoch train-onlyCPUhead as original; actualimage-path warm control",
+        "arms": "warm / last4rank4attention / all27rank4attention; original runner/helper unmodified",
+        "training": "oneepoch, microbatch1 accumulation64,25AdamWupdates(lastwindow17rows), same LR1e-4/WD.01; effectivebatch+updatecount changed jointly",
+        "calibration": "cal500 only optimize_quality_blend andthresholds",
+        "metric": "10qualityF1+10support-weighteddefectF1",
+        "gate": "all score at least+.15 against bothwarm andlast4, qualityAP strictlyhigherthanboth; only then requestseed43",
+        "limitations": "warm lacks extraheadepoch; allvslast4 sameheadtraining but differentadapterparametercounts; reusedscreen, no LB implication"
+      }
+    },
+    {
+      "id": "20260907_siglip_head_update_regime_cpu_r02",
+      "source": "experiments/siglip/reports/20260907_siglip_head_update_regime_cpu_r02/results.json",
+      "runs": [
+        {
+          "variant": "warm",
+          "seed": 42,
+          "metric_key": "records[0].metrics.score",
+          "score": 13.625639349275325
+        },
+        {
+          "variant": "microbatch1_acc4",
+          "seed": 42,
+          "metric_key": "records[1].metrics.score",
+          "score": 13.46988527315352
+        },
+        {
+          "variant": "microbatch1_acc64",
+          "seed": 42,
+          "metric_key": "records[2].metrics.score",
+          "score": 13.654451740253046
+        },
+        {
+          "variant": "warm",
+          "seed": 43,
+          "metric_key": "records[3].metrics.score",
+          "score": 13.546129700983231
+        },
+        {
+          "variant": "microbatch1_acc4",
+          "seed": 43,
+          "metric_key": "records[4].metrics.score",
+          "score": 13.401076719249827
+        },
+        {
+          "variant": "microbatch1_acc64",
+          "seed": 43,
+          "metric_key": "records[5].metrics.score",
+          "score": 13.492941410856524
+        }
+      ],
+      "metrics": [
+        [
+          "elapsed_seconds",
+          31.213630503974855
+        ]
+      ],
+      "protocol": {
+        "correction": "r01 repeated one fixed seed43 order across eight warm epochs; r02 uses original visual_lora_screen DataLoader(shuffle=True, generator=seed) whose generator advances each epoch. Seed42 remains exact saved warm.",
+        "data": "CPU cached SigLIP2304+geometry766; train1553/cal500/screen1021",
+        "arms": "same fixed B1/acc4=389 versus B1/acc64=25 extra-head updates; no HPO",
+        "calibration": "cal500-only optimize_quality_blend"
+      }
+    },
+    {
+      "id": "20260907_seed_mean_bagging_quality_dense_r01",
+      "source": "experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/results.json",
+      "runs": [
+        {
+          "variant": "siglip090_qwen010_baseline",
+          "metric_key": "checks[0].baseline.metrics.score",
+          "score": 13.713695919041594
+        },
+        {
+          "variant": "siglip090_qwen010_candidate",
+          "metric_key": "checks[0].candidate.metrics.score",
+          "score": 13.669514330374524
+        },
+        {
+          "variant": "siglip080_qwen020_baseline",
+          "metric_key": "checks[1].baseline.metrics.score",
+          "score": 13.713695919041594
+        },
+        {
+          "variant": "siglip080_qwen020_candidate",
+          "metric_key": "checks[1].candidate.metrics.score",
+          "score": 13.625029088177092
+        },
+        {
+          "variant": "dense_seedmean_top8_vs_zero_baseline",
+          "metric_key": "checks[2].baseline.metrics.score",
+          "score": 13.741877822677594
+        },
+        {
+          "variant": "dense_seedmean_top8_vs_zero_candidate",
+          "metric_key": "checks[2].candidate.metrics.score",
+          "score": 13.635825893176614
+        }
+      ],
+      "metrics": [
+        [
+          "checks[0].score_delta",
+          -0.04418158866707067
+        ],
+        [
+          "checks[1].score_delta",
+          -0.08866683086450244
+        ],
+        [
+          "checks[2].score_delta",
+          -0.10605192950098008
+        ]
+      ],
+      "protocol": {
+        "split": "calibration500/screen1021 fixed manifest",
+        "checks": "fixed .1/.2 Qwen p11 mixtures with exact mean-SigLIP defects; separate all-target dense top8-vs-zero check",
+        "averaging": "raw probabilities first; then independent calibration500-only optimize_quality_blend; thresholds/binaries never averaged",
+        "evaluation": "screen score, quality AP, FP/FN and paired bootstrap; no HPO or best-weight selection"
+      }
+    },
+    {
+      "id": "20260907_vlm_multiview_semantic_features_r01",
+      "source": "experiments/image_backbones/reports/20260907_vlm_multiview_semantic_features_r01/results.json",
+      "metrics": [
+        [
+          "rows",
+          3074
+        ],
+        [
+          "seconds",
+          901.386479445966
+        ],
+        [
+          "peak_allocated_bytes",
+          5267278848
+        ]
+      ],
+      "protocol": {
+        "rows": 3074,
+        "split": "1553train500cal1021screen; smoke first16train only",
+        "labels_read": false,
+        "SFT": false,
+        "PCA": false,
+        "preprocessing": "exactrowmajor6views,each224x224; perimage min=max50176",
+        "readout": "lastprompttoken,last8textmean,lastlayerimage-tokenmean;Nx3x1536FP16",
+        "deadline_seconds": 1200
+      }
+    },
+    {
+      "id": "20260907_siglip_text_prototype_resource_r01",
+      "source": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/results.json",
+      "protocol": {
+        "model": "google/siglip2-so400m-patch16-384",
+        "revision": "dd658faac399427308559e2c3ac1e99cbe43845d",
+        "weights": "data/pretrained/siglip2_so400m_full",
+        "output": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01",
+        "cache": "data/siglip_text_prototypes_screen_r01",
+        "image_cache": "data/siglip2_so400m384",
+        "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "prompts": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/prompts.json",
+        "alignment_min_cosine": 0.999,
+        "alignment_train_rows": 16,
+        "seed": 42,
+        "inference_batch_views": 6,
+        "cuda_memory_fraction": 0.65,
+        "deadline_seconds": 300
+      },
+      "metrics": [
+        [
+          "rows",
+          3074
+        ],
+        [
+          "seconds",
+          9.21916927199345
+        ],
+        [
+          "peak_bytes",
+          2400897024
+        ],
+        [
+          "alignment_min_cosine",
+          0.9999640583992004
+        ]
+      ]
+    },
+    {
+      "id": "20260907_vlm_multiview_catboost_screen_r01",
+      "source": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01/results.json",
+      "protocol": {
+        "output": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01",
+        "models": "experiments/tabular/models/20260907_vlm_multiview_catboost_screen_r01",
+        "split_manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "labels": "data/AIC_data/train.csv",
+        "qwen_cache": "data/qwen2_vl_multiview_semantic_screen_r01",
+        "geometry_package": "reports/single19_sam_package/data.npz",
+        "seeds": [
+          42,
+          43
+        ],
+        "arms": {
+          "geometry_only": {
+            "features": "pre-cleaned fullmask geometry g, 766 columns"
+          },
+          "qwen4608_plus_geometry": {
+            "features": "direct frozen Qwen2-VL 3x1536 flattened (no PCA) plus same 766 geometry columns"
+          }
+        },
+        "catboost": {
+          "loss_function": "MultiLogloss",
+          "iterations": 300,
+          "depth": 5,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 10,
+          "border_count": 64,
+          "thread_count": 4,
+          "task_type": "CPU",
+          "early_stopping": false
+        },
+        "calibration": "Per arm and seed, optimize_quality_blend fit solely on calibration 500 labels. No weights, features, or hyperparameters are selected on screen."
+      },
+      "runs": [
+        {
+          "variant": "geometry_only",
+          "seed": 42,
+          "metric_key": "records[0].screen_metrics.score",
+          "score": 12.020792945526534
+        },
+        {
+          "variant": "qwen4608_plus_geometry",
+          "seed": 42,
+          "metric_key": "records[1].screen_metrics.score",
+          "score": 12.43659139892772
+        },
+        {
+          "variant": "geometry_only",
+          "seed": 43,
+          "metric_key": "records[2].screen_metrics.score",
+          "score": 11.70086605673504
+        },
+        {
+          "variant": "qwen4608_plus_geometry",
+          "seed": 43,
+          "metric_key": "records[3].screen_metrics.score",
+          "score": 12.653322655127601
+        }
+      ],
+      "metrics": [
+        [
+          "seconds",
+          189.44183962995885
+        ]
+      ]
+    },
+    {
+      "id": "20260907_siglip_aligned_text_prior_screen_r01",
+      "source": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/results.json",
+      "protocol": {
+        "data": "frozen cached SigLIP 3074x6x2304 plus fixed geometry766 and an auxiliary 6x44 cosine bank",
+        "split": "train1553/calibration500/screen1021 from siglip_quality_rank_control manifest",
+        "arms": {
+          "zero_aux": "geometry766 concatenated with 264 zeros, using the same 1030-dimensional FrozenViewHead architecture",
+          "random_direction": "geometry766 plus train-standardized 6x44 deterministic random-unit-direction cosines",
+          "aligned_text": "geometry766 plus train-standardized 6x44 aligned semantic text-prototype cosines"
+        },
+        "training": "each seed initializes one fresh 1030-dimensional FrozenViewHead and copies that exact state to every arm; same fixed seeded train order, RNG reset, BCE sqrt positive weights, AdamW lr5e-4 wd.01, cosine schedule, 8 epochs, batch64",
+        "calibration": "optimize_quality_blend fits only calibration500 separately for arm and seed; screen is evaluation only",
+        "evaluation": "score, quality F1/AP/confusion, support-weighted defect F1, per-label F1/AP deltas and conditional paired bootstrap; aligned_text versus random_direction is the primary text-prior comparison"
+      },
+      "runs": [
+        {
+          "variant": "zero_aux",
+          "seed": 42,
+          "metric_key": "records[0].metrics.score",
+          "score": 13.569590412033406
+        },
+        {
+          "variant": "random_direction",
+          "seed": 42,
+          "metric_key": "records[1].metrics.score",
+          "score": 13.129789940251836
+        },
+        {
+          "variant": "aligned_text",
+          "seed": 42,
+          "metric_key": "records[2].metrics.score",
+          "score": 13.47078875150113
+        },
+        {
+          "variant": "zero_aux",
+          "seed": 43,
+          "metric_key": "records[3].metrics.score",
+          "score": 13.564914438624939
+        },
+        {
+          "variant": "random_direction",
+          "seed": 43,
+          "metric_key": "records[4].metrics.score",
+          "score": 13.444333985505477
+        },
+        {
+          "variant": "aligned_text",
+          "seed": 43,
+          "metric_key": "records[5].metrics.score",
+          "score": 13.375953202652306
+        }
+      ],
+      "metrics": [
+        [
+          "elapsed_seconds",
+          43.17288191895932
+        ]
+      ]
+    },
+    {
+      "id": "20260907_neargood_fixed_blend_submission_r01",
+      "source": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/results.json",
+      "protocol": {
+        "weights": {
+          "output": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01",
+          "sources": {
+            "labels": "data/AIC_data/train.csv",
+            "folds": "experiments/baseline_and_other/models/models/folds.csv",
+            "test_ids": "data/test.csv",
+            "near_oof": "experiments/siglip/models/20260907_neargood_fold2_r01/oof_image_fold_2.csv",
+            "dino_oof": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv",
+            "stat_oof": "experiments/tabular/models/models_stat_v1/oof_geometry.csv",
+            "near_test": "experiments/siglip/reports/20260907_neargood_submission_r01/probabilities.csv",
+            "dino_test": "outputs/full_refit/dino/result/probabilities.csv",
+            "stat_test": "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv"
+          },
+          "defect_weights": [
+            0.45,
+            0.45,
+            0.1
+          ],
+          "quality_weights": [
+            0.5,
+            0.5,
+            0.0
+          ]
+        },
+        "calibration": "All2996fold2rawOOF only; no fittedscore reported",
+        "test": "669canonical IDs; no testfitting",
+        "LBupload": false,
+        "HPO": false,
+        "model_training": false
+      },
+      "metrics": [
+        [
+          "calibration_rows",
+          2996
+        ],
+        [
+          "test_rows",
+          669
+        ]
+      ],
+      "leaderboard_score": null
+    },
+    {
+      "id": "20260907_siglip_text_defect_experts_r01",
+      "source": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/results.json",
+      "protocol": {
+        "quality": "strict matching selected-SigLIP quality binary in every arm; no quality calibration",
+        "arms": {
+          "A": "replace all ten strong defect probabilities with aligned-text probabilities",
+          "B": ".75 strong +.25 aligned-text probability for each defect",
+          "C": "per-defect calibration-only choice among weights0,.25,1 jointly with threshold; ties prefer0",
+          "zero_aux": "replace100 zero_aux defects for decomposition only"
+        },
+        "split": "train1553/calibration500/screen1021 fixed manifest; selected baseline NPZ has no IDs, so ordering is identified by its same-folder manifest producer and exact historical strong-score replay",
+        "evaluation": "screen score, exact-zero quality delta, weighted defect F1, per-label F1/AP/support/contribution and conditional paired bootstrap"
+      },
+      "runs": [
+        {
+          "variant": "strong_baseline",
+          "seed": 42,
+          "metric_key": "records[0].metrics.score",
+          "score": 13.625639349275325
+        },
+        {
+          "variant": "replace100_text",
+          "seed": 42,
+          "metric_key": "records[1].metrics.score",
+          "score": 13.505932521469182
+        },
+        {
+          "variant": "blend025_text",
+          "seed": 42,
+          "metric_key": "records[2].metrics.score",
+          "score": 13.551827468348883
+        },
+        {
+          "variant": "replace100_zero_decomposition",
+          "seed": 42,
+          "metric_key": "records[3].metrics.score",
+          "score": 13.483497696801617
+        },
+        {
+          "variant": "perlabel_cal_selected_text",
+          "seed": 42,
+          "metric_key": "records[4].metrics.score",
+          "score": 13.560082336961749
+        },
+        {
+          "variant": "strong_baseline",
+          "seed": 43,
+          "metric_key": "records[5].metrics.score",
+          "score": 13.546129700983231
+        },
+        {
+          "variant": "replace100_text",
+          "seed": 43,
+          "metric_key": "records[6].metrics.score",
+          "score": 13.635856494450707
+        },
+        {
+          "variant": "blend025_text",
+          "seed": 43,
+          "metric_key": "records[7].metrics.score",
+          "score": 13.578141069322843
+        },
+        {
+          "variant": "replace100_zero_decomposition",
+          "seed": 43,
+          "metric_key": "records[8].metrics.score",
+          "score": 13.607905579844326
+        },
+        {
+          "variant": "perlabel_cal_selected_text",
+          "seed": 43,
+          "metric_key": "records[9].metrics.score",
+          "score": 13.635505685676268
+        }
+      ]
+    },
+    {
+      "id": "20260907_fixed_geometry_replay_resource_r01",
+      "source": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/results.json",
+      "protocol": {
+        "package": "reports/single19_sam_package/data.npz",
+        "raw_root": "data/AIC_data",
+        "require_bit_exact": true,
+        "fit_new_parameters": false,
+        "labels_allowed": false
+      },
+      "metrics": [
+        [
+          "known_rows",
+          3074
+        ],
+        [
+          "new_rows",
+          5890
+        ],
+        [
+          "all_rows",
+          8964
+        ],
+        [
+          "max_abs",
+          0.0
+        ],
+        [
+          "selected_mask_columns",
+          408
+        ]
+      ]
+    },
+    {
+      "id": "20260907_text_head_known_replay_r01",
+      "source": "experiments/siglip/reports/20260907_text_head_known_replay_r01/results.json",
+      "protocol": {
+        "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+        "geometry": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz",
+        "image_cache": "data/siglip2_so400m384",
+        "aux_cache": "data/siglip_text_prototypes_screen_r01",
+        "heads": {
+          "42": "experiments/siglip/models/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed42.pt",
+          "43": "experiments/siglip/models/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed43.pt"
+        },
+        "references": {
+          "42": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed42.npz",
+          "43": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed43.npz"
+        },
+        "max_abs": 1e-06,
+        "new_labels_allowed": false
+      },
+      "metrics": [
+        [
+          "semantic_max_abs",
+          0.0
+        ],
+        [
+          "known_feature_rows",
+          3074
+        ],
+        [
+          "rows[0].max_probability_abs",
+          5.960464477539063e-08
+        ],
+        [
+          "rows[1].max_probability_abs",
+          2.9802322387695312e-08
+        ]
+      ]
+    },
+    {
+      "id": "20260907_siglip_selected_unseen_replay_gate_r02",
+      "source": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/results.json",
+      "protocol": {
+        "dataset": "fixed manifest only: 1553 train, 500 calibration, 1021 screen; no other IDs are read",
+        "target": "11-label BCE with historical square-root positive weights",
+        "diagnostic": "saved seed42 warm head evaluated against selected_42 raw probabilities under r01 split49 and exact contiguous batch64; raw tolerance remains 1e-6 and historical quality-consistency binaries are checked",
+        "fallback_gate": "if batching does not pass, fresh seed42 and seed43 reconstructions mirror scripts/screen_feature_ideas.py: FrozenViewHead defaults, explicit dropout setter .35, B64 shuffle generator seeded once and advanced across eight epochs, AdamW 5e-4/.01, cosine8, BCE reduction none then mean, clip5, contiguous B64 inference",
+        "gate": "all 3074 raw probabilities maxabs <= 1e-6 and exact post-quality-consistency binaries for each seed; only then save per-seed heads",
+        "calibration": "no threshold fitting or score evaluation; existing selected thresholds and quality rule are used only for binary parity",
+        "unseen_data": "prohibited in this run"
+      },
+      "metrics": [
+        [
+          "r01_split49_max_abs_delta",
+          0.0022197961807250977
+        ],
+        [
+          "historical_contiguous64_max_abs_delta",
+          0.0022197961807250977
+        ],
+        [
+          "split49_vs_contiguous64_max_abs_delta",
+          2.9802322387695312e-08
+        ]
+      ]
+    },
+    {
+      "id": "20260907_siglip_selected_unseen_replay_gate_r03",
+      "source": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/results.json",
+      "protocol": {
+        "dataset": "only the fixed known 3074 manifest IDs: 1553 train, 500 calibration, 1021 screen",
+        "target": "11-label BCE with original square-root positive weights",
+        "reconstruction": "literal relevant loop from scripts/screen_feature_ideas.py: torch manual seed per seed, FrozenViewHead(2304,766) defaults, explicit dropout .35 setter, B64 DataLoader shuffle with a single seeded generator advanced over eight epochs, AdamW lr5e-4 wd.01, CosineAnnealingLR(8), BCE reduction none then mean, gradient clipping 5",
+        "inference": "evaluation-mode strictly contiguous batch64, four Torch CPU threads and one interop thread",
+        "gate": "for each seed 42 and 43, all 3074 raw probabilities maxabs <= 1e-6 against selected NPZ and post-quality-consistency binaries exact; no tolerance relaxation",
+        "checkpoint_policy": "save selected_seed42.pt and selected_seed43.pt only after their respective gates pass",
+        "calibration_and_score": "no calibration refit and no score evaluation",
+        "unseen_data": "prohibited: no 5890 IDs, labels, features, predictions, or scores"
+      },
+      "metrics": [
+        [
+          "rows[0].raw_probability_max_abs_delta",
+          0.0
+        ],
+        [
+          "rows[1].raw_probability_max_abs_delta",
+          0.0
+        ]
+      ]
     }
   ],
   "model_directories": [

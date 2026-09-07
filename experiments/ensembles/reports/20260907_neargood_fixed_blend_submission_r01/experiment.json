@@ -1,0 +1,71 @@
+{
+  "id": "20260907_neargood_fixed_blend_submission_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "state": "prepared",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T15:50:35.482901+00:00",
+  "hypothesis": "Exploratorytestcandidate replaying fixednear-goodblend; no confirmed superiority claim",
+  "baseline_id": "20260907_neargood_blend_comparison_r01",
+  "components": [
+    "20260907_neargood_submission_r01",
+    "old DINO fullrefit",
+    "models_stat_v1 fulltrain"
+  ],
+  "protocol": {
+    "weights": {
+      "output": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01",
+      "sources": {
+        "labels": "data/AIC_data/train.csv",
+        "folds": "experiments/baseline_and_other/models/models/folds.csv",
+        "test_ids": "data/test.csv",
+        "near_oof": "experiments/siglip/models/20260907_neargood_fold2_r01/oof_image_fold_2.csv",
+        "dino_oof": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv",
+        "stat_oof": "experiments/tabular/models/models_stat_v1/oof_geometry.csv",
+        "near_test": "experiments/siglip/reports/20260907_neargood_submission_r01/probabilities.csv",
+        "dino_test": "outputs/full_refit/dino/result/probabilities.csv",
+        "stat_test": "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv"
+      },
+      "defect_weights": [
+        0.45,
+        0.45,
+        0.1
+      ],
+      "quality_weights": [
+        0.5,
+        0.5,
+        0.0
+      ]
+    },
+    "calibration": "All2996fold2rawOOF only; no fittedscore reported",
+    "test": "669canonical IDs; no testfitting",
+    "LBupload": false,
+    "HPO": false,
+    "model_training": false
+  },
+  "provenance": {
+    "script_sha256": "70b808fca1bfafa9c0185db943a27a9353014e4c20b79b51cca4af4f68947087",
+    "config_sha256": "270afb70135abdf800cf708356eb5602b16411840063ece3529a8ff71868e9d2"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/results.json",
+    "submission": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/submission.csv",
+    "descriptive_submission": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/submission_neargood_fixed_blend.csv",
+    "raw_probabilities": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/raw_probabilities.csv",
+    "reference_comparison": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/reference_comparison.json",
+    "log": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/train.log",
+    "readme": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01/README.md"
+  },
+  "observations": [
+    "Export completed after central registration;669rows,canonicalbinarytargets andtestIDorder.",
+    "Fixedrawmix:defects.45near-goodSigLIP+.45oldDINO+.10stat;quality.5near-goodSigLIP+.5oldDINO. Calibrationrule/thresholdsfitonlyall2996fold2OOFrows; no in-sample score presented as validation.",
+    "ComparedwithbestLB14.583071reference:164changedcells across131objects,including25qualitycells. No candidateLB and no upload.",
+    "This is a separate near-good full-blend exploratory candidate, not text-defect-only with frozenquality.",
+    "Priorpairedlocal+.176904 CI[-.0096,.3916]doesnotestablishsuperiority;OOF/fullrefitcalibrationtransfer andepochdifferencesremain."
+  ],
+  "updated_at": "2026-09-07T16:08:48.209579+00:00",
+  "execution_stage": "exploratory_csv_export_completed",
+  "decision": "Exploratory candidate preserved, not promoted; no leaderboard result."
+}

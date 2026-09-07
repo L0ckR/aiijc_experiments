@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/siglip_selected_unseen_replay_gate.py", line 44, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/siglip_selected_unseen_replay_gate.py", line 39, in main
+    if delta>c['max_abs_tolerance'] or not np.array_equal(b,rb):raise AssertionError(f'replay failure seed{seed}: {delta}')
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: replay failure seed42: 0.0022197961807250977

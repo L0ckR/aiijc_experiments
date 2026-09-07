@@ -1,0 +1,42 @@
+{
+  "id": "20260907_fixed_geometry_replay_resource_r01",
+  "family": "geometry",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T16:02:30.919028+00:00",
+  "hypothesis": "Saved766columntransformreplays3074andextends5890withoutrefitting/labels",
+  "baseline_id": "single19_sam_package",
+  "protocol": {
+    "package": "reports/single19_sam_package/data.npz",
+    "raw_root": "data/AIC_data",
+    "require_bit_exact": true,
+    "fit_new_parameters": false,
+    "labels_allowed": false
+  },
+  "provenance": {
+    "producer": "scripts/single19_sam_gate.py:prepare",
+    "script_sha256": "fee707486e59510bd29e823df6fe7536ade70ffbf86f9b021aa11622ecad2bd6",
+    "source_sha256": {
+      "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/replay.py": "fee707486e59510bd29e823df6fe7536ade70ffbf86f9b021aa11622ecad2bd6",
+      "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/config.json": "bc9684be5c971acb08275fd797303f06994808cef8f9b9683b9e72c6da389259"
+    },
+    "geometry_sha256": "77cf0d137d70a36b67738e61628f24b736e096c3db0b752c707179ebb9a38cc1"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/config.json",
+    "command": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/command.txt",
+    "results": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/results.json",
+    "geometry": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz",
+    "log": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/replay.log"
+  },
+  "observations": [
+    "Strictlabel-freereplaycompleted:3074knownrowsarray_equaltrue,maxabs0.0.",
+    "All8964rows×766features finite;408selectedmaskcolumns;5890previouslyunseenIDs. Savedparamsusedwithoutfitting; newlabelsnotread and no metric."
+  ],
+  "updated_at": "2026-09-07T16:08:48.209579+00:00",
+  "decision": {
+    "status": "geometry_ready",
+    "reason": "Bit-exact3074 replay, maxabs0,8964 finite geometry rows; newlabels not read."
+  }
+}

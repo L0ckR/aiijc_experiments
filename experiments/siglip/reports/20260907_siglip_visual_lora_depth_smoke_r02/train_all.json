@@ -1,0 +1,63 @@
+{
+  "history": [
+    {
+      "step": 1,
+      "rows": 4,
+      "loss": 0.5812317132949829,
+      "seconds": 0.9484671789687127,
+      "warmup": true
+    },
+    {
+      "step": 2,
+      "rows": 4,
+      "loss": 0.5139484405517578,
+      "seconds": 0.9419505080441013,
+      "warmup": false
+    },
+    {
+      "step": 3,
+      "rows": 4,
+      "loss": 0.46626853942871094,
+      "seconds": 0.9431217189994641,
+      "warmup": false
+    },
+    {
+      "step": 4,
+      "rows": 4,
+      "loss": 0.5305142998695374,
+      "seconds": 0.9453489659936167,
+      "warmup": false
+    }
+  ],
+  "seconds": 4.0761553309857845,
+  "adapter_parameters": 746496,
+  "optimizer_steps": 4,
+  "row_count": 16,
+  "train_order_sha256": "f6f52abdc0948aff5f792ffe3f542236f38fa081a8fb3ee082e7d6a723375b8e",
+  "provenance": {
+    "source_sha256": {
+      "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/config.json": "82bb568c0bea88a4b0bb9ae76baadb1febc114a34df8dece663dd6fc297df655",
+      "/home/lockr/projects/ai_challenge_main_stage/scripts/visual_lora_screen.py": "24cbf3d859caf0f935501f5eef3fcc89df0590a6cfab3f09b71161a2c366b897",
+      "src/visual_lora.py": "6adb160085b65c5ad656b1ac2991041703666b30ecf9651cc45a2997448de3d7",
+      "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+      "src/data.py": "cc6bf6260eca85860c8919224adc9754bfe912eba457d8d387f66c5909d0fdce",
+      "src/pretrained_policy.py": "7de4974afad380fe3d54e3c63bee9f6329de3c7dd5a0ecdb85ccb676ac467a37",
+      "scripts/finetune_dinov2.py": "14c4ec7a2803f76fefce39055f1557343c87e59dd9bbd1bebeea19ea711224e9",
+      "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+      "reports/single19_sam_package/data.npz": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+      "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+      "data/siglip2_so400m384/config.json": "623d206bbfb4c02c2cd54e69713b5eff065a32530adb5050c8b07d2077dc9647",
+      "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+      "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e"
+    },
+    "pretrained_revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+    "pretrained_checkpoint": "/home/lockr/.cache/huggingface/hub/models--timm--vit_so400m_patch16_siglip_384.v2_webli/snapshots/5269a45a3c4b03a8efae511eac9bcacdf4bf55e9/model.safetensors",
+    "pretrained_checkpoint_sha256": "542bac8ad54c1effc887315d3d6448fed01a26c900064bc47f342ed5e3e5fb62",
+    "torch": "2.14.0+cu130",
+    "timm": "1.0.29",
+    "execution_arguments": {
+      "config": "experiments/siglip/reports/20260907_siglip_visual_lora_depth_smoke_r02/config.json",
+      "warm_only": false
+    }
+  }
+}

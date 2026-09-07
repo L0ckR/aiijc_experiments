@@ -1,0 +1,16 @@
+{
+  "model": "google/siglip2-so400m-patch16-384",
+  "revision": "dd658faac399427308559e2c3ac1e99cbe43845d",
+  "weights": "data/pretrained/siglip2_so400m_full",
+  "output": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01",
+  "cache": "data/siglip_text_prototypes_screen_r01",
+  "image_cache": "data/siglip2_so400m384",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "prompts": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/prompts.json",
+  "alignment_min_cosine": 0.999,
+  "alignment_train_rows": 16,
+  "seed": 42,
+  "inference_batch_views": 6,
+  "cuda_memory_fraction": 0.65,
+  "deadline_seconds": 300
+}

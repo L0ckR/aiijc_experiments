@@ -1,0 +1,47 @@
+{
+  "id": "20260907_quality_error_mechanisms_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "hypothesis": "Quality errors concentrate in an inference-observable seven-model disagreement gate and may require local spatial normality evidence rather than another scalar probability stack.",
+  "baseline_id": "20260907_strong_complementarity_r02",
+  "created_at": null,
+  "updated_at": "2026-09-07T14:21:51.579442+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "reject_probability_only_prepare_spatial_expert",
+  "protocol": {
+    "data": "8964 aligned seven-source OOF rows",
+    "split": "three outer held partitions; inner70/30 fit/cal; seeds42/43",
+    "metric": "quality contribution 10*F1 only; defects unchanged",
+    "oracle_policy": "true labels used only for ceilings/error strata",
+    "learned_diagnostic": "C=.1 LR; fixed predicted-defect aggregates; no screen selection"
+  },
+  "provenance": {
+    "runner": "experiments/baseline_and_other/reports/20260907_quality_error_mechanisms_r01/audit.py",
+    "runner_sha256": "9d3644655a1050d6a04ae0948792c60642d54a0ee586892498adb47d8630a3e1",
+    "source_sha256": {
+      "siglip_current": "59bb1838d306469ff0f0ea3f7274e09adc0e3069b2094dec24fc7b611f74d2d5",
+      "dino_current": "03388b967e712adfa4e82c7c05ad607b0430ba4b40a47ffa78be32e8a7c77f13",
+      "stat_current": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+      "convnext_base": "4fb3497d29156b221e516a1b7bcf2762047e8249318c1817b47a27163701c74a",
+      "convnext_run_a": "b9aec7e55056204fe586bea16871e5274ad60f4e9253f68211075ecb2706b219",
+      "convnext_geometry": "c470f2272ea8fb051d266459bef21e76ea142aaef1511c1d35c40f1faadeb0a9",
+      "convnext_run_b": "950077d0f19abfb26b9bb40432e8164eee2e14b9bae4e97d05dad2f596133fa8"
+    },
+    "device": "CPU"
+  },
+  "artifacts": {
+    "config": "experiments/baseline_and_other/reports/20260907_quality_error_mechanisms_r01/config.json",
+    "command": "experiments/baseline_and_other/reports/20260907_quality_error_mechanisms_r01/command.txt",
+    "results": "experiments/baseline_and_other/reports/20260907_quality_error_mechanisms_r01/results.json",
+    "report": "experiments/baseline_and_other/reports/20260907_quality_error_mechanisms_r01/README.md",
+    "results_json": "experiments/baseline_and_other/reports/20260907_quality_error_mechanisms_r01/results.json",
+    "readme": "experiments/baseline_and_other/reports/20260907_quality_error_mechanisms_r01/README.md"
+  },
+  "observations": [
+    "Probability-only defect consistency features do not improve the recomputed quality-only seven-source control.",
+    "Two binary bases are explicitly separated in results.json; oracle +1.658/+1.649 belongs to saved r02 reconciled predictions with 520/510 gated errors out of 783/780 total.",
+    "Full raw patch coverage is unavailable (3074 only); the runnable CPU proposal uses the existing 8964x6x1536 global descriptor cache.",
+    "created_at was set to null because the earlier timestamp was manually entered rather than captured from the actual creation clock."
+  ]
+}

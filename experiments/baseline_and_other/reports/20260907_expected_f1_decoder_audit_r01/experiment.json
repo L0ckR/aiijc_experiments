@@ -1,0 +1,29 @@
+{
+  "id": "20260907_expected_f1_decoder_audit_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T15:09:02.376538+00:00",
+  "hypothesis": "Audit untested expected F1 decoder and diagnostic held threshold headroom",
+  "protocol": {
+    "training": false,
+    "held_labels": "Oracle diagnostic ONLY, never calibrator fitting or model selection",
+    "source": "experiments/ensembles/reports/20260907_seed_mean_bagging_quality_dense_r01/siglip080_qwen020.npz"
+  },
+  "artifacts": {
+    "report": "experiments/baseline_and_other/reports/20260907_expected_f1_decoder_audit_r01/audit.md",
+    "diagnostic": "experiments/baseline_and_other/reports/20260907_expected_f1_decoder_audit_r01/oracle_diagnostic.json",
+    "diagnostic_source": "experiments/baseline_and_other/reports/20260907_expected_f1_decoder_audit_r01/oracle_diagnostic.py"
+  },
+  "baseline_id": "20260907_seed_mean_bagging_quality_dense_r01",
+  "updated_at": "2026-09-07T16:25:07.737752+00:00",
+  "provenance": {
+    "record_type": "read-only audit",
+    "source": "Primary sources and exact artifact references are recorded in the linked report.",
+    "source_hash_recording": "No pre-run source hash was recorded for this audit; this metadata completion does not imply preregistration."
+  },
+  "observations": [
+    "Held threshold oracle is a diagnostic, not an achieved or independently validated score improvement."
+  ]
+}

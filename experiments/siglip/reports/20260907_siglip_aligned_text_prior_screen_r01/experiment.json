@@ -1,0 +1,58 @@
+{
+  "id": "20260907_siglip_aligned_text_prior_screen_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Frozen SigLIP image-to-text prototype cosines may add a semantic inductive prior beyond the same-width deterministic random image projections, conditional on exact image-space alignment.",
+  "baseline_id": "siglip_quality_rank_control selected 13.625639/13.546130; matched primary control is zero_aux in this new 1030-dimensional graph",
+  "created_at": "2026-09-07T15:32:55.447131Z",
+  "updated_at": "2026-09-07T15:45:10.884702Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "The primary aligned-text minus random comparison changes score sign (+.340999/-.068381), lowers quality AP in both seeds, and both conditional paired intervals include zero. Aligned text is also below matched zero_aux in both seeds."
+  },
+  "protocol": {
+    "data": "frozen cached SigLIP 3074x6x2304 plus fixed geometry766 and an auxiliary 6x44 cosine bank",
+    "split": "train1553/calibration500/screen1021 from siglip_quality_rank_control manifest",
+    "arms": {
+      "zero_aux": "geometry766 concatenated with 264 zeros, using the same 1030-dimensional FrozenViewHead architecture",
+      "random_direction": "geometry766 plus train-standardized 6x44 deterministic random-unit-direction cosines",
+      "aligned_text": "geometry766 plus train-standardized 6x44 aligned semantic text-prototype cosines"
+    },
+    "training": "each seed initializes one fresh 1030-dimensional FrozenViewHead and copies that exact state to every arm; same fixed seeded train order, RNG reset, BCE sqrt positive weights, AdamW lr5e-4 wd.01, cosine schedule, 8 epochs, batch64",
+    "calibration": "optimize_quality_blend fits only calibration500 separately for arm and seed; screen is evaluation only",
+    "evaluation": "score, quality F1/AP/confusion, support-weighted defect F1, per-label F1/AP deltas and conditional paired bootstrap; aligned_text versus random_direction is the primary text-prior comparison"
+  },
+  "provenance": {
+    "runner": "scripts/siglip_aligned_text_prior_screen.py",
+    "config": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/command.txt",
+    "hardware": "CPU only, four threads, 300-second cap",
+    "feature_gate": "Require data/siglip_text_prototypes_screen_r01/complete.json with rows3074, shape[3074,6,44], labels_read=false and alignment_min_cosine >=.999 after the upstream all96-view gate.",
+    "runner_sha256_pre_execution": "d8a93eec34f5c8676cf19064e0bc982449dae2153b3c465b87cb2f96d1d506e7",
+    "config_sha256_pre_execution": "cc0cf6753b0cb672a90f6e548a1cff26cbe3ef2e8caa6715a33aded1f7bd972b"
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/command.txt",
+    "runner": "scripts/siglip_aligned_text_prior_screen.py",
+    "results": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/results.json",
+    "predictions": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/predictions.npz",
+    "log": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/train.log",
+    "models": "experiments/siglip/models/20260907_siglip_aligned_text_prior_screen_r01",
+    "report": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/README.md"
+  },
+  "planned_artifacts": {
+    "results": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/results.json",
+    "predictions": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/predictions.npz",
+    "models": "experiments/siglip/models/20260907_siglip_aligned_text_prior_screen_r01"
+  },
+  "observations": [
+    "Completed six CPU heads in 43.173 seconds after the independent resource gate: aligned text/random cosines are finite, IDs exactly match manifest, and alignment_min_cosine=.9999640584.",
+    "The original selected strong baseline has geometry766 and is a secondary historical reference. zero_aux isolates the allocated 264-feature architecture; it is the primary matched control for this run.",
+    "Text and random cosine values are deterministic projections of the existing frozen image embeddings; no new visual information is introduced.",
+    "Primary aligned-text versus random score deltas are +.340999/-.068381 with quality AP deltas -.005861/-.002616; both paired intervals include zero. Against zero_aux, aligned text is -.098802/-.188961.",
+    "Against zero_aux, aligned text's defect contribution is +.022435/+ .027951 while quality contribution is -.121236/-.216912. This is a small descriptive component split within negative full models, not a reusable defect-only expert."
+  ]
+}

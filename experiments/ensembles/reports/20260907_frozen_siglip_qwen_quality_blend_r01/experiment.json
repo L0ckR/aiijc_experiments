@@ -1,0 +1,49 @@
+{
+  "id": "20260907_frozen_siglip_qwen_quality_blend_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "A small fixed contribution from the Qwen-feature quality-only CatBoost can correct frozen SigLIP quality errors while leaving all ten strong-baseline defect decisions unchanged.",
+  "baseline_id": "siglip_quality_rank_control selected seeds42/43",
+  "created_at": "2026-09-07T14:20:10.582704Z",
+  "updated_at": "2026-09-07T14:22:56.291447Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "Both fixed recipes improve quality AP in both seeds, but score deltas change sign across seeds and every paired bootstrap interval includes zero. No recipe is selected from screen results."
+  },
+  "protocol": {
+    "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json; train1553/calibration500/screen1021",
+    "sources": "Frozen selected SigLIP probabilities and r01 Qwen-arm binary-Logloss CatBoost quality probabilities, seeds42/43",
+    "recipes_predeclared": {
+      "A": "quality=.9*SigLIP+.1*Qwen quality-only",
+      "B": "quality=.8*SigLIP+.2*Qwen quality-only"
+    },
+    "defects": "All ten screen defect binaries must replay the matching frozen SigLIP baseline exactly",
+    "calibration": "Current optimize_quality_blend, fitted only on calibration500 separately per fixed recipe and seed; screen labels excluded from choices",
+    "evaluation": "Official score, quality AP, quality FP/FN, and 1000 paired screen bootstrap score delta; no HPO and no held-screen recipe selection"
+  },
+  "provenance": {
+    "runner": "scripts/frozen_siglip_qwen_quality_blend.py",
+    "config": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/command.txt",
+    "device": "CPU only; precomputed NPZ inputs; 300-second wall budget"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/command.txt",
+    "log": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/train.log",
+    "results": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/predictions.npz"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_frozen_siglip_qwen_quality_blend_r01/predictions.npz"
+  },
+  "observations": [
+    "Completed from existing NPZ files in under 23 seconds; no backbone or model training occurred.",
+    "Strong baseline calibration and all ten defect screen decisions replayed exactly for every recipe/seed.",
+    "A deltas are +0.081967/-0.063385; B deltas are -0.003300/+0.092562. Quality AP rose in every evaluation, but all paired bootstrap 95% intervals include zero.",
+    "No prior artifact was found that combines this exact r01 Qwen quality-only expert with this frozen selected SigLIP baseline at the two fixed weights."
+  ]
+}

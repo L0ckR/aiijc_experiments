@@ -1,0 +1,49 @@
+{
+  "id": "20260907_dino_lreg_visual_lora_depth_smoke_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "All24 visual attention LoRA can adapt normal-map representations beyond last4; capacity differs and gain is unproven.",
+  "baseline_id": "matched warm and last4 within run",
+  "created_at": "2026-09-07T14:16:38.872656+00:00",
+  "updated_at": "2026-09-07T14:43:18.052638+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "train": 16,
+    "calibration": "cal-only optimize_quality_blend; repeated development screen",
+    "screen": 0,
+    "seed": 42,
+    "fold": "train2 evaluation1 fixed development manifest",
+    "preprocessing": "336 ImageNet normalization; six row-major views; CLS plus patch mean excluding four registers",
+    "loss": "sqrt positive weighted BCE; fixed8epoch train-only warm, fixed1epoch each adaptation arm",
+    "metric": "src.metrics.competition_score"
+  },
+  "provenance": {
+    "command": "python scripts/dino_visual_lora_screen.py --config experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_smoke_r01/config.json",
+    "source_sha256": {
+      "src/dino_visual_lora.py": "2f43782c51959866e11f183ff2fdb39613eef424b42b12a543b61c6e8319d418",
+      "scripts/dino_visual_lora_screen.py": "0b29e364a825ed3be33e88ac1e1916b68297a47af192a63377f5543f9903e787",
+      "tests/test_dino_visual_lora.py": "51240651ca4e0c624026f9ca2ac3fc90df6b64826a38e136372d9a7d2787731d"
+    },
+    "pretrained_revision": "f3c408e77602bb412aa65fb03dfa0d5f95cb3832",
+    "GPU": null
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_smoke_r01/config.json",
+    "command": "experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_smoke_r01/command.txt",
+    "smoke_results_json": "experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_smoke_r01/smoke_results.json",
+    "train_log": "experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_smoke_r01/train.log",
+    "provenance_json": "experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_smoke_r01/provenance.json",
+    "progress_json": "experiments/dino/reports/20260907_dino_lreg_visual_lora_depth_smoke_r01/progress.json"
+  },
+  "observations": [
+    "4 CPU tests passed; cached descriptor shape3074x6x2048; prefix-aware parity and early gradients verified.",
+    "Colab ordinary T4 allocation failed HTTP503 on2026-09-07T14:18:19UTC; follow-up assignments GET14:18:56UTC confirms0 VMs. No GPU or training launched."
+  ],
+  "decision": {
+    "status": "resource_pass",
+    "reason": "Local16train smoke completed11.31seconds, all-blocks median.16943seconds/object; no held metrics."
+  },
+  "local_execution_status": "completed",
+  "remote_execution_status": "blocked_remote_HTTP503"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "20260907_vlm_multiview_catboost_screen_r01",
+  "family": "tabular",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "Six-image Qwen scores are lower than the matched old-sheet Qwen arm for both fixed seeds: -0.359206/-0.286211."
+  },
+  "created_at": "2026-09-07T15:16:06.066305+00:00",
+  "baseline_id": "20260907_vlm_catboost_screen_r01",
+  "hypothesis": "Changing sheet to siximages may improve frozen geometry-conditioned semantic classifier; untested",
+  "protocol": {
+    "output": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01",
+    "models": "experiments/tabular/models/20260907_vlm_multiview_catboost_screen_r01",
+    "split_manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "labels": "data/AIC_data/train.csv",
+    "qwen_cache": "data/qwen2_vl_multiview_semantic_screen_r01",
+    "geometry_package": "reports/single19_sam_package/data.npz",
+    "seeds": [
+      42,
+      43
+    ],
+    "arms": {
+      "geometry_only": {
+        "features": "pre-cleaned fullmask geometry g, 766 columns"
+      },
+      "qwen4608_plus_geometry": {
+        "features": "direct frozen Qwen2-VL 3x1536 flattened (no PCA) plus same 766 geometry columns"
+      }
+    },
+    "catboost": {
+      "loss_function": "MultiLogloss",
+      "iterations": 300,
+      "depth": 5,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 10,
+      "border_count": 64,
+      "thread_count": 4,
+      "task_type": "CPU",
+      "early_stopping": false
+    },
+    "calibration": "Per arm and seed, optimize_quality_blend fit solely on calibration 500 labels. No weights, features, or hyperparameters are selected on screen."
+  },
+  "provenance": {
+    "command": ".venv/bin/python scripts/vlm_qwen_catboost_screen.py --config experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01/config.json",
+    "script_sha256": "6050d8df0021674230393e547c0ff45f0158364ec0a6b2636636b5f5797c53c7"
+  },
+  "artifacts": {
+    "config": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01/config.json",
+    "command": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01/command.txt",
+    "log": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01/train.log",
+    "results": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01/results.json",
+    "predictions": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01/primary_predictions.npz",
+    "matched_old_sheet_comparison": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01/matched_old_sheet_comparison.json",
+    "models": "experiments/tabular/models/20260907_vlm_multiview_catboost_screen_r01",
+    "report": "experiments/tabular/reports/20260907_vlm_multiview_catboost_screen_r01/README.md"
+  },
+  "observations": [
+    "Completed CPU-only in 189.442 seconds after the upstream completed3074 cache gate; all four fixed CatBoost fits ran without HPO or early stopping.",
+    "The geometry-only controls replay old-sheet scores exactly for both seeds, confirming shared split, geometry and runner parity.",
+    "Six-image Qwen plus geometry scored 12.436591/12.653323 versus old-sheet 12.795797/12.939533, with quality AP lower by .008820/.011250."
+  ],
+  "updated_at": "2026-09-07T15:45:10.884702Z"
+}

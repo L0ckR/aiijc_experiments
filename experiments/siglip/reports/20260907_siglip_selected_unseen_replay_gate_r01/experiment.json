@@ -1,0 +1,47 @@
+{
+  "id": "20260907_siglip_selected_unseen_replay_gate_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Saved warm42 plus exact original seed43 reconstruction can replay every selected SigLIP raw probability within1e-6, enabling only a later registered unseen-object inference.",
+  "baseline_id": "siglip_quality_rank_control selected_42/43",
+  "created_at": "2026-09-07T16:00:00Z",
+  "updated_at": "2026-09-07T16:22:36.344664+00:00",
+  "state": "historical",
+  "execution_status": "failed",
+  "decision": {
+    "status": "blocked",
+    "reason": "Seed42 all3074 raw-probability replay differs by 0.00221979618, above the fixed 1e-6 tolerance. No tolerance adjustment or unseen inference is valid."
+  },
+  "protocol": {
+    "data": "manifest3074 only; no unseen IDs or labels",
+    "seed42": "load saved warm head",
+    "seed43": "original 8epoch CPU FrozenViewHead B64 advancing DataLoader shuffle generator",
+    "gate": "all3074 raw probabilities maxabs<=1e-6 and post-calibration binaries exact against selected NPZ; failure stops unseen inference",
+    "checkpoint_policy": "save each canonical head only after its own parity pass"
+  },
+  "provenance": {
+    "runner": "scripts/siglip_selected_unseen_replay_gate.py",
+    "config": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r01/command.txt",
+    "hardware": "CPU4, interop1",
+    "source_sha256": {
+      "scripts/siglip_selected_unseen_replay_gate.py": "8b1135a3bee178fadb10f0fc0f6c86166e0c2232a51f06f53a3e78754acebc41",
+      "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r01/config.json": "638fd44d314af82f2186311b1e028510db12a000a7181167afdba01deca4b555"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r01/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r01/command.txt",
+    "runner": "scripts/siglip_selected_unseen_replay_gate.py",
+    "log": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r01/train.log",
+    "failure": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r01/failure.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r01/results.json",
+    "models": "experiments/siglip/models/20260907_siglip_selected_unseen_replay_gate_r01/selected_seed42.pt and selected_seed43.pt"
+  },
+  "observations": [
+    "Failed at seed42 all3074 raw parity: observed max absolute delta .0022197961807250977 exceeds fixed tolerance1e-6.",
+    "Stopped before saving any canonical replay checkpoint, before seed43 reconstruction, and before any unseen IDs, labels, predictions or scores."
+  ]
+}

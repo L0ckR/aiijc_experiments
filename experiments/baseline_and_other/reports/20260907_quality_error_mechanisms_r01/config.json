@@ -1,0 +1,16 @@
+{
+  "labels":"data/AIC_data/train.csv",
+  "seeds":[42,43],
+  "sources":[
+    {"name":"siglip_current","path":"experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv"},
+    {"name":"dino_current","path":"experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv"},
+    {"name":"stat_current","path":"experiments/tabular/models/models_stat_v1/oof_geometry.csv"},
+    {"name":"convnext_base","path":"experiments/baseline_and_other/models/models/oof_image.csv"},
+    {"name":"convnext_run_a","path":"experiments/baseline_and_other/models/models_runA/oof_image.csv"},
+    {"name":"convnext_geometry","path":"experiments/baseline_and_other/models/models/oof_geometry.csv"},
+    {"name":"convnext_run_b","path":"experiments/ensembles/models/models_runB/oof_image.csv"}
+  ],
+  "model":"LogisticRegression C=0.1",
+  "split":"three outer held folds; inner 70% fit / 30% calibration; seeds42,43",
+  "mechanism":"seven quality logits plus per-source predicted no-defect/max/mean burden and cross-source disagreement"
+}

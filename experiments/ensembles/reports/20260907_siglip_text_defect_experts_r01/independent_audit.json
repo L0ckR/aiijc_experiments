@@ -1,0 +1,268 @@
+{
+  "audit_status": "pass_with_provenance_caveat",
+  "scope": "Independent GPU-free replay of saved predictions and calibration-only defect expert selection.",
+  "checks": {
+    "npz_calibration_ids_exact_manifest": true,
+    "npz_screen_ids_exact_manifest": true,
+    "npz_calibration_labels_exact_raw": true,
+    "npz_screen_labels_exact_raw": true,
+    "all_core_checks_pass": true
+  },
+  "seeds": {
+    "42": {
+      "arms": {
+        "strong_baseline": {
+          "quality_binary_exact_baseline": true,
+          "score_replay": 13.625639349275325,
+          "score_replay_abs_error": 0.0,
+          "quality_f1_replay_abs_error": 0.0,
+          "per_label_details_exact": true,
+          "contribution_sum": 0.0,
+          "contribution_sum_vs_score_delta_abs_error": 0.0
+        },
+        "replace100_text": {
+          "quality_binary_exact_baseline": true,
+          "score_replay": 13.505932521469182,
+          "score_replay_abs_error": 0.0,
+          "quality_f1_replay_abs_error": 0.0,
+          "per_label_details_exact": true,
+          "contribution_sum": -0.11970682780614386,
+          "contribution_sum_vs_score_delta_abs_error": 1.2490009027033011e-15
+        },
+        "blend025_text": {
+          "quality_binary_exact_baseline": true,
+          "score_replay": 13.551827468348883,
+          "score_replay_abs_error": 0.0,
+          "quality_f1_replay_abs_error": 0.0,
+          "per_label_details_exact": true,
+          "contribution_sum": -0.07381188092644272,
+          "contribution_sum_vs_score_delta_abs_error": 6.38378239159465e-16
+        },
+        "replace100_zero_decomposition": {
+          "quality_binary_exact_baseline": true,
+          "score_replay": 13.483497696801617,
+          "score_replay_abs_error": 0.0,
+          "quality_f1_replay_abs_error": 0.0,
+          "per_label_details_exact": true,
+          "contribution_sum": -0.14214165247370888,
+          "contribution_sum_vs_score_delta_abs_error": 1.304512053934559e-15
+        },
+        "perlabel_cal_selected_text": {
+          "quality_binary_exact_baseline": true,
+          "score_replay": 13.560082336961749,
+          "score_replay_abs_error": 0.0,
+          "quality_f1_replay_abs_error": 0.0,
+          "per_label_details_exact": true,
+          "contribution_sum": -0.06555701231357709,
+          "contribution_sum_vs_score_delta_abs_error": 1.0685896612017132e-15
+        }
+      },
+      "perlabel_calibration_replay": [
+        {
+          "label": "OUTPUT:abstract",
+          "selected_weight": 1.0,
+          "selected_threshold": 0.5407543182373047,
+          "selected_calibration_f1": 0.7891156462585034,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:artifacts",
+          "selected_weight": 0.0,
+          "selected_threshold": 0.7986293435096741,
+          "selected_calibration_f1": 0.42424242424242425,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:intersection",
+          "selected_weight": 1.0,
+          "selected_threshold": 0.6592193841934204,
+          "selected_calibration_f1": 0.2857142857142857,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:lowpoly",
+          "selected_weight": 0.25,
+          "selected_threshold": 0.27572423219680786,
+          "selected_calibration_f1": 0.5380116959064327,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:noisy",
+          "selected_weight": 1.0,
+          "selected_threshold": 0.44181787967681885,
+          "selected_calibration_f1": 0.8435374149659864,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:open",
+          "selected_weight": 0.0,
+          "selected_threshold": 0.5687886476516724,
+          "selected_calibration_f1": 0.34782608695652173,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:partial",
+          "selected_weight": 0.0,
+          "selected_threshold": 0.5564347505569458,
+          "selected_calibration_f1": 0.8,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:scale",
+          "selected_weight": 1.0,
+          "selected_threshold": 0.2592924237251282,
+          "selected_calibration_f1": 0.3,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:set",
+          "selected_weight": 0.25,
+          "selected_threshold": 0.6816450953483582,
+          "selected_calibration_f1": 0.6304347826086957,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:simple",
+          "selected_weight": 0.25,
+          "selected_threshold": 0.4208558201789856,
+          "selected_calibration_f1": 0.7560975609756098,
+          "exact_saved": true
+        }
+      ]
+    },
+    "43": {
+      "arms": {
+        "strong_baseline": {
+          "quality_binary_exact_baseline": true,
+          "score_replay": 13.546129700983231,
+          "score_replay_abs_error": 0.0,
+          "quality_f1_replay_abs_error": 0.0,
+          "per_label_details_exact": true,
+          "contribution_sum": 0.0,
+          "contribution_sum_vs_score_delta_abs_error": 0.0
+        },
+        "replace100_text": {
+          "quality_binary_exact_baseline": true,
+          "score_replay": 13.635856494450707,
+          "score_replay_abs_error": 0.0,
+          "quality_f1_replay_abs_error": 0.0,
+          "per_label_details_exact": true,
+          "contribution_sum": 0.0897267934674734,
+          "contribution_sum_vs_score_delta_abs_error": 2.067790383364354e-15
+        },
+        "blend025_text": {
+          "quality_binary_exact_baseline": true,
+          "score_replay": 13.578141069322843,
+          "score_replay_abs_error": 0.0,
+          "quality_f1_replay_abs_error": 0.0,
+          "per_label_details_exact": true,
+          "contribution_sum": 0.03201136833960973,
+          "contribution_sum_vs_score_delta_abs_error": 2.2065682614424986e-15
+        },
+        "replace100_zero_decomposition": {
+          "quality_binary_exact_baseline": true,
+          "score_replay": 13.607905579844326,
+          "score_replay_abs_error": 0.0,
+          "quality_f1_replay_abs_error": 0.0,
+          "per_label_details_exact": true,
+          "contribution_sum": 0.06177587886109254,
+          "contribution_sum_vs_score_delta_abs_error": 2.3869795029440866e-15
+        },
+        "perlabel_cal_selected_text": {
+          "quality_binary_exact_baseline": true,
+          "score_replay": 13.635505685676268,
+          "score_replay_abs_error": 0.0,
+          "quality_f1_replay_abs_error": 0.0,
+          "per_label_details_exact": true,
+          "contribution_sum": 0.08937598469303443,
+          "contribution_sum_vs_score_delta_abs_error": 2.4424906541753444e-15
+        }
+      },
+      "perlabel_calibration_replay": [
+        {
+          "label": "OUTPUT:abstract",
+          "selected_weight": 0.25,
+          "selected_threshold": 0.5660471320152283,
+          "selected_calibration_f1": 0.7794117647058824,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:artifacts",
+          "selected_weight": 0.0,
+          "selected_threshold": 0.5306234359741211,
+          "selected_calibration_f1": 0.41509433962264153,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:intersection",
+          "selected_weight": 0.0,
+          "selected_threshold": 0.6080050468444824,
+          "selected_calibration_f1": 0.25,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:lowpoly",
+          "selected_weight": 1.0,
+          "selected_threshold": 0.3590546250343323,
+          "selected_calibration_f1": 0.5205479452054794,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:noisy",
+          "selected_weight": 1.0,
+          "selected_threshold": 0.3541700839996338,
+          "selected_calibration_f1": 0.8382838283828383,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:open",
+          "selected_weight": 1.0,
+          "selected_threshold": 0.16159161925315857,
+          "selected_calibration_f1": 0.2773722627737226,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:partial",
+          "selected_weight": 1.0,
+          "selected_threshold": 0.7834326028823853,
+          "selected_calibration_f1": 0.7804878048780488,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:scale",
+          "selected_weight": 1.0,
+          "selected_threshold": 0.36824023723602295,
+          "selected_calibration_f1": 0.36363636363636365,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:set",
+          "selected_weight": 1.0,
+          "selected_threshold": 0.6698075532913208,
+          "selected_calibration_f1": 0.6804123711340206,
+          "exact_saved": true
+        },
+        {
+          "label": "OUTPUT:simple",
+          "selected_weight": 0.0,
+          "selected_threshold": 0.5752651691436768,
+          "selected_calibration_f1": 0.7466666666666667,
+          "exact_saved": true
+        }
+      ]
+    }
+  },
+  "findings": [
+    "Every arm preserves the matching strong baseline quality binary exactly on screen1021; therefore every score delta is defect-only.",
+    "For every arm and seed, the ten support-weighted per-defect F1 contributions sum to the reported total score delta within 1e-12.",
+    "Per-label choices were independently reproduced from calibration500 only over the fixed weights [0, 0.25, 1], including the tie preference for weight 0.",
+    "Results are mixed across fixed seeds: the per-label arm is -0.065557 for seed42 and +0.089376 for seed43, so it does not establish a stable gain."
+  ],
+  "provenance_caveat": "The historical baseline selected_42.npz and selected_43.npz contain no item IDs. Their row order cannot be verified inline. This audit verifies their shape, exact saved strong-score replay, and the predictions.npz calibration/screen IDs and labels against the historical manifest and raw label table; baseline ordering remains an inherited historical assumption.",
+  "source_sha256": {
+    "runner": "5f3a6baf1758638e8a8af3bc2c1f93267e7968e035e65deea083f45dfa7242c1",
+    "config": "f7fbba771400b877e8e6e09b75c8e1d6de0f5e2718274ac857e34410e0b851e0",
+    "results": "36448379f2e37e8277b11ecfcd69eea0e4523769ff82e86d2db5dec3b62e7467",
+    "predictions": "68eaf6348a6e6922b411575cc2f7033db40449ed40ac49188cf16609c9c5923e"
+  }
+}

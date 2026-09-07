@@ -1,0 +1,319 @@
+{
+  "status": "completed",
+  "rows": {
+    "train": 1553,
+    "calibration": 500,
+    "screen": 1021
+  },
+  "recipes_predeclared": {
+    "A_siglip_090_qwen_quality_010": {
+      "siglip": 0.9,
+      "qwen_quality_only": 0.1
+    },
+    "B_siglip_080_qwen_quality_020": {
+      "siglip": 0.8,
+      "qwen_quality_only": 0.2
+    }
+  },
+  "records": [
+    {
+      "seed": 42,
+      "recipe": "A_siglip_090_qwen_quality_010",
+      "weights": {
+        "siglip": 0.9,
+        "qwen_quality_only": 0.1
+      },
+      "baseline_metrics_replay": {
+        "quality_f1": 0.7,
+        "artefacts_f1": 0.6625639349275325,
+        "score": 13.625639349275325
+      },
+      "metrics": {
+        "quality_f1": 0.7081967213114754,
+        "artefacts_f1": 0.6625639349275325,
+        "score": 13.707606562390078
+      },
+      "score_delta": 0.08196721311475308,
+      "quality_f1_delta": 0.008196721311475419,
+      "quality_average_precision": 0.7444365250933567,
+      "baseline_quality_average_precision": 0.7361155526286416,
+      "quality_average_precision_delta": 0.008320972464715082,
+      "baseline_quality_confusion": {
+        "fp": 38,
+        "fn": 52,
+        "tp": 105,
+        "tn": 826
+      },
+      "candidate_quality_confusion": {
+        "fp": 40,
+        "fn": 49,
+        "tp": 108,
+        "tn": 824
+      },
+      "quality_changes": {
+        "corrected_fp": 0,
+        "corrected_fn": 3,
+        "introduced_fp": 2,
+        "introduced_fn": 0
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.75,
+        "rule": "max",
+        "thresholds": [
+          0.5837017297744751,
+          0.7986293435096741,
+          0.5602213740348816,
+          0.2890447974205017,
+          0.521309494972229,
+          0.5687886476516724,
+          0.5564347505569458,
+          0.3796464502811432,
+          0.659990668296814,
+          0.34920695424079895,
+          0.5136315822601318
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.75,
+          "artefacts_f1": 0.6895416365820219,
+          "score": 14.39541636582022
+        }
+      },
+      "invariants": {
+        "strong_baseline_calibration_replay_exact": true,
+        "ten_defect_screen_binaries_exact": true
+      },
+      "paired_screen_bootstrap95": [
+        -0.05526642374020105,
+        0.2558536559271351
+      ]
+    },
+    {
+      "seed": 42,
+      "recipe": "B_siglip_080_qwen_quality_020",
+      "weights": {
+        "siglip": 0.8,
+        "qwen_quality_only": 0.2
+      },
+      "baseline_metrics_replay": {
+        "quality_f1": 0.7,
+        "artefacts_f1": 0.6625639349275325,
+        "score": 13.625639349275325
+      },
+      "metrics": {
+        "quality_f1": 0.6996699669966997,
+        "artefacts_f1": 0.6625639349275325,
+        "score": 13.622339019242322
+      },
+      "score_delta": -0.003300330033003007,
+      "quality_f1_delta": -0.0003300330033002563,
+      "quality_average_precision": 0.7449187178531214,
+      "baseline_quality_average_precision": 0.7361155526286416,
+      "quality_average_precision_delta": 0.00880316522447977,
+      "baseline_quality_confusion": {
+        "fp": 38,
+        "fn": 52,
+        "tp": 105,
+        "tn": 826
+      },
+      "candidate_quality_confusion": {
+        "fp": 40,
+        "fn": 51,
+        "tp": 106,
+        "tn": 824
+      },
+      "quality_changes": {
+        "corrected_fp": 1,
+        "corrected_fn": 1,
+        "introduced_fp": 3,
+        "introduced_fn": 0
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.65,
+        "rule": "product",
+        "thresholds": [
+          0.5837017297744751,
+          0.7986293435096741,
+          0.5602213740348816,
+          0.2890447974205017,
+          0.521309494972229,
+          0.5687886476516724,
+          0.5564347505569458,
+          0.3796464502811432,
+          0.659990668296814,
+          0.34920695424079895,
+          0.42242980003356934
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7450980392156863,
+          "artefacts_f1": 0.6895416365820219,
+          "score": 14.346396757977082
+        }
+      },
+      "invariants": {
+        "strong_baseline_calibration_replay_exact": true,
+        "ten_defect_screen_binaries_exact": true
+      },
+      "paired_screen_bootstrap95": [
+        -0.12303057225532177,
+        0.13061795230480888
+      ]
+    },
+    {
+      "seed": 43,
+      "recipe": "A_siglip_090_qwen_quality_010",
+      "weights": {
+        "siglip": 0.9,
+        "qwen_quality_only": 0.1
+      },
+      "baseline_metrics_replay": {
+        "quality_f1": 0.6973684210526315,
+        "artefacts_f1": 0.6572445490456916,
+        "score": 13.546129700983231
+      },
+      "metrics": {
+        "quality_f1": 0.6910299003322259,
+        "artefacts_f1": 0.6572445490456916,
+        "score": 13.482744493779176
+      },
+      "score_delta": -0.06338520720405505,
+      "quality_f1_delta": -0.006338520720405638,
+      "quality_average_precision": 0.7516493404207352,
+      "baseline_quality_average_precision": 0.7423579266740088,
+      "quality_average_precision_delta": 0.009291413746726374,
+      "baseline_quality_confusion": {
+        "fp": 41,
+        "fn": 51,
+        "tp": 106,
+        "tn": 823
+      },
+      "candidate_quality_confusion": {
+        "fp": 40,
+        "fn": 53,
+        "tp": 104,
+        "tn": 824
+      },
+      "quality_changes": {
+        "corrected_fp": 2,
+        "corrected_fn": 0,
+        "introduced_fp": 1,
+        "introduced_fn": 2
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 1.0,
+        "rule": "product",
+        "thresholds": [
+          0.4946712553501129,
+          0.5306234359741211,
+          0.6080050468444824,
+          0.2076563835144043,
+          0.39005255699157715,
+          0.3103770613670349,
+          0.751706600189209,
+          0.1969728171825409,
+          0.6480109691619873,
+          0.5752651691436768,
+          0.5876951217651367
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.75,
+          "artefacts_f1": 0.6763135500541844,
+          "score": 14.263135500541843
+        }
+      },
+      "invariants": {
+        "strong_baseline_calibration_replay_exact": true,
+        "ten_defect_screen_binaries_exact": true
+      },
+      "paired_screen_bootstrap95": [
+        -0.2198960124554171,
+        0.06702521194044216
+      ]
+    },
+    {
+      "seed": 43,
+      "recipe": "B_siglip_080_qwen_quality_020",
+      "weights": {
+        "siglip": 0.8,
+        "qwen_quality_only": 0.2
+      },
+      "baseline_metrics_replay": {
+        "quality_f1": 0.6973684210526315,
+        "artefacts_f1": 0.6572445490456916,
+        "score": 13.546129700983231
+      },
+      "metrics": {
+        "quality_f1": 0.7066246056782335,
+        "artefacts_f1": 0.6572445490456916,
+        "score": 13.638691547239251
+      },
+      "score_delta": 0.09256184625601982,
+      "quality_f1_delta": 0.00925618462560196,
+      "quality_average_precision": 0.7535127291737324,
+      "baseline_quality_average_precision": 0.7423579266740088,
+      "quality_average_precision_delta": 0.01115480249972356,
+      "baseline_quality_confusion": {
+        "fp": 41,
+        "fn": 51,
+        "tp": 106,
+        "tn": 823
+      },
+      "candidate_quality_confusion": {
+        "fp": 48,
+        "fn": 45,
+        "tp": 112,
+        "tn": 816
+      },
+      "quality_changes": {
+        "corrected_fp": 2,
+        "corrected_fn": 8,
+        "introduced_fp": 9,
+        "introduced_fn": 2
+      },
+      "calibration": {
+        "method": "optimize_quality_blend",
+        "alpha": 0.6000000000000001,
+        "rule": "max",
+        "thresholds": [
+          0.4946712553501129,
+          0.5306234359741211,
+          0.6080050468444824,
+          0.2076563835144043,
+          0.39005255699157715,
+          0.3103770613670349,
+          0.751706600189209,
+          0.1969728171825409,
+          0.6480109691619873,
+          0.5752651691436768,
+          0.4462307095527649
+        ],
+        "metrics_reused_for_threshold_selection": {
+          "quality_f1": 0.7483870967741936,
+          "artefacts_f1": 0.6763135500541844,
+          "score": 14.24700646828378
+        }
+      },
+      "invariants": {
+        "strong_baseline_calibration_replay_exact": true,
+        "ten_defect_screen_binaries_exact": true
+      },
+      "paired_screen_bootstrap95": [
+        -0.1838876746513544,
+        0.40732147613523084
+      ]
+    }
+  ],
+  "source_sha256": {
+    "manifest": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "labels": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "config": "5e9cb698d8aeba20777efa415902825e903cf9b8c4e476a16a4f0f1a098da26d",
+    "runner": "c5c53c707b671b8fefe0511751f41b45e35fb3e0fdc098b822205334579225fb",
+    "baseline_42": "8cab72ff600ecae397dd6494f345cc4cef662ec98de39de1054444e3d663726a",
+    "expert_42": "6639c66c73ab8ddada0eda1822977d7938a008430f7497f4c0d113afeb78bef1",
+    "baseline_43": "3da774ef16cfb306031216a84b3897fe3479e52c91dbdb4f9058241c7088ee2b",
+    "expert_43": "d2b01f8a05f08726a7138a6da11cd19ccb0543fae4835170f33ec5f1250fb3bd"
+  },
+  "note": "Fixed two-recipe development-screen complementarity check. Weights are predeclared; each recipe recalibrates only on calibration500. Bootstrap is paired and conditional on fixed models/recipes."
+}

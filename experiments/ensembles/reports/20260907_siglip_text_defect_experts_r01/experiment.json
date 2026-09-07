@@ -1,0 +1,84 @@
+{
+  "id": "20260907_siglip_text_defect_experts_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "The small positive defect component of aligned text features may persist when defects are combined with the strong selected SigLIP baseline while its quality binary stays exact.",
+  "baseline_id": "siglip_quality_rank_control selected seeds42/43",
+  "created_at": "2026-09-07T15:52:03.460263Z",
+  "updated_at": "2026-09-07T16:08:48.209579+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "All text-defect recipes are negative against strong seed42 and positive only in seed43; every nonzero conditional paired interval includes zero."
+  },
+  "protocol": {
+    "quality": "strict matching selected-SigLIP quality binary in every arm; no quality calibration",
+    "arms": {
+      "A": "replace all ten strong defect probabilities with aligned-text probabilities",
+      "B": ".75 strong +.25 aligned-text probability for each defect",
+      "C": "per-defect calibration-only choice among weights0,.25,1 jointly with threshold; ties prefer0",
+      "zero_aux": "replace100 zero_aux defects for decomposition only"
+    },
+    "split": "train1553/calibration500/screen1021 fixed manifest; selected baseline NPZ has no IDs, so ordering is identified by its same-folder manifest producer and exact historical strong-score replay",
+    "evaluation": "screen score, exact-zero quality delta, weighted defect F1, per-label F1/AP/support/contribution and conditional paired bootstrap"
+  },
+  "provenance": {
+    "runner": "scripts/siglip_text_defect_experts.py",
+    "config": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/command.txt",
+    "hardware": "CPU only, existing NPZ; no training",
+    "source_sha256": {
+      "scripts/siglip_text_defect_experts.py": "5f3a6baf1758638e8a8af3bc2c1f93267e7968e035e65deea083f45dfa7242c1",
+      "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/config.json": "f7fbba771400b877e8e6e09b75c8e1d6de0f5e2718274ac857e34410e0b851e0"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/config.json",
+    "command": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/command.txt",
+    "runner": "scripts/siglip_text_defect_experts.py",
+    "results": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/predictions.npz",
+    "log": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/train.log",
+    "report": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/README.md",
+    "independent_audit": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/independent_audit.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/predictions.npz"
+  },
+  "observations": [
+    "No training; quality binary replayed the strong selected baseline exactly for every arm.",
+    "Against strong, replace100/.25/C deltas are -.119707/-.073812/-.065557 in seed42 and +.089727/+.032011/+.089376 in seed43. All nonzero conditional paired intervals include zero.",
+    "The seed43 per-label-cal and replace100 defect signals are descriptive only; their opposite seed42 signs and reused screen rule out promotion. The weak zero_aux decomposition is context, not a competing baseline."
+  ],
+  "retained_label_candidates": [
+    {
+      "label": "set",
+      "text_weight": 0.25,
+      "screen_score_contribution_deltas": [
+        0.0063035,
+        0.006048
+      ],
+      "selection": "posthoc candidate; both AP signs positive"
+    },
+    {
+      "label": "noisy",
+      "text_weight": 1.0,
+      "screen_score_contribution_deltas": [
+        0.0052752,
+        0.0288897
+      ],
+      "selection": "posthoc candidate; AP signs mixed"
+    },
+    {
+      "label": "partial",
+      "text_weight": 1.0,
+      "screen_score_contribution_deltas": [
+        0.0028039,
+        0.0013859
+      ],
+      "selection": "posthoc candidate; AP signs mixed"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "output": "experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01",
+  "models": "experiments/baseline_and_other/models/20260907_dense_top8_logit_mil_r01",
+  "cache": "data/single19_dense_screen",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "geometry_selection": "models_stat_v1/selection.json",
+  "seeds": [42, 43],
+  "variants": ["zero", "top8"],
+  "epochs": 8,
+  "batch_size": 64,
+  "threads": 4,
+  "deadline_seconds": 480,
+  "memory_limit_bytes": 6442450944,
+  "bootstrap_draws": 500,
+  "bootstrap_seed": 20260907,
+  "spatial_recipe": "LayerNorm(dense1152)+XY+view-index+occupancy -> zero-initialized direct Linear(1156,11) per cell; foreground-mask 384 cells, mean top8 logits per label, residual added to global FrozenViewHead+geometry. Zero control zeros every spatial input while retaining identical trainable branch shape."
+}

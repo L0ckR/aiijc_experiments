@@ -1,0 +1,16 @@
+{
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "geometry": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz",
+  "image_cache": "data/siglip2_so400m384",
+  "aux_cache": "data/siglip_text_prototypes_screen_r01",
+  "heads": {
+    "42": "experiments/siglip/models/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed42.pt",
+    "43": "experiments/siglip/models/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed43.pt"
+  },
+  "references": {
+    "42": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed42.npz",
+    "43": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed43.npz"
+  },
+  "max_abs": 1e-06,
+  "new_labels_allowed": false
+}

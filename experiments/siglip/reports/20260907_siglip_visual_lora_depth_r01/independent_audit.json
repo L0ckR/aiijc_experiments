@@ -1,0 +1,29 @@
+{
+  "status": "static_pass_with_comparison_limitation",
+  "scope": "Independent static and CPU unit audit while GPU run was active; runner, helper, config, card, registry, and live outputs were not modified.",
+  "material_findings": [
+    {
+      "severity": "material_interpretation_limit",
+      "location": "scripts/visual_lora_screen.py:73, 80, 102-107",
+      "finding": "The warm arm evaluates the eight-epoch CPU-warmed head without the additional image-path epoch. Both last4 and all reload that warm state and then update the head for one supervised epoch together with adapters. Therefore either adapted arm versus warm confounds LoRA with an extra head-training epoch and a changed head learning rate. All versus last4 remains a matched test of adapter depth because both reload the same warm head, use the same row order, and jointly update the head for one epoch.",
+      "impact": "A gain versus warm cannot be attributed specifically to visual LoRA. The advance gate's comparison against last4 is the controlling causal comparison for all-depth adaptation; a future head-only/off-adapter one-epoch arm would isolate absolute LoRA benefit."
+    }
+  ],
+  "verified": {
+    "label_and_id_contract": "scripts/visual_lora_screen.py:46-48 checks exact manifest concatenation, fixed fold membership, unique package/raw IDs, exact TARGET_COLUMNS labels, and binary targets.",
+    "train_only_warm": "Lines 65-73 fit positive weights and the warm head only from train indices 0:1553. Calibration/screen enter only evaluation and calibration after warm fitting.",
+    "calibration": "Lines 79-83 and 94-101 use the first 500 held rows only for optimize_quality_blend and the final 1021 only for reported score/AP.",
+    "matched_depth_arms": "Lines 62-63 fix one train order. Lines 105-107 reset adapters from the same seed and reload the identical warm head for last4 and all. Image transform and optimizer settings are shared.",
+    "freeze_scope": "src/visual_lora.py:19-24 freezes the complete pretrained backbone and wraps only attention qkv and output proj in every block. reset_visual_lora lines 26-32 enables rank-4 A/B tensors in the last four or all 27 blocks; patch embedding, positional embedding, norms, MLPs, attention-pool/forward_head, and original qkv/proj weights remain frozen.",
+    "scope_wording": "This is genuine all-depth visual-attention LoRA, not a full-parameter or every-sublayer visual update. There is no trainable pretrained projector/pool hidden in the backbone. The separately learned FrozenViewHead is deliberately trainable in both adapted arms.",
+    "gradient_path": "src/visual_lora.py:40-46 keeps frozen backbone execution under BF16 autocast, executes LoRA matmuls in FP32, and uses non-reentrant checkpointing on active blocks. Frozen later blocks still preserve gradients to earlier adapters through their input tensors.",
+    "runtime_gradient_guards": "scripts/visual_lora_screen.py:114-116 rejects nonfinite gradient norms and any gradient on frozen backbone parameters.",
+    "cpu_tests": "PYTHONPATH=$PWD .venv/bin/python -m unittest discover -s tests -p 'test_visual_lora.py' -v: 4/4 passed, covering zero-adapter parity, early-adapter checkpoint gradient, frozen-base gradients, same-seed reset, and label rejection.",
+    "preprocessing": "The live transform reads the pinned SigLIP cache config and asserts 384 resolution plus mean/std 0.5. cache_transform uses resize, float scaling, and the asserted normalization without train-only augmentation, so train/evaluation image transforms match."
+  },
+  "limitations": [
+    "The CPU toy test does not reproduce the full timm SigLIP CUDA/BF16 kernels; live finite-gradient and saved-parameter evidence must be checked after completion.",
+    "The fixed development screen is reused and is not an independent leaderboard estimate.",
+    "Checkpointing differs by intended scope: only blocks with active adapters are checkpointed. Backbone eval mode removes dropout, so this is not an evident prediction confound, but exact CUDA numerical equality was not tested."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "20260907_siglip_text_prototype_resource_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T15:30:56.518155+00:00",
+  "hypothesis": "Aligned semantic text directions versus random projections of same cachedimageembedding",
+  "baseline_id": "20260907_next_semantic_source_feasibility_r01",
+  "protocol": {
+    "model": "google/siglip2-so400m-patch16-384",
+    "revision": "dd658faac399427308559e2c3ac1e99cbe43845d",
+    "weights": "data/pretrained/siglip2_so400m_full",
+    "output": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01",
+    "cache": "data/siglip_text_prototypes_screen_r01",
+    "image_cache": "data/siglip2_so400m384",
+    "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "prompts": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/prompts.json",
+    "alignment_min_cosine": 0.999,
+    "alignment_train_rows": 16,
+    "seed": 42,
+    "inference_batch_views": 6,
+    "cuda_memory_fraction": 0.65,
+    "deadline_seconds": 300
+  },
+  "provenance": {
+    "GPU": "NVIDIA GeForce RTX 4070 Ti SUPER; measured CUDA max allocation in results",
+    "source_sha256": {
+      "scripts/siglip_text_prototypes.py": "e32a086964b727302ef6889d66d5a5db24a3e8691f89afcf7fbed1c5d56b6de7",
+      "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/config.json": "a95763f21346f1a737c91c3f0460cd9c6ca608716352f849d30279ec5e6ab8bd",
+      "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/prompts.json": "472963b929f0fb14e8bb5a8fc06c2aad4f35d2a86ed171fdf5a99b32cd7e95b5"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/config.json",
+    "prompts": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/prompts.json",
+    "command": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/command.txt",
+    "download_command": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/download_command.txt",
+    "identity": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/weight_identity.json",
+    "identity_log": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/identity.log",
+    "download_log": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/download.log",
+    "download": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/download.json",
+    "alignment": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/alignment.json",
+    "results": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/results.json",
+    "gate_log": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/gate.log",
+    "cache_checks": "experiments/image_backbones/reports/20260907_siglip_text_prototype_resource_r01/cache_checks.json",
+    "cache_completion": "data/siglip_text_prototypes_screen_r01/complete.json"
+  },
+  "observations": [
+    "No download or GPU yet. Gate requires every96viewcosine>=.999; stop onfailure withouttoleranceadaptation.",
+    "First1152cachefeatures are timm forward_head pre_logits attentionpool, established scripts/extract_dinov2_views.py:view_descriptor for zero-prefixSigLIP.",
+    "CPU5mappedtensorsexactmatchPASS; HFsiglipconfigmatchesSiglipModel. Download session34570started; GPUgate not started.",
+    "DownloadintegrityPASS;actualGPUalignment96viewsminimumcosine.9999640584>=.999;9.219169s peak2400897024bytes; all3074semantic/randomfeaturematricesfinite. No classifier quality metric yet."
+  ],
+  "updated_at": "2026-09-07T15:49:45.397417+00:00",
+  "execution_stage": "resource_alignment_and_feature_cache_completed",
+  "decision": {
+    "status": "features_ready",
+    "reason": "Exact identity gate, full download integrity,96-view min cosine.999964 and3074finite semantic/random feature rows completed."
+  }
+}

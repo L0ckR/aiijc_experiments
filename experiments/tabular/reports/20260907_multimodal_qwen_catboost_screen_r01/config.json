@@ -1,0 +1,14 @@
+{
+  "output": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_screen_r01",
+  "models": "experiments/tabular/models/20260907_multimodal_qwen_catboost_screen_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "siglip_cache": "data/siglip2_so400m384",
+  "dino_cache": "data/dinov2_lreg336_screen",
+  "qwen_cache": "data/qwen2_vl_semantic_screen_r01",
+  "geometry_package": "reports/single19_sam_package/data.npz",
+  "seeds": [42,43],
+  "feature_protocol": "For SigLIP and DINO, concatenate fixed unlabeled per-object view mean, max, and sample standard deviation. Qwen is direct 3x1536 flatten. Geometry is the existing train-normalized fullmask 766-column package. No PCA and no learned/probability-level compression.",
+  "catboost": {"loss_function":"MultiLogloss","iterations":600,"depth":6,"learning_rate":0.05,"l2_leaf_reg":10,"border_count":64,"thread_count":4,"task_type":"CPU","early_stopping":false},
+  "calibration": "For every seed and arm, optimize_quality_blend uses only calibration500; no screen-driven parameter selection."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "20260907_siglip_selected_unseen_replay_gate_r02",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "The r01 raw replay failure is caused by its nonhistorical np.array_split(49) inference batching; if not, reconstruct both selected heads with the literal historical eight-epoch FrozenViewHead loop before any unseen-object inference.",
+  "baseline_id": "siglip_quality_rank_control",
+  "created_at": "2026-09-07T16:23:41.573873+00:00",
+  "updated_at": "2026-09-07T16:28:23.392285+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "Historical contiguous batch64 changes the saved-warm output by only 2.98e-08 from split49 and leaves the 0.0022197962 raw mismatch; batching is not the cause, so r03 performs the literal fresh reconstruction."
+  },
+  "protocol": {
+    "dataset": "fixed manifest only: 1553 train, 500 calibration, 1021 screen; no other IDs are read",
+    "target": "11-label BCE with historical square-root positive weights",
+    "diagnostic": "saved seed42 warm head evaluated against selected_42 raw probabilities under r01 split49 and exact contiguous batch64; raw tolerance remains 1e-6 and historical quality-consistency binaries are checked",
+    "fallback_gate": "if batching does not pass, fresh seed42 and seed43 reconstructions mirror scripts/screen_feature_ideas.py: FrozenViewHead defaults, explicit dropout setter .35, B64 shuffle generator seeded once and advanced across eight epochs, AdamW 5e-4/.01, cosine8, BCE reduction none then mean, clip5, contiguous B64 inference",
+    "gate": "all 3074 raw probabilities maxabs <= 1e-6 and exact post-quality-consistency binaries for each seed; only then save per-seed heads",
+    "calibration": "no threshold fitting or score evaluation; existing selected thresholds and quality rule are used only for binary parity",
+    "unseen_data": "prohibited in this run"
+  },
+  "provenance": {
+    "command": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/command.txt",
+    "runner": "scripts/siglip_selected_unseen_replay_gate_r02.py",
+    "original_runner": "scripts/screen_feature_ideas.py",
+    "device": "CPU, four Torch threads and one interop thread",
+    "source_hashes": {
+      "scripts/siglip_selected_unseen_replay_gate_r02.py": "759abcd4cc0ee0485c031e74745e8040991cf1ab1ac4ab274781e47c1badcbbd",
+      "scripts/screen_feature_ideas.py": "84c2d3aa6d333511a334138f393dd7e967391f8095446006c5d24f52af7ac597",
+      "config_before_card_hash": "6ff6d7e2165dcf31fb0f96c98a97094b9f75a7ec5452ff940eb55fc14a695b4e",
+      "command": "5dcc96f26e77d39fcb63acb7b2de0941ed8f76fc703caf315122f11949655fb0"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/config.json",
+    "command": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/command.txt",
+    "runner": "scripts/siglip_selected_unseen_replay_gate_r02.py",
+    "results": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/results.json",
+    "known_predictions": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/known3074_batching_diagnostic.npz",
+    "localization": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/batching_localization.json"
+  },
+  "observations": [
+    "r01 is retained as failed: seed42 raw maxabs 0.0022197961807250977 with its split49 inference, and no checkpoint was saved.",
+    "This r02 has no code path to load, predict, score, or inspect the 5890 additional objects.",
+    "Both split49 and contiguous64 fail the existing binary parity; partwise maximum raw deltas are train .0016597509, calibration .0022197962, and screen .0017372966."
+  ],
+  "planned_artifacts": {
+    "diagnostic_predictions_planned": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/known3074_batching_diagnostic.npz",
+    "results_planned": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r02/results.json",
+    "models_planned_only_after_gate_pass": "experiments/siglip/models/20260907_siglip_selected_unseen_replay_gate_r02/selected_seed42.pt and selected_seed43.pt"
+  }
+}

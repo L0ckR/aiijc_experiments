@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "pairs": [
+    {
+      "remote": "vision_model.embeddings.patch_embedding.bias",
+      "local": "patch_embed.proj.bias",
+      "exact_equal": true,
+      "max_abs": 0.0,
+      "remote_raw_sha256": "529fa2c57f1027d5055c8d4e807e5eb5765393cfd4c1a27503a2c7774aafed2b"
+    },
+    {
+      "remote": "vision_model.encoder.layers.0.layer_norm1.weight",
+      "local": "blocks.0.norm1.weight",
+      "exact_equal": true,
+      "max_abs": 0.0,
+      "remote_raw_sha256": "c80ee046bc9792090dff195d6c9c8d9723f80f471a492dcc020c71f967a9ba56"
+    },
+    {
+      "remote": "vision_model.encoder.layers.0.layer_norm1.bias",
+      "local": "blocks.0.norm1.bias",
+      "exact_equal": true,
+      "max_abs": 0.0,
+      "remote_raw_sha256": "f87a440f1a1bfaa2bd9bf46b14bf4e451c0d5bb346ac62193462f22de8931a08"
+    },
+    {
+      "remote": "vision_model.post_layernorm.weight",
+      "local": "norm.weight",
+      "exact_equal": true,
+      "max_abs": 0.0,
+      "remote_raw_sha256": "3f387630ec4632c1984a6563500daa5612c4b5f9f5bc5e6c6ada6cd20f8c19d9"
+    },
+    {
+      "remote": "vision_model.head.layernorm.weight",
+      "local": "attn_pool.norm.weight",
+      "exact_equal": true,
+      "max_abs": 0.0,
+      "remote_raw_sha256": "1da115a187329703142341d9fbc21f7d78f86cbbe2d880036328bc8c106b861e"
+    }
+  ],
+  "revision": "dd658faac399427308559e2c3ac1e99cbe43845d",
+  "header_sha256": "669e60c80ff74d192bfea5c7f70a1c8b62fd3876e36ad2552e94907647be19d1",
+  "GPU": false
+}

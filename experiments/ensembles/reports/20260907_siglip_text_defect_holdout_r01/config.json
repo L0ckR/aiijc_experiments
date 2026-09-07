@@ -1,0 +1,48 @@
+{
+  "output": "experiments/ensembles/reports/20260907_siglip_text_defect_holdout_r01",
+  "geometry": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "labels": "data/AIC_data/train.csv",
+  "image_cache": "data/siglip2_so400m384",
+  "aux_cache": "data/siglip_text_prototypes_screen_r01",
+  "experts_results": "experiments/ensembles/reports/20260907_siglip_text_defect_experts_r01/results.json",
+  "baseline_gate": "experiments/siglip/reports/20260907_siglip_selected_unseen_replay_gate_r03/results.json",
+  "seeds": [
+    42,
+    43
+  ],
+  "bootstrap_draws": 1000,
+  "bootstrap_seed": 20260907,
+  "base_heads": {
+    "42": "experiments/siglip/models/20260907_siglip_selected_unseen_replay_gate_r03/selected_seed42.pt",
+    "43": "experiments/siglip/models/20260907_siglip_selected_unseen_replay_gate_r03/selected_seed43.pt"
+  },
+  "base_predictions": {
+    "42": "experiments/siglip/reports/siglip_quality_rank_control/selected_42.npz",
+    "43": "experiments/siglip/reports/siglip_quality_rank_control/selected_43.npz"
+  },
+  "text_heads": {
+    "42": "experiments/siglip/models/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed42.pt",
+    "43": "experiments/siglip/models/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed43.pt"
+  },
+  "text_predictions": {
+    "42": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed42.npz",
+    "43": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01/aligned_text_seed43.npz"
+  },
+  "production_reference": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+  "production_expected_score": 14.389712622909837,
+  "production_columns": [
+    "OUTPUT:abstract",
+    "OUTPUT:artifacts",
+    "OUTPUT:intersection",
+    "OUTPUT:lowpoly",
+    "OUTPUT:noisy",
+    "OUTPUT:open",
+    "OUTPUT:partial",
+    "OUTPUT:scale",
+    "OUTPUT:set",
+    "OUTPUT:simple",
+    "OUTPUT:quality"
+  ]
+}

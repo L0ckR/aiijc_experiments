@@ -1,0 +1,41 @@
+{
+  "id": "20260907_multimodal_qwen_catboost_rsm_screen_r02",
+  "family": "tabular",
+  "kind": "single",
+  "hypothesis": "Fixed random subspace CatBoost makes the same direct multimodal test resource-feasible while treating control and Qwen arms identically.",
+  "baseline_id": "20260907_multimodal_qwen_catboost_screen_r01 resource-interrupted before a score",
+  "created_at": "2026-09-07T13:57:31.513332Z",
+  "updated_at": "2026-09-07T14:21:51.579442+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {
+    "status": "not_promoted",
+    "reason": "Qwen addition to SigLIP+DINO+geometry reduces screen score in both seeds; mean delta -0.130571."
+  },
+  "protocol": {
+    "split": "fixed1553/500/1021",
+    "arms": "same SigLIP+DINO+geometry control and +Qwen candidate",
+    "features": "same direct pooled frozen features as r01; no PCA/probability compression",
+    "fit": "fixed MultiLogloss 600/depth6 with rsm=.125 applied identically, CPU4, seeds42/43",
+    "calibration": "calibration500 only",
+    "persistence": "per-arm CBM, NPZ, timing/partial_results after each completed arm"
+  },
+  "provenance": {
+    "runner": "scripts/multimodal_qwen_catboost_rsm_screen.py",
+    "config": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/config.json",
+    "command": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/command.txt",
+    "device": "CPU4; hard900s"
+  },
+  "artifacts": {
+    "config": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/config.json",
+    "command": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/command.txt",
+    "results_json": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/results.json",
+    "train_log": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/train.log",
+    "primary_predictions_npz": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/primary_predictions.npz",
+    "results": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/results.json",
+    "partial": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/partial_results.json",
+    "readme": "experiments/tabular/reports/20260907_multimodal_qwen_catboost_rsm_screen_r02/README.md"
+  },
+  "planned_artifacts": {},
+  "observations": "Prepared after r01 resource interruption before any measurement; this is a resource protocol change, not a score-selected variant."
+}

@@ -1,0 +1,15 @@
+{
+  "output": "experiments/siglip/reports/20260907_siglip_aligned_text_prior_screen_r01",
+  "models": "experiments/siglip/models/20260907_siglip_aligned_text_prior_screen_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "package": "reports/single19_sam_package/data.npz",
+  "labels": "data/AIC_data/train.csv",
+  "image_cache": "data/siglip2_so400m384",
+  "auxiliary_cache": "data/siglip_text_prototypes_screen_r01",
+  "seeds": [42, 43],
+  "arms": ["zero_aux", "random_direction", "aligned_text"],
+  "threads": 4,
+  "deadline_seconds": 300,
+  "bootstrap_draws": 1000,
+  "bootstrap_seed": 20260907
+}

@@ -1,0 +1,52 @@
+{
+  "id": "20260907_quality_disagreement_gate_dino_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "hypothesis": "A fit-only quality disagreement gate can focus a residual classifier; incremental six-view DINO distribution features may correct errors beyond gated recalibration of the same seven quality logits.",
+  "baseline_id": "20260907_strong_complementarity_r02",
+  "created_at": "2026-09-07T14:09:50.897893+00:00",
+  "updated_at": "2026-09-07T14:21:51.579442+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "rejected",
+  "protocol": {
+    "baseline": "exact saved r02 reconciled binary arrays same_label_7source_s42/s43 for all 11 labels",
+    "split": "reuse exact r02 fit/cal/held arrays for each outer and seed",
+    "gate": "fit-only p80 standard deviation across seven OOF quality probabilities; no labels",
+    "calibration": "maximize whole-cal quality F1 with fixed outside-gate decisions; explicit leave-baseline option",
+    "metric": "10*quality F1 +10*weighted defect F1; defects always exact baseline",
+    "arms": [
+      "quality7",
+      "quality7_dino"
+    ],
+    "held_policy": "one read; no held-driven selection"
+  },
+  "provenance": {
+    "device": "CPU",
+    "threads": 3,
+    "deadline_seconds": 600,
+    "command": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/command.txt",
+    "config": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/config.json",
+    "runner_sha256": "c0efe28b74721e1cde47c718f162a4c7d33c82933b5096fefca425bcf87c4d94"
+  },
+  "artifacts": {
+    "config": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/config.json",
+    "command": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/command.txt",
+    "planned_results": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/results.json",
+    "planned_predictions": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/predictions.npz",
+    "planned_log": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/train.log",
+    "results": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/results.json",
+    "predictions": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/predictions.npz",
+    "log": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/train.log",
+    "runner": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/run.py",
+    "results_json": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/results.json",
+    "train_log": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/train.log",
+    "predictions_npz": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/predictions.npz",
+    "readme": "experiments/baseline_and_other/reports/20260907_quality_disagreement_gate_dino_r01/README.md"
+  },
+  "observations": [
+    "Both gated arms underperform exact saved r02 baseline in both seeds; all confidence intervals include zero.",
+    "DINO distribution features have direct increments over gated quality7 of -0.010721/+0.014348 score; no stable new signal.",
+    "All six calibration partitions selected an expert threshold rather than leave-baseline, but this did not transfer to held."
+  ]
+}

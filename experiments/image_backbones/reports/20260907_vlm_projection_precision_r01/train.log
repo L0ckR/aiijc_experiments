@@ -1,0 +1,28 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.04s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.12s/it]
+{"seed": 42, "rows": 8, "total": 1521, "seconds": 8.575874116970226}
+{"seed": 42, "rows": 136, "total": 1521, "seconds": 39.93132327700732}
+{"seed": 42, "rows": 264, "total": 1521, "seconds": 71.24000197299756}
+{"seed": 42, "rows": 392, "total": 1521, "seconds": 102.68376161099877}
+{"seed": 42, "rows": 520, "total": 1521, "seconds": 134.14416108396836}
+{"seed": 42, "rows": 648, "total": 1521, "seconds": 165.70539971999824}
+{"seed": 42, "rows": 776, "total": 1521, "seconds": 197.29269792797277}
+{"seed": 42, "rows": 904, "total": 1521, "seconds": 228.86512214702088}
+{"seed": 42, "rows": 1032, "total": 1521, "seconds": 260.49635185598163}
+{"seed": 42, "rows": 1160, "total": 1521, "seconds": 292.12647810799535}
+{"seed": 42, "rows": 1288, "total": 1521, "seconds": 324.00383693998447}
+{"seed": 42, "rows": 1416, "total": 1521, "seconds": 355.70146577002015}
+{"seed": 42, "arms": {"bf16": {"metrics": {"quality_f1": 0.45579567779960706, "artefacts_f1": 0.508698817862298, "score": 9.64494495661905}, "quality_ap": 0.39997228977528365, "unique_screen_probabilities": {"OUTPUT:abstract": 56, "OUTPUT:artifacts": 37, "OUTPUT:intersection": 22, "OUTPUT:lowpoly": 38, "OUTPUT:noisy": 58, "OUTPUT:open": 19, "OUTPUT:partial": 20, "OUTPUT:scale": 18, "OUTPUT:set": 20, "OUTPUT:simple": 32, "OUTPUT:quality": 22}, "thresholds": [0.17347097396850586, 0.14050571620464325, 0.024467363953590393, 0.0902242511510849, 0.39243704080581665, 0.05674498900771141, 0.06381666660308838, 0.02165486291050911, 0.10102003067731857, 0.14050571620464325, 0.1129467636346817]}, "fp32_projection": {"metrics": {"quality_f1": 0.4557522123893805, "artefacts_f1": 0.5142516186808465, "score": 9.70003831070227}, "quality_ap": 0.4209788371341543, "unique_screen_probabilities": {"OUTPUT:abstract": 1020, "OUTPUT:artifacts": 1021, "OUTPUT:intersection": 1018, "OUTPUT:lowpoly": 1021, "OUTPUT:noisy": 1021, "OUTPUT:open": 1021, "OUTPUT:partial": 1021, "OUTPUT:scale": 1021, "OUTPUT:set": 1021, "OUTPUT:simple": 1021, "OUTPUT:quality": 1020}, "thresholds": [0.15815332531929016, 0.1492275893688202, 0.028358493000268936, 0.0903605967760086, 0.38165563344955444, 0.05934225022792816, 0.07165607810020447, 0.022454513236880302, 0.09709805995225906, 0.14070817828178406, 0.12090988457202911]}}, "bf16_replay_max_abs": 0.0, "delta_score": 0.0550933540832208}
+{"seed": 43, "rows": 8, "total": 1521, "seconds": 383.78413068299415}
+{"seed": 43, "rows": 136, "total": 1521, "seconds": 414.51421016897075}
+{"seed": 43, "rows": 264, "total": 1521, "seconds": 445.14437314798124}
+{"seed": 43, "rows": 392, "total": 1521, "seconds": 475.9976748289773}
+{"seed": 43, "rows": 520, "total": 1521, "seconds": 507.70992172998376}
+{"seed": 43, "rows": 648, "total": 1521, "seconds": 539.4430593280122}
+{"seed": 43, "rows": 776, "total": 1521, "seconds": 571.00958524202}
+{"seed": 43, "rows": 904, "total": 1521, "seconds": 602.7110147040221}
+{"seed": 43, "rows": 1032, "total": 1521, "seconds": 634.4646127360174}
+{"seed": 43, "rows": 1160, "total": 1521, "seconds": 666.1353264540085}
+{"seed": 43, "rows": 1288, "total": 1521, "seconds": 697.8594769299962}
+{"seed": 43, "rows": 1416, "total": 1521, "seconds": 729.6348289020243}
+{"seed": 43, "arms": {"bf16": {"metrics": {"quality_f1": 0.4496124031007752, "artefacts_f1": 0.5068018859449417, "score": 9.56414289045717}, "quality_ap": 0.41982843768900235, "unique_screen_probabilities": {"OUTPUT:abstract": 68, "OUTPUT:artifacts": 55, "OUTPUT:intersection": 35, "OUTPUT:lowpoly": 46, "OUTPUT:noisy": 76, "OUTPUT:open": 28, "OUTPUT:partial": 29, "OUTPUT:scale": 27, "OUTPUT:set": 25, "OUTPUT:simple": 34, "OUTPUT:quality": 40}, "thresholds": [0.23389258980751038, 0.1260835826396942, 0.008077362552285194, 0.23389258980751038, 0.36309289932250977, 0.05041460320353508, 0.05041460320353508, 0.00713504571467638, 0.0902242511510849, 0.2570132315158844, 0.15628182888031006]}, "fp32_projection": {"metrics": {"quality_f1": 0.4474708171206226, "artefacts_f1": 0.5001696856548877, "score": 9.476405027755103}, "quality_ap": 0.4316587025914091, "unique_screen_probabilities": {"OUTPUT:abstract": 1021, "OUTPUT:artifacts": 1021, "OUTPUT:intersection": 1021, "OUTPUT:lowpoly": 1021, "OUTPUT:noisy": 1020, "OUTPUT:open": 1021, "OUTPUT:partial": 1021, "OUTPUT:scale": 1021, "OUTPUT:set": 1020, "OUTPUT:simple": 1021, "OUTPUT:quality": 1021}, "thresholds": [0.22244009375572205, 0.1382615566253662, 0.00880453921854496, 0.18612800538539886, 0.3813326358795166, 0.04275946691632271, 0.05295916646718979, 0.007177412509918213, 0.1281033307313919, 0.2568266987800598, 0.15646882355213165]}}, "bf16_replay_max_abs": 0.0, "delta_score": -0.08773786270206685}

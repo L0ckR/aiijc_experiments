@@ -1,0 +1,1 @@
+timeout 480s env CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/dense_top8_logit_mil_train.py --config experiments/baseline_and_other/reports/20260907_dense_top8_logit_mil_r01/config.json

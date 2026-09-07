@@ -1,0 +1,24 @@
+{
+  "output": "experiments/ensembles/reports/20260907_neargood_fixed_blend_submission_r01",
+  "sources": {
+    "labels": "data/AIC_data/train.csv",
+    "folds": "experiments/baseline_and_other/models/models/folds.csv",
+    "test_ids": "data/test.csv",
+    "near_oof": "experiments/siglip/models/20260907_neargood_fold2_r01/oof_image_fold_2.csv",
+    "dino_oof": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv",
+    "stat_oof": "experiments/tabular/models/models_stat_v1/oof_geometry.csv",
+    "near_test": "experiments/siglip/reports/20260907_neargood_submission_r01/probabilities.csv",
+    "dino_test": "outputs/full_refit/dino/result/probabilities.csv",
+    "stat_test": "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv"
+  },
+  "defect_weights": [
+    0.45,
+    0.45,
+    0.1
+  ],
+  "quality_weights": [
+    0.5,
+    0.5,
+    0.0
+  ]
+}
