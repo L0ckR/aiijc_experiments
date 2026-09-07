@@ -1,0 +1,17 @@
+{
+  "source": "quality_sample_weights.csv joined by item_id to data/AIC_data/train.csv",
+  "selected_bad_rows": 509,
+  "defects": [
+    {"name":"abstract","selected_bad_with_defect":27,"all_bad_with_defect":796},
+    {"name":"artifacts","selected_bad_with_defect":40,"all_bad_with_defect":290},
+    {"name":"intersection","selected_bad_with_defect":25,"all_bad_with_defect":71},
+    {"name":"lowpoly","selected_bad_with_defect":167,"all_bad_with_defect":738},
+    {"name":"noisy","selected_bad_with_defect":136,"all_bad_with_defect":1699},
+    {"name":"open","selected_bad_with_defect":38,"all_bad_with_defect":362},
+    {"name":"partial","selected_bad_with_defect":43,"all_bad_with_defect":251},
+    {"name":"scale","selected_bad_with_defect":10,"all_bad_with_defect":71},
+    {"name":"set","selected_bad_with_defect":54,"all_bad_with_defect":624},
+    {"name":"simple","selected_bad_with_defect":134,"all_bad_with_defect":1286}
+  ],
+  "interpretation": "22.63% of lowpoly positives enter the top10% hard-bad group; intersection35.21%, abstract3.39%. Groups overlap; descriptive teacher confusion, not causal defect attribution or measured student gain."
+}

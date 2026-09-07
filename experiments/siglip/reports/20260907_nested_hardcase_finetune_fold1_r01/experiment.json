@@ -1,0 +1,17 @@
+{
+  "id": "20260907_nested_hardcase_finetune_fold1_r01", "family": "siglip", "kind": "single",
+  "hypothesis": "Narrow quality confusion groups mined by outer-train-only OOF teachers improve representation learning more than broad near-good weighting.",
+  "baseline_id": "matched_same_initialization_uniform_quality_control",
+  "created_at": null, "updated_at": "2026-09-07T10:26:30.268261+00:00",
+  "state": "historical", "execution_status": "completed", "decision": "No promotion:13.509436 vs13.471104 control, +.038332 with interval crossing zero; below13.532080 frozen warm head, quality AP decreases.",
+  "protocol": {"data": "AIC_data train", "target": "quality and ten defects", "fold": 1, "seed": 42,
+    "split": "outer fold1 excluded from warm-head and inner-teacher training; inner0->2 and2->0 mining",
+    "preprocessing": "Frozen-SigLIP warm head, source training-only geometry; six384px views",
+    "training": "Fresh fixed40epoch BCE warm head; matched one-epoch metric fine-tunes of last4 blocks; same scheduler3, batch1/accum8",
+    "calibration": "Identical 3-way within-held-fold cross-calibration, seed2026; same-row scores marked diagnostic",
+    "metric": "10*qualityF1+10*support-weighted10defectF1",
+    "weights": "Quality only:3x on lowest20% good and highest10% bad inner-OOF probability rankings; normalize mean separately by true quality class. Defect loss unchanged."},
+  "provenance": {"command": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/command.txt", "config": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/config.json", "device": "local CUDA, shared CPU miner", "modified_code": ["scripts/finetune_dinov2.py", "src/quality_sample_weights.py", "scripts/run_quality_hardcase_pair.py"]},
+  "artifacts": {"config": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/config.json", "status": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/status.json", "commands": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/executed_commands.json", "smoke_log": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/smoke.log", "results": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/results.json", "report": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/README.md", "warmstart_baseline": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/warmstart_baseline.json", "independent_review": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/independent_review.json"},
+  "observations": ["Pipeline10:01:51→10:26:30 UTC completed both students and evaluation. Weighted smoke passed, backbone update1.02520e-5 and peak2.748GB.", "Weighted quality AP .749634 versus control.757592; corrected6FN/55FP and introduced26FN/14FP. The small F1 increase reflects a tradeoff toward fewer predicted-good objects, not an established ranking improvement.", "This differs from in-sample frozen-head curriculum and86%-population near-good weighting. Mining does not use global OOF teachers trained on the outer holdout.", "Original folds and statistical feature choices have informed previous development. Controlled comparison uses a new fixed warmstart, whose absolute score is weaker than historical selected strong candidates."]
+}

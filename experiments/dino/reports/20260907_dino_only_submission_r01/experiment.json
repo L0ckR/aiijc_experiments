@@ -1,0 +1,35 @@
+{
+  "id": "20260907_dino_only_submission_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "User-requested standalone DINO submission",
+  "baseline_id": "20260907_dino_full_oof_fold1_s42_r01",
+  "created_at": "2026-09-07T09:16:19Z",
+  "updated_at": "2026-09-07T09:17:15.208233+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Requested DINO-only CSV exported; hashes/schema/test IDs validated",
+  "protocol": {
+    "data": "AIC_data test669",
+    "target": "10 defects and quality",
+    "fold": 1,
+    "seed": 42,
+    "preprocessing": "cached verified DINOv2-B336 raw six-view predictions with checkpoint geometry branch",
+    "split": "train folds0/2, validation fold1",
+    "calibration": "saved single-checkpoint thresholds and quality rule",
+    "metric": "no test labels; no new score"
+  },
+  "provenance": {
+    "script": "scripts/export_dino_single_submission.py",
+    "device": "CPU; reuse hashed prior GPU inference"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260907_dino_only_submission_r01/config.json",
+    "command": "experiments/dino/reports/20260907_dino_only_submission_r01/command.txt",
+    "results": "experiments/dino/reports/20260907_dino_only_submission_r01/results.json",
+    "submission": "experiments/dino/reports/20260907_dino_only_submission_r01/submission_dino_only.csv"
+  },
+  "observations": [
+    "Single fold model, not full refit; includes geometry inside DINO head, no SigLIP or separate CatBoost blend."
+  ]
+}

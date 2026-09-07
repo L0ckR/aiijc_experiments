@@ -1,0 +1,12 @@
+{
+  "id":"20260907_large_gain_strategy_audit_r01",
+  "family":"baseline_and_other","kind":"single",
+  "hypothesis":"Choose high-impact experiments using two-sided quality errors and effective training weights rather than new architecture names.",
+  "baseline_id":"models_siglip2_metric_finetune_v1",
+  "created_at":null,"updated_at":"2026-09-07T09:34:59.346416+00:00",
+  "state":"historical","execution_status":"completed","decision":"Prioritize two-sided quality correction with dense patch reference evidence; oracle budgets only, no trained gain.",
+  "protocol":{"data":"AIC_data train","target":"quality error budget","split":"original fold0 OOF,3-way cross-calibration seed2026","fold":0,"seed":2026,"preprocessing":"existing aligned probabilities","calibration":"fit thresholds/rule on2 inner subsets,apply to third","metric":"10*qualityF1+10*support-weighted10defectF1; oracle repairs reported separately"},
+  "provenance":{"command":"experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/command.txt","config":"experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/config.json","device":"CPU","dependencies":"project .venv; no installation","modified_code":"scripts/audit_large_gain_priorities.py"},
+  "artifacts":{"config":"experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/config.json","results":"experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/results.json","report":"experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/README.md"},
+  "observations":["Analytical diagnostic only; no model training. Preparation timestamp not captured; completion recorded from runner.","Quality FP146/FN114. Recovering40FN with zero added errors gives oracle+.517177; not an achieved or expected gain.","Near-good weighting selected86.23% of actual training population, effective factor1.073961 after normalization."]
+}

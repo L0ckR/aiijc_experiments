@@ -1,0 +1,16 @@
+{
+  "id": "20260907_dino_conditional_patchmaps_screen_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Global DINO conditioning may make the location of reference-distance anomalies useful beyond pooled normal-reference summaries.",
+  "baseline_id": "20260907_dino_patch_normality_screen_r01",
+  "created_at": null,
+  "reason_created_at_null": "Preparation time was not recorded before execution; no timestamp is fabricated.",
+  "updated_at": "2026-09-07T10:09:03.525104+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {"status": "reject", "reason": "Aligned maps matched shuffled-map quality F1 on both seeds and declined versus the zero-map control on this fixed reused screen."},
+  "protocol": {"split": "fixed train1553/calibration500/screen1021", "maps": "24x24 six-view distance and occupancy maps", "arms": ["zero", "foreground-distance shuffled with occupancy retained", "aligned"], "seeds": [42, 43], "epochs": 8, "calibration": "calibration500 only", "comparison": "primary aligned-vs-shuffled; secondary aligned-vs-zero"},
+  "artifacts": {"config": "experiments/dino/reports/20260907_dino_conditional_patchmaps_screen_r01/config.json", "command": "experiments/dino/reports/20260907_dino_conditional_patchmaps_screen_r01/command.txt", "results": "experiments/dino/reports/20260907_dino_conditional_patchmaps_screen_r01/results.json", "changes": "experiments/dino/reports/20260907_dino_conditional_patchmaps_screen_r01/quality_error_changes.csv"},
+  "observations": ["The source reference bank has 223 labelled good fold2 objects that are disjoint from all 3074 query IDs but remain supervised support.", "This tests localization after reference pooling, not full patch matching. The reused development screen is not leaderboard evidence."]
+}

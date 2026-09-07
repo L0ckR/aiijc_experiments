@@ -1,12 +1,28 @@
 # Статус single-model кампании
 
+`20260907_nested_quality_hardcases_r01`: historical/completed; CPU inner-OOF teachers exclude outer fold1. Weights emphasize692/5999 rows, with mean1 separately by class. A fresh40epoch warm head uses no held-fold evaluation. [Card](../experiments/siglip/reports/20260907_nested_quality_hardcases_r01/experiment.json).
+
+`20260907_nested_hardcase_finetune_fold1_r01`: historical/completed; crosscal13.509436 vs13.471104 control, Δ+.038332, CI[-.152222,+.238595]. Frozen warm head13.532080 is better; quality AP falls.757592→.749634. No promotion or submission. [Results and error tradeoff](../experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/README.md).
+
+`20260907_dino_patch_normality_screen_r01`: historical/completed; patch distances give mean+.019962 versus zero and+.040657 versus global references, positive both seeds; both95% intervals include zero. Keep small candidate, no large gain or submission. [Results and protocol](../experiments/dino/reports/20260907_dino_patch_normality_screen_r01/README.md).
+
+`20260907_dino_conditional_patchmaps_screen_r01`: historical/completed; aligned maps and foreground-shuffled maps produce identical quality decisions in both seeds. Aligned versus zero maps: mean−.029976. This recipe adds no measured benefit; it does not test all possible local representations. [Results](../experiments/dino/reports/20260907_dino_conditional_patchmaps_screen_r01/results.json).
+
+`20260907_global_normal_reference_probe_r01`: historical/completed; CPU global normal/low similarity probe, screen quality AP .589084 / AUC .890098 / F1 .590164 with cal-only threshold. Disjoint 223-good/1220-low banks. Feature-only diagnostic, no incremental score claim. [Results](../experiments/dino/reports/20260907_global_normal_reference_probe_r01/results.json).
+
+`20260907_large_gain_strategy_audit_r01`: historical/completed; qualityFP146/FN114 on cross-calibrated3003row OOF. Recover40FN oracle+.517177; near-good weights actually1.073961 on86.23% train. New priority: semantic-conditioned dense DINO patch normality, not another pooled crop. No training or new candidate. [Audit and protocol](../experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/README.md).
+
+`20260907_dino_only_submission_r01`: historical/completed. User-requested single DINOv2 fold1 CSV, saved calibration,669 rows validated. Geometry is inside the DINO head; no external SigLIP/CatBoost blend. [Submission](../experiments/dino/reports/20260907_dino_only_submission_r01/submission_dino_only.csv).
+
+`20260907_neargood_submission_r01`: single SigLIP near-good, без full refit. Пользовательский LB **14.2531559311**, хуже прежнего best на .329915; не продвигать. [LB](../experiments/siglip/reports/20260907_neargood_submission_r01/leaderboard_result.json).
+
 Физические каталоги: [experiments/README.md](../experiments/README.md). Исторические артефакты перенесены по семействам; рабочие пути текущей кампании сохранены.
 
 **Снимок:** 2026-09-07, Europe/Moscow.  
 **Цель:** найти самостоятельную модель с локальным score **>19/20**.  
 **Метрика:** `10 × F1(quality) + 10 × weighted-F1(defects)`.
 
-**Главные результаты:** лучший записанный пользовательский LB среди семи отправок — **14.583071**, stat10 только для дефектов с quality от SigLIP+DINO 50/50. SigLIP normal reflection на development fold 0: **14.339099**; metric baseline на том же fold: **14.288070**. Fold 1 и compact screens приведены отдельно ниже: их нельзя объединять в рейтинг с fold 0. Цель >19 не подтверждена.
+**Главные результаты:** лучший записанный пользовательский LB — **14.583071**, stat10 только для дефектов с quality от SigLIP+DINO 50/50. SigLIP normal reflection на development fold 0: **14.339099**; metric baseline на том же fold: **14.288070**. Fold 1 и compact screens приведены отдельно ниже: их нельзя объединять в рейтинг с fold 0. Цель >19 не подтверждена.
 
 ## Ансамбли и отправки
 
@@ -935,3 +951,6 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 `20260907_hpr_visibility_probe_r01`: **historical/completed**, HPR feasibility на 48 SHA256-selected original-fold1/2 объектах, 512 area-weighted surface points, 6 осевых камер и radii10/100. Обработано 48/48 за 2.76s; fold0=0; synthetic contracts прошли. В выборке только 1 partial, 4 open и 0 scale positives, поэтому F1 и discrimination не заявляются. Это sampled-point visibility, а не exact triangle visibility. [Карточка](../experiments/geometry/reports/20260907_hpr_visibility_probe_r01/experiment.json), [результаты](../experiments/geometry/reports/20260907_hpr_visibility_probe_r01/results.json), [независимый аудит](../experiments/geometry/reports/20260907_hpr_visibility_probe_r01/independent_audit.json).
 
 [Обзор topology/volume/visibility методов](../experiments/geometry/reports/20260907_defect_methods_review_r01/research_topology_volume_metric_audit.md): для `intersection` приоритетен bounded CGAL exact-predicate self-intersection probe без repair; для `open` generalized winding дополняет уже имеющиеся boundary/welded-topology признаки, но малая проба не дала основания для F1 claim; для `partial` HPR требует более крупного label-blind cache и split-isolated проверки, желательно с фактическими render cameras.
+# Quality-focused fine-tuning 2026-09-07
+
+`20260907_neargood_fold2_r01`: active; last4 blocks SigLIP, quality-only train-normalized factor2 for good/single-defect examples. GPU smoke passed, fixed epoch1/3epoch scheduler. Gain not yet measured. [Card](../experiments/siglip/reports/20260907_neargood_fold2_r01/experiment.json).

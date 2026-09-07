@@ -1,0 +1,16 @@
+{
+  "trainer": "scripts/train_dino_patch_normality.py",
+  "device": "cpu",
+  "cpu_threads": 3,
+  "frozen_encoder": "data/dinov2_b336/train.npy",
+  "geometry": "reports/single19_sam_package/data.npz:g",
+  "manifest_order": ["train1553", "calibration500", "screen1021"],
+  "defect_head": {"class": "FrozenViewHead", "targets": 10, "loss": "support-weighted 0.5 BCE", "positive_weight": "sqrt((N-positive)/positive)"},
+  "quality_head": {"class": "FrozenViewHead + AuxiliaryQuality", "targets": 1, "auxiliary": "Linear(121,32), GELU, Linear(32,1)", "auxiliary_last_layer": "zero initialized", "loss": "0.5 BCE", "positive_weight": "sqrt((N-positive)/positive)"},
+  "arms": {"zero": "all 121 standardized auxiliary values zero", "global_reference": "only the final four standardized global-reference values", "patch": "all 121 standardized values"},
+  "pairing": "Each seed starts all quality arms from identical copied head/auxiliary states and uses identical per-epoch sample order and dropout RNG state.",
+  "optimization": {"seeds": [42, 43], "epochs": 8, "batch_size": 64, "learning_rate": 0.0005, "weight_decay": 0.01, "gradient_clip_norm": 5},
+  "calibration": "optimize_quality_blend and thresholds fit only on calibration500; defect probabilities and defect thresholds are asserted identical across quality arms per seed.",
+  "comparison": "Primary patch vs global_reference; secondary patch vs zero. Paired bootstrap uses 1000 replicates and NumPy seed 2026 on quality F1 times 10.",
+  "reference_bank_caveat": "Patch extraction uses 223 labelled quality-good original-fold2 reference objects outside all 3074 manifest query IDs. These rows are not head-training examples, but the bank is supervised support and must be disclosed."
+}

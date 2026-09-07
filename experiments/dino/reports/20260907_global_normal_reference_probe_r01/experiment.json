@@ -1,0 +1,17 @@
+{
+  "id": "20260907_global_normal_reference_probe_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "A fully disjoint original-fold2 reference bank, split into good and low-quality objects, may expose a quality-retrieval signal in frozen global DINO descriptors.",
+  "baseline_id": "20260907_semantic_neighbors_audit_r01",
+  "created_at": null,
+  "reason_created_at_null": "Preparation timestamp was not recorded at creation; midnight UTC would be fabricated.",
+  "updated_at": "2026-09-07T09:46:58Z",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": {"status": "diagnostic_only", "reason": "The held screen shows a retrieval quality signal, but the reused development screen and standalone feature probe do not support a score or gain claim."},
+  "protocol": {"dataset": "AIC_data train, frozen DINOv2 b336 cache", "target": "OUTPUT:quality", "split": "manifest train1553 fold2, calibration500+screen1021 fold1", "reference_bank": "all original fold2 objects excluding every manifest ID; labels used only to divide fixed good/low banks", "preprocessing": "mean 6 view descriptors then L2 normalize", "retrieval": "exact cosine top1/top5/top20 within each bank", "fit": "StandardScaler plus L2 logistic regression, C=1, manifest train only", "calibration": "F1 threshold selected on calibration only", "metric": "screen quality AP/AUC/F1 and defect-stratum separation diagnostics"},
+  "provenance": {"command": "experiments/dino/reports/20260907_global_normal_reference_probe_r01/command.txt", "config": "experiments/dino/reports/20260907_global_normal_reference_probe_r01/config.json", "cpu_threads": 2, "gpu": false},
+  "artifacts": {"script": "scripts/probe_global_normal_reference.py", "results": "experiments/dino/reports/20260907_global_normal_reference_probe_r01/results.json", "screen_predictions": "experiments/dino/reports/20260907_global_normal_reference_probe_r01/screen_predictions.npz"},
+  "observations": ["Screen quality AP=0.589084, AUC=0.890098, and calibration-thresholded F1=0.590164; the threshold was selected only on calibration.", "The fully disjoint reference bank contains 223 quality-good and 1220 quality-low objects. Feature-only diagnostic; it is not a competitive model or an incremental-score estimate.", "The screen is a reused development split and not leaderboard evidence."]
+}

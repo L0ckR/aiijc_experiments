@@ -1,0 +1,328 @@
+{
+  "status": "completed",
+  "runs": [
+    {
+      "arm": "zero",
+      "seed": 42,
+      "metrics": {
+        "quality_f1": 0.7005988023952096,
+        "artefacts_f1": 0.6383596976626599,
+        "score": 13.389585000578695
+      },
+      "quality_ap": 0.718229618828313,
+      "quality_auc": 0.9300984902099552,
+      "quality_confusion": {
+        "tn": 804,
+        "fp": 60,
+        "fn": 40,
+        "tp": 117
+      }
+    },
+    {
+      "arm": "global_reference",
+      "seed": 42,
+      "metrics": {
+        "quality_f1": 0.7005988023952096,
+        "artefacts_f1": 0.6383596976626599,
+        "score": 13.389585000578695
+      },
+      "quality_ap": 0.7183548416964468,
+      "quality_auc": 0.9301648384052842,
+      "quality_confusion": {
+        "tn": 804,
+        "fp": 60,
+        "fn": 40,
+        "tp": 117
+      }
+    },
+    {
+      "arm": "patch",
+      "seed": 42,
+      "metrics": {
+        "quality_f1": 0.7023809523809523,
+        "artefacts_f1": 0.6383596976626599,
+        "score": 13.407406500436121
+      },
+      "quality_ap": 0.718067013686211,
+      "quality_auc": 0.9302680467091295,
+      "quality_confusion": {
+        "tn": 803,
+        "fp": 61,
+        "fn": 39,
+        "tp": 118
+      }
+    },
+    {
+      "arm": "zero",
+      "seed": 43,
+      "metrics": {
+        "quality_f1": 0.6962025316455697,
+        "artefacts_f1": 0.651404313462333,
+        "score": 13.476068451079026
+      },
+      "quality_ap": 0.7247798872824351,
+      "quality_auc": 0.9320078438310923,
+      "quality_confusion": {
+        "tn": 815,
+        "fp": 49,
+        "fn": 47,
+        "tp": 110
+      }
+    },
+    {
+      "arm": "global_reference",
+      "seed": 43,
+      "metrics": {
+        "quality_f1": 0.692063492063492,
+        "artefacts_f1": 0.651404313462333,
+        "score": 13.434678055258251
+      },
+      "quality_ap": 0.7248282033799007,
+      "quality_auc": 0.931970983722576,
+      "quality_confusion": {
+        "tn": 815,
+        "fp": 49,
+        "fn": 48,
+        "tp": 109
+      }
+    },
+    {
+      "arm": "patch",
+      "seed": 43,
+      "metrics": {
+        "quality_f1": 0.6984126984126984,
+        "artefacts_f1": 0.651404313462333,
+        "score": 13.498170118750314
+      },
+      "quality_ap": 0.7261402717030015,
+      "quality_auc": 0.9323617008728474,
+      "quality_confusion": {
+        "tn": 816,
+        "fp": 48,
+        "fn": 47,
+        "tp": 110
+      }
+    }
+  ],
+  "calibrations": {
+    "zero_s42": {
+      "quality_alpha": 0.9,
+      "quality_rule": "product",
+      "thresholds": [
+        0.6582854390144348,
+        0.5887141227722168,
+        0.06705434620380402,
+        0.2519747018814087,
+        0.5607883930206299,
+        0.18840660154819489,
+        0.7690263986587524,
+        0.4070284962654114,
+        0.27917808294296265,
+        0.5191246271133423,
+        0.21598798036575317
+      ],
+      "calibration_metrics": {
+        "quality_f1": 0.6867469879518072,
+        "artefacts_f1": 0.6647168177962253,
+        "score": 13.514638057480326
+      }
+    },
+    "global_reference_s42": {
+      "quality_alpha": 0.9,
+      "quality_rule": "product",
+      "thresholds": [
+        0.6582854390144348,
+        0.5887141227722168,
+        0.06705434620380402,
+        0.2519747018814087,
+        0.5607883930206299,
+        0.18840660154819489,
+        0.7690263986587524,
+        0.4070284962654114,
+        0.27917808294296265,
+        0.5191246271133423,
+        0.2183198630809784
+      ],
+      "calibration_metrics": {
+        "quality_f1": 0.6867469879518072,
+        "artefacts_f1": 0.6647168177962253,
+        "score": 13.514638057480326
+      }
+    },
+    "patch_s42": {
+      "quality_alpha": 0.9,
+      "quality_rule": "product",
+      "thresholds": [
+        0.6582854390144348,
+        0.5887141227722168,
+        0.06705434620380402,
+        0.2519747018814087,
+        0.5607883930206299,
+        0.18840660154819489,
+        0.7690263986587524,
+        0.4070284962654114,
+        0.27917808294296265,
+        0.5191246271133423,
+        0.21536695957183838
+      ],
+      "calibration_metrics": {
+        "quality_f1": 0.6867469879518072,
+        "artefacts_f1": 0.6647168177962253,
+        "score": 13.514638057480326
+      }
+    },
+    "zero_s43": {
+      "quality_alpha": 0.8,
+      "quality_rule": "product",
+      "thresholds": [
+        0.6079072952270508,
+        0.5544737577438354,
+        0.14103470742702484,
+        0.4174966812133789,
+        0.5494744777679443,
+        0.3889853358268738,
+        0.5567032098770142,
+        0.2550473213195801,
+        0.5353768467903137,
+        0.2077428251504898,
+        0.29547059535980225
+      ],
+      "calibration_metrics": {
+        "quality_f1": 0.7037037037037037,
+        "artefacts_f1": 0.6565228316462728,
+        "score": 13.602265353499766
+      }
+    },
+    "global_reference_s43": {
+      "quality_alpha": 0.8,
+      "quality_rule": "product",
+      "thresholds": [
+        0.6079072952270508,
+        0.5544737577438354,
+        0.14103470742702484,
+        0.4174966812133789,
+        0.5494744777679443,
+        0.3889853358268738,
+        0.5567032098770142,
+        0.2550473213195801,
+        0.5353768467903137,
+        0.2077428251504898,
+        0.29396939277648926
+      ],
+      "calibration_metrics": {
+        "quality_f1": 0.7037037037037037,
+        "artefacts_f1": 0.6565228316462728,
+        "score": 13.602265353499766
+      }
+    },
+    "patch_s43": {
+      "quality_alpha": 0.9500000000000001,
+      "quality_rule": "product",
+      "thresholds": [
+        0.6079072952270508,
+        0.5544737577438354,
+        0.14103470742702484,
+        0.4174966812133789,
+        0.5494744777679443,
+        0.3889853358268738,
+        0.5567032098770142,
+        0.2550473213195801,
+        0.5353768467903137,
+        0.2077428251504898,
+        0.3276277184486389
+      ],
+      "calibration_metrics": {
+        "quality_f1": 0.7080745341614907,
+        "artefacts_f1": 0.6565228316462728,
+        "score": 13.645973658077635
+      }
+    }
+  },
+  "comparisons": {
+    "patch_vs_global_reference": {
+      "quality_f1_times10_seed_deltas": [
+        0.01782149985742776,
+        0.06349206349206327
+      ],
+      "quality_f1_times10_mean_delta": 0.04065678167474551,
+      "paired_bootstrap95": [
+        -0.04421503395749003,
+        0.1387350947803636
+      ],
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 2026
+    },
+    "patch_vs_zero": {
+      "quality_f1_times10_seed_deltas": [
+        0.01782149985742776,
+        0.022101667671287073
+      ],
+      "quality_f1_times10_mean_delta": 0.019961583764357416,
+      "paired_bootstrap95": [
+        -0.059403705146000754,
+        0.09974112448321307
+      ],
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 2026
+    }
+  },
+  "checks": {
+    "manifest_sizes": [
+      1553,
+      500,
+      1021
+    ],
+    "package_ids_exact_manifest_order": true,
+    "patch_ids_exact_package_order": true,
+    "patch_feature_shape": [
+      3074,
+      121
+    ],
+    "patch_feature_names_exact": true,
+    "geometry_normalization_from_package": true,
+    "defect_probabilities_common_per_seed": true,
+    "defect_thresholds_identical_across_quality_arms": true
+  },
+  "protocol": {
+    "defect_head": "FrozenViewHead targets=10; support-weighted .5 BCE and sqrt positive weights",
+    "quality_head": "FrozenViewHead targets=1 plus 121->32->1 auxiliary MLP with zero-initialized last layer; quality BCE multiplied by .5 and sqrt positive weight",
+    "arms": {
+      "zero": "all 121 standardized auxiliary features zero",
+      "global_reference": "only last four standardized global-reference features",
+      "patch": "all 121 standardized features"
+    },
+    "epochs": 8,
+    "seeds": [
+      42,
+      43
+    ],
+    "calibration": "optimize_quality_blend on calibration500 only",
+    "screen": "fixed1021, no epoch/arm selection"
+  },
+  "source_sha256": {
+    "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/config.json": "d9783f9fca12496732ecba175ca2705f874e3e81944a5e5f55372dc565746b56",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "reports/single19_sam_package/data.npz": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/patch_features.npz": "8de820f7eb176a4748e76744eb7bfbe041e26b1c8071c683e5de5923748bc460",
+    "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/extraction_results.json": "e2283a360704f51c0e8b9198d66d3181438a7cb8ae867c5fa5dc290470603fb6",
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/train_dino_patch_normality.py": "58de91162b728b3383c882462863df312dbca9167f3ec0e01e6a19cf75141384",
+    "src/dino_patch_normality.py": "654dcfa37797836cf52e5dd52d85824d025a5873d78742615b3ba99201b18444",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+  },
+  "versions": {
+    "python": "3.12.11",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "torch": "2.14.0+cu130",
+    "sklearn": "1.9.0"
+  },
+  "cpu_threads": 3,
+  "gpu": false,
+  "seconds": 26.211689447052777,
+  "note": "Paired fixed-protocol screen diagnostic. The screen is reused development data; no leaderboard or generalization claim is supported."
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "Read-only independent review of nested teachers, warmstart, sample weighting and paired evaluation; source hashes verified after both training processes started",
+  "reviewer": "metric_patch_strategy, GPT-5.6 Sol",
+  "status": "no_blocking_implementation_issue_found",
+  "checks": [
+    "Each teacher scores only the opposite outer-training fold; all2965 outer-fold1 objects are excluded from teacher training and scoring.",
+    "Exactly5999 unique training IDs have weights. Missing/extra/duplicate IDs and nonpositive/nonfinite weights are rejected; batch lookup uses actual item_id.",
+    "Each quality class has mean weight1; good183/914 and low509/5085 selected.",
+    "Only the quality element of unreduced loss is reweighted. Ten defect loss terms and metric-label weights are unchanged.",
+    "Control and weighted students start in fresh processes from identical fixed40epoch warm head and pretrained encoder, seed42 and common loader order; fixed one epoch and scheduler3.",
+    "Weighted smoke cannot change the initialization used by the subsequent fresh processes.",
+    "Planned evaluation aligns exact held IDs and shares one three-way cross-calibration split list; threshold fitting excludes the evaluated third.",
+    "Quality-only diagnostic fixes control defect probabilities; primary student evaluation retains any real changes to defect probabilities."
+  ],
+  "limitations": [
+    "The historical statistical feature list was selected with fold1 screening labels. It is fixed and shared by both arms, but this is not pristine validation.",
+    "Shared backbone updates can change defect predictions even though the defect objective terms are unchanged.",
+    "No improvement is established by a code review or GPU smoke. Final held metrics and uncertainty decide this experiment."
+  ],
+  "reviewed_sha256": {
+    "scripts/finetune_dinov2.py": "14c4ec7a2803f76fefce39055f1557343c87e59dd9bbd1bebeea19ea711224e9",
+    "scripts/run_quality_hardcase_pair.py": "998966594637548887a48d02dd72436dc5089e26473a8d9e2299c430979cfdae",
+    "src/quality_sample_weights.py": "b7e17805272c6caa18f58f1b92977f6162c13a2ffd33c6273454906c0df18e03"
+  }
+}

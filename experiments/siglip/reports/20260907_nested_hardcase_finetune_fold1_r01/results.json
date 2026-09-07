@@ -1,0 +1,119 @@
+{
+  "rows": 2965,
+  "fold": 1,
+  "evaluations": {
+    "control": {
+      "cross_calibrated": {
+        "quality_f1": 0.6945273631840796,
+        "artefacts_f1": 0.6525830809393525,
+        "score": 13.47110444123432
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7069672131147541,
+        "artefacts_f1": 0.6678656045072588,
+        "score": 13.748328176220127
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7272727272727273,
+        "OUTPUT:artifacts": 0.33015873015873015,
+        "OUTPUT:intersection": 0.16901408450704225,
+        "OUTPUT:lowpoly": 0.5714285714285714,
+        "OUTPUT:noisy": 0.8210399032648126,
+        "OUTPUT:open": 0.282560706401766,
+        "OUTPUT:partial": 0.5620437956204379,
+        "OUTPUT:scale": 0.19696969696969696,
+        "OUTPUT:set": 0.609375,
+        "OUTPUT:simple": 0.698828394210889,
+        "OUTPUT:quality": 0.6945273631840796
+      },
+      "quality_ap": 0.757592108453087
+    },
+    "weighted": {
+      "cross_calibrated": {
+        "quality_f1": 0.6970338983050848,
+        "artefacts_f1": 0.6539097123971082,
+        "score": 13.509436107021928
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7074688796680498,
+        "artefacts_f1": 0.666288757418174,
+        "score": 13.737576370862236
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7172897196261683,
+        "OUTPUT:artifacts": 0.3076923076923077,
+        "OUTPUT:intersection": 0.1038961038961039,
+        "OUTPUT:lowpoly": 0.5733157199471598,
+        "OUTPUT:noisy": 0.8348348348348348,
+        "OUTPUT:open": 0.27708703374777977,
+        "OUTPUT:partial": 0.5296803652968036,
+        "OUTPUT:scale": 0.18823529411764706,
+        "OUTPUT:set": 0.6146788990825688,
+        "OUTPUT:simple": 0.7065446868402533,
+        "OUTPUT:quality": 0.6970338983050848
+      },
+      "quality_ap": 0.7496344442266989
+    },
+    "weighted_quality_fixed_defects": {
+      "cross_calibrated": {
+        "quality_f1": 0.7007616974972797,
+        "artefacts_f1": 0.6525830809393525,
+        "score": 13.533447784366322
+      },
+      "same_rows_tuned": {
+        "quality_f1": 0.7091891891891892,
+        "artefacts_f1": 0.6678656045072588,
+        "score": 13.77054793696448
+      },
+      "per_label_f1": {
+        "OUTPUT:abstract": 0.7272727272727273,
+        "OUTPUT:artifacts": 0.33015873015873015,
+        "OUTPUT:intersection": 0.16901408450704225,
+        "OUTPUT:lowpoly": 0.5714285714285714,
+        "OUTPUT:noisy": 0.8210399032648126,
+        "OUTPUT:open": 0.282560706401766,
+        "OUTPUT:partial": 0.5620437956204379,
+        "OUTPUT:scale": 0.19696969696969696,
+        "OUTPUT:set": 0.609375,
+        "OUTPUT:simple": 0.698828394210889,
+        "OUTPUT:quality": 0.7007616974972797
+      },
+      "quality_ap": 0.7496344442266989
+    }
+  },
+  "comparisons": {
+    "weighted": {
+      "delta_score": 0.038331665787607605,
+      "paired_bootstrap95": [
+        -0.15222167988242052,
+        0.23859543727534444
+      ],
+      "corrected_fn": 6,
+      "corrected_fp": 55,
+      "introduced_fn": 26,
+      "introduced_fp": 14
+    },
+    "weighted_quality_fixed_defects": {
+      "delta_score": 0.062343343132001294,
+      "paired_bootstrap95": [
+        -0.13072176382134287,
+        0.2561650851529728
+      ],
+      "corrected_fn": 4,
+      "corrected_fp": 63,
+      "introduced_fn": 31,
+      "introduced_fp": 4
+    }
+  },
+  "started_at": "2026-09-07T10:01:51.004100+00:00",
+  "finished_at": "2026-09-07T10:26:30.268261+00:00",
+  "source_sha256": {
+    "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/config.json": "369e8f2b8b77b4a68a4e098c604e36a8783f19ac3635d70a788ec3183516a8df",
+    "experiments/siglip/models/20260907_nested_quality_hardcases_r01/initial_head/fold_1.pt": "b9c54589cce7d2bbea774f0fa1a20b2283972bd15c1243c3df5b9dc8a3da1008",
+    "experiments/siglip/reports/20260907_nested_quality_hardcases_r01/quality_sample_weights.csv": "0b8bd306a1c29d3ef514f6ae92c4ed243187352d79ef0d0bed8e0597be65db39",
+    "scripts/finetune_dinov2.py": "14c4ec7a2803f76fefce39055f1557343c87e59dd9bbd1bebeea19ea711224e9",
+    "src/quality_sample_weights.py": "b7e17805272c6caa18f58f1b92977f6162c13a2ffd33c6273454906c0df18e03",
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/run_quality_hardcase_pair.py": "998966594637548887a48d02dd72436dc5089e26473a8d9e2299c430979cfdae"
+  },
+  "limitations": "Fixed newly trained warm start and fixed one-epoch pair; inner teachers exclude outer fold1. Original folds have been reused during project development. Cross-calibration separates threshold fitting from each evaluated third. No LB prediction or submission."
+}

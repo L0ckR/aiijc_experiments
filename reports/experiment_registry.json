@@ -15,6 +15,15 @@
     "historical"
   ],
   "experiments": [
+    {"id":"20260907_nested_quality_hardcases_r01","family":"siglip","kind":"single","state":"historical","execution_status":"completed","report":"experiments/siglip/reports/20260907_nested_quality_hardcases_r01/experiment.json","decision":"692/5999 hardcase weights from inner-only OOF and fresh fixed warm head prepared"},
+    {"id":"20260907_nested_hardcase_finetune_fold1_r01","family":"siglip","kind":"single","state":"historical","execution_status":"completed","report":"experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/experiment.json","decision":"+.038332 vs control but below frozen warm head, quality AP decreases; no promotion"},
+    {"id":"20260907_dino_patch_normality_screen_r01","family":"dino","kind":"single","state":"historical","execution_status":"completed","report":"experiments/dino/reports/20260907_dino_patch_normality_screen_r01/experiment.json","decision":"Small positive development candidate; bootstrap intervals include zero, no large gain"},
+    {"id":"20260907_dino_conditional_patchmaps_screen_r01","family":"dino","kind":"single","state":"historical","execution_status":"completed","report":"experiments/dino/reports/20260907_dino_conditional_patchmaps_screen_r01/experiment.json","decision":"No measured benefit from this conditional map recipe; aligned and shuffled quality decisions identical"},
+    {"id":"20260907_global_normal_reference_probe_r01","family":"dino","kind":"single","state":"historical","execution_status":"completed","report":"experiments/dino/reports/20260907_global_normal_reference_probe_r01/experiment.json","decision":"Independent reference retrieval signal, feature-only diagnostic"},
+    {"id":"20260907_large_gain_strategy_audit_r01","family":"baseline_and_other","kind":"single","state":"historical","execution_status":"completed","report":"experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/experiment.json","decision":"Two-sided quality error budget; dense patch normality proposed; no achieved improvement"},
+    {"id":"20260907_dino_only_submission_r01","family":"dino","kind":"single","state":"historical","execution_status":"completed","report":"experiments/dino/reports/20260907_dino_only_submission_r01/experiment.json","decision":"Requested single DINO CSV,669 test rows validated; no LB score yet"},
+    {"id":"20260907_neargood_submission_r01","family":"siglip","kind":"single","state":"historical","execution_status":"completed","report":"experiments/siglip/reports/20260907_neargood_submission_r01/experiment.json","decision":"User LB14.2531559311, -.329915 versus previous best; not promoted"},
+    {"id":"20260907_neargood_fold2_r01","family":"siglip","kind":"single","state":"historical","execution_status":"completed","report":"experiments/siglip/reports/20260907_neargood_fold2_r01/experiment.json","decision":"Epoch1 score14.5247745, baseline14.5338205; no measured improvement"},
     {
       "id": "single19_openshape_compact",
       "state": "rejected",
@@ -656,7 +665,7 @@
       "decision": "Abstract-only OCR replacement mean delta +0.016582; no promotion"
     }
   ],
-  "updated_at": "2026-09-07T08:10:30Z",
+  "updated_at": "2026-09-07T10:26:30.268261+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -676,6 +685,7 @@
     }
   },
   "leaderboard_results": [
+    {"name":"siglip_neargood_single_fold2","experiment_id":"20260907_neargood_submission_r01","submission":"experiments/siglip/reports/20260907_neargood_submission_r01/submission_siglip_neargood.csv","submission_sha256":"7b30c316f9965cfa661810ff488cc0ddb22763de8de61c1625e1b9440d64464e","leaderboard_score":14.25315593108785,"platform_reported_at":"2026-09-07T12:13:00+03:00","source":"User-reported following requested export","delta_vs_previous_best_lb":-0.3299152491917776,"kind":"single-fold SigLIP near-good, not full refit"},
     {
       "name": "stat_full_catboost",
       "submission": "experiments/tabular/models/models_stat_v1/full_train/submission.csv",
@@ -778,6 +788,14 @@
     }
   ],
   "recorded_experiments": [
+    {"id":"20260907_nested_hardcase_finetune_fold1_r01","source":"experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/results.json","runs":[{"variant":"control","seed":42,"metric_key":"evaluations.control.cross_calibrated.score","score":13.47110444123432},{"variant":"weighted","seed":42,"metric_key":"evaluations.weighted.cross_calibrated.score","score":13.509436107021928}],"metrics":[["comparisons.weighted.delta_score",0.038331665787607605],["comparisons.weighted_quality_fixed_defects.delta_score",0.062343343132001294]],"protocol":"Fixed one-epoch matched pair on originalfold1, shared three-way cross-calibration; historical development features; no new best or LB claim"},
+    {"id":"20260907_dino_conditional_patchmaps_screen_r01","source":"experiments/dino/reports/20260907_dino_conditional_patchmaps_screen_r01/results.json","runs":[],"metrics":[["comparisons.aligned_vs_shuffled.quality_f1_times10_mean_delta",0.0],["comparisons.aligned_vs_zero.quality_f1_times10_mean_delta",-0.029976058735293187]],"protocol":"Fixed reused screen with paired map arms; identical final aligned/shuffled quality decisions, not proof of identical representations"},
+    {"id":"20260907_dino_patch_normality_screen_r01","source":"experiments/dino/reports/20260907_dino_patch_normality_screen_r01/screen_results.json","runs":[],"metrics":[["comparisons.patch_vs_global_reference.quality_f1_times10_mean_delta",0.04065678167474551],["comparisons.patch_vs_zero.quality_f1_times10_mean_delta",0.019961583764357416]],"protocol":"Matched fixed development screen, identical defect decisions; two positive seeds but bootstrap intervals include zero"},
+    {"id":"20260907_nested_quality_hardcases_r01","source":"experiments/siglip/reports/20260907_nested_quality_hardcases_r01/results.json","runs":[],"metrics":[["rows",5999]],"protocol":"Inner-OOF teacher mining and warmstart preparation only; no student score"},
+    {"id":"20260907_global_normal_reference_probe_r01","source":"experiments/dino/reports/20260907_global_normal_reference_probe_r01/results.json","runs":[],"metrics":[["screen_quality.average_precision",0.5890844149915347],["screen_quality.roc_auc",0.8900979004482189],["screen_quality.f1",0.5901639344262295]],"protocol":"Feature-only quality retrieval probe, train1553/cal500/screen1021, independent reference bank; no competition-score improvement claim"},
+    {"id":"20260907_large_gain_strategy_audit_r01","source":"experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/results.json","runs":[],"metrics":[["quality_confusion.fp",146],["quality_confusion.fn",114],["near_good_weight_audit.selected_fraction",0.8622654155495979]],"protocol":"Diagnostic oracle error budgets on reused fold0 OOF; no new model or score claim"},
+    {"id":"20260907_dino_only_submission_r01","source":"experiments/dino/reports/20260907_dino_only_submission_r01/results.json","runs":[],"metrics":[],"protocol":"Test export only; hashed fold1 DINO predictions, saved calibration; no new local or LB score"},
+    {"id":"20260907_neargood_fold2_r01","source":"experiments/siglip/models/20260907_neargood_fold2_r01/history.json","runs":[{"seed":42,"variant":"epoch1","metric_key":"[0].metrics.score","score":14.524774515230934}],"metrics":[],"protocol":"fold2 same-held threshold calibration diagnostic, not independent test"},
     {
       "id": "clip_l224_head",
       "source": "reports/clip_l224_head/results.json",

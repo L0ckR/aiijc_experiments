@@ -1,0 +1,22 @@
+{
+  "output": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01",
+  "models": "experiments/dino/models/20260907_dino_patch_normality_screen_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "package": "reports/single19_sam_package/data.npz",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "renders": "data/AIC_data/train",
+  "global_cache": "data/dinov2_b336",
+  "backbone": "vit_base_patch14_dinov2.lvd142m",
+  "revision": "4685c99dabffe5affac90bd99dbffd25801ae58d",
+  "image_size": 336,
+  "reference_fold": 2,
+  "foreground_threshold": 0.25,
+  "neighbors": 5,
+  "seeds": [42, 43],
+  "epochs": 8,
+  "batch_size": 64,
+  "learning_rate": 0.0005,
+  "weight_decay": 0.01,
+  "head_protocol": "Paired quality heads on identical global DINO/geometry with zero versus normal-reference features; common independent defect head; fixed final epoch. No screen model selection."
+}

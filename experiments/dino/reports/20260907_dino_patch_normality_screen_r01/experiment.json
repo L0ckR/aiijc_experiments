@@ -1,0 +1,19 @@
+{
+  "id": "20260907_dino_patch_normality_screen_r01",
+  "family": "dino", "kind": "single",
+  "hypothesis": "Spatial DINO distances to semantically matched independent good objects provide quality evidence beyond global descriptors.",
+  "baseline_id": "matched_dino_global_quality_head",
+  "created_at": null, "updated_at": "2026-09-07T10:04:01Z",
+  "state": "historical", "execution_status": "completed", "decision": "Small positive candidate: mean+.019962 versus zero and+.040657 versus global-reference control; both bootstrap intervals include zero. No submission or large gain.",
+  "protocol": {
+    "data": "AIC_data train", "target": "quality with common fixed ten-defect predictions",
+    "split": "fixed manifest train1553 fold2, cal500/screen1021 fold1; reference good bank from fold2 outside all manifest IDs",
+    "fold": 1, "seed": [42, 43],
+    "preprocessing": "Frozen original DINOv2-B336 24x24 patch tokens, full six views, foreground occupancy >=.25; top5 global good references",
+    "calibration": "Calibration labels only; fixed final training epoch; no screen hyperparameter selection",
+    "metric": "10*qualityF1+10*support-weighted10defectF1"
+  },
+  "provenance": {"command": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/command.txt", "config": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/config.json", "device": "local CUDA extraction; CPU head training", "modified_code": ["scripts/extract_dino_patch_normality.py", "src/dino_patch_normality.py"]},
+  "artifacts": {"config": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/config.json", "extraction_log": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/extraction.log", "extraction_results": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/extraction_results.json", "results": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/screen_results.json", "report": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/README.md", "head_config": "experiments/dino/reports/20260907_dino_patch_normality_screen_r01/screen_config.json"},
+  "observations": ["Preparation timestamp not captured. Extraction completed at09:51:19 UTC; trainer completion and source/input hashes verified subsequently.", "Bank uses223 additional labelled training-support objects outside all3074 query IDs. Both reference arms have the same support data.", "Existing pooled dense SigLIP and global kNN experiments do not implement this reference patch comparison. Reused development screen is not a pristine holdout.", "Two synthetic spatial contracts passed, and saved defect probabilities, thresholds and decisions were independently checked identical across arms. pytest is unavailable; tests invoked through runpy."]
+}

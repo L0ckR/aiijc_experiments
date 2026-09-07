@@ -1,0 +1,11 @@
+{
+  "id":"20260907_neargood_fold2_r01", "family":"siglip", "kind":"single",
+  "hypothesis":"Quality-specific emphasis on good and single-defect objects improves image fine-tuning over the same-fold metric baseline.",
+  "baseline_id":"20260907_siglip_metric_finetune_fold2_r02",
+  "created_at":"2026-09-07T08:30:23Z", "updated_at":"2026-09-07T08:30:23Z",
+  "state":"historical", "execution_status":"completed", "decision":"Fixed epoch1 completed; same-fold calibrated score14.5247745 vs baseline14.5338205; no measured improvement.",
+  "protocol":{"data":"AIC_data train", "target":"11 labels", "fold":2,"seed":42,"split":"experiments/baseline_and_other/models/models/folds.csv", "preprocessing":"original six views,384px,source-head train-fitted geometry", "training":"last4 SigLIP blocks, metric BCE, quality factor2 for <=1 defect, normalized using train population; fixed epoch1 with 3epoch scheduler", "calibration":"runner same-held calibration diagnostic only; require separate cross-calibration before comparison", "metric":"10*qualityF1+10*support-weighted defectF1"},
+  "provenance":{"commit":"ba0d2c7e92b269e2206e1282d983ab1d29a26314","modified_code":"scripts/finetune_dinov2.py", "device":"local RTX4070 16GiB", "command":"experiments/siglip/reports/20260907_neargood_fold2_r01/command.txt"},
+  "artifacts":{"smoke":"experiments/siglip/models/20260907_neargood_fold2_smoke_r01/config.json", "models":"experiments/siglip/models/20260907_neargood_fold2_r01", "results":"experiments/siglip/models/20260907_neargood_fold2_r01/history.json"},
+  "observations":["GPU two-step smoke passed: finite nonzero backbone update1.0252e-5, peak2.748GB. No measured quality gain yet.","Label strata only; not OOF hard-error mining. No validation-based epoch search permitted for promotion."]
+}

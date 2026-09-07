@@ -1,0 +1,247 @@
+{
+  "id": "20260907_global_normal_reference_probe_r01",
+  "status": "completed",
+  "execution": {
+    "cpu_only": true,
+    "gpu": false,
+    "threads": 2
+  },
+  "method": "Frozen DINO global descriptor: mean six views then L2 normalize; exact cosine retrieval into separately labelled fold2 good/low reference banks; L2 logistic quality probe fitted only on manifest train.",
+  "split": {
+    "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "counts": {
+      "train": 1553,
+      "calibration": 500,
+      "screen": 1021
+    },
+    "original_folds": {
+      "train": 2,
+      "calibration": 1,
+      "screen": 1
+    },
+    "reference_rule": "all original fold2 IDs excluding every manifest ID"
+  },
+  "checks": {
+    "query_ids_unique": true,
+    "reference_query_overlap": 0,
+    "reference_all_original_fold2": true,
+    "descriptor_shape": [
+      8964,
+      6,
+      1536
+    ],
+    "feature_shape": [
+      3074,
+      15
+    ]
+  },
+  "banks": {
+    "quality_good": {
+      "bank_rows": 223,
+      "top1_unique_references": 207,
+      "top1_reference_coverage": 0.9282511210762332,
+      "top1_cosine_quantiles": {
+        "min": 0.357419490814209,
+        "median": 0.7237370610237122,
+        "p95": 0.8694826751947403,
+        "max": 0.9294652938842773
+      }
+    },
+    "quality_low": {
+      "bank_rows": 1220,
+      "top1_unique_references": 894,
+      "top1_reference_coverage": 0.7327868852459016,
+      "top1_cosine_quantiles": {
+        "min": 0.43944719433784485,
+        "median": 0.7805474102497101,
+        "p95": 0.9377157479524613,
+        "max": 0.9928319454193115
+      }
+    }
+  },
+  "features": {
+    "names": [
+      "good_cosine_top1",
+      "good_distance_top1",
+      "good_cosine_top5",
+      "good_distance_top5",
+      "good_cosine_top20",
+      "good_distance_top20",
+      "low_cosine_top1",
+      "low_distance_top1",
+      "low_cosine_top5",
+      "low_distance_top5",
+      "low_cosine_top20",
+      "low_distance_top20",
+      "good_minus_low_cosine_top1",
+      "good_minus_low_cosine_top5",
+      "good_minus_low_cosine_top20"
+    ],
+    "train_feature_mean": {
+      "good_cosine_top1": 0.7099074721336365,
+      "good_distance_top1": 0.29009267687797546,
+      "good_cosine_top5": 0.6735576391220093,
+      "good_distance_top5": 0.3264426290988922,
+      "good_cosine_top20": 0.6248102188110352,
+      "good_distance_top20": 0.375189870595932,
+      "low_cosine_top1": 0.7806459069252014,
+      "low_distance_top1": 0.21935369074344635,
+      "low_cosine_top5": 0.7501237988471985,
+      "low_distance_top5": 0.24987615644931793,
+      "low_cosine_top20": 0.7142072916030884,
+      "low_distance_top20": 0.2857929468154907,
+      "good_minus_low_cosine_top1": -0.0707390233874321,
+      "good_minus_low_cosine_top5": -0.07656657695770264,
+      "good_minus_low_cosine_top20": -0.08939718455076218
+    },
+    "model": {
+      "kind": "StandardScaler + LogisticRegression",
+      "C": 1.0,
+      "class_weight": null
+    }
+  },
+  "calibration": {
+    "rows": 500,
+    "objective": "quality F1",
+    "threshold": 0.27098849415779114,
+    "best_f1": 0.5591397849462365
+  },
+  "screen_quality": {
+    "average_precision": 0.5890844149915347,
+    "roc_auc": 0.8900979004482189,
+    "f1": 0.5901639344262295,
+    "positive_count": 157,
+    "predicted_positive_count": 209,
+    "threshold": 0.27098849415779114
+  },
+  "screen_defect_strata": [
+    {
+      "target": "OUTPUT:abstract",
+      "positive_count": 137,
+      "quality_probability_ap": 0.09052246642461376,
+      "quality_probability_auc": 0.30535555041780893,
+      "quality_probability_mean_positive": 0.0542270764708519,
+      "quality_probability_mean_negative": 0.15908826887607574,
+      "good_minus_low_top20_mean_positive": -0.13992278277873993,
+      "good_minus_low_top20_mean_negative": -0.08337719738483429
+    },
+    {
+      "target": "OUTPUT:artifacts",
+      "positive_count": 50,
+      "quality_probability_ap": 0.044480657066114426,
+      "quality_probability_auc": 0.4448197734294542,
+      "quality_probability_mean_positive": 0.12029967457056046,
+      "quality_probability_mean_negative": 0.146290585398674,
+      "good_minus_low_top20_mean_positive": -0.10024866461753845,
+      "good_minus_low_top20_mean_negative": -0.09048653393983841
+    },
+    {
+      "target": "OUTPUT:intersection",
+      "positive_count": 13,
+      "quality_probability_ap": 0.019988908275113636,
+      "quality_probability_auc": 0.6700244200244201,
+      "quality_probability_mean_positive": 0.18337573111057281,
+      "quality_probability_mean_negative": 0.1445230394601822,
+      "good_minus_low_top20_mean_positive": -0.057689208537340164,
+      "good_minus_low_top20_mean_negative": -0.09139375388622284
+    },
+    {
+      "target": "OUTPUT:lowpoly",
+      "positive_count": 127,
+      "quality_probability_ap": 0.2156262455975162,
+      "quality_probability_auc": 0.7360443199633603,
+      "quality_probability_mean_positive": 0.24767239391803741,
+      "quality_probability_mean_negative": 0.1304348260164261,
+      "good_minus_low_top20_mean_positive": -0.046986378729343414,
+      "good_minus_low_top20_mean_negative": -0.0972120612859726
+    },
+    {
+      "target": "OUTPUT:noisy",
+      "positive_count": 292,
+      "quality_probability_ap": 0.20874825821672496,
+      "quality_probability_auc": 0.3358090459815472,
+      "quality_probability_mean_positive": 0.06877647340297699,
+      "quality_probability_mean_negative": 0.17555610835552216,
+      "good_minus_low_top20_mean_positive": -0.10810165852308273,
+      "good_minus_low_top20_mean_negative": -0.0841003805398941
+    },
+    {
+      "target": "OUTPUT:open",
+      "positive_count": 62,
+      "quality_probability_ap": 0.04431577856879944,
+      "quality_probability_auc": 0.3586397120656598,
+      "quality_probability_mean_positive": 0.067526675760746,
+      "quality_probability_mean_negative": 0.15002763271331787,
+      "good_minus_low_top20_mean_positive": -0.11923443526029587,
+      "good_minus_low_top20_mean_negative": -0.08913693577051163
+    },
+    {
+      "target": "OUTPUT:partial",
+      "positive_count": 43,
+      "quality_probability_ap": 0.044684346958515246,
+      "quality_probability_auc": 0.5656774623103629,
+      "quality_probability_mean_positive": 0.11203128099441528,
+      "quality_probability_mean_negative": 0.14646808803081512,
+      "good_minus_low_top20_mean_positive": -0.07513350248336792,
+      "good_minus_low_top20_mean_negative": -0.09166065603494644
+    },
+    {
+      "target": "OUTPUT:scale",
+      "positive_count": 13,
+      "quality_probability_ap": 0.012648345499031082,
+      "quality_probability_auc": 0.49511599511599513,
+      "quality_probability_mean_positive": 0.09235578030347824,
+      "quality_probability_mean_negative": 0.14569693803787231,
+      "good_minus_low_top20_mean_positive": -0.08928524702787399,
+      "good_minus_low_top20_mean_negative": -0.09098626673221588
+    },
+    {
+      "target": "OUTPUT:set",
+      "positive_count": 107,
+      "quality_probability_ap": 0.10941919953849052,
+      "quality_probability_auc": 0.5488762551381419,
+      "quality_probability_mean_positive": 0.13549543917179108,
+      "quality_probability_mean_negative": 0.14613252878189087,
+      "good_minus_low_top20_mean_positive": -0.07619982212781906,
+      "good_minus_low_top20_mean_negative": -0.09269309043884277
+    },
+    {
+      "target": "OUTPUT:simple",
+      "positive_count": 221,
+      "quality_probability_ap": 0.16067050663118682,
+      "quality_probability_auc": 0.36359162895927605,
+      "quality_probability_mean_positive": 0.07081060111522675,
+      "quality_probability_mean_negative": 0.16551750898361206,
+      "good_minus_low_top20_mean_positive": -0.11827293038368225,
+      "good_minus_low_top20_mean_negative": -0.08342068642377853
+    },
+    {
+      "target": "OUTPUT:quality",
+      "positive_count": 157,
+      "quality_probability_ap": 0.5890844149915347,
+      "quality_probability_auc": 0.8900979004482189,
+      "quality_probability_mean_positive": 0.4129197299480438,
+      "quality_probability_mean_negative": 0.09633650630712509,
+      "good_minus_low_top20_mean_positive": -0.024773869663476944,
+      "good_minus_low_top20_mean_negative": -0.10299232602119446
+    }
+  ],
+  "source_sha256": {
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/dino/reports/20260907_global_normal_reference_probe_r01/config.json": "fba46ff77d64c393ca7ead070546d97c5889b2a260af9608b0dfea992e46ff57",
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/probe_global_normal_reference.py": "5347375e2e069007085f596e86565e5bae1c3eb7b75816b17396deb631df12f6"
+  },
+  "versions": {
+    "python": "3.12.11",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "sklearn": "1.9.0"
+  },
+  "seconds": 1.036241578985937,
+  "peak_rss_mib": 681.87109375,
+  "note": "Feature-only retrieval feasibility diagnostic. Threshold is selected on calibration only. The fixed screen is reused development evidence; this does not estimate leaderboard performance or an incremental score gain."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "20260907_nested_quality_hardcases_r01", "family": "siglip", "kind": "single",
+  "hypothesis": "Use true inner-OOF quality confusion to construct a narrow training emphasis without exposing outer-fold labels to teachers.",
+  "baseline_id": "20260907_neargood_fold2_r01",
+  "created_at": "2026-09-07T09:58:29.701978+00:00", "updated_at": "2026-09-07T10:04:01Z",
+  "state": "historical", "execution_status": "completed", "decision": "Training support prepared:692/5999 objects emphasized, mean weights1 separately by class. No student gain measured by this experiment.",
+  "protocol": {"data": "AIC_data train", "target": "quality", "fold": 1, "seed": 2026,
+    "split": "Teacher fitfold0 predictsfold2; teacher fitfold2 predictsfold0; outerfold1 excluded from all teacher fitting and scoring",
+    "preprocessing": "Frozen SigLIP SO400M384; each teacher's geometry cleaner and normalization fitted only on its own training fold",
+    "calibration": "OOF ranking determines difficulty; descriptive F1 is not a tuned student score",
+    "metric": "Teacher quality AP/F1 descriptive; future student uses10*qualityF1+10*weighted-defectF1"},
+  "provenance": {"device": "CPU,3 threads", "command": "experiments/siglip/reports/20260907_nested_quality_hardcases_r01/command.txt", "warmstart_command": "experiments/siglip/reports/20260907_nested_quality_hardcases_r01/warmstart_command.txt", "modified_code": ["scripts/build_nested_quality_hardcases.py", "scripts/prepare_nested_quality_warmstart.py"]},
+  "artifacts": {"config": "experiments/siglip/reports/20260907_nested_quality_hardcases_r01/config.json", "results": "experiments/siglip/reports/20260907_nested_quality_hardcases_r01/results.json", "weights": "experiments/siglip/reports/20260907_nested_quality_hardcases_r01/quality_sample_weights.csv", "warmstart_results": "experiments/siglip/reports/20260907_nested_quality_hardcases_r01/warmstart_results.json", "warmstart": "experiments/siglip/models/20260907_nested_quality_hardcases_r01/initial_head/fold_1.pt"},
+  "observations": ["Actual outer-train size5999, not5961 initially estimated. Heldfold1 contains2965 objects.", "Hard groups:183/914 good and509/5085 bad. Selected weights2.142188 and2.499590 after within-class normalization; other weights.714063 and.833197.", "Top-ranked bad objects are difficult cases, not all necessarily binary false positives.", "Warmstart is a separately recorded fixed40epoch full11 BCE head on all5999 outer-train rows, with no heldfold1 evaluation or checkpoint selection.", "Legacy selection path in the executed configuration is a real pre-existing directory; its bytes match canonical experiments/tabular/models/models_stat_v1/selection.json. No root symlink created.", "CPU teacher checkpoints retain the primary diagnostic runner layout beside results; GPU warmstart/student weights use canonical models directories."]
+}

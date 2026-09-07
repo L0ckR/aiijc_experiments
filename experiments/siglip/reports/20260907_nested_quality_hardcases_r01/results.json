@@ -1,0 +1,137 @@
+{
+  "status": "completed",
+  "created_at": "2026-09-07T09:58:29.701978+00:00",
+  "completed_at": "2026-09-07T09:58:42.843598+00:00",
+  "outer_held_fold": 1,
+  "rows": 5999,
+  "teacher_protocol": {
+    "cache": "data/siglip2_so400m384",
+    "targets": [
+      "OUTPUT:quality"
+    ],
+    "teachers": [
+      {
+        "fit_fold": 0,
+        "score_fold": 2,
+        "checkpoint": "teacher_fit0_score2.pt",
+        "ids_and_norm_stats": "teacher_fit0_score2_ids.npz"
+      },
+      {
+        "fit_fold": 2,
+        "score_fold": 0,
+        "checkpoint": "teacher_fit2_score0.pt",
+        "ids_and_norm_stats": "teacher_fit2_score0_ids.npz"
+      }
+    ],
+    "seed": 2026,
+    "epochs": 8,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "loss": "quality BCE with sqrt positive weight; final epoch only"
+  },
+  "checks": {
+    "outer_rows_predicted": 0,
+    "nonouter_rows_predicted_once": 5999,
+    "csv_rows_only_nonouter": true,
+    "fold1_labels_not_used_in_teachers": true,
+    "gpu": false
+  },
+  "selection": {
+    "good": {
+      "fraction": 0.2,
+      "ranking": "lowest OOF quality probability"
+    },
+    "bad": {
+      "fraction": 0.1,
+      "ranking": "highest OOF quality probability"
+    },
+    "selected_multiplier": 3.0,
+    "class_normalized_weights": {
+      "good": {
+        "raw_mean": 1.400437593460083,
+        "normalized_mean": 1.0000001192092896,
+        "selected_weight": 2.1421875662362457,
+        "other_weight": 0.7140625220787485
+      },
+      "bad": {
+        "raw_mean": 1.200196623802185,
+        "normalized_mean": 1.0,
+        "selected_weight": 2.499590434187437,
+        "other_weight": 0.8331968113958124
+      }
+    },
+    "counts": [
+      {
+        "class": "good",
+        "quality_value": 1,
+        "rows": 914,
+        "fraction": 0.2,
+        "selected_rows": 183,
+        "ranking": "lowest"
+      },
+      {
+        "class": "bad",
+        "quality_value": 0,
+        "rows": 5085,
+        "fraction": 0.1,
+        "selected_rows": 509,
+        "ranking": "highest"
+      }
+    ]
+  },
+  "descriptive_inner_oof": {
+    "quality_ap": 0.7332836518929561,
+    "quality_f1_at_0_5": 0.6738148984198645,
+    "note": "Teacher predictions are nested relative to outer fold1, but this is mining evidence rather than a student-model gain estimate."
+  },
+  "teacher_results": [
+    {
+      "fit_fold": 0,
+      "score_fold": 2,
+      "fit_rows": 3003,
+      "score_rows": 2996,
+      "fit_quality_positive": 457,
+      "score_quality_positive": 457,
+      "final_epoch_loss": 0.031197962073728124,
+      "training_fixed_threshold": 0.7328568696975708,
+      "score_quality_ap": 0.7248716765244403,
+      "score_quality_f1": 0.6337349397590362
+    },
+    {
+      "fit_fold": 2,
+      "score_fold": 0,
+      "fit_rows": 2996,
+      "score_rows": 3003,
+      "fit_quality_positive": 457,
+      "score_quality_positive": 457,
+      "final_epoch_loss": 0.03186564593318295,
+      "training_fixed_threshold": 0.6861463785171509,
+      "score_quality_ap": 0.7462161784156939,
+      "score_quality_f1": 0.6642335766423357
+    }
+  ],
+  "source_sha256": {
+    "experiments/siglip/reports/20260907_nested_quality_hardcases_r01/config.json": "f1285308199f8908aa948340e34c653d15c83116f01cdd612513b3ebd99e9592",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "models_stat_v1/selection.json": "da740001c6ca961beff6f207fe2361460c0b5d87fe259b19e5b6f78c892ea1eb",
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/build_nested_quality_hardcases.py": "059825209b1057aafc280e03b38640ec12237aa75f7bb2e0bf902522669c9f0c",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5"
+  },
+  "versions": {
+    "python": "3.12.11",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "torch": "2.14.0+cu130",
+    "sklearn": "1.9.0"
+  },
+  "cpu_threads": 3,
+  "gpu": false,
+  "seconds": 13.268017191032413,
+  "note": "Hard denotes tail-ranked nested-teacher probability within the true quality class, not confirmed teacher error. No fold1 row is teacher-fitted, teacher-scored, or mined."
+}

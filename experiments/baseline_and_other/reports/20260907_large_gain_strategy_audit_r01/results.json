@@ -1,0 +1,120 @@
+{
+  "rows": 3003,
+  "baseline": {
+    "quality_f1": 0.7251585623678647,
+    "artefacts_f1": 0.7036484060555002,
+    "score": 14.288069684233648
+  },
+  "quality_confusion": {
+    "tp": 343,
+    "fp": 146,
+    "fn": 114,
+    "tn": 2400
+  },
+  "oracle_repairs": [
+    {
+      "kind": "remove_fp",
+      "corrected_objects": 20,
+      "oracle_score_delta": 0.15662171973388084
+    },
+    {
+      "kind": "recover_fn",
+      "corrected_objects": 20,
+      "oracle_score_delta": 0.26394232663191275
+    },
+    {
+      "kind": "remove_fp",
+      "corrected_objects": 40,
+      "oracle_score_delta": 0.3201583056811792
+    },
+    {
+      "kind": "recover_fn",
+      "corrected_objects": 40,
+      "oracle_score_delta": 0.5171770538061402
+    },
+    {
+      "kind": "remove_fp",
+      "corrected_objects": 60,
+      "oracle_score_delta": 0.49107803320623056
+    },
+    {
+      "kind": "recover_fn",
+      "corrected_objects": 60,
+      "oracle_score_delta": 0.7603428057448145
+    },
+    {
+      "kind": "remove_fp",
+      "corrected_objects": 80,
+      "oracle_score_delta": 0.6698924363675438
+    },
+    {
+      "kind": "recover_fn",
+      "corrected_objects": 80,
+      "oracle_score_delta": 0.9940284114090723
+    }
+  ],
+  "oracle_defect_budgets": [
+    {
+      "defects": [
+        "simple"
+      ],
+      "quality_false_positives_with_any": 47,
+      "oracle_quality_only_score_delta": 0.37911515496428905
+    },
+    {
+      "defects": [
+        "lowpoly"
+      ],
+      "quality_false_positives_with_any": 45,
+      "oracle_quality_only_score_delta": 0.3621768624478783
+    },
+    {
+      "defects": [
+        "noisy"
+      ],
+      "quality_false_positives_with_any": 42,
+      "oracle_quality_only_score_delta": 0.3369099515425926
+    },
+    {
+      "defects": [
+        "simple",
+        "lowpoly",
+        "noisy"
+      ],
+      "quality_false_positives_with_any": 116,
+      "oracle_quality_only_score_delta": 1.0134746172852083
+    },
+    {
+      "defects": [
+        "open",
+        "artifacts"
+      ],
+      "quality_false_positives_with_any": 25,
+      "oracle_quality_only_score_delta": 0.19684000064274265
+    },
+    {
+      "defects": [
+        "intersection",
+        "scale"
+      ],
+      "quality_false_positives_with_any": 12,
+      "oracle_quality_only_score_delta": 0.09316812364469484
+    }
+  ],
+  "near_good_weight_audit": {
+    "train_rows": 5968,
+    "selected_rows": 5146,
+    "selected_fraction": 0.8622654155495979,
+    "effective_selected_weight": 1.073960770199748,
+    "effective_other_weight": 0.536980385099874
+  },
+  "source_sha256": {
+    "experiments/siglip/models/models_siglip2_metric_finetune_v1/oof_image_fold_0.csv": "b72ebcc3c579bcb2c631bbcdc042b31ea3d5fb0881973c852cd0ae781bd91ac3",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/baseline_and_other/reports/20260907_large_gain_strategy_audit_r01/config.json": "57bf8e87f3cb23a4304c8bf9d12e3870645aee17f1d30d45a45f293f2e5bc4f4",
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/audit_large_gain_priorities.py": "43e17952ec3086eef618c63368c9076b151c95db5eb8cfc8e33c8b77d33009e1"
+  },
+  "finished_at": "2026-09-07T09:34:59.346416+00:00",
+  "limitations": "Reused original-fold0 OOF development predictions with three-way cross-calibration. Oracle repairs assume no new errors and do not measure an achievable or validated gain; overlapping defect budgets are not additive. No training or test/LB fitting."
+}

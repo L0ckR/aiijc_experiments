@@ -54,10 +54,16 @@ def main():
     ap.add_argument('--normal-flip',action='store_true',
         help='Train-only foreground normal reflection; preserve white background')
     ap.add_argument('--loss',choices=['bce','metric'],default='bce')
+    ap.add_argument('--near-good-weight',type=float,default=1.,help='Quality-only weight for good and single-defect training objects')
+    ap.add_argument('--quality-sample-weights',help='CSV of item_id,quality_loss_weight with exact training-only coverage')
     ap.add_argument('--grad-scale',type=float,default=65536.)
     ap.add_argument('--batch-size',type=int,default=1);ap.add_argument('--accumulation',type=int,default=8)
     ap.add_argument('--workers',type=int,default=4);args=ap.parse_args()
     epochs_to_run=execution_epochs(args.epochs,args.stop_after_epochs)
+    if not math.isfinite(args.near_good_weight) or args.near_good_weight < 1:
+        raise ValueError('near-good weight must be finite and >=1')
+    if args.quality_sample_weights and args.near_good_weight != 1:
+        raise ValueError('Use either external quality weights or near-good weights, not both')
     if args.gpu_memory_gib is not None and (not math.isfinite(args.gpu_memory_gib) or args.gpu_memory_gib<=0):raise ValueError('GPU allocator cap must be finite and positive')
     from src.pretrained_policy import require_open_weights,PINNED_REVISIONS
     require_open_weights(args.backbone)
@@ -78,6 +84,12 @@ def main():
     frame=pd.read_csv(root/'train.csv',dtype={'item_id':str})
     folds=pd.read_csv(model_path('models/folds.csv'),dtype={'item_id':str}).set_index('item_id').loc[frame.item_id,'fold'].to_numpy()
     tr=np.flatnonzero(folds!=fold);va=np.flatnonzero(folds==fold)
+    quality_weight_lookup=None
+    quality_weight_provenance=None
+    if args.quality_sample_weights:
+        from src.quality_sample_weights import load_quality_loss_weights
+        quality_weight_lookup,quality_weight_provenance=load_quality_loss_weights(args.quality_sample_weights,frame.iloc[tr].item_id)
+        (out/'quality_sample_weights.json').write_text(json.dumps(quality_weight_provenance,indent=2)+'\n')
     stat,_,_=assemble(root,'train');stat=cleaned_geometry(stat).loc[frame.item_id,saved['stat_columns']]
     values=stat.replace([np.inf,-np.inf],np.nan).to_numpy(np.float32)
     values=np.where(np.isnan(values),saved['stat_median'],values).astype(np.float32)
@@ -109,6 +121,10 @@ def main():
     from src.frozen_view_head import metric_label_weights
     loss_weights=(metric_label_weights(torch.from_numpy(y[tr])).to(device) if args.loss=='metric'
                   else torch.ones(11,device=device)/11)
+    quality_index=TARGET_COLUMNS.index('OUTPUT:quality')
+    defect_indices=[j for j in range(11) if j!=quality_index]
+    near_good=(y[tr][:,defect_indices].sum(1)<=1)
+    quality_normalizer=float(np.where(near_good,args.near_good_weight,1.).mean())
     scaler=torch.amp.GradScaler('cuda',enabled=device.type=='cuda',init_scale=args.grad_scale);history=[];best=-1.
     print('TRAINABLE',sum(p.numel() for p in model.parameters() if p.requires_grad),flush=True)
     for epoch in range(epochs_to_run):
@@ -123,7 +139,12 @@ def main():
         steps=min(args.smoke_steps,len(train)) if args.smoke_steps else len(train);running=0.;started=time.time()
         for step,batch in enumerate(train):
             if step>=steps:break
-            loss=(criterion(model(batch['images'].to(device),batch['geometry'].to(device)),batch['target'].to(device))*loss_weights).sum(1).mean()
+            targets=batch['target'].to(device)
+            element_loss=criterion(model(batch['images'].to(device),batch['geometry'].to(device)),targets)
+            quality_factors=(torch.tensor([quality_weight_lookup[str(item)] for item in batch['item_id']],device=device,dtype=element_loss.dtype)
+                if quality_weight_lookup is not None else torch.where(targets[:,defect_indices].sum(1)<=1,args.near_good_weight,1.)/quality_normalizer)
+            element_loss[:,quality_index]*=quality_factors
+            loss=(element_loss*loss_weights).sum(1).mean()
             if not torch.isfinite(loss):raise FloatingPointError('Nonfinite loss')
             window=min(args.accumulation,steps-(step//args.accumulation)*args.accumulation)
             scaler.scale(loss/window).backward();running+=loss.item()
@@ -154,13 +175,16 @@ def main():
         p=infer(model,valid,device,tta=False);a,r,t,metrics=optimize_quality_blend(y[va],p)
         history.append({'epoch':epoch+1,'metrics':metrics});(out/'history.json').write_text(json.dumps(history,indent=2))
         print('VALID',history[-1],flush=True)
+        pd.DataFrame(p,index=frame.iloc[va].item_id,columns=['p_'+c for c in TARGET_COLUMNS]).to_csv(out/f'oof_epoch_{epoch+1}_fold_{fold}.csv')
         if metrics['score']>best:
             best=metrics['score']
             state={k:v for k,v in saved.items() if k!='model'}
             state.update(model=model.state_dict(),image_size=image_size,unfreeze_blocks=args.unfreeze_blocks,
                 backbone=args.backbone,unfreeze_pool=args.unfreeze_pool,
                 quality_alpha=a,quality_rule=r,thresholds=t,metrics=metrics,source_head=args.head,
-                note='Single end-to-end image encoder + statistical geometry; same-fold warm start; validation-selected checkpoint.')
+                quality_sample_weights=quality_weight_provenance,
+                note=('Single end-to-end image encoder + statistical geometry; same-fold warm start; fixed single epoch.'
+                    if epochs_to_run==1 else 'Single end-to-end image encoder + statistical geometry; same-fold warm start; validation-selected checkpoint.'))
             torch.save(state,out/f'fold_{fold}.pt')
             pd.DataFrame(p,index=frame.iloc[va].item_id,columns=['p_'+c for c in TARGET_COLUMNS]).to_csv(out/f'oof_image_fold_{fold}.csv')
     print('FINISHED',out,flush=True)

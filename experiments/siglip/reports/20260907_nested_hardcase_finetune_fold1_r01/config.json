@@ -1,0 +1,11 @@
+{
+  "output": "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01",
+  "models": "experiments/siglip/models/20260907_nested_hardcase_finetune_fold1_r01",
+  "head": "experiments/siglip/models/20260907_nested_quality_hardcases_r01/initial_head/fold_1.pt",
+  "weights": "experiments/siglip/reports/20260907_nested_quality_hardcases_r01/quality_sample_weights.csv",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "fold": 1,
+  "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+  "protocol": "Matched fixed one-epoch control and quality-weighted students, same new fixed40epoch warm head and seed42, last4 blocks; scheduler horizon3. A separate two-step weighted smoke precedes both. No outer-held labels in teacher mining or warm-head training."
+}

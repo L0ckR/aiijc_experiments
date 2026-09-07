@@ -1,0 +1,17 @@
+{
+  "output": "experiments/siglip/reports/20260907_nested_quality_hardcases_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "cache": "data/siglip2_so400m384",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "selection": "models_stat_v1/selection.json",
+  "outer_held_fold": 1,
+  "seed": 2026,
+  "epochs": 8,
+  "batch_size": 64,
+  "learning_rate": 0.0005,
+  "weight_decay": 0.01,
+  "good_fraction": 0.2,
+  "bad_fraction": 0.1,
+  "selected_multiplier": 3.0
+}

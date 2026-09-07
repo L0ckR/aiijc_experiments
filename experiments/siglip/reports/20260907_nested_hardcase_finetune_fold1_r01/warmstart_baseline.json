@@ -1,0 +1,49 @@
+{
+  "status": "completed",
+  "rows": 2965,
+  "fold": 1,
+  "metrics": {
+    "cross_calibrated": {
+      "quality_f1": 0.6918103448275862,
+      "artefacts_f1": 0.6613976213561383,
+      "score": 13.532079661837244
+    },
+    "same_rows_tuned": {
+      "quality_f1": 0.713463751438435,
+      "artefacts_f1": 0.6744252304439248,
+      "score": 13.878889818823597
+    },
+    "per_label_f1": {
+      "OUTPUT:abstract": 0.7274881516587678,
+      "OUTPUT:artifacts": 0.34382566585956414,
+      "OUTPUT:intersection": 0.12698412698412698,
+      "OUTPUT:lowpoly": 0.5797101449275363,
+      "OUTPUT:noisy": 0.8321513002364066,
+      "OUTPUT:open": 0.2962962962962963,
+      "OUTPUT:partial": 0.5736434108527132,
+      "OUTPUT:scale": 0.2222222222222222,
+      "OUTPUT:set": 0.6259314456035767,
+      "OUTPUT:simple": 0.7053763440860215,
+      "OUTPUT:quality": 0.6918103448275862
+    }
+  },
+  "calibration_source": "scripts.evaluate_image_candidate.calibration_splits: 3-way MultilabelStratifiedKFold shuffle random_state=2026 within held fold1",
+  "checkpoint": "experiments/siglip/models/20260907_nested_quality_hardcases_r01/initial_head/fold_1.pt",
+  "checkpoint_fixed_before_held_evaluation": true,
+  "source_sha256": {
+    "experiments/siglip/reports/20260907_nested_hardcase_finetune_fold1_r01/config.json": "369e8f2b8b77b4a68a4e098c604e36a8783f19ac3635d70a788ec3183516a8df",
+    "experiments/siglip/models/20260907_nested_quality_hardcases_r01/initial_head/fold_1.pt": "b9c54589cce7d2bbea774f0fa1a20b2283972bd15c1243c3df5b9dc8a3da1008",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "/home/lockr/projects/ai_challenge_main_stage/scripts/evaluate_nested_warmstart.py": "118b6a6374993ef625caffee70d0c394fa0c55d853a41b2fa4eeb24dc9771264",
+    "scripts/compare_single_models.py": "76e61a4a5a4f6876824354281d8a1f739b8ad397af744b863d532f21e62eb966",
+    "scripts/evaluate_image_candidate.py": "53804853a74e16888e8028745ad0050aa401e9bd88b01e9924e88b1aadde5d83",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a"
+  },
+  "cpu_threads": 3,
+  "gpu": false,
+  "seconds": 2.740582683007233,
+  "note": "Contextual initial-model baseline only. Fold1 labels are used solely after the fixed warm-head checkpoint to evaluate probabilities and fit within-fold calibration; no model fitting or selection occurs."
+}
