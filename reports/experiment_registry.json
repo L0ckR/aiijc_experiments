@@ -1855,9 +1855,109 @@
       "report": "experiments/ensembles/reports/20260907_paqa_quality_fold0_r01/experiment.json",
       "registered_at": "2026-09-07T20:49:44.594521+00:00",
       "decision": "Retain a small positive fixed-quality recipe as development evidence: fold0 score +.047552/+.094478, both conditional CIs cross zero and raw quality AP worsens. No production or LB promotion."
+    },
+    {
+      "id": "20260908_surface_boundary_all_features_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "failed",
+      "report": "experiments/geometry/reports/20260908_surface_boundary_all_features_r01/experiment.json",
+      "registered_at": "2026-09-07T21:10:51.673926+00:00"
+    },
+    {
+      "id": "20260908_paqa_all_features_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260908_paqa_all_features_r01/experiment.json",
+      "registered_at": "2026-09-07T21:10:51.673926+00:00"
+    },
+    {
+      "id": "20260908_surface_boundary_all_features_r02",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260908_surface_boundary_all_features_r02/experiment.json",
+      "registered_at": "2026-09-07T21:16:11.000612+00:00"
+    },
+    {
+      "id": "20260908_fixed_test_geometry_replay_resource_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260908_fixed_test_geometry_replay_resource_r01/experiment.json",
+      "registered_at": "2026-09-07T21:16:54.123167+00:00"
+    },
+    {
+      "id": "20260908_zero_paqa_oof_refit_r01",
+      "family": "ensembles",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260908_zero_paqa_oof_refit_r01/experiment.json",
+      "registered_at": "2026-09-07T21:24:44.237546+00:00"
+    },
+    {
+      "id": "20260908_new_signal_oof_refit_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260908_new_signal_oof_refit_r01/experiment.json",
+      "registered_at": "2026-09-07T21:42:05.729009+00:00"
+    },
+    {
+      "id": "20260908_production_new_signals_blend_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "failed",
+      "report": "experiments/ensembles/reports/20260908_production_new_signals_blend_r01/experiment.json",
+      "registered_at": "2026-09-07T21:42:05.729009+00:00"
+    },
+    {
+      "id": "20260908_shared_audit_review_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/experiment.json",
+      "registered_at": "2026-09-07T21:42:05.729009+00:00"
+    },
+    {
+      "id": "20260908_production_new_signals_blend_r02",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260908_production_new_signals_blend_r02/experiment.json",
+      "registered_at": "2026-09-07T21:48:31.516744+00:00",
+      "decision": "Exploratory PAQA quality-only candidate; +0.030771 reused-development score, conditional CI crosses zero. Surface additions rejected for this blend; best LB preserved."
+    },
+    {
+      "id": "20260908_complementarity_baseline_replay_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "failed",
+      "report": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r01/experiment.json",
+      "registered_at": "2026-09-07T21:52:27.972728+00:00"
+    },
+    {
+      "id": "20260908_complementarity_baseline_replay_r02",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/experiment.json",
+      "registered_at": "2026-09-07T21:55:28.166776+00:00"
     }
   ],
-  "updated_at": "2026-09-07T20:52:12.381668+00:00",
+  "updated_at": "2026-09-07T21:58:14.181709+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -12184,6 +12284,304 @@
           0.7015965299810297
         ]
       ]
+    },
+    {
+      "id": "20260908_paqa_all_features_r01",
+      "source": "experiments/geometry/reports/20260908_paqa_all_features_r01/complete.json",
+      "protocol": {
+        "seed": 123456,
+        "new_rows": 3556,
+        "missing_train": 2887,
+        "test": 669,
+        "reused_train": 6077,
+        "all_train": 8964,
+        "cpu_prep_workers": 2,
+        "GPU_workers": 1,
+        "labels_read": false,
+        "calibration": null,
+        "score_measured": false
+      },
+      "metrics": [
+        [
+          "rows",
+          9633
+        ],
+        [
+          "train_rows",
+          8964
+        ],
+        [
+          "test_rows",
+          669
+        ],
+        [
+          "new_rows",
+          3556
+        ],
+        [
+          "seconds",
+          382.84855127800256
+        ],
+        [
+          "peak_bytes",
+          378887680
+        ]
+      ]
+    },
+    {
+      "id": "20260908_fixed_test_geometry_replay_resource_r01",
+      "source": "experiments/geometry/reports/20260908_fixed_test_geometry_replay_resource_r01/complete.json",
+      "protocol": {
+        "labels_read": false,
+        "fit_new_parameters": false,
+        "test_rows": 669,
+        "transform": "saved columns/median/mean/std/selected mask; clip[-10,10]"
+      },
+      "metrics": [
+        [
+          "rows",
+          669
+        ]
+      ]
+    },
+    {
+      "id": "20260908_zero_paqa_oof_refit_r01",
+      "source": "experiments/ensembles/reports/20260908_zero_paqa_oof_refit_r01/results.json",
+      "protocol": {
+        "rows": 8964,
+        "test_rows": 669,
+        "original_folds": [
+          0,
+          1,
+          2
+        ],
+        "seeds": [
+          42,
+          43
+        ],
+        "paqa": "train-only StandardScaler; 11 balanced liblinear LR C=.1 maxiter1000 seed42",
+        "zero_head": "FrozenViewHead2304+766+40zero; fixed6epochs cosineTmax8, B64 AdamWlr.0005wd.01; same recipe for OOF/full8964",
+        "calibration": "None; raw OOF/test predictions only; no checkpoint selection in this run",
+        "preprocessing": "Preserved g766 transform; fold-local PAQA scaling; zero40 inert",
+        "metric": "No challenge selection here; scoring belongs to production blend",
+        "limitations": "Historical feature transform/recipe and folds reused development; no claim of pristine OOF"
+      },
+      "metrics": [
+        [
+          "rows",
+          8964
+        ],
+        [
+          "test_rows",
+          669
+        ],
+        [
+          "seconds",
+          129.62107277597534
+        ]
+      ]
+    },
+    {
+      "id": "20260908_surface_boundary_all_features_r02",
+      "source": "experiments/geometry/reports/20260908_surface_boundary_all_features_r02/complete.json",
+      "protocol": {
+        "rows": 9633,
+        "train_rows": 8964,
+        "test_rows": 669,
+        "labels_read": false,
+        "workers": 4,
+        "preprocessing": "same raw20/welded20 helper; known3074 reused bitexact, known16 recomputed bitexact",
+        "calibration": null,
+        "metric": "No challenge score; resource and parity only"
+      },
+      "metrics": [
+        [
+          "rows",
+          9633
+        ],
+        [
+          "train_rows",
+          8964
+        ],
+        [
+          "test_rows",
+          669
+        ],
+        [
+          "columns",
+          40
+        ],
+        [
+          "seconds",
+          1605.6037376199965
+        ]
+      ]
+    },
+    {
+      "id": "20260908_new_signal_oof_refit_r01",
+      "source": "experiments/ensembles/reports/20260908_new_signal_oof_refit_r01/results.json",
+      "protocol": {
+        "mode": "surface",
+        "rows": 8964,
+        "test_rows": 669,
+        "original_folds": [
+          0,
+          1,
+          2
+        ],
+        "seeds": [
+          42,
+          43
+        ],
+        "base_package": "Hash-pinned completed zero_paqa raw OOF/test package; its item IDs and fold assignments must replay exactly before surface training.",
+        "surface_block": "40 fixed surface-boundary features aligned by canonical Unicode item_id; per-fold mean/std fit on outer training rows only, clipped to [-10,10].",
+        "surface_head": "FrozenViewHead views2304 + g766 + surface40 (geometry width 806), width256; B64; BCE sqrt positive weights clipped [.75,6]; AdamW lr=.0005 wd=.01; cosine T_max=8; fixed 6 epochs.",
+        "replay_gates": "Before labels/training: input hashes, exact ID/fold alignment, historical surface-head and PAQA replay max_abs <=1e-6, and inherited base predictions SHA recorded in base results.",
+        "calibration": "None in this producer; raw OOF/test probabilities only.",
+        "metric": "No challenge score or blending decision in this run.",
+        "limitations": "Original folds and recipes have prior development use; any later OOF analysis is not pristine independent validation."
+      },
+      "metrics": [
+        [
+          "rows",
+          8964
+        ],
+        [
+          "test_rows",
+          669
+        ],
+        [
+          "seconds",
+          59.12932811299106
+        ]
+      ]
+    },
+    {
+      "id": "20260908_production_new_signals_blend_r02",
+      "source": "experiments/ensembles/reports/20260908_production_new_signals_blend_r02/results.json",
+      "protocol": {
+        "evaluation": "original fold0, 3003 reused development rows",
+        "fixed_arms": [
+          "baseline",
+          "surface_def10",
+          "surface_q10",
+          "paqa_q10",
+          "surface_both10",
+          "surface_def10_paqa_q10",
+          "zerohead_def10 diagnostic"
+        ],
+        "fixed_weight": 0.1,
+        "nested": "PAQA quality weight and mean-surface defect weight selected independently from [0,.05,.10] by inner three-fold cross-calibration within each outer-fit partition; lower weight wins ties",
+        "calibration": "quality and defect tensors calibrated separately; unchanged blocks copied exactly from stat10; final all-development recipe fitted only after nested OOF scoring",
+        "eligibility": "pooled delta > 0 and at least two of three partition deltas positive; rank eligible candidates by lower conditional-bootstrap bound then pooled delta; otherwise baseline",
+        "bootstrap": "1000 paired conditional resamples without refit",
+        "exports": "new submission.csv, strongest nonzero candidate_new_blend.csv, and immutable best_lb_reference.csv copy",
+        "exclusions": "DINO12 omitted; no additional source, label, or weight search"
+      },
+      "metrics": [
+        [
+          "baseline_metrics.score",
+          14.389712622909837
+        ],
+        [
+          "fixed_and_nested_records[0].metrics.score",
+          14.389712622909837
+        ],
+        [
+          "fixed_and_nested_records[0].delta",
+          0.0
+        ],
+        [
+          "fixed_and_nested_records[1].metrics.score",
+          14.351419709841817
+        ],
+        [
+          "fixed_and_nested_records[1].delta",
+          -0.03829291306801963
+        ],
+        [
+          "fixed_and_nested_records[2].metrics.score",
+          14.337188641461864
+        ],
+        [
+          "fixed_and_nested_records[2].delta",
+          -0.052523981447972545
+        ],
+        [
+          "fixed_and_nested_records[3].metrics.score",
+          14.420483584860435
+        ],
+        [
+          "fixed_and_nested_records[3].delta",
+          0.030770961950597808
+        ],
+        [
+          "fixed_and_nested_records[4].metrics.score",
+          14.298895728393848
+        ],
+        [
+          "fixed_and_nested_records[4].delta",
+          -0.09081689451598862
+        ],
+        [
+          "fixed_and_nested_records[5].metrics.score",
+          14.382190671792419
+        ],
+        [
+          "fixed_and_nested_records[5].delta",
+          -0.0075219511174182685
+        ],
+        [
+          "fixed_and_nested_records[6].metrics.score",
+          14.355401418776118
+        ],
+        [
+          "fixed_and_nested_records[6].delta",
+          -0.034311204133718576
+        ],
+        [
+          "fixed_and_nested_records[7].metrics.score",
+          14.409455959533723
+        ],
+        [
+          "fixed_and_nested_records[7].delta",
+          0.019743336623886165
+        ]
+      ]
+    },
+    {
+      "id": "20260908_complementarity_baseline_replay_r02",
+      "source": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/results.json",
+      "protocol": {
+        "same_as": "20260908_complementarity_baseline_replay_r01",
+        "r02_only_change": "Path.mkdir(parents=True, exist_ok=True) at output write. No numerical calculation, source probability, split, calibration recipe, candidate tensor, or seed changed."
+      },
+      "metrics": [
+        [
+          "pooled[0].separate_minus_legacy_score",
+          -0.01215011764606544
+        ],
+        [
+          "pooled[0].existing_7source_minus_3source_score",
+          0.1489385498318807
+        ],
+        [
+          "pooled[0].existing_7source_minus_separate_baseline_score_descriptive",
+          0.21163338545318489
+        ],
+        [
+          "pooled[1].separate_minus_legacy_score",
+          -0.02817258499076658
+        ],
+        [
+          "pooled[1].existing_7source_minus_3source_score",
+          0.15485815830096605
+        ],
+        [
+          "pooled[1].existing_7source_minus_separate_baseline_score_descriptive",
+          0.1952838833169448
+        ]
+      ]
     }
   ],
   "model_directories": [
@@ -12566,7 +12964,7 @@
   ],
   "coverage": {
     "scope": "reports/*/results.json excluding packages, reports/*comparison.json, root models* directories, plus curated current and ensemble records",
-    "result_records": 359,
+    "result_records": 366,
     "model_directories": 49,
     "limitations": "Logs-only runs and nested custom schemas remain referenced through artifact inventory; no claim that each artifact is an experiment."
   },

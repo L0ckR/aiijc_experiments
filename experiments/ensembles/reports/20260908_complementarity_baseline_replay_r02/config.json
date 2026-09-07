@@ -1,0 +1,64 @@
+{
+  "output": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02",
+  "labels": "data/AIC_data/train.csv",
+  "sources": [
+    {
+      "name": "siglip_current",
+      "path": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv"
+    },
+    {
+      "name": "dino_current",
+      "path": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv"
+    },
+    {
+      "name": "stat_current",
+      "path": "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+    },
+    {
+      "name": "convnext_base",
+      "path": "experiments/baseline_and_other/models/models/oof_image.csv"
+    },
+    {
+      "name": "convnext_run_a",
+      "path": "experiments/baseline_and_other/models/models_runA/oof_image.csv"
+    },
+    {
+      "name": "convnext_geometry",
+      "path": "experiments/baseline_and_other/models/models/oof_geometry.csv"
+    },
+    {
+      "name": "convnext_run_b",
+      "path": "experiments/ensembles/models/models_runB/oof_image.csv"
+    }
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "legacy_config": "experiments/ensembles/reports/20260907_strong_complementarity_r02/config.json",
+  "legacy_results": "experiments/ensembles/reports/20260907_strong_complementarity_r02/results.json",
+  "legacy_predictions": "experiments/ensembles/reports/20260907_strong_complementarity_r02/predictions.npz",
+  "legacy_splits": "experiments/ensembles/reports/20260907_strong_complementarity_r02/splits.npz",
+  "legacy_runner": "scripts/strong_complementarity_corrected.py",
+  "legacy_runner_sha256": "5408cdc9b44f7ef7a88b8e13451b46aadc0989fd8d2f98169b34c435a9eac07c",
+  "input_sha256": {
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv": "59bb1838d306469ff0f0ea3f7274e09adc0e3069b2094dec24fc7b611f74d2d5",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv": "03388b967e712adfa4e82c7c05ad607b0430ba4b40a47ffa78be32e8a7c77f13",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "experiments/baseline_and_other/models/models/oof_image.csv": "4fb3497d29156b221e516a1b7bcf2762047e8249318c1817b47a27163701c74a",
+    "experiments/baseline_and_other/models/models_runA/oof_image.csv": "b9aec7e55056204fe586bea16871e5274ad60f4e9253f68211075ecb2706b219",
+    "experiments/baseline_and_other/models/models/oof_geometry.csv": "c470f2272ea8fb051d266459bef21e76ea142aaef1511c1d35c40f1faadeb0a9",
+    "experiments/ensembles/models/models_runB/oof_image.csv": "950077d0f19abfb26b9bb40432e8164eee2e14b9bae4e97d05dad2f596133fa8",
+    "experiments/ensembles/reports/20260907_strong_complementarity_r02/config.json": "7f34624bdfe459ca12b614fb917d381f88817c645d815366429dc7a9f9ce8c9f",
+    "experiments/ensembles/reports/20260907_strong_complementarity_r02/results.json": "1ddf05698923091a89053cd162d86d1d0cbcd7a3c0b9f1203ca1024f8752b701",
+    "experiments/ensembles/reports/20260907_strong_complementarity_r02/predictions.npz": "d52fec8e5aa47c69dabe93774ea8a27febaf9add85e10a2a12ab714bc25a557a",
+    "experiments/ensembles/reports/20260907_strong_complementarity_r02/splits.npz": "29bc2000743a6e20db9cfbac0e330e982ddb8818dff2ffcc29aaa72a0019eef0",
+    "scripts/strong_complementarity_corrected.py": "5408cdc9b44f7ef7a88b8e13451b46aadc0989fd8d2f98169b34c435a9eac07c",
+    "src/block_calibration.py": "c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "scripts/audit_complementarity_baseline_replay_v2.py": "bb44aeb3de7cf575d10d852a3317925704b8eb5ef9d457671e01f61f258013ea"
+  },
+  "protocol": "Replay only: legacy coupled baseline exactly as executed r02, then proper separate quality/defect tensors using the same saved fit/cal/held partitions. No model fit or candidate probability modification. r02 changes only output-directory creation to allow the preregistered report card; numerical calculations and source inputs are byte-identical to r01."
+}

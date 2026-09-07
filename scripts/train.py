@@ -11,6 +11,7 @@ from iterstrat.ml_stratifiers import MultilabelStratifiedKFold
 from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
 
+from src.label_schema import read_target_csv
 from src.config import TARGET_COLUMNS
 from src.data import MultiViewDataset, flip_normalized_normal_maps
 from src.metrics import competition_score, optimize_quality_blend, optimize_thresholds
@@ -55,7 +56,7 @@ def main():
     args = ap.parse_args(); seed_everything(args.seed)
     root, output = resolve_data_root(args.data), model_path(args.output); output.mkdir(parents=True, exist_ok=True)
     (output / "training_config.json").write_text(json.dumps(vars(args), indent=2), encoding="utf-8")
-    frame = pd.read_csv(root / "train.csv", dtype={"item_id": str})
+    frame = read_target_csv(root / "train.csv")
     missing = set(["item_id", *TARGET_COLUMNS]) - set(frame.columns)
     if missing: raise ValueError(f"train.csv lacks columns: {sorted(missing)}")
     geometry = pd.read_csv(root / "train_features.csv", dtype={"item_id": str})

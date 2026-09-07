@@ -1,0 +1,41 @@
+{
+  "id": "20260908_complementarity_baseline_replay_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "baseline_id": "20260907_strong_complementarity_r02",
+  "hypothesis": "Replay r02 coupled baseline versus the same saved-split separate-block semantics without fitting models.",
+  "created_at": "2026-09-07T21:52:27.972728+00:00",
+  "updated_at": "2026-09-07T21:55:28.748850+00:00",
+  "state": "historical",
+  "execution_status": "failed",
+  "protocol": {
+    "planned": "Legacy coupled baseline exact-replay gate followed by separate quality/defect tensors on the same saved r02 fit/cal/held splits.",
+    "executed": "In-memory calculation reached output directory creation; no output matrix was written.",
+    "numerical_protocol_changed": false
+  },
+  "provenance": {
+    "runner": "scripts/audit_complementarity_baseline_replay.py",
+    "runner_sha256": "333c6a47e5b27f6eeee8b97a0f955b59e256eaabd1edb65f5d4e5aaf0f60d3ad",
+    "config": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r01/config.json",
+    "config_sha256": "632be6fbe5e51443ef481538d140d28ae62f90517e7034495f210ef9a4100037",
+    "train_log_sha256": "7e3e5d0e6ffffbc50544cfb110fdf475980d0263d6fd82caec107259971c8ef8"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r01/config.json",
+    "command": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r01/command.txt",
+    "train_log": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r01/train.log",
+    "failure": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r01/failure.json"
+  },
+  "planned_artifacts": {
+    "predictions": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r01/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r01/splits.npz",
+    "results": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r01/results.json"
+  },
+  "observations": [
+    "Failed only at output directory creation because central preregistration already created the report directory. No predictions, splits, or results were saved; no candidate probabilities or numerical recipe changed. r02 carries a one-line output handling correction."
+  ],
+  "decision": {
+    "status": "superseded_by_r02",
+    "reason": "Operational serialization/path failure before primary artifacts, not a numerical finding."
+  }
+}

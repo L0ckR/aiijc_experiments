@@ -1,0 +1,48 @@
+{
+  "id": "20260908_fixed_test_geometry_replay_resource_r01",
+  "family": "geometry",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-07T21:14:20.090066+00:00",
+  "updated_at": "2026-09-07T21:28:19.412203+00:00",
+  "baseline_id": "20260907_fixed_geometry_replay_resource_r01",
+  "hypothesis": "Reuse saved train geometry preprocessing exactly for label-blind 669 test g766.",
+  "protocol": {
+    "labels_read": false,
+    "fit_new_parameters": false,
+    "test_rows": 669,
+    "transform": "saved columns/median/mean/std/selected mask; clip[-10,10]"
+  },
+  "provenance": {
+    "runner_sha256": "9751c3e1124ab70212f95f6d90e868850053f126655577a204e7373df0273334",
+    "config_sha256": "a291cf6ea6e1e83d770e19804b32d45a44a5c9f3a4342ed27fa6f98c993753ae",
+    "input_sha256": {
+      "reports/single19_sam_package/data.npz": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+      "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+      "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+      "src/stat_features.py": "8bfd1cf6649c8cab0ee3508eb6a5ea510ceed41050ec1ca357aaa111193cabc8",
+      "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+      "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+      "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+      "data/AIC_data/test_features.csv": "aa955158c392dbf66c2b119689e5eef6c0807625ea7a2906ecb1fac974e307a5",
+      "data/AIC_data/test_topology.csv": "b1219c4a4817c278a840f7e126f8854524de0e79ece2f1499479772107532339",
+      "data/AIC_data/test_stat_v1.csv": "c5823062a7c663e3292be13defcbba8c9ce01f5f2692377665c65dbfaa93a031"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260908_fixed_test_geometry_replay_resource_r01/config.json",
+    "command": "experiments/geometry/reports/20260908_fixed_test_geometry_replay_resource_r01/command.txt",
+    "runner": "scripts/replay_fixed_test_geometry.py",
+    "results": "data/fixed_test_geometry_replay_r01/complete.json",
+    "geometry": "data/fixed_test_geometry_replay_r01/test_geometry_g766.npz",
+    "complete": "data/fixed_test_geometry_replay_r01/complete.json",
+    "train_log": "experiments/geometry/reports/20260908_fixed_test_geometry_replay_resource_r01/train.log",
+    "completion_record": "experiments/geometry/reports/20260908_fixed_test_geometry_replay_resource_r01/complete.json"
+  },
+  "planned_artifacts": {},
+  "observations": [
+    "Completed; primary results and source hashes recorded. No LB or ensemble gain measured in this producer.",
+    "Completion record copied byte-exactly into versioned report; original resource/cache path preserved."
+  ]
+}

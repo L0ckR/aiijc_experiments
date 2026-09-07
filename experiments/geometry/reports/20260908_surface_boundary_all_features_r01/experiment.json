@@ -1,0 +1,39 @@
+{
+  "id": "20260908_surface_boundary_all_features_r01",
+  "family": "geometry",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "failed",
+  "hypothesis": "Surface40 can be extended label-blind to all train/test IDs for an authorized full-refit expert.",
+  "created_at": "2026-09-07T21:10:04.212047+00:00",
+  "updated_at": "2026-09-07T21:16:11.000612+00:00",
+  "protocol": {
+    "labels_read": false,
+    "known3074": "reuse and bit-exact gate against r01",
+    "rows": {
+      "train": 8964,
+      "test": 669,
+      "total": 9633
+    },
+    "workers": 4
+  },
+  "provenance": {
+    "runner_sha256": "9a6ee4666d01d48e6ccaa39faaff294d56dee3787f5f8a8edb46f3dd6f490e83",
+    "config_sha256": "0f578da993c64a9eb2f1d7f73baab5c2647efc43fa97138e8de561377d1c9d99"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260908_surface_boundary_all_features_r01/config.json",
+    "command": "experiments/geometry/reports/20260908_surface_boundary_all_features_r01/command.txt",
+    "runner": "scripts/extract_surface_boundary_all_features.py",
+    "failure": "experiments/geometry/reports/20260908_surface_boundary_all_features_r01/failure.json"
+  },
+  "planned_artifacts": {
+    "features": "data/surface_boundary_all_features_r01/features_all.npz",
+    "complete": "data/surface_boundary_all_features_r01/complete.json"
+  },
+  "observations": {
+    "geometry_lineage": "geometry_all.npz supplies normalized/masked g766 for all8964 train rows and exactly replays known3074. No test g766 package located in this preparation; test geometry must be reconstructed label-blind with saved package median/mean/std/selected mask before a FrozenViewHead full-refit."
+  },
+  "baseline_id": "20260907_surface_boundary_features_r01",
+  "decision": "Input path error: configured data/AIC_data/test.csv absent; failed before any mesh extraction."
+}

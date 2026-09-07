@@ -75,10 +75,10 @@ python scripts/download_data.py --out data
 python scripts/build_features.py --data data --workers 8
 python scripts/train.py --data data --folds 3 --epochs 8
 python scripts/train_geometry.py --data data --folds 3
-python scripts/calibrate.py --data data --experiments/baseline_and_other/models/models experiments/baseline_and_other/models/models
-python scripts/predict.py --data data --experiments/baseline_and_other/models/models experiments/baseline_and_other/models/models --out submission.csv
+python scripts/calibrate.py --data data --models experiments/baseline_and_other/models/models
+python scripts/predict.py --data data --models experiments/baseline_and_other/models/models --out submission.csv
 python scripts/validate_submission.py submission.csv --data data
-python scripts/build_presentation.py --data data --experiments/baseline_and_other/models/models experiments/baseline_and_other/models/models --out presentation.pdf
+python scripts/build_presentation.py --data data --models experiments/baseline_and_other/models/models --out presentation.pdf
 ```
 
 The first command downloads the organizer's 28.6 GB uncompressed TAR archive and safely extracts it. All later commands discover the nested `AIC_data/` folder automatically.

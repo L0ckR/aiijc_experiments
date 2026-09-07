@@ -9,6 +9,7 @@ import pandas as pd
 from catboost import CatBoostClassifier
 from iterstrat.ml_stratifiers import MultilabelStratifiedKFold
 
+from src.label_schema import read_target_csv
 from src.config import TARGET_COLUMNS
 from src.metrics import competition_score, optimize_quality_blend
 from src.paths import resolve_data_root
@@ -23,7 +24,7 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--eval-metric", choices=("F1", "Logloss"), default="F1")
     args = ap.parse_args(); root, output = resolve_data_root(args.data), model_path(args.output); output.mkdir(parents=True, exist_ok=True)
-    labels = pd.read_csv(root / "train.csv", dtype={"item_id": str}); features = pd.read_csv(root / "train_features.csv", dtype={"item_id": str})
+    labels = read_target_csv(root / "train.csv"); features = pd.read_csv(root / "train_features.csv", dtype={"item_id": str})
     if args.extra_features:
         extra = pd.read_csv(root / f"train_{args.extra_features}.csv", dtype={"item_id": str})
         extra = extra.drop(columns=[c for c in extra if c.endswith("_error")], errors="ignore")

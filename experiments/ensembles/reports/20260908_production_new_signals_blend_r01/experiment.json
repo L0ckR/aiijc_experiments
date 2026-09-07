@@ -1,0 +1,55 @@
+{
+  "id": "20260908_production_new_signals_blend_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "state": "historical",
+  "execution_status": "failed",
+  "created_at": "2026-09-07T21:20:16.919235+00:00",
+  "hypothesis": "Fresh three-fold OOF and full-refit surface-boundary and PAQA predictions may add block-specific signal to the exact stat10 production recipe.",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "protocol": {
+    "evaluation": "original fold0, 3003 reused development rows",
+    "fixed_arms": [
+      "baseline",
+      "surface_def10",
+      "surface_q10",
+      "paqa_q10",
+      "surface_both10",
+      "surface_def10_paqa_q10",
+      "zerohead_def10 diagnostic"
+    ],
+    "fixed_weight": 0.1,
+    "nested": "PAQA quality weight and mean-surface defect weight selected independently from [0,.05,.10] by inner three-fold cross-calibration within each outer-fit partition; lower weight wins ties",
+    "calibration": "quality and defect tensors calibrated separately; unchanged blocks copied exactly from stat10; final all-development recipe fitted only after nested OOF scoring",
+    "eligibility": "pooled delta > 0 and at least two of three partition deltas positive; rank eligible candidates by lower conditional-bootstrap bound then pooled delta; otherwise baseline",
+    "bootstrap": "1000 paired conditional resamples without refit",
+    "exports": "new submission.csv, strongest nonzero candidate_new_blend.csv, and immutable best_lb_reference.csv copy",
+    "exclusions": "DINO12 omitted; no additional source, label, or weight search"
+  },
+  "provenance": {
+    "runner": "scripts/production_new_signals_blend.py",
+    "runner_sha256": "bb9e6d482f8fe67419ca6a2ce3aa1e729758ddee5a1038e994d69a25e1794b90",
+    "config": "experiments/ensembles/reports/20260908_production_new_signals_blend_r01/config.json",
+    "config_sha256": "7bd15bd7f5d98952c4b4d38e67ae9fb706cb3f21762a5d3197131947c48957f9",
+    "tests": "tests/test_production_new_signals_blend.py",
+    "tests_sha256": "3afe0be18b9d609564be141281c471a9a6d98ed0c044d8bac9d5b90d98665b01",
+    "device": "CPU"
+  },
+  "artifacts": {
+    "history_audit": "experiments/ensembles/reports/20260908_production_new_signals_blend_r01/BLEND_HISTORY_AUDIT.md",
+    "command": "experiments/ensembles/reports/20260908_production_new_signals_blend_r01/command.txt",
+    "failure": "experiments/ensembles/reports/20260908_production_new_signals_blend_r01/failure.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260908_production_new_signals_blend_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_production_new_signals_blend_r01/predictions.npz",
+    "submission": "experiments/ensembles/reports/20260908_production_new_signals_blend_r01/submission.csv",
+    "candidate": "experiments/ensembles/reports/20260908_production_new_signals_blend_r01/candidate_new_blend.csv",
+    "log": "experiments/ensembles/reports/20260908_production_new_signals_blend_r01/train.log"
+  },
+  "limitations": [
+    "Fold0 and source/arm discovery are reused development evidence, not independent validation.",
+    "Conditional bootstrap does not correct prior source discovery."
+  ],
+  "updated_at": "2026-09-07T21:48:31.516744+00:00"
+}

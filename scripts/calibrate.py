@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import f1_score
 
+from src.label_schema import read_target_csv
 from src.config import TARGET_COLUMNS
 from src.metrics import competition_score, enforce_quality_consistency, optimize_thresholds
 from src.paths import resolve_data_root
@@ -16,10 +17,16 @@ from scripts.experiment_paths import model_default, model_path
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--data", default="data"); ap.add_argument("--models", default=model_default("models")); args = ap.parse_args()
     root, models = resolve_data_root(args.data), model_path(args.models)
-    labels = pd.read_csv(root / "train.csv", dtype={"item_id": str})
-    image = labels[["item_id"]].merge(pd.read_csv(models / "oof_image.csv", dtype={"item_id": str}), on="item_id", validate="one_to_one")
-    geometry = labels[["item_id"]].merge(pd.read_csv(models / "oof_geometry.csv", dtype={"item_id": str}), on="item_id", validate="one_to_one")
-    y = labels[TARGET_COLUMNS].to_numpy(np.int8); pi = image.filter(regex=r"^p_").to_numpy(); pg = geometry.filter(regex=r"^p_").to_numpy()
+    labels = read_target_csv(root / "train.csv")
+    image_raw = read_target_csv(models / "oof_image.csv", probabilities=True)
+    geometry_raw = read_target_csv(models / "oof_geometry.csv", probabilities=True)
+    if set(image_raw.item_id) != set(labels.item_id) or set(geometry_raw.item_id) != set(labels.item_id):
+        raise ValueError("OOF IDs must exactly match labels")
+    image = labels[["item_id"]].merge(image_raw, on="item_id", validate="one_to_one", sort=False)
+    geometry = labels[["item_id"]].merge(geometry_raw, on="item_id", validate="one_to_one", sort=False)
+    if len(image) != len(labels) or len(geometry) != len(labels): raise ValueError("OOF coverage differs from labels")
+    columns = ["p_" + c for c in TARGET_COLUMNS]
+    y = labels[TARGET_COLUMNS].to_numpy(np.int8); pi = image[columns].to_numpy(); pg = geometry[columns].to_numpy()
     weights = np.ones(len(TARGET_COLUMNS), np.float32); blended = np.empty_like(pi)
     for j, label in enumerate(TARGET_COLUMNS):
         best = (-1, None, None)

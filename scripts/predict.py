@@ -13,6 +13,7 @@ from torch.utils.data import DataLoader
 from src.config import TARGET_COLUMNS, SUBMISSION_COLUMNS
 from src.data import MultiViewDataset, flip_normalized_normal_maps
 from src.metrics import enforce_quality_consistency
+from src.inference_preflight import preflight_components
 from src.model import MultiViewNet
 from src.paths import build_file_index, resolve_data_root, resolve_split_dir
 from scripts.experiment_paths import model_default, model_path
@@ -47,13 +48,12 @@ def main():
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.allow_tf32 = False
     root, models = resolve_data_root(args.data), model_path(args.models)
+    checkpoints, cat_folds, calibration_path = preflight_components(models, image_only=args.image_only)
     raw_output = raw_output_directory(models, args.raw_probabilities_dir)
     image_index = build_file_index(resolve_split_dir(root, "test"), ".png")
     frame = pd.DataFrame({"item_id": sorted(image_index)})
     geometry = pd.read_csv(root / "test_features.csv", dtype={"item_id": str})
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu"); image_probabilities = []
-    checkpoints = sorted(models.glob("fold_*.pt"))
-    if not checkpoints: raise FileNotFoundError(f"No fold_*.pt checkpoints in {models}")
     for path in checkpoints:
         saved = torch.load(path, map_location="cpu", weights_only=False)
         fold_geometry = geometry[["item_id", *saved["feature_names"]]]
@@ -69,9 +69,9 @@ def main():
 
     ensemble_path = models / "ensemble.json"
     if ensemble_path.exists() and not args.image_only:
-        config = json.loads(ensemble_path.read_text(encoding="utf-8")); cat_meta = json.loads((models / "catboost.json").read_text(encoding="utf-8"))
+        config = json.loads(calibration_path.read_text(encoding="utf-8")); cat_meta = json.loads((models / "catboost.json").read_text(encoding="utf-8"))
         x = frame.merge(geometry, on="item_id", validate="one_to_one")[cat_meta["feature_names"]].replace([np.inf, -np.inf], 0).fillna(0)
-        cat_folds = sorted((models / "catboost").glob("fold_*")); fold_predictions = []
+        fold_predictions = []
         for fold_dir in cat_folds:
             prediction = np.zeros((len(frame), len(TARGET_COLUMNS)), np.float32)
             for j, label in enumerate(TARGET_COLUMNS):
@@ -85,10 +85,9 @@ def main():
             weights = np.asarray([config["image_weights"][c] for c in TARGET_COLUMNS])
             probabilities = pi * weights + pg * (1 - weights)
         else:
-            print("WARNING: ensemble references catboost but catboost folds are missing; using image-only probabilities.")
-            probabilities = pi
+            raise RuntimeError("Preflight passed but no CatBoost predictions were produced")
     else:
-        config = json.loads((models / "calibration.json").read_text(encoding="utf-8")); probabilities = pi
+        config = json.loads(calibration_path.read_text(encoding="utf-8")); probabilities = pi
     probabilities = enforce_quality_consistency(probabilities, config["quality_alpha"], config.get("quality_rule", "product"))
     thresholds = np.asarray([config["thresholds"][c] for c in TARGET_COLUMNS])
     binary = (probabilities >= thresholds).astype(np.int8)

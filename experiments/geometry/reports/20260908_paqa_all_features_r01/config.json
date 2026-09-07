@@ -1,0 +1,46 @@
+{
+  "runtime_root": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa",
+  "upstream_path": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/source",
+  "checkpoint_path": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/weights/model.safetensors",
+  "head_config_path": "/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/weights/config.json",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "manifest_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+  "parts": [
+    "train",
+    "calibration",
+    "screen"
+  ],
+  "device": "cuda",
+  "seed": 123456,
+  "sample_points": 150000,
+  "grid_size": 0.02,
+  "mesh_root": "data/AIC_data/train",
+  "batch_size": 1,
+  "failure_policy": "Stop and report any failed ID; no silent drop or success claim for partial cache.",
+  "gate": "Known16 r03 approximate gates .003embedding/.001scores/within1e-5; then missing2887train+669test; reuse6077train exact. No labels, fitting, calibration or scores.",
+  "output": "experiments/geometry/reports/20260908_paqa_all_features_r01",
+  "repeat_atol": 1e-05,
+  "embedding_atol": 0.003,
+  "score_atol": 0.001,
+  "reference": "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz",
+  "cpu_prep_workers": 2,
+  "prefetch": 4,
+  "train_id_source": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz",
+  "test_ids": "data/test.csv",
+  "reuse_caches": [
+    "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz",
+    "experiments/geometry/reports/20260907_paqa_fold0_features_r01/features.npz"
+  ],
+  "mesh_roots": [
+    "data/AIC_data/train",
+    "data/AIC_data/test"
+  ],
+  "source_hashes": {
+    "experiments/geometry/reports/20260907_3d_paqa_screen_features_r03/features.npz": "f953307b68204d5e27fdff97fe078cf463f5a429c2891860508a83f0f00c0231",
+    "experiments/geometry/reports/20260907_paqa_fold0_features_r01/features.npz": "1fa2bda8e4febc39f737cdc9b8274de15f9a3c51c2d93de116e5ce9628a0696c",
+    "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz": "77cf0d137d70a36b67738e61628f24b736e096c3db0b752c707179ebb9a38cc1",
+    "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "src/paqa_features.py": "51454ec62d36462c2f0fbfc7730a68a07a10a7fe2f7c2efec2c586ac16b50552",
+    "scripts/probe_3d_paqa_runtime.py": "197244338e9ad9cafb6eedb0979c1f5fb4947a4e197fb2a772edf986fae91ee2"
+  }
+}

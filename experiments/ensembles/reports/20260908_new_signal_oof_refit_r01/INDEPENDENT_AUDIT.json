@@ -1,0 +1,168 @@
+{
+  "status": "PASS",
+  "read_only": true,
+  "no_model_fit": true,
+  "no_visual_cache_loaded": true,
+  "final_merged_predictions_allow_pickle_false": true,
+  "final_surface_ids_allow_pickle_false": false,
+  "legacy_surface_id_exception": "The completed hash-pinned r02 surface cache stores item_id as object dtype; trusted local allow_pickle=True is used only for its all-string metadata. Its numeric feature matrix is unchanged.",
+  "rows": 8964,
+  "test_rows": 669,
+  "inherited_probability_arrays_bit_exact": [
+    {
+      "name": "inherited_item_id",
+      "shape": [
+        8964
+      ],
+      "bit_exact": true
+    },
+    {
+      "name": "inherited_fold",
+      "shape": [
+        8964
+      ],
+      "bit_exact": true
+    },
+    {
+      "name": "inherited_zero_oof_42",
+      "shape": [
+        8964,
+        11
+      ],
+      "bit_exact": true
+    },
+    {
+      "name": "inherited_zero_oof_43",
+      "shape": [
+        8964,
+        11
+      ],
+      "bit_exact": true
+    },
+    {
+      "name": "inherited_paqa_oof",
+      "shape": [
+        8964,
+        11
+      ],
+      "bit_exact": true
+    },
+    {
+      "name": "inherited_paqa_test",
+      "shape": [
+        669,
+        11
+      ],
+      "bit_exact": true
+    },
+    {
+      "name": "inherited_zero_test_42",
+      "shape": [
+        669,
+        11
+      ],
+      "bit_exact": true
+    },
+    {
+      "name": "inherited_zero_test_43",
+      "shape": [
+        669,
+        11
+      ],
+      "bit_exact": true
+    }
+  ],
+  "legacy_base_test_id_exception": "Base archive test_item_id is object dtype and intentionally was not deserialized; final archive test_item_id is canonical Unicode and was verified without pickle.",
+  "surface_checkpoint_checks": [
+    {
+      "fold": 0,
+      "seed": 42,
+      "training_rows": 5961,
+      "held_or_test_rows": 3003,
+      "training_ids_exact": true,
+      "held_excluded": true,
+      "surface_scaler_train_only_exact": true,
+      "checkpoint_sha256_exact": true
+    },
+    {
+      "fold": 0,
+      "seed": 43,
+      "training_rows": 5961,
+      "held_or_test_rows": 3003,
+      "training_ids_exact": true,
+      "held_excluded": true,
+      "surface_scaler_train_only_exact": true,
+      "checkpoint_sha256_exact": true
+    },
+    {
+      "fold": 1,
+      "seed": 42,
+      "training_rows": 5999,
+      "held_or_test_rows": 2965,
+      "training_ids_exact": true,
+      "held_excluded": true,
+      "surface_scaler_train_only_exact": true,
+      "checkpoint_sha256_exact": true
+    },
+    {
+      "fold": 1,
+      "seed": 43,
+      "training_rows": 5999,
+      "held_or_test_rows": 2965,
+      "training_ids_exact": true,
+      "held_excluded": true,
+      "surface_scaler_train_only_exact": true,
+      "checkpoint_sha256_exact": true
+    },
+    {
+      "fold": 2,
+      "seed": 42,
+      "training_rows": 5968,
+      "held_or_test_rows": 2996,
+      "training_ids_exact": true,
+      "held_excluded": true,
+      "surface_scaler_train_only_exact": true,
+      "checkpoint_sha256_exact": true
+    },
+    {
+      "fold": 2,
+      "seed": 43,
+      "training_rows": 5968,
+      "held_or_test_rows": 2996,
+      "training_ids_exact": true,
+      "held_excluded": true,
+      "surface_scaler_train_only_exact": true,
+      "checkpoint_sha256_exact": true
+    },
+    {
+      "fold": "full",
+      "seed": 42,
+      "training_rows": 8964,
+      "held_or_test_rows": 669,
+      "training_ids_exact": true,
+      "held_excluded": null,
+      "surface_scaler_train_only_exact": true,
+      "checkpoint_sha256_exact": true
+    },
+    {
+      "fold": "full",
+      "seed": 43,
+      "training_rows": 8964,
+      "held_or_test_rows": 669,
+      "training_ids_exact": true,
+      "held_excluded": null,
+      "surface_scaler_train_only_exact": true,
+      "checkpoint_sha256_exact": true
+    }
+  ],
+  "known_replay": {
+    "zero_42": 0.0,
+    "surface_42": 0.0,
+    "zero_43": 0.0,
+    "surface_43": 0.0,
+    "paqa_max_abs": 0.0
+  },
+  "input_hashes_recorded_match_config": true,
+  "input_bytes_rehashed": false,
+  "audit_source_sha256": "4f375357ef035076ef60bfdad64b1696c573952de6dcf71fc21ccd0d7aa3454f"
+}

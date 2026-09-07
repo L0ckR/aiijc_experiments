@@ -1,0 +1,48 @@
+{
+  "id": "20260908_zero_paqa_oof_refit_r01",
+  "family": "ensembles",
+  "kind": "single",
+  "hypothesis": "Fixed PAQA LR and matched zero40 SigLIP controls trained on original OOF splits and refitted on all data, while surface extraction proceeds.",
+  "baseline_id": "20260907_3d_paqa_features_r01",
+  "created_at": "2026-09-07T21:24:44.237546+00:00",
+  "updated_at": "2026-09-07T21:28:19.412203+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "rows": 8964,
+    "test_rows": 669,
+    "original_folds": [
+      0,
+      1,
+      2
+    ],
+    "seeds": [
+      42,
+      43
+    ],
+    "paqa": "train-only StandardScaler; 11 balanced liblinear LR C=.1 maxiter1000 seed42",
+    "zero_head": "FrozenViewHead2304+766+40zero; fixed6epochs cosineTmax8, B64 AdamWlr.0005wd.01; same recipe for OOF/full8964",
+    "calibration": "None; raw OOF/test predictions only; no checkpoint selection in this run",
+    "preprocessing": "Preserved g766 transform; fold-local PAQA scaling; zero40 inert",
+    "metric": "No challenge selection here; scoring belongs to production blend",
+    "limitations": "Historical feature transform/recipe and folds reused development; no claim of pristine OOF"
+  },
+  "provenance": {
+    "runner": "scripts/train_new_signal_oof_refit.py",
+    "runner_sha256": "5fe69e8728d28f0a0338f93e2fec810498a4f0b3fc01877a2f92dee24b2baae3",
+    "config_sha256": "d5800a684d64213ca56fee252748b3659140e1ccfc539f52df55315e12c8b2bd"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_zero_paqa_oof_refit_r01/config.json",
+    "command": "experiments/ensembles/reports/20260908_zero_paqa_oof_refit_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260908_zero_paqa_oof_refit_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_zero_paqa_oof_refit_r01/predictions.npz",
+    "models": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01",
+    "train_log": "experiments/ensembles/reports/20260908_zero_paqa_oof_refit_r01/train.log",
+    "known_head_replay_json": "experiments/ensembles/reports/20260908_zero_paqa_oof_refit_r01/known_head_replay.json"
+  },
+  "planned_artifacts": {},
+  "observations": [
+    "Completed; primary results and source hashes recorded. No LB or ensemble gain measured in this producer."
+  ]
+}

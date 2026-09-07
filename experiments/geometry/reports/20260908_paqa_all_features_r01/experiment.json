@@ -1,0 +1,43 @@
+{
+  "id": "20260908_paqa_all_features_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Complete exact pinned PAQA train/test feature coverage enables authorized all-data head refit.",
+  "baseline_id": "20260907_paqa_fold0_features_r01",
+  "created_at": "2026-09-07T21:08:59.829701+00:00",
+  "updated_at": "2026-09-07T21:28:19.412203+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "seed": 123456,
+    "new_rows": 3556,
+    "missing_train": 2887,
+    "test": 669,
+    "reused_train": 6077,
+    "all_train": 8964,
+    "cpu_prep_workers": 2,
+    "GPU_workers": 1,
+    "labels_read": false,
+    "calibration": null,
+    "score_measured": false
+  },
+  "provenance": {
+    "runner": "scripts/extract_paqa_all_features.py",
+    "source_sha256": "10ad9c9859bee294533399d0f5e191406c73040698f3c0edbbf02123fc83901d",
+    "config_sha256": "e3440bbc9d423faaad4d46c379ce47aae9647c5b9d46478665fb1a130fd0cbf1"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260908_paqa_all_features_r01/config.json",
+    "command": "experiments/geometry/reports/20260908_paqa_all_features_r01/command.txt",
+    "results": "experiments/geometry/reports/20260908_paqa_all_features_r01/complete.json",
+    "train_log": "experiments/geometry/reports/20260908_paqa_all_features_r01/train.log",
+    "known16_replay_json": "experiments/geometry/reports/20260908_paqa_all_features_r01/known16_replay.json",
+    "artifact_audit_json": "experiments/geometry/reports/20260908_paqa_all_features_r01/artifact_audit.json",
+    "FULL_REFIT_HANDOFF_md": "experiments/geometry/reports/20260908_paqa_all_features_r01/FULL_REFIT_HANDOFF.md",
+    "train_features": "experiments/geometry/reports/20260908_paqa_all_features_r01/train_features.npz",
+    "test_features": "experiments/geometry/reports/20260908_paqa_all_features_r01/test_features.npz"
+  },
+  "observations": [
+    "Completed; primary results and source hashes recorded. No LB or ensemble gain measured in this producer."
+  ]
+}

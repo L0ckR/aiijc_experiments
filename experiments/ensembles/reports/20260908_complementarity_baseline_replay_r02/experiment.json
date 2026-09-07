@@ -1,0 +1,39 @@
+{
+  "id": "20260908_complementarity_baseline_replay_r02",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "baseline_id": "20260908_complementarity_baseline_replay_r01",
+  "hypothesis": "Exact r01 replay was blocked only by output-directory creation after calculation and before any artifact write. Repeat the identical saved-tensor baseline comparison with report directory creation compatible with the already created preregistration card.",
+  "created_at": "2026-09-07T21:53:28.701680+00:00",
+  "updated_at": "2026-09-07T21:58:14.181709+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "same_as": "20260908_complementarity_baseline_replay_r01",
+    "r02_only_change": "Path.mkdir(parents=True, exist_ok=True) at output write. No numerical calculation, source probability, split, calibration recipe, candidate tensor, or seed changed."
+  },
+  "provenance": {
+    "runner": "scripts/audit_complementarity_baseline_replay_v2.py",
+    "runner_sha256": "bb44aeb3de7cf575d10d852a3317925704b8eb5ef9d457671e01f61f258013ea",
+    "r01_runner_sha256": "333c6a47e5b27f6eeee8b97a0f955b59e256eaabd1edb65f5d4e5aaf0f60d3ad",
+    "config_sha256": "59e71b80724b8bcfed2105778e956eac102989c561fb8fe9b53adca3c99d4df8",
+    "command": ".venv/bin/python -u scripts/audit_complementarity_baseline_replay_v2.py --config experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/config.json > experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/train.log 2>&1",
+    "r01_failure": "FileExistsError on existing report directory after calculations, before predictions/splits/results writes."
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/config.json",
+    "command": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/command.txt",
+    "results": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/predictions.npz"
+  },
+  "planned_artifacts": {
+    "train_log": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/train.log",
+    "predictions": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/splits.npz",
+    "results": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/results.json"
+  },
+  "observations": [
+    "Prepared only. r01 generated no prediction, split, or result artifact; its source and train.log are preserved."
+  ],
+  "decision": "Legacy comparator mismatch quantified. Preserve internally matched seven-vs-three signal; no independent production/LB gain claim."
+}

@@ -1,0 +1,42 @@
+{
+  "output": "experiments/ensembles/reports/20260908_production_new_signals_blend_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "signals": "experiments/ensembles/reports/20260908_new_signal_oof_refit_r01/predictions.npz",
+  "signals_metadata": "experiments/ensembles/reports/20260908_new_signal_oof_refit_r01/results.json",
+  "signals_training_config": "experiments/ensembles/reports/20260908_new_signal_oof_refit_r01/config.json",
+  "production_binary": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz",
+  "best_lb_submission": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv",
+  "validation_sources": [
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+  ],
+  "test_sources": [
+    "outputs/full_refit/siglip/result/probabilities.csv",
+    "outputs/full_refit/dino/result/probabilities.csv",
+    "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv"
+  ],
+  "bootstrap_seed": 20260908,
+  "bootstrap_draws": 1000,
+  "input_sha256": {
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/ensembles/reports/20260908_new_signal_oof_refit_r01/predictions.npz": "ecee10034cfb67f600ebf8b65ce545ba8b8bf90645231cfdfea9078c56d2ab91",
+    "experiments/ensembles/reports/20260908_new_signal_oof_refit_r01/results.json": "8c071d382ad18b0b0be2de5e6d5497680131abed68e134fcfcd0c47d24360322",
+    "experiments/ensembles/reports/20260908_new_signal_oof_refit_r01/config.json": "b6fbe93b597e9603b3de743e2b95b3f77d18a69d5aa26eccfdd42477b9bbf604",
+    "experiments/ensembles/reports/20260907_stat10_defects_only_r01/crossfit_predictions.npz": "06534b20256ab45765b9e93a699f395f83151c8856559bc9cb36c1f30a890e11",
+    "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv": "5f41e72ef0a1f4f7048e61f3a75eb8319f4e7610503c46f6139b973754e4a249",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv": "7d9bb4dba119922fbed7142fb90c499cf61b564fa4c6c2d408c10c6c5334bc44",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "outputs/full_refit/siglip/result/probabilities.csv": "3b9d2b757334e141c7ca25dd290c1de9242fdd2378ce06dd2bea8a7ecf05e709",
+    "outputs/full_refit/dino/result/probabilities.csv": "77768214869e77bd4428721c548a980c1a57fd507e57d69da9f110a58df61cb9",
+    "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv": "0fff0d7bfc5d7b11396cd4dc0df21c8a0f6dd749fe00aee6e12b7d4cd2932250",
+    "src/block_calibration.py": "c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412",
+    "scripts/evaluate_image_candidate.py": "53804853a74e16888e8028745ad0050aa401e9bd88b01e9924e88b1aadde5d83",
+    "scripts/production_text_softblend.py": "d9877d66d27e7030773d309b204dc701f59ba8ea0d24649c82c75685ce7528a4",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc"
+  }
+}

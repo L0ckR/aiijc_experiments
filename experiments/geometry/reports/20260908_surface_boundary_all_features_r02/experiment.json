@@ -1,0 +1,37 @@
+{
+  "id": "20260908_surface_boundary_all_features_r02",
+  "family": "geometry",
+  "kind": "single",
+  "baseline_id": "20260908_surface_boundary_all_features_r01",
+  "hypothesis": "Complete fixed surface diagnostics on all train/test IDs with known16 recomputation and resumable immutable inputs.",
+  "created_at": "2026-09-07T21:16:11.000612+00:00",
+  "updated_at": "2026-09-07T21:44:00.684924+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "rows": 9633,
+    "train_rows": 8964,
+    "test_rows": 669,
+    "labels_read": false,
+    "workers": 4,
+    "preprocessing": "same raw20/welded20 helper; known3074 reused bitexact, known16 recomputed bitexact",
+    "calibration": null,
+    "metric": "No challenge score; resource and parity only"
+  },
+  "provenance": {
+    "runner": "scripts/extract_surface_boundary_all_features_v2.py",
+    "source_sha256": "a69e8f70e5203e9a078bd579244fadfa414dbb8a18d34b6a72e30444e76dfbf5",
+    "config_sha256": "20d4a6f06c8893138b1676fe521ea05ddcbcc84b69d3562eeeeec239f5de9577"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260908_surface_boundary_all_features_r02/config.json",
+    "command": "experiments/geometry/reports/20260908_surface_boundary_all_features_r02/command.txt",
+    "features": "data/surface_boundary_all_features_r02/features_all.npz",
+    "complete": "data/surface_boundary_all_features_r02/complete.json",
+    "completion_record": "experiments/geometry/reports/20260908_surface_boundary_all_features_r02/complete.json"
+  },
+  "observations": [
+    "9633 rows, known16 recomputation and known3074 reused rows bit-exact; ID object metadata handled in hash-pinned downstream v2; numeric features unchanged.",
+    "Completion record copied byte-exactly into versioned report; original resource/cache path preserved."
+  ]
+}

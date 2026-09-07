@@ -1,5 +1,23 @@
 # Статус single-model кампании
 
+## Новый бленд, полный refit и аудит замечаний (2026-09-08)
+
+Лучший подтверждённый LB остаётся **14.583071**. Новый [submission.csv](../experiments/ensembles/reports/20260908_production_new_signals_blend_r02/submission.csv) — кандидат с небольшим локальным улучшением, без подтверждения на LB. Полный разбор и приоритеты — [ANALYSIS.md](../ANALYSIS.md).
+
+| Эксперимент | Исполнение | Результат / решение |
+|---|---|---|
+| [20260908_production_new_signals_blend_r02](../experiments/ensembles/reports/20260908_production_new_signals_blend_r02/experiment.json) | completed | PAQA quality-only 14.389713 → 14.420484; Δ+0.030771, CI[−0.104471;0.165696]. Четыре quality-ячейки, дефекты точные. Full refit и независимый аудит PASS. |
+| [20260908_complementarity_baseline_replay_r02](../experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/experiment.json) | completed | Legacy comparator:16/106 quality-ответов и Δ−0.012150/−0.028173. Положительный 7-vs-3 +0.148939/+0.154858 сохранён; сравнение описательное. |
+| [20260908_shared_audit_review_r01](../experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/experiment.json) | completed | Все замечания ссылки сопоставлены с исходниками; legacy CLI, входные схемы и preflight исправлены, sampler/topology/flip-повторы запланированы. |
+| [20260908_new_signal_oof_refit_r01](../experiments/ensembles/reports/20260908_new_signal_oof_refit_r01/experiment.json) | completed | Surface:8 новых fits за59.13с, объединены20 OOF/full fits. Все train/held IDs, train-only scalers, Unicode и base parity проверены. |
+| [20260908_zero_paqa_oof_refit_r01](../experiments/ensembles/reports/20260908_zero_paqa_oof_refit_r01/experiment.json) | completed | PAQA+zero40:12 fits за129.62с, три OOF-фолда и full8964; независимый replay PASS. |
+| [20260908_paqa_all_features_r01](../experiments/geometry/reports/20260908_paqa_all_features_r01/experiment.json) | completed | PAQA train8964/test669;6077 reuse+3556 новых, label-blind, feature extraction382.85с без startup. |
+| [20260908_surface_boundary_all_features_r02](../experiments/geometry/reports/20260908_surface_boundary_all_features_r02/experiment.json) | completed | 9633×40 за1605.60с; известные16 recompute и3074 reuse побитово точные. |
+| [20260908_fixed_test_geometry_replay_resource_r01](../experiments/geometry/reports/20260908_fixed_test_geometry_replay_resource_r01/experiment.json) | completed | Test669 g766 по сохранённому преобразованию; известные3074 побитово точные, без новых fitted параметров. |
+| [20260908_production_new_signals_blend_r01](../experiments/ensembles/reports/20260908_production_new_signals_blend_r01/experiment.json) | failed | Ошибка JSON Path-key после CSV; исходные файлы сохранены и побитово совпали с исправленным r02. |
+| [20260908_complementarity_baseline_replay_r01](../experiments/ensembles/reports/20260908_complementarity_baseline_replay_r01/experiment.json) | failed | Ошибка mkdir заранее зарегистрированного каталога; до записи результатов. Исправление только output handling в r02. |
+| [20260908_surface_boundary_all_features_r01](../experiments/geometry/reports/20260908_surface_boundary_all_features_r01/experiment.json) | failed | Ошибочный путь test.csv; остановка до мешей, исправлен отдельно в r02. |
+
 ## Результаты текущего цикла (2026-09-07)
 
 Новые проверки PAQA, 12 ракурсов и поверхностной сетки; измеренные дельты относятся к фиксированному development screen, если не указано другое. Лучший сообщённый LB остаётся **14,583071**. Разбор и ограничения — в [ANALYSIS.md](../ANALYSIS.md).

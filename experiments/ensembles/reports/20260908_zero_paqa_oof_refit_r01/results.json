@@ -1,0 +1,227 @@
+{
+  "status": "completed",
+  "mode": "base",
+  "rows": 8964,
+  "test_rows": 669,
+  "full_refit": true,
+  "original_folds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 6,
+  "scheduler_t_max": 8,
+  "runs": [
+    {
+      "fold": 0,
+      "arm": "paqa",
+      "training_rows": 5961,
+      "prediction_rows": 3003,
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/paqa_0.joblib",
+      "checkpoint_sha256": "530155ff989045d2d201f65814d84c353cd4eb4c2be9f8f776a261647d60e1e7"
+    },
+    {
+      "training_rows": 5961,
+      "prediction_rows": 3003,
+      "seed": 42,
+      "arm": "zero",
+      "training_losses": [
+        0.40357012636778317,
+        0.3069617327473304,
+        0.2678335444178983,
+        0.23680298078247133,
+        0.20733185847597801,
+        0.18245861490270052
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/zero_0_seed42.pt",
+      "checkpoint_sha256": "d18985fc3532354590df342a88876731dcd7bfc929996c22b957df37ca8898ee",
+      "fold": 0
+    },
+    {
+      "training_rows": 5961,
+      "prediction_rows": 3003,
+      "seed": 43,
+      "arm": "zero",
+      "training_losses": [
+        0.41042482391477253,
+        0.31309568971230506,
+        0.2734199851911313,
+        0.2424651451310122,
+        0.21093750854048268,
+        0.1859662032076385
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/zero_0_seed43.pt",
+      "checkpoint_sha256": "f8c3c391eb91b8e0bce743649d6c9a9f4d493c0264a99ba8b81f5dde866135b3",
+      "fold": 0
+    },
+    {
+      "fold": 1,
+      "arm": "paqa",
+      "training_rows": 5999,
+      "prediction_rows": 2965,
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/paqa_1.joblib",
+      "checkpoint_sha256": "e601f54348404b5b8296df306463dfbf280cd6b041bc23ea1ced008c97f5b453"
+    },
+    {
+      "training_rows": 5999,
+      "prediction_rows": 2965,
+      "seed": 42,
+      "arm": "zero",
+      "training_losses": [
+        0.4085293558612031,
+        0.3115849600054459,
+        0.27159774842451445,
+        0.23913449307077428,
+        0.21242032464761937,
+        0.18435210045684794
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/zero_1_seed42.pt",
+      "checkpoint_sha256": "84e16449a484d77079afd7c6b27de2bbca777d857703e301c987f0df5df7470e",
+      "fold": 1
+    },
+    {
+      "training_rows": 5999,
+      "prediction_rows": 2965,
+      "seed": 43,
+      "arm": "zero",
+      "training_losses": [
+        0.4098638004462984,
+        0.31135000112871863,
+        0.27379563239678323,
+        0.2399237919974514,
+        0.21382465115048963,
+        0.1882882203672663
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/zero_1_seed43.pt",
+      "checkpoint_sha256": "a5118d38b0cc7a0750958e78b460e04bf0ea65019b2ed76cd1f76fa6ad33c3e2",
+      "fold": 1
+    },
+    {
+      "fold": 2,
+      "arm": "paqa",
+      "training_rows": 5968,
+      "prediction_rows": 2996,
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/paqa_2.joblib",
+      "checkpoint_sha256": "431835f0ad914dacbc3bdf0409d2a3e154c00c5d179020cbd910072ae6cac423"
+    },
+    {
+      "training_rows": 5968,
+      "prediction_rows": 2996,
+      "seed": 42,
+      "arm": "zero",
+      "training_losses": [
+        0.41148774138085004,
+        0.31175358162009364,
+        0.2750463367667019,
+        0.24329277425604914,
+        0.2133653285156626,
+        0.18937972641422665
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/zero_2_seed42.pt",
+      "checkpoint_sha256": "ff5ba3e596761a6faa83c835b21ecdb264c925891e26e2180d05d0714bd4f4e0",
+      "fold": 2
+    },
+    {
+      "training_rows": 5968,
+      "prediction_rows": 2996,
+      "seed": 43,
+      "arm": "zero",
+      "training_losses": [
+        0.407446188118119,
+        0.3109046891131925,
+        0.2722287499632976,
+        0.23773097226910553,
+        0.20731146094306863,
+        0.18248701818666893
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/zero_2_seed43.pt",
+      "checkpoint_sha256": "4a51a72fd49f5acb179541f1baf11e939975984f530f6b8b1ced17a5262396c7",
+      "fold": 2
+    },
+    {
+      "fold": "full",
+      "arm": "paqa",
+      "training_rows": 8964,
+      "prediction_rows": 669,
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/paqa_full.joblib",
+      "checkpoint_sha256": "fb5606f1846fd8488ab533d561209a43987e86c54def729c202f6bf428d1ee6a"
+    },
+    {
+      "training_rows": 8964,
+      "prediction_rows": 669,
+      "seed": 42,
+      "arm": "zero",
+      "training_losses": [
+        0.3848491595664869,
+        0.30267974152157,
+        0.26772064382325905,
+        0.23916404180990058,
+        0.2150593712054848,
+        0.19031249337224143
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/zero_full_seed42.pt",
+      "checkpoint_sha256": "c128251c389404eab1d524da0a5462893b83296861469b763303a2b70c303eb1",
+      "fold": "full"
+    },
+    {
+      "training_rows": 8964,
+      "prediction_rows": 669,
+      "seed": 43,
+      "arm": "zero",
+      "training_losses": [
+        0.38063256745091617,
+        0.3010248335203865,
+        0.2684389754684309,
+        0.23973255377430727,
+        0.211144410102848,
+        0.18865893135659334
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_zero_paqa_oof_refit_r01/zero_full_seed43.pt",
+      "checkpoint_sha256": "cc93a1811e15e35b657a5a81f939ffae88b126e2b19d010803536f698202476b",
+      "fold": "full"
+    }
+  ],
+  "seconds": 129.62107277597534,
+  "known_replay": {
+    "zero_42": 0.0,
+    "zero_43": 0.0,
+    "paqa_max_abs": 0.0
+  },
+  "versions": {
+    "numpy": "2.5.2",
+    "torch": "2.14.0+cu130",
+    "sklearn": "1.9.0"
+  },
+  "source_sha256": {
+    "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz": "77cf0d137d70a36b67738e61628f24b736e096c3db0b752c707179ebb9a38cc1",
+    "data/fixed_test_geometry_replay_r01/test_geometry_g766.npz": "56822ea134ae094a0a9a8044edafdaad8c0a17ac1ec2b59171efd821e590d32c",
+    "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "experiments/geometry/reports/20260908_paqa_all_features_r01/train_features.npz": "eb4a1a93b804f2fdeb228d1c282b101122f2948923b40b6001132f8c462daceb",
+    "experiments/geometry/reports/20260908_paqa_all_features_r01/test_features.npz": "615162b011f1a3d215d747392f28e5a5bd1808eaab86b4413dbd301b569aa301",
+    "experiments/geometry/reports/20260907_surface_boundary_head_r01/predictions.npz": "9bc2ecb2329ac933d73364c9738f40d7266e07c612f3a668d31b4008e977b0c8",
+    "experiments/geometry/reports/20260907_surface_boundary_head_r01/surface_scaler.npz": "42edd639cc1ef66649c11a42119a143074d6afdba99ce1cb7a8c2cf21527a1a4",
+    "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/head.joblib": "67445a8653221f01c7994663a2fec0713a48cc7aabf6054bdc3ea3d0b13e12df",
+    "experiments/ensembles/reports/20260907_paqa_quality_replay_gate_r01/probabilities.npz": "9c6abfe8198120eb7f8d6d204375bf4e4e535646d7a3a7364962000f1e096d1d",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/siglip2_so400m384/test.npy": "188137add5aac7f101cbdb9744a0b3ee5f310deb91b0790930646069e61562dd",
+    "data/siglip2_so400m384/test_ids.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "experiments/geometry/models/20260907_surface_boundary_head_r01/zero40_seed42.pt": "575e091fc7545bf1d55cce1aafae4a4e3d3e7908576e69bde12998fd6682f6ed",
+    "experiments/geometry/models/20260907_surface_boundary_head_r01/surface40_seed42.pt": "b93f3790ea1f32f883736375edf1acf8d9b05b82d8ed6debcff085e023232cf9",
+    "experiments/geometry/models/20260907_surface_boundary_head_r01/zero40_seed43.pt": "af909ef31422986fde6537763e8ae71894857837859757768bc6d5cbfc62ecb0",
+    "experiments/geometry/models/20260907_surface_boundary_head_r01/surface40_seed43.pt": "ce622502cdc71c651f34771eb563483914e118ae385412f7064d5b56ba2b3336",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "runner": "5fe69e8728d28f0a0338f93e2fec810498a4f0b3fc01877a2f92dee24b2baae3",
+    "config": "d5800a684d64213ca56fee252748b3659140e1ccfc539f52df55315e12c8b2bd"
+  },
+  "predictions_sha256": "8842dee3586ad0ce39d321b387cb2469f4e76964a2bc781a305766f0847e5ec8",
+  "limitations": [
+    "Original folds and fixed recipe were previously used in development.",
+    "Geometry766 uses the preserved historical transform; surface/PAQA scaling fits each training split.",
+    "No model or epoch selected on this run OOF labels; calibration/ensemble evaluation is separate."
+  ]
+}

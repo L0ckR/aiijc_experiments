@@ -1,0 +1,21 @@
+{
+  "status": "failed",
+  "execution_status": "failed",
+  "occurred_at": "2026-09-07T21:54:59.566324+00:00",
+  "stage": "output directory creation after all in-memory replay calculations and before any NPZ/JSON result write",
+  "exception_type": "FileExistsError",
+  "message": "report directory already existed because central preregistration created the card directory; source used Path.mkdir(parents=True) without exist_ok=True.",
+  "runner": "scripts/audit_complementarity_baseline_replay.py",
+  "runner_sha256": "333c6a47e5b27f6eeee8b97a0f955b59e256eaabd1edb65f5d4e5aaf0f60d3ad",
+  "config": "experiments/ensembles/reports/20260908_complementarity_baseline_replay_r01/config.json",
+  "config_sha256": "632be6fbe5e51443ef481538d140d28ae62f90517e7034495f210ef9a4100037",
+  "train_log_sha256": "7e3e5d0e6ffffbc50544cfb110fdf475980d0263d6fd82caec107259971c8ef8",
+  "outputs_created": {
+    "results": false,
+    "predictions": false,
+    "splits": false
+  },
+  "numerical_protocol_changed": false,
+  "candidate_predictions_changed": false,
+  "next_run": "20260908_complementarity_baseline_replay_r02 changes output directory creation only."
+}
