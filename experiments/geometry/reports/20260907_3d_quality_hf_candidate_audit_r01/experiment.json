@@ -1,0 +1,49 @@
+{
+  "id": "20260907_3d_quality_hf_candidate_audit_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "A released model trained specifically on 3D perceptual quality is a more task-aligned candidate than merely substituting a generic VLM; this audit establishes availability, inputs and limitations, not score.",
+  "baseline_id": "20260907_qwen3vl4b_semantic_head_screen_r01",
+  "created_at": "2026-09-07T18:49:58.869053+00:00",
+  "updated_at": "2026-09-07T18:53:26.282984+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "type": "read-only public metadata and source contract audit",
+    "data": "No train/test labels or inference; fixed public HF revisions",
+    "target": "Select next 3D quality candidate and newer general VLM alternatives",
+    "split": null,
+    "fold": null,
+    "seed": null,
+    "preprocessing": "Inspect original converter: surface points, xyz/rgb/normals/metallic/roughness; raw missing RGB255 and material channels1; exact official voxel/normalization pipeline required.",
+    "calibration": null,
+    "metric": "No challenge metric measured. Future competition score remains 10*F1quality+10*supportweightedF1defects.",
+    "scope": "No weight download, CUDA dependency install, training, test inference or submission."
+  },
+  "provenance": {
+    "commit": "0c6109f85724dd3dab9d837ad85dd0bb0616702e",
+    "command": ".venv/bin/python scripts/audit_3d_quality_hf_candidates.py --config experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01/config.json",
+    "source_sha256": {
+      "scripts/audit_3d_quality_hf_candidates.py": "58200d4f871a826452a9396a486132092d318a67510779f3535c65b8289dcba2"
+    },
+    "configuration": "experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01/config.json",
+    "compute": "CPU metadata inspection, public HTTPS only"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01/config.json",
+    "command": "experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01/command.txt",
+    "runner": "scripts/audit_3d_quality_hf_candidates.py",
+    "results": "experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01/results.json",
+    "report": "experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01/README.md",
+    "upstream_contract": "experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01/upstream_contract"
+  },
+  "observations": [
+    "Candidate selection does not establish a gain on the competition labels.",
+    "Public 3D-PAQA checkpoint is newly available in July2026; underlying training targets are preference-aligned pseudo-ratings, not the challenge10defects.",
+    "All five official model revisions and public metadata confirmed. No weights/inference/labels; selected 3D-PAQA and newer general VLM alternative LFM2.5-VL-3B."
+  ],
+  "decision": {
+    "status": "candidate_selected_not_evaluated",
+    "reason": "Public, task-specific 3D quality weights verified; runtime and challenge performance unmeasured."
+  }
+}

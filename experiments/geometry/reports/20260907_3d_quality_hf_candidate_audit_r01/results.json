@@ -1,0 +1,135 @@
+{
+  "status": "completed",
+  "audit_only": true,
+  "candidates": [
+    {
+      "model_id": "JiHyuk-Byun/3D-PAQA-evaluator",
+      "revision": "ca2df252ff6e9d67d99c4b72fd6185dae8df8da4",
+      "created_at": "2026-07-06T15:31:29.000Z",
+      "last_modified": "2026-07-12T15:04:19.000Z",
+      "repository_creation_is_not_release_date": true,
+      "gated": false,
+      "license": "cc-by-4.0",
+      "parameters": {
+        "parameters": {
+          "F32": 38859622
+        },
+        "total": 38859622
+      },
+      "weight_files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 155466996,
+          "sha256": "da6f1f24d63ccf2c80a1afee4b640a2f234494bae670ac9bb0c125d7f6363222"
+        }
+      ],
+      "intended_role": "Primary: pretrained 3D perceptual quality representation and six scores"
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-VL-3B",
+      "revision": "a3af5799199acdd2a4f56ac4342816abb46c12a9",
+      "created_at": "2026-08-11T22:54:10.000Z",
+      "last_modified": "2026-08-31T22:24:22.000Z",
+      "repository_creation_is_not_release_date": true,
+      "gated": false,
+      "license": "other",
+      "parameters": {
+        "parameters": {
+          "BF16": 3123483888
+        },
+        "total": 3123483888
+      },
+      "weight_files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 6247065472,
+          "sha256": "8413ba08bc7490552f3cf7611809927a825067e4375f7c39dfcb74df95301908"
+        }
+      ],
+      "intended_role": "Fresh general VLM alternative; Aug12 release, not a 3D specialist"
+    },
+    {
+      "model_id": "openbmb/MiniCPM-V-4.6",
+      "revision": "36f34a661a4bd35d0dc2294cb044d2584646c7d3",
+      "created_at": "2026-04-13T09:12:47.000Z",
+      "last_modified": "2026-08-17T10:09:08.000Z",
+      "repository_creation_is_not_release_date": true,
+      "gated": false,
+      "license": "apache-2.0",
+      "parameters": {
+        "parameters": {
+          "BF16": 1300428016
+        },
+        "total": 1300428016
+      },
+      "weight_files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 2600957528,
+          "sha256": "aa67da5820411176d0f9593a00265bc25a73c45f62dc5a605a93b1b5516a0d34"
+        }
+      ],
+      "intended_role": "Smaller general VLM alternative, 1.3B actual"
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "created_at": "2026-02-28T23:56:16.000Z",
+      "last_modified": "2026-03-02T11:26:29.000Z",
+      "repository_creation_is_not_release_date": true,
+      "gated": false,
+      "license": "apache-2.0",
+      "parameters": {
+        "parameters": {
+          "F32": 2592,
+          "BF16": 2274067232
+        },
+        "total": 2274069824
+      },
+      "weight_files": [
+        {
+          "name": "model.safetensors-00001-of-00001.safetensors",
+          "bytes": 4548221488,
+          "sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1"
+        }
+      ],
+      "intended_role": "Newer small Qwen comparator, not a 3D specialist"
+    },
+    {
+      "model_id": "QileXu/PointLLM-R-7B",
+      "revision": "b1978b260bc72a053a7e49eebb01a91ed14db88d",
+      "created_at": "2026-05-17T09:41:31.000Z",
+      "last_modified": "2026-07-31T12:28:35.000Z",
+      "repository_creation_is_not_release_date": true,
+      "gated": false,
+      "license": "mit",
+      "parameters": null,
+      "weight_files": [],
+      "intended_role": "3D point-cloud QA-trained LMM; heavyweight alternative"
+    }
+  ],
+  "selected_3d_model": "JiHyuk-Byun/3D-PAQA-evaluator",
+  "upstream_contract_sha256": {
+    "README.md": "04004a8d419d386ab07cdf94fdb60559b1fd9a328dcc78ef92cc2076ed8895f1",
+    "config.json": "f0081549aed53179cd927d222ba06cf6abca3f354459c1d19847a8ecef8e8e4f",
+    "inference_example.py": "a5c465aac0ce24ef8051e8e44393567ea6f97f02374ff402a6389d319eb0dd73",
+    "mesh2pc.py": "4c91a83503f697a4ec20cd4c8e99113197aa050ef98320506bc909cc39d78fbe"
+  },
+  "local_dependency_presence": {
+    "torch": true,
+    "spconv": false,
+    "torch_scatter": false,
+    "torch_sparse": false,
+    "torch_cluster": false,
+    "flash_attn": false,
+    "addict": false,
+    "trimesh": false
+  },
+  "weights_downloaded": false,
+  "inference_run": false,
+  "labels_read": false,
+  "challenge_score": null,
+  "runner_sha256": "58200d4f871a826452a9396a486132092d318a67510779f3535c65b8289dcba2",
+  "config_sha256": "3f235d4aad00e65dbf40363e38df81bd3318fd9d264da70f2ebc837671da81b2",
+  "limitation": "Public files and input contract verified; runtime and challenge transfer remain unmeasured."
+}

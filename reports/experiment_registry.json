@@ -1664,9 +1664,22 @@
         }
       ],
       "decision": "Not promoted: primary joint -0.014453/-0.010670 and both individual defects negative for both head seeds. Quality exact; two conditional confidence intervals include zero."
+    },
+    {
+      "id": "20260907_3d_quality_hf_candidate_audit_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01/experiment.json",
+      "registered_at": "2026-09-07T18:49:58.869053+00:00",
+      "decision": {
+        "status": "candidate_selected_not_evaluated",
+        "reason": "Public, task-specific 3D quality weights verified; runtime and challenge performance unmeasured."
+      }
     }
   ],
-  "updated_at": "2026-09-07T18:35:50.232653+00:00",
+  "updated_at": "2026-09-07T18:53:26.282984+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -11356,6 +11369,33 @@
           "metric_key": "records[7].metrics.score"
         }
       ]
+    },
+    {
+      "id": "20260907_3d_quality_hf_candidate_audit_r01",
+      "source": "experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01/results.json",
+      "protocol": {
+        "type": "read-only public metadata and source contract audit",
+        "data": "No train/test labels or inference; fixed public HF revisions",
+        "target": "Select next 3D quality candidate and newer general VLM alternatives",
+        "split": null,
+        "fold": null,
+        "seed": null,
+        "preprocessing": "Inspect original converter: surface points, xyz/rgb/normals/metallic/roughness; raw missing RGB255 and material channels1; exact official voxel/normalization pipeline required.",
+        "calibration": null,
+        "metric": "No challenge metric measured. Future competition score remains 10*F1quality+10*supportweightedF1defects.",
+        "scope": "No weight download, CUDA dependency install, training, test inference or submission."
+      },
+      "metrics": [
+        [
+          "candidates[0].parameters.total",
+          38859622
+        ],
+        [
+          "candidates[0].weight_files[0].bytes",
+          155466996
+        ]
+      ],
+      "limitation": "Availability and input audit only, no challenge score."
     }
   ],
   "model_directories": [
@@ -11738,7 +11778,7 @@
   ],
   "coverage": {
     "scope": "reports/*/results.json excluding packages, reports/*comparison.json, root models* directories, plus curated current and ensemble records",
-    "result_records": 341,
+    "result_records": 342,
     "model_directories": 49,
     "limitations": "Logs-only runs and nested custom schemas remain referenced through artifact inventory; no claim that each artifact is an experiment."
   },

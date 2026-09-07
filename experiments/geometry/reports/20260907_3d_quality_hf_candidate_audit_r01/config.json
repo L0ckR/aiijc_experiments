@@ -1,0 +1,30 @@
+{
+  "output": "experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01",
+  "candidates": [
+    {
+      "model_id": "JiHyuk-Byun/3D-PAQA-evaluator",
+      "revision": "ca2df252ff6e9d67d99c4b72fd6185dae8df8da4",
+      "role": "Primary: pretrained 3D perceptual quality representation and six scores"
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-VL-3B",
+      "revision": "a3af5799199acdd2a4f56ac4342816abb46c12a9",
+      "role": "Fresh general VLM alternative; Aug12 release, not a 3D specialist"
+    },
+    {
+      "model_id": "openbmb/MiniCPM-V-4.6",
+      "revision": "36f34a661a4bd35d0dc2294cb044d2584646c7d3",
+      "role": "Smaller general VLM alternative, 1.3B actual"
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "role": "Newer small Qwen comparator, not a 3D specialist"
+    },
+    {
+      "model_id": "QileXu/PointLLM-R-7B",
+      "revision": "b1978b260bc72a053a7e49eebb01a91ed14db88d",
+      "role": "3D point-cloud QA-trained LMM; heavyweight alternative"
+    }
+  ]
+}

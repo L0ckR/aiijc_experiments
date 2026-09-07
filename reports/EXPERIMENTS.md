@@ -2,6 +2,8 @@
 
 ## Результаты текущего цикла (2026-09-07)
 
+[20260907_3d_quality_hf_candidate_audit_r01](../experiments/geometry/reports/20260907_3d_quality_hf_candidate_audit_r01/experiment.json) **historical/completed**: проверены 5 публичных моделей; выбран 3D-PAQA 38.9M для следующего опыта, общий свежий VLM — LFM2.5-VL-3B (12 августа). Без загрузки весов/inference/score.
+
 [20260907_qwen3vl4b_defects_production_fold0_r01](../experiments/ensembles/reports/20260907_qwen3vl4b_defects_production_fold0_r01/experiment.json) **historical/completed**: 10% Qwen3 для abstract/set дали **−.014453/−.010670** к production; обе отдельные метки также отрицательны. Quality точный, новые пороги fit-only, original fold0 development. No promotion.
 
 [20260907_qwen3vl4b_fold0_features_r01](../experiments/image_backbones/reports/20260907_qwen3vl4b_fold0_features_r01/experiment.json) **historical/completed**: Qwen3 fold0, 3003 объекта; known16 features и known1521 head probabilities совпали точно. Label-blind inference готов, оценка вынесена отдельно.

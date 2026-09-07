@@ -1,0 +1,116 @@
+{
+  "model_type": "point-transformer-v3",
+  "architecture": "PointTransformerV3",
+  "source_repo": "https://github.com/JiHyuk-Byun/QT",
+  "n_criteria": 6,
+  "criteria": [
+    "geometry",
+    "texture",
+    "material",
+    "plausibility",
+    "artifact",
+    "preference"
+  ],
+  "feat_keys": [
+    "coord",
+    "color",
+    "normal",
+    "metallic",
+    "roughness"
+  ],
+  "grid_size": 0.02,
+  "hash_type": "fnv",
+  "monitor_metric": "val_mean_srocc",
+  "monitor_value": 0.7357,
+  "epoch": 47,
+  "global_step": 54144,
+  "model_args": {
+    "in_channels": 11,
+    "order": [
+      "z",
+      "z-trans",
+      "hilbert",
+      "hilbert-trans"
+    ],
+    "stride": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "enc_depths": [
+      2,
+      2,
+      2,
+      6,
+      2
+    ],
+    "enc_channels": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "enc_num_head": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "enc_patch_size": [
+      1024,
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "dec_depths": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "dec_channels": [
+      64,
+      64,
+      128,
+      256
+    ],
+    "dec_num_head": [
+      4,
+      4,
+      8,
+      16
+    ],
+    "dec_patch_size": [
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "mlp_ratio": 4,
+    "qkv_bias": true,
+    "qk_scale": null,
+    "attn_drop": 0.0,
+    "proj_drop": 0.0,
+    "drop_path": 0.3,
+    "shuffle_orders": true,
+    "pre_norm": true,
+    "enable_rpe": false,
+    "enable_flash": true,
+    "upcast_attention": false,
+    "upcast_softmax": false,
+    "cls_mode": true,
+    "enable_bn": true,
+    "n_prediction": 6,
+    "head_drop": 0.25,
+    "multi_scale": false,
+    "head_mlp_channels": [
+      512,
+      256,
+      128
+    ]
+  }
+}
