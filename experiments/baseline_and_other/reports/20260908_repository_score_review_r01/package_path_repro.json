@@ -1,0 +1,16 @@
+{
+  "finding": "packager source patterns omit retired model paths silently",
+  "legacy": {
+    "models/fold_*.pt": 0,
+    "models_runA/fold_*.pt": 0,
+    "models_runB/fold_*.pt": 0,
+    "models/catboost/fold_*/*.cbm": 0
+  },
+  "canonical": {
+    "experiments/baseline_and_other/models/models/fold_*.pt": 3,
+    "experiments/baseline_and_other/models/models_runA/fold_*.pt": 3,
+    "experiments/ensembles/models/models_runB/fold_*.pt": 3,
+    "experiments/baseline_and_other/models/models/catboost/fold_*/*.cbm": 33
+  },
+  "archive_created": false
+}

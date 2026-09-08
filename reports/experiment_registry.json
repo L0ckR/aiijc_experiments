@@ -2353,11 +2353,22 @@
       "report": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/experiment.json",
       "registered_at": "2026-09-08T09:46:15.896178+00:00",
       "config_sha256": "cb93465ffea312d9d2ad97988f9c0112f034e8024e1cf4128a85b8bcacb994cc",
-      "note": "GPU1/60 complete: SigLIP936.475s,996updates0skips, independent16row replayexact. DINO nextfit running; CPU8/24 complete. Pinned supervisor continues5family gates ->remaining55 ->all84evaluation. Noheldscore.",
-      "updated_at": "2026-09-08T10:07:49.462035+00:00"
+      "note": "24/24CPU complete,3/60GPU complete; exactSig/DINO/tinycheckpointreplays. InitialsupervisorfailedonConvreplayAPI, r03continuationverified+runningnextsmallfit. Frozen84job/trainingconfig unchanged.",
+      "updated_at": "2026-09-08T10:58:29.940620+00:00"
+    },
+    {
+      "id": "20260908_repository_score_review_r01",
+      "family": "baseline_and_other",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260908_repository_score_review_r01/experiment.json",
+      "registered_at": "2026-09-08T10:38:32.376502+00:00",
+      "note": "Review complete:8priorityfindings; actualConvreplayAPIbug version-fixed and exactreplayPASS. Otherconditionalinput/training/precision/report/packaging gaps documented. No newchallenge score.",
+      "updated_at": "2026-09-08T10:58:29.940620+00:00"
     }
   ],
-  "updated_at": "2026-09-08T10:07:49.462035+00:00",
+  "updated_at": "2026-09-08T10:58:29.940620+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -14325,6 +14336,40 @@
             ]
           ]
         }
+      ]
+    },
+    {
+      "id": "20260908_repository_score_review_r01",
+      "source": "experiments/baseline_and_other/reports/20260908_repository_score_review_r01/results.json",
+      "source_sha256": "228e59a0ae3fe4a4a39f7409d8a6a79cc9d7b4a7a2b83418de982baf28ce6b4b",
+      "protocol": {
+        "type": "Repositoryreview and boundedsynthetic/missinginputtests; no fittednewmodels/nochallenge score"
+      },
+      "metrics": [
+        [
+          "primary_findings",
+          8
+        ],
+        [
+          "fixed_and_verified",
+          1
+        ],
+        [
+          "measurements.validator_expected_rows",
+          2
+        ],
+        [
+          "measurements.validator_accepted_rows",
+          1
+        ],
+        [
+          "measurements.missing_tabular_columns",
+          312
+        ],
+        [
+          "measurements.packager_omitted_model_files",
+          42
+        ]
       ]
     }
   ],

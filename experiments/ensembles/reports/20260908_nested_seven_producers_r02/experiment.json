@@ -5,7 +5,7 @@
   "hypothesis": "Continue strict seven-family nested validation using larger microbatches at identical effective batch8; reuse only two independently replayed identical CPU jobs.",
   "baseline_id": "20260908_nested_seven_producers_r01",
   "created_at": "2026-09-08T09:46:15.896178+00:00",
-  "updated_at": "2026-09-08T10:07:49.462035+00:00",
+  "updated_at": "2026-09-08T10:58:29.940620+00:00",
   "state": "active",
   "execution_status": "running",
   "protocol": {
@@ -124,8 +124,13 @@
     "supervisor_audit": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/SUPERVISOR_AUDIT.json",
     "first_gpu_fit_report": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/fits/o0_i0_siglip_current/fit_report.json",
     "first_gpu_replay": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits/o0_i0_siglip_current/replay.json",
-    "supervisor_status": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/supervisor_status.json",
-    "next_duplicate_audit_plan": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/NEAR_DUPLICATE_NEXT_PLAN.md"
+    "supervisor_status": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/supervisor_r03_status.json",
+    "next_duplicate_audit_plan": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/NEAR_DUPLICATE_NEXT_PLAN.md",
+    "orchestration_r03": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/orchestration_r03.json",
+    "orchestration_r03_command": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/orchestration_r03_command.txt",
+    "failed_supervisor_status": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/supervisor_status.json",
+    "continuation_audit": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/SUPERVISOR_R03_AUDIT.json",
+    "convnext_replay": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits_r03/o0_i0_convnext_base/replay.json"
   },
   "observations": [
     "r01 five training-only probes PASS, peak<=2.62GiB; provisional60fit projection22\u201331GPUhours motivated microbatch tuning before any fullGPUfit.",
@@ -134,6 +139,8 @@
     "r02 five training-only larger-microbatch probes passed: >=2 updates each, zero skipped steps; highest peakallocated7.553GiB. Preliminary60fit runtime13.31GPUhours excludes warmheads, storage and CPU overhead; not measured completion time.",
     "Actual full SigLIP first image epoch completed; CPU queue has completed6/24 producers including2 reused, remaining queue active. No held scores computed.",
     "Independent supervisor source review PASS and2contracttestsPASS before launch; firstcheckpoint of each of5GPUfamilies must independently replay16rows at rawatol1e-6 before remaining55fits. Orchestration pinned separately without changing trainingconfig.",
-    "Verified 2026-09-08T10:07:49.462035+00:00: first full SigLIP producer complete in 936.475400s, 996 optimizer updates, 0 skipped; savedcheckpoint independent16row replay maxabs 0.0. Supervisor started DINO and its40epoch warmhead is complete. CPU8/24 complete. No challenge score computed."
+    "Verified 2026-09-08T10:07:49.462035+00:00: first full SigLIP producer complete in 936.475400s, 996 optimizer updates, 0 skipped; savedcheckpoint independent16row replay maxabs 0.0. Supervisor started DINO and its40epoch warmhead is complete. CPU8/24 complete. No challenge score computed.",
+    "Repository review caught real supervisor stop onConvNeXt replay: Module.cuda does not accept memory_format. No Convprediction comparison ran; weights/training are intact. Separate replayr02 usesModule.to, CPUdevice tests2PASS; continuationr03 preparedwith2previousreplayhashes/3completedfits, newattempt outputs. No model training recipe or masterconfig changed.",
+    "Continuationr03 actuallyexecuted: previousSig/DINO replayvalidated, ConvreplayfixeddeviceAPI PASS rawmaxabs0, nextsmallfitrunning. CPU24/24complete. No heldmetricyet."
   ]
 }

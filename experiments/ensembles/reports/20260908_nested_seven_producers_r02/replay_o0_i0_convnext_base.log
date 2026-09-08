@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/replay_nested_seven_gpu_producer.py", line 121, in <module>
+    args=ap.parse_args();main(args.config,args.job,args.output,args.limit,args.atol)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/replay_nested_seven_gpu_producer.py", line 92, in main
+    model=model.cuda(memory_format=torch.channels_last) if recipe['kind']=='convnext' else model.cuda()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Module.cuda() got an unexpected keyword argument 'memory_format'

@@ -1248,3 +1248,9 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - 20260908_nested_seven_producers_r02: active 2026-09-08T09:57:38.013570+00:00; независимый prefit-аудит84jobs/48inputpins PASS,5GPUпроб PASS с пиком7.553GiB. Реальный SigLIP fullfit идёт,6/24CPU producers готовы. Оценка13.31GPUчаса предварительная, без накладных расходов; held-метрики ещё не вычислялись.
 
 - 20260908_nested_seven_producers_r02, проверка 2026-09-08T10:07:49.462035+00:00: первый GPUfit SigLIP выполнен за936.4754с,996обновлений/0пропусков. Независимый replay16объектов точно совпал (maxabs0). Автоматически начат DINO; CPU8/24 завершены. [Первичный replay](../experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits/o0_i0_siglip_current/replay.json); метрики качества пока нет.
+
+- [20260908_repository_score_review_r01](../experiments/baseline_and_other/reports/20260908_repository_score_review_r01/experiment.json): active 2026-09-08T10:38:32.376502+00:00; ревью оставшихся ошибок метрики, split/preprocessing, neuraltrain/inference и экспорта. Новых fit/score нет.
+
+- [20260908_repository_score_review_r01](../experiments/baseline_and_other/reports/20260908_repository_score_review_r01/REVIEW.md): completed 2026-09-08T10:58:29.940620+00:00;8 основных находок. Реальный ConvreplayAPI-сбой исправлен отдельной версией, GPUreplaymaxabs0, обучение продолжено. Остались input/schema, accumulation, legacyTF32, AP-labeling и packaging. ФормулаF1/текущийnestedlabelpath без новых найденныхошибок; нового score нет.
+
+- 20260908_nested_seven_producers_r02: CPU24/24 complete; GPU3/60 complete. После сохранённого сбоя replayer продолжениеorchestration_r03 прошло независимый аудит; реальныйConvcheckpointreplaymaxabs0, начатConvNeXt-small. Trainingconfig и84jobs неизменны.

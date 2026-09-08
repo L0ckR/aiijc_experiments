@@ -5,3 +5,23 @@
 {"at": "2026-09-08T10:05:39.799289+00:00", "stage": "checkpoint_replay_passed", "job_id": "o0_i0_siglip_current", "replay_sha256": "84cf6d615059bef601b7344b63cb3d47cf54791154e276ce93c9913178a1d9fb", "raw_max_abs": 0.0}
 {"at": "2026-09-08T10:05:39.799665+00:00", "stage": "first_fit_o0_i0_dino_current_starting", "command": ["/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python", "-u", "scripts/run_nested_seven_queue_r02.py", "--config", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json", "--lane", "gpu", "--limit", "1"]}
 {"at": "2026-09-08T10:05:39.807296+00:00", "stage": "first_fit_o0_i0_dino_current_running", "child_pid": 874301}
+{"at": "2026-09-08T10:12:08.714803+00:00", "stage": "first_fit_o0_i0_dino_current_finished", "exit_code": 0}
+{"at": "2026-09-08T10:12:08.715533+00:00", "stage": "replay_o0_i0_dino_current_starting", "command": ["/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python", "-u", "scripts/replay_nested_seven_gpu_producer.py", "--config", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json", "--job", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/jobs/o0_i0_dino_current.json", "--output", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits/o0_i0_dino_current", "--limit", "16", "--atol", "1e-6"]}
+{"at": "2026-09-08T10:12:08.717980+00:00", "stage": "replay_o0_i0_dino_current_running", "child_pid": 876246}
+{"at": "2026-09-08T10:12:31.754857+00:00", "stage": "replay_o0_i0_dino_current_finished", "exit_code": 0}
+{"at": "2026-09-08T10:12:31.756196+00:00", "stage": "checkpoint_replay_passed", "job_id": "o0_i0_dino_current", "replay_sha256": "d77360afa161777fdd2495208e281911f0c43327cdce1c8cee880ce509873a2b", "raw_max_abs": 0.0}
+{"at": "2026-09-08T10:12:31.756619+00:00", "stage": "first_fit_o0_i0_convnext_base_starting", "command": ["/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python", "-u", "scripts/run_nested_seven_queue_r02.py", "--config", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json", "--lane", "gpu", "--limit", "1"]}
+{"at": "2026-09-08T10:12:31.762389+00:00", "stage": "first_fit_o0_i0_convnext_base_running", "child_pid": 876335}
+{"at": "2026-09-08T10:25:15.518932+00:00", "stage": "first_fit_o0_i0_convnext_base_finished", "exit_code": 0}
+{"at": "2026-09-08T10:25:15.519495+00:00", "stage": "replay_o0_i0_convnext_base_starting", "command": ["/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python", "-u", "scripts/replay_nested_seven_gpu_producer.py", "--config", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json", "--job", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/jobs/o0_i0_convnext_base.json", "--output", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits/o0_i0_convnext_base", "--limit", "16", "--atol", "1e-6"]}
+{"at": "2026-09-08T10:25:15.521343+00:00", "stage": "replay_o0_i0_convnext_base_running", "child_pid": 878655}
+{"at": "2026-09-08T10:25:24.906953+00:00", "stage": "replay_o0_i0_convnext_base_finished", "exit_code": 1}
+{"at": "2026-09-08T10:25:24.907665+00:00", "stage": "failed", "error_type": "RuntimeError", "error": "replay_o0_i0_convnext_base exited with code 1"}
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/supervise_nested_seven_r02.py", line 176, in <module>
+    main(parser.parse_args().orchestration)
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/supervise_nested_seven_r02.py", line 145, in main
+    run('replay_' + entry['id'], [sys.executable, '-u', spec['replay_runner'],
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/supervise_nested_seven_r02.py", line 125, in run
+    raise RuntimeError(stage + ' exited with code ' + str(code))
+RuntimeError: replay_o0_i0_convnext_base exited with code 1

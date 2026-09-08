@@ -1,0 +1,9 @@
+{"at": "2026-09-08T10:52:35.716873+00:00", "stage": "waiting_first_gpu"}
+{"at": "2026-09-08T10:52:38.281726+00:00", "stage": "checkpoint_replay_reused", "job_id": "o0_i0_siglip_current", "replay_sha256": "84cf6d615059bef601b7344b63cb3d47cf54791154e276ce93c9913178a1d9fb"}
+{"at": "2026-09-08T10:52:38.282533+00:00", "stage": "checkpoint_replay_reused", "job_id": "o0_i0_dino_current", "replay_sha256": "d77360afa161777fdd2495208e281911f0c43327cdce1c8cee880ce509873a2b"}
+{"at": "2026-09-08T10:52:38.282730+00:00", "stage": "replay_o0_i0_convnext_base_starting", "command": ["/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python", "-u", "scripts/replay_nested_seven_gpu_producer_r02.py", "--config", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json", "--job", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/jobs/o0_i0_convnext_base.json", "--output", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits_r03/o0_i0_convnext_base", "--limit", "16", "--atol", "1e-6"]}
+{"at": "2026-09-08T10:52:38.283968+00:00", "stage": "replay_o0_i0_convnext_base_running", "child_pid": 886589}
+{"at": "2026-09-08T10:52:45.639581+00:00", "stage": "replay_o0_i0_convnext_base_finished", "exit_code": 0}
+{"at": "2026-09-08T10:52:45.639988+00:00", "stage": "checkpoint_replay_passed", "job_id": "o0_i0_convnext_base", "replay_sha256": "62cb5c01b485d88337247e7063aa7a2a0c802aafaa57fd08cc21117c2cd49bc1", "raw_max_abs": 0.0}
+{"at": "2026-09-08T10:52:45.640468+00:00", "stage": "first_fit_o0_i0_convnext_run_a_starting", "command": ["/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python", "-u", "scripts/run_nested_seven_queue_r02.py", "--config", "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json", "--lane", "gpu", "--limit", "1"]}
+{"at": "2026-09-08T10:52:45.641727+00:00", "stage": "first_fit_o0_i0_convnext_run_a_running", "child_pid": 886645}

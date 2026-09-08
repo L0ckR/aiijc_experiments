@@ -1,0 +1,74 @@
+{
+  "status": "completed",
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "P1",
+      "title": "ConvNeXt replay unsupported CUDA API",
+      "status": "fixed_verified"
+    },
+    {
+      "id": "R2",
+      "severity": "P2",
+      "title": "Missing mandatory CatBoost columns silently become NaN",
+      "status": "open_conditional"
+    },
+    {
+      "id": "R3",
+      "severity": "P2",
+      "title": "Unequal final microbatches weighted equally",
+      "status": "open_training_recipe"
+    },
+    {
+      "id": "R4",
+      "severity": "P2",
+      "title": "Submission validator trusts available PNG IDs",
+      "status": "open_reproduced"
+    },
+    {
+      "id": "R5",
+      "severity": "P2",
+      "title": "Shared input index and Dataset allow silent fallback",
+      "status": "open_conditional"
+    },
+    {
+      "id": "R6",
+      "severity": "P2",
+      "title": "Legacy OOF/predict TF32 defaults differ",
+      "status": "open_conditional"
+    },
+    {
+      "id": "R7",
+      "severity": "P2",
+      "title": "Direct-quality AP not distinguished from reconciled-quality AP",
+      "status": "open_diagnostic"
+    },
+    {
+      "id": "R8",
+      "severity": "P2",
+      "title": "Legacy packager omits canonical weight paths",
+      "status": "open_reproduced"
+    }
+  ],
+  "primary_findings": 8,
+  "fixed_and_verified": 1,
+  "challenge_score_measured": false,
+  "new_score_formula_bug_found": false,
+  "new_current_nested_label_leak_found": false,
+  "measurements": {
+    "validator_expected_rows": 2,
+    "validator_accepted_rows": 1,
+    "validator_exit_code": 0,
+    "missing_tabular_columns": 312,
+    "changed_test_probabilities_fault_injection": 669,
+    "max_abs_probability_delta_fault_injection": 0.9680333443691651,
+    "packager_omitted_model_files": 42,
+    "convnext_replay_max_abs": 0.0
+  },
+  "scope_limits": [
+    "Focused behavioral review of scoring-critical paths, not exhaustive dynamic validation of every historical script",
+    "No new hidden-test/LB labels; conditional input-failure reproductions do not prove old score degradation",
+    "Model training recipes and current nested split/calibration unchanged"
+  ],
+  "completed_at": "2026-09-08T10:58:29.940620+00:00"
+}

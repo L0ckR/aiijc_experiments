@@ -1,0 +1,227 @@
+{
+  "status": "completed",
+  "job_id": "o2_i0_convnext_geometry",
+  "source": "convnext_geometry",
+  "outer": 2,
+  "inner": 0,
+  "role": "inner",
+  "output_dir": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/fits/o2_i0_convnext_geometry",
+  "checkpoint_dir": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry",
+  "seed": 2047,
+  "target_columns": [
+    "OUTPUT:abstract",
+    "OUTPUT:artifacts",
+    "OUTPUT:intersection",
+    "OUTPUT:lowpoly",
+    "OUTPUT:noisy",
+    "OUTPUT:open",
+    "OUTPUT:partial",
+    "OUTPUT:scale",
+    "OUTPUT:set",
+    "OUTPUT:simple",
+    "OUTPUT:quality"
+  ],
+  "fit_rows": 2639,
+  "predict_rows": 1335,
+  "fit_id_sha256": "7b13e373eb93acf1d39e9e34421fae5ad27b6efdcd6ba6903724d77242bcae78",
+  "predict_id_sha256": "17a84654b48448c59dedb99f414e06326be2b83fc13292ec52ad246ea82290d5",
+  "recipe": {
+    "historical_source": "scripts/train_geometry.py and experiments/baseline_and_other/models/models/catboost.json",
+    "historical_oof": "experiments/baseline_and_other/models/models/oof_geometry.csv",
+    "raw_feature_source": "data/AIC_data/train_features.csv",
+    "feature_mode": "fixed_raw_schema_then_fit_only_cleaner",
+    "fixed_schema_source": "experiments/baseline_and_other/models/models/catboost.json",
+    "recipe": {
+      "iterations": 1200,
+      "depth": 7,
+      "learning_rate": 0.045,
+      "l2_leaf_reg": 5.0,
+      "random_strength": 0.5,
+      "bootstrap_type": "Bernoulli",
+      "subsample": 0.85
+    },
+    "fixed_schema_key": "feature_names",
+    "strict_recipe_note": "All 87 label-blind train_features schema columns are considered, then FeatureCleaner is fit only on fit_ids. Historical held-set early stopping is replaced by fixed 1200 iterations."
+  },
+  "preprocessing": {
+    "fit_only": true,
+    "cleaner_columns": [
+      "log_vertices",
+      "log_faces",
+      "repeated_vertex_face_ratio",
+      "duplicate_face_ratio",
+      "bbox_x",
+      "bbox_y",
+      "bbox_z",
+      "bbox_volume",
+      "core_to_bbox",
+      "pca_0",
+      "pca_1",
+      "pca_2",
+      "linearity",
+      "planarity",
+      "vertex_radius_mean",
+      "vertex_radius_std",
+      "vertex_radius_min",
+      "vertex_radius_q10",
+      "vertex_radius_median",
+      "vertex_radius_q90",
+      "vertex_radius_max",
+      "surface_area",
+      "degenerate_face_ratio",
+      "signed_volume_abs",
+      "absolute_tetra_volume",
+      "winding_consistency",
+      "surface_compactness",
+      "face_area_mean",
+      "face_area_std",
+      "face_area_min",
+      "face_area_q10",
+      "face_area_median",
+      "face_area_q90",
+      "face_area_max",
+      "log_edges",
+      "boundary_edge_ratio",
+      "manifold_edge_ratio",
+      "nonmanifold_edge_ratio",
+      "euler_over_faces",
+      "edge_length_mean",
+      "edge_length_std",
+      "edge_length_min",
+      "edge_length_q10",
+      "edge_length_median",
+      "edge_length_q90",
+      "edge_length_max",
+      "normal_abs_x",
+      "normal_abs_y",
+      "normal_abs_z",
+      "adjacent_normal_cos_mean",
+      "adjacent_normal_cos_std",
+      "adjacent_normal_cos_min",
+      "adjacent_normal_cos_q10",
+      "adjacent_normal_cos_median",
+      "adjacent_normal_cos_q90",
+      "adjacent_normal_cos_max",
+      "log_components",
+      "largest_component_ratio",
+      "unused_vertex_ratio",
+      "vertex_degree_mean",
+      "vertex_degree_std",
+      "vertex_degree_min",
+      "vertex_degree_q10",
+      "vertex_degree_median",
+      "vertex_degree_q90",
+      "vertex_degree_max",
+      "duplicate_vertex_ratio",
+      "occupancy_mean",
+      "occupancy_std",
+      "occupancy_min",
+      "occupancy_max",
+      "render_bbox_mean",
+      "render_bbox_std",
+      "render_bbox_min",
+      "render_bbox_max",
+      "render_detail_mean",
+      "render_detail_std",
+      "render_detail_min",
+      "render_detail_max",
+      "render_saturation_mean",
+      "render_saturation_std",
+      "render_saturation_min",
+      "render_saturation_max",
+      "nearly_empty_views",
+      "view_occupancy_ratio"
+    ],
+    "cleaner_dropped": {
+      "vertex_nonfinite_ratio": "constant_on_fit",
+      "invalid_face_ratio": "constant_on_fit"
+    }
+  },
+  "selection": {
+    "mode": "none; all declared label-blind raw columns",
+    "historical_supervised_selection_reused": false
+  },
+  "checkpoints": [
+    {
+      "target": "OUTPUT:abstract",
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry/abstract.cbm",
+      "model_state_sha256": "8e85aab0b51c9c31451cd46bd04018f8879c7fce7adbc21dc45c254d54a2a31e"
+    },
+    {
+      "target": "OUTPUT:artifacts",
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry/artifacts.cbm",
+      "model_state_sha256": "88696dfaf0e507a06889133c4e8f88b94c657c92cf8bc9a273150e16096d4182"
+    },
+    {
+      "target": "OUTPUT:intersection",
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry/intersection.cbm",
+      "model_state_sha256": "faba6a96bb08ef15e92648ff9782303292960bc19d2abc6ed3b425eff80c8b29"
+    },
+    {
+      "target": "OUTPUT:lowpoly",
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry/lowpoly.cbm",
+      "model_state_sha256": "c4ead7c7393904ecae752d3d3bb004c96ffeda90832fa6a948e5e9054cb82064"
+    },
+    {
+      "target": "OUTPUT:noisy",
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry/noisy.cbm",
+      "model_state_sha256": "61e8135d8ea2cd6635896625f420c82b2d269e559435ae92edaa288e35f8a888"
+    },
+    {
+      "target": "OUTPUT:open",
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry/open.cbm",
+      "model_state_sha256": "4145b684b5bfc6ee6761072ef2221408095163ae0773dac613b5dbdb2187ed2a"
+    },
+    {
+      "target": "OUTPUT:partial",
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry/partial.cbm",
+      "model_state_sha256": "54f0fee1ea8d34cfd21a5b559965bb8d7a40d2c99b927363f0fd2e236845657c"
+    },
+    {
+      "target": "OUTPUT:scale",
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry/scale.cbm",
+      "model_state_sha256": "3d1bd68cf5fa9f84435be3b4f7bc11236000696f9c502181e05e773ba824e372"
+    },
+    {
+      "target": "OUTPUT:set",
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry/set.cbm",
+      "model_state_sha256": "eeef11410845e6f1c195f983ef35631bd54adcbbc766b1ecc6ab8047d91377b2"
+    },
+    {
+      "target": "OUTPUT:simple",
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry/simple.cbm",
+      "model_state_sha256": "e18536dd4c7a064a34c89fd9d2fdf8ddc7eb33a3c6b993e35cdf20391dd2bcd9"
+    },
+    {
+      "target": "OUTPUT:quality",
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_seven_producers_r02/models/o2_i0_convnext_geometry/quality.cbm",
+      "model_state_sha256": "c0e231e8f999d443ab3900ecf8a5d9f8b286a7d68d83f1f7b78dbaa580aff1fa"
+    }
+  ],
+  "model_state_hashes": {
+    "OUTPUT:abstract": "8e85aab0b51c9c31451cd46bd04018f8879c7fce7adbc21dc45c254d54a2a31e",
+    "OUTPUT:artifacts": "88696dfaf0e507a06889133c4e8f88b94c657c92cf8bc9a273150e16096d4182",
+    "OUTPUT:intersection": "faba6a96bb08ef15e92648ff9782303292960bc19d2abc6ed3b425eff80c8b29",
+    "OUTPUT:lowpoly": "c4ead7c7393904ecae752d3d3bb004c96ffeda90832fa6a948e5e9054cb82064",
+    "OUTPUT:noisy": "61e8135d8ea2cd6635896625f420c82b2d269e559435ae92edaa288e35f8a888",
+    "OUTPUT:open": "4145b684b5bfc6ee6761072ef2221408095163ae0773dac613b5dbdb2187ed2a",
+    "OUTPUT:partial": "54f0fee1ea8d34cfd21a5b559965bb8d7a40d2c99b927363f0fd2e236845657c",
+    "OUTPUT:scale": "3d1bd68cf5fa9f84435be3b4f7bc11236000696f9c502181e05e773ba824e372",
+    "OUTPUT:set": "eeef11410845e6f1c195f983ef35631bd54adcbbc766b1ecc6ab8047d91377b2",
+    "OUTPUT:simple": "e18536dd4c7a064a34c89fd9d2fdf8ddc7eb33a3c6b993e35cdf20391dd2bcd9",
+    "OUTPUT:quality": "c0e231e8f999d443ab3900ecf8a5d9f8b286a7d68d83f1f7b78dbaa580aff1fa"
+  },
+  "prediction_sha256": "0f264d51110fd5c4fd9ec21a7e9c7b3a27481ebc07de9287592f6d42eb242e46",
+  "seconds": 103.23828442499507,
+  "source_sha256": {
+    "runner": "41a6b8fd9036d91ba15d859d9ae78f6115b551879fbcf42042f9de9b26d2bc3e",
+    "master_config": "cb93465ffea312d9d2ad97988f9c0112f034e8024e1cf4128a85b8bcacb994cc",
+    "job": "a83ccc277cade8e6c72b1fc9d302cb703b29e65043fe8862ca79b5c8f60a7907",
+    "recipes": "830c15e6a5e8a1ce9d2df8944ae466c5d000c91306f541094612421f30e28738",
+    "splits": "d318973ebeb2fad599e52a3b01f64b727e76f75bc5e79ce73306fd884c0ee9b3"
+  },
+  "limitations": [
+    "This CPU reconstruction uses strict fit-only feature cleaning.",
+    "Both sources use all declared label-blind raw columns and fit-only FeatureCleaner; no historical label-selected feature artifact is loaded."
+  ]
+}

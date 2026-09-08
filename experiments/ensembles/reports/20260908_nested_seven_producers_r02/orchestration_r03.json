@@ -1,0 +1,48 @@
+{
+  "registered_at": "2026-09-08T10:51:23.715460+00:00",
+  "config": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json",
+  "queue_runner": "scripts/run_nested_seven_queue_r02.py",
+  "replay_runner": "scripts/replay_nested_seven_gpu_producer_r02.py",
+  "evaluator": "scripts/evaluate_nested_seven_stack_r02.py",
+  "checkpoint_gate_jobs": [
+    "o0_i0_siglip_current",
+    "o0_i0_dino_current",
+    "o0_i0_convnext_base",
+    "o0_i0_convnext_run_a",
+    "o0_i0_convnext_run_b"
+  ],
+  "first_wait_seconds": 14400,
+  "cpu_wait_seconds": 21600,
+  "input_sha256": {
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json": "cb93465ffea312d9d2ad97988f9c0112f034e8024e1cf4128a85b8bcacb994cc",
+    "scripts/supervise_nested_seven_r03.py": "ee70fc63cdaca6646ffb3f60eaed22a46182c1ebc0907fc019bf016de765d074",
+    "scripts/replay_nested_seven_gpu_producer_r02.py": "2c4a0f1e416ca5f8c574f121b3d188da8bf42f301edb24047117cde52859da40",
+    "scripts/run_nested_seven_queue_r02.py": "7c4cf959e103d4ffc47408cb34beb021f739badae0a28de40fcf8aedf1483973",
+    "scripts/evaluate_nested_seven_stack_r02.py": "079e833657f591aa875ab6f34d5f76539cf230077f57c133ea0498aeb38c8060",
+    "tests/test_nested_seven_continuation.py": "ba91ffbcd9def5680154ac8634c64a0de54bb88b355875abd52016146c1d92bb",
+    "tests/test_nested_gpu_replay_device_r02.py": "82ed309f8ec57f41aedaa3cfbfeeba10f0a4b7d2c937a78b1e883dd1ef4cfd0a"
+  },
+  "policy": "Preserve original training config and failed attempts. Sequential first-five family fits and label-blind replay16<=1e-6; then remaining55 GPU fits; CPU terminal success; all84 validated before held metric.",
+  "existing_completed_jobs": [
+    "o0_i0_siglip_current",
+    "o0_i0_dino_current",
+    "o0_i0_convnext_base"
+  ],
+  "verified_previous_replays": {
+    "o0_i0_siglip_current": {
+      "path": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits/o0_i0_siglip_current/replay.json",
+      "sha256": "84cf6d615059bef601b7344b63cb3d47cf54791154e276ce93c9913178a1d9fb"
+    },
+    "o0_i0_dino_current": {
+      "path": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits/o0_i0_dino_current/replay.json",
+      "sha256": "d77360afa161777fdd2495208e281911f0c43327cdce1c8cee880ce509873a2b"
+    }
+  },
+  "reason": "Correct unsupported Module.cuda(memory_format=...) in checkpoint replay only; preserve three trained GPU producers and two exact previous replay results. Frozen84producerjobs/trainingconfig/evaluator unchanged.",
+  "prior_failure": {
+    "status": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/supervisor_status.json",
+    "sha256": "e6da41d2287958780580ef661876a51f4b64742bcc1e9ee4cb709a5f3c83055d",
+    "log": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/replay_o0_i0_convnext_base.log",
+    "log_sha256": "e13509da8954eb149df02842dfceb9ee8621e94e5f628e04b5a72e6aa71b5a79"
+  }
+}
