@@ -30,15 +30,16 @@ This is **84 producer fits**: `3 outer × (3 inner + 1 dev) × 7 sources`. Five 
 
 No local CPU-only runner is proposed as an “exact seven-source nested repeat.” Reusing the seven saved OOF files and nesting only the meta LR would reproduce r03's remaining limitation. A CPU study using label-free frozen embeddings has already been completed under the distinct three-source nested experiment and should retain that name.
 
-## Mandatory versus optional
+## Mandatory versus optional — updated after local pinned r03
 
 | Item | Classification | Reason |
 |---|---|---|
 | Keep r03 and historical seven-source conclusions explicitly descriptive | **Mandatory, satisfied** | Otherwise the saved-producer leakage limitation would be hidden. Current r03 and closure wording do this. |
 | Do not call the new three-source frozen-head experiment “historical seven-source nested” | **Mandatory, satisfied** | Producer identities and training protocols differ. |
-| Complete raw-to-final-CSV Colab replay with explicit runtime provenance and exact binary gate | **Mandatory delivery gap** | Local guards and feature-stage execution do not reproduce the final submission. r01 stopped at missing DINO normalization; PNG-only r03 is prepared but unexecuted while no remote GPU VM is available. |
+| Verify the corrected local pipeline under exact Colab dependency pins | **Satisfied for the requested local execution** | Local pinned r03: 669 objects, all 11 binary columns and final CSV bytes exact; independent recipe audit PASS. Prior Colab raw mesh features are reused with explicit hash lineage. Raw component probabilities differ slightly across Torch versions. |
+| Execute recovery on actual remote Colab hardware | **Separate unverified platform check** | Local output portability is verified. Actual remote hardware inference is not. It is not a blocker to the requested local work; a formal remote-platform requirement would need separate evidence. |
 | Preserve exact production baseline/source semantics in new comparisons and exports | **Mandatory, satisfied locally** | Historical baseline/coupled stat10 and separate best stat10 replay exactly; geometry exports preserve all ten production defect columns bit-for-bit. |
 | Run the 84-fit historical seven-source nested study | **Optional research unless an independent causal seven-source gain is claimed** | Current documentation no longer makes that claim. It is valuable confirmation, but it is not required to keep the corrected descriptive result. |
 | Further reflection/spatial/geometry model searches | **Optional research** | Code defects and missing-run complaints have been addressed; completed screens do not create a stable promotion claim. Further work tests model quality rather than repository correctness. |
 
-The only remaining correctness-oriented delivery blocker is the remote raw-to-final-CSV reproduction. The historical seven-source nested study remains the largest unresolved validation question, but current conservative claims make it an optional accelerator experiment rather than an undisclosed correctness defect.
+The requested local pinned-runtime reproduction is complete. The largest unresolved validation question is the historical seven-source stack: its gain remains descriptive until supervised producer nesting is tested. Additional robustness questions are transformed/near-duplicate grouping and confirmation of fixed candidates beyond repeatedly reused development folds. These are evidence gaps, not demonstrated new implementation defects. Actual Colab hardware execution remains separately unverified.
