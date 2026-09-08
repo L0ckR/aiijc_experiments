@@ -12,7 +12,7 @@
 | [Обучение и TTA отражений](../experiments/image_backbones/reports/20260908_convnext_reflection_continuation_r02/COMBINED_RESULTS.md) | Completed: 6 моделей, 18 сочетаний; foreground-vs-legacy −0.315657/+0.189664, устойчивого выигрыша нет. |
 | [Spatial+global frozen/LoRA](../experiments/siglip/reports/20260908_siglip_spatial_adaptation_screen_r01/experiment.json) | Completed: +0.277211/−0.067811, quality AP ниже на обоих seed; общего устойчивого выигрыша нет. |
 | [Полная геометрия v2](../experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/experiment.json) и [global-area](../experiments/geometry/reports/20260908_stat_global_area_all_r01/experiment.json) | Completed: оба cache9633 готовы; 18 OOF fits и6 full8964 fits. Quality geom2/global: +0.014122/+0.016296 к production; дефекты хуже, оба CI через0. |
-| [Полный Colab replay](../experiments/ensembles/reports/20260908_stat10_colab_execution_r01/experiment.json) | Raw features669 PASS в реальном Colab; DINO fallback исправлен. Локальный raw replay669 дал точные три component CSV и submission. Colab VM потеряна, две новые T4-заявки503; remote CSV gate ещё открыт, r03 prepared. |
+| [Полный Colab replay](../experiments/ensembles/reports/20260908_stat10_colab_execution_r01/experiment.json) | Raw features669 PASS в реальном Colab; DINO fallback исправлен. Локальный raw replay669 дал точные три component CSV и submission. Colab VM потеряна; повторная T4-заявка503, L4/defaultGPU400. Dedicated r03 bootstrap/launcher проверены, remote CSV gate открыт: нет GPU-сессии. |
 
 [Два новых quality-only CSV](../experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/experiment.json) готовы после полного8964 refit: geom2 меняет7 quality-ячеек, global-area4; дефекты точно сохранены. [Локальный raw replay](../experiments/ensembles/reports/20260908_stat10_local_raw_recovery_r01/results.json) воспроизвёл лучший submission побайтово за72.83с после проверок входов.
 
@@ -1224,3 +1224,9 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - [20260908_stat10_colab_execution_r03](../experiments/ensembles/reports/20260908_stat10_colab_execution_r03/experiment.json): prepared 2026-09-08T00:26:47.959024+00:00; перенос завершённых mesh-признаков с зафиксированной цепочкой SHA в новую VM, ожидается доступная GPU. Не исполнялся.
 
 - [20260908_stat10_local_raw_recovery_r01](../experiments/ensembles/reports/20260908_stat10_local_raw_recovery_r01/experiment.json): prepared 2026-09-08T00:27:51.730804+00:00; correctedrawreplay локально на4070, всеweights/rawSHAпроверяются; не заменяет ColabCSVgate.
+
+### Продолжение незавершённого Colab replay
+
+В r03 исправлена ссылка на старый r02 launcher, добавлены отдельная установка зависимостей и запуск с явными аргументами. Проверены три контракта: строгий успех только при boolTrue + integer0, команда именно r03, отсутствие наследованных notebook argv. Архивы/source/config сохраняют прежние SHA. [Команды и подготовка](../experiments/ensembles/reports/20260908_stat10_colab_execution_r03/REMOTE_LAUNCH.md), [фактические попытки GPU](../experiments/ensembles/reports/20260908_stat10_colab_execution_r03/allocation_attempts_resume.json). Новый remote inference не состоялся; оценки и сабмиты не менялись.
+
+[Дополнительная сверка незавершённых пунктов](../experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/REMAINING_GAPS.md): точный nested-повтор семи исторических producers — отдельное исследование минимум84fits, включая60GPU. Его отсутствие явно отражено; имеющийся результат3-source nested не выдаётся за этот повтор.

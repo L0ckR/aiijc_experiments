@@ -2288,7 +2288,14 @@
       "report": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/experiment.json",
       "registered_at": "2026-09-08T00:26:47.959024+00:00",
       "config_sha256": "b56c6b4cdf2cdf1e0786dae1bdca6ad9b5f33be01faa45120eeaf5381a10fc98",
-      "note": "No active GPU; prepared continuation from hashed completed raw features. Not executed."
+      "note": "Dedicated r03 bootstrap/launch/adapters registered, preflight PASS. New requests T4→503, L4/defaultGPU→400; no runtime or inference. Awaiting available authorized GPU.",
+      "updated_at": "2026-09-08T07:20:15.536592+00:00",
+      "dispatch_source_sha256": {
+        "launcher": "f2dce9c70dd5e311a6f5b3b930b471768659f806e34f5268cdf0ce73a262e66c",
+        "bootstrap": "67a85cb3ab820bc786e4cd040d95f386a79b947cd28e8366024a03ef44d48a0e",
+        "launcher_cli_adapter": "ed751f62f733c72634b7b42f393e7095052286333d6254aa8c838075d7e0b39e",
+        "bootstrap_cli_adapter": "f2ecf34c7534bb11aff495e5f6519583c144776e45d2871b1767a590fde49a59"
+      }
     },
     {
       "id": "20260908_stat10_local_raw_recovery_r01",
@@ -2302,7 +2309,7 @@
       "updated_at": "2026-09-08T00:32:10.460607+00:00"
     }
   ],
-  "updated_at": "2026-09-08T00:32:10.460607+00:00",
+  "updated_at": "2026-09-08T07:20:15.536592+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,

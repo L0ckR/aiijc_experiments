@@ -12,11 +12,11 @@
     "labels_read": false,
     "training": null,
     "calibration": "Frozen separate quality/defect recipes; no fitting.",
-    "data": "Two-runtime chain: old r01 fullraw\u2192freshfeatures, newVM only669PNG download/hash+strictmodelinference. Allcopiedfeatures/evidencehashpinned.",
+    "data": "Two-runtime chain: old r01 fullraw→freshfeatures, newVM only669PNG download/hash+strictmodelinference. Allcopiedfeatures/evidencehashpinned.",
     "normalization": "Exact train_full_refit.py fallback: DINO ImageNet, SigLIP .5/.5.",
     "reuse": "No rawNPZ download/recompute onreplacementVM. Prior meshes/features provenance explicitlyretained; CatBoost recomputed.",
     "gate": "Original rawfeature and normalizedgeometry gates unchanged; final binaryreproduction must be true; no tolerance relaxation.",
-    "runtime": "Same verified remoteTorch2.11/CUDA12.8 T4, differsfromreferenceTorch2.14.",
+    "runtime": "Pinned Torch2.11/CUDA12.8 family and package versions. Prior remote usedT4; replacement device remains unknown until actual CUDA probe.",
     "raw_png_bytes": 256454133,
     "avoided_raw_npz_bytes": 1489356775
   },
@@ -28,7 +28,14 @@
     "recovery_manifest": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/recovery_manifest.json",
     "packaging_runner": "scripts/package_stat10_recovery_r03.py",
     "packaging_command": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/package_command.txt",
-    "lineage": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/lineage.json"
+    "lineage": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/lineage.json",
+    "launcher": "scripts/launch_colab_stat10_recovery_r03.py",
+    "bootstrap": "scripts/bootstrap_colab_stat10_r03.py",
+    "remote_launch_protocol": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/REMOTE_LAUNCH.md",
+    "allocation_attempts_resume": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/allocation_attempts_resume.json",
+    "launcher_cli_adapter": "scripts/dispatch_colab_stat10_launcher_r03.py",
+    "bootstrap_cli_adapter": "scripts/dispatch_colab_stat10_bootstrap_r03.py",
+    "launcher_tests": "tests/test_colab_r03_launcher.py"
   },
   "provenance": {
     "runner": "scripts/reproduce_stat10_from_raw_r03.py",
@@ -42,9 +49,10 @@
       "test_stat_v1.csv": "8ae559a56a195c8079832fe6f66ca93f9275530dcbfa56c35265074a4c59939b"
     },
     "launcher": {
-      "path": "scripts/launch_colab_stat10_recovery.py",
-      "sha256": "e84258d52393fb07f22c11af2dc082a56d0f0b8bf6f9f5d3a262d383887a1ed5",
-      "registered_before_dispatch": true
+      "path": "scripts/launch_colab_stat10_recovery_r03.py",
+      "sha256": "f2dce9c70dd5e311a6f5b3b930b471768659f806e34f5268cdf0ce73a262e66c",
+      "registered_before_dispatch": true,
+      "registered_at": "2026-09-08T07:20:15.536592+00:00"
     },
     "prior_evidence_sha256": {
       "retrieved_artifact_hashes.json": "703f7e9cf0433db1531516cdcafa1c27429c78c36fea3d78e0555cf1db5178fa",
@@ -54,9 +62,38 @@
       "inference.log": "e5af9c4fae5b6a4dc10c37e750ea636f49537d51097d76a69fab00421b41b142",
       "preparation_status.json": "8747ef0ca65c8ee3ad8933154e025d0517dfba7124e5497377cb08efbc150563"
     },
-    "packaging_runner_sha256": "8e5c4a9a122fb0c423dc350ad110ada13bf37a2bc60345c890df683e88349bd0"
+    "packaging_runner_sha256": "8e5c4a9a122fb0c423dc350ad110ada13bf37a2bc60345c890df683e88349bd0",
+    "bootstrap": {
+      "path": "scripts/bootstrap_colab_stat10_r03.py",
+      "sha256": "67a85cb3ab820bc786e4cd040d95f386a79b947cd28e8366024a03ef44d48a0e",
+      "registered_before_dispatch": true,
+      "registered_at": "2026-09-08T07:20:15.536592+00:00"
+    },
+    "launcher_cli_adapter": {
+      "path": "scripts/dispatch_colab_stat10_launcher_r03.py",
+      "sha256": "ed751f62f733c72634b7b42f393e7095052286333d6254aa8c838075d7e0b39e",
+      "registered_before_dispatch": true,
+      "registered_at": "2026-09-08T07:20:15.536592+00:00"
+    },
+    "bootstrap_cli_adapter": {
+      "path": "scripts/dispatch_colab_stat10_bootstrap_r03.py",
+      "sha256": "f2ecf34c7534bb11aff495e5f6519583c144776e45d2871b1767a590fde49a59",
+      "registered_before_dispatch": true,
+      "registered_at": "2026-09-08T07:20:15.536592+00:00"
+    }
   },
   "observations": [
-    "Not executed. Prior VM lost; replacement allocation unavailable. Prepared recovery requires a new authorized runtime; no active GPU claim."
-  ]
+    "Not executed. Prior VM lost; replacement allocation unavailable. Prepared recovery requires a new authorized runtime; no active GPU claim.",
+    "Continuation: dedicated r03 dependency bootstrap and argv-safe dispatchers replace stale r02 launcher reference. New launcher requires exact boolTrue and integer0 changed cells; three new contract tests and source/archive checks passed. No available remote GPU; runner remains unexecuted."
+  ],
+  "updated_at": "2026-09-08T07:20:15.536592+00:00",
+  "decision": {
+    "status": "awaiting_available_remote_gpu",
+    "reason": "No active assignment; T4 returned503, L4 and defaultGPU requests400. Executable r03 recovery is prepared; no new inference/score measured."
+  },
+  "planned_artifacts": {
+    "remote_runtime_gate": "/content/audit_stat10_replay_r01/runtime_gate_r03.json",
+    "remote_results": "/content/audit_stat10_replay_r01/result_recovery_r03/results.json",
+    "retrieved_results": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/results.json"
+  }
 }
