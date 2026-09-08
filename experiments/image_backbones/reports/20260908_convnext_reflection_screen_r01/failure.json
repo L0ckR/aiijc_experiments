@@ -1,0 +1,4 @@
+{
+  "error": "[Errno 28] No space left on device",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/lockr/projects/ai_challenge_main_stage/scripts/convnext_reflection_controlled.py\", line 194, in <module>\n    main(args.config)\n  File \"/home/lockr/projects/ai_challenge_main_stage/scripts/convnext_reflection_controlled.py\", line 164, in main\n    save(f'orders_{mode}_{seed}.json', {'epochs': orders})\n  File \"/home/lockr/projects/ai_challenge_main_stage/scripts/convnext_reflection_controlled.py\", line 74, in save\n    (out / name).write_text(json.dumps(value, indent=2) + '\\n')\n  File \"/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/pathlib.py\", line 1048, in write_text\n    return f.write(data)\n           ^^^^^^^^^^^^^\nOSError: [Errno 28] No space left on device\n"
+}

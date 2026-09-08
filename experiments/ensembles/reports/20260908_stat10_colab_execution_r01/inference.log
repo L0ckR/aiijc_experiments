@@ -1,0 +1,38 @@
+{"stage": "downloading_raw", "seconds": 0.0011983980002696626}
+{"stage": "downloading_raw", "seconds": 0.6095017239999834, "completed": 100, "total": 1338}
+{"stage": "downloading_raw", "seconds": 1.286354513000333, "completed": 200, "total": 1338}
+{"stage": "downloading_raw", "seconds": 1.9732137410001087, "completed": 300, "total": 1338}
+{"stage": "downloading_raw", "seconds": 2.398229432000335, "completed": 400, "total": 1338}
+{"stage": "downloading_raw", "seconds": 3.0598067300002185, "completed": 500, "total": 1338}
+{"stage": "downloading_raw", "seconds": 3.6772110599999905, "completed": 600, "total": 1338}
+{"stage": "downloading_raw", "seconds": 4.410966749000181, "completed": 700, "total": 1338}
+{"stage": "downloading_raw", "seconds": 4.998456334999901, "completed": 800, "total": 1338}
+{"stage": "downloading_raw", "seconds": 5.52516744400009, "completed": 900, "total": 1338}
+{"stage": "downloading_raw", "seconds": 6.288885815999947, "completed": 1000, "total": 1338}
+{"stage": "downloading_raw", "seconds": 6.708028201000161, "completed": 1100, "total": 1338}
+{"stage": "downloading_raw", "seconds": 7.400467128999935, "completed": 1200, "total": 1338}
+{"stage": "downloading_raw", "seconds": 8.028944370000318, "completed": 1300, "total": 1338}
+{"stage": "extracting_raw_features", "seconds": 8.222519803000068}
+{"stage": "extracting_raw_features", "seconds": 60.62196764800001, "completed": 50, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 111.79224804900014, "completed": 100, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 177.15597075200003, "completed": 150, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 220.27286786900004, "completed": 200, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 284.4128642579999, "completed": 250, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 335.84531638399994, "completed": 300, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 391.51383738999994, "completed": 350, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 438.89452651700003, "completed": 400, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 513.2740540469999, "completed": 450, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 588.6647283350003, "completed": 500, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 631.5950218569997, "completed": 550, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 686.3929228540001, "completed": 600, "total": 669}
+{"stage": "extracting_raw_features", "seconds": 735.1095808549999, "completed": 650, "total": 669}
+{"stage": "stat_inference", "seconds": 750.3887498160002}
+{"stage": "dino_inference", "seconds": 750.924948584}
+Traceback (most recent call last):
+  File "/content/audit_stat10_replay_r01/scripts/reproduce_stat10_from_raw.py", line 143, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/content/audit_stat10_replay_r01/scripts/reproduce_stat10_from_raw.py", line 118, in main
+    dataset.transform=v2.Compose([v2.ToImage(),v2.Resize((cfg['size'],cfg['size']),interpolation=InterpolationMode.BICUBIC,antialias=True),v2.ToDtype(torch.float32,scale=True),v2.Normalize(cfg['mean'],cfg['std'])])
+                                                                                                                                                                                             ~~~^^^^^^^^
+KeyError: 'mean'

@@ -1,0 +1,55 @@
+{
+  "id": "20260908_mesh_geometry_v2_all_r01",
+  "family": "geometry",
+  "kind": "single",
+  "baseline_id": "20260908_mesh_geometry_v2_screen_r01",
+  "hypothesis": "Extend the corrected mesh geometry-v2 cache label-blind from fixed3074 to authoritative train8964 plus test669, while detecting raw-source drift before known-cache reuse.",
+  "created_at": "2026-09-07T23:18:50.553210+00:00",
+  "updated_at": "2026-09-07T23:21:29.597315+00:00",
+  "state": "historical",
+  "execution_status": "failed",
+  "protocol": {
+    "data": "train IDs from existing label-blind geometry_all.npz; test IDs from authoritative data/test.csv; no labels read.",
+    "known_gate": "SHA every raw NPZ; require raw SHA match existing rows.jsonl for known3074; recompute first16 through frozen helper bit-exact before copying known rows.",
+    "compute": "Resumable 4-worker extraction for remaining5890 train +669 test rows; per-object feature/hash cache; report p50/p95/p99 timing.",
+    "features": "26 geom2 columns; NaN remains unavailable and infinities fail."
+  },
+  "provenance": {
+    "runner": "scripts/extract_mesh_geometry_v2_all.py",
+    "runner_sha256": "31b81befe2e9883034c70861419122a8455d8067da3442bb1cccb23e9bcea5ac",
+    "config_sha256": "0bf1877f8fe828b1f145d2c35347403c7e0eb702df645850b25ee26e2f12e3a5",
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -u scripts/extract_mesh_geometry_v2_all.py --config experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/config.json > experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/train.log 2>&1",
+    "source_sha256": {
+      "scripts/extract_mesh_geometry_v2_all.py": "31b81befe2e9883034c70861419122a8455d8067da3442bb1cccb23e9bcea5ac",
+      "src/mesh_geometry_v2.py": "cfc19c2d57eabcb6ebf435f0c71d4cffa0d4a4c3077a7781a007419610a8cd0e",
+      "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/features.npz": "5fa7a2e0ef3e041065527b35f88b07c62dabbb04d22ce04771cd21f3afc296e5",
+      "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/complete.json": "b685d4a702ef8cdc81f4fc9f8015e1e538d9f52004ffa49182af1be7011e8b37",
+      "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/rows.jsonl": "cc397b5e50c7fd7f2e4e8d2fbecfb5ea0ff88c3dd1a077f62e20fe5d04263bd4",
+      "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz": "77cf0d137d70a36b67738e61628f24b736e096c3db0b752c707179ebb9a38cc1",
+      "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2"
+    },
+    "hardware": "CPU only, four worker processes with BLAS thread caps."
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/config.json",
+    "command": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/command.txt",
+    "failure": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/failure.json",
+    "log": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/train.log"
+  },
+  "planned_artifacts": {
+    "log": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/train.log",
+    "features": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/features_all.npz",
+    "complete": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/complete.json",
+    "progress": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/progress.json",
+    "raw_mesh_manifest": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/raw_mesh_manifest.json",
+    "row_cache": "data/mesh_geometry_v2_all_r01_rows"
+  },
+  "observations": [
+    "Prepared only. Full extraction is intentionally not started until central preregistration and resource-order GO.",
+    "Failed before raw hashing or feature extraction because historical rows.jsonl lacks the expected mesh SHA field; no cache content was created."
+  ],
+  "decision": {
+    "status": "failed",
+    "reason": "New r02 must remove unavailable historical SHA comparison while retaining current full raw manifest and first16 feature replay gate."
+  }
+}

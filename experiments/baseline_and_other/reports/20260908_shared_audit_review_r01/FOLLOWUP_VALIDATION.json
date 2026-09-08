@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-09-08T00:33:42.677746+00:00",
+  "status": "PASS",
+  "new_measurement_sources_checked": 18,
+  "new_card_states_checked": 26,
+  "errors": [],
+  "targeted_unittest_count": 11,
+  "targeted_unittest_command": "PYTHONPATH=tests:. .venv/bin/python -m unittest test_geometry_production_fold0_transfer test_geometry_v2_oof_preprocessing test_stat10_raw_replay_contract test_convnext_reflection_controlled test_spatial_visual_lora test_raw_replay_normalization test_export_geometry_quality_candidates",
+  "targeted_unittest_result": "11 passed",
+  "prior_code_guard_tests": "FIX_VALIDATION.json retains original64-test evidence; not counted as new tests",
+  "raw_local_replay": "669rows; three component CSVs and submission exactly reproduced; independent recipe replay passed",
+  "remote_replay": "Incomplete. Raw extraction/feature parity completed; VM lost before corrected image inference, replacement assignment503 twice.",
+  "documentation_correction": "ConvNeXt original failed card reconciled with ENOSPC log and separately completed continuation.",
+  "diff_check": {
+    "status": "PASS with blank-at-eof excluded",
+    "reason": "Executed scripts/spatial_siglip_adaptation_controlled.py retains a trailing blank line so its recorded SHA stays unchanged. Other whitespace checks pass."
+  },
+  "staged_secret_scan": {
+    "new_files": 304,
+    "sensitive_pattern_matches": 0
+  }
+}

@@ -1,0 +1,9 @@
+{"stage": "verifying_payload", "seconds": 2.325999957975e-06}
+{"stage": "waiting_raw_preparation", "seconds": 83.9184291800002}
+{"stage": "running_raw_inference", "seconds": 473.9629900580003}
+{"stage": "failed", "seconds": 1255.2145978459998, "error_type": "RuntimeError"}
+Traceback (most recent call last):
+  File "/content/audit_stat10_replay_r01/execute_replay_worker.py", line 35, in <module>
+    if process.returncode:raise RuntimeError('Inference exited '+str(process.returncode))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Inference exited 1

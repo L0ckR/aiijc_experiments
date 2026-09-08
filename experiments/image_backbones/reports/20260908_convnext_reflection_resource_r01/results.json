@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "resource_only": true,
+  "runs": [
+    {
+      "seed": 42,
+      "training_mode": "none",
+      "initial_state_sha256": "f6551cbf3a50c796e29f6735513731a7197a7d6ecec99450c7eac47cc7718384",
+      "training_seconds": 4.837971537024714,
+      "three_tta_seconds": 0.8713049570214935,
+      "peak_allocated_bytes": 1988440576,
+      "mean_loss": 0.6083492338657379
+    },
+    {
+      "seed": 42,
+      "training_mode": "legacy",
+      "initial_state_sha256": "f6551cbf3a50c796e29f6735513731a7197a7d6ecec99450c7eac47cc7718384",
+      "training_seconds": 0.4708457800443284,
+      "three_tta_seconds": 0.47994529001880437,
+      "peak_allocated_bytes": 1991165440,
+      "mean_loss": 0.6100988984107971
+    },
+    {
+      "seed": 42,
+      "training_mode": "foreground",
+      "initial_state_sha256": "f6551cbf3a50c796e29f6735513731a7197a7d6ecec99450c7eac47cc7718384",
+      "training_seconds": 0.4663642869563773,
+      "three_tta_seconds": 0.4818158050184138,
+      "peak_allocated_bytes": 1991882240,
+      "mean_loss": 0.6094380766153336
+    }
+  ],
+  "elapsed": 9.458327046013437,
+  "source_hashes": {
+    "scripts/convnext_reflection_controlled.py": "84afa28ea327de00591a6835fad5be4bdd286d3981f8af39c59489cc06a546ab",
+    "src/model.py": "82488252b5cfdc9bdb861d00b84f1f131f7bedc5df36dcd30ddc1e3222d14678",
+    "src/data.py": "a4e0717bf02d4c6c5e8c2eb8762cbd12a4ed96bf11412c0af7605150601df93b",
+    "src/normal_reflection.py": "6df4127d5ea83e8932a3fcd3ba9444f2f67d4cbc83b9bb42679b03a4f8deb464",
+    "src/reflection_protocol.py": "45346d7466500214c647f2a91076190e446c5c283919dcfaf6be7634557cae6d",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd"
+  },
+  "config_sha256": "6157c45e1db277702a6f02a0f6c6c177711afb429a00a18efe7e3b20a2cea08d",
+  "torch": "2.14.0+cu130",
+  "note": "Same legacy architecture and preprocessing. Train-only raw geometry imputation and reused development split differ from historical original run; seeds are not independent datasets."
+}

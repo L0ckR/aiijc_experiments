@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "source_hashes_exact": true,
+  "calibration_binary_exact": true,
+  "matched_warm_hash": true,
+  "checkpoints": [
+    {
+      "checkpoint": "experiments/siglip/models/20260908_siglip_spatial_adaptation_screen_r01/off_42.pt",
+      "sha256": "2e3eb8aa65d3a0ae4e53721b2b96d0474f6950914f9b38ec87748efa4279dc86",
+      "training_rows": 1553,
+      "adapter_tensors": 0,
+      "probability_sha256": "8018458f891d91aaaa8f6034fa375df074c15fb44c2fd38740eda958cf6eb732"
+    },
+    {
+      "checkpoint": "experiments/siglip/models/20260908_siglip_spatial_adaptation_screen_r01/last4_42.pt",
+      "sha256": "d4926d54e3477ff55e37e90e5db74bfbec5c5d38d02ba0a8a4e9fb7b0a065a1d",
+      "training_rows": 1553,
+      "adapter_tensors": 16,
+      "probability_sha256": "7e6e4ddb26bb5c018a9e57e360ac6bccf1306a0c4b7f6e09c85fc8c662a7f318"
+    },
+    {
+      "checkpoint": "experiments/siglip/models/20260908_siglip_spatial_adaptation_screen_r01/off_43.pt",
+      "sha256": "0919674dd2e0bc7c0d4ef0fd06574c57f245f476f62d83ad8605278ecf39e49f",
+      "training_rows": 1553,
+      "adapter_tensors": 0,
+      "probability_sha256": "def0f89bb2296b04f2ce538de58553a0cbdd75d1fdf3c95ea2a2413546a1c56f"
+    },
+    {
+      "checkpoint": "experiments/siglip/models/20260908_siglip_spatial_adaptation_screen_r01/last4_43.pt",
+      "sha256": "616ea5518b4820f784e2431f13b2befaa959d89de9cf053afeb7e3fdb618b3c0",
+      "training_rows": 1553,
+      "adapter_tensors": 16,
+      "probability_sha256": "3e157427afad81bff056c646ba82897d8b082ffdd30f12021cff99e19bd28f6e"
+    }
+  ],
+  "deltas": [
+    {
+      "seed": 42,
+      "score_delta": 0.27721085915615795,
+      "quality_contribution_delta": 0.23328771449626307,
+      "defect_contribution_delta": 0.04392314465989422,
+      "quality_AP_delta": -4.254600189412816e-05,
+      "per_label_F1_delta": {
+        "OUTPUT:abstract": -0.009626216077828986,
+        "OUTPUT:artifacts": 0.0019321597252039413,
+        "OUTPUT:intersection": 0.0,
+        "OUTPUT:lowpoly": 0.034478564913347554,
+        "OUTPUT:noisy": 0.00804860116859496,
+        "OUTPUT:open": -0.0038363171355498826,
+        "OUTPUT:partial": 0.02564102564102566,
+        "OUTPUT:scale": 0.01648351648351648,
+        "OUTPUT:set": -0.01868059871990857,
+        "OUTPUT:simple": 0.0004111092581029485,
+        "OUTPUT:quality": 0.023328771449626307
+      },
+      "per_label_AP_delta": {
+        "OUTPUT:abstract": -0.004195867608240422,
+        "OUTPUT:artifacts": 0.0008259166290015552,
+        "OUTPUT:intersection": -0.00037960093049746457,
+        "OUTPUT:lowpoly": -0.00023284569981885106,
+        "OUTPUT:noisy": 0.00014902315362519403,
+        "OUTPUT:open": 0.00026666708684586204,
+        "OUTPUT:partial": -0.0004885891496476669,
+        "OUTPUT:scale": -0.0004668334605300306,
+        "OUTPUT:set": -0.0002574914028231623,
+        "OUTPUT:simple": -0.0008089974068191674,
+        "OUTPUT:quality": -4.254600189412816e-05
+      }
+    },
+    {
+      "seed": 43,
+      "score_delta": -0.06781076378525341,
+      "quality_contribution_delta": -0.05747126436781658,
+      "defect_contribution_delta": -0.010339499417436615,
+      "quality_AP_delta": -0.0008107203858873646,
+      "per_label_F1_delta": {
+        "OUTPUT:abstract": 0.006309148264984188,
+        "OUTPUT:artifacts": 0.0,
+        "OUTPUT:intersection": 0.0,
+        "OUTPUT:lowpoly": -0.0033063687724704804,
+        "OUTPUT:noisy": -0.0058531026623847016,
+        "OUTPUT:open": -0.0016556291390728561,
+        "OUTPUT:partial": 0.0,
+        "OUTPUT:scale": 0.0,
+        "OUTPUT:set": -0.004943241000653242,
+        "OUTPUT:simple": 0.003597649796165725,
+        "OUTPUT:quality": -0.005747126436781658
+      },
+      "per_label_AP_delta": {
+        "OUTPUT:abstract": -0.0025280294971655737,
+        "OUTPUT:artifacts": -0.0033039725116595364,
+        "OUTPUT:intersection": -0.00028269380154019585,
+        "OUTPUT:lowpoly": 0.00042415516442495527,
+        "OUTPUT:noisy": 6.203705288365668e-07,
+        "OUTPUT:open": 0.004377714471880623,
+        "OUTPUT:partial": 0.0003201963036099098,
+        "OUTPUT:scale": 0.0004157071922591127,
+        "OUTPUT:set": -0.0014308376059883887,
+        "OUTPUT:simple": -0.0008862122158025398,
+        "OUTPUT:quality": -0.0008107203858873646
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "20260908_global_area_geom2_oof_refit_r01",
+  "family": "ensembles",
+  "kind": "single",
+  "baseline_id": "20260908_geometry_v2_oof_refit_r01",
+  "created_at": "2026-09-08T00:01:51.591079+00:00",
+  "updated_at": "2026-09-08T00:10:37.589899+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "hypothesis": "Replacing only the 357 legacy local_* raw inputs with the global-area corrected cache, while retaining the same geom2 block and fixed OOF training recipe, changes OOF predictions relative to the saved geom2 control.",
+  "protocol": {
+    "phase": "OOF only; no full refit",
+    "folds": [
+      0,
+      1,
+      2
+    ],
+    "candidate_arm": "global_geom2",
+    "control": "Hash-pinned geom2 OOF predictions from 20260908_geometry_v2_oof_refit_r01; zero and geom2 are not retrained",
+    "seeds": [
+      42,
+      43
+    ],
+    "base_raw": "687 numeric legacy columns, with exactly 357 local_* columns replaced from global cache",
+    "new_block": "same 26 geom2 features; fold-fit median/mean/std for both blocks",
+    "training": "FrozenViewHead width256, batch64, AdamW lr0.0005 wd0.01, six epochs, fixed seeded order",
+    "calibration": "none in producer; separate evaluation only",
+    "exclusions": "no HPO, no held-score selection, no test predictions, no full refit, no export"
+  },
+  "provenance": {
+    "runner": "scripts/train_global_area_geom2_oof_refit.py",
+    "runner_sha256": "c3aa64355f037e059b5860a0a95ecdf3ff69e62bbfff95c718e8ea0d9fb9c61f",
+    "config_sha256": "4c920f9ae054d2936bbcbbc239716fdcc3aa7a0664a7d7d9bcb4a7f71ce2275d",
+    "command": "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/command.txt",
+    "device": "CPU4"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/config.json",
+    "command": "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/command.txt",
+    "runner": "scripts/train_global_area_geom2_oof_refit.py",
+    "results": "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/predictions.npz",
+    "models": "experiments/ensembles/models/20260908_global_area_geom2_oof_refit_r01",
+    "train_log": "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/train.log",
+    "training_progress": "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/training_progress.json",
+    "producer_integrity": "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/producer_integrity.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/predictions.npz",
+    "models": "experiments/ensembles/models/20260908_global_area_geom2_oof_refit_r01",
+    "training_progress": "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/training_progress.json"
+  },
+  "observations": [
+    "Six global_geom2 OOF fits completed in 38.9307 seconds.",
+    "Saved geom2 controls are exact raw-array reuses; zero and geom2 controls were not retrained.",
+    "No calibration, score, threshold, full refit, test prediction or export was performed."
+  ],
+  "decision": {
+    "status": "pending_external_evaluation",
+    "reason": "This is a candidate OOF producer. The separately registered evaluator determines any score result."
+  }
+}

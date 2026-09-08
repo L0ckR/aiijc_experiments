@@ -1,0 +1,63 @@
+{
+  "id": "20260908_convnext_reflection_continuation_r02",
+  "family": "image_backbones",
+  "kind": "single",
+  "baseline_id": "20260908_convnext_reflection_screen_r01",
+  "hypothesis": "Isolate legacy versus foreground-only normal reflection versus no reflection using the original ConvNeXt MultiViewNet architecture.",
+  "created_at": "2026-09-07T23:24:15.699766+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "training_modes": [
+      "legacy",
+      "foreground"
+    ],
+    "tta_modes": [
+      "none",
+      "legacy",
+      "foreground"
+    ],
+    "seeds": [
+      43
+    ],
+    "train_rows": 1553,
+    "calibration_rows": 500,
+    "screen_rows": 1021,
+    "epochs": 3,
+    "training": "Full backbone and newly initialized head; external ImageNet weights only; paired initial state/order/reflection coins.",
+    "preprocessing": "6 raw views,224 bilinear uint8 resize, reflection,ImageNet mean/std; rawgeometry train-only median/mean/std.",
+    "selection": "Fixed last epoch; each TTA has separate cal500-only block calibration v2; no held selection.",
+    "caveat": "Reused development screen; seeds are not independent data. This is a controlled architecture-level repeat, not reproduction of historical fold training.",
+    "metric": "competition_score heldscreen",
+    "continuation": "Only two missing fits after ENOSPC; same recipe, no selection or retuning; four saved fits preserved in r01. Reconstruct train order from seed, ignore truncated r01 orders_legacy_43.json."
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260908_convnext_reflection_continuation_r02/config.json",
+    "command": "experiments/image_backbones/reports/20260908_convnext_reflection_continuation_r02/command.txt",
+    "runner": "scripts/convnext_reflection_continuation.py",
+    "results": "experiments/image_backbones/reports/20260908_convnext_reflection_continuation_r02/results.json",
+    "combined_results": "experiments/image_backbones/reports/20260908_convnext_reflection_continuation_r02/combined_results.json",
+    "summary": "experiments/image_backbones/reports/20260908_convnext_reflection_continuation_r02/COMBINED_RESULTS.md"
+  },
+  "provenance": {
+    "runner": "scripts/convnext_reflection_continuation.py",
+    "runner_sha256": "c5845467b00102d5fceb0292dd59c47ffec3f6157671e57afd2ff5ce65d98cf6",
+    "config_sha256": "197387857873ee8abe37481d35dbd5d58c3a4d47fa7a73be49fd6917d69466e5",
+    "source_sha256": {
+      "scripts/convnext_reflection_controlled.py": "84afa28ea327de00591a6835fad5be4bdd286d3981f8af39c59489cc06a546ab",
+      "src/model.py": "82488252b5cfdc9bdb861d00b84f1f131f7bedc5df36dcd30ddc1e3222d14678",
+      "src/data.py": "a4e0717bf02d4c6c5e8c2eb8762cbd12a4ed96bf11412c0af7605150601df93b",
+      "src/normal_reflection.py": "6df4127d5ea83e8932a3fcd3ba9444f2f67d4cbc83b9bb42679b03a4f8deb464",
+      "src/reflection_protocol.py": "45346d7466500214c647f2a91076190e446c5c283919dcfaf6be7634557cae6d",
+      "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+      "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+      "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+      "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+      "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+      "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+      "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+      "scripts/convnext_reflection_continuation.py": "c5845467b00102d5fceb0292dd59c47ffec3f6157671e57afd2ff5ce65d98cf6"
+    }
+  },
+  "updated_at": "2026-09-07T23:30:55.537927+00:00"
+}

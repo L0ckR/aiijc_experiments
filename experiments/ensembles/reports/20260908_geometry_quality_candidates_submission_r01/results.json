@@ -1,0 +1,118 @@
+{
+  "status": "completed",
+  "records": [
+    {
+      "arm": "geom2",
+      "weight": 0.1,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.8500000000000001,
+          "rule": "product",
+          "threshold": 0.4462225297215708
+        },
+        "defects": {
+          "thresholds": [
+            0.4681293013603754,
+            0.43156978407567703,
+            0.20512731722366515,
+            0.36882675745105686,
+            0.4619489868753253,
+            0.4149394801732653,
+            0.38982189153158353,
+            0.19762327363578436,
+            0.6032559841531102,
+            0.5644355752977583
+          ]
+        }
+      },
+      "submission": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/candidate_geom2_quality10.csv",
+      "submission_sha256": "259b28e042ed636521689a7c231545fa6b2fd9fd29b271bc974e0736712f1bbf",
+      "quality_changes_vs_best": 7,
+      "defects_exact_best": true
+    },
+    {
+      "arm": "global_geom2",
+      "weight": 0.1,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9,
+          "rule": "product",
+          "threshold": 0.47461330189770734
+        },
+        "defects": {
+          "thresholds": [
+            0.4681293013603754,
+            0.43156978407567703,
+            0.20512731722366515,
+            0.36882675745105686,
+            0.4619489868753253,
+            0.4149394801732653,
+            0.38982189153158353,
+            0.19762327363578436,
+            0.6032559841531102,
+            0.5644355752977583
+          ]
+        }
+      },
+      "submission": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/candidate_global_geom2_quality10.csv",
+      "submission_sha256": "164952977396d25e86968f9a2e36b6e5f4203a03c5ad62cd5f54001afe47dbca",
+      "quality_changes_vs_best": 4,
+      "defects_exact_best": true
+    }
+  ],
+  "full_checkpoint_lineage_exact": true,
+  "source_sha256": {
+    "runner": "71ac5d70cf3636febd8886b14fa351ce66e9ed9b777632556f43bc8fece91143",
+    "config": "2f1b10c0d7b22f2a487ffad152f315855fcf947945ad6c52a2290d5a03d897a7",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv": "5f41e72ef0a1f4f7048e61f3a75eb8319f4e7610503c46f6139b973754e4a249",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv": "7d9bb4dba119922fbed7142fb90c499cf61b564fa4c6c2d408c10c6c5334bc44",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "outputs/full_refit/siglip/result/probabilities.csv": "3b9d2b757334e141c7ca25dd290c1de9242fdd2378ce06dd2bea8a7ecf05e709",
+    "outputs/full_refit/dino/result/probabilities.csv": "77768214869e77bd4428721c548a980c1a57fd507e57d69da9f110a58df61cb9",
+    "experiments/tabular/models/models_stat_v1/full_train/probabilities.csv": "0fff0d7bfc5d7b11396cd4dc0df21c8a0f6dd749fe00aee6e12b7d4cd2932250",
+    "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/predictions.npz": "9a6344ed0df4bc241acc3315806319bbcb3168ff3eb7c2af5180497ab5e4e850",
+    "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/results.json": "5dbcc476d63efcd00ee1f741481d33ebd53c20f04d3d9189b4741ed99700868c",
+    "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/predictions.npz": "1955534b73e978f96262c27583171f26955341523cd6fc65fbef62bec75be48b",
+    "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/results.json": "e1395ca0899ad599ab3f93115840195201ad5c39216ce5ccb1f1fb46639b4c9c",
+    "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "scripts/export_geometry_quality_candidates.py": "71ac5d70cf3636febd8886b14fa351ce66e9ed9b777632556f43bc8fece91143"
+  },
+  "note": "Fixed 10% exploratory quality-only candidates. Defect binaries copied exactly from best stat10 submission. Reused fold0 calibration; no LB claim."
+}

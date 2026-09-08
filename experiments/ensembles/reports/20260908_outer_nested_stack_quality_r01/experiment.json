@@ -1,0 +1,56 @@
+{
+  "id": "20260908_outer_nested_stack_quality_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Measure stacking and quality-consistency methods with every supervised base producer, meta learner, and calibration stage isolated from each outer-held fold.",
+  "baseline_id": "20260907_full_oof_refit_repair_r01",
+  "created_at": "2026-09-07T23:01:53.952238+00:00",
+  "updated_at": "2026-09-07T23:17:41.767956+00:00",
+  "state": "historical",
+  "execution_status": "failed",
+  "protocol": {
+    "data": "8964 canonical rows; original three folds",
+    "inputs": "frozen label-free SigLIP/DINO embeddings plus fixed sorted raw geometry columns; no supervised feature selection or saved OOF predictions",
+    "base": "per-source linear 11-label heads, fixed25 epochs AdamW; inner three-fold OOF on outer-train and outer-train refit",
+    "meta_calibration": "outer-train split first: development only for every base/meta/Platt fit; untouched calibration for thresholds/recipes; one-shot outer-held",
+    "arms": [
+      "separate calibrated baseline",
+      "same-label stack",
+      "cross-label stack",
+      "quality direct",
+      "quality raw product/max",
+      "quality product/max after dev-only per-defect Platt",
+      "quality defect-logistic",
+      "quality learned cross-label"
+    ],
+    "metric": "competition score 10*quality F1 +10*support-weighted defect F1; AP and conditional bootstrap1000"
+  },
+  "provenance": {
+    "runner": "scripts/outer_nested_stack_quality.py",
+    "runner_sha256": "b6bc0a64bf72faa080fd67876a220bb392a6f404861a2b327b981e0b1d37032e",
+    "config": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/config.json",
+    "config_sha256": "c6feaba72eab5e9c503e3694b0142a32ee1563d72b3be784bcd3dba5acbccd5b",
+    "command": ".venv/bin/python -u scripts/outer_nested_stack_quality.py --config experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/config.json > experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/train.log 2>&1",
+    "cpu": "CPU; designed for <=16 cores/60GB"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/config.json",
+    "command": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/command.txt",
+    "preflight_failure": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/preflight_failure.json",
+    "preflight_log": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/preflight_failure.log",
+    "failed_runner_snapshot": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/runner_preflight_failed.py",
+    "failed_config_snapshot": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/config_preflight_failed.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/splits.json",
+    "train_log": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/train.log",
+    "models": "experiments/ensembles/models/20260908_outer_nested_stack_quality_r01"
+  },
+  "observations": [
+    "Prepared only; no metrics executed. Every supervised base/meta/Platt fit is confined to development; saved checkpoints contain fit/prediction IDs and scalers, meta joblibs contain dev/cal/held IDs, and predictions preserve dev OOF plus cal/held raw tensors and recipes.",
+    "Frozen encoders are external and fixed; all supervised stages are nested. The original dataset/folds have been repeatedly used for development, so this is rigorous development evidence rather than a pristine external test."
+  ],
+  "decision": "Preflight failed before any fit or metric because split_seed was absent from config; preserved and superseded by r02."
+}

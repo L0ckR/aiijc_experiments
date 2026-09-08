@@ -1,0 +1,45 @@
+{
+  "id": "20260908_global_geometry_production_fold0_transfer_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Global-area plus geometry-v2 adds fixed 10% production signal beyond the byte-exact geometry-v2 control under identical fold0 evaluation.",
+  "baseline_id": "20260908_geometry_production_fold0_transfer_r01",
+  "created_at": "2026-09-08T03:14:50+03:00",
+  "updated_at": "2026-09-08T00:23:07.315500+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "scope": "reused original fold0, 3003 rows",
+    "primary": "global_geom2 minus byte-exact control_geom2 at fixed 0.10, separately for quality and defects",
+    "calibration": "same separate-block v2 three-way cross-calibration and production source replay as the completed geometry transfer",
+    "control": "control_geom2 arrays must be byte-exact to 20260908_geometry_v2_oof_refit_r01; only global_geom2 has six new fits"
+  },
+  "provenance": {
+    "runner": "scripts/global_geometry_production_fold0_transfer.py",
+    "runner_sha256": "75bc3738ddd6acb3c2f69695b1cf43bbe300f00a1348d74c70a560f511d66bb2",
+    "config": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/config.json",
+    "config_sha256": "b0c952df19ec5084c0854e4999767abad33c9a80604117769e1ca424fabcc26d",
+    "producer_results_sha256": "5dbcc476d63efcd00ee1f741481d33ebd53c20f04d3d9189b4741ed99700868c",
+    "producer_predictions_sha256": "9a6344ed0df4bc241acc3315806319bbcb3168ff3eb7c2af5180497ab5e4e850"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/config.json",
+    "command": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/split_ids.json",
+    "train_log": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/train.log",
+    "independent_audit": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/INDEPENDENT_AUDIT.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/split_ids.json",
+    "train_log": "experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/train.log"
+  },
+  "limitations": [
+    "Repeatedly used fold0 development data; not independent validation or LB evidence.",
+    "Historical production producer lineage is unchanged."
+  ],
+  "decision": "Global-area quality adds only +.002174 over geom2 control (CI crosses zero); keep as a separately named exploratory candidate, with no superiority or LB claim."
+}

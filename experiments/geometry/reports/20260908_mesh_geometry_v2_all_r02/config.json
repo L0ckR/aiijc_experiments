@@ -1,0 +1,23 @@
+{
+  "output": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02",
+  "row_cache": "data/mesh_geometry_v2_all_r02_rows",
+  "train_id_source": "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz",
+  "test_ids": "data/test.csv",
+  "train_mesh_root": "data/AIC_data/train",
+  "test_mesh_root": "data/AIC_data/test",
+  "known_cache": "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/features.npz",
+  "workers": 4,
+  "chunk_size": 65536,
+  "max_topology_faces": 2000000,
+  "source_sha256": {
+    "scripts/extract_mesh_geometry_v2_all_r02.py": "40755128fd4dcfc6cca159d577123d48c59b8d89c8c530f0709e0dca05258e76",
+    "src/mesh_geometry_v2.py": "cfc19c2d57eabcb6ebf435f0c71d4cffa0d4a4c3077a7781a007419610a8cd0e",
+    "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/features.npz": "5fa7a2e0ef3e041065527b35f88b07c62dabbb04d22ce04771cd21f3afc296e5",
+    "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/complete.json": "b685d4a702ef8cdc81f4fc9f8015e1e538d9f52004ffa49182af1be7011e8b37",
+    "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz": "77cf0d137d70a36b67738e61628f24b736e096c3db0b752c707179ebb9a38cc1",
+    "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81"
+  },
+  "protocol": "label-blind. Hash all current raw train8964+test669 NPZ before reuse; historical screen rows have no raw SHA, so do not claim cross-run SHA comparison. Recompute known16 bit-exact before copying known3074, then resumably compute remaining6559.",
+  "train_stat_manifest": "data/AIC_data/train_stat_v1.csv"
+}

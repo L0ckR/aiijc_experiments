@@ -1,5 +1,24 @@
 # Статус single-model кампании
 
+## Закрытие оставшихся пунктов аудита по возрастанию стоимости (2026-09-08)
+
+Текущий запрос: выполнить оставшиеся проверки. Подготовка долгих GPU/Colab этапов ведётся параллельно; каждый запуск получает отдельную регистрацию до выполнения.
+
+| Пункт | Статус и результат |
+|---|---|
+| [26 геометрических признаков](../experiments/geometry/reports/20260908_geometry_v2_matched_head_r02/results.json) | Completed: +0.471936/+0.179098 к oldglobal на двух seed; оба CI пересекают ноль. |
+| [Исторический стек 3/7](../experiments/ensembles/reports/20260908_strong_complementarity_r03/results.json) | Completed: метамодели переобучены, 7-vs-3 +0.148939/+0.154858; исторические producers не nested. |
+| [Новый nested-стек и quality](../experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/results.json) | Completed: все supervised fits изолированы от cal/held; same-label +0.152063, quality-only альтернативы хуже. |
+| [Обучение и TTA отражений](../experiments/image_backbones/reports/20260908_convnext_reflection_continuation_r02/COMBINED_RESULTS.md) | Completed: 6 моделей, 18 сочетаний; foreground-vs-legacy −0.315657/+0.189664, устойчивого выигрыша нет. |
+| [Spatial+global frozen/LoRA](../experiments/siglip/reports/20260908_siglip_spatial_adaptation_screen_r01/experiment.json) | Completed: +0.277211/−0.067811, quality AP ниже на обоих seed; общего устойчивого выигрыша нет. |
+| [Полная геометрия v2](../experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/experiment.json) и [global-area](../experiments/geometry/reports/20260908_stat_global_area_all_r01/experiment.json) | Completed: оба cache9633 готовы; 18 OOF fits и6 full8964 fits. Quality geom2/global: +0.014122/+0.016296 к production; дефекты хуже, оба CI через0. |
+| [Полный Colab replay](../experiments/ensembles/reports/20260908_stat10_colab_execution_r01/experiment.json) | Raw features669 PASS в реальном Colab; DINO fallback исправлен. Локальный raw replay669 дал точные три component CSV и submission. Colab VM потеряна, две новые T4-заявки503; remote CSV gate ещё открыт, r03 prepared. |
+
+[Два новых quality-only CSV](../experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/experiment.json) готовы после полного8964 refit: geom2 меняет7 quality-ячеек, global-area4; дефекты точно сохранены. [Локальный raw replay](../experiments/ensembles/reports/20260908_stat10_local_raw_recovery_r01/results.json) воспроизвёл лучший submission побайтово за72.83с после проверок входов.
+
+Матрица замечаний и границы закрытия — [AUDIT_CLOSURE.md](../experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/AUDIT_CLOSURE.md). Лучший подтверждённый LB не изменён: 14.583071.
+
+
 ## Исправление геометрии и воспроизводимости (2026-09-08)
 
 Все перечисленные запуски завершены. Обучение новых признаков не меняло готовые submissions. Разбор — в [ANALYSIS.md](../ANALYSIS.md).
@@ -9,7 +28,7 @@
 | [Global-area matched head](../experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/experiment.json) | 6 fits: исправленные local против старых **+0.259662/+0.110932**; оба CI через ноль. Против no-local +0.578952/−0.022466. Quality/lowpoly выросли, общий defect F1 ниже. Ветка сохранена, в production не продвинута; независимый replay PASS. |
 | [Global-area cache3074](../experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/experiment.json) | 3074×487 за239.45с; known16 exact, 1646 face-capped. Small-mesh roundoff исключён из head-контроля копированием старых local. |
 | [Global-area resource16](../experiments/geometry/reports/20260908_stat_global_area_resource_r01/experiment.json) | 16×487 за1.23с; nonlocal exact, отдельно измерена малая разница local из-за арифметики. Без score. |
-| [Geometry v2 cache3074](../experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/experiment.json) | 3074×26 за645.90с; full topology3001, closed-oriented-volume674, known16 exact. Недоступность обозначена явно. Голова ещё не обучалась. |
+| [Geometry v2 cache3074](../experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/experiment.json) | 3074×26 за645.90с; full topology3001, closed-oriented-volume674, known16 exact. Недоступность обозначена явно. Парное обучение и recovery теперь завершены, см. выше. |
 | [Geometry v2 resource16](../experiments/geometry/reports/20260908_mesh_geometry_v2_resource_r01/experiment.json) | Полная площадь/топология, замкнутость и ориентация: 16 реальных мешей; синтетические куб, тор, открытые и неманифолдные случаи. |
 | [Foreground reflection replay](../experiments/baseline_and_other/reports/20260908_foreground_reflection_replay_r01/experiment.json) | 96 видов: legacy меняет1121751 пиксель фона, исправление0; train/TTA ошибка≤2.38e-7. Без GPU-обучения и score. |
 
@@ -21,7 +40,7 @@
 |---|---|---|
 | [20260908_production_new_signals_blend_r02](../experiments/ensembles/reports/20260908_production_new_signals_blend_r02/experiment.json) | completed | PAQA quality-only 14.389713 → 14.420484; Δ+0.030771, CI[−0.104471;0.165696]. Четыре quality-ячейки, дефекты точные. Full refit и независимый аудит PASS. |
 | [20260908_complementarity_baseline_replay_r02](../experiments/ensembles/reports/20260908_complementarity_baseline_replay_r02/experiment.json) | completed | Legacy comparator:16/106 quality-ответов и Δ−0.012150/−0.028173. Положительный 7-vs-3 +0.148939/+0.154858 сохранён; сравнение описательное. |
-| [20260908_shared_audit_review_r01](../experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/experiment.json) | completed | Все замечания ссылки сопоставлены с исходниками; legacy CLI, входные схемы и preflight исправлены; sampler/topology/flip-проверки завершены выше. GPU augmentation ablation остаётся открытой. |
+| [20260908_shared_audit_review_r01](../experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/experiment.json) | completed | Все замечания ссылки сопоставлены с исходниками; legacy CLI, входные схемы и preflight исправлены; sampler/topology/flip-проверки завершены выше. Augmentation и spatial ablations завершены; raw Colab replay требует восстановления после потери сессии. |
 | [20260908_new_signal_oof_refit_r01](../experiments/ensembles/reports/20260908_new_signal_oof_refit_r01/experiment.json) | completed | Surface:8 новых fits за59.13с, объединены20 OOF/full fits. Все train/held IDs, train-only scalers, Unicode и base parity проверены. |
 | [20260908_zero_paqa_oof_refit_r01](../experiments/ensembles/reports/20260908_zero_paqa_oof_refit_r01/experiment.json) | completed | PAQA+zero40:12 fits за129.62с, три OOF-фолда и full8964; независимый replay PASS. |
 | [20260908_paqa_all_features_r01](../experiments/geometry/reports/20260908_paqa_all_features_r01/experiment.json) | completed | PAQA train8964/test669;6077 reuse+3556 новых, label-blind, feature extraction382.85с без startup. |
@@ -1162,3 +1181,46 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 # Quality-focused fine-tuning 2026-09-07
 
 `20260907_neargood_fold2_r01`: historical/completed; last4 blocks SigLIP, quality-only weighting, fixed epoch1/3epoch scheduler. Самостоятельная same-fold калибровка14.524775 против14.533821; позднейший matched blend показывает+.176904, CI включает0 (см.20260907_neargood_blend_comparison_r01). [Card](../experiments/siglip/reports/20260907_neargood_fold2_r01/experiment.json).
+
+### Пререгистрация запусков после проверки исходников (2026-09-08)
+
+- [20260908_geometry_v2_matched_head_r02](../experiments/geometry/reports/20260908_geometry_v2_matched_head_r02/experiment.json): prepared; конфигурация и исходники проверены до запуска.
+- [20260908_convnext_reflection_resource_r01](../experiments/image_backbones/reports/20260908_convnext_reflection_resource_r01/experiment.json): prepared; конфигурация и исходники проверены до запуска.
+- [20260908_strong_complementarity_r03](../experiments/ensembles/reports/20260908_strong_complementarity_r03/experiment.json): prepared; конфигурация и исходники проверены до запуска.
+- Геометрический r01: обучение 8 моделей завершено, сериализация результатов упала; отдельный r02 восстанавливает результаты из весов без переобучения.
+- Colab runtime gate: выполнен реальный Python/CUDA код на Tesla T4; загрузка данных и полное воспроизведение ещё впереди.
+- [20260908_outer_nested_stack_quality_r01](../experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/experiment.json): prepared; тройное разделение development/calibration/outer-held, новые базовые головы и метамодели, отдельные quality-контроли.
+- [20260908_convnext_reflection_screen_r01](../experiments/image_backbones/reports/20260908_convnext_reflection_screen_r01/experiment.json): prepared; resource-проверка пройдена на локальной RTX4070TiSUPER, 3 режима обучения ×2seed ×3TTA; ожидается20–30мин.
+- [20260908_outer_nested_stack_quality_r02](../experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/experiment.json): prepared, исправлен пропущенный split_seed; прежний r01 остановился до обучения и сохранён как failed.
+- [20260908_mesh_geometry_v2_all_r01](../experiments/geometry/reports/20260908_mesh_geometry_v2_all_r01/experiment.json): prepared; извлечение исправленной геометрии на всех8964+669 с переиспользованием3074 проверенных строк и повтором16.
+- [20260908_stat10_raw_colab_replay_r01](../experiments/ensembles/reports/20260908_stat10_raw_colab_replay_r01/experiment.json): prepared; полное raw→features→fullrefitweights→CSV воспроизведение лучшего измеренного stat10 на ColabT4.
+- [20260908_mesh_geometry_v2_all_r02](../experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/experiment.json): prepared; raw SHA проверяется по независимому исходному stat-v1, отсутствие исторических per-mesh hashes геометрического экстрактора явно отмечено.
+- [20260908_convnext_reflection_continuation_r02](../experiments/image_backbones/reports/20260908_convnext_reflection_continuation_r02/experiment.json): prepared; продолжение двух недосохранённых seed43 fits, прежние4 модели не переобучаются.
+- [20260908_stat10_raw_colab_replay_r02](../experiments/ensembles/reports/20260908_stat10_raw_colab_replay_r02/experiment.json): prepared; пакет Colab перенесён на Windows-диск после ENOSPC, recipe/model bytes сохраняются.
+
+### Полученные результаты текущего исправления аудита
+
+- Geometry-v2 recovery completed: +.471936/+.179098 к oldglobal на1021screen; дваCI пересекают0, переносвproductionнепроверен.
+- Strong r03 completed: заново обучены132LR, seven-vs-three +.148939/+.154858; историческиеOOFограничениясохранены.
+- Strict nested r02 completed: same-label stack13.247124 против13.095062, +.152063; всеquality-onlyальтернативы проиграли. Результаты и ограничения внесены в ANALYSIS.md.
+- [20260908_siglip_spatial_adaptation_resource_r01](../experiments/siglip/reports/20260908_siglip_spatial_adaptation_resource_r01/experiment.json): prepared; ресурсный запуск общей spatial+global головы SigLIP, frozen encoder против last4LoRA.
+- [20260908_stat10_colab_execution_r01](../experiments/ensembles/reports/20260908_stat10_colab_execution_r01/experiment.json): prepared; зафиксирован реальный Colabruntime Torch2.11/cu128, отличие от локального2.14 явно отражено, успех требует проверки669binaryответов.
+- [20260908_siglip_spatial_adaptation_screen_r01](../experiments/siglip/reports/20260908_siglip_spatial_adaptation_screen_r01/experiment.json): prepared; SigLIP resourceпройден18.14s, frozen противlast4LoRA с общейspatial/globalголовой на2seed.
+- [20260908_stat_global_area_all_r01](../experiments/geometry/reports/20260908_stat_global_area_all_r01/experiment.json): prepared; полные global-area признаки на9633, CPU2, hash-gates всехновых и переиспользуемыхмешей.
+- [20260908_geometry_v2_oof_refit_r01](../experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/experiment.json): prepared; zero/geom2 heads, три исходных OOF-фолда, дваseed, все scalers толькоfit, полныйrefitотключён дооценки.
+
+- [20260908_global_area_geom2_oof_refit_r01](../experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/experiment.json): prepared; протокол, контроль и SHA исходников зафиксированы до запуска 2026-09-08T00:09:18.019451+00:00.
+
+- [20260908_geometry_production_fold0_transfer_r01](../experiments/ensembles/reports/20260908_geometry_production_fold0_transfer_r01/experiment.json): prepared; протокол, контроль и SHA исходников зафиксированы до запуска 2026-09-08T00:09:18.019451+00:00.
+
+- [20260908_geometry_global_full_refit_r01](../experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/experiment.json): prepared 2026-09-08T00:15:52.928454+00:00; фиксированный full8964 refit после слабого положительного quality-сигнала, без promotion; defects baseline сохраняются.
+
+- [20260908_global_geometry_production_fold0_transfer_r01](../experiments/ensembles/reports/20260908_global_geometry_production_fold0_transfer_r01/experiment.json): prepared 2026-09-08T00:16:31.086443+00:00; исходники и контрольные входы проверены до исполнения.
+
+- [20260908_stat10_colab_execution_r02](../experiments/ensembles/reports/20260908_stat10_colab_execution_r02/experiment.json): prepared 2026-09-08T00:16:31.086443+00:00; исходники и контрольные входы проверены до исполнения.
+
+- [20260908_geometry_quality_candidates_submission_r01](../experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/experiment.json): prepared 2026-09-08T00:24:30.246627+00:00; два fixed10% quality-only кандидата после full8964refit; десять дефектов exactbest; локальный прирост слабый, без promotion.
+
+- [20260908_stat10_colab_execution_r03](../experiments/ensembles/reports/20260908_stat10_colab_execution_r03/experiment.json): prepared 2026-09-08T00:26:47.959024+00:00; перенос завершённых mesh-признаков с зафиксированной цепочкой SHA в новую VM, ожидается доступная GPU. Не исполнялся.
+
+- [20260908_stat10_local_raw_recovery_r01](../experiments/ensembles/reports/20260908_stat10_local_raw_recovery_r01/experiment.json): prepared 2026-09-08T00:27:51.730804+00:00; correctedrawreplay локально на4070, всеweights/rawSHAпроверяются; не заменяет ColabCSVgate.

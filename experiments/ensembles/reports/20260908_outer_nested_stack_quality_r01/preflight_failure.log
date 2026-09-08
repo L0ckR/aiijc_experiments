@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/outer_nested_stack_quality.py", line 88, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/outer_nested_stack_quality.py", line 62, in main
+    held=np.flatnonzero(fold==outer);ot=np.flatnonzero(fold!=outer);split=list(MultilabelStratifiedKFold(3,shuffle=True,random_state=c['split_seed']+outer).split(ot,y[ot]));cal_local=split[0][1];dev_local=np.setdiff1d(np.arange(len(ot)),cal_local);dev=ot[dev_local];cal=ot[cal_local]
+                                                                                                                                     ~^^^^^^^^^^^^^^
+KeyError: 'split_seed'

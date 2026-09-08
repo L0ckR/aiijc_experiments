@@ -1,0 +1,53 @@
+{
+  "id": "20260908_strong_complementarity_r03",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Mandatory full rerun of every historical 3-source and 7-source same-label meta fit against the actual separate stat10 baseline, with the same saved inputs/splits/parameters and matched v2 calibration.",
+  "baseline_id": "20260907_strong_complementarity_r02",
+  "created_at": "2026-09-07T23:01:53.952238+00:00",
+  "updated_at": "2026-09-07T23:15:47.570816+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "rows": 8964,
+    "seeds": [
+      42,
+      43
+    ],
+    "splits": "same calibration_splits and 70/30 fit/cal subdivision as r02",
+    "models": "LogisticRegression C=.1 max_iter2000 refitted for every label/partition/seed",
+    "baseline": "quality source all11 .5 SigLIP+.5 DINO; defects .45 SigLIP+.45 DINO+.10 stat",
+    "calibration": "v2 separate-block fit on calibration only for baseline and candidates"
+  },
+  "provenance": {
+    "runner": "scripts/strong_complementarity_v2_replay.py",
+    "runner_sha256": "b0100c31374383ea53a96eee800f899c3ec5ee905672b187eef493d83e6c8f84",
+    "config": "experiments/ensembles/reports/20260908_strong_complementarity_r03/config.json",
+    "config_sha256": "bd8e1712241f723166070b106da6946dfdc2788d23ab52dac4a5996f27ce15cd",
+    "command": ".venv/bin/python -u scripts/strong_complementarity_v2_replay.py --config experiments/ensembles/reports/20260908_strong_complementarity_r03/config.json > experiments/ensembles/reports/20260908_strong_complementarity_r03/train.log 2>&1",
+    "cpu": "CPU, runner caps BLAS at4"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_strong_complementarity_r03/config.json",
+    "command": "experiments/ensembles/reports/20260908_strong_complementarity_r03/command.txt",
+    "results": "experiments/ensembles/reports/20260908_strong_complementarity_r03/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_strong_complementarity_r03/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260908_strong_complementarity_r03/splits.npz",
+    "train_log": "experiments/ensembles/reports/20260908_strong_complementarity_r03/train.log",
+    "independent_audit": "experiments/ensembles/reports/20260908_strong_complementarity_r03/INDEPENDENT_AUDIT.json",
+    "models": "experiments/ensembles/models/20260908_strong_complementarity_r03"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260908_strong_complementarity_r03/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_strong_complementarity_r03/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260908_strong_complementarity_r03/splits.npz",
+    "train_log": "experiments/ensembles/reports/20260908_strong_complementarity_r03/train.log",
+    "models": "experiments/ensembles/models/20260908_strong_complementarity_r03"
+  },
+  "observations": [
+    "All 132 meta LR fits completed and were independently checked for disjoint fit/cal/held IDs.",
+    "Seven minus three sources: +0.148939 CI[0.031467,0.269786] seed42; +0.154858 CI[0.042111,0.265387] seed43.",
+    "Seven-source quality F1/AP: .739261/.819948 seed42 and .737727/.819338 seed43."
+  ],
+  "decision": "Preserve the positive seven-versus-three meta signal as descriptive evidence; historical base producers remain non-nested, so this is not an independent gain or export authorization."
+}

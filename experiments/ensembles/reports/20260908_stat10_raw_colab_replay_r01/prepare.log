@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/prepare_stat10_colab_replay.py", line 54, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/prepare_stat10_colab_replay.py", line 30, in main
+    copy(f'outputs/full_refit/{name}/result/model.pt',f'weights/{name}/model.pt');copy(f'outputs/full_refit/{name}/config.json',f'weights/{name}/config.json')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/prepare_stat10_colab_replay.py", line 14, in copy
+    dest=payload/target;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,dest)
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/shutil.py", line 273, in copyfile
+    _fastcopy_sendfile(fsrc, fdst)
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/shutil.py", line 164, in _fastcopy_sendfile
+    raise err from None
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/shutil.py", line 150, in _fastcopy_sendfile
+    sent = os.sendfile(outfd, infd, offset, blocksize)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: 'outputs/full_refit/siglip/result/model.pt' -> 'outputs/audit_stat10_colab_replay_r01/payload/weights/siglip/model.pt'

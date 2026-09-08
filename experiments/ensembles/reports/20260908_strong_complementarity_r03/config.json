@@ -1,0 +1,56 @@
+{
+  "output": "experiments/ensembles/reports/20260908_strong_complementarity_r03",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "sources": [
+    {
+      "name": "siglip_current",
+      "path": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv"
+    },
+    {
+      "name": "dino_current",
+      "path": "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv"
+    },
+    {
+      "name": "stat_current",
+      "path": "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+    },
+    {
+      "name": "convnext_base",
+      "path": "experiments/baseline_and_other/models/models/oof_image.csv"
+    },
+    {
+      "name": "convnext_run_a",
+      "path": "experiments/baseline_and_other/models/models_runA/oof_image.csv"
+    },
+    {
+      "name": "convnext_geometry",
+      "path": "experiments/baseline_and_other/models/models/oof_geometry.csv"
+    },
+    {
+      "name": "convnext_run_b",
+      "path": "experiments/ensembles/models/models_runB/oof_image.csv"
+    }
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "methods": "Exact LB-best-stat10 semantics fixed baseline; same-label LogisticRegression C=.1 with 3 and 7 sources.",
+  "calibration": "src.block_calibration_v2 separate quality/defect inputs for baseline and every refitted meta candidate",
+  "input_sha256": {
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_siglip.csv": "59bb1838d306469ff0f0ea3f7274e09adc0e3069b2094dec24fc7b611f74d2d5",
+    "experiments/ensembles/reports/20260907_strong_full_oof_queue_r01/oof_dino.csv": "03388b967e712adfa4e82c7c05ad607b0430ba4b40a47ffa78be32e8a7c77f13",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "experiments/baseline_and_other/models/models/oof_image.csv": "4fb3497d29156b221e516a1b7bcf2762047e8249318c1817b47a27163701c74a",
+    "experiments/baseline_and_other/models/models_runA/oof_image.csv": "b9aec7e55056204fe586bea16871e5274ad60f4e9253f68211075ecb2706b219",
+    "experiments/baseline_and_other/models/models/oof_geometry.csv": "c470f2272ea8fb051d266459bef21e76ea142aaef1511c1d35c40f1faadeb0a9",
+    "experiments/ensembles/models/models_runB/oof_image.csv": "950077d0f19abfb26b9bb40432e8164eee2e14b9bae4e97d05dad2f596133fa8",
+    "scripts/strong_complementarity_v2_replay.py": "b0100c31374383ea53a96eee800f899c3ec5ee905672b187eef493d83e6c8f84",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee"
+  },
+  "models": "experiments/ensembles/models/20260908_strong_complementarity_r03"
+}

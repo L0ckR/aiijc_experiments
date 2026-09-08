@@ -1,0 +1,47 @@
+{
+  "id": "20260908_outer_nested_stack_quality_r02",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Execute the strict outer-nested downstream stack and isolated quality-method contrast after a config-only preflight correction adds the declared split seed.",
+  "baseline_id": "20260908_outer_nested_stack_quality_r01",
+  "created_at": "2026-09-07T23:17:41.767956+00:00",
+  "updated_at": "2026-09-07T23:23:28.026364+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "same_as": "20260908_outer_nested_stack_quality_r01",
+    "r02_only_change": "Add explicit split_seed=20260908 and use fresh r02 output/model paths. No model, split algorithm, budget, source, metric, or calibration change.",
+    "split": "outer train is split into development/calibration before fitting; dev-only inner OOF/meta/Platt/final base; one-shot outer-held"
+  },
+  "provenance": {
+    "runner": "scripts/outer_nested_stack_quality.py",
+    "runner_sha256": "b6bc0a64bf72faa080fd67876a220bb392a6f404861a2b327b981e0b1d37032e",
+    "config": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/config.json",
+    "config_sha256": "2788aedd29e0627e887aff6c63cd3d18e7058c1c2ecb062e87d3807ed1393dd7",
+    "command": ".venv/bin/python -u scripts/outer_nested_stack_quality.py --config experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/config.json > experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/train.log 2>&1",
+    "r01_failure": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r01/preflight_failure.json"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/config.json",
+    "command": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/command.txt",
+    "results": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/splits.json",
+    "models": "experiments/ensembles/models/20260908_outer_nested_stack_quality_r02",
+    "train_log": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/train.log",
+    "independent_audit": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/INDEPENDENT_AUDIT.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/predictions.npz",
+    "splits": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/splits.json",
+    "models": "experiments/ensembles/models/20260908_outer_nested_stack_quality_r02",
+    "train_log": "experiments/ensembles/reports/20260908_outer_nested_stack_quality_r02/train.log"
+  },
+  "observations": [
+    "Completed in 161.26s; all 39 saved model artifacts and every held prediction/calibration replay passed independent checks.",
+    "Same-label stack: +.152063 vs matched baseline, conditional bootstrap95 [.027967,.275600]. Cross-label: +.100166 [-.049740,.248990].",
+    "All direct/product/max/Platt/defect-LR/learned quality-only alternatives failed to beat the separately calibrated baseline."
+  ],
+  "decision": "Same-label stacking is the only arm with a positive conditional interval versus the protocol-matched baseline. Preserve as rigorous downstream development evidence; no test export or LB claim."
+}

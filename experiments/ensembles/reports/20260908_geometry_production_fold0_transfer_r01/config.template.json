@@ -1,0 +1,54 @@
+{
+  "run_id": "20260908_geometry_production_fold0_transfer_r01",
+  "state": "planned",
+  "output": "experiments/ensembles/reports/20260908_geometry_production_fold0_transfer_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "production": {
+    "validation_sources": [
+      "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+      "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+      "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+    ],
+    "reference_binaries": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/crossfit_predictions.npz",
+    "reference_keys": ["baseline", "stat10"],
+    "expected_legacy_scores": {
+      "baseline": 14.370635167082106,
+      "coupled_stat10": 14.409455959533723,
+      "best_separate_stat10": 14.389712622909837
+    },
+    "quality_weights": [0.5, 0.5],
+    "defect_weights": [0.45, 0.45, 0.10]
+  },
+  "new_oof": {
+    "path": "TO_BE_PINNED_AFTER_COMPLETION",
+    "expected_rows": 8964,
+    "required_keys": [
+      "item_id",
+      "fold",
+      "geom2_oof_42",
+      "geom2_oof_43",
+      "zero_oof_42",
+      "zero_oof_43"
+    ],
+    "geom2_mean": ["geom2_oof_42", "geom2_oof_43"],
+    "zero_mean": ["zero_oof_42", "zero_oof_43"]
+  },
+  "evaluation": {
+    "fold": 0,
+    "expected_rows": 3003,
+    "calibration_splits": 3,
+    "calibration_seed": 2026,
+    "geometry_weight": 0.10,
+    "bootstrap_draws": 1000,
+    "bootstrap_seed": 20260908,
+    "arms": [
+      "production_baseline",
+      "zero_quality_10",
+      "zero_defects_10",
+      "geom2_quality_10",
+      "geom2_defects_10"
+    ]
+  },
+  "input_sha256": "TO_BE_FILLED_AND_CENTRALLY_PREREGISTERED_BEFORE_EXECUTION"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "20260908_geometry_v2_matched_head_r01",
+  "family": "geometry",
+  "kind": "single",
+  "baseline_id": "20260908_stat_global_area_matched_head_r01",
+  "hypothesis": "The corrected 26-column mesh geometry-v2 block improves a fixed CatBoost screen over equal-width zero geometry columns under both oldglobal and nolocal local-feature controls.",
+  "created_at": "2026-09-07T22:57:35.533734+00:00",
+  "updated_at": "2026-09-07T23:05:32.029998+00:00",
+  "state": "historical",
+  "execution_status": "failed",
+  "protocol": {
+    "data": "fixed manifest train1553/cal500/screen1021; labels are read only by the registered head runner.",
+    "arms": "Four equal-width arms: oldglobal/nolocal base each with 26 train-imputed geom2 columns or 26 zero columns.",
+    "model": "CatBoost MultiLogloss fixed iterations300/depth6/lr.05/l2=10/random_strength=.5, CPU threads4, seeds42/43.",
+    "calibration": "Separate-block v2 fit/apply per arm from cal500 only; raw cal/screen probabilities and binaries retained.",
+    "metric": "competition score, quality/weighted-defect F1, per-label AP/F1/contributions, conditional paired bootstrap1000.",
+    "selection": "No HPO or model/weight selection; primary paired contrasts geometry-v2 minus matched zero for each base."
+  },
+  "provenance": {
+    "runner": "scripts/benchmark_geometry_v2_matched_head.py",
+    "runner_sha256": "84b4848728da4fc43709155200a8c54c32886369f80a04937e7d3e45fb641fb9",
+    "config_sha256": "b37b280b86318103cac565776d97f5e3ae8432891e976529e869ea413603cb19",
+    "command": ".venv/bin/python -u scripts/benchmark_geometry_v2_matched_head.py --config experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/config.json > experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/train.log 2>&1",
+    "hardware": "CPU only; four CatBoost threads.",
+    "input_sha256": {
+      "scripts/benchmark_geometry_v2_matched_head.py": "84b4848728da4fc43709155200a8c54c32886369f80a04937e7d3e45fb641fb9",
+      "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+      "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+      "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+      "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz": "d063dacaab8edafeb402089292e6e68d17ca44fba8137e2263eb14772daf79c2",
+      "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/complete.json": "3f21be7c461529994053273bc1fdf247d71018f51eec329370209cf045a34ab9",
+      "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/features.npz": "5fa7a2e0ef3e041065527b35f88b07c62dabbb04d22ce04771cd21f3afc296e5",
+      "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/complete.json": "b685d4a702ef8cdc81f4fc9f8015e1e538d9f52004ffa49182af1be7011e8b37",
+      "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+      "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+      "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+      "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/config.json",
+    "command": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/command.txt",
+    "failure": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/failure.json",
+    "partial_results": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/partial_results.json",
+    "log": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/train.log"
+  },
+  "planned_artifacts": {
+    "log": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/train.log",
+    "partial_results": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/partial_results.json",
+    "results": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/results.json",
+    "predictions": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/predictions.npz",
+    "preprocessing": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/preprocessing.npz",
+    "models": "experiments/geometry/models/20260908_geometry_v2_matched_head_r01"
+  },
+  "observations": [
+    "Prepared only; no scores or training have been run.",
+    "The screen has already been used for development, so this is a matched ablation rather than an independent production-gain claim.",
+    "Registered command started locally after central preregistration; PID 818912 observed via ps. No metrics recorded at this update.",
+    "Execution failed after all eight fits, while serializing predictions.npz: a NumPy screen index was applied to Python manifest ID list. partial_results.json and train.log preserve the fitted-arm metrics; no completed results.json is claimed."
+  ],
+  "decision": {
+    "status": "failed",
+    "reason": "Post-fit serialization bug; source/config are frozen. Any retry needs a new registered run with only this artifact-writing correction."
+  }
+}

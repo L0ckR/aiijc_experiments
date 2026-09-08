@@ -1,0 +1,36 @@
+{
+  "id": "20260908_colab_runtime_gate_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "hypothesis": "Verify actual CUDA execution in newly assigned Colab runtime before full replay packaging and upload.",
+  "baseline_id": "20260908_shared_audit_review_r01",
+  "created_at": "2026-09-07T23:08:04.211991+00:00",
+  "updated_at": "2026-09-07T23:27:18.591622+00:00",
+  "protocol": {
+    "labels_read": false,
+    "data_uploaded": false,
+    "training_run": false,
+    "metric": null,
+    "resource": "One bounded remote device probe, not a training or Colab full-replay claim."
+  },
+  "provenance": {
+    "runner": "scripts/probe_colab_audit_runtime.py",
+    "runner_sha256": "a323ecb82a2d2d758f7b29cac93737da774de636a48af76b59a73ec821840b31",
+    "config_sha256": "2196597f515e6df2b1680d47f0113538146e82343ffa240d1adc9962e2cd28c0",
+    "command": ".venv/bin/python -u scripts/probe_colab_audit_runtime.py --config experiments/baseline_and_other/reports/20260908_colab_runtime_gate_r01/config.json > experiments/baseline_and_other/reports/20260908_colab_runtime_gate_r01/train.log 2>&1"
+  },
+  "artifacts": {
+    "config": "experiments/baseline_and_other/reports/20260908_colab_runtime_gate_r01/config.json",
+    "command": "experiments/baseline_and_other/reports/20260908_colab_runtime_gate_r01/command.txt",
+    "results": "experiments/baseline_and_other/reports/20260908_colab_runtime_gate_r01/results.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/baseline_and_other/reports/20260908_colab_runtime_gate_r01/results.json",
+    "log": "experiments/baseline_and_other/reports/20260908_colab_runtime_gate_r01/train.log"
+  },
+  "observations": [
+    "Real remote CUDA execution succeeded onTeslaT4. No model training or data upload in gate."
+  ]
+}

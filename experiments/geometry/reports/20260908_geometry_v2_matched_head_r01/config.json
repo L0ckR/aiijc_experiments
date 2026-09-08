@@ -1,0 +1,60 @@
+{
+  "output": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01",
+  "models": "experiments/geometry/models/20260908_geometry_v2_matched_head_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "legacy_stat": "data/AIC_data/train_stat_v1.csv",
+  "global_local_cache": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz",
+  "geometry_v2_cache": "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/features.npz",
+  "seeds": [
+    42,
+    43
+  ],
+  "threads": 4,
+  "catboost": {
+    "loss_function": "MultiLogloss",
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10,
+    "random_strength": 0.5,
+    "task_type": "CPU"
+  },
+  "split": {
+    "train": 1553,
+    "calibration": 500,
+    "screen": 1021,
+    "manifest_order": [
+      "train",
+      "calibration",
+      "screen"
+    ]
+  },
+  "arms": [
+    "nolocal_geom2_zero",
+    "nolocal_geom2",
+    "oldglobal_geom2_zero",
+    "oldglobal_geom2"
+  ],
+  "calibration": "src.block_calibration_v2 fit/apply: quality and defect sources are the same arm raw probability tensor; cal500 only",
+  "oldglobal_definition": "base numeric legacy stat_v1 nonlocal columns plus global-area 357 local columns; rows with legacy tri_sampled == 0 retain exact legacy local values as in 20260908_stat_global_area_matched_head_r01.",
+  "input_sha256": {
+    "scripts/benchmark_geometry_v2_matched_head.py": "84b4848728da4fc43709155200a8c54c32886369f80a04937e7d3e45fb641fb9",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz": "d063dacaab8edafeb402089292e6e68d17ca44fba8137e2263eb14772daf79c2",
+    "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/complete.json": "3f21be7c461529994053273bc1fdf247d71018f51eec329370209cf045a34ab9",
+    "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/features.npz": "5fa7a2e0ef3e041065527b35f88b07c62dabbb04d22ce04771cd21f3afc296e5",
+    "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/complete.json": "b685d4a702ef8cdc81f4fc9f8015e1e538d9f52004ffa49182af1be7011e8b37",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc"
+  },
+  "control_reference": {
+    "id": "20260908_stat_global_area_matched_head_r01",
+    "results": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/results.json",
+    "results_sha256": "a4dd4edbe543dd69ae309721d5ae5c10dedfb04c2474248126604842613202af"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "20260908_stat10_colab_execution_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Reproduce bestmeasuredstat10 output fromrawtest andfullrefitweights onpinnedColabT4 environment",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "created_at": "2026-09-07T23:32:09.544332+00:00",
+  "updated_at": "2026-09-08T00:14:26.452066+00:00",
+  "state": "historical",
+  "execution_status": "failed",
+  "protocol": {
+    "data": "all669 authoritative rawPNG/NPZ",
+    "target": "submissionbinaryparity,notnewscore",
+    "split": "testnolabels",
+    "fold": null,
+    "seed": 42,
+    "preprocessing": "exactlegacy featuregeneration matching savedweights",
+    "calibration": "frozen separateblocks nofitting",
+    "metric": "changedcells andCSVhash, probability/featureparity"
+  },
+  "provenance": {
+    "session": "audit-replay-20260908",
+    "payload_archive_sha256": "73182e2b95a994caf8c9d9cac7c11036d2222ec7543c5e9a0c0f8b8682296a58",
+    "payload_config_sha256": "1522eeae814af7cc44eb35b756c56294cb899da4551c6428ab0663a7023d3c74",
+    "remote_root": "/content/audit_stat10_replay_r01",
+    "torch_runtime": "2.11.0+cu128",
+    "torch_reference": "2.14.0",
+    "runtime_policy": "Pinned Colab-compatible torch/vision, remaining dependencies match reference; exactbinary result required before claiming reproduction.",
+    "source_sha256": {
+      "scripts/prepare_colab_replay_environment.py": "4a3e50ba0dfc913938c34d5af2b583ead9468323dc6ee0765dcf01c539e80456",
+      "scripts/reproduce_stat10_from_raw.py": "074abe88a01a6056069036233887a733e0f646f9312cb66eeebbb1f5128bc511"
+    },
+    "execution_launcher_sha256": "ae012020df1ac690c4dda81afff487912194bd9f3e95e28b5f856036a07b51c9",
+    "execution_launcher": "scripts/launch_colab_stat10_replay.py"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_stat10_colab_execution_r01/config.json",
+    "command": "experiments/ensembles/reports/20260908_stat10_colab_execution_r01/command.txt",
+    "execution_status": "experiments/ensembles/reports/20260908_stat10_colab_execution_r01/execution_status.json",
+    "feature_parity": "experiments/ensembles/reports/20260908_stat10_colab_execution_r01/result/feature_parity.json",
+    "inference_log": "experiments/ensembles/reports/20260908_stat10_colab_execution_r01/inference.log",
+    "retrieved_hashes": "experiments/ensembles/reports/20260908_stat10_colab_execution_r01/retrieved_artifact_hashes.json"
+  },
+  "observations": [
+    "Transferred archive verified locally; remote environment dependency pins installed. Launcher hash recorded before dispatch. Exact binary output still unmeasured.",
+    "Actual Colab raw extraction completed for669objects; feature parity PASS. Image inference stopped on missing DINO config mean; original full-refit used ImageNet defaults. Recovery receives new version."
+  ]
+}

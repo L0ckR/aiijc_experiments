@@ -1,0 +1,62 @@
+{
+  "id": "20260908_stat10_colab_execution_r03",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "hypothesis": "Complete exact raw-input Colab stat10 replay after fixing missing DINO normalization defaults, retaining prior remotely recomputed raw features.",
+  "created_at": "2026-09-08T00:23:06.420820+00:00",
+  "state": "prepared",
+  "execution_status": "prepared",
+  "protocol": {
+    "rows": 669,
+    "labels_read": false,
+    "training": null,
+    "calibration": "Frozen separate quality/defect recipes; no fitting.",
+    "data": "Two-runtime chain: old r01 fullraw\u2192freshfeatures, newVM only669PNG download/hash+strictmodelinference. Allcopiedfeatures/evidencehashpinned.",
+    "normalization": "Exact train_full_refit.py fallback: DINO ImageNet, SigLIP .5/.5.",
+    "reuse": "No rawNPZ download/recompute onreplacementVM. Prior meshes/features provenance explicitlyretained; CatBoost recomputed.",
+    "gate": "Original rawfeature and normalizedgeometry gates unchanged; final binaryreproduction must be true; no tolerance relaxation.",
+    "runtime": "Same verified remoteTorch2.11/CUDA12.8 T4, differsfromreferenceTorch2.14.",
+    "raw_png_bytes": 256454133,
+    "avoided_raw_npz_bytes": 1489356775
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/config.json",
+    "command": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/command.txt",
+    "runner": "scripts/reproduce_stat10_from_raw_r03.py",
+    "recovery_archive": "/mnt/c/Users/doly2/ai_challenge_artifacts/stat10_recovery_r03/recovery_payload.tar",
+    "recovery_manifest": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/recovery_manifest.json",
+    "packaging_runner": "scripts/package_stat10_recovery_r03.py",
+    "packaging_command": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/package_command.txt",
+    "lineage": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/lineage.json"
+  },
+  "provenance": {
+    "runner": "scripts/reproduce_stat10_from_raw_r03.py",
+    "runner_sha256": "2abbe958c571f4cf35d4943f1b4b912001250465db8c896ccda6ce839010af4d",
+    "config_sha256": "b56c6b4cdf2cdf1e0786dae1bdca6ad9b5f33be01faa45120eeaf5381a10fc98",
+    "original_runner_sha256": "074abe88a01a6056069036233887a733e0f646f9312cb66eeebbb1f5128bc511",
+    "fresh_feature_sha256": {
+      "feature_parity.json": "7c1a329b41aa0bcd1dad84f475c4068ab7b66cbe929ef1c99a98a4f2019ec97c",
+      "test_features.csv": "d701f2b1caa4a4f6a79dbb968f3c430ab59f593633bdccefb6463a1328d637ef",
+      "test_topology.csv": "b1219c4a4817c278a840f7e126f8854524de0e79ece2f1499479772107532339",
+      "test_stat_v1.csv": "8ae559a56a195c8079832fe6f66ca93f9275530dcbfa56c35265074a4c59939b"
+    },
+    "launcher": {
+      "path": "scripts/launch_colab_stat10_recovery.py",
+      "sha256": "e84258d52393fb07f22c11af2dc082a56d0f0b8bf6f9f5d3a262d383887a1ed5",
+      "registered_before_dispatch": true
+    },
+    "prior_evidence_sha256": {
+      "retrieved_artifact_hashes.json": "703f7e9cf0433db1531516cdcafa1c27429c78c36fea3d78e0555cf1db5178fa",
+      "runtime_versions.json": "a39552b369c69fe137a7b88f71c26ce9c4c99c90b0443ee138cdae10c8ac68cd",
+      "lineage.json": "f8a08737cbd9556f91e3c01b5d0ac407117d51416bf5d39d87118c857a388b0c",
+      "runtime_gate.json": "2b60729d19f890387816055bf32db26452593802aeba3bfb72c5c390b08ade3f",
+      "inference.log": "e5af9c4fae5b6a4dc10c37e750ea636f49537d51097d76a69fab00421b41b142",
+      "preparation_status.json": "8747ef0ca65c8ee3ad8933154e025d0517dfba7124e5497377cb08efbc150563"
+    },
+    "packaging_runner_sha256": "8e5c4a9a122fb0c423dc350ad110ada13bf37a2bc60345c890df683e88349bd0"
+  },
+  "observations": [
+    "Not executed. Prior VM lost; replacement allocation unavailable. Prepared recovery requires a new authorized runtime; no active GPU claim."
+  ]
+}

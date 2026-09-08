@@ -1,0 +1,88 @@
+{
+  "status": "failed",
+  "failed_at": "2026-09-07T23:05:32.029998+00:00",
+  "stage": "post_fit predictions.npz serialization",
+  "exception": "TypeError: only integer scalar arrays can be converted to a scalar index",
+  "cause": "runner used ids[screen_index] where ids is a Python list and screen_index is a NumPy array; all eight fits and partial_results.json were written before the failure.",
+  "artifacts": {
+    "log": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/train.log",
+    "log_sha256": "a3601c833ce59dd47ecbb69f66b19d671f615f664bd99f66ddf39fed2fade6f2",
+    "partial_results": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/partial_results.json",
+    "partial_results_sha256": "8be6551aac1631cba1b539abf499c0280015620e75fd71b3df7623d2f177dfbf"
+  },
+  "completed_fit_count": 8,
+  "recorded_scores": [
+    {
+      "seed": 42,
+      "arm": "nolocal_geom2_zero",
+      "metrics": {
+        "quality_f1": 0.5266666666666666,
+        "artefacts_f1": 0.5926451496552623,
+        "score": 11.193118163219289
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "nolocal_geom2",
+      "metrics": {
+        "quality_f1": 0.5833333333333334,
+        "artefacts_f1": 0.6131718048306503,
+        "score": 11.965051381639835
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "oldglobal_geom2_zero",
+      "metrics": {
+        "quality_f1": 0.5760517799352751,
+        "artefacts_f1": 0.6011552234226522,
+        "score": 11.772070033579274
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "oldglobal_geom2",
+      "metrics": {
+        "quality_f1": 0.5974025974025974,
+        "artefacts_f1": 0.6269980360286634,
+        "score": 12.244006334312608
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "nolocal_geom2_zero",
+      "metrics": {
+        "quality_f1": 0.5674157303370787,
+        "artefacts_f1": 0.6116836370925129,
+        "score": 11.790993674295915
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "nolocal_geom2",
+      "metrics": {
+        "quality_f1": 0.5733333333333334,
+        "artefacts_f1": 0.6123675754947102,
+        "score": 11.857009088280437
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "oldglobal_geom2_zero",
+      "metrics": {
+        "quality_f1": 0.573170731707317,
+        "artefacts_f1": 0.6036820659381799,
+        "score": 11.768527976454969
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "oldglobal_geom2",
+      "metrics": {
+        "quality_f1": 0.5872093023255814,
+        "artefacts_f1": 0.6075532638784777,
+        "score": 11.94762566204059
+      }
+    }
+  ]
+}

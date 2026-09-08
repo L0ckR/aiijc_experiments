@@ -1,0 +1,105 @@
+{
+  "status": "pass",
+  "rows": 8964,
+  "models_checked": 39,
+  "torch_heads": 36,
+  "meta_bundles": 3,
+  "source_hashes_exact": true,
+  "split_lineage_exact": true,
+  "all_supervised_fits_exclude_calibration_and_outer_held": true,
+  "all_recipes_thresholds_binaries_metrics_replayed": true,
+  "quality_arms_defects_exact_baseline": true,
+  "pooled": {
+    "baseline": {
+      "score": 13.095061524655193,
+      "delta": 0.0,
+      "quality_ap": 0.6629149346899172,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "same_label": {
+      "score": 13.24712423491066,
+      "delta": 0.15206271025546592,
+      "quality_ap": 0.6766914124939374,
+      "ci95": [
+        0.027966887691614463,
+        0.27559961555462753
+      ]
+    },
+    "cross_label": {
+      "score": 13.19522712704126,
+      "delta": 0.10016560238606687,
+      "quality_ap": 0.6831286470115028,
+      "ci95": [
+        -0.04974018987923361,
+        0.24898968966976118
+      ]
+    },
+    "quality_direct": {
+      "score": 12.922330203369338,
+      "delta": -0.17273132128585544,
+      "quality_ap": 0.6629149346899172,
+      "ci95": [
+        -0.27163855309316276,
+        -0.07673117822517521
+      ]
+    },
+    "quality_product_raw": {
+      "score": 12.57847060263204,
+      "delta": -0.5165909220231537,
+      "quality_ap": 0.6140385503171759,
+      "ci95": [
+        -0.6890135502444024,
+        -0.3580349949212158
+      ]
+    },
+    "quality_max_raw": {
+      "score": 12.446930625845866,
+      "delta": -0.6481308988093275,
+      "quality_ap": 0.5905867958184783,
+      "ci95": [
+        -0.8311462159968498,
+        -0.4715750218927607
+      ]
+    },
+    "quality_product_platt": {
+      "score": 12.59041949004853,
+      "delta": -0.5046420346066629,
+      "quality_ap": 0.6336711107340652,
+      "ci95": [
+        -0.6720220836693324,
+        -0.33477908801068823
+      ]
+    },
+    "quality_max_platt": {
+      "score": 12.220401183322727,
+      "delta": -0.8746603413324667,
+      "quality_ap": 0.5848307771306666,
+      "ci95": [
+        -1.0584072613444198,
+        -0.6792505772092984
+      ]
+    },
+    "quality_defect_lr": {
+      "score": 11.844593670834884,
+      "delta": -1.2504678538203091,
+      "quality_ap": 0.5219128537744606,
+      "ci95": [
+        -1.4232834182527159,
+        -1.049381293911863
+      ]
+    },
+    "quality_learned": {
+      "score": 13.034651779610664,
+      "delta": -0.06040974504452912,
+      "quality_ap": 0.6831286470115028,
+      "ci95": [
+        -0.19733137911368187,
+        0.07454773421378137
+      ]
+    }
+  },
+  "caveat": "Conditional bootstrap fixes trained models. Frozen encoders are external label-free representations; repeated development folds are not an external test. Baseline score is protocol-specific and not the production LB score."
+}

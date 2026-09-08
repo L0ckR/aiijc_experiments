@@ -1,0 +1,57 @@
+{
+  "id": "20260908_mesh_geometry_v2_all_r02",
+  "family": "geometry",
+  "kind": "single",
+  "baseline_id": "20260908_mesh_geometry_v2_all_r01",
+  "hypothesis": "Recover label-blind all-row geometry-v2 extraction after r01 provenance-schema failure, retaining raw current-state manifest and exact known16 feature replay.",
+  "created_at": "2026-09-07T23:22:07.947149+00:00",
+  "updated_at": "2026-09-07T23:56:25.786806+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "train IDs from label-blind geometry_all.npz; test IDs data/test.csv; labels not read.",
+    "gates": "hash all current raw NPZ; require all current train hashes match independently recorded train_stat_v1 mesh_sha256; recompute known16 bit-exact against known cache before copying 3074. Historical geometry-screen per-raw hashes remain unavailable.",
+    "compute": "CPU4 resumable remaining6559 rows; p50/p95/p99 timings."
+  },
+  "provenance": {
+    "runner": "scripts/extract_mesh_geometry_v2_all_r02.py",
+    "runner_sha256": "40755128fd4dcfc6cca159d577123d48c59b8d89c8c530f0709e0dca05258e76",
+    "config_sha256": "992d2a48d42cd8b23a04c2a3db82abeaf496ee2864be2f817f2d807900847edf",
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -u scripts/extract_mesh_geometry_v2_all_r02.py --config experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/config.json > experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/train.log 2>&1",
+    "source_sha256": {
+      "scripts/extract_mesh_geometry_v2_all_r02.py": "40755128fd4dcfc6cca159d577123d48c59b8d89c8c530f0709e0dca05258e76",
+      "src/mesh_geometry_v2.py": "cfc19c2d57eabcb6ebf435f0c71d4cffa0d4a4c3077a7781a007419610a8cd0e",
+      "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/features.npz": "5fa7a2e0ef3e041065527b35f88b07c62dabbb04d22ce04771cd21f3afc296e5",
+      "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/complete.json": "b685d4a702ef8cdc81f4fc9f8015e1e538d9f52004ffa49182af1be7011e8b37",
+      "experiments/geometry/reports/20260907_fixed_geometry_replay_resource_r01/geometry_all.npz": "77cf0d137d70a36b67738e61628f24b736e096c3db0b752c707179ebb9a38cc1",
+      "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+      "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/config.json",
+    "command": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/command.txt",
+    "features": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/features_all.npz",
+    "complete": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/complete.json",
+    "raw_mesh_manifest": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/raw_mesh_manifest.json",
+    "progress": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/progress.json",
+    "log": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/train.log"
+  },
+  "planned_artifacts": {
+    "log": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/train.log",
+    "features": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/features_all.npz",
+    "complete": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/complete.json",
+    "progress": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/progress.json",
+    "raw_mesh_manifest": "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/raw_mesh_manifest.json",
+    "row_cache": "data/mesh_geometry_v2_all_r02_rows"
+  },
+  "observations": [
+    "Prepared only. r01 failed before extraction because historical rows had no mesh SHA; r02 does not claim unavailable cross-run hash parity.",
+    "Registered extraction started after central preregistration; hash manifest completed and resumable new-row extraction is running.",
+    "Completed label-blind all cache: 9633 rows, known16 exact, current stat-v1 train raw SHA match, 1733.832s; p99 8.415s."
+  ],
+  "decision": {
+    "status": "resource_completed",
+    "reason": "Feature cache is ready for separately preregistered OOF evaluation; extraction itself has no score."
+  }
+}

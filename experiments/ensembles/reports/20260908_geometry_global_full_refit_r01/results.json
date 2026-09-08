@@ -1,0 +1,128 @@
+{
+  "status": "completed",
+  "train_rows": 8964,
+  "test_rows": 669,
+  "runs": [
+    {
+      "arm": "zero",
+      "seed": 42,
+      "training_rows": 8964,
+      "prediction_rows": 669,
+      "losses": [
+        0.38441900384979344,
+        0.30290278106502316,
+        0.26936647166622263,
+        0.23981959067720593,
+        0.2144165587915288,
+        0.19126907604655508
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_geometry_global_full_refit_r01/zero_full_seed42.pt",
+      "checkpoint_sha256": "5cd8e9e8c55a9dbb5215897c9e7ac4937837651cde417d40bfdff24d21b4165b"
+    },
+    {
+      "arm": "geom2",
+      "seed": 42,
+      "training_rows": 8964,
+      "prediction_rows": 669,
+      "losses": [
+        0.3840697185368689,
+        0.30253381567680104,
+        0.26893698933439986,
+        0.23913797631108405,
+        0.21394258910945513,
+        0.1904952955273899
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_geometry_global_full_refit_r01/geom2_full_seed42.pt",
+      "checkpoint_sha256": "e937016434fd4d37e3fe18bb1b38a87ddc89ed040a0df4133f5de02713c58d03"
+    },
+    {
+      "arm": "global_geom2",
+      "seed": 42,
+      "training_rows": 8964,
+      "prediction_rows": 669,
+      "losses": [
+        0.3834491819475762,
+        0.30205785245075656,
+        0.26913242774821455,
+        0.23902206750073798,
+        0.2144521410215026,
+        0.191133566667849
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_geometry_global_full_refit_r01/global_geom2_full_seed42.pt",
+      "checkpoint_sha256": "afc6480d2ac9ab4e4c229364ce9f3644620a309387980e88f921ca4e5c67133b"
+    },
+    {
+      "arm": "zero",
+      "seed": 43,
+      "training_rows": 8964,
+      "prediction_rows": 669,
+      "losses": [
+        0.38211898994413884,
+        0.299640964124882,
+        0.2677695979445255,
+        0.23905563746886108,
+        0.21088935226195363,
+        0.1849277412160626
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_geometry_global_full_refit_r01/zero_full_seed43.pt",
+      "checkpoint_sha256": "1ff80f62300a3e03052224b93c20fdfbc1331be0d8df4cc15d7733ae42ab4822"
+    },
+    {
+      "arm": "geom2",
+      "seed": 43,
+      "training_rows": 8964,
+      "prediction_rows": 669,
+      "losses": [
+        0.3821554575339857,
+        0.2991578158827325,
+        0.2669052248508975,
+        0.23836646313724616,
+        0.21030461338807074,
+        0.18429239111628745
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_geometry_global_full_refit_r01/geom2_full_seed43.pt",
+      "checkpoint_sha256": "6cccdd2f9d4fb09b66d2de158fe1313e2b8191aee57f625c62074039aff0104c"
+    },
+    {
+      "arm": "global_geom2",
+      "seed": 43,
+      "training_rows": 8964,
+      "prediction_rows": 669,
+      "losses": [
+        0.38172962076692696,
+        0.2989400247928954,
+        0.2674118645991241,
+        0.23914100551651105,
+        0.2114377553786273,
+        0.1851846952322124
+      ],
+      "checkpoint": "experiments/ensembles/models/20260908_geometry_global_full_refit_r01/global_geom2_full_seed43.pt",
+      "checkpoint_sha256": "8e89ad028fe0619c40240437486ddfb2d318c0c894978b7aca8bf618bd129dd1"
+    }
+  ],
+  "seconds": 55.9033906289842,
+  "source_sha256": {
+    "scripts/train_geometry_global_full_refit.py": "76e0b30e0327c7e0b7f70780b79f60584711684648dec227051d7ae7d7a1b9c9",
+    "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/config.json": "4c920f9ae054d2936bbcbbc239716fdcc3aa7a0664a7d7d9bcb4a7f71ce2275d",
+    "experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/features_all.npz": "e67e7fde6817563bf3c75b48afb6115c5626a60098ba630b62aeb08a503cb924",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "data/AIC_data/test_stat_v1.csv": "c5823062a7c663e3292be13defcbba8c9ce01f5f2692377665c65dbfaa93a031",
+    "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/siglip2_so400m384/test.npy": "188137add5aac7f101cbdb9744a0b3ee5f310deb91b0790930646069e61562dd",
+    "data/siglip2_so400m384/test_ids.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/geometry/reports/20260908_stat_global_area_all_r01/features_all.npz": "4e0a50683df43f085c1ed59ddadff05c9c944ed01a6a06d86cd5a09a9b0ccd0e",
+    "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/results.json": "5dbcc476d63efcd00ee1f741481d33ebd53c20f04d3d9189b4741ed99700868c",
+    "experiments/ensembles/reports/20260908_global_area_geom2_oof_refit_r01/predictions.npz": "9a6344ed0df4bc241acc3315806319bbcb3168ff3eb7c2af5180497ab5e4e850",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "runner": "76e0b30e0327c7e0b7f70780b79f60584711684648dec227051d7ae7d7a1b9c9",
+    "config": "e911a26caf38203f81bbea5a974497d06bbd54b5dc80f9bd7e2787ba607b0a40"
+  },
+  "predictions_sha256": "1955534b73e978f96262c27583171f26955341523cd6fc65fbef62bec75be48b",
+  "limitations": [
+    "Test-only producer; no labels, local score, calibration, threshold selection or export."
+  ]
+}

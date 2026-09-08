@@ -1,0 +1,85 @@
+{
+  "run_id": "20260908_geometry_production_fold0_transfer_r01",
+  "state": "prepared",
+  "output": "experiments/ensembles/reports/20260908_geometry_production_fold0_transfer_r01",
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/baseline_and_other/models/models/folds.csv",
+  "production": {
+    "validation_sources": [
+      "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv",
+      "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv",
+      "experiments/tabular/models/models_stat_v1/oof_geometry.csv"
+    ],
+    "reference_binaries": "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/crossfit_predictions.npz",
+    "reference_keys": [
+      "baseline",
+      "stat10"
+    ],
+    "expected_legacy_scores": {
+      "baseline": 14.370635167082106,
+      "coupled_stat10": 14.409455959533723,
+      "best_separate_stat10": 14.389712622909837
+    },
+    "quality_weights": [
+      0.5,
+      0.5
+    ],
+    "defect_weights": [
+      0.45,
+      0.45,
+      0.1
+    ]
+  },
+  "new_oof": {
+    "path": "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/predictions.npz",
+    "expected_rows": 8964,
+    "required_keys": [
+      "item_id",
+      "fold",
+      "geom2_oof_42",
+      "geom2_oof_43",
+      "zero_oof_42",
+      "zero_oof_43"
+    ],
+    "geom2_mean": [
+      "geom2_oof_42",
+      "geom2_oof_43"
+    ],
+    "zero_mean": [
+      "zero_oof_42",
+      "zero_oof_43"
+    ],
+    "metadata": "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/results.json"
+  },
+  "evaluation": {
+    "fold": 0,
+    "expected_rows": 3003,
+    "calibration_splits": 3,
+    "calibration_seed": 2026,
+    "geometry_weight": 0.1,
+    "bootstrap_draws": 1000,
+    "bootstrap_seed": 20260908,
+    "arms": [
+      "production_baseline",
+      "zero_quality_10",
+      "zero_defects_10",
+      "geom2_quality_10",
+      "geom2_defects_10"
+    ]
+  },
+  "input_sha256": {
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/ensembles/reports/20260907_fullrefit_stat_pair_r01/crossfit_predictions.npz": "1f184a6a49e6f424f677db854704de464b71625759362222411a5a8f18e1f21d",
+    "experiments/siglip/models/models_siglip2_finetune/oof_image_fold_0.csv": "5f41e72ef0a1f4f7048e61f3a75eb8319f4e7610503c46f6139b973754e4a249",
+    "experiments/dino/models/models_dinov2_finetune/oof_image_fold_0.csv": "7d9bb4dba119922fbed7142fb90c499cf61b564fa4c6c2d408c10c6c5334bc44",
+    "experiments/tabular/models/models_stat_v1/oof_geometry.csv": "cf7c892f2efe2196077230608ac84bd1766732be1b417b6dd8599b3ca015e5f2",
+    "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/predictions.npz": "56e8d7b4ffe9f71e869f3b14b81aa71be4b1bc5c0189f95a87c73ca6b7780db1",
+    "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/results.json": "5237d7cdcfdc1c9737bf9d38eb0546f74e0a225fed50dd4292f0dbcffcc04f37",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "scripts/geometry_production_fold0_transfer.py": "492d39c4af2e796af5a878d901a97bef08a05159745872542177b68202076306"
+  }
+}

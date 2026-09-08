@@ -1,0 +1,73 @@
+{
+  "status": "pass",
+  "rows": 3003,
+  "source_results_sha256": "627a1728734af68de388c45b8ccf1631c8af46fa01040b3296e58a3c9e92d1cf",
+  "source_predictions_sha256": "f297ade160273ceedc3c7becf9f9bb4d1bb743c7e6f4e5ac04d8807e8a239d0e",
+  "legacy_replay_exact": true,
+  "saved_metric_replay_exact": true,
+  "untouched_blocks_exact": true,
+  "comparisons": {
+    "geom2_quality_10": {
+      "metrics": {
+        "score": 14.403834324545905,
+        "quality_component": 7.299412915851272,
+        "defect_component": 7.104421408694632
+      },
+      "delta_vs_v2_baseline": [
+        0.01412170163606774,
+        0.014121701636069517,
+        0.0
+      ],
+      "delta_vs_matched_zero": [
+        0.042775747709679734,
+        0.042775747709679734,
+        0.0
+      ],
+      "conditional_bootstrap1000_95_vs_matched_zero": {
+        "total": [
+          -0.0018945588187305512,
+          0.10057701959150842
+        ],
+        "quality_component": [
+          -0.0018945588187288193,
+          0.10057701959150744
+        ],
+        "defect_component": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "geom2_defects_10": {
+      "metrics": {
+        "score": 14.364138884935574,
+        "quality_component": 7.285291214215203,
+        "defect_component": 7.07884767072037
+      },
+      "delta_vs_v2_baseline": [
+        -0.025573737974262656,
+        0.0,
+        -0.025573737974262656
+      ],
+      "delta_vs_matched_zero": [
+        0.0030660751586459867,
+        0.0,
+        0.003066075158642434
+      ],
+      "conditional_bootstrap1000_95_vs_matched_zero": {
+        "total": [
+          -0.021484923636220142,
+          0.026036841318104062
+        ],
+        "quality_component": [
+          0.0,
+          0.0
+        ],
+        "defect_component": [
+          -0.021484923636221852,
+          0.026036841318103174
+        ]
+      }
+    }
+  }
+}

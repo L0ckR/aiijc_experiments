@@ -1,0 +1,44 @@
+{
+  "id": "20260908_geometry_quality_candidates_submission_r01",
+  "family": "ensembles",
+  "kind": "submission_export",
+  "hypothesis": "Export the two preregistered fixed 10% geometry quality-only candidates while preserving the best stat10 defect block exactly.",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "created_at": "2026-09-08T03:19:51+03:00",
+  "updated_at": "2026-09-08T00:26:12.382389+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "calibration": "fit separate-block v2 recipes on all 3003 original fold0 rows; no test labels or test selection",
+    "arms": [
+      "geom2 quality 10%",
+      "global_geom2 quality 10%"
+    ],
+    "defects": "copy all ten binary columns exactly from best stat10 submission",
+    "decision": "exploratory candidate files only; conditional intervals cross zero and no LB gain is claimed"
+  },
+  "provenance": {
+    "runner": "scripts/export_geometry_quality_candidates.py",
+    "runner_sha256": "71ac5d70cf3636febd8886b14fa351ce66e9ed9b777632556f43bc8fece91143",
+    "config": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/config.json",
+    "config_sha256": "2f1b10c0d7b22f2a487ffad152f315855fcf947945ad6c52a2290d5a03d897a7",
+    "full_results_sha256": "e1395ca0899ad599ab3f93115840195201ad5c39216ce5ccb1f1fb46639b4c9c",
+    "full_predictions_sha256": "1955534b73e978f96262c27583171f26955341523cd6fc65fbef62bec75be48b"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/config.json",
+    "command": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/command.txt",
+    "geom2": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/candidate_geom2_quality10.csv",
+    "global_geom2": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/candidate_global_geom2_quality10.csv",
+    "reference": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/best_lb_reference.csv",
+    "components": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/quality_components.npz",
+    "results": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/results.json",
+    "independent_audit": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/INDEPENDENT_AUDIT.json",
+    "train_log": "experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/train.log"
+  },
+  "limitations": [
+    "Original fold0 is repeatedly used development data.",
+    "No candidate has an independent positive interval or measured leaderboard result."
+  ],
+  "decision": "Preserve both named fixed-10% quality-only CSVs as exploratory candidates and the byte-exact best-LB reference. Do not promote or claim gain: fold0 intervals crossed zero and no LB measurement exists."
+}

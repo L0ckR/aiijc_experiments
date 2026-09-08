@@ -1,0 +1,39 @@
+{
+  "id": "20260908_stat_global_area_all_r01",
+  "family": "geometry",
+  "kind": "single",
+  "baseline_id": "20260908_stat_global_area_screen_features_r01",
+  "hypothesis": "Extend global-area locals label-blind to all train/test with strict legacy locals retained when historical tri_sampled==0.",
+  "created_at": "2026-09-07T23:33:04.490605+00:00",
+  "updated_at": "2026-09-08T00:23:00.365495+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "workers": 2,
+    "rows": 9633,
+    "gates": "hash all known3074 current raw meshes versus train_stat_v1 before reuse; known16 exact v2 replay; every new6559 raw SHA versus train/test stat-v1; strict unaffected local copy."
+  },
+  "provenance": {
+    "runner_sha256": "605fd083bb54eb912fd60203bcfde903fc18f837f2238450924ed8da3ec204df",
+    "config_sha256": "43fad52dfc5dcd7ece3cf297738b1ff55df3f8ede54eaf5198946f78a9c989a7",
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -u scripts/extract_stat_global_area_all.py --config experiments/geometry/reports/20260908_stat_global_area_all_r01/config.json > experiments/geometry/reports/20260908_stat_global_area_all_r01/train.log 2>&1"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260908_stat_global_area_all_r01/config.json",
+    "command": "experiments/geometry/reports/20260908_stat_global_area_all_r01/command.txt",
+    "results": "experiments/geometry/reports/20260908_stat_global_area_all_r01/complete.json",
+    "features": "experiments/geometry/reports/20260908_stat_global_area_all_r01/features_all.npz"
+  },
+  "planned_artifacts": {
+    "features": "experiments/geometry/reports/20260908_stat_global_area_all_r01/features_all.npz",
+    "complete": "experiments/geometry/reports/20260908_stat_global_area_all_r01/complete.json",
+    "log": "experiments/geometry/reports/20260908_stat_global_area_all_r01/train.log"
+  },
+  "observations": [
+    "prepared, no metrics/extraction",
+    "Completed9633rows; known16 exact replay and4377 unaffected legacy local rows bit-exact. The progress snapshot is stale; complete.json is authoritative."
+  ],
+  "decision": {
+    "status": "pending"
+  }
+}

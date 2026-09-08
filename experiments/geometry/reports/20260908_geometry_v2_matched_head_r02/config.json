@@ -1,0 +1,41 @@
+{
+  "output": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r02",
+  "source_run_id": "20260908_geometry_v2_matched_head_r01",
+  "source_report": "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01",
+  "source_models": "experiments/geometry/models/20260908_geometry_v2_matched_head_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "legacy_stat": "data/AIC_data/train_stat_v1.csv",
+  "global_local_cache": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz",
+  "geometry_v2_cache": "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/features.npz",
+  "prior_control_predictions": "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/predictions.npz",
+  "seeds": [
+    42,
+    43
+  ],
+  "arms": [
+    "nolocal_geom2_zero",
+    "nolocal_geom2",
+    "oldglobal_geom2_zero",
+    "oldglobal_geom2"
+  ],
+  "input_sha256": {
+    "scripts/recover_geometry_v2_matched_head.py": "6b74997c7108755af939197948bffdf407d536a39d22b8ee68e4c974882a24c1",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz": "d063dacaab8edafeb402089292e6e68d17ca44fba8137e2263eb14772daf79c2",
+    "experiments/geometry/reports/20260908_mesh_geometry_v2_screen_r01/features.npz": "5fa7a2e0ef3e041065527b35f88b07c62dabbb04d22ce04771cd21f3afc296e5",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/config.json": "b37b280b86318103cac565776d97f5e3ae8432891e976529e869ea413603cb19",
+    "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/partial_results.json": "8be6551aac1631cba1b539abf499c0280015620e75fd71b3df7623d2f177dfbf",
+    "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/preprocessing.npz": "87882b8519974e485d776355e1f54a8ec35cb6cb6df035f278caf2ab2d9458be",
+    "experiments/geometry/reports/20260908_geometry_v2_matched_head_r01/failure.json": "1d9919e05e3f0f3276566d26bf839956890a1b02da5aa6b607572de4c36f22ad",
+    "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/predictions.npz": "e226d7faf0429f46db47ebee8df69b8aa8fc7003e2fbbfaffc9763a9ed44aa39",
+    "experiments/tabular/reports/20260908_stat_global_area_matched_head_r01/results.json": "a4dd4edbe543dd69ae309721d5ae5c10dedfb04c2474248126604842613202af"
+  },
+  "recovery_contract": "No CatBoost fit. Load eight hash-pinned source CBMs, reconstruct source preprocessing exactly, require recipe and score replay against r01 partial records and bit-exact historical zero controls before writing recovery artifacts."
+}

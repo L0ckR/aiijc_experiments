@@ -1,0 +1,67 @@
+{
+  "id": "20260908_siglip_spatial_adaptation_screen_r01",
+  "family": "siglip",
+  "kind": "single",
+  "baseline_id": "20260907_siglip_visual_lora_depth_r01",
+  "hypothesis": "Test whether last4 visual adaptation benefits a joint spatial+global head compared with the same frozen encoder and equally trained head; previous adaptations pooled spatial tokens away.",
+  "created_at": "2026-09-07T23:18:56.876543+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "arms": [
+      "off",
+      "last4"
+    ],
+    "seeds": [
+      42,
+      43
+    ],
+    "train_rows": 1553,
+    "calibration_rows": 500,
+    "screen_rows": 1021,
+    "warm_epochs": 8,
+    "image_epochs": 1,
+    "head": "SingleDenseHead 2304global +8x8foreground-weighted spatial1152 +rawgeometry train-only normalized",
+    "controls": "Shared warm head, same image order, head optimizer/loss/budget; only last4 rank4 alpha8 adapters enabled. No reflection or TTA.",
+    "calibration": "Separate block calibration v2 fitted500 only",
+    "metric": "heldscreen competition_score/AP/F1",
+    "limitations": "Reused development screen. Warm cache FP16 and original-resolution foreground mask differ from online BF16+resized foreground; identical warm initialization and online path across controls, no exact cache equivalence claimed. Seeds are not independent samples."
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260908_siglip_spatial_adaptation_screen_r01/config.json",
+    "command": "experiments/siglip/reports/20260908_siglip_spatial_adaptation_screen_r01/command.txt",
+    "runner": "scripts/spatial_siglip_adaptation_controlled.py",
+    "helper": "src/spatial_visual_lora.py",
+    "results": "experiments/siglip/reports/20260908_siglip_spatial_adaptation_screen_r01/results.json",
+    "summary": "experiments/siglip/reports/20260908_siglip_spatial_adaptation_screen_r01/SUMMARY.md",
+    "audit": "experiments/siglip/reports/20260908_siglip_spatial_adaptation_screen_r01/artifact_audit.json"
+  },
+  "provenance": {
+    "runner": "scripts/spatial_siglip_adaptation_controlled.py",
+    "runner_sha256": "3271028e07ef83ab9eae098bd65b58bc2544acfdf714f9361c73fd4eabf43c1d",
+    "config_sha256": "d45edd284d6e436fc76d50b4806770eeefdb5e2a7d7fd89c1638ef9d8656116d",
+    "source_sha256": {
+      "scripts/spatial_siglip_adaptation_controlled.py": "3271028e07ef83ab9eae098bd65b58bc2544acfdf714f9361c73fd4eabf43c1d",
+      "src/spatial_visual_lora.py": "1ebe079cba47b435169e658763b82764782996c66314a9f271225543b542e86e",
+      "src/visual_lora.py": "6adb160085b65c5ad656b1ac2991041703666b30ecf9651cc45a2997448de3d7",
+      "src/single19_dense.py": "da2d958551a4493fa8acfcf420fb2647c25cd50c8d8ff0e46cd3860b70082ddb",
+      "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+      "src/data.py": "a4e0717bf02d4c6c5e8c2eb8762cbd12a4ed96bf11412c0af7605150601df93b",
+      "src/normal_reflection.py": "6df4127d5ea83e8932a3fcd3ba9444f2f67d4cbc83b9bb42679b03a4f8deb464",
+      "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+      "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+      "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+      "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+      "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+      "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+      "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+      "/home/lockr/.cache/huggingface/hub/models--timm--vit_so400m_patch16_siglip_384.v2_webli/snapshots/5269a45a3c4b03a8efae511eac9bcacdf4bf55e9/model.safetensors": "542bac8ad54c1effc887315d3d6448fed01a26c900064bc47f342ed5e3e5fb62",
+      "data/single19_dense_screen/complete.json": "22c97605445f54615fa81c93a49ddf7917a325ffb5b580db50dcd76d63ceca58",
+      "data/single19_dense_screen/ids.csv": "296976cdd1f9f196bf0a6abb7bfa3681b98bef83bcc2951f6386eee92f89ee11",
+      "data/single19_dense_screen/global.npy": "d0f0f228a8224e64ecc06d29cc881afde7f698a0377afcd542d7ce2c97129d4f",
+      "data/single19_dense_screen/spatial.npy": "e2756e19a0f7106d26d19e966b0fff950fc0fb9051fca8dd88bdf10c1bcdca7f",
+      "data/single19_dense_screen/occupancy.npy": "aa875671015e1b346bc6fd20f50ec01c0199737c63fecde28ece05c7433ad3c1"
+    }
+  },
+  "updated_at": "2026-09-07T23:52:24.239556+00:00"
+}

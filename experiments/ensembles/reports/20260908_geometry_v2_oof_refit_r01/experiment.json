@@ -1,0 +1,63 @@
+{
+  "id": "20260908_geometry_v2_oof_refit_r01",
+  "family": "ensembles",
+  "kind": "single",
+  "baseline_id": "20260908_mesh_geometry_v2_all_r02",
+  "created_at": "2026-09-07T23:55:49.714832+00:00",
+  "updated_at": "2026-09-08T00:01:51.206860+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "phase": "OOF only; full refit false",
+    "folds": [
+      0,
+      1,
+      2
+    ],
+    "arms": [
+      "zero",
+      "geom2"
+    ],
+    "seeds": [
+      42,
+      43
+    ],
+    "raw_columns": 687,
+    "checkpoint_metadata": [
+      "held_fold",
+      "training_folds",
+      "training_ids",
+      "raw_columns",
+      "checkpoint_source_sha256"
+    ],
+    "calibration": "separate later crossfit"
+  },
+  "provenance": {
+    "runner_sha256": "7b7b2d2ef926538fa0d1f40e64481281945bf69ea7cdfdebb031c17a3b071528",
+    "config_sha256": "47b71558baaa290daa461100556afeccd9fe40c47940a61ca23618cd1a2660d3",
+    "command": ".venv/bin/python -u scripts/train_geometry_v2_oof_refit.py --config experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/config.json > experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/train.log 2>&1"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/config.json",
+    "command": "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/predictions.npz",
+    "models": "experiments/ensembles/models/20260908_geometry_v2_oof_refit_r01",
+    "train_log": "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/train.log",
+    "training_progress": "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/training_progress.json",
+    "producer_integrity": "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/producer_integrity.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_geometry_v2_oof_refit_r01/predictions.npz",
+    "models": "experiments/ensembles/models/20260908_geometry_v2_oof_refit_r01"
+  },
+  "observations": [
+    "12 OOF-only fits completed in 82.8107 seconds; each checkpoint contains actual training IDs, held fold and training folds.",
+    "No calibration, held-score selection, full refit, test prediction or export was performed."
+  ],
+  "decision": {
+    "status": "pending_external_evaluation",
+    "reason": "Saved OOF predictions require the independently specified evaluator; this producer does not measure a gain."
+  }
+}

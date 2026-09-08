@@ -1,0 +1,467 @@
+{
+  "runs": [
+    {
+      "seed": 43,
+      "training_mode": "legacy",
+      "initial_state_sha256": "56754de0c9229937c5ed6b20685ea75a0b4d17c4b2f637803a584af60e51648f",
+      "training_seconds": 92.90815503400518,
+      "three_tta_seconds": 26.48637321195565,
+      "peak_allocated_bytes": 1988440576,
+      "mean_loss": 0.3663116580293527,
+      "tta_mode": "none",
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9500000000000001,
+          "rule": "max",
+          "threshold": 0.4701841451227665
+        },
+        "defects": {
+          "thresholds": [
+            0.4973147362470627,
+            0.30819085240364075,
+            0.0827050730586052,
+            0.4781651049852371,
+            0.29315684735774994,
+            0.06142558343708515,
+            0.8333522975444794,
+            0.19381598383188248,
+            0.4985046684741974,
+            0.2905782461166382
+          ]
+        }
+      },
+      "metrics": {
+        "quality_f1": 0.6648351648351648,
+        "artefacts_f1": 0.6461942257122382,
+        "score": 13.110293905474029
+      },
+      "AP": {
+        "OUTPUT:abstract": 0.7864730424554499,
+        "OUTPUT:artifacts": 0.1948281951493262,
+        "OUTPUT:intersection": 0.03482978022176636,
+        "OUTPUT:lowpoly": 0.6063659799606896,
+        "OUTPUT:noisy": 0.8982909084277789,
+        "OUTPUT:open": 0.18491073581120698,
+        "OUTPUT:partial": 0.6302242641205513,
+        "OUTPUT:scale": 0.14617151079788177,
+        "OUTPUT:set": 0.6307560793551207,
+        "OUTPUT:simple": 0.815585104708523,
+        "OUTPUT:quality": 0.7053792909706702
+      },
+      "F1": {
+        "OUTPUT:abstract": 0.7457627118644068,
+        "OUTPUT:artifacts": 0.21621621621621623,
+        "OUTPUT:intersection": 0.05454545454545454,
+        "OUTPUT:lowpoly": 0.5590062111801242,
+        "OUTPUT:noisy": 0.8193548387096774,
+        "OUTPUT:open": 0.25196850393700787,
+        "OUTPUT:partial": 0.4838709677419355,
+        "OUTPUT:scale": 0.14634146341463414,
+        "OUTPUT:set": 0.5833333333333334,
+        "OUTPUT:simple": 0.7398843930635838,
+        "OUTPUT:quality": 0.6648351648351648
+      }
+    },
+    {
+      "seed": 43,
+      "training_mode": "legacy",
+      "initial_state_sha256": "56754de0c9229937c5ed6b20685ea75a0b4d17c4b2f637803a584af60e51648f",
+      "training_seconds": 92.90815503400518,
+      "three_tta_seconds": 26.48637321195565,
+      "peak_allocated_bytes": 1988440576,
+      "mean_loss": 0.3663116580293527,
+      "tta_mode": "legacy",
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9500000000000001,
+          "rule": "product",
+          "threshold": 0.5439629276500393
+        },
+        "defects": {
+          "thresholds": [
+            0.5344531536102295,
+            0.26702849566936493,
+            0.1167646199464798,
+            0.46933792531490326,
+            0.30835551023483276,
+            0.3924576938152313,
+            0.7190108299255371,
+            0.3763362467288971,
+            0.43026798963546753,
+            0.3520357310771942
+          ]
+        }
+      },
+      "metrics": {
+        "quality_f1": 0.6763848396501457,
+        "artefacts_f1": 0.6506893151025063,
+        "score": 13.270741547526521
+      },
+      "AP": {
+        "OUTPUT:abstract": 0.7831853677213796,
+        "OUTPUT:artifacts": 0.198462606335861,
+        "OUTPUT:intersection": 0.034589967129427295,
+        "OUTPUT:lowpoly": 0.611484235156735,
+        "OUTPUT:noisy": 0.9016682039580126,
+        "OUTPUT:open": 0.19111478638375984,
+        "OUTPUT:partial": 0.628971366421704,
+        "OUTPUT:scale": 0.17405008950042727,
+        "OUTPUT:set": 0.6142944213178889,
+        "OUTPUT:simple": 0.8152912668563,
+        "OUTPUT:quality": 0.7016655898968612
+      },
+      "F1": {
+        "OUTPUT:abstract": 0.7342657342657343,
+        "OUTPUT:artifacts": 0.20967741935483872,
+        "OUTPUT:intersection": 0.0641025641025641,
+        "OUTPUT:lowpoly": 0.56,
+        "OUTPUT:noisy": 0.8327974276527331,
+        "OUTPUT:open": 0.22900763358778625,
+        "OUTPUT:partial": 0.5915492957746479,
+        "OUTPUT:scale": 0.17391304347826086,
+        "OUTPUT:set": 0.5714285714285714,
+        "OUTPUT:simple": 0.7408906882591093,
+        "OUTPUT:quality": 0.6763848396501457
+      }
+    },
+    {
+      "seed": 43,
+      "training_mode": "legacy",
+      "initial_state_sha256": "56754de0c9229937c5ed6b20685ea75a0b4d17c4b2f637803a584af60e51648f",
+      "training_seconds": 92.90815503400518,
+      "three_tta_seconds": 26.48637321195565,
+      "peak_allocated_bytes": 1988440576,
+      "mean_loss": 0.3663116580293527,
+      "tta_mode": "foreground",
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.8500000000000001,
+          "rule": "product",
+          "threshold": 0.4672237751537252
+        },
+        "defects": {
+          "thresholds": [
+            0.47800494730472565,
+            0.21518582105636597,
+            0.07504117116332054,
+            0.47996070981025696,
+            0.2930012047290802,
+            0.0627907756716013,
+            0.7294438183307648,
+            0.41456349194049835,
+            0.29688334465026855,
+            0.3517667204141617
+          ]
+        }
+      },
+      "metrics": {
+        "quality_f1": 0.6703910614525139,
+        "artefacts_f1": 0.6533595828888845,
+        "score": 13.237506443413984
+      },
+      "AP": {
+        "OUTPUT:abstract": 0.7770181011260626,
+        "OUTPUT:artifacts": 0.1945876449205044,
+        "OUTPUT:intersection": 0.03453854808068217,
+        "OUTPUT:lowpoly": 0.6101893202807688,
+        "OUTPUT:noisy": 0.8982349638919702,
+        "OUTPUT:open": 0.1856087737865591,
+        "OUTPUT:partial": 0.6277716728038654,
+        "OUTPUT:scale": 0.12148723759857265,
+        "OUTPUT:set": 0.6233590346065101,
+        "OUTPUT:simple": 0.8163224597324097,
+        "OUTPUT:quality": 0.7041894522966791
+      },
+      "F1": {
+        "OUTPUT:abstract": 0.752542372881356,
+        "OUTPUT:artifacts": 0.24324324324324326,
+        "OUTPUT:intersection": 0.058333333333333334,
+        "OUTPUT:lowpoly": 0.5579937304075235,
+        "OUTPUT:noisy": 0.8214285714285714,
+        "OUTPUT:open": 0.25,
+        "OUTPUT:partial": 0.6027397260273972,
+        "OUTPUT:scale": 0.17391304347826086,
+        "OUTPUT:set": 0.5606694560669456,
+        "OUTPUT:simple": 0.7484909456740443,
+        "OUTPUT:quality": 0.6703910614525139
+      }
+    },
+    {
+      "seed": 43,
+      "training_mode": "foreground",
+      "initial_state_sha256": "56754de0c9229937c5ed6b20685ea75a0b4d17c4b2f637803a584af60e51648f",
+      "training_seconds": 87.74759678199189,
+      "three_tta_seconds": 25.67127248295583,
+      "peak_allocated_bytes": 1987569152,
+      "mean_loss": 0.36215670156989316,
+      "tta_mode": "none",
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.8500000000000001,
+          "rule": "product",
+          "threshold": 0.654617727720852
+        },
+        "defects": {
+          "thresholds": [
+            0.4132549464702606,
+            0.34290166199207306,
+            0.3337225764989853,
+            0.5976060628890991,
+            0.20626041293144226,
+            0.5407910943031311,
+            0.8124492764472961,
+            0.15560824424028397,
+            0.5079012215137482,
+            0.34422510862350464
+          ]
+        }
+      },
+      "metrics": {
+        "quality_f1": 0.6755852842809364,
+        "artefacts_f1": 0.6607211381883459,
+        "score": 13.363064224692822
+      },
+      "AP": {
+        "OUTPUT:abstract": 0.7659859167049302,
+        "OUTPUT:artifacts": 0.18393604852226092,
+        "OUTPUT:intersection": 0.046953965353974836,
+        "OUTPUT:lowpoly": 0.6397234829309715,
+        "OUTPUT:noisy": 0.8987830097853675,
+        "OUTPUT:open": 0.23981065223514023,
+        "OUTPUT:partial": 0.6363879213716395,
+        "OUTPUT:scale": 0.17268428129253993,
+        "OUTPUT:set": 0.6235443068193831,
+        "OUTPUT:simple": 0.8118762584724968,
+        "OUTPUT:quality": 0.7325535066190041
+      },
+      "F1": {
+        "OUTPUT:abstract": 0.7402597402597403,
+        "OUTPUT:artifacts": 0.21428571428571427,
+        "OUTPUT:intersection": 0.08163265306122448,
+        "OUTPUT:lowpoly": 0.6115107913669064,
+        "OUTPUT:noisy": 0.8338658146964856,
+        "OUTPUT:open": 0.3018867924528302,
+        "OUTPUT:partial": 0.4918032786885246,
+        "OUTPUT:scale": 0.18181818181818182,
+        "OUTPUT:set": 0.6039603960396039,
+        "OUTPUT:simple": 0.7351778656126482,
+        "OUTPUT:quality": 0.6755852842809364
+      }
+    },
+    {
+      "seed": 43,
+      "training_mode": "foreground",
+      "initial_state_sha256": "56754de0c9229937c5ed6b20685ea75a0b4d17c4b2f637803a584af60e51648f",
+      "training_seconds": 87.74759678199189,
+      "three_tta_seconds": 25.67127248295583,
+      "peak_allocated_bytes": 1987569152,
+      "mean_loss": 0.36215670156989316,
+      "tta_mode": "legacy",
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 1.0,
+          "rule": "product",
+          "threshold": 0.6852124333381653
+        },
+        "defects": {
+          "thresholds": [
+            0.24726038426160812,
+            0.6071822047233582,
+            0.3655790388584137,
+            0.5653586089611053,
+            0.24184752255678177,
+            0.6131040751934052,
+            0.6371440291404724,
+            0.1453094705939293,
+            0.4203213006258011,
+            0.4764702171087265
+          ]
+        }
+      },
+      "metrics": {
+        "quality_f1": 0.6881028938906752,
+        "artefacts_f1": 0.6510153446622668,
+        "score": 13.39118238552942
+      },
+      "AP": {
+        "OUTPUT:abstract": 0.7657162341931207,
+        "OUTPUT:artifacts": 0.205173415922813,
+        "OUTPUT:intersection": 0.04726256756942484,
+        "OUTPUT:lowpoly": 0.6499744100209393,
+        "OUTPUT:noisy": 0.9022358411366174,
+        "OUTPUT:open": 0.251620287078193,
+        "OUTPUT:partial": 0.6275622968495729,
+        "OUTPUT:scale": 0.19923741850102547,
+        "OUTPUT:set": 0.6207199111696169,
+        "OUTPUT:simple": 0.814585028427735,
+        "OUTPUT:quality": 0.7354713430143054
+      },
+      "F1": {
+        "OUTPUT:abstract": 0.7358490566037735,
+        "OUTPUT:artifacts": 0.16129032258064516,
+        "OUTPUT:intersection": 0.09523809523809523,
+        "OUTPUT:lowpoly": 0.6202090592334495,
+        "OUTPUT:noisy": 0.835725677830941,
+        "OUTPUT:open": 0.21951219512195122,
+        "OUTPUT:partial": 0.547945205479452,
+        "OUTPUT:scale": 0.17391304347826086,
+        "OUTPUT:set": 0.5893719806763285,
+        "OUTPUT:simple": 0.7145877378435518,
+        "OUTPUT:quality": 0.6881028938906752
+      }
+    },
+    {
+      "seed": 43,
+      "training_mode": "foreground",
+      "initial_state_sha256": "56754de0c9229937c5ed6b20685ea75a0b4d17c4b2f637803a584af60e51648f",
+      "training_seconds": 87.74759678199189,
+      "three_tta_seconds": 25.67127248295583,
+      "peak_allocated_bytes": 1987569152,
+      "mean_loss": 0.36215670156989316,
+      "tta_mode": "foreground",
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 1.0,
+          "rule": "product",
+          "threshold": 0.714228093624115
+        },
+        "defects": {
+          "thresholds": [
+            0.41834254562854767,
+            0.3687466233968735,
+            0.342696413397789,
+            0.6000705063343048,
+            0.1561608836054802,
+            0.14057353138923645,
+            0.8084093332290649,
+            0.15004584938287735,
+            0.4686773717403412,
+            0.3408142030239105
+          ]
+        }
+      },
+      "metrics": {
+        "quality_f1": 0.6885245901639344,
+        "artefacts_f1": 0.6575160209642003,
+        "score": 13.460406111281348
+      },
+      "AP": {
+        "OUTPUT:abstract": 0.7673472102985764,
+        "OUTPUT:artifacts": 0.19031264946813403,
+        "OUTPUT:intersection": 0.047741662325143666,
+        "OUTPUT:lowpoly": 0.648157789978361,
+        "OUTPUT:noisy": 0.9016497205148887,
+        "OUTPUT:open": 0.2365833892291802,
+        "OUTPUT:partial": 0.640983837420966,
+        "OUTPUT:scale": 0.17317213271329432,
+        "OUTPUT:set": 0.6254851707255089,
+        "OUTPUT:simple": 0.814882688968386,
+        "OUTPUT:quality": 0.7343183674443825
+      },
+      "F1": {
+        "OUTPUT:abstract": 0.742671009771987,
+        "OUTPUT:artifacts": 0.23300970873786409,
+        "OUTPUT:intersection": 0.09090909090909091,
+        "OUTPUT:lowpoly": 0.6187050359712231,
+        "OUTPUT:noisy": 0.8231611893583725,
+        "OUTPUT:open": 0.2868217054263566,
+        "OUTPUT:partial": 0.4918032786885246,
+        "OUTPUT:scale": 0.19047619047619047,
+        "OUTPUT:set": 0.6037735849056604,
+        "OUTPUT:simple": 0.7272727272727273,
+        "OUTPUT:quality": 0.6885245901639344
+      }
+    }
+  ],
+  "elapsed": 235.95072486897698
+}

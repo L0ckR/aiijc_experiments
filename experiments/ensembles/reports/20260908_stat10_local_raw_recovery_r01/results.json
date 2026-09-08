@@ -1,0 +1,77 @@
+{
+  "status": "completed",
+  "raw_test_objects": 669,
+  "feature_parity": {
+    "features": {
+      "allclose_1e8": true,
+      "max_abs": 2.7755575615628914e-15,
+      "columns": 87
+    },
+    "topology": {
+      "allclose_1e8": true,
+      "max_abs": 0.0,
+      "columns": 11
+    },
+    "stat_v1": {
+      "allclose_1e8": true,
+      "max_abs": 0.0,
+      "columns": 687
+    }
+  },
+  "probability_parity": {
+    "stat": {
+      "max_abs": 1.1102230246251565e-16,
+      "mean_abs": 3.9965505193333434e-17
+    },
+    "dino": {
+      "max_abs": 2.9780578558735726e-08,
+      "mean_abs": 1.5870653303063402e-09
+    },
+    "siglip": {
+      "max_abs": 2.979125979241104e-08,
+      "mean_abs": 1.915026276127116e-09
+    }
+  },
+  "changed_cells_vs_reference": 0,
+  "submission_sha256": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+  "reference_sha256": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+  "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "torch": "2.14.0+cu130",
+  "seconds": 72.8293824630091,
+  "config_sha256": "02654a3bc60f47f5afe63490e0bf00ce4d4dc7a48926c485ff23732df3170b10",
+  "exact_binary_reproduction": true,
+  "leaderboard_score": null,
+  "recovery_of": "20260908_stat10_colab_execution_r01",
+  "fresh_feature_sha256": {
+    "feature_parity.json": "7c1a329b41aa0bcd1dad84f475c4068ab7b66cbe929ef1c99a98a4f2019ec97c",
+    "test_features.csv": "d701f2b1caa4a4f6a79dbb968f3c430ab59f593633bdccefb6463a1328d637ef",
+    "test_topology.csv": "b1219c4a4817c278a840f7e126f8854524de0e79ece2f1499479772107532339",
+    "test_stat_v1.csv": "8ae559a56a195c8079832fe6f66ca93f9275530dcbfa56c35265074a4c59939b"
+  },
+  "normalization": {
+    "dino": [
+      [
+        0.485,
+        0.456,
+        0.406
+      ],
+      [
+        0.229,
+        0.224,
+        0.225
+      ]
+    ],
+    "siglip": [
+      [
+        0.5,
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        0.5,
+        0.5
+      ]
+    ]
+  }
+}

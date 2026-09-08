@@ -1,0 +1,64 @@
+{
+  "id": "20260908_convnext_reflection_resource_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "baseline_id": "20260908_shared_audit_review_r01",
+  "hypothesis": "Isolate legacy versus foreground-only normal reflection versus no reflection using the original ConvNeXt MultiViewNet architecture.",
+  "created_at": "2026-09-07T23:04:09.063311+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "training_modes": [
+      "none",
+      "legacy",
+      "foreground"
+    ],
+    "tta_modes": [
+      "none",
+      "legacy",
+      "foreground"
+    ],
+    "seeds": [
+      42
+    ],
+    "train_rows": 16,
+    "calibration_rows": 0,
+    "screen_rows": 0,
+    "epochs": 1,
+    "training": "Full backbone and newly initialized head; external ImageNet weights only; paired initial state/order/reflection coins.",
+    "preprocessing": "6 raw views,224 bilinear uint8 resize, reflection,ImageNet mean/std; rawgeometry train-only median/mean/std.",
+    "selection": "Fixed last epoch; each TTA has separate cal500-only block calibration v2; no held selection.",
+    "caveat": "Reused development screen; seeds are not independent data. This is a controlled architecture-level repeat, not reproduction of historical fold training.",
+    "metric": null
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260908_convnext_reflection_resource_r01/config.json",
+    "command": "experiments/image_backbones/reports/20260908_convnext_reflection_resource_r01/command.txt",
+    "runner": "scripts/convnext_reflection_controlled.py",
+    "results": "experiments/image_backbones/reports/20260908_convnext_reflection_resource_r01/results.json"
+  },
+  "provenance": {
+    "runner": "scripts/convnext_reflection_controlled.py",
+    "runner_sha256": "84afa28ea327de00591a6835fad5be4bdd286d3981f8af39c59489cc06a546ab",
+    "config_sha256": "6157c45e1db277702a6f02a0f6c6c177711afb429a00a18efe7e3b20a2cea08d",
+    "source_sha256": {
+      "scripts/convnext_reflection_controlled.py": "84afa28ea327de00591a6835fad5be4bdd286d3981f8af39c59489cc06a546ab",
+      "src/model.py": "82488252b5cfdc9bdb861d00b84f1f131f7bedc5df36dcd30ddc1e3222d14678",
+      "src/data.py": "a4e0717bf02d4c6c5e8c2eb8762cbd12a4ed96bf11412c0af7605150601df93b",
+      "src/normal_reflection.py": "6df4127d5ea83e8932a3fcd3ba9444f2f67d4cbc83b9bb42679b03a4f8deb464",
+      "src/reflection_protocol.py": "45346d7466500214c647f2a91076190e446c5c283919dcfaf6be7634557cae6d",
+      "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+      "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+      "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+      "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+      "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+      "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+      "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd"
+    }
+  },
+  "updated_at": "2026-09-07T23:14:46.752471+00:00",
+  "observations": [
+    "Resource16 train-only passed,9.458327s total; peak allocated1991882240bytes; all three initial state hashes identical. No held metrics.",
+    "Steady16row training .466\u2013.471s; three TTA .480\u2013.482s. Extrapolated six3epoch fits plus allTTA roughly18min, practical20\u201330min; not a measured full runtime."
+  ]
+}

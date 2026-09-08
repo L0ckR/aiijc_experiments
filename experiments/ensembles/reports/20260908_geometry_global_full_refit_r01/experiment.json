@@ -1,0 +1,65 @@
+{
+  "id": "20260908_geometry_global_full_refit_r01",
+  "family": "ensembles",
+  "kind": "single",
+  "baseline_id": "20260908_global_area_geom2_oof_refit_r01",
+  "created_at": "2026-09-08T00:11:58.369374+00:00",
+  "updated_at": "2026-09-08T00:17:52.805284+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "hypothesis": "If a separately evaluated OOF decision authorizes transfer, fixed all-8964 refits of zero, geom2 and global_geom2 can produce label-blind 669-row tensors under the exact matched recipe.",
+  "protocol": {
+    "gate": "Do not run before a registered positive OOF score decision and a separate preregistration.",
+    "arms": [
+      "zero",
+      "geom2",
+      "global_geom2"
+    ],
+    "seeds": [
+      42,
+      43
+    ],
+    "train": 8964,
+    "test": 669,
+    "raw": "687 legacy numeric columns; global arm replaces exactly 357 local_* columns from completed global-area cache; geom2 is unchanged 26 columns.",
+    "training": "FrozenViewHead width256, batch64, AdamW lr0.0005 wd0.01, six epochs, fixed seed order, fold-fit preprocessing generalized to all train rows.",
+    "evaluation": "none: label-blind test prediction producer only; no test labels/calibration/threshold selection/export.",
+    "input_gates": "Before fitting: exact 8964 canonical label-ID set, reference OOF config equality, hash-pinned inputs, global unaffected equality. After each fit: checkpoint metadata/scalers and test probability shape/finiteness/range assertions."
+  },
+  "provenance": {
+    "runner": "scripts/train_geometry_global_full_refit.py",
+    "runner_sha256": "76e0b30e0327c7e0b7f70780b79f60584711684648dec227051d7ae7d7a1b9c9",
+    "config_sha256": "e911a26caf38203f81bbea5a974497d06bbd54b5dc80f9bd7e2787ba607b0a40",
+    "command": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/command.txt",
+    "device": "CPU4",
+    "replayer": "scripts/replay_geometry_global_full_refit.py",
+    "replayer_sha256": "3253bfb5b15dd0657c2b6451aca6a3ac584d6bb7d266214bf8f894faa1f641f6"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/config.json",
+    "command": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/command.txt",
+    "runner": "scripts/train_geometry_global_full_refit.py",
+    "results": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/predictions.npz",
+    "models": "experiments/ensembles/models/20260908_geometry_global_full_refit_r01",
+    "train_log": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/train.log",
+    "training_progress": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/training_progress.json",
+    "independent_replay": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/independent_replay.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/predictions.npz",
+    "models": "experiments/ensembles/models/20260908_geometry_global_full_refit_r01",
+    "training_progress": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/training_progress.json",
+    "independent_replay": "experiments/ensembles/reports/20260908_geometry_global_full_refit_r01/independent_replay.json"
+  },
+  "observations": [
+    "Six full-train test-only fits completed in 55.9034 seconds.",
+    "Independent label-blind replay from saved scalers/checkpoints reproduced all six tensors exactly (max absolute delta 0).",
+    "No calibration, threshold selection, test labels, score, submission or export was performed."
+  ],
+  "decision": {
+    "status": "awaiting_separate_recipe",
+    "reason": "Exploratory small OOF quality evidence does not authorize a blend, calibration, threshold choice, or export."
+  }
+}

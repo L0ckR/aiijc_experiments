@@ -1,0 +1,36 @@
+{
+  "output": "experiments/image_backbones/reports/20260908_convnext_reflection_screen_r01",
+  "models": "experiments/image_backbones/models/20260908_convnext_reflection_screen_r01",
+  "backbone": "convnext_tiny.fb_in22k_ft_in1k",
+  "weight_path": "/home/lockr/.cache/huggingface/hub/models--timm--convnext_tiny.fb_in22k_ft_in1k/snapshots/bc48a87f119bae1b06418f5340bfa97ef75d4609/model.safetensors",
+  "weight_sha256": "77b619e187de71bce58721689da0c009e84cc20677293d7d43105307e34d868a",
+  "pretrained_revision": "bc48a87f119bae1b06418f5340bfa97ef75d4609",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "geometry": "data/AIC_data/train_features.csv",
+  "labels": "data/AIC_data/train.csv",
+  "image_root": "data/AIC_data/train",
+  "smoke_only": false,
+  "epochs": 3,
+  "size": 224,
+  "batch_size": 4,
+  "eval_batch_size": 8,
+  "seeds": [
+    42,
+    43
+  ],
+  "deadline_seconds": 7200,
+  "source_hashes": {
+    "scripts/convnext_reflection_controlled.py": "84afa28ea327de00591a6835fad5be4bdd286d3981f8af39c59489cc06a546ab",
+    "src/model.py": "82488252b5cfdc9bdb861d00b84f1f131f7bedc5df36dcd30ddc1e3222d14678",
+    "src/data.py": "a4e0717bf02d4c6c5e8c2eb8762cbd12a4ed96bf11412c0af7605150601df93b",
+    "src/normal_reflection.py": "6df4127d5ea83e8932a3fcd3ba9444f2f67d4cbc83b9bb42679b03a4f8deb464",
+    "src/reflection_protocol.py": "45346d7466500214c647f2a91076190e446c5c283919dcfaf6be7634557cae6d",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd"
+  }
+}

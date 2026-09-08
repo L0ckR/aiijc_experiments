@@ -1,0 +1,51 @@
+{
+  "id": "20260908_stat10_colab_execution_r02",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "baseline_id": "20260907_stat10_defects_only_r01",
+  "hypothesis": "Complete exact raw-input Colab stat10 replay after fixing missing DINO normalization defaults, retaining prior remotely recomputed raw features.",
+  "created_at": "2026-09-08T00:15:12.808243+00:00",
+  "state": "historical",
+  "execution_status": "interrupted",
+  "protocol": {
+    "rows": 669,
+    "labels_read": false,
+    "training": null,
+    "calibration": "Frozen separate quality/defect recipes; no fitting.",
+    "data": "All rawPNG/NPZ SHA reverified; hash-pinned fresh featureCSVs from originalremoteexecution copied to fresh recovery output; no cachedpredictioninputs.",
+    "normalization": "Exact train_full_refit.py fallback: DINO ImageNet, SigLIP .5/.5.",
+    "reuse": "Raw features only. CatBoost recomputed because original script did not persist stat before DINO failure.",
+    "gate": "Original rawfeature and normalizedgeometry gates unchanged; final binaryreproduction must be true; no tolerance relaxation.",
+    "runtime": "Same verified remoteTorch2.11/CUDA12.8 T4, differsfromreferenceTorch2.14."
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_stat10_colab_execution_r02/config.json",
+    "command": "experiments/ensembles/reports/20260908_stat10_colab_execution_r02/command.txt",
+    "runner": "scripts/reproduce_stat10_from_raw_r02.py"
+  },
+  "provenance": {
+    "runner": "scripts/reproduce_stat10_from_raw_r02.py",
+    "runner_sha256": "fbee3c07eea52062f0d7d919458bd736449ceca018d057c2f0fb0e7cd7074307",
+    "config_sha256": "8adc46846f594a0596c3961dcc42dd544bb746fa5b77b4e129f1bf34c54daf45",
+    "original_runner_sha256": "074abe88a01a6056069036233887a733e0f646f9312cb66eeebbb1f5128bc511",
+    "fresh_feature_sha256": {
+      "feature_parity.json": "7c1a329b41aa0bcd1dad84f475c4068ab7b66cbe929ef1c99a98a4f2019ec97c",
+      "test_features.csv": "d701f2b1caa4a4f6a79dbb968f3c430ab59f593633bdccefb6463a1328d637ef",
+      "test_topology.csv": "b1219c4a4817c278a840f7e126f8854524de0e79ece2f1499479772107532339",
+      "test_stat_v1.csv": "8ae559a56a195c8079832fe6f66ca93f9275530dcbfa56c35265074a4c59939b"
+    },
+    "launcher": {
+      "path": "scripts/launch_colab_stat10_recovery.py",
+      "sha256": "e84258d52393fb07f22c11af2dc082a56d0f0b8bf6f9f5d3a262d383887a1ed5",
+      "registered_before_dispatch": true
+    }
+  },
+  "updated_at": "2026-09-08T00:32:10.460607+00:00",
+  "decision": {
+    "status": "superseded_before_remote_inference",
+    "reason": "Original VM disappeared before corrected source could execute. Follow-up new-T4 requests returned503 twice; r03 preserves downloaded feature lineage and can continue on a new VM."
+  },
+  "observations": [
+    "The same corrected source completed local669-object GPU inference in20260908_stat10_local_raw_recovery_r01, exact component CSVs and final submission. This is not a Colab replay."
+  ]
+}
