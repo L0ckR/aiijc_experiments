@@ -1,0 +1,40 @@
+{
+  "comparison": {
+    "audited_job": "o0_dev_convnext_geometry",
+    "reference_job": "o0_i0_convnext_geometry"
+  },
+  "fit_sets": {
+    "audited_count": 3976,
+    "audited_ids_sha256": "9cf093f403768100d7a29bd8a915e6448c7d1891d1afe12798e4afc8bd87edf4",
+    "audited_only_count": 1320,
+    "intersection_count": 2656,
+    "reference_count": 2656,
+    "reference_ids_sha256": "8ffa7056459dca0c3a69b515070bb1b23cca8af62befc82353dbff62d41e9643",
+    "reference_only_count": 0
+  },
+  "inputs": {
+    "audited_fit_report_sha256": "2271c704115827f010751e88bf83e240fc05c7e6852485021d0e0c60c7c11243",
+    "audited_job_path": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/jobs/o0_dev_convnext_geometry.json",
+    "audited_job_sha256": "426be17b9ab2df23c020615e0c3c07616491666f2f7c8aba2759e384ba62dbbd",
+    "reference_fit_report_sha256": "ad9096abc62fa1884da0ab98c6236971db2de475dbe0e974053c9a2ce0ea6663",
+    "reference_job_path": "experiments/ensembles/reports/20260908_nested_seven_producers_r01/jobs/o0_i0_convnext_geometry.json",
+    "reference_job_sha256": "ea2d7988038a80c3414c18749f3bebcfba264ec01aaa6f659d7d50f5c8ad669c"
+  },
+  "label_free": true,
+  "limitation": "fit_report stores fit_only flag and cleaner schema/drop decisions, but no numeric learned preprocessing statistics; this audit verifies fit-ID changes and recorded manifest consistency, not unrecorded numeric-transform differences.",
+  "prediction_sets": {
+    "audited_count": 4988,
+    "audited_ids_sha256": "040e7407533f17c329ba6d051e95b301c7e0178824ee651f915b9932741590f8",
+    "reference_count": 1320,
+    "reference_ids_sha256": "8111efaae8efdcef8280c0567ae91aae37fc669f1f8694ec0949cb568118a30d"
+  },
+  "preprocessing_manifest": {
+    "audited_column_count": 85,
+    "audited_fit_only": true,
+    "cleaner_columns_equal": true,
+    "cleaner_dropped_equal": true,
+    "reference_column_count": 85,
+    "reference_fit_only": true
+  },
+  "status": "PASS"
+}

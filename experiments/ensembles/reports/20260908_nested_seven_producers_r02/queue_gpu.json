@@ -1,0 +1,26 @@
+{
+  "pid": 868543,
+  "lane": "gpu",
+  "status": "running",
+  "started_at": "2026-09-08T09:49:05.536298+00:00",
+  "config_sha256": "cb93465ffea312d9d2ad97988f9c0112f034e8024e1cf4128a85b8bcacb994cc",
+  "total_jobs": 60,
+  "completed": {},
+  "active": {
+    "o0_i0_siglip_current": {
+      "pid": 868561,
+      "started_at": "2026-09-08T09:49:05.667753+00:00",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/nested_seven_gpu_producer.py",
+        "--config",
+        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json",
+        "--job",
+        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/jobs/o0_i0_siglip_current.json"
+      ]
+    }
+  },
+  "failed": {},
+  "updated_at": "2026-09-08T09:49:05.667768+00:00"
+}

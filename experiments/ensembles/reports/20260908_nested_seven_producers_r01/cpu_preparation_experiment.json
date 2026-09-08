@@ -1,0 +1,53 @@
+{
+  "id": "20260908_nested_seven_producers_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Strictly reproduce the two historical CPU source families inside each nested producer fit set, without reusing historical OOF tensors or checkpoints.",
+  "baseline_id": "20260908_strong_complementarity_r03",
+  "created_at": "2026-09-08T09:22:44.470308+00:00",
+  "updated_at": "2026-09-08T09:22:44.470320+00:00",
+  "state": "prepared",
+  "execution_status": "prepared",
+  "protocol": {
+    "sources": [
+      "stat_current",
+      "convnext_geometry"
+    ],
+    "jobs": "3 outer \u00d7 (3 inner + one dev), defined by root-generated ID manifests",
+    "fit_isolation": "labels are sliced to fit_ids before any supervised operation; predict IDs are disjoint and label-free",
+    "stat_selection": "all 808 label-blind cleaned-geometry columns then FeatureCleaner fit only on fit_ids; historical label-aware selection.json excluded",
+    "convnext_geometry": "raw 87-column schema with fit-only unsupervised cleaner; fixed 1200 horizon rather than historical held-set early stopping",
+    "calibration": "outside this producer; producer does not read calibration or outer-held labels",
+    "output": "Unicode item_id and Nx11 TARGET_COLUMNS probability only"
+  },
+  "provenance": {
+    "runner": "scripts/nested_seven_cpu_producer.py",
+    "runner_sha256": "5a051ca3d81e71ddd79ea1d6f56af89c5cfe821c19100ea0322d55ff6795e753",
+    "config_sha256": "3207f8a725181c9fb9690ca6fa5ae890db4d9dd2a041a36fefe9ea9d40577688",
+    "recipes_sha256": "830c15e6a5e8a1ce9d2df8944ae466c5d000c91306f541094612421f30e28738",
+    "lineage": "experiments/ensembles/reports/20260908_nested_seven_producers_r01/CPU_LINEAGE.md",
+    "test": "tests/test_nested_seven_cpu_producer.py",
+    "test_sha256": "6684f38748138fdfb1b80af97717da934789c001a8626276f4514e3abfc32d77",
+    "device": "CPU; 4 CatBoost threads/job"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_nested_seven_producers_r01/config.json",
+    "recipes": "experiments/ensembles/reports/20260908_nested_seven_producers_r01/cpu_recipes.json",
+    "lineage": "experiments/ensembles/reports/20260908_nested_seven_producers_r01/CPU_LINEAGE.md",
+    "command": "experiments/ensembles/reports/20260908_nested_seven_producers_r01/command.txt",
+    "runner": "scripts/nested_seven_cpu_producer.py",
+    "tests": "tests/test_nested_seven_cpu_producer.py"
+  },
+  "planned_artifacts": {
+    "per_job_predictions": "<job.output_dir>/predictions.npz",
+    "per_job_report": "<job.output_dir>/fit_report.json",
+    "per_job_checkpoints": "<job.checkpoint_dir>/*.cbm"
+  },
+  "observations": [
+    "Prepared only; no job/master split or fit exists yet.",
+    "Historical stat selected columns are not reused because they were selected using labels outside a nested job."
+  ],
+  "decision": {
+    "status": "pending_root_preregistration"
+  }
+}

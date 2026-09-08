@@ -1,0 +1,122 @@
+{
+  "status": "completed",
+  "all_five_resource_pass": true,
+  "rows": [
+    {
+      "source": "siglip_current",
+      "resource_sha256": "cd78d16c289a6c84525f9b22e41aa643906e7023fbe31f596e723f2e4eb74847",
+      "pass_gate": true,
+      "peak_gib": 4.834589004516602,
+      "optimizer_updates": 2,
+      "skipped_updates": 0,
+      "raw_step_seconds": [
+        1.4216964980005287,
+        0.38991306599928066,
+        0.36526469700038433,
+        0.38404212903697044
+      ],
+      "selected_steady_samples": [
+        0.36526469700038433,
+        0.38404212903697044
+      ],
+      "steady_microstep_seconds": 0.3746534130186774,
+      "batch_size": 4,
+      "microsteps": 26958,
+      "training_hours": 2.8055296411548625,
+      "inference_hours": 0.7097790423878542,
+      "planning_only": true
+    },
+    {
+      "source": "dino_current",
+      "resource_sha256": "81c2fd35f78e7eaad4b39c9fc642e6c5fe2227ab0431549178fcf1f0ab972b71",
+      "pass_gate": true,
+      "peak_gib": 4.153635501861572,
+      "optimizer_updates": 2,
+      "skipped_updates": 0,
+      "raw_step_seconds": [
+        1.0532712449785322,
+        0.2296513839974068
+      ],
+      "selected_steady_samples": [
+        0.2296513839974068
+      ],
+      "steady_microstep_seconds": 0.2296513839974068,
+      "batch_size": 8,
+      "microsteps": 13482,
+      "training_hours": 0.8600444330702885,
+      "inference_hours": 0.4358313925110633,
+      "planning_only": true
+    },
+    {
+      "source": "convnext_base",
+      "resource_sha256": "0f7fb6647b24d42e877468851838d5c482594a9355b2395a701e981446ce4ded",
+      "pass_gate": true,
+      "peak_gib": 3.2816238403320312,
+      "optimizer_updates": 2,
+      "skipped_updates": 0,
+      "raw_step_seconds": [
+        3.1096281519858167,
+        0.09312129602767527
+      ],
+      "selected_steady_samples": [
+        0.09312129602767527
+      ],
+      "steady_microstep_seconds": 0.09312129602767527,
+      "batch_size": 8,
+      "microsteps": 35952,
+      "training_hours": 0.9299713429963837,
+      "inference_hours": 0.4847446065461918,
+      "planning_only": true
+    },
+    {
+      "source": "convnext_run_a",
+      "resource_sha256": "e0bf357a9a26b34a4e696abfca76da916f32bf97aa6c07c949bc85db4f8d305b",
+      "pass_gate": true,
+      "peak_gib": 5.419270038604736,
+      "optimizer_updates": 2,
+      "skipped_updates": 0,
+      "raw_step_seconds": [
+        3.0233289239695296,
+        0.5030323460232466,
+        0.11423079302767292,
+        0.12331761099630967
+      ],
+      "selected_steady_samples": [
+        0.11423079302767292,
+        0.12331761099630967
+      ],
+      "steady_microstep_seconds": 0.11877420201199129,
+      "batch_size": 4,
+      "microsteps": 71888,
+      "training_hours": 2.3717888428438973,
+      "inference_hours": 0.5442798374982522,
+      "planning_only": true
+    },
+    {
+      "source": "convnext_run_b",
+      "resource_sha256": "7f3a95387b78fe118834488d326b34cf23bb51f2c4fa1b929176a694312ea4ee",
+      "pass_gate": true,
+      "peak_gib": 7.553220748901367,
+      "optimizer_updates": 2,
+      "skipped_updates": 0,
+      "raw_step_seconds": [
+        2.9364571860060096,
+        0.5371393070090562,
+        0.15492197399726138,
+        0.19399578997399658
+      ],
+      "selected_steady_samples": [
+        0.15492197399726138,
+        0.19399578997399658
+      ],
+      "steady_microstep_seconds": 0.17445888198562898,
+      "batch_size": 4,
+      "microsteps": 71888,
+      "training_hours": 3.4837500300508046,
+      "inference_hours": 0.6839756795830181,
+      "planning_only": true
+    }
+  ],
+  "total_training_plus_inference_hours": 13.309694848642616,
+  "limitation": "Short label-free16fit-row resource probe; B8 has one post-cold sample only. Excludes40epoch warmheads, inputhashing, storage, startup, CPUcontention. Re-estimate from real fixed fits; no epoch reduction."
+}

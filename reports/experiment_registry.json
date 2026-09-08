@@ -2331,9 +2331,33 @@
       "config_sha256": "61c6a39da007be187782b67ba9cdf5e8594a7c46cd93f89949041cf2d6be2c9c",
       "note": "LocalRTX4070, exactColabpins2.11/cu128:669 rows,0 changedcells,75.204841sec, CSV byteexact. GPUremote not verified; no new score.",
       "updated_at": "2026-09-08T09:09:04.452097+00:00"
+    },
+    {
+      "id": "20260908_nested_seven_producers_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "interrupted",
+      "report": "experiments/ensembles/reports/20260908_nested_seven_producers_r01/experiment.json",
+      "registered_at": "2026-09-08T09:18:39.673851+00:00",
+      "note": "5resourceprobesPASS+2CPUproducerscomplete/exactreplay; coordinatorpostfitmetadataKeyError fixedr02; continuationmicrobatchtuning before60fullGPUfits.",
+      "config_sha256": "25b6124c6e921f9369d7fce7135ee257d46d9532918866827759baaab69eb098",
+      "updated_at": "2026-09-08T09:46:15.896178+00:00"
+    },
+    {
+      "id": "20260908_nested_seven_producers_r02",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "active",
+      "execution_status": "running",
+      "report": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/experiment.json",
+      "registered_at": "2026-09-08T09:46:15.896178+00:00",
+      "config_sha256": "cb93465ffea312d9d2ad97988f9c0112f034e8024e1cf4128a85b8bcacb994cc",
+      "note": "Strict7 full training active on local GPU and CPU.5largerbatch resource probes PASS; prefit audit84jobs/48inputpinsPASS.6CPU complete including2reused; firstSig realtraining. Noheldscore.",
+      "updated_at": "2026-09-08T09:57:38.013570+00:00"
     }
   ],
-  "updated_at": "2026-09-08T09:09:04.452097+00:00",
+  "updated_at": "2026-09-08T10:00:45.544021+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -14180,6 +14204,81 @@
         ]
       ],
       "config_sha256": "61c6a39da007be187782b67ba9cdf5e8594a7c46cd93f89949041cf2d6be2c9c"
+    },
+    {
+      "id": "20260908_nested_seven_producers_r02",
+      "source": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/GPU_RESOURCE_REVIEW.json",
+      "source_sha256": "ed5d229c467c172f131bf0900145605bbc2cd7a61d2e832613ee098686248bbd",
+      "protocol": {
+        "type": "Training-only resource probes, not challenge scores",
+        "rows_per_source": 16,
+        "sources": 5,
+        "effective_batch": 8,
+        "split": "First16 fit_ids only; no cal/held labels or scores",
+        "timing_limitation": "13.31h projected from short microstep samples; excludes warmheads, IO, CPU contention; not an observed end-to-end duration"
+      },
+      "metrics": [
+        [
+          "rows[0].optimizer_updates",
+          2
+        ],
+        [
+          "rows[0].skipped_updates",
+          0
+        ],
+        [
+          "rows[0].peak_gib",
+          4.834589004516602
+        ],
+        [
+          "rows[1].optimizer_updates",
+          2
+        ],
+        [
+          "rows[1].skipped_updates",
+          0
+        ],
+        [
+          "rows[1].peak_gib",
+          4.153635501861572
+        ],
+        [
+          "rows[2].optimizer_updates",
+          2
+        ],
+        [
+          "rows[2].skipped_updates",
+          0
+        ],
+        [
+          "rows[2].peak_gib",
+          3.2816238403320312
+        ],
+        [
+          "rows[3].optimizer_updates",
+          2
+        ],
+        [
+          "rows[3].skipped_updates",
+          0
+        ],
+        [
+          "rows[3].peak_gib",
+          5.419270038604736
+        ],
+        [
+          "rows[4].optimizer_updates",
+          2
+        ],
+        [
+          "rows[4].skipped_updates",
+          0
+        ],
+        [
+          "rows[4].peak_gib",
+          7.553220748901367
+        ]
+      ]
     }
   ],
   "model_directories": [

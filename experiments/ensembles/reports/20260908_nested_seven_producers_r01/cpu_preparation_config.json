@@ -1,0 +1,33 @@
+{
+  "id": "20260908_nested_seven_producers_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "state": "prepared",
+  "execution_status": "prepared",
+  "runner": "scripts/nested_seven_cpu_producer.py",
+  "recipes": "experiments/ensembles/reports/20260908_nested_seven_producers_r01/cpu_recipes.json",
+  "master_owner": "root",
+  "job_owner": "root",
+  "cpu_threads_per_job": 4,
+  "sources": [
+    "stat_current",
+    "convnext_geometry"
+  ],
+  "no_execution_before_preregistration": true,
+  "input_sha256": {
+    "scripts/nested_seven_cpu_producer.py": "5a051ca3d81e71ddd79ea1d6f56af89c5cfe821c19100ea0322d55ff6795e753",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r01/cpu_recipes.json": "830c15e6a5e8a1ce9d2df8944ae466c5d000c91306f541094612421f30e28738",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "scripts/experiment_stat_features.py": "b6269a7406430263fb77cce73da78c6fffadf34324198fb4b81cacfe43ae77cb",
+    "scripts/train_geometry.py": "d5df75d1591ad53e3a08244a32715664fa789a36fa694f3a03c8cb95deba9d84",
+    "experiments/tabular/models/models_stat_v1/selection.json": "da740001c6ca961beff6f207fe2361460c0b5d87fe259b19e5b6f78c892ea1eb",
+    "experiments/tabular/models/models_stat_v1/run_config.json": "41ea509099a977e6ec701247659ac57954340af4db2c516ca625f145f1faf1d9",
+    "experiments/baseline_and_other/models/models/catboost.json": "75c2a2b616a33dae2d033320271476b517a84fc8511d03b9181c4fc494983ac5",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "tests/test_nested_seven_cpu_producer.py": "6684f38748138fdfb1b80af97717da934789c001a8626276f4514e3abfc32d77"
+  }
+}

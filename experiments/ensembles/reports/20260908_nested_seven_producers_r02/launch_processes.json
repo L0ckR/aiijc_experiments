@@ -1,0 +1,48 @@
+{
+  "resource": {
+    "pid": 867353,
+    "command": [
+      ".venv/bin/python",
+      "-u",
+      "scripts/run_nested_seven_resource_probes.py",
+      "--config",
+      "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json"
+    ]
+  },
+  "cpu": {
+    "pid": 867354,
+    "command": [
+      ".venv/bin/python",
+      "-u",
+      "scripts/run_nested_seven_queue_r02.py",
+      "--config",
+      "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json",
+      "--lane",
+      "cpu"
+    ]
+  },
+  "gpu_first": {
+    "pid": 868543,
+    "command": [
+      ".venv/bin/python",
+      "-u",
+      "scripts/run_nested_seven_queue_r02.py",
+      "--config",
+      "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json",
+      "--lane",
+      "gpu",
+      "--limit",
+      "1"
+    ]
+  },
+  "supervisor": {
+    "pid": 871227,
+    "command": [
+      ".venv/bin/python",
+      "-u",
+      "scripts/supervise_nested_seven_r02.py",
+      "--orchestration",
+      "experiments/ensembles/reports/20260908_nested_seven_producers_r02/orchestration.json"
+    ]
+  }
+}

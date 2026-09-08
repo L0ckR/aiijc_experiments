@@ -43,3 +43,11 @@ No local CPU-only runner is proposed as an “exact seven-source nested repeat.�
 | Further reflection/spatial/geometry model searches | **Optional research** | Code defects and missing-run complaints have been addressed; completed screens do not create a stable promotion claim. Further work tests model quality rather than repository correctness. |
 
 The requested local pinned-runtime reproduction is complete. The largest unresolved validation question is the historical seven-source stack: its gain remains descriptive until supervised producer nesting is tested. Additional robustness questions are transformed/near-duplicate grouping and confirmation of fixed candidates beyond repeatedly reused development folds. These are evidence gaps, not demonstrated new implementation defects. Actual Colab hardware execution remains separately unverified.
+
+## Execution update — fixed seven-family campaign started
+
+The user approved this next validation step. `experiments/ensembles/reports/20260908_nested_seven_producers_r02` now runs actual local GPU and CPU training under the 84-fit protocol. All 84 job contracts and 48 pinned inputs passed an independent prefit audit. Two completed CPU producers from r01 were retained after exact checkpoint replay; r01's failed coordinator expected a different checksum field name, so a separately versioned verifier fixed that metadata issue without discarding valid fits.
+
+This is a nested study of seven fixed model-family recipes, with a matched three-source baseline. It cannot recreate all historical selection decisions exactly: the target-selected 408-feature list is excluded in favor of the full label-free feature universe with fit-only preprocessing, and the recovered ConvNeXt architectures receive explicitly preregistered new eight-epoch budgets because historical training horizons were unavailable. SigLIP/DINO heads and fine-tuning are new for every fit.
+
+Five training-only memory probes passed. A separate pinned supervisor gates the first full checkpoint of each GPU family by independent raw-probability replay before continuing the remaining jobs. Scoring waits for all 84 validated artifacts. The historical gain remains descriptive while this work runs; no new score or LB confirmation exists yet. Near-duplicate grouping and reused-development limitations remain open after this launch.

@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "scope": "independent frozen r02 pre-fit protocol and artifact audit; performed after dispatch began but before meta evaluation/outer-held scoring",
+  "config_sha256": "cb93465ffea312d9d2ad97988f9c0112f034e8024e1cf4128a85b8bcacb994cc",
+  "splits_sha256": "d318973ebeb2fad599e52a3b01f64b727e76f75bc5e79ce73306fd884c0ee9b3",
+  "jobs_sha256": "286b1f0a2bd5589370b6a8eeb6be2d7e53fe7909ca643a5761f135ae01cd2713",
+  "matrix": {
+    "jobs": 84,
+    "unique_jobs": 84,
+    "cpu": 24,
+    "gpu": 60,
+    "sources": [
+      "siglip_current",
+      "dino_current",
+      "stat_current",
+      "convnext_base",
+      "convnext_run_a",
+      "convnext_geometry",
+      "convnext_run_b"
+    ],
+    "per_source_outer": "3 inner + 1 dev"
+  },
+  "checks": {
+    "split_schema_and_complete_outer_oof": true,
+    "all_job_files_hash_pinned": true,
+    "all_jobs_match_frozen_splits_and_id_hashes": true,
+    "all_48_config_inputs_hash_match": true,
+    "fit_predict_disjoint": true,
+    "two_reused_cpu_jobs_semantically_identical_and_completed_artifacts_valid": true,
+    "meta_unscaled_logits": true,
+    "separate_quality_defect_calibration": true
+  },
+  "reused": [
+    {
+      "job_id": "o0_i0_stat_current",
+      "validated": true,
+      "prediction_sha256": "984b8f151a6eec9b64de28cbd46fb13cf7fd36b918dd90edd5bd3fa15224a276"
+    },
+    {
+      "job_id": "o0_i0_convnext_geometry",
+      "validated": true,
+      "prediction_sha256": "ef0a0859b0dd11af2905b6c9f5de5ded4699b727d5e358dd693ee9df94487a3c"
+    }
+  ],
+  "meta_contract": {
+    "inputs": "clip probabilities [1e-5,1-1e-5], raw logits, no scaler",
+    "model": "per-label LogisticRegression C=.1,max_iter=2000,solver=lbfgs,class_weight=None",
+    "fit": "dev inner-OOF only",
+    "calibration": "block_calibration_v2 on cal only",
+    "held": "applied once after all 84 completed artifacts validate"
+  },
+  "limitations": [
+    "Seven fixed families are reconstructed with fresh strict fits; not exact historical producer training/HPO.",
+    "ConvNeXt uses preregistered new fixed eight-epoch budgets because historical settings were unavailable.",
+    "All-raw fit-only geometry excludes historical target-selected selection.json and changes the reconstructed stat/geometry roles.",
+    "Existing 8964-row development folds were reused; this is not pristine external evidence.",
+    "84 is the top-level producer-job count; CPU runs 11 per-label CatBoost fits per job (264 total)."
+  ],
+  "verdict": "PASS: no material protocol blocker found in frozen r02 matrix/coordinator/evaluator. Producer completion hashes and all 84 coverage remain mandatory before evaluator may read labels."
+}

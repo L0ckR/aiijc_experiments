@@ -1,0 +1,25 @@
+{
+  "registered_at": "2026-09-08T09:58:18.756828+00:00",
+  "config": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json",
+  "queue_runner": "scripts/run_nested_seven_queue_r02.py",
+  "replay_runner": "scripts/replay_nested_seven_gpu_producer.py",
+  "evaluator": "scripts/evaluate_nested_seven_stack_r02.py",
+  "checkpoint_gate_jobs": [
+    "o0_i0_siglip_current",
+    "o0_i0_dino_current",
+    "o0_i0_convnext_base",
+    "o0_i0_convnext_run_a",
+    "o0_i0_convnext_run_b"
+  ],
+  "first_wait_seconds": 14400,
+  "cpu_wait_seconds": 21600,
+  "input_sha256": {
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json": "cb93465ffea312d9d2ad97988f9c0112f034e8024e1cf4128a85b8bcacb994cc",
+    "scripts/supervise_nested_seven_r02.py": "02f76772f1cc30669ff2ce234a6a9d4d3589fa5eff084105503aa91fb9909dd4",
+    "scripts/replay_nested_seven_gpu_producer.py": "9d15a78774b52a3d0136a703aa68328984795d72675f8077a91630c494d849cc",
+    "scripts/run_nested_seven_queue_r02.py": "7c4cf959e103d4ffc47408cb34beb021f739badae0a28de40fcf8aedf1483973",
+    "scripts/evaluate_nested_seven_stack_r02.py": "079e833657f591aa875ab6f34d5f76539cf230077f57c133ea0498aeb38c8060",
+    "tests/test_nested_seven_supervisor.py": "4a5965f82dc073394085ea854dc902d8a1bde0f999bb6853dacf123814a1a1fd"
+  },
+  "policy": "Preserve original training config and failed attempts. Sequential first-five family fits and label-blind replay16<=1e-6; then remaining55 GPU fits; CPU terminal success; all84 validated before held metric."
+}

@@ -1,0 +1,26 @@
+{
+  "resource": {
+    "pid": 864714,
+    "command": [
+      ".venv/bin/python",
+      "-u",
+      "scripts/run_nested_seven_resource_probes.py",
+      "--config",
+      "experiments/ensembles/reports/20260908_nested_seven_producers_r01/config.json"
+    ]
+  },
+  "cpu_first": {
+    "pid": 864715,
+    "command": [
+      ".venv/bin/python",
+      "-u",
+      "scripts/run_nested_seven_queue.py",
+      "--config",
+      "experiments/ensembles/reports/20260908_nested_seven_producers_r01/config.json",
+      "--lane",
+      "cpu",
+      "--limit",
+      "2"
+    ]
+  }
+}

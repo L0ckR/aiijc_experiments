@@ -1,0 +1,121 @@
+{
+  "status": "completed",
+  "all_five_finite_update_pass": true,
+  "rows": [
+    {
+      "source": "siglip_current",
+      "resource_sha256": "d025853e17fd989ac061a77088031b0106289ea8faf6ac17a1b4f1d2564cd476",
+      "finite_update_pass": true,
+      "optimizer_updates": 1,
+      "skipped_updates": 0,
+      "peak_gib": 2.611833095550537,
+      "jobs": 12,
+      "fit_rows": 35925,
+      "total_training_microsteps": 107775,
+      "measured_cold_and_warm_step_seconds": [
+        1.779636527004186,
+        0.10939108801539987,
+        0.10532476200023666,
+        0.17567877500550821
+      ],
+      "planning_train_plus_infer_hours": [
+        3.9453327936334244,
+        4.201002224484155
+      ],
+      "cost_excludes_warmhead_data_loading_checkpoint_and_CPU_contention": true
+    },
+    {
+      "source": "dino_current",
+      "resource_sha256": "028ffa0e3be6d76752439af246eb29de874389b1e8c55c65a98fcc1a532dae29",
+      "finite_update_pass": true,
+      "optimizer_updates": 1,
+      "skipped_updates": 0,
+      "peak_gib": 0.9737257957458496,
+      "jobs": 12,
+      "fit_rows": 35925,
+      "total_training_microsteps": 107775,
+      "measured_cold_and_warm_step_seconds": [
+        0.9876522290287539,
+        0.04372337699169293,
+        0.04631573200458661,
+        0.055677385011222214
+      ],
+      "planning_train_plus_infer_hours": [
+        1.6900436580476161,
+        1.7299272581707918
+      ],
+      "cost_excludes_warmhead_data_loading_checkpoint_and_CPU_contention": true
+    },
+    {
+      "source": "convnext_base",
+      "resource_sha256": "404cf3064508df50eb081ebde9f58c8a8d03669523b7bae2464d9fd39f3b7e68",
+      "finite_update_pass": true,
+      "optimizer_updates": 2,
+      "skipped_updates": 0,
+      "peak_gib": 1.9613642692565918,
+      "jobs": 12,
+      "fit_rows": 35925,
+      "total_training_microsteps": 71888,
+      "measured_cold_and_warm_step_seconds": [
+        3.290854383027181,
+        0.5988157159881666,
+        0.07708746998105198,
+        0.10546989395515993
+      ],
+      "planning_train_plus_infer_hours": [
+        2.0728314249083226,
+        2.3562141602764717
+      ],
+      "cost_excludes_warmhead_data_loading_checkpoint_and_CPU_contention": true
+    },
+    {
+      "source": "convnext_run_a",
+      "resource_sha256": "48291c26d9fc96ad97979fd5e323af6ce7763f5c106efd5cb086307aceb284bf",
+      "finite_update_pass": true,
+      "optimizer_updates": 1,
+      "skipped_updates": 0,
+      "peak_gib": 1.6559348106384277,
+      "jobs": 12,
+      "fit_rows": 35925,
+      "total_training_microsteps": 287400,
+      "measured_cold_and_warm_step_seconds": [
+        3.1632866650470532,
+        0.08884979301365092,
+        0.07455534697510302,
+        0.47503177798353136
+      ],
+      "planning_train_plus_infer_hours": [
+        7.09983858161675,
+        11.02493630300852
+      ],
+      "cost_excludes_warmhead_data_loading_checkpoint_and_CPU_contention": true
+    },
+    {
+      "source": "convnext_run_b",
+      "resource_sha256": "7cfa130f0bcd3b80e739d0f4266ac8db00e977d4b7e56ffab3ee6d3e2a20351c",
+      "finite_update_pass": true,
+      "optimizer_updates": 1,
+      "skipped_updates": 0,
+      "peak_gib": 2.3765478134155273,
+      "jobs": 12,
+      "fit_rows": 35925,
+      "total_training_microsteps": 287400,
+      "measured_cold_and_warm_step_seconds": [
+        2.6673979890183546,
+        0.1033317560213618,
+        0.0697389569832012,
+        0.48609409300843254
+      ],
+      "planning_train_plus_infer_hours": [
+        7.54988225185413,
+        11.537145476571762
+      ],
+      "cost_excludes_warmhead_data_loading_checkpoint_and_CPU_contention": true
+    }
+  ],
+  "planning_total_gpu_hours_without_overheads": [
+    22.357928710060243,
+    30.8492254225117
+  ],
+  "note": "Only four resource microsteps; first optimizer allocation can inflate cost, filesystem/CPU contention can increase it. Not a completion ETA."
+}

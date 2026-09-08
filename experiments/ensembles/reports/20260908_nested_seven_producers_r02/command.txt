@@ -1,0 +1,4 @@
+.venv/bin/python -u scripts/run_nested_seven_resource_probes.py --config experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json
+.venv/bin/python -u scripts/run_nested_seven_queue_r02.py --config experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json --lane cpu
+.venv/bin/python -u scripts/run_nested_seven_queue_r02.py --config experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json --lane gpu
+.venv/bin/python -u scripts/evaluate_nested_seven_stack_r02.py --config experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json

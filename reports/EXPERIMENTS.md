@@ -1238,3 +1238,11 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - [20260908_stat10_local_pinned_recovery_r03](../experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/experiment.json): prepared 2026-09-08T08:14:20.304887+00:00; повтор послеAF_UNIX path too long в r02. CUDA/pins прошли, теперь TMPDIR=/tmp/s10r03; socket bind проверен, source/модели неизменны.
 
 - [20260908_stat10_local_pinned_recovery_r03](../experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/experiment.json): completed;75.204841с,669объектов,0changedcells, exactsubmissionSHA. r02failure сохранён, shortIPCисправление проверено.
+
+- [20260908_nested_seven_producers_r01](../experiments/ensembles/reports/20260908_nested_seven_producers_r01/experiment.json): prepared 2026-09-08T09:18:39.673851+00:00; строгая проверка семи источников с переобучением всех supervised-компонент внутри внешних фолдов. План84обучения (60GPU+24CPU); рецепты и код готовятся, обучение ещё не запускалось.
+
+- 20260908_nested_seven_producers_r01: конфигурация и84job-файла зафиксированы 2026-09-08T09:35:20.453391+00:00. Проверяются семейства старых моделей с явно закреплёнными новыми рецептами; прежний supervised-выбор признаков исключён. Перед полнойGPUочередью5training-onlyпроб; первые2CPUjob — полноценные компоненты.
+
+- [20260908_nested_seven_producers_r02](../experiments/ensembles/reports/20260908_nested_seven_producers_r02/experiment.json): prepared 2026-09-08T09:46:15.896178+00:00; продолжение строгого nested-протокола. Две CPU-компоненты r01 переиспользуются после точного независимого replay; осталось82обучения. Эффективныйbatch8 сохранён, microbatch увеличен для проверки скорости; held-метрики не вычислялись.
+
+- 20260908_nested_seven_producers_r02: active 2026-09-08T09:57:38.013570+00:00; независимый prefit-аудит84jobs/48inputpins PASS,5GPUпроб PASS с пиком7.553GiB. Реальный SigLIP fullfit идёт,6/24CPU producers готовы. Оценка13.31GPUчаса предварительная, без накладных расходов; held-метрики ещё не вычислялись.
