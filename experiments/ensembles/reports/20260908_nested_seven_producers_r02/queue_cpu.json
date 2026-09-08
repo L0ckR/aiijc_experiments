@@ -38,22 +38,14 @@
       "seconds": 132.86471051501576,
       "wall_seconds": 135.05350958101917,
       "fit_report_sha256": "2271c704115827f010751e88bf83e240fc05c7e6852485021d0e0c60c7c11243"
+    },
+    "o0_dev_stat_current": {
+      "seconds": 732.7005348430248,
+      "wall_seconds": 736.1947717440198,
+      "fit_report_sha256": "d575769d906f7fbd238afc5053c67445e9e3573e744a3563fb4c22c07e3218c3"
     }
   },
   "active": {
-    "o0_dev_stat_current": {
-      "pid": 869872,
-      "started_at": "2026-09-08T09:54:58.088439+00:00",
-      "command": [
-        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
-        "-u",
-        "scripts/nested_seven_cpu_producer.py",
-        "--config",
-        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json",
-        "--job",
-        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/jobs/o0_dev_stat_current.json"
-      ]
-    },
     "o1_i0_stat_current": {
       "pid": 870760,
       "started_at": "2026-09-08T09:57:17.793446+00:00",
@@ -66,8 +58,21 @@
         "--job",
         "experiments/ensembles/reports/20260908_nested_seven_producers_r02/jobs/o1_i0_stat_current.json"
       ]
+    },
+    "o1_i0_convnext_geometry": {
+      "pid": 874725,
+      "started_at": "2026-09-08T10:07:14.285255+00:00",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/nested_seven_cpu_producer.py",
+        "--config",
+        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json",
+        "--job",
+        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/jobs/o1_i0_convnext_geometry.json"
+      ]
     }
   },
   "failed": {},
-  "updated_at": "2026-09-08T09:57:17.793458+00:00"
+  "updated_at": "2026-09-08T10:07:14.285270+00:00"
 }

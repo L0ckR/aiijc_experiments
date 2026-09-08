@@ -2353,11 +2353,11 @@
       "report": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/experiment.json",
       "registered_at": "2026-09-08T09:46:15.896178+00:00",
       "config_sha256": "cb93465ffea312d9d2ad97988f9c0112f034e8024e1cf4128a85b8bcacb994cc",
-      "note": "Strict7 full training active on local GPU and CPU.5largerbatch resource probes PASS; prefit audit84jobs/48inputpinsPASS.6CPU complete including2reused; firstSig realtraining. Noheldscore.",
-      "updated_at": "2026-09-08T09:57:38.013570+00:00"
+      "note": "GPU1/60 complete: SigLIP936.475s,996updates0skips, independent16row replayexact. DINO nextfit running; CPU8/24 complete. Pinned supervisor continues5family gates ->remaining55 ->all84evaluation. Noheldscore.",
+      "updated_at": "2026-09-08T10:07:49.462035+00:00"
     }
   ],
-  "updated_at": "2026-09-08T10:00:45.544021+00:00",
+  "updated_at": "2026-09-08T10:07:49.462035+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -14278,6 +14278,53 @@
           "rows[4].peak_gib",
           7.553220748901367
         ]
+      ],
+      "additional_measurements": [
+        {
+          "source": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/fits/o0_i0_siglip_current/fit_report.json",
+          "source_sha256": "bd1adfbdc8bffc0573e67dcb62707424e21f0389177eb1071f6147f1abcac34c",
+          "metrics": [
+            [
+              "seconds",
+              936.4754004699644
+            ],
+            [
+              "optimizer_updates",
+              996
+            ],
+            [
+              "skipped_updates",
+              0
+            ],
+            [
+              "train_rows",
+              2656
+            ],
+            [
+              "predict_rows",
+              1320
+            ]
+          ]
+        },
+        {
+          "source": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits/o0_i0_siglip_current/replay.json",
+          "source_sha256": "84cf6d615059bef601b7344b63cb3d47cf54791154e276ce93c9913178a1d9fb",
+          "protocol": "Independent label-blind savedcheckpoint inference, first16predictIDs; nofit/nochallenge score",
+          "metrics": [
+            [
+              "raw_max_abs",
+              0.0
+            ],
+            [
+              "raw_atol",
+              1e-06
+            ],
+            [
+              "seconds",
+              30.652721640013624
+            ]
+          ]
+        }
       ]
     }
   ],

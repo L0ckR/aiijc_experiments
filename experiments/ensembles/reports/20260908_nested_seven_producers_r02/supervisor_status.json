@@ -8,8 +8,64 @@
     {
       "at": "2026-09-08T09:58:19.212147+00:00",
       "stage": "waiting_first_gpu"
+    },
+    {
+      "at": "2026-09-08T10:04:59.270339+00:00",
+      "stage": "replay_o0_i0_siglip_current_starting",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/replay_nested_seven_gpu_producer.py",
+        "--config",
+        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json",
+        "--job",
+        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/jobs/o0_i0_siglip_current.json",
+        "--output",
+        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits/o0_i0_siglip_current",
+        "--limit",
+        "16",
+        "--atol",
+        "1e-6"
+      ]
+    },
+    {
+      "at": "2026-09-08T10:04:59.274569+00:00",
+      "stage": "replay_o0_i0_siglip_current_running",
+      "child_pid": 874112
+    },
+    {
+      "at": "2026-09-08T10:05:39.798492+00:00",
+      "stage": "replay_o0_i0_siglip_current_finished",
+      "exit_code": 0
+    },
+    {
+      "at": "2026-09-08T10:05:39.799289+00:00",
+      "stage": "checkpoint_replay_passed",
+      "job_id": "o0_i0_siglip_current",
+      "replay_sha256": "84cf6d615059bef601b7344b63cb3d47cf54791154e276ce93c9913178a1d9fb",
+      "raw_max_abs": 0.0
+    },
+    {
+      "at": "2026-09-08T10:05:39.799665+00:00",
+      "stage": "first_fit_o0_i0_dino_current_starting",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/run_nested_seven_queue_r02.py",
+        "--config",
+        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json",
+        "--lane",
+        "gpu",
+        "--limit",
+        "1"
+      ]
+    },
+    {
+      "at": "2026-09-08T10:05:39.807296+00:00",
+      "stage": "first_fit_o0_i0_dino_current_running",
+      "child_pid": 874301
     }
   ],
-  "stage": "waiting_first_gpu",
-  "updated_at": "2026-09-08T09:58:19.212139+00:00"
+  "stage": "first_fit_o0_i0_dino_current_running",
+  "updated_at": "2026-09-08T10:05:39.807284+00:00"
 }
