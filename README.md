@@ -12,9 +12,15 @@
 
 ## Исправления геометрии и инференса (2026-09-08)
 
+После [повторного review](experiments/baseline_and_other/reports/20260908_repository_score_fixes_r01/experiment.json) новые обучения используют `scripts/train_v2.py` (обязательный новый `--output`), `scripts/finetune_dinov2_v2.py` и для будущей nested-кампании `scripts/nested_seven_gpu_producer_v2.py`. Последний требует отдельно зарегистрированный master с `training_contract_version=2` и хэшами новых источников. Они взвешивают microbatch по числу объектов, проверяют успешные optimizer updates и используют заранее заданную последнюю эпоху. Продолжение ConvNeXt по недостающим фолдам проверяет хэши данных, кода и сохранённых артефактов. Старые runner-файлы закреплены работающей очередью; её рецепт сохраняется до завершения.
+
+`train_v2.py` сохраняет совместимый `calibration.json`, явно отмечая подбор порогов на OOF как описательную оценку. Fine-tune от готовой supervised-головы сам по себе не доказывает OOF: её происхождение и исключение оцениваемых объектов нужно подтвердить отдельно. Новые checkpoint и калибровки содержат `precision_contract`; `predict.py` отклоняет несовпадающие или частичные декларации. Полностью исторические файлы используют явно записанные в runtime-отчёте прежние training-настройки; `--disable-tf32` остаётся явным режимом исторического FP32 replay.
+
+`predict_stat_features.py` требует все сохранённые признаки. `validate_submission.py` отдельно проверяет список `test.csv`, покрытие PNG и бинарные ответы; `--test-ids` задаёт явный список для нестандартного расположения данных. `scripts/package_solution.py --dry-run --manifest-out <path.json>` проверяет обязательный состав **исторического ConvNeXt FP32** пакета по каноническим путям. Это отдельный пакет от best-stat10. Реальный архив создаётся с `--out <path.tar>`; исходные PNG/NPZ поставляются отдельно.
+
 Новые проверенные реализации: `src/stat_features_v2.py` выбирает точки по площади всей допустимой поверхности; `src/mesh_geometry_v2.py` считает полную топологию и геометрические интегралы с явными индикаторами доступности. Их отдельные cache, команды и сравнения записаны в [реестре](reports/EXPERIMENTS.md). Старые cache и скрипты извлечения сохраняют историческую семантику. Смешивать одноимённые старые и новые признаки без версии нельзя.
 
-В `scripts/train.py` новые запуски по умолчанию используют `--normal-flip-mode foreground --tta-mode foreground`: отражение нормалей сохраняет фон. Для контролируемого сравнения доступны также `none` и `legacy`. Режимы сохраняются в checkpoint и калибровке. Новая калибровка использует float64-пороги без clipping и сохраняет версию optimizer; исторический `src.metrics` оставлен для воспроизведения старых экспериментов. Старые модели без этих полей воспроизводят legacy-режим; `predict.py --no-tta` требует соответствующей калибровки. Изменение TTA требует новых OOF-прогнозов и порогов — старые пороги не переносятся автоматически.
+В `scripts/train_v2.py` новые запуски по умолчанию используют `--normal-flip-mode foreground --tta-mode foreground`: отражение нормалей сохраняет фон. Для контролируемого сравнения доступны также `none` и `legacy`. Режимы сохраняются в checkpoint и калибровке. Новая калибровка использует float64-пороги без clipping и сохраняет версию optimizer; исторический `src.metrics` оставлен для воспроизведения старых экспериментов. Старые модели без этих полей воспроизводят legacy-режим; `predict.py --no-tta` требует соответствующей калибровки. Изменение TTA требует новых OOF-прогнозов и порогов — старые пороги не переносятся автоматически.
 
 Инференс заранее проверяет полный набор ожидаемых фолдов, порядок классов, калибровку, режим TTA и SHA256 всех компонентов при наличии `inference_manifest.json`. Неполный ансамбль останавливается с ошибкой; `--image-only` явно выбирает собственную image-калибровку. Список объектов проверяется по `--test-ids` или `data/test.csv`: потерянные/повторяющиеся PNG и строки геометрии вызывают ошибку до инференса. Количественные результаты и оставшиеся проверки описаны в [ANALYSIS.md](ANALYSIS.md).
 
@@ -70,7 +76,9 @@ Reproducible competition solution for multi-label mesh-defect detection. The pip
 
 Internal training labels match the organizer training CSV (`OUTPUT:*`). Platform submissions use plain names (`abstract`, ..., `quality`), without the `OUTPUT:` prefix. Quality is learned directly and blended with the probability of no defects; binary quality is not forced to equal the absence of all predicted defects.
 
-## End-to-end run
+## Historical end-to-end run
+
+The commands below document the historical recipe. New registered runs use the v2 entrypoints described above and a fresh output directory.
 
 Python 3.11–3.12 and a CUDA GPU with at least 12 GB VRAM are recommended.
 

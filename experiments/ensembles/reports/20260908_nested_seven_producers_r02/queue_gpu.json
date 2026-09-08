@@ -1,8 +1,8 @@
 {
-  "pid": 886645,
+  "pid": 890586,
   "lane": "gpu",
   "status": "running",
-  "started_at": "2026-09-08T10:52:46.126041+00:00",
+  "started_at": "2026-09-08T11:21:41.909568+00:00",
   "config_sha256": "cb93465ffea312d9d2ad97988f9c0112f034e8024e1cf4128a85b8bcacb994cc",
   "total_jobs": 60,
   "completed": {
@@ -17,12 +17,35 @@
     "o0_i0_convnext_base": {
       "seconds": 748.108045061992,
       "reused_verified": true
+    },
+    "o0_i0_convnext_run_a": {
+      "seconds": 699.3683259809623,
+      "reused_verified": true
+    },
+    "o0_i0_convnext_run_b": {
+      "seconds": 993.9838493519928,
+      "reused_verified": true
+    },
+    "o0_i1_siglip_current": {
+      "seconds": 834.4241499480559,
+      "wall_seconds": 841.7457718140213,
+      "fit_report_sha256": "21206ebd66b18301577b1f6aa6bfaae148ed7a406d7242b8428ee95abd88d6ac"
+    },
+    "o0_i1_dino_current": {
+      "seconds": 260.88359069498256,
+      "wall_seconds": 266.86094720102847,
+      "fit_report_sha256": "e84f275f17bcf1aa3d82ce4dc3c9e2b23d154429ab2ed285c6ed4d260107a27c"
+    },
+    "o0_i1_convnext_base": {
+      "seconds": 351.0509299270343,
+      "wall_seconds": 356.38458255300066,
+      "fit_report_sha256": "c26c09cd86aeabd82dcfe9304f04745986851021caed55b828aebddc36b2f0ef"
     }
   },
   "active": {
-    "o0_i0_convnext_run_a": {
-      "pid": 886648,
-      "started_at": "2026-09-08T10:52:48.816907+00:00",
+    "o0_i1_convnext_run_a": {
+      "pid": 899141,
+      "started_at": "2026-09-08T11:46:12.830579+00:00",
       "command": [
         "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
         "-u",
@@ -30,10 +53,10 @@
         "--config",
         "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json",
         "--job",
-        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/jobs/o0_i0_convnext_run_a.json"
+        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/jobs/o0_i1_convnext_run_a.json"
       ]
     }
   },
   "failed": {},
-  "updated_at": "2026-09-08T10:52:48.816917+00:00"
+  "updated_at": "2026-09-08T11:46:12.830585+00:00"
 }

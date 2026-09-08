@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-09-08T11:43:50.359980+00:00",
+  "tests_run": 61,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "modules": [
+    "test_precision_contract",
+    "test_legacy_pipeline_guards",
+    "test_prediction_outputs",
+    "test_inference_contract",
+    "test_input_guards_v2",
+    "test_training_contracts",
+    "test_quality_ap_diagnostics",
+    "test_package_solution",
+    "test_nested_quality_ap_gate",
+    "test_train_v2_contract",
+    "test_finetune_dinov2_v2_contract",
+    "test_nested_seven_gpu_v2_contract"
+  ],
+  "source_sha256": {
+    "tests/test_precision_contract.py": "47f662bec35bedca4f89e4f4b9a2a5f8f2672513ef67843d73a23c9da63d027b",
+    "tests/test_legacy_pipeline_guards.py": "b3939f6024333ed9e429adf5be1e6110ac27f5e6647bc678369752d8db9ac794",
+    "tests/test_prediction_outputs.py": "13aed84ad1079d65f8c3587c252e04b7ddc53738cbb5d39551daf7d509167ac0",
+    "tests/test_inference_contract.py": "610c9cac7c25bcaacefda62ad3dbbe2d76b78b46701199b11db06cda627653a1",
+    "tests/test_input_guards_v2.py": "1a0a86583cfae1049dbb07400029aaf70dad9ff3647c35f42b31b030a556adbc",
+    "tests/test_training_contracts.py": "4f178b5b22324f1a3b37738e9f640821f69ec8af1b286a0e62ed3af8935032f3",
+    "tests/test_quality_ap_diagnostics.py": "5897e96dec3e059d3163be8603e6a87045178e4ff72d51fc89d6f63d140299e1",
+    "tests/test_package_solution.py": "3d0d5c85432138e7ca3c0b949dc16cb74a8a2198b7c938c754cbeb2ab5e814e4",
+    "tests/test_nested_quality_ap_gate.py": "7d3b97be015bad8508e7a472f1e01f0ee2882152027cd427175583f00e1448ee",
+    "tests/test_train_v2_contract.py": "5588214f99d63d081aee0761d866456987173a6dae58c974a0a41bf0cb9cfb94",
+    "tests/test_finetune_dinov2_v2_contract.py": "d93495f60a97ae331a75b11698fc70b043dc669323f6e90240e12c8dd3f5b117",
+    "tests/test_nested_seven_gpu_v2_contract.py": "693680a7a9ce403f0ed250889bc283b50ac3c365dc7057d4e5b1ec4c9a6ce192"
+  },
+  "runtime": {
+    "python": "3.12.11 (main, Aug 18 2025, 19:19:11) [Clang 20.1.4 ]",
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "cuda_visible_devices": ""
+  },
+  "scope": "CPU regression fixtures only; no fit, external auth, GPU or challenge score",
+  "harness_note": "Earlier invocation used non-package tests.* and one misspelled test module; corrected module paths are all executed here."
+}

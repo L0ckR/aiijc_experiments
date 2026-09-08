@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "unit_tests": 3,
+  "gradient_case_count": 6,
+  "gradient_tolerance": 1e-12,
+  "cli_help_pass": [
+    "scripts/train_v2.py",
+    "scripts/finetune_dinov2_v2.py",
+    "scripts/nested_seven_gpu_producer_v2.py"
+  ],
+  "gpu_used": false,
+  "training_performed": false,
+  "source_sha256": {
+    "src/training_contracts.py": "1a915a3d73232c71e0a0e49ecd509fbcb3f3b6959c0530595921bd55a4039328",
+    "src/frozen_view_head_v2.py": "e2e6768f1509219c7960184d7cdfdecbbcbe4bf591936755e36916b815175625",
+    "src/dino_stat_net_v2.py": "52dc8dff60934a2176994c9eaea53bed5923ef76486b565c3d238c3777fc2209",
+    "scripts/train_v2.py": "532c699cf14f6544c106f706174bc0e9c5273263d6ac469b42af8fa2c9174376",
+    "scripts/finetune_dinov2_v2.py": "35f0b5784e7ebbf2f258ac52eaaedcc7b5ab17c762b49ebbfb0c2c91cc37c0d6",
+    "scripts/nested_seven_gpu_producer_v2.py": "142bdc86280dcdfe8d0d2aaa224c1944e7f2e3c30f43282c31d387bf6b4b4883",
+    "tests/test_training_contracts.py": "4f178b5b22324f1a3b37738e9f640821f69ec8af1b286a0e62ed3af8935032f3"
+  }
+}

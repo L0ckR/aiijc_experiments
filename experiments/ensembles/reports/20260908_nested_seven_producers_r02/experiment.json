@@ -5,7 +5,7 @@
   "hypothesis": "Continue strict seven-family nested validation using larger microbatches at identical effective batch8; reuse only two independently replayed identical CPU jobs.",
   "baseline_id": "20260908_nested_seven_producers_r01",
   "created_at": "2026-09-08T09:46:15.896178+00:00",
-  "updated_at": "2026-09-08T10:58:29.940620+00:00",
+  "updated_at": "2026-09-08T11:47:18.763496+00:00",
   "state": "active",
   "execution_status": "running",
   "protocol": {
@@ -133,7 +133,7 @@
     "convnext_replay": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits_r03/o0_i0_convnext_base/replay.json"
   },
   "observations": [
-    "r01 five training-only probes PASS, peak<=2.62GiB; provisional60fit projection22\u201331GPUhours motivated microbatch tuning before any fullGPUfit.",
+    "r01 five training-only probes PASS, peak<=2.62GiB; provisional60fit projection22–31GPUhours motivated microbatch tuning before any fullGPUfit.",
     "r01 twoCPU producers completed and independentlyreplayed exactly. r01 coordinator postfit verifier expectedsha256 but CPUreports call itmodel_state_sha256; source-versioned r02 verifier supports both exacthashschemas, rejects tampering. No validfit is discarded orretrained.",
     "Registered before newprobes/fullqueue. Preregistered8GiB peakallocated gate leaves room for desktop usage.",
     "r02 five training-only larger-microbatch probes passed: >=2 updates each, zero skipped steps; highest peakallocated7.553GiB. Preliminary60fit runtime13.31GPUhours excludes warmheads, storage and CPU overhead; not measured completion time.",
@@ -141,6 +141,7 @@
     "Independent supervisor source review PASS and2contracttestsPASS before launch; firstcheckpoint of each of5GPUfamilies must independently replay16rows at rawatol1e-6 before remaining55fits. Orchestration pinned separately without changing trainingconfig.",
     "Verified 2026-09-08T10:07:49.462035+00:00: first full SigLIP producer complete in 936.475400s, 996 optimizer updates, 0 skipped; savedcheckpoint independent16row replay maxabs 0.0. Supervisor started DINO and its40epoch warmhead is complete. CPU8/24 complete. No challenge score computed.",
     "Repository review caught real supervisor stop onConvNeXt replay: Module.cuda does not accept memory_format. No Convprediction comparison ran; weights/training are intact. Separate replayr02 usesModule.to, CPUdevice tests2PASS; continuationr03 preparedwith2previousreplayhashes/3completedfits, newattempt outputs. No model training recipe or masterconfig changed.",
-    "Continuationr03 actuallyexecuted: previousSig/DINO replayvalidated, ConvreplayfixeddeviceAPI PASS rawmaxabs0, nextsmallfitrunning. CPU24/24complete. No heldmetricyet."
+    "Continuationr03 actuallyexecuted: previousSig/DINO replayvalidated, ConvreplayfixeddeviceAPI PASS rawmaxabs0, nextsmallfitrunning. CPU24/24complete. No heldmetricyet.",
+    "Repository-fix verification: all53 master/orchestration input hashes unchanged. Snapshot in 20260908_repository_score_fixes_r01/active_pin_audit.json: CPU24/24 completed, GPU7/60 completed and nextConvNeXt active. New v2 mathematical fixes are kept separate; posthoc AP waits for original evaluator completion."
   ]
 }

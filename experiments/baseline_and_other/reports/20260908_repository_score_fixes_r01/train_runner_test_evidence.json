@@ -1,0 +1,20 @@
+{
+  "contract_additions": [
+    "canonical calibration.json carries descriptive/non-independent status",
+    "epochs must be positive before output initialization",
+    "input/code/image-byte hashes pinned in immutable config",
+    "continuation verifies checkpoint/OOF artifact hashes, metadata, and [0,1] bounds"
+  ],
+  "no_training_or_gpu": true,
+  "protocol": "fixed declared final epoch; final-epoch OOF only; descriptive OOF calibration",
+  "source_sha256": {
+    "scripts/train_v2.py": "9406e15eb766324d5e7935b97edfe5418116ef0c37e03ded983f6cb8cba168dd",
+    "tests/test_train_v2_contract.py": "cbc340bf0b412510337ff75b0b92ef98ba73ced2265396cda301199b4d223f06"
+  },
+  "status": "PASS",
+  "tests": [
+    "5 CPU-only contract tests passed",
+    "py_compile passed",
+    "--help passed"
+  ]
+}

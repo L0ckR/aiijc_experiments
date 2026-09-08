@@ -57,7 +57,7 @@ def preflight_components(directory, *, image_only=False, include_checkpoint_meta
         saved = torch.load(path, map_location='cpu', weights_only=False)
         if not isinstance(saved, dict) or saved.get('fold') != fold or saved.get('columns') != TARGET_COLUMNS:
             raise ValueError(f'Checkpoint fold/label metadata mismatch: {path}')
-        checkpoint_metadata.append({key: saved[key] for key in ('normal_flip_mode', 'oof_tta_mode') if key in saved})
+        checkpoint_metadata.append({key: saved[key] for key in ('normal_flip_mode', 'oof_tta_mode', 'precision_contract') if key in saved})
         del saved
     cat_dirs = []
     if ensemble:
@@ -65,7 +65,11 @@ def preflight_components(directory, *, image_only=False, include_checkpoint_meta
         cat_dirs = [root / 'catboost' / f'fold_{fold}' for fold in cat_folds]
         if set((root / 'catboost').glob('fold_*')) != set(cat_dirs):
             raise ValueError('CatBoost directories do not match expected folds')
-        required += [root / 'catboost.json', root / 'catboost_training_config.json'] + [d / (label.removeprefix('OUTPUT:') + '.cbm') for d in cat_dirs for label in TARGET_COLUMNS]
+        required += [root / 'catboost.json'] + [d / (label.removeprefix('OUTPUT:') + '.cbm') for d in cat_dirs for label in TARGET_COLUMNS]
+        # Historical bundles declare fold coverage through folds.csv. A separate
+        # training config is optional, but is required/hashed when present.
+        if (root / 'catboost_training_config.json').exists():
+            required.append(root / 'catboost_training_config.json')
     for path in required:
         if not path.is_file():
             raise FileNotFoundError(f'Required inference component missing: {path}')

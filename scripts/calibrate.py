@@ -9,11 +9,18 @@ from sklearn.metrics import f1_score
 
 from src.label_schema import read_target_csv
 from src.reflection_protocol import validate_mode
+from src.precision_contract import validate_precision_contract
 from src.config import TARGET_COLUMNS
 from src.metrics import competition_score, enforce_quality_consistency
 from src.calibration_thresholds import optimize_f1_thresholds as optimize_thresholds
 from src.paths import resolve_data_root
 from scripts.experiment_paths import model_default, model_path
+
+
+def copy_image_inference_contract(image_calibration, ensemble_config):
+    ensemble_config['image_tta_mode'] = validate_mode(image_calibration.get('image_tta_mode', 'legacy'))
+    if 'precision_contract' in image_calibration:
+        ensemble_config['precision_contract'] = validate_precision_contract(image_calibration['precision_contract'])
 
 
 def main():
@@ -48,7 +55,7 @@ def main():
     config = {"threshold_optimizer": "float64_v2", "image_weights": dict(zip(TARGET_COLUMNS, weights.tolist())), "quality_alpha": best[1], "quality_rule": best[2],
               "thresholds": dict(zip(TARGET_COLUMNS, best[3].tolist())), "oof_metrics": best[4]}
     image_calibration = json.loads((models / 'calibration.json').read_text(encoding='utf-8'))
-    config['image_tta_mode'] = validate_mode(image_calibration.get('image_tta_mode', 'legacy'))
+    copy_image_inference_contract(image_calibration, config)
     (models / "ensemble.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     print("Ensemble OOF", config)
 

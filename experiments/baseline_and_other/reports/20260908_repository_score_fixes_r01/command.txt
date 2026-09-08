@@ -1,0 +1,3 @@
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 .venv/bin/python experiments/baseline_and_other/reports/20260908_repository_score_fixes_r01/verify_fixes.py
+.venv/bin/python scripts/validate_submission.py experiments/baseline_and_other/reports/20260908_repository_score_fixes_r01/stat_strict_submission.csv --data data/AIC_data
+.venv/bin/python scripts/package_solution.py --dry-run --manifest-out experiments/baseline_and_other/reports/20260908_repository_score_fixes_r01/package_manifest.json

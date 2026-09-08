@@ -1,0 +1,4679 @@
+{
+  "schema": "historical_convnext_fp32_bundle_v2",
+  "entrypoint": "scripts/reproduce_final.py",
+  "not_beststat10": true,
+  "raw_png_npz_included": false,
+  "model_folds": {
+    "experiments/baseline_and_other/models/models": [
+      0,
+      1,
+      2
+    ],
+    "experiments/baseline_and_other/models/models_runA": [
+      0,
+      1,
+      2
+    ],
+    "experiments/ensembles/models/models_runB": [
+      0,
+      1,
+      2
+    ]
+  },
+  "image_checkpoints": 9,
+  "catboost_checkpoints": 33,
+  "csv_validation": {
+    "test_rows": 669,
+    "probability_files": 4,
+    "id_order_policy": "unique equal coverage; arbitrary row order accepted",
+    "probability_range": [
+      0,
+      1
+    ],
+    "weight_sum_atol": 1e-06,
+    "submission_binary": true
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "source": "README.md",
+      "bytes": 10307,
+      "sha256": "d6c1bab6b1a3aafd08c3f14a520d2f6618320715c283defd19cab031115f1810",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "data/AIC_data/test.csv",
+      "source": "data/test.csv",
+      "bytes": 24761,
+      "sha256": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "data/AIC_data/test_features.csv",
+      "source": "data/AIC_data/test_features.csv",
+      "bytes": 1003916,
+      "sha256": "aa955158c392dbf66c2b119689e5eef6c0807625ea7a2906ecb1fac974e307a5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "data/AIC_data/train.csv",
+      "source": "data/AIC_data/train.csv",
+      "bytes": 572756,
+      "sha256": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "data/AIC_data/train_features.csv",
+      "source": "data/AIC_data/train_features.csv",
+      "bytes": 13421765,
+      "sha256": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "data/test.csv",
+      "source": "data/test.csv",
+      "bytes": 24761,
+      "sha256": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/calibration.json",
+      "source": "experiments/baseline_and_other/models/models/calibration.json",
+      "bytes": 665,
+      "sha256": "259e7b36d2d1b29f9b2df3ad1a8be6f8381419bea8a608272b061f90100fe5b4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost.json",
+      "source": "experiments/baseline_and_other/models/models/catboost.json",
+      "bytes": 2807,
+      "sha256": "75c2a2b616a33dae2d033320271476b517a84fc8511d03b9181c4fc494983ac5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_0/abstract.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_0/abstract.cbm",
+      "bytes": 301464,
+      "sha256": "299e262e3fbd8af829ff84a49a9919548481354687c9f8aeeaf391a94563bc67",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_0/artifacts.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_0/artifacts.cbm",
+      "bytes": 483080,
+      "sha256": "c2fb03e82013993ff68d423d22876d384d9820a27e91067638203d8c9e992d81",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_0/intersection.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_0/intersection.cbm",
+      "bytes": 24704,
+      "sha256": "c5498b1c9d32b99938b88f2057f257398b0451a4cbb8688f855ff9dd61f8a62d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_0/lowpoly.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_0/lowpoly.cbm",
+      "bytes": 517200,
+      "sha256": "675e2d15cc9270593b16820bffe20fdc94932cac15093989daad6425aa4350ca",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_0/noisy.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_0/noisy.cbm",
+      "bytes": 609352,
+      "sha256": "8d63922323a51a0f1438d28d8d550751ba68eff8ac2c07128dba8d5d105b369e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_0/open.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_0/open.cbm",
+      "bytes": 33800,
+      "sha256": "0dd86b0b4d1806cb5dd2a32ac123dacabccd1600adaad314fd7378cbd388d528",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_0/partial.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_0/partial.cbm",
+      "bytes": 261048,
+      "sha256": "0cdf1bb73055991fe994b18d7bf898b5529a3f1c11c29ce79676ea3f685d195e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_0/quality.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_0/quality.cbm",
+      "bytes": 341840,
+      "sha256": "df01b09b71ca639b1b6e61e1554eb967d99056784d82967062501dc4d6d830f9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_0/scale.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_0/scale.cbm",
+      "bytes": 24816,
+      "sha256": "9dfa4373317cb9fb3d54536ccc12db555d9a8ededf048180e6eb5b6e4c246580",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_0/set.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_0/set.cbm",
+      "bytes": 411888,
+      "sha256": "52bae5e7cb81cac79d04f0bd86b614f8338c00f4399a8dc877a8d761b392019f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_0/simple.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_0/simple.cbm",
+      "bytes": 251912,
+      "sha256": "77f6714c7cad71002183b75d0987ad5a10e68de6bd3fa2446c4692c31da74a15",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_1/abstract.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_1/abstract.cbm",
+      "bytes": 308256,
+      "sha256": "2f2eedd856037e97b9ed9d57eb78cf23b8dff80d5e159c9735c831c8685d103c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_1/artifacts.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_1/artifacts.cbm",
+      "bytes": 562024,
+      "sha256": "0e86f59313c1a3240e097428e7653759487833d29ca7efc043d119f13aaba740",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_1/intersection.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_1/intersection.cbm",
+      "bytes": 29064,
+      "sha256": "f11b7b0c2410c9466350720b844d938a2412909057bc756f48063f28c1333907",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_1/lowpoly.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_1/lowpoly.cbm",
+      "bytes": 263280,
+      "sha256": "9fffc351dd3e7d44e151cd9cfd7aad85f8393b9fccd9e5040cb80e334679d23f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_1/noisy.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_1/noisy.cbm",
+      "bytes": 434128,
+      "sha256": "10fd162c5a9da2f07c9deb9cc34a0a8e558cd2f24c94849e173e20c84517dc8b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_1/open.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_1/open.cbm",
+      "bytes": 29328,
+      "sha256": "3ef3387f66f631fa186806e478eaedb1ebd5a3395e8e4ae16ded09c69e3179ca",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_1/partial.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_1/partial.cbm",
+      "bytes": 85520,
+      "sha256": "70f7a694a80590c1535fa836258df05dcdb24e26352a008ef2b5badeba1e5baf",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_1/quality.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_1/quality.cbm",
+      "bytes": 292424,
+      "sha256": "902547589ee29d1607047a4b790aa2de79bc2874f5bc082220e34afce64567be",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_1/scale.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_1/scale.cbm",
+      "bytes": 96976,
+      "sha256": "273f6f75127a3fb3f825297b37266d9be3c1cd933ceedd4a7a1dc14149786ae3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_1/set.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_1/set.cbm",
+      "bytes": 483872,
+      "sha256": "fc4b877b45a6a790dd1ed33df0dfd95c31cf6a04dbf519bb38e9e276693b99cb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_1/simple.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_1/simple.cbm",
+      "bytes": 416000,
+      "sha256": "918908e21c97bb2064f2128fe06baec595f7746b9fd1e154d7eab2f3791e5276",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_2/abstract.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_2/abstract.cbm",
+      "bytes": 258760,
+      "sha256": "eef3206c0f17d8205c8bc76f434900cfc51d9c2a563f8314bccd4a9191e2178a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_2/artifacts.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_2/artifacts.cbm",
+      "bytes": 528856,
+      "sha256": "d51f5ac54ea97cb142ad90fd7de16c53ba608db52dce8bc824526fe0a7a967c1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_2/intersection.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_2/intersection.cbm",
+      "bytes": 24440,
+      "sha256": "2d7df25776cf8060e69409492acb327f32ee02dd221d13c9b688d40cef9da049",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_2/lowpoly.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_2/lowpoly.cbm",
+      "bytes": 447568,
+      "sha256": "1245092bdd4e6a504b90554966bb48739c5b78c946a97856b2b6268de3451c15",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_2/noisy.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_2/noisy.cbm",
+      "bytes": 544160,
+      "sha256": "9ead305415e2e365f4b60bb4e87e9f9503c978d7bc9c0851aa3ba548f9c5d2ec",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_2/open.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_2/open.cbm",
+      "bytes": 78864,
+      "sha256": "e471afb3b5c7fc7978b78fe7376ffacf1d896878c4ff676763a99d6aeb9bfa5f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_2/partial.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_2/partial.cbm",
+      "bytes": 29216,
+      "sha256": "3e294302cdf1612f4c479e6b70be5616af86c42eba4af48eeb8e103586d11731",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_2/quality.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_2/quality.cbm",
+      "bytes": 213728,
+      "sha256": "68e8251ff49798f32d53bb76149ee647f19829db6f050ee2099056ebd5efd12d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_2/scale.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_2/scale.cbm",
+      "bytes": 29176,
+      "sha256": "21a7c6185314ccf2a2f01166d9930f402f95c13da7447bcdef2cbaa302b6a265",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_2/set.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_2/set.cbm",
+      "bytes": 276792,
+      "sha256": "1b31a1fd0d42c3dfaf800364f8631b06a0e02f826f712e7b46e092ac1e808292",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/catboost/fold_2/simple.cbm",
+      "source": "experiments/baseline_and_other/models/models/catboost/fold_2/simple.cbm",
+      "bytes": 371096,
+      "sha256": "f56120695b00ebbc871c26e262dad6b29f69e4dae9f2dcb5d3e361ae6fb438db",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/ensemble.json",
+      "source": "experiments/baseline_and_other/models/models/ensemble.json",
+      "bytes": 998,
+      "sha256": "6842d04b2e1a41dc84e3de8ea352d8c4fa406a13468a05497e21de3d59ebe390",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/fold_0.pt",
+      "source": "experiments/baseline_and_other/models/models/fold_0.pt",
+      "bytes": 118664173,
+      "sha256": "8ecaeaee341cf6424df12d8f031cbefb390cfb41ca2fc5d2b942a7c419937e7e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/fold_1.pt",
+      "source": "experiments/baseline_and_other/models/models/fold_1.pt",
+      "bytes": 118664173,
+      "sha256": "2139e9c087fb59e3096d90107f041c655c775785cdd1c8c68baf4846a57d097d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/fold_2.pt",
+      "source": "experiments/baseline_and_other/models/models/fold_2.pt",
+      "bytes": 118664173,
+      "sha256": "b2d6f956afa1c60e309d3fa09b23e149bbbc156ae6a35bdf862cd5cf1a4e19e9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models/folds.csv",
+      "source": "experiments/baseline_and_other/models/models/folds.csv",
+      "bytes": 349609,
+      "sha256": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models_runA/calibration.json",
+      "source": "experiments/baseline_and_other/models/models_runA/calibration.json",
+      "bytes": 679,
+      "sha256": "7da5be4c6ea3e8c02797a71c554aa92628fcdfc2ff874cd1896cd339c0bc0419",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models_runA/fold_0.pt",
+      "source": "experiments/baseline_and_other/models/models_runA/fold_0.pt",
+      "bytes": 205268423,
+      "sha256": "b5be6c06657f13da7ce132fd89ebde0f6a92fc85ee0d4aa5d9bef8906481702e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models_runA/fold_1.pt",
+      "source": "experiments/baseline_and_other/models/models_runA/fold_1.pt",
+      "bytes": 205268423,
+      "sha256": "749e1e1b4c1e2cf1eae02e52f5ec83935fff582a71c781a2b083ee3cabf76ca5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models_runA/fold_2.pt",
+      "source": "experiments/baseline_and_other/models/models_runA/fold_2.pt",
+      "bytes": 205268423,
+      "sha256": "ae3053e6b8517e980716f26eca630d7225edca2d1cda0745beb2b00c6698bf67",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/baseline_and_other/models/models_runA/folds.csv",
+      "source": "experiments/baseline_and_other/models/models_runA/folds.csv",
+      "bytes": 349609,
+      "sha256": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/ensembles/models/models_runB/calibration.json",
+      "source": "experiments/ensembles/models/models_runB/calibration.json",
+      "bytes": 669,
+      "sha256": "92c70d1e6bcaeab750dbf89801908f94d12719b9a9098b1e009f40cfab1dd09c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/ensembles/models/models_runB/fold_0.pt",
+      "source": "experiments/ensembles/models/models_runB/fold_0.pt",
+      "bytes": 360280199,
+      "sha256": "1b302288f93e19827f009a1a5a919e0e4638a8507f98ccaf41948b3b5cfe80e9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/ensembles/models/models_runB/fold_1.pt",
+      "source": "experiments/ensembles/models/models_runB/fold_1.pt",
+      "bytes": 360280199,
+      "sha256": "6a1568372c47370953c585b971b6cdc21e0140df4f41262f8159ca152deafc45",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/ensembles/models/models_runB/fold_2.pt",
+      "source": "experiments/ensembles/models/models_runB/fold_2.pt",
+      "bytes": 360280199,
+      "sha256": "fab1d24144aa248a25adcd1e0910a506b5acd2f504a3db10bde39513b7780e49",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "experiments/ensembles/models/models_runB/folds.csv",
+      "source": "experiments/ensembles/models/models_runB/folds.csv",
+      "bytes": 349609,
+      "sha256": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "outputs/fp32_replay/ensemble.json",
+      "source": "outputs/fp32_replay/ensemble.json",
+      "bytes": 2380,
+      "sha256": "f1a0a1ecf466405e7c852ea10a50b044adf7f1547f84c38c8b3cd7d2d7626e63",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "outputs/fp32_replay/models/test_geometry_probabilities.csv",
+      "source": "outputs/fp32_replay/models/test_geometry_probabilities.csv",
+      "bytes": 105871,
+      "sha256": "6a440bb40ca08aeacffb6e9f05cf6d11375cf2e1039634bad89bf646b3d8305e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "outputs/fp32_replay/models/test_image_probabilities.csv",
+      "source": "outputs/fp32_replay/models/test_image_probabilities.csv",
+      "bytes": 115843,
+      "sha256": "0f3ef5dbd2c3dd8e2fc2175c45f6d935c104d81df61b199710e8ec0b2b765e68",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "outputs/fp32_replay/models_runA/test_image_probabilities.csv",
+      "source": "outputs/fp32_replay/models_runA/test_image_probabilities.csv",
+      "bytes": 111339,
+      "sha256": "2a71fb53ff0d1f54846f1939079641ddc04803e0b643e640ee67cb283204a406",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "outputs/fp32_replay/models_runB/test_image_probabilities.csv",
+      "source": "outputs/fp32_replay/models_runB/test_image_probabilities.csv",
+      "bytes": 110558,
+      "sha256": "ccf4b41ddc68371dbec5adc7fd5c9937a24b89480047c0ff03cbafc1b3b04167",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "outputs/fp32_replay/submission.csv",
+      "source": "outputs/fp32_replay/submission.csv",
+      "bytes": 39563,
+      "sha256": "c2927f42c3c22cd5ccbb8505be84cd2396cc31ea3461b08afde8a285ffd9b122",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "requirements-repro.txt",
+      "source": "requirements-repro.txt",
+      "bytes": 254,
+      "sha256": "843da41f145152dbae36228d5d9d6ac72a90eaef5b6393b4f995f2bd34ad4a51",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "requirements-tabicl.txt",
+      "source": "requirements-tabicl.txt",
+      "bytes": 104,
+      "sha256": "582b7c7b991dbf1554d7b4692e17df177a015806799e2a5380d3b52e1bd16562",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "requirements.txt",
+      "source": "requirements.txt",
+      "bytes": 192,
+      "sha256": "6a19e1ba3caa9adbb99766f0e77c513f0c1c12f85ba69e2e86adc8b8eeb29894",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/aggregate_oof.py",
+      "source": "scripts/aggregate_oof.py",
+      "bytes": 1718,
+      "sha256": "07077286fa9d85d66c564a276ce058c265481cc03ffc62e976db538880671ca8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/analyze_complementarity_gain.py",
+      "source": "scripts/analyze_complementarity_gain.py",
+      "bytes": 3591,
+      "sha256": "247e60fa442d45443053f68e7dba0c273ef86683a233bfb0a7c6cb2364c55f37",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/analyze_data.py",
+      "source": "scripts/analyze_data.py",
+      "bytes": 1403,
+      "sha256": "9657cbbed187deb91c7b934c3c2a6425033da4abd39fe00cf0971db0c52373cb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/analyze_error_headroom.py",
+      "source": "scripts/analyze_error_headroom.py",
+      "bytes": 12176,
+      "sha256": "e096523df2bd223162f2eff1401b81adbac889d082feb9c894da6865c2c9cf37",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/assemble_old_siglip_new_dino_ablation.py",
+      "source": "scripts/assemble_old_siglip_new_dino_ablation.py",
+      "bytes": 7869,
+      "sha256": "130ad61c8d82b4c2a0c7b9986eae16cd2ae362e9a08cb42e3e11f8bc88b17889",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_3d_quality_hf_candidates.py",
+      "source": "scripts/audit_3d_quality_hf_candidates.py",
+      "bytes": 3672,
+      "sha256": "58200d4f871a826452a9396a486132092d318a67510779f3535c65b8289dcba2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_blend_clusters.py",
+      "source": "scripts/audit_blend_clusters.py",
+      "bytes": 7983,
+      "sha256": "a01fb3b48df6aa973bb7a38c390a7aae890bff0b600459f4dca39cb9bbb5686b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_complementarity_baseline_replay.py",
+      "source": "scripts/audit_complementarity_baseline_replay.py",
+      "bytes": 11356,
+      "sha256": "333c6a47e5b27f6eeee8b97a0f955b59e256eaabd1edb65f5d4e5aaf0f60d3ad",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_complementarity_baseline_replay_v2.py",
+      "source": "scripts/audit_complementarity_baseline_replay_v2.py",
+      "bytes": 11371,
+      "sha256": "bb44aeb3de7cf575d10d852a3317925704b8eb5ef9d457671e01f61f258013ea",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_current_experiment_cards.py",
+      "source": "scripts/audit_current_experiment_cards.py",
+      "bytes": 1651,
+      "sha256": "f7f7451aa116f20ac999827a4476bfee7316c348817cd240966c6604197a7274",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_error_priorities.py",
+      "source": "scripts/audit_error_priorities.py",
+      "bytes": 1870,
+      "sha256": "6ae91c71babeb7e1e451614cad4a4e59c12f136f9b1e5548aef316108b590f4e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_foreground_reflection.py",
+      "source": "scripts/audit_foreground_reflection.py",
+      "bytes": 3735,
+      "sha256": "6555f61756b1b55c82c043ff9d34f5106dc4638f4149bbe774c9ade2b2458024",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_full_oof_stacking_baseline.py",
+      "source": "scripts/audit_full_oof_stacking_baseline.py",
+      "bytes": 8455,
+      "sha256": "d663afa57debf47b1a681c883015464a314b9634d25a618a4affd49683797991",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_joint_blend.py",
+      "source": "scripts/audit_joint_blend.py",
+      "bytes": 2718,
+      "sha256": "635ff1467e185a23045d7b33d0eecd70fb160db24438fef1a6781758e84e0bee",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_label_consistency.py",
+      "source": "scripts/audit_label_consistency.py",
+      "bytes": 2783,
+      "sha256": "147bc6a9047cd26694b591a9a26ee3cb0248bdfc37ac1394db52373746e78447",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_large_gain_priorities.py",
+      "source": "scripts/audit_large_gain_priorities.py",
+      "bytes": 4558,
+      "sha256": "43e17952ec3086eef618c63368c9076b151c95db5eb8cfc8e33c8b77d33009e1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_normal_structure_cache.py",
+      "source": "scripts/audit_normal_structure_cache.py",
+      "bytes": 8804,
+      "sha256": "e48a1b3dd7a1bfbf22599dbead0483f0fda52fc8e3f3bd78b7745ca174b8969f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_paqa_crossprocess.py",
+      "source": "scripts/audit_paqa_crossprocess.py",
+      "bytes": 3473,
+      "sha256": "3361e7dd147177eec3c91ca7e391cda36728596c6364cfc605a8b2fb77d7417b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_paqa_preprocessing.py",
+      "source": "scripts/audit_paqa_preprocessing.py",
+      "bytes": 4583,
+      "sha256": "6b4b9566fb19dc5c972b2ecbd8a49e92c9a71a3d2d14494e0bd63f4d7847c67b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_quality_combiner.py",
+      "source": "scripts/audit_quality_combiner.py",
+      "bytes": 2943,
+      "sha256": "bf1f53f2c6d384e733659cf32eaac79ac1b1f9a5e5ab91e5baef33bd486d9d46",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_runB_blend.py",
+      "source": "scripts/audit_runB_blend.py",
+      "bytes": 3493,
+      "sha256": "545dfe0fdf7b682fe3d8694c9ff00a8ac16c7f671710ed445d59322c5235c973",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_siglip_quality_cases.py",
+      "source": "scripts/audit_siglip_quality_cases.py",
+      "bytes": 3172,
+      "sha256": "c85c861bceeb21b27155587754ece4108d1135a61682a1a8ca0f2be62911ef7b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_single_model_oof.py",
+      "source": "scripts/audit_single_model_oof.py",
+      "bytes": 8274,
+      "sha256": "249b6ce8f7b21b3e586fe818ebcedda8552a01626a52e47ddd05b61ec1b2aa1f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_stat_outliers.py",
+      "source": "scripts/audit_stat_outliers.py",
+      "bytes": 1900,
+      "sha256": "1c3e8fb4f3773e94ba0084124ce5661dcdee4aed43e68220e19452547d0429aa",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_surface_boundary_associations.py",
+      "source": "scripts/audit_surface_boundary_associations.py",
+      "bytes": 3206,
+      "sha256": "5dac62f37f4c310d320c16df127b4103da15c1a12b577e19ae38c59eabdc99f1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/audit_threshold_stability.py",
+      "source": "scripts/audit_threshold_stability.py",
+      "bytes": 3504,
+      "sha256": "342c8f00042bebc20a1b7e1b779498d0ab5d0e29bf84c35df571087678fde1a1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/benchmark_3d_paqa_features.py",
+      "source": "scripts/benchmark_3d_paqa_features.py",
+      "bytes": 7107,
+      "sha256": "f328ffd73383692150c9fb6ddd908887cdf23a71f5b02de0e80700c73a978d99",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/benchmark_geometry_v2_matched_head.py",
+      "source": "scripts/benchmark_geometry_v2_matched_head.py",
+      "bytes": 11801,
+      "sha256": "84b4848728da4fc43709155200a8c54c32886369f80a04937e7d3e45fb641fb9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/benchmark_paqa_quality_fold0.py",
+      "source": "scripts/benchmark_paqa_quality_fold0.py",
+      "bytes": 7707,
+      "sha256": "84d4948a2bc34f7fcc86a769cb06f197b67d95f6d1a772af95e337e7958b54be",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/benchmark_stat_global_area_v2.py",
+      "source": "scripts/benchmark_stat_global_area_v2.py",
+      "bytes": 6318,
+      "sha256": "3b11e096576e6f54b3024c99548290dcfb7a04277f90e95a2abf22d9e0ef7d5e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/benchmark_surface_boundary_head.py",
+      "source": "scripts/benchmark_surface_boundary_head.py",
+      "bytes": 8112,
+      "sha256": "8385adea12fadc07477817760a7c75bec85567f7bb6024d2f46b8f1ebc059c19",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/benchmark_twelve_view_experts.py",
+      "source": "scripts/benchmark_twelve_view_experts.py",
+      "bytes": 5266,
+      "sha256": "20b903ef7b14f1d32b44f266f33e3f59493a09bb4747d2dc6749de7a9a3138bc",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/bootstrap_colab_stat10_r03.py",
+      "source": "scripts/bootstrap_colab_stat10_r03.py",
+      "bytes": 3502,
+      "sha256": "67a85cb3ab820bc786e4cd040d95f386a79b947cd28e8366024a03ef44d48a0e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/build_failure_gallery.py",
+      "source": "scripts/build_failure_gallery.py",
+      "bytes": 4025,
+      "sha256": "3883a94ffbe741dfa9a12069fbcacece7370bb709df6aab9fd0dab2fc8a354ab",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/build_features.py",
+      "source": "scripts/build_features.py",
+      "bytes": 1796,
+      "sha256": "d7d6113d49b68a2f18ac0790941cf8da8e51eea905b4105763fcb9bb2aab550d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/build_nested_quality_hardcases.py",
+      "source": "scripts/build_nested_quality_hardcases.py",
+      "bytes": 12160,
+      "sha256": "059825209b1057aafc280e03b38640ec12237aa75f7bb2e0bf902522669c9f0c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/build_presentation.py",
+      "source": "scripts/build_presentation.py",
+      "bytes": 14826,
+      "sha256": "2122f0522224ac8fd5d9fbdcd81006771193315ddf688257faac84eb3dc37c44",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/build_siglip_semantic_quality_pairs.py",
+      "source": "scripts/build_siglip_semantic_quality_pairs.py",
+      "bytes": 3896,
+      "sha256": "221c462fded16a36602e047446824315090b1673bae0027bb192cd979699a9b9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/build_stat_features.py",
+      "source": "scripts/build_stat_features.py",
+      "bytes": 3240,
+      "sha256": "1a6d8aef8d271e9d8ab4043a0b6b95b2b41544b6208c3f4a92b54dc4977f1fa1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/build_topology.py",
+      "source": "scripts/build_topology.py",
+      "bytes": 1946,
+      "sha256": "31e09d43274a2614a6e5c52e7f5deffcf7427a3e020090c510f22e3028db0e84",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/cache_ocr_features.py",
+      "source": "scripts/cache_ocr_features.py",
+      "bytes": 1687,
+      "sha256": "a54a66e6da332c805f329b03c718d15937291c795dfb770833c613291dbc914e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/cached_blend_selection_fold0.py",
+      "source": "scripts/cached_blend_selection_fold0.py",
+      "bytes": 6584,
+      "sha256": "7fee35b4d079cafb2e35f154dc96c44f465d02ad2b93aef3528a27edc4e97188",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/calibrate.py",
+      "source": "scripts/calibrate.py",
+      "bytes": 3754,
+      "sha256": "5a96a8f3d5d585c2957601576a4d696280ef41760e3ff3a7b38aedc0b7bed132",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/calibrate_full_refit_pair.py",
+      "source": "scripts/calibrate_full_refit_pair.py",
+      "bytes": 2573,
+      "sha256": "1562fcd2555dc26648b57617bf9693692681f5c4c9e896a4f36c4d0dccb4db37",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/calibrate_runB_blend.py",
+      "source": "scripts/calibrate_runB_blend.py",
+      "bytes": 2743,
+      "sha256": "530e7305d526bb42fbb3e994eb9d09e1741db07264e3816cba8f82b7d0d056fe",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_audit_transfer.py",
+      "source": "scripts/colab_audit_transfer.py",
+      "bytes": 1750,
+      "sha256": "46cff9a3c612fc4893adbadc8b4cc71d84858c62aa2389e34a7ad48b658c690c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_check_asl.py",
+      "source": "scripts/colab_check_asl.py",
+      "bytes": 263,
+      "sha256": "b41cc89a770321d577c944ab979e96da1dc40a532c10bed1d23abfb56ef14cec",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_check_context.py",
+      "source": "scripts/colab_check_context.py",
+      "bytes": 299,
+      "sha256": "57d11f1a7256a5d12451da5f24578eacc1e5bc4d7299c8bf3a7c484e74826e3f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_check_f1.py",
+      "source": "scripts/colab_check_f1.py",
+      "bytes": 259,
+      "sha256": "217d037c2e00f0c9d8e44a332fdbe47b9fb1c1cb813770e69972780645e555a2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_check_geonorm.py",
+      "source": "scripts/colab_check_geonorm.py",
+      "bytes": 271,
+      "sha256": "00a890d9a886118c29080d509a4a6cd82a89282b208a186272e888dff4b346c4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_check_mixup.py",
+      "source": "scripts/colab_check_mixup.py",
+      "bytes": 267,
+      "sha256": "192b3508118da8ae2e39371019e9e4353bdc933fbe59e3b5acea6ada4cf1616d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_check_ordered.py",
+      "source": "scripts/colab_check_ordered.py",
+      "bytes": 271,
+      "sha256": "57a798e289d6a3c700ee4faf5a45449236b6dd137340d27ad7a2e90fe5fa73aa",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_check_qualityweight.py",
+      "source": "scripts/colab_check_qualityweight.py",
+      "bytes": 283,
+      "sha256": "8cd1498e278c6eabf1eff6fb9bf018362ce8abca7ce22f711b1701b405ba326c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_check_separate.py",
+      "source": "scripts/colab_check_separate.py",
+      "bytes": 273,
+      "sha256": "e7aaa311835b24e94e1bae50ecbaaf8a1d7cc0fb9aada0b0d6cf2d37090cb703",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_check_slowlong.py",
+      "source": "scripts/colab_check_slowlong.py",
+      "bytes": 273,
+      "sha256": "bd1f72706a9dcbf144d48fafb990ddfb0cd3e60d34834b562d728c9b765e684e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_check_width.py",
+      "source": "scripts/colab_check_width.py",
+      "bytes": 267,
+      "sha256": "30c6f81eada359d24d80d84dfdf39b4c23e4631c07427e3dbc438cfa6ba97321",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_context_screen.py",
+      "source": "scripts/colab_context_screen.py",
+      "bytes": 4938,
+      "sha256": "f74f93eb37817fb68e00000319db4e36674b92e81e370942e3b10177246cd6a6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_device_probe.py",
+      "source": "scripts/colab_device_probe.py",
+      "bytes": 291,
+      "sha256": "ccdee51d2496a56650f6032bbea0755f1f32a8c12c12b82656f100589af46e63",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_full_refit_start.py",
+      "source": "scripts/colab_full_refit_start.py",
+      "bytes": 1030,
+      "sha256": "af0580cccae96c53e985c864c15f16cc9c1b3485f77de5244c449d2d41ed27ee",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_full_refit_status.py",
+      "source": "scripts/colab_full_refit_status.py",
+      "bytes": 1250,
+      "sha256": "6f69ac007eae94e05b4aa8377da9e83e44a2b3b18868871c528d35892c42fa7c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_start_asl.py",
+      "source": "scripts/colab_start_asl.py",
+      "bytes": 486,
+      "sha256": "407f5d0f812f5df61df467f642f881549d3095d6924b245483d52f475cc51d5c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_start_context.py",
+      "source": "scripts/colab_start_context.py",
+      "bytes": 1085,
+      "sha256": "e645068544108ef9d0a66f969106845b7bcb0104eb9dc6d42f1333614fa80cb2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_start_f1.py",
+      "source": "scripts/colab_start_f1.py",
+      "bytes": 484,
+      "sha256": "95956096d379722fc3a1850037fd62f614027e0cf66569522ce5fcaf5c6ca626",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_start_geonorm.py",
+      "source": "scripts/colab_start_geonorm.py",
+      "bytes": 506,
+      "sha256": "c04db6a5aa932ba3bf60b16db98006fa43ca0bc9581ae581196571321c1888ef",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_start_mixup.py",
+      "source": "scripts/colab_start_mixup.py",
+      "bytes": 496,
+      "sha256": "1ec7d3aa1aa721e7e95a3f98edec5d27e2280929b8124dff1fc5503e67ac324c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_start_ordered.py",
+      "source": "scripts/colab_start_ordered.py",
+      "bytes": 506,
+      "sha256": "303889c030d7ffcf8f0c2c59621253d4bcf8bcef0141353283e8e86a344e093c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_start_qualityweight.py",
+      "source": "scripts/colab_start_qualityweight.py",
+      "bytes": 536,
+      "sha256": "a670060f9e8420c0c91d053fd1ae8139f64c341071283b08272174bf19344a8e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_start_separate.py",
+      "source": "scripts/colab_start_separate.py",
+      "bytes": 511,
+      "sha256": "22a09fc31948d9be6082722cbda5dbc1dcb54a461e2f512875e6e1b7962f5587",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_start_slowlong.py",
+      "source": "scripts/colab_start_slowlong.py",
+      "bytes": 511,
+      "sha256": "b22920db1510d4b172a37bd9176808ea351aa97bad0a661b97b0eb9646d9607b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_start_smoothing.py",
+      "source": "scripts/colab_start_smoothing.py",
+      "bytes": 516,
+      "sha256": "554c95e55672e8580d6039c3942ab7893193b40305a5945a83db91bf1ebb7316",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/colab_start_width.py",
+      "source": "scripts/colab_start_width.py",
+      "bytes": 496,
+      "sha256": "b386048ce2019e9cc6aa670c09054181aff8794cf389e76985da6f81f737b25f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/compare_dinov3_screen.py",
+      "source": "scripts/compare_dinov3_screen.py",
+      "bytes": 2564,
+      "sha256": "276ab26638f625561a298b494b40be5831855605450c55cfc81a3afbde7fd1b4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/compare_reproduction.py",
+      "source": "scripts/compare_reproduction.py",
+      "bytes": 4415,
+      "sha256": "5d887d573b548887994faf8e72cbcf578c878c99e237256b6ade08b129386377",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/compare_screen_pair.py",
+      "source": "scripts/compare_screen_pair.py",
+      "bytes": 3104,
+      "sha256": "08c147c40a2f67061ecccd4245c594881f857b066d198ca676a470e920b76121",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/compare_single_models.py",
+      "source": "scripts/compare_single_models.py",
+      "bytes": 3025,
+      "sha256": "76e61a4a5a4f6876824354281d8a1f739b8ad397af744b863d532f21e62eb966",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/convnext_reflection_continuation.py",
+      "source": "scripts/convnext_reflection_continuation.py",
+      "bytes": 12261,
+      "sha256": "c5845467b00102d5fceb0292dd59c47ffec3f6157671e57afd2ff5ce65d98cf6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/convnext_reflection_controlled.py",
+      "source": "scripts/convnext_reflection_controlled.py",
+      "bytes": 12150,
+      "sha256": "84afa28ea327de00591a6835fad5be4bdd286d3981f8af39c59489cc06a546ab",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/current_full_stacking.py",
+      "source": "scripts/current_full_stacking.py",
+      "bytes": 5833,
+      "sha256": "5fd3ed7582e16a123b555df70571bab059e6e9e810c3b051a33fb568041ed996",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/data_structure_audit.py",
+      "source": "scripts/data_structure_audit.py",
+      "bytes": 1909,
+      "sha256": "cb434a527458a43937790f2e90bb1613690237348c1ad8385796ac564643af11",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/data_structure_audit_r02.py",
+      "source": "scripts/data_structure_audit_r02.py",
+      "bytes": 3077,
+      "sha256": "4808ce9f7ee6c82ada33f94505ba355a672b9ac179013c35c042aa491fb03aa7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/deep_data_audit.py",
+      "source": "scripts/deep_data_audit.py",
+      "bytes": 7765,
+      "sha256": "799505056379bc3956febfc9c84e58dd9e4bafb42136585b3a9ebff224175caa",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/defect_expert_audit.py",
+      "source": "scripts/defect_expert_audit.py",
+      "bytes": 4879,
+      "sha256": "c6344528bbcd3477ef25fb15b57e14f8d100fe93bb7168418c1a6a989685b21d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/dense_top8_logit_mil_train.py",
+      "source": "scripts/dense_top8_logit_mil_train.py",
+      "bytes": 9888,
+      "sha256": "01cdc2bcd9f4ba8d58e64fdd150323a4ab55b6d82a5ee98ff243fbf1058d9d2e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/diagnose_nested_seven_quality_ap.py",
+      "source": "scripts/diagnose_nested_seven_quality_ap.py",
+      "bytes": 3199,
+      "sha256": "4fc3a5bc326d98bbb35f34f9c7799843c8a9e335d1bde55c23be4a13007e79de",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/diagnose_precision.py",
+      "source": "scripts/diagnose_precision.py",
+      "bytes": 4019,
+      "sha256": "bfbed35bd679ad1235298ee92f65d58a1be1ff34729d8d3e842ab9981370235c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/diagnose_production_new_signals_quality_ap.py",
+      "source": "scripts/diagnose_production_new_signals_quality_ap.py",
+      "bytes": 3119,
+      "sha256": "b84fbab3ba2ffcb5252a31d480a52966476ed69859b9beed4af842975c4bd12c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/dino_twelve_view_screen.py",
+      "source": "scripts/dino_twelve_view_screen.py",
+      "bytes": 8394,
+      "sha256": "7095de8134a7a82e86f9c2c5d0f608c50156225880159e5ffb74df8e132915af",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/dino_visual_lora_screen.py",
+      "source": "scripts/dino_visual_lora_screen.py",
+      "bytes": 14250,
+      "sha256": "0b29e364a825ed3be33e88ac1e1916b68297a47af192a63377f5543f9903e787",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/dispatch_colab_stat10_bootstrap_r03.py",
+      "source": "scripts/dispatch_colab_stat10_bootstrap_r03.py",
+      "bytes": 3965,
+      "sha256": "f2ecf34c7534bb11aff495e5f6519583c144776e45d2871b1767a590fde49a59",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/dispatch_colab_stat10_launcher_r03.py",
+      "source": "scripts/dispatch_colab_stat10_launcher_r03.py",
+      "bytes": 5457,
+      "sha256": "ed751f62f733c72634b7b42f393e7095052286333d6254aa8c838075d7e0b39e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/download_data.py",
+      "source": "scripts/download_data.py",
+      "bytes": 2863,
+      "sha256": "49a89c4686afbb5edfc771c7b847a1c0ae962516bab27a2f42ccfdbd48797e28",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/download_refit_pngs.py",
+      "source": "scripts/download_refit_pngs.py",
+      "bytes": 1974,
+      "sha256": "b2d0a46ba498f27023fdac45a04d2f017227fc0b9c7b9f1949755bec284681f4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/evaluate_geometry_candidate.py",
+      "source": "scripts/evaluate_geometry_candidate.py",
+      "bytes": 2810,
+      "sha256": "6f105897fcb1a2db6ae8392aca125223e3cafc89a84bec9265ee4274e549e3f5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/evaluate_image_candidate.py",
+      "source": "scripts/evaluate_image_candidate.py",
+      "bytes": 5377,
+      "sha256": "53804853a74e16888e8028745ad0050aa401e9bd88b01e9924e88b1aadde5d83",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/evaluate_nested_seven_stack.py",
+      "source": "scripts/evaluate_nested_seven_stack.py",
+      "bytes": 9480,
+      "sha256": "2623c48e3772aebca5aa7a63d2317e7997affcddd78e844e1729d83ff95cdcba",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/evaluate_nested_seven_stack_r02.py",
+      "source": "scripts/evaluate_nested_seven_stack_r02.py",
+      "bytes": 9484,
+      "sha256": "079e833657f591aa875ab6f34d5f76539cf230077f57c133ea0498aeb38c8060",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/evaluate_nested_seven_stack_r03.py",
+      "source": "scripts/evaluate_nested_seven_stack_r03.py",
+      "bytes": 10482,
+      "sha256": "60bfdc23cbb36b71d85dee10035dd6ee7be5714c7619fa3dbbd854cd2628cf2c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/evaluate_nested_warmstart.py",
+      "source": "scripts/evaluate_nested_warmstart.py",
+      "bytes": 3941,
+      "sha256": "118b6a6374993ef625caffee70d0c394fa0c55d853a41b2fa4eeb24dc9771264",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/evaluate_siglip_fold2_crosscal.py",
+      "source": "scripts/evaluate_siglip_fold2_crosscal.py",
+      "bytes": 2702,
+      "sha256": "aedaae35c45291312006cffd1e752b63df9ce47d5fba4832c477b117df4693ed",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/evaluate_tta.py",
+      "source": "scripts/evaluate_tta.py",
+      "bytes": 3334,
+      "sha256": "07a5de3bc5ad336c6280c4e243161bd600622522f83f82aeeb684578c49bab2e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/experiment_paths.py",
+      "source": "scripts/experiment_paths.py",
+      "bytes": 5063,
+      "sha256": "87770172a5038a6a3ace5633535577797950685f2c0a88c3fc6c470aeb4d1093",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/experiment_stacking.py",
+      "source": "scripts/experiment_stacking.py",
+      "bytes": 3175,
+      "sha256": "caa19637144102c002af66b9cde72f083a17aab790ad5ffc13c483e6f642411f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/experiment_stat_features.py",
+      "source": "scripts/experiment_stat_features.py",
+      "bytes": 13570,
+      "sha256": "b6269a7406430263fb77cce73da78c6fffadf34324198fb4b81cacfe43ae77cb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/export_defect_only_stat.py",
+      "source": "scripts/export_defect_only_stat.py",
+      "bytes": 2536,
+      "sha256": "2d99ce87e80fca7858c733b5331229b6b07145ee53e9e671d74c08607674d886",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/export_dino_single_submission.py",
+      "source": "scripts/export_dino_single_submission.py",
+      "bytes": 3078,
+      "sha256": "602da424b03da7fa822cc2d1354ed6bb9cd84dbb0ec7aa8501e3034f42784840",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/export_full_refit_pair.py",
+      "source": "scripts/export_full_refit_pair.py",
+      "bytes": 3187,
+      "sha256": "bb29c887fbf20a5148819e1d63a5ea6e6c3ab20c638b6bfaa852b6a7c13b9fc8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/export_geometry_quality_candidates.py",
+      "source": "scripts/export_geometry_quality_candidates.py",
+      "bytes": 5839,
+      "sha256": "71ac5d70cf3636febd8886b14fa351ce66e9ed9b777632556f43bc8fece91143",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/export_neargood_fixed_blend.py",
+      "source": "scripts/export_neargood_fixed_blend.py",
+      "bytes": 4322,
+      "sha256": "70b808fca1bfafa9c0185db943a27a9353014e4c20b79b51cca4af4f68947087",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/export_neargood_separate_quality.py",
+      "source": "scripts/export_neargood_separate_quality.py",
+      "bytes": 5222,
+      "sha256": "5492eacc921c201585d87677afcdfd1e13b0794be0daa605abc5b49fd6de8e17",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/export_stat_blend_pair.py",
+      "source": "scripts/export_stat_blend_pair.py",
+      "bytes": 5961,
+      "sha256": "b9313b31bee377e6c48721d44901b1b4804eb69f2a325409034249d84c13ec2c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_3d_paqa_features.py",
+      "source": "scripts/extract_3d_paqa_features.py",
+      "bytes": 8673,
+      "sha256": "d0d66810e3468992c04ba2bd96770fdec429184b5e0322d546444111128c1fa3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_clip_aesthetics.py",
+      "source": "scripts/extract_clip_aesthetics.py",
+      "bytes": 4214,
+      "sha256": "60942aec74d29d4e667df5593b028eec48b2166904f43f8fedb6cb35ec4caf27",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_dgcnn_features.py",
+      "source": "scripts/extract_dgcnn_features.py",
+      "bytes": 2780,
+      "sha256": "36e744fe6e9323345ca458af48ada8089366c1dec898ef3f5fe5d3e9c70871b6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_dino_patch_normality.py",
+      "source": "scripts/extract_dino_patch_normality.py",
+      "bytes": 8316,
+      "sha256": "22710d9694a4080988e614397e925443d8b19f9e9ae00675b40e5b31ce019453",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_dino_twelve_views.py",
+      "source": "scripts/extract_dino_twelve_views.py",
+      "bytes": 4593,
+      "sha256": "797d8c3ec5c19951b3656d98825d0d4d7264bbfc29eec0f925d914cdf84d3daf",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_dinov2_views.py",
+      "source": "scripts/extract_dinov2_views.py",
+      "bytes": 7884,
+      "sha256": "5710f7fb02cd0c301387be2d52faccccb91535452d6b4fd7a43c0b1736af2731",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_fast_surface_boundary_features.py",
+      "source": "scripts/extract_fast_surface_boundary_features.py",
+      "bytes": 2537,
+      "sha256": "64b0fa30700f85753c1912b7b9551718b288acf0d6f14711fb71f513b358b8c7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_mesh_geometry_v2.py",
+      "source": "scripts/extract_mesh_geometry_v2.py",
+      "bytes": 2332,
+      "sha256": "ae0a72ec609a54a74e53938b05cad03e5e270fbe40cb74e64ea5c7ff96c41588",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_mesh_geometry_v2_all.py",
+      "source": "scripts/extract_mesh_geometry_v2_all.py",
+      "bytes": 9178,
+      "sha256": "31b81befe2e9883034c70861419122a8455d8067da3442bb1cccb23e9bcea5ac",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_mesh_geometry_v2_all_r02.py",
+      "source": "scripts/extract_mesh_geometry_v2_all_r02.py",
+      "bytes": 9764,
+      "sha256": "40755128fd4dcfc6cca159d577123d48c59b8d89c8c530f0709e0dca05258e76",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_mesh_geometry_v2_screen.py",
+      "source": "scripts/extract_mesh_geometry_v2_screen.py",
+      "bytes": 3189,
+      "sha256": "849d15293f178631ac1c73e3f38b7f881c97f90c5ed651189b5f320739418b2c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_openshape_features.py",
+      "source": "scripts/extract_openshape_features.py",
+      "bytes": 3488,
+      "sha256": "ad6edba2e143b8c33a8be9c463ce88050138215ac2c810b3d8e6f5b17dd8e8f4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_paqa_all_features.py",
+      "source": "scripts/extract_paqa_all_features.py",
+      "bytes": 5791,
+      "sha256": "10ad9c9859bee294533399d0f5e191406c73040698f3c0edbbf02123fc83901d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_paqa_fold0_features.py",
+      "source": "scripts/extract_paqa_fold0_features.py",
+      "bytes": 4571,
+      "sha256": "85b128ff1bce33a9fb258d821f27a56124c2939fce9726a561900920b4733f44",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_point_patch.py",
+      "source": "scripts/extract_point_patch.py",
+      "bytes": 2103,
+      "sha256": "7a6531174f6365d9064bd15d21b894baa3e2e93f21aa5808fc65913070927bd1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_primitive_features.py",
+      "source": "scripts/extract_primitive_features.py",
+      "bytes": 2319,
+      "sha256": "b2e720b22e9c292b6a5a862309d350e73d5404b9dc76e969fc366b836be3a81d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_qwen3vl4b_fold0_features.py",
+      "source": "scripts/extract_qwen3vl4b_fold0_features.py",
+      "bytes": 9770,
+      "sha256": "fc7f3142919521e38452625d9682921a485f71b92ca322c045b2500a1c20f467",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_qwen3vl4b_semantic_features.py",
+      "source": "scripts/extract_qwen3vl4b_semantic_features.py",
+      "bytes": 9216,
+      "sha256": "32499ba037349ef3db712604499c760465372501fcc14c1a4f130b97accc3827",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_siglip_detail_tiles.py",
+      "source": "scripts/extract_siglip_detail_tiles.py",
+      "bytes": 4775,
+      "sha256": "6bf4d539f9b16484b01957a5f827e5c93da0e1ef68b4c900b7a26a163c8326b9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_spatial_mesh.py",
+      "source": "scripts/extract_spatial_mesh.py",
+      "bytes": 1880,
+      "sha256": "3515937f3e388ddb8ccd77f12bfb698f1272453cec00f1b0b4417e978e17f5bb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_stat_features_v2.py",
+      "source": "scripts/extract_stat_features_v2.py",
+      "bytes": 3892,
+      "sha256": "c8667a59a45be8d07ab1be079e2ff181930539b2de8ab73c437234c69b9e50ba",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_stat_global_area_all.py",
+      "source": "scripts/extract_stat_global_area_all.py",
+      "bytes": 3822,
+      "sha256": "605fd083bb54eb912fd60203bcfde903fc18f837f2238450924ed8da3ec204df",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_surface_boundary_all_features.py",
+      "source": "scripts/extract_surface_boundary_all_features.py",
+      "bytes": 4187,
+      "sha256": "9a6ee4666d01d48e6ccaa39faaff294d56dee3787f5f8a8edb46f3dd6f490e83",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_surface_boundary_all_features_v2.py",
+      "source": "scripts/extract_surface_boundary_all_features_v2.py",
+      "bytes": 6197,
+      "sha256": "a69e8f70e5203e9a078bd579244fadfa414dbb8a18d34b6a72e30444e76dfbf5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_surface_boundary_features.py",
+      "source": "scripts/extract_surface_boundary_features.py",
+      "bytes": 2527,
+      "sha256": "607dae484b88f4a305f9848efb9a885f466b06d4fa5d327615f4334ed7b3f204",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_vlm_multiview_semantic_features.py",
+      "source": "scripts/extract_vlm_multiview_semantic_features.py",
+      "bytes": 10555,
+      "sha256": "1334fa6c5cd517baf830be6f22709d8ff569093b72036a4c33d053254773456d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/extract_vlm_semantic_features.py",
+      "source": "scripts/extract_vlm_semantic_features.py",
+      "bytes": 8151,
+      "sha256": "68a0cb8ef50694ce6e0e5f9e53ebbf51aa7df29df98c4b6d4288a6143902fb43",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/finetune_dinov2.py",
+      "source": "scripts/finetune_dinov2.py",
+      "bytes": 14748,
+      "sha256": "14c4ec7a2803f76fefce39055f1557343c87e59dd9bbd1bebeea19ea711224e9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/finetune_dinov2_v2.py",
+      "source": "scripts/finetune_dinov2_v2.py",
+      "bytes": 16633,
+      "sha256": "04bf71259df0d64d9c5134542d70048a764d9bbc1d6911a688828513fe7412e1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/flat_smooth_lowpoly_probe.py",
+      "source": "scripts/flat_smooth_lowpoly_probe.py",
+      "bytes": 5463,
+      "sha256": "c8c27120ebd766fdcbc808dfc5885c52b33a20af70c2873bcee8d6c20e872ddd",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/frozen_siglip_qwen_quality_blend.py",
+      "source": "scripts/frozen_siglip_qwen_quality_blend.py",
+      "bytes": 8535,
+      "sha256": "c5c53c707b671b8fefe0511751f41b45e35fb3e0fdc098b822205334579225fb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/full_oof_refit_repair.py",
+      "source": "scripts/full_oof_refit_repair.py",
+      "bytes": 9156,
+      "sha256": "674678ca5f8bdfc428247f1ab9a497615e6d359c53f60730c4f246ec7b6299b7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/full_oof_stacking.py",
+      "source": "scripts/full_oof_stacking.py",
+      "bytes": 5282,
+      "sha256": "c137e902487503f1cf81e31cd0b29511a9c881d3a9c21ed30db6e9717ca2b1ea",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/geometry_production_fold0_transfer.py",
+      "source": "scripts/geometry_production_fold0_transfer.py",
+      "bytes": 11715,
+      "sha256": "492d39c4af2e796af5a878d901a97bef08a05159745872542177b68202076306",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/global_geometry_production_fold0_transfer.py",
+      "source": "scripts/global_geometry_production_fold0_transfer.py",
+      "bytes": 12327,
+      "sha256": "75bc3738ddd6acb3c2f69695b1cf43bbe300f00a1348d74c70a560f511d66bb2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/hpr_visibility_probe.py",
+      "source": "scripts/hpr_visibility_probe.py",
+      "bytes": 4900,
+      "sha256": "c371e55502013fbbe52fd64ee497b0bc3e1a0abb493a4cf63f141f7a960fa274",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/infer_dino_fold12_test.py",
+      "source": "scripts/infer_dino_fold12_test.py",
+      "bytes": 5997,
+      "sha256": "56bb6fa452515fedf56aa85f23e3fd115d66a57f29424b603e21878f594b5555",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/launch_colab_stat10_recovery.py",
+      "source": "scripts/launch_colab_stat10_recovery.py",
+      "bytes": 1176,
+      "sha256": "e84258d52393fb07f22c11af2dc082a56d0f0b8bf6f9f5d3a262d383887a1ed5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/launch_colab_stat10_recovery_r03.py",
+      "source": "scripts/launch_colab_stat10_recovery_r03.py",
+      "bytes": 4968,
+      "sha256": "f2dce9c70dd5e311a6f5b3b930b471768659f806e34f5268cdf0ce73a262e66c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/launch_colab_stat10_replay.py",
+      "source": "scripts/launch_colab_stat10_replay.py",
+      "bytes": 3131,
+      "sha256": "ae012020df1ac690c4dda81afff487912194bd9f3e95e28b5f856036a07b51c9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/multimodal_catboost_quality_only_screen.py",
+      "source": "scripts/multimodal_catboost_quality_only_screen.py",
+      "bytes": 10457,
+      "sha256": "2a972c623ba777778bda4993233954a515f58ec3f7cc035aa5321a18db346507",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/multimodal_qwen_catboost_rsm_screen.py",
+      "source": "scripts/multimodal_qwen_catboost_rsm_screen.py",
+      "bytes": 6121,
+      "sha256": "395465e70373868fc73afbf8fb714c733eb988387083a5dc2732db8fc438b5ce",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/multimodal_qwen_catboost_screen.py",
+      "source": "scripts/multimodal_qwen_catboost_screen.py",
+      "bytes": 5754,
+      "sha256": "e148727846815b98d5fa601747ec9215d6d3af99359244580279cf732d49f9e0",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/neargood_blend_comparison.py",
+      "source": "scripts/neargood_blend_comparison.py",
+      "bytes": 4497,
+      "sha256": "a7acb945b1b218c7f897b666f77535e55d359ecac5276cd5c3578871286adf39",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/neargood_matched_fold1_evaluation.py",
+      "source": "scripts/neargood_matched_fold1_evaluation.py",
+      "bytes": 6830,
+      "sha256": "20de3ab0e68e2cd9f2a1af317b65c974625c781f598ce7476d89804c5c4e56e0",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/neargood_matched_fold1_finetune.py",
+      "source": "scripts/neargood_matched_fold1_finetune.py",
+      "bytes": 14748,
+      "sha256": "14c4ec7a2803f76fefce39055f1557343c87e59dd9bbd1bebeea19ea711224e9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/neargood_quality_block_audit.py",
+      "source": "scripts/neargood_quality_block_audit.py",
+      "bytes": 5920,
+      "sha256": "c5e99593f558d59c65822f817b3918bc4fa4c4c4159b27dbfdf41637f6cdb240",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/neighbor_quality_residual.py",
+      "source": "scripts/neighbor_quality_residual.py",
+      "bytes": 9735,
+      "sha256": "4d0c4dc2fd56a51ef0a29925702a5a9294e6051dd4e3888f1a424a2faefd7ebc",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/nested_seven_cpu_producer.py",
+      "source": "scripts/nested_seven_cpu_producer.py",
+      "bytes": 10317,
+      "sha256": "41a6b8fd9036d91ba15d859d9ae78f6115b551879fbcf42042f9de9b26d2bc3e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/nested_seven_gpu_producer.py",
+      "source": "scripts/nested_seven_gpu_producer.py",
+      "bytes": 18383,
+      "sha256": "fc9de78ece6450211b6f6549bddf0b06d0f997ff92170ae631aecee07ba1a57a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/nested_seven_gpu_producer_v2.py",
+      "source": "scripts/nested_seven_gpu_producer_v2.py",
+      "bytes": 20550,
+      "sha256": "5464c1071691493c93b43fda6925db257d04d57dad8878f4bc91c18e3e799ec8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/normal_diffusion_probe.py",
+      "source": "scripts/normal_diffusion_probe.py",
+      "bytes": 4503,
+      "sha256": "8bde7f1b8097dfcf54a9b65bfdc1821a49f9f4af771202a98c0cfd8bb774f1a6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/normal_diffusion_response_screen.py",
+      "source": "scripts/normal_diffusion_response_screen.py",
+      "bytes": 14950,
+      "sha256": "7c8c39aa26f208a2a91495a8cdd173cfc4e2412643ed199325995f62dce1677f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/normal_structure_diagnostic.py",
+      "source": "scripts/normal_structure_diagnostic.py",
+      "bytes": 11130,
+      "sha256": "4c925313855849a5d7820ad9d2f084e6b8dffc232f9d91d40c46a451a9bbe2bd",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/normal_structure_full_cache.py",
+      "source": "scripts/normal_structure_full_cache.py",
+      "bytes": 8753,
+      "sha256": "3a9ce852737b0de3729b48d25bdd8d0bef8eb7eed02b8b88e8f99ce642c04aeb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/normal_structure_head_probe.py",
+      "source": "scripts/normal_structure_head_probe.py",
+      "bytes": 12127,
+      "sha256": "f8f4568dc4d6d6f56507181ba6c1eb8ad8798a89fcf50d9ab335458e2ff15cee",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/ocr_textness_probe.py",
+      "source": "scripts/ocr_textness_probe.py",
+      "bytes": 4170,
+      "sha256": "9b5b2ac19e8d0c2aa665ee81f648715eedeca26dce4a9bd606290530d7f07fdc",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/outer_nested_stack_quality.py",
+      "source": "scripts/outer_nested_stack_quality.py",
+      "bytes": 10867,
+      "sha256": "b6bc0a64bf72faa080fd67876a220bb392a6f404861a2b327b981e0b1d37032e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/package_solution.py",
+      "source": "scripts/package_solution.py",
+      "bytes": 10838,
+      "sha256": "bd7d98764954b5ca8fb6f7403afedebbbc732417958ea458992882300621ce1b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/package_stat10_recovery_r03.py",
+      "source": "scripts/package_stat10_recovery_r03.py",
+      "bytes": 1970,
+      "sha256": "8e5c4a9a122fb0c423dc350ad110ada13bf37a2bc60345c890df683e88349bd0",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/paired_siglip_quality_screen.py",
+      "source": "scripts/paired_siglip_quality_screen.py",
+      "bytes": 11806,
+      "sha256": "eed604ab27d709ed8909b6e51c8d452b7559b80dd887af5e09ca8195b982a5f4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/predict.py",
+      "source": "scripts/predict.py",
+      "bytes": 7611,
+      "sha256": "1c7ab9d2713408416ab3ce03f70da5fa156cd73695b87103f02afcd3505f67f1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/predict_geometry.py",
+      "source": "scripts/predict_geometry.py",
+      "bytes": 2602,
+      "sha256": "bd8613925ff7012f4126a17baf0ae006803282c811d742165fc16b5c14bc0cab",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/predict_neargood_siglip.py",
+      "source": "scripts/predict_neargood_siglip.py",
+      "bytes": 3581,
+      "sha256": "ce667c0ee95aceb77f561886879f4a527e1fa1222e2966664956e797b78ee8ea",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/predict_runB_blend.py",
+      "source": "scripts/predict_runB_blend.py",
+      "bytes": 3983,
+      "sha256": "9881be1ef9700e0c94cff5724f4bf314ec63edd580107ace9754038a39000405",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/predict_stat_features.py",
+      "source": "scripts/predict_stat_features.py",
+      "bytes": 2509,
+      "sha256": "0fa67640e3936f8a78561c60ec5cd4b27214e19d442bd5118e8481173e856b74",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/prepare_colab_replay_environment.py",
+      "source": "scripts/prepare_colab_replay_environment.py",
+      "bytes": 3420,
+      "sha256": "4a3e50ba0dfc913938c34d5af2b583ead9468323dc6ee0765dcf01c539e80456",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/prepare_colab_screen.py",
+      "source": "scripts/prepare_colab_screen.py",
+      "bytes": 1960,
+      "sha256": "12cf2a0753122644de92341325e073e168e3f3b3b8002b85efcc267ecbc51fbe",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/prepare_full_refit_bundle.py",
+      "source": "scripts/prepare_full_refit_bundle.py",
+      "bytes": 3807,
+      "sha256": "df2a9f90e15f4bff00a07ea626ffedaa11027322a34c0978eb47253f01b5c947",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/prepare_nested_quality_warmstart.py",
+      "source": "scripts/prepare_nested_quality_warmstart.py",
+      "bytes": 6580,
+      "sha256": "b7ba64ebf94f27405caa8760f551a17c06e8b91d63d314f0c1dfa13dc384b637",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/prepare_nested_seven_splits.py",
+      "source": "scripts/prepare_nested_seven_splits.py",
+      "bytes": 4760,
+      "sha256": "ef7f5b594b6884e51ffd5618e5696c2b48274c1e3dab623c9f3c6082d4c0c2fa",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/prepare_stat10_colab_replay.py",
+      "source": "scripts/prepare_stat10_colab_replay.py",
+      "bytes": 4549,
+      "sha256": "c0b716bfe6771dc7d1113ea46358cdbde5a6f16367d6e45bf410b932a4a518bb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/probe_3d_paqa_native.py",
+      "source": "scripts/probe_3d_paqa_native.py",
+      "bytes": 3494,
+      "sha256": "e3b2f45c64975b59a999e2f25b666ff51c92836584d562e80932b8c123b74e56",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/probe_3d_paqa_runtime.py",
+      "source": "scripts/probe_3d_paqa_runtime.py",
+      "bytes": 4141,
+      "sha256": "197244338e9ad9cafb6eedb0979c1f5fb4947a4e197fb2a772edf986fae91ee2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/probe_colab_audit_runtime.py",
+      "source": "scripts/probe_colab_audit_runtime.py",
+      "bytes": 2209,
+      "sha256": "a323ecb82a2d2d758f7b29cac93737da774de636a48af76b59a73ec821840b31",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/probe_global_normal_reference.py",
+      "source": "scripts/probe_global_normal_reference.py",
+      "bytes": 11543,
+      "sha256": "5347375e2e069007085f596e86565e5bae1c3eb7b75816b17396deb631df12f6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/production_defect_f1_weights.py",
+      "source": "scripts/production_defect_f1_weights.py",
+      "bytes": 7927,
+      "sha256": "5574a1c97e6f0f2ee3fb8246d9e75d5fba4fae445bc93ee369577eb57ecc8aa2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/production_defect_learned_weights.py",
+      "source": "scripts/production_defect_learned_weights.py",
+      "bytes": 7393,
+      "sha256": "a329b6596e5f4759aaf84ec90cb0fe01c940b48ebd4e011942d3176828a37347",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/production_new_signals_blend.py",
+      "source": "scripts/production_new_signals_blend.py",
+      "bytes": 15953,
+      "sha256": "bb9e6d482f8fe67419ca6a2ce3aa1e729758ddee5a1038e994d69a25e1794b90",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/production_new_signals_blend_v2.py",
+      "source": "scripts/production_new_signals_blend_v2.py",
+      "bytes": 16010,
+      "sha256": "3f8dbdc73dd71ff8a9f1232c9bde87f27f7e8018204d4f0d68fd1218d744cf68",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/production_text_softblend.py",
+      "source": "scripts/production_text_softblend.py",
+      "bytes": 8926,
+      "sha256": "d9877d66d27e7030773d309b204dc701f59ba8ea0d24649c82c75685ce7528a4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/quality_calibration_stability.py",
+      "source": "scripts/quality_calibration_stability.py",
+      "bytes": 11093,
+      "sha256": "56b944c133f812a347518ae5f621b74fa76668c79c9f2bed3d0d301d01b33324",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/quality_from_defect_experts.py",
+      "source": "scripts/quality_from_defect_experts.py",
+      "bytes": 1923,
+      "sha256": "72ecf1b3ba7757581f00beb30aae31048157aeeedc2c6bb35a504159d2d20f69",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/quality_from_defect_experts_r02.py",
+      "source": "scripts/quality_from_defect_experts_r02.py",
+      "bytes": 2221,
+      "sha256": "57df269cd6071f4bbd18025e5c56e3c13cf1707115262683844f48d4c835a8f6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/quality_from_defect_experts_r03.py",
+      "source": "scripts/quality_from_defect_experts_r03.py",
+      "bytes": 2532,
+      "sha256": "9880f063b83465a4d018e64d5a3dd8a90cbac5a09ddf9ebbaa875a2f80fb4e50",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/quality_two_stage_fold0.py",
+      "source": "scripts/quality_two_stage_fold0.py",
+      "bytes": 10796,
+      "sha256": "7ec47538a5deeeebd67ffabbc888abf08e88e540811e5d55db1fea6b19169b05",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/qwen3vl4b_defects_production_fold0.py",
+      "source": "scripts/qwen3vl4b_defects_production_fold0.py",
+      "bytes": 6264,
+      "sha256": "fdb6c66b769d31baa18079be79acb1568488395a5ee755f1aaad20912238e72a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/qwen3vl4b_fold0_head_replay.py",
+      "source": "scripts/qwen3vl4b_fold0_head_replay.py",
+      "bytes": 4465,
+      "sha256": "ddc62fb2354bf2a1e214b14e02b13255f6524a4dadd946556089765e8b57f9d3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/qwen3vl4b_resource_smoke.py",
+      "source": "scripts/qwen3vl4b_resource_smoke.py",
+      "bytes": 8591,
+      "sha256": "4ac85853e32c4d22675641080122362d94c9d23d8d5ece24a6be67b909c8a44b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/recover_geometry_v2_matched_head.py",
+      "source": "scripts/recover_geometry_v2_matched_head.py",
+      "bytes": 11646,
+      "sha256": "6b74997c7108755af939197948bffdf407d536a39d22b8ee68e4c974882a24c1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/refit_complementarity_submission.py",
+      "source": "scripts/refit_complementarity_submission.py",
+      "bytes": 6628,
+      "sha256": "0dffee66a963876defbe7d5d8d19c93cdbeedb165af014cd9fc93feafbb05fe9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/refit_strong_same_label_stack.py",
+      "source": "scripts/refit_strong_same_label_stack.py",
+      "bytes": 6188,
+      "sha256": "a99268ad57a0a17eaabeb101ad023f6c8394f432d6ccfabbae9e52ad942c5a71",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/relative_geometry_head_probe.py",
+      "source": "scripts/relative_geometry_head_probe.py",
+      "bytes": 10068,
+      "sha256": "a7b9a1afcf8738e98e3a9b528103dbb48edcab34913ddf431f9e9efbb3a4e173",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/render_anomaly_current_stack.py",
+      "source": "scripts/render_anomaly_current_stack.py",
+      "bytes": 2399,
+      "sha256": "979584ccf0c411501e10050c57f32c4cc6ddce5e033d7d15dac51d7ae09c3023",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/render_twelve_view_cache.py",
+      "source": "scripts/render_twelve_view_cache.py",
+      "bytes": 4881,
+      "sha256": "305f62a33461b219630ac178381d17b2c285786841efaa3da21b3bf11aaceabf",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/render_twelve_view_probe.py",
+      "source": "scripts/render_twelve_view_probe.py",
+      "bytes": 3607,
+      "sha256": "42a2d0c20951ceee5349efe98882640e54b47057bb42e5191896fdecc8f32763",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/render_view_anomaly_screen.py",
+      "source": "scripts/render_view_anomaly_screen.py",
+      "bytes": 2409,
+      "sha256": "fe27a9afb18475fd78b69c2b0725c41a6e0e8ab425fd8220d49d78188dcebd9c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/replay_fixed_test_geometry.py",
+      "source": "scripts/replay_fixed_test_geometry.py",
+      "bytes": 2913,
+      "sha256": "9751c3e1124ab70212f95f6d90e868850053f126655577a204e7373df0273334",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/replay_geometry_global_full_refit.py",
+      "source": "scripts/replay_geometry_global_full_refit.py",
+      "bytes": 4545,
+      "sha256": "3253bfb5b15dd0657c2b6451aca6a3ac584d6bb7d266214bf8f894faa1f641f6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/replay_nested_seven_cpu_producer.py",
+      "source": "scripts/replay_nested_seven_cpu_producer.py",
+      "bytes": 3899,
+      "sha256": "52715ec38640d8b5d0a2fc856e3027213fdc3ae0427f160d1699807944e09d93",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/replay_nested_seven_gpu_producer.py",
+      "source": "scripts/replay_nested_seven_gpu_producer.py",
+      "bytes": 7617,
+      "sha256": "9d15a78774b52a3d0136a703aa68328984795d72675f8077a91630c494d849cc",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/replay_nested_seven_gpu_producer_r02.py",
+      "source": "scripts/replay_nested_seven_gpu_producer_r02.py",
+      "bytes": 7754,
+      "sha256": "2c4a0f1e416ca5f8c574f121b3d188da8bf42f301edb24047117cde52859da40",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/replay_paqa_quality_head.py",
+      "source": "scripts/replay_paqa_quality_head.py",
+      "bytes": 4174,
+      "sha256": "89c8661828f1b54e2001fca66546465a0a46ed984e8760d43cff088d4069785d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/replay_stack_dino_replacement.py",
+      "source": "scripts/replay_stack_dino_replacement.py",
+      "bytes": 3088,
+      "sha256": "93124cdd8ccf30bad8495ca8cd56c7897dec914c047e80122092ffd5dcdae7f6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/reproduce_final.py",
+      "source": "scripts/reproduce_final.py",
+      "bytes": 2634,
+      "sha256": "e11d0cd9b8677d25efcdf535def951ea9dfa7f683b441e569cd8c5f47e7df238",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/reproduce_fp32.py",
+      "source": "scripts/reproduce_fp32.py",
+      "bytes": 3052,
+      "sha256": "612e03a25ffa38b17ac17d9156c85622d12a0963bd6b4203d35269133c4305dd",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/reproduce_stat10_from_raw.py",
+      "source": "scripts/reproduce_stat10_from_raw.py",
+      "bytes": 10760,
+      "sha256": "074abe88a01a6056069036233887a733e0f646f9312cb66eeebbb1f5128bc511",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/reproduce_stat10_from_raw_r02.py",
+      "source": "scripts/reproduce_stat10_from_raw_r02.py",
+      "bytes": 11885,
+      "sha256": "fbee3c07eea52062f0d7d919458bd736449ceca018d057c2f0fb0e7cd7074307",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/reproduce_stat10_from_raw_r03.py",
+      "source": "scripts/reproduce_stat10_from_raw_r03.py",
+      "bytes": 13745,
+      "sha256": "2abbe958c571f4cf35d4943f1b4b912001250465db8c896ccda6ce839010af4d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_3d_paqa_inference.py",
+      "source": "scripts/run_3d_paqa_inference.py",
+      "bytes": 3713,
+      "sha256": "d566e7b88c584f50c35e0e77d555dce502da968d1738db1b7ac9309fd10c6399",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_3d_paqa_native_features.py",
+      "source": "scripts/run_3d_paqa_native_features.py",
+      "bytes": 3710,
+      "sha256": "3f86893e249b2291fe4bf3e3810092bfa256cc0a784a3ec5d1c5c4358b8d26d0",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_3d_paqa_tolerant_features.py",
+      "source": "scripts/run_3d_paqa_tolerant_features.py",
+      "bytes": 5429,
+      "sha256": "2920fb4e32e3024aaa3dbca9a38ef99ecef557decc51eed9190128c17362af65",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_colab_full_refit_job.py",
+      "source": "scripts/run_colab_full_refit_job.py",
+      "bytes": 924,
+      "sha256": "cdf541f8a10376c9d68c3ecb70c6110f8c039029fcb7e4bf7a14cf896579f05d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_local_pinned_stat10_recovery.py",
+      "source": "scripts/run_local_pinned_stat10_recovery.py",
+      "bytes": 6300,
+      "sha256": "19a9a93b3b1f7996630ef1cf6f52484d6644e4e35d8797559361a5066ca167d0",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_nested_quality_ap_after_completion.py",
+      "source": "scripts/run_nested_quality_ap_after_completion.py",
+      "bytes": 3523,
+      "sha256": "67b20a0ff64c31e4cef5cb901c497954c9984a113fd06e67b88027a02bb374b3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_nested_seven_queue.py",
+      "source": "scripts/run_nested_seven_queue.py",
+      "bytes": 7959,
+      "sha256": "a29696c50d3c4095e7d6df1cfb49ca4ec611b745f3753d206a0b0b4b2a408b42",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_nested_seven_queue_r02.py",
+      "source": "scripts/run_nested_seven_queue_r02.py",
+      "bytes": 8372,
+      "sha256": "7c4cf959e103d4ffc47408cb34beb021f739badae0a28de40fcf8aedf1483973",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_nested_seven_resource_probes.py",
+      "source": "scripts/run_nested_seven_resource_probes.py",
+      "bytes": 2449,
+      "sha256": "119d09cb9f1bedde59ccdf38dbf597734d21c6d1bfb9db8d3756ea7494ce6fa3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_normal_structure_chain.py",
+      "source": "scripts/run_normal_structure_chain.py",
+      "bytes": 4107,
+      "sha256": "44dd25738bc6a3767ee8d5817832261b2ef8360ffba04c73320595d2d73e975c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_quality_hardcase_pair.py",
+      "source": "scripts/run_quality_hardcase_pair.py",
+      "bytes": 6337,
+      "sha256": "998966594637548887a48d02dd72436dc5089e26473a8d9e2299c430979cfdae",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/run_strong_oof_queue.py",
+      "source": "scripts/run_strong_oof_queue.py",
+      "bytes": 6725,
+      "sha256": "620fcda199abcd91b836862ef4280a22ec5a4e383335ef0a51126f8fc7d3aa6c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/screen_cgal_self_intersections.py",
+      "source": "scripts/screen_cgal_self_intersections.py",
+      "bytes": 3918,
+      "sha256": "6c8e6585ef646ec7b04a9ad1217b1dd72c75ae6dc76979bc31692a9e0a4a010c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/screen_feature_ideas.py",
+      "source": "scripts/screen_feature_ideas.py",
+      "bytes": 28690,
+      "sha256": "84c2d3aa6d333511a334138f393dd7e967391f8095446006c5d24f52af7ac597",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/screen_knn.py",
+      "source": "scripts/screen_knn.py",
+      "bytes": 3905,
+      "sha256": "b56a444b333475062da8a83c9e7677f0215c662733aefc52be761a2d77c08e4c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/screen_multikernel_svm.py",
+      "source": "scripts/screen_multikernel_svm.py",
+      "bytes": 7197,
+      "sha256": "de094845fee3d28560c1d2add204d721a4c0ec451adcdf2b6d7f53468fa5f562",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/screen_ocr_abstract_only.py",
+      "source": "scripts/screen_ocr_abstract_only.py",
+      "bytes": 2686,
+      "sha256": "059c654b169c40d116353fd42d813fc710c291a38af5b1e90614b8e187b3e9a9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/screen_ocr_residual.py",
+      "source": "scripts/screen_ocr_residual.py",
+      "bytes": 6189,
+      "sha256": "33ea56b2d2034eb3055dad535523d7d6f075e8d8dd3433121484c508f97c7a53",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/screen_pca_logistic.py",
+      "source": "scripts/screen_pca_logistic.py",
+      "bytes": 8719,
+      "sha256": "489113cd5b16de7a22b96c29b2c249c52c4754917120c128593622ea11782694",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/screen_point_patch_triplet.py",
+      "source": "scripts/screen_point_patch_triplet.py",
+      "bytes": 3229,
+      "sha256": "827272689745f63b4394d86b2a040bbb007daaf315fc3a342c084908a6a95267",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/screen_supervised_pls_catboost.py",
+      "source": "scripts/screen_supervised_pls_catboost.py",
+      "bytes": 12660,
+      "sha256": "6963cac0036a4183d73fcd2603f63a3a9e2916c5199aa0d68e8d3d4fec9357d2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/screen_textness_morphology.py",
+      "source": "scripts/screen_textness_morphology.py",
+      "bytes": 12218,
+      "sha256": "62cf8e1fc6497f77dec3e23636caa79a31fda5302348780254683e526651634c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/seed_mean_bagging_quality_dense.py",
+      "source": "scripts/seed_mean_bagging_quality_dense.py",
+      "bytes": 5332,
+      "sha256": "6c991184f0da89e779a88f865b26fff1b75e9caa9be490fd9110bf4e88068267",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/siglip_aligned_text_prior_screen.py",
+      "source": "scripts/siglip_aligned_text_prior_screen.py",
+      "bytes": 14633,
+      "sha256": "d8a93eec34f5c8676cf19064e0bc982449dae2153b3c465b87cb2f96d1d506e7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/siglip_full_oof_diagnostics.py",
+      "source": "scripts/siglip_full_oof_diagnostics.py",
+      "bytes": 9946,
+      "sha256": "48cffdcabd59b9eb6ad3471b6f125e42a6d683586181f52d972f19cf845a87a7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/siglip_head_update_regime_cpu.py",
+      "source": "scripts/siglip_head_update_regime_cpu.py",
+      "bytes": 10065,
+      "sha256": "101b62051c112f6c1b2b2de475757b72ee3643293ded5c18887bec3dd3585180",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/siglip_head_update_regime_cpu_r02.py",
+      "source": "scripts/siglip_head_update_regime_cpu_r02.py",
+      "bytes": 7276,
+      "sha256": "63dc017756e90724bb125b0175c9ab9a0b30d7c02e38548209358cfc8e8798ef",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/siglip_selected_unseen_replay_gate.py",
+      "source": "scripts/siglip_selected_unseen_replay_gate.py",
+      "bytes": 4333,
+      "sha256": "8b1135a3bee178fadb10f0fc0f6c86166e0c2232a51f06f53a3e78754acebc41",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/siglip_selected_unseen_replay_gate_diagnostic_readout.py",
+      "source": "scripts/siglip_selected_unseen_replay_gate_diagnostic_readout.py",
+      "bytes": 2274,
+      "sha256": "7421210925269e4b93c794004f5fe2664934d696d992171ff043a45dbb411be2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/siglip_selected_unseen_replay_gate_r02.py",
+      "source": "scripts/siglip_selected_unseen_replay_gate_r02.py",
+      "bytes": 10145,
+      "sha256": "759abcd4cc0ee0485c031e74745e8040991cf1ab1ac4ab274781e47c1badcbbd",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/siglip_text_defect_experts.py",
+      "source": "scripts/siglip_text_defect_experts.py",
+      "bytes": 6399,
+      "sha256": "5f3a6baf1758638e8a8af3bc2c1f93267e7968e035e65deea083f45dfa7242c1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/siglip_text_defect_holdout.py",
+      "source": "scripts/siglip_text_defect_holdout.py",
+      "bytes": 10983,
+      "sha256": "574b49aed264e331a7bfd53973abae5362784313213c7c567594814c8c1436a4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/siglip_text_prototypes.py",
+      "source": "scripts/siglip_text_prototypes.py",
+      "bytes": 7536,
+      "sha256": "e32a086964b727302ef6889d66d5a5db24a3e8691f89afcf7fbed1c5d56b6de7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/simple_lowpoly_gate.py",
+      "source": "scripts/simple_lowpoly_gate.py",
+      "bytes": 9811,
+      "sha256": "fb94c1c32bb73e812a130596ec53acceaaa2624ea09e0c12cf36c69a737ddd19",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/simple_lowpoly_gate_recalibrate.py",
+      "source": "scripts/simple_lowpoly_gate_recalibrate.py",
+      "bytes": 8551,
+      "sha256": "43aa6f575feb558c18e5e9572b9ab90d5afb56755cf6de0609ee833cb6efb035",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_bce_fold1_final_audit.py",
+      "source": "scripts/single19_bce_fold1_final_audit.py",
+      "bytes": 5514,
+      "sha256": "e85f21704569caf8afa59cf6bbd7e72f81b34186d335984afdb424901689750f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_camera_feasibility.py",
+      "source": "scripts/single19_camera_feasibility.py",
+      "bytes": 3997,
+      "sha256": "39085a58e4d38debd4e6860195206c042319f68d218fe2ddb62dbc6b625d0381",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_cloud_saved_epoch_audit.py",
+      "source": "scripts/single19_cloud_saved_epoch_audit.py",
+      "bytes": 3771,
+      "sha256": "27fa8aceefb82974fb4004503140a9f13bef58be677b9d0731e46b544a853f19",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_bounded.py",
+      "source": "scripts/single19_colab_bounded.py",
+      "bytes": 1711,
+      "sha256": "fe2345fc6b1ad418ad11e91047859bc4ad7b6978585db378e026505bfd7c1f11",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_collect.py",
+      "source": "scripts/single19_colab_collect.py",
+      "bytes": 2714,
+      "sha256": "a582e6fb243af27f156f04605403a885abad7790efdc832f6995d90af9652492",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_contents_monitor.py",
+      "source": "scripts/single19_colab_contents_monitor.py",
+      "bytes": 4641,
+      "sha256": "32e6f5e5e7a335d597f4394f9813695f075c21f692ec1fbba8fe9fb96ab4a415",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_fast_core.py",
+      "source": "scripts/single19_colab_fast_core.py",
+      "bytes": 2347,
+      "sha256": "bb2cfb9cb0a65e035aa3eb61247a3128a2a66793d152ea506bc2a7fee426f507",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_fast_dispatch.py",
+      "source": "scripts/single19_colab_fast_dispatch.py",
+      "bytes": 2254,
+      "sha256": "7b413546dd2bbe185271d75e62acc62cc6dc00caf2eec47da2e73affc6c865eb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_fast_runner.py",
+      "source": "scripts/single19_colab_fast_runner.py",
+      "bytes": 4861,
+      "sha256": "8217b9c0df9759b2db8c075f730ef7b61480afce616d34bcadc062f60aa7b05b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_fast_stage.py",
+      "source": "scripts/single19_colab_fast_stage.py",
+      "bytes": 2320,
+      "sha256": "7cd7cae70b9a7b6ba884b6d8b1468c987daccd3719c831e4e4b320a5aa893ca9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_fast_train.py",
+      "source": "scripts/single19_colab_fast_train.py",
+      "bytes": 2043,
+      "sha256": "6eef54e99fcaf1e7be9d65c150c2de11f79177b75fa4ce971fe8b6d92e7f71c3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_fresh_assignment_probe.py",
+      "source": "scripts/single19_colab_fresh_assignment_probe.py",
+      "bytes": 2677,
+      "sha256": "35321d0a17b44175e76b55f92084cc780d7620206e7cd64e6539cf1279da0585",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_fresh_proxy.py",
+      "source": "scripts/single19_colab_fresh_proxy.py",
+      "bytes": 3957,
+      "sha256": "9686c7a97a89ea65b298a85160faf0d9c8cde4e9a05cbdb9e49fd1c3bdea18fd",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_fresh_transport.py",
+      "source": "scripts/single19_colab_fresh_transport.py",
+      "bytes": 4807,
+      "sha256": "85de133de341e92b1292268a2dfe834abc5ba4da7fd09f0742b7480f8d1055fb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_kernel_state_probe.py",
+      "source": "scripts/single19_colab_kernel_state_probe.py",
+      "bytes": 1267,
+      "sha256": "fe63ab93a468531f2dd790c818dcecbc39ce3362d781713d9cf63177c8a2dbda",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_oof_contents.py",
+      "source": "scripts/single19_colab_oof_contents.py",
+      "bytes": 12672,
+      "sha256": "6a6b843cdc68e2de3f0eca805a7d0868d88872e6d40b63b9e00dcf89f9531079",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_prefetch_contents.py",
+      "source": "scripts/single19_colab_prefetch_contents.py",
+      "bytes": 1267,
+      "sha256": "356adb6a8458fe97d6066c1ee140d794d997986f46af3af907e6cbd7b3c12306",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_prepare.py",
+      "source": "scripts/single19_colab_prepare.py",
+      "bytes": 3417,
+      "sha256": "3d58ef042eb6277983794bcd459897e49e45b1c058f34ea3f47aefd6d248cf81",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_probe.py",
+      "source": "scripts/single19_colab_probe.py",
+      "bytes": 3736,
+      "sha256": "b61d6f99dd5e044a863d2d5f9f70f76297ed5fdf90abf0e46fb4f3d9a6bebad5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_runner.py",
+      "source": "scripts/single19_colab_runner.py",
+      "bytes": 2967,
+      "sha256": "04d4c79021c8bac70d08d7cedbe191f8f2eb58e36228edbda13eb834e44cdbc4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_supervise.py",
+      "source": "scripts/single19_colab_supervise.py",
+      "bytes": 1485,
+      "sha256": "0c11af941b99d29fa2246316c6453ba25dfabc25b34f3ce5ea0b9fabf342daea",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_test_bounded.py",
+      "source": "scripts/single19_colab_test_bounded.py",
+      "bytes": 2099,
+      "sha256": "9a822f2d68de40da8f6d06cd1c1e0f4e0feed1a8cb33f073a9a1870de6091cdb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_test_contents_monitor.py",
+      "source": "scripts/single19_colab_test_contents_monitor.py",
+      "bytes": 1523,
+      "sha256": "8ae894c46b1125594b6834ae581946930533e66b09813ee19df3bc6fe6500a45",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_test_fresh_proxy.py",
+      "source": "scripts/single19_colab_test_fresh_proxy.py",
+      "bytes": 3354,
+      "sha256": "0ddbffb8fcf51d14f057a4e26ddfda7d925d90dccf341cb7243b0bee99a5f106",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_upload.py",
+      "source": "scripts/single19_colab_upload.py",
+      "bytes": 4641,
+      "sha256": "e8ca9727cd4be21215a3c9f7d7f59c8013d8ab374de86f12f96ad2ca285da0c3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_colab_validate.py",
+      "source": "scripts/single19_colab_validate.py",
+      "bytes": 1836,
+      "sha256": "a6a4b1d0a4608a9f383faccddb2f961485e201c8cc0070f0ba4e9a17aa44a349",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_cpu_duplicate_audit.py",
+      "source": "scripts/single19_cpu_duplicate_audit.py",
+      "bytes": 7976,
+      "sha256": "43ff95473d4e8095935f1fa39d781da25e6a99049dd4022e776c4e2e4957e995",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_cpu_pls.py",
+      "source": "scripts/single19_cpu_pls.py",
+      "bytes": 6549,
+      "sha256": "18b36396eb170982934d622d53dc5d9cbc94b704eb92db2499fa2e2ffa9c2a76",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_cpu_test_duplicate_audit.py",
+      "source": "scripts/single19_cpu_test_duplicate_audit.py",
+      "bytes": 1403,
+      "sha256": "efc1dd6597684ab1a82ed377ff70316569bc4c9809cd3cb52af119a42ddb0a3a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_cpu_test_pls.py",
+      "source": "scripts/single19_cpu_test_pls.py",
+      "bytes": 1080,
+      "sha256": "b3d0ff8a2d6894e41686dc1617aaa1a7deaeb1162649ed3336195434129a044c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_dense_extract.py",
+      "source": "scripts/single19_dense_extract.py",
+      "bytes": 5193,
+      "sha256": "dee98add795d40e93420d7ee8e7a486be280f1a59b60844f7f879e5ef1b31042",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_dense_train.py",
+      "source": "scripts/single19_dense_train.py",
+      "bytes": 7019,
+      "sha256": "3e50e870d4605eeef7f6acd2ac865eefc1d28b9bcaa2a05898cd236d80d2df57",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_domain_extract.py",
+      "source": "scripts/single19_domain_extract.py",
+      "bytes": 4754,
+      "sha256": "4816a6d91a816b006f98eafcc65dc7f9facd2cb7e249cd900953103fbc86050b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_domain_gate.py",
+      "source": "scripts/single19_domain_gate.py",
+      "bytes": 6695,
+      "sha256": "005ad6f806efa2a503769ead0c182525832594100596e797d63ea3101679a6e8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_domain_train.py",
+      "source": "scripts/single19_domain_train.py",
+      "bytes": 8831,
+      "sha256": "7cdb5d208cf6cacc7861ab6916ca2f8a37ed124fe8e6fbfdd06b8fe2cde06520",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_dora_raw_policy_audit.py",
+      "source": "scripts/single19_dora_raw_policy_audit.py",
+      "bytes": 5642,
+      "sha256": "69599cfc8eee9946a2c4441d2dc5d2e0860c16b98fd28b33fad1807341fc36cc",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_dora_sampler_audit.py",
+      "source": "scripts/single19_dora_sampler_audit.py",
+      "bytes": 2333,
+      "sha256": "25d4291e125eace36531205909028f0f5020faf81d9f021da08e1685198bd3f8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_api_fetch.py",
+      "source": "scripts/single19_drive_api_fetch.py",
+      "bytes": 7984,
+      "sha256": "d1391015885242e87c6b7e58674e943c21fb4e3a81222058fc1b5b55b6a691ab",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_attach.py",
+      "source": "scripts/single19_drive_attach.py",
+      "bytes": 6581,
+      "sha256": "df107629681a7b8394c4ede4c8360a7549c1a6a6e2ca463d550ba2b1bc9806c2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_bootstrap_v2.py",
+      "source": "scripts/single19_drive_bootstrap_v2.py",
+      "bytes": 6014,
+      "sha256": "8f4befd207919f8131b0d26fbb01da8b559737b4d0c756ae2c8422a20c40145a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_cache_upload.py",
+      "source": "scripts/single19_drive_cache_upload.py",
+      "bytes": 2909,
+      "sha256": "369b48826bcb5da0b46d37f9af7dc30035fec5dbb3d750b6369e4ed390f2edcf",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_cache_v2.py",
+      "source": "scripts/single19_drive_cache_v2.py",
+      "bytes": 7917,
+      "sha256": "2017193e78f1c888ecaea84cec10fbadeef84b708ef860241d904053162c06d1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_local_stage.py",
+      "source": "scripts/single19_drive_local_stage.py",
+      "bytes": 2840,
+      "sha256": "8f660ef25bab3a628955bbf0bba5fb9ffe608e1a8e15fae498fccd5c737d9f4c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_prepare.py",
+      "source": "scripts/single19_drive_prepare.py",
+      "bytes": 3155,
+      "sha256": "88fa166df9b50ad3e658a6f24201f3631eea7b805dc396f1c453df15326c6ff7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_restore.py",
+      "source": "scripts/single19_drive_restore.py",
+      "bytes": 5058,
+      "sha256": "b4be584e59f9234d77f8f5b221720ec1eb0444a569f6186b3fa05f253b0cb678",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_test_restore.py",
+      "source": "scripts/single19_drive_test_restore.py",
+      "bytes": 2571,
+      "sha256": "77bc990079ef83a9945b6b3fc4d67feb1d11796e52bfd2d8a9d744333e4b3e5d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_tools_alt_fuse3_retry.py",
+      "source": "scripts/single19_drive_tools_alt_fuse3_retry.py",
+      "bytes": 2117,
+      "sha256": "aa7f80490f67b0d46ff594fd8859fe91dc1e30da2f3898688c6bd86a44497d7d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_tools_alt_probe.py",
+      "source": "scripts/single19_drive_tools_alt_probe.py",
+      "bytes": 624,
+      "sha256": "5a1aeff9c829c7bfbb4983e6b7563859bc1c37336b14bff07ac26c915e8a5547",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_tools_fuse3.py",
+      "source": "scripts/single19_drive_tools_fuse3.py",
+      "bytes": 1960,
+      "sha256": "b7fae14827de986ef03826cb8e6b635a9255808eff4619bf707ac3edaba2cd80",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_tools_stage.py",
+      "source": "scripts/single19_drive_tools_stage.py",
+      "bytes": 6162,
+      "sha256": "b1912188a960392039baccf7b6e91b2a581de8a8d5f49734689391cb1372a203",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_drive_v2_independent_audit.py",
+      "source": "scripts/single19_drive_v2_independent_audit.py",
+      "bytes": 3944,
+      "sha256": "e8b40bbcfc83fbe1cf395d738bc8d62bca0707c60d53f1597066a1a53219cfd7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_error_oracle_audit.py",
+      "source": "scripts/single19_error_oracle_audit.py",
+      "bytes": 6056,
+      "sha256": "e75f72e3d443886f0ff16e2b0273ec57ad47677c627e013dbc1752e67976883d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_eva_colab_dispatch.py",
+      "source": "scripts/single19_eva_colab_dispatch.py",
+      "bytes": 4562,
+      "sha256": "b10c67794f32261530b8a47de5ad47b67583ba9a4e57947fead8c2e22c64902f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_eva_colab_watch.py",
+      "source": "scripts/single19_eva_colab_watch.py",
+      "bytes": 12645,
+      "sha256": "b6f150d57308fd576c636dcc40f79e4580d7e4fdbda941a93716db0f10ddb87a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_eva_compact.py",
+      "source": "scripts/single19_eva_compact.py",
+      "bytes": 23428,
+      "sha256": "e0d49b77774c165b07112d6b24ce3eed11fd29419bdfbc1cd95da3b693e4494f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_eva_fresh_transport.py",
+      "source": "scripts/single19_eva_fresh_transport.py",
+      "bytes": 4805,
+      "sha256": "440013e3c1b7500cd9633ebdab93e16f0cda8aaa6e0013168450c3499ec52116",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_eval_throughput.py",
+      "source": "scripts/single19_eval_throughput.py",
+      "bytes": 2772,
+      "sha256": "a0ab70c4649d4626791db7da417efdefde66fe394d5cdb8a59f85d6bbb759eb2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_eval_throughput_audit.py",
+      "source": "scripts/single19_eval_throughput_audit.py",
+      "bytes": 4517,
+      "sha256": "68bfaed6e533bccd60a2a7bff3740284223eb2362dc938a8d3d9e3069ede9b25",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_fast_pngs.py",
+      "source": "scripts/single19_fast_pngs.py",
+      "bytes": 3625,
+      "sha256": "ef71a20853edf616fa1f1636dfe6fe17bb555a3dc88d7c43c8286962976fda35",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_fcgf_cpu_audit.py",
+      "source": "scripts/single19_fcgf_cpu_audit.py",
+      "bytes": 5125,
+      "sha256": "d72af914e271c278d433ee7bb3dbfe2bdf671c56ba20180b6671651c634388e1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_giant_colab_dispatch.py",
+      "source": "scripts/single19_giant_colab_dispatch.py",
+      "bytes": 4167,
+      "sha256": "945c20ee3834a400416e83de1c770a7c91f688c8a3407d0f46cd84eebcb733c1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_giant_colab_watch.py",
+      "source": "scripts/single19_giant_colab_watch.py",
+      "bytes": 10735,
+      "sha256": "057389890a82293c59e383804bf541ef4ea6a937c3e058a8fda959b93949b7a4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_giant_collect.py",
+      "source": "scripts/single19_giant_collect.py",
+      "bytes": 10556,
+      "sha256": "c9b7e71879efd47e53a3cda02200f6c1ed82e4e53ca789c27866c9e4ebb36f47",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_giant_collect_watch.py",
+      "source": "scripts/single19_giant_collect_watch.py",
+      "bytes": 8341,
+      "sha256": "48e12a80075a8a398d7690a98245a194d78f78ed163f7962f2af45af054ca6a6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_giant_compact.py",
+      "source": "scripts/single19_giant_compact.py",
+      "bytes": 21992,
+      "sha256": "c6de2e58b63acfab49611b6933ce11181e8466f56df3db219ac08451c4b44209",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_giant_package_audit.py",
+      "source": "scripts/single19_giant_package_audit.py",
+      "bytes": 2916,
+      "sha256": "7a0a0b9f029af0055e6dd0bba305b26a3bca77594a3d69f477f1e56c1b7fd661",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_gradient_conflict.py",
+      "source": "scripts/single19_gradient_conflict.py",
+      "bytes": 5415,
+      "sha256": "6435068f5b46b95754a5a61ad3c03077554991ecea4625b07421e5937124f0e2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_head_joint.py",
+      "source": "scripts/single19_head_joint.py",
+      "bytes": 5883,
+      "sha256": "ec301def5959f4e1a9b5a80a6b0e4ae255d616b38997dac986bbc25b0a9b3882",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_head_normal_flip_audit.py",
+      "source": "scripts/single19_head_normal_flip_audit.py",
+      "bytes": 3983,
+      "sha256": "63219d55ed21aa13a09862e5cc3a14385be3d4659ad9e305d36cb8a700f081a5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_knn_full.py",
+      "source": "scripts/single19_knn_full.py",
+      "bytes": 6739,
+      "sha256": "7adcc20509c84067d3fb5c73e151487e237151d1f0b7b8c830f9df5ec14af3ba",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_last1_audit.py",
+      "source": "scripts/single19_last1_audit.py",
+      "bytes": 3973,
+      "sha256": "f13c8cdc9f14084cf0b467a9135fe008912b5f84f2fd70e27cb229a2d25037db",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_lease_second_audit.py",
+      "source": "scripts/single19_lease_second_audit.py",
+      "bytes": 3316,
+      "sha256": "a5f571acfd5c95542049daf009c71d4674aecf961c4cb98ceeb2837fc4eeab2f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_metric_fold1_final_audit.py",
+      "source": "scripts/single19_metric_fold1_final_audit.py",
+      "bytes": 3540,
+      "sha256": "9f7aa037ec2afc04c810f5098b0f28a6e4890cb34b48c5e4134494a83ffa8e4a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_metric_rank_screen.py",
+      "source": "scripts/single19_metric_rank_screen.py",
+      "bytes": 585,
+      "sha256": "5db64157f029b6b4cd7c99005b58316af028b291a517cee6695eeb4eb259fc4f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_near_duplicate_audit.py",
+      "source": "scripts/single19_near_duplicate_audit.py",
+      "bytes": 5697,
+      "sha256": "6629d4e83f1538bc1183d45e385612f474b495b785edcad9b311e97e92604ef7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_new_3d_candidate_inventory_gate.py",
+      "source": "scripts/single19_new_3d_candidate_inventory_gate.py",
+      "bytes": 3006,
+      "sha256": "a6d39609b44fc1ea775ab82e03c65bf5a1e7e6e6d18a0bb5f4150aaf47b31481",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_openshape_cache.py",
+      "source": "scripts/single19_openshape_cache.py",
+      "bytes": 1525,
+      "sha256": "f505ab37c77f680bdc2335ad8229efa43af9398caa752f48f0947c7b6e39b5a2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_openshape_compact.py",
+      "source": "scripts/single19_openshape_compact.py",
+      "bytes": 16929,
+      "sha256": "f0d1e872414b1e600045a3cdb1ccd5796e11a7aefb607f3498304ac3d0fa3034",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_openshape_drive_upload.py",
+      "source": "scripts/single19_openshape_drive_upload.py",
+      "bytes": 6618,
+      "sha256": "1ac075d35fe778da69a69a0dea88669d43e5e84a15457f56e37f7c651549e5f3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_openshape_final_cache_audit.py",
+      "source": "scripts/single19_openshape_final_cache_audit.py",
+      "bytes": 6549,
+      "sha256": "af7faf1af150e82781feec769bbfff98d3ed1e7ad8053763067ae905c14984bb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_openshape_independent_audit.py",
+      "source": "scripts/single19_openshape_independent_audit.py",
+      "bytes": 6213,
+      "sha256": "64ac960ea951db0cd6f7890cdf4669bad1d1761f25913e82061ade4f2586d84b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_openshape_launch.py",
+      "source": "scripts/single19_openshape_launch.py",
+      "bytes": 3890,
+      "sha256": "c9b6e0cfd7cb340a02048be29574fbb5042d5447211f658d59b2202437a7ab47",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_openshape_package_audit.py",
+      "source": "scripts/single19_openshape_package_audit.py",
+      "bytes": 4525,
+      "sha256": "73f778e067505ae9b3f04b0cc62b5aa247563e1cc46ebf4bf1d216420d636aae",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_openshape_pre_audit.py",
+      "source": "scripts/single19_openshape_pre_audit.py",
+      "bytes": 4259,
+      "sha256": "c8d2ece57d09bcea53d1c25fcff76be9f3ca4b06d2117e7aae1fa3d76efe9c78",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_openshape_watch.py",
+      "source": "scripts/single19_openshape_watch.py",
+      "bytes": 9743,
+      "sha256": "e12d5c73b5bfce22af35f8f97d657d349c95c594c53c8ca44205aa9f43c9d23a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_patch_pool_finetune.py",
+      "source": "scripts/single19_patch_pool_finetune.py",
+      "bytes": 13347,
+      "sha256": "3cc050462bb93a9263edbe1511478bebba067ae68a58fc8ad98341ea5f965e9d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_patch_pool_independent_audit.py",
+      "source": "scripts/single19_patch_pool_independent_audit.py",
+      "bytes": 6237,
+      "sha256": "5df9217257938e6963fa43b68cf9779717d33168d4db3bbba337eb2a52a18bd8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_patch_pool_launch.py",
+      "source": "scripts/single19_patch_pool_launch.py",
+      "bytes": 2112,
+      "sha256": "e7570e43649ed8a028ed3005a552768190118d2c5fc6165cc2f2b3ad45cc21c2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_patch_pool_pipeline.py",
+      "source": "scripts/single19_patch_pool_pipeline.py",
+      "bytes": 9061,
+      "sha256": "cf620a23018b612572d263d2b73566376610bf3ee26cf2e673bfe731824cd192",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pointmamba_cpu_audit.py",
+      "source": "scripts/single19_pointmamba_cpu_audit.py",
+      "bytes": 3120,
+      "sha256": "b6fd333aeee1c6eba59e2e26f4525592af61fd19c8334fd2f15a4738c3a68f7b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pointnext_colab_bootstrap.py",
+      "source": "scripts/single19_pointnext_colab_bootstrap.py",
+      "bytes": 3892,
+      "sha256": "297eb37755bb11d619ef9c7b0c187c2122e417bc0e78fbcb1d889ec8cd4fc9b6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pointnext_colab_gate.py",
+      "source": "scripts/single19_pointnext_colab_gate.py",
+      "bytes": 15759,
+      "sha256": "9ad12d6acf4db41c3bf00c58618be95e747dac6c80f1009233fa3d53e0feedb9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pointnext_colab_pack.py",
+      "source": "scripts/single19_pointnext_colab_pack.py",
+      "bytes": 1435,
+      "sha256": "72f2ba516ad6e16cacdc65d0dc84d781b464d80201de6c45ad1c03a607443317",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pointnext_cpu_probe.py",
+      "source": "scripts/single19_pointnext_cpu_probe.py",
+      "bytes": 3308,
+      "sha256": "d8d6237b40f08d5b19c50e1877d0f20f684cb00ad0a403d07cdb01d6005942c0",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pointnext_pretrained_cpu.py",
+      "source": "scripts/single19_pointnext_pretrained_cpu.py",
+      "bytes": 4581,
+      "sha256": "0287c6a3da6443ec728e24ad617dfc013fdb4219cb84de1ee1337fa74eb7f59c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pointnext_weight_stage.py",
+      "source": "scripts/single19_pointnext_weight_stage.py",
+      "bytes": 1392,
+      "sha256": "8a43cd1781315634b8da634c41592687e960261d3cd373ea7ee8308eb5191676",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pointsam_cpu_audit.py",
+      "source": "scripts/single19_pointsam_cpu_audit.py",
+      "bytes": 7026,
+      "sha256": "5c90e58c662307cfa635565a483120b7c0c15f21f7cefc184b853a63ff4a4ae2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pool_divergence.py",
+      "source": "scripts/single19_pool_divergence.py",
+      "bytes": 4318,
+      "sha256": "e03f0d6d8234f9226228b16ed130386f75151a5f5d0cc5db254a709fb28d0abd",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pool_fold0_early_audit.py",
+      "source": "scripts/single19_pool_fold0_early_audit.py",
+      "bytes": 2817,
+      "sha256": "d8d8d97b047217cb6c2ce20d702e38be4f0f03328d79dd4f04f9e897e466b1e8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pool_fold0_matched_audit.py",
+      "source": "scripts/single19_pool_fold0_matched_audit.py",
+      "bytes": 4459,
+      "sha256": "f3dc44db8d517df39c5cd08cbbb4178c2d679f1547d85364d1690e9ddcd1116e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pool_only_independent_audit.py",
+      "source": "scripts/single19_pool_only_independent_audit.py",
+      "bytes": 5226,
+      "sha256": "9b9998bdc1743dacb784454a81a14a723d8e36994de80e6a0f94a882bc2447e2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pool_only_pipeline.py",
+      "source": "scripts/single19_pool_only_pipeline.py",
+      "bytes": 8512,
+      "sha256": "d797778c4a7cb0beb532f35a466dd33f8f1dd83ed021ab31e9ed9a7d2c6b5379",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_pool_only_prepare.py",
+      "source": "scripts/single19_pool_only_prepare.py",
+      "bytes": 5175,
+      "sha256": "01b5a0400c20724ad29cdcb573a02e0fc6d93d866c8b255d7acbb83e629808e7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_ptv3_cpu_audit.py",
+      "source": "scripts/single19_ptv3_cpu_audit.py",
+      "bytes": 6183,
+      "sha256": "b14a7db346cb378384360cc085fdfcd67dfab977607ebd6a9a0bd76a7b3561ec",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_quality_curriculum.py",
+      "source": "scripts/single19_quality_curriculum.py",
+      "bytes": 7612,
+      "sha256": "987994cc7ca63d86be87ffaf643fff1fea4483b1606a5d822330dde7359d177d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_quality_feature_adversary.py",
+      "source": "scripts/single19_quality_feature_adversary.py",
+      "bytes": 6644,
+      "sha256": "ec161e3a3f795e6ff5ec48e314038df4a0c61e505a15a416fe2b199804e814a0",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_quality_strata_gate.py",
+      "source": "scripts/single19_quality_strata_gate.py",
+      "bytes": 5726,
+      "sha256": "add2dbfc1d36c324bce381e300b09973e6a78dd0b08a9b18b3082b9ffe91c5fd",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_resolution512_independent_audit.py",
+      "source": "scripts/single19_resolution512_independent_audit.py",
+      "bytes": 6296,
+      "sha256": "c44d6e4e396f8cbc6e6d12413cb12b5d4051659af12b0370af7f78461b9a0986",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_resolution512_pipeline.py",
+      "source": "scripts/single19_resolution512_pipeline.py",
+      "bytes": 7782,
+      "sha256": "115fdbbe25c78b7a543d859bf15d4cd9f06f1b923dfe9443f200606b72e7b891",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_resolution_finetune.py",
+      "source": "scripts/single19_resolution_finetune.py",
+      "bytes": 13968,
+      "sha256": "69aaeac65c586183bc97106b80df24ca25c13043c4c1ad404b9027f9937e6256",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_sam_feasibility.py",
+      "source": "scripts/single19_sam_feasibility.py",
+      "bytes": 3775,
+      "sha256": "3051a80347b15803c4ff5d195bca6992746abd05980c562802c03d4ace3117e1",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_sam_gate.py",
+      "source": "scripts/single19_sam_gate.py",
+      "bytes": 12369,
+      "sha256": "ad3204de44c92c34124caffb43cd754df66a4d20162edf3da8a4671db760cb70",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_sam_launch.py",
+      "source": "scripts/single19_sam_launch.py",
+      "bytes": 2179,
+      "sha256": "619ab940ec57e1c6f0c5a47e5c1efd049225de7520376751337610bf6ead730c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_topology_cache_audit.py",
+      "source": "scripts/single19_topology_cache_audit.py",
+      "bytes": 4879,
+      "sha256": "a55cbd36d669a19a1ec8b3fd2123b0b9626e7b6548a07523d3ef1a18fa667c88",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_topology_csr_benchmark.py",
+      "source": "scripts/single19_topology_csr_benchmark.py",
+      "bytes": 4944,
+      "sha256": "67fa2a17f8c9b9a46a56572ca55313d02e2c3fe90367f2ea29661e7a8a1536f6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_topology_csr_retry.py",
+      "source": "scripts/single19_topology_csr_retry.py",
+      "bytes": 1750,
+      "sha256": "d53b1873d1d710694259d3662f298837038d564b865c9237c43209e4140a0190",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_topology_extract_compact.py",
+      "source": "scripts/single19_topology_extract_compact.py",
+      "bytes": 5840,
+      "sha256": "80fcfe93aa739cb7b54d836976607153974b39397c8f9f850757e056948a852a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_topology_feasibility.py",
+      "source": "scripts/single19_topology_feasibility.py",
+      "bytes": 3154,
+      "sha256": "93f5c0c5fc656ca488466d849985b43c65b2a47a79ba5bf942ffa1aaf1570c7d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_topology_gate.py",
+      "source": "scripts/single19_topology_gate.py",
+      "bytes": 14710,
+      "sha256": "13ca54e4868c80057479af89350e20669fb5d45b7f0cd9f88fd11a12facb2527",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_topology_largest.py",
+      "source": "scripts/single19_topology_largest.py",
+      "bytes": 1431,
+      "sha256": "3f62a61eb17fc8d80226ca6399f1d866a6ffc204f393ce7530c14b4866ef0eb5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_topology_nonmanifold_audit.py",
+      "source": "scripts/single19_topology_nonmanifold_audit.py",
+      "bytes": 1077,
+      "sha256": "61ecd639bfcf395f5606fdccdb20b1bc9a85ab11f6cc71aaed2599f6b9d2c84e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_topology_resume.py",
+      "source": "scripts/single19_topology_resume.py",
+      "bytes": 5845,
+      "sha256": "ad3eadae2642dae8045a4fbd38c5cae50458765d55ad69e77a775f5caa25f735",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_topology_saved_audit.py",
+      "source": "scripts/single19_topology_saved_audit.py",
+      "bytes": 3352,
+      "sha256": "d54d7e2b2d087dee66454ef6a7dbb3a6fff142b52e43bb07f9ccb51db38e2a83",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_trellis_encoder_smoke.py",
+      "source": "scripts/single19_trellis_encoder_smoke.py",
+      "bytes": 5258,
+      "sha256": "362741cc142cf6fc0372655fac9026cea74da6e241e73d3d12b8a2f5ce42662a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_trellis_encoder_timeout_audit.py",
+      "source": "scripts/single19_trellis_encoder_timeout_audit.py",
+      "bytes": 3017,
+      "sha256": "cc1c3faf2a17d1cd412a6f9f27976e7647c38ce4b3e5d2cef2de323dcbc2378d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_trellis_voxel_feasibility.py",
+      "source": "scripts/single19_trellis_voxel_feasibility.py",
+      "bytes": 6098,
+      "sha256": "b10892be9610aa1c55b83bd820db74dd967c1dc065293b8d70f671f10f435783",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_triposg_cpu_feasibility.py",
+      "source": "scripts/single19_triposg_cpu_feasibility.py",
+      "bytes": 3185,
+      "sha256": "51feabb9e0aeb49adbb5c1783210ed37070fb8063e33068f48a4fd3594a12025",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_uni3d_cpu_probe.py",
+      "source": "scripts/single19_uni3d_cpu_probe.py",
+      "bytes": 3110,
+      "sha256": "8731901517779d228a50f7eb10318c6e616072303108a649dd3fdbbb9883e7c6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_uni3d_grouping_probe.py",
+      "source": "scripts/single19_uni3d_grouping_probe.py",
+      "bytes": 2317,
+      "sha256": "010cba835b2ecf96fab8c07723ebb9dacb7dbfa403a4c4800ea7ea24ff1a802c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_updated_f1_diagnosis.py",
+      "source": "scripts/single19_updated_f1_diagnosis.py",
+      "bytes": 3632,
+      "sha256": "7e92c49697a35c23864ab73f16ebb28267dc38ab1b589a99dd8294a7967ee9c9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_view_mil_aux.py",
+      "source": "scripts/single19_view_mil_aux.py",
+      "bytes": 6620,
+      "sha256": "9dc55bba099213705dc9c2624cefc7d0e45425f90977e4ef9bbfd1375ecf5f0f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_view_pool_gate.py",
+      "source": "scripts/single19_view_pool_gate.py",
+      "bytes": 7758,
+      "sha256": "daf08c9e7d5e192dae775c1ace41c2a06a1a275b1f9c4ca35e51ad864493bb40",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_visual_geo_gate.py",
+      "source": "scripts/single19_visual_geo_gate.py",
+      "bytes": 7330,
+      "sha256": "3fe08e6cfbdb1dceddb5076de3f0cb325574e92b154fa9eac7eae7d21b728d65",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_visual_geometry_aux.py",
+      "source": "scripts/single19_visual_geometry_aux.py",
+      "bytes": 7329,
+      "sha256": "10861f366074ac4cc28f65ca93b1d8ce218ab9baac73ef72ff286f04e71dec4c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/single19_visual_geometry_aux_replay.py",
+      "source": "scripts/single19_visual_geometry_aux_replay.py",
+      "bytes": 4403,
+      "sha256": "beb4b156790cf38ce3ce0372c88e5b642a06543a6a73a4440c6dbda77ad35c29",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/smoke_dinov3_training.py",
+      "source": "scripts/smoke_dinov3_training.py",
+      "bytes": 1609,
+      "sha256": "f90c86ec16d2937fb0b3f18ceecab7487f13c8b7a9ce4eecca012f93ce996072",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/smoke_tabicl.py",
+      "source": "scripts/smoke_tabicl.py",
+      "bytes": 2145,
+      "sha256": "87382925845f1c71754c86f9495be1dc14e2a4b963cd4b015d5522c74b119c0d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/smoke_training.py",
+      "source": "scripts/smoke_training.py",
+      "bytes": 2851,
+      "sha256": "cef26547d3ebf93918628c23b0319bd8da39a0ea99007c8dbfa80b034b64c54a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/spatial_siglip_adaptation_controlled.py",
+      "source": "scripts/spatial_siglip_adaptation_controlled.py",
+      "bytes": 9961,
+      "sha256": "3271028e07ef83ab9eae098bd65b58bc2544acfdf714f9361c73fd4eabf43c1d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/split_colab_bundle.py",
+      "source": "scripts/split_colab_bundle.py",
+      "bytes": 513,
+      "sha256": "75b3f3504e38c5b7b01100b671a36ad528fdadf17ed66ea6cb2d787dcf1964d8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/strong_complementarity.py",
+      "source": "scripts/strong_complementarity.py",
+      "bytes": 5871,
+      "sha256": "ee6690f3ea2b16af3dadbc68ba1fe6b55f7e8ae1a2fb4baff3d8a56a449036e4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/strong_complementarity_corrected.py",
+      "source": "scripts/strong_complementarity_corrected.py",
+      "bytes": 6158,
+      "sha256": "5408cdc9b44f7ef7a88b8e13451b46aadc0989fd8d2f98169b34c435a9eac07c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/strong_complementarity_v2_replay.py",
+      "source": "scripts/strong_complementarity_v2_replay.py",
+      "bytes": 7335,
+      "sha256": "b0100c31374383ea53a96eee800f899c3ec5ee905672b187eef493d83e6c8f84",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/strong_full_oof_stacking.py",
+      "source": "scripts/strong_full_oof_stacking.py",
+      "bytes": 6745,
+      "sha256": "a8a8d32fc032b8d06f4e31291c36e82f82b67085f3556d5b0efd7f67e0ebee99",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/supervise_nested_seven_r02.py",
+      "source": "scripts/supervise_nested_seven_r02.py",
+      "bytes": 8009,
+      "sha256": "02f76772f1cc30669ff2ce234a6a9d4d3589fa5eff084105503aa91fb9909dd4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/supervise_nested_seven_r03.py",
+      "source": "scripts/supervise_nested_seven_r03.py",
+      "bytes": 9709,
+      "sha256": "ee70fc63cdaca6646ffb3f60eaed22a46182c1ebc0907fc019bf016de765d074",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train.py",
+      "source": "scripts/train.py",
+      "bytes": 9548,
+      "sha256": "4dacf113188e0dbca9c94450b32ab0e80bb1f7b6cc894754a80d3327b3ba6dab",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_conditional_patchmaps.py",
+      "source": "scripts/train_conditional_patchmaps.py",
+      "bytes": 8675,
+      "sha256": "846ac50ba55691860dad5caf807cb5e7a7ed328234d9c0f5e1b2faefe483490f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_dgcnn_multilabel.py",
+      "source": "scripts/train_dgcnn_multilabel.py",
+      "bytes": 5487,
+      "sha256": "f64178ddaafbf68c5f98087e032ee9cfaf8db21305b02e997b3a6943f6440a2a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_dino_patch_normality.py",
+      "source": "scripts/train_dino_patch_normality.py",
+      "bytes": 17588,
+      "sha256": "58de91162b728b3383c882462863df312dbca9167f3ec0e01e6a19cf75141384",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_frozen_views.py",
+      "source": "scripts/train_frozen_views.py",
+      "bytes": 6727,
+      "sha256": "2b7bd3402ea888908fc815579dc3a6e986c34aaef71146e9e3ff4ed81ed7ca9f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_full_refit.py",
+      "source": "scripts/train_full_refit.py",
+      "bytes": 8226,
+      "sha256": "ad4ebe4ca8326b555ad7ccd5e34c9d6ff0f10d62c1f777ac6bb584d3993e0f9a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_geometry.py",
+      "source": "scripts/train_geometry.py",
+      "bytes": 4299,
+      "sha256": "d5df75d1591ad53e3a08244a32715664fa789a36fa694f3a03c8cb95deba9d84",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_geometry_global_full_refit.py",
+      "source": "scripts/train_geometry_global_full_refit.py",
+      "bytes": 8549,
+      "sha256": "76e0b30e0327c7e0b7f70780b79f60584711684648dec227051d7ae7d7a1b9c9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_geometry_v2_oof_refit.py",
+      "source": "scripts/train_geometry_v2_oof_refit.py",
+      "bytes": 6757,
+      "sha256": "7b7b2d2ef926538fa0d1f40e64481281945bf69ea7cdfdebb031c17a3b071528",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_global_area_geom2_oof_refit.py",
+      "source": "scripts/train_global_area_geom2_oof_refit.py",
+      "bytes": 9817,
+      "sha256": "c3aa64355f037e059b5860a0a95ecdf3ff69e62bbfff95c718e8ea0d9fb9c61f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_meshnet_gate.py",
+      "source": "scripts/train_meshnet_gate.py",
+      "bytes": 4941,
+      "sha256": "bba82d1e55f2b3273b77027606072e7b043ad9cb274ee48c422cc6049cd775f3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_new_signal_oof_refit.py",
+      "source": "scripts/train_new_signal_oof_refit.py",
+      "bytes": 13205,
+      "sha256": "5fe69e8728d28f0a0338f93e2fec810498a4f0b3fc01877a2f92dee24b2baae3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_new_signal_oof_refit_v2.py",
+      "source": "scripts/train_new_signal_oof_refit_v2.py",
+      "bytes": 13747,
+      "sha256": "6a934a51a3baa16a13d410f307c9be3ffdda0df1ed8e3c22932d197da54d6fc8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_stat_fusion.py",
+      "source": "scripts/train_stat_fusion.py",
+      "bytes": 7696,
+      "sha256": "442993fa117ca7a8893cea28c1fd6826a14526391096692cb48e182a30eb9fa4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/train_v2.py",
+      "source": "scripts/train_v2.py",
+      "bytes": 17596,
+      "sha256": "04dc7f975a81247feb26f63362e8e113feabdeb96196bb5b57f9ce6e261dc8f9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/unify_experiment_paths.py",
+      "source": "scripts/unify_experiment_paths.py",
+      "bytes": 4627,
+      "sha256": "e91f455a94195349b6b4fb3ec4d17f4bc0b1b5b7a6bc6c960b9b7ce5c013e792",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/upload_full_refit_colab.py",
+      "source": "scripts/upload_full_refit_colab.py",
+      "bytes": 3562,
+      "sha256": "f4eeeebb79590b94c7fa8d8a14ad0f4646862f09616ad33b7ff72cda60541c04",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/validate_submission.py",
+      "source": "scripts/validate_submission.py",
+      "bytes": 1647,
+      "sha256": "7afe3c686d746be759700e6e491ce68d743c40b342edd1f692c052559214caa7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/visual_lora_head_control.py",
+      "source": "scripts/visual_lora_head_control.py",
+      "bytes": 8116,
+      "sha256": "35447b24a16d42879635b844387ec1e67b7af1a57326c52ac658bd453ae3ae75",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/visual_lora_screen.py",
+      "source": "scripts/visual_lora_screen.py",
+      "bytes": 14188,
+      "sha256": "24cbf3d859caf0f935501f5eef3fcc89df0590a6cfab3f09b71161a2c366b897",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/vlm_catboost_expert_complementarity.py",
+      "source": "scripts/vlm_catboost_expert_complementarity.py",
+      "bytes": 7828,
+      "sha256": "7b9f3ada57716c0698d52ca72bfbb780544ae18586f553cf6f611abca8fcbdd8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/vlm_multiview_inputs.py",
+      "source": "scripts/vlm_multiview_inputs.py",
+      "bytes": 5828,
+      "sha256": "061084f573ac5573c8d31ae0ea810e74196321c22281e515be37534b93463f9d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/vlm_projection_precision.py",
+      "source": "scripts/vlm_projection_precision.py",
+      "bytes": 9622,
+      "sha256": "27211715227d7468f01ab8ba33c6b62f168e56e236db304134b820970b5f371f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/vlm_qwen3vl4b_catboost_screen.py",
+      "source": "scripts/vlm_qwen3vl4b_catboost_screen.py",
+      "bytes": 10703,
+      "sha256": "064b911e8db7fca6da75a90395c43fc9a1e3e07849f060829aa42b08060b1417",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/vlm_qwen_catboost_screen.py",
+      "source": "scripts/vlm_qwen_catboost_screen.py",
+      "bytes": 8834,
+      "sha256": "6050d8df0021674230393e547c0ff45f0158364ec0a6b2636636b5f5797c53c7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/vlm_sft_expert_complementarity.py",
+      "source": "scripts/vlm_sft_expert_complementarity.py",
+      "bytes": 5913,
+      "sha256": "f4e017257ebac458c28473ca5f98f54a52e183bc5a1d26ae4af21cf84c730588",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/vlm_sft_feasibility.py",
+      "source": "scripts/vlm_sft_feasibility.py",
+      "bytes": 17452,
+      "sha256": "b43ed730c2a5686f5c747ba9138972a5d37f4ea21f858d0c94f06100929a7b29",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/vlm_sft_packed.py",
+      "source": "scripts/vlm_sft_packed.py",
+      "bytes": 17424,
+      "sha256": "d37a9ebbc51df6e1666a3e13b49d857761a42998e34bc3a6f17f50ad1f835d5c",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/vlm_sft_screen.py",
+      "source": "scripts/vlm_sft_screen.py",
+      "bytes": 13478,
+      "sha256": "c8439b07870f1244b2ca5a817a126e53dcbce8883fc95b9f3568707f93374af0",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "scripts/winding_number_probe.py",
+      "source": "scripts/winding_number_probe.py",
+      "bytes": 8186,
+      "sha256": "51ef0fa7bb88f83dd665bcb51fecf70a669fe885036db6ca77e1f8059390321e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/__init__.py",
+      "source": "src/__init__.py",
+      "bytes": 50,
+      "sha256": "e3249072d5cc20c5e0690c54b99dfdbd709775e8b0ce26d422874412b28e6e17",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/block_calibration.py",
+      "source": "src/block_calibration.py",
+      "bytes": 1955,
+      "sha256": "c2b15d8ed2f7d319e04e44b193c2c6a734a05b78111c35ec98f2c6855f824412",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/block_calibration_v2.py",
+      "source": "src/block_calibration_v2.py",
+      "bytes": 5134,
+      "sha256": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/calibration_thresholds.py",
+      "source": "src/calibration_thresholds.py",
+      "bytes": 3380,
+      "sha256": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/calibration_workflow_v2.py",
+      "source": "src/calibration_workflow_v2.py",
+      "bytes": 3197,
+      "sha256": "d648364339dda823b150904b92817dab10a3026f977e33bba72eeb280878faa6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/config.py",
+      "source": "src/config.py",
+      "bytes": 366,
+      "sha256": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/data.py",
+      "source": "src/data.py",
+      "bytes": 4328,
+      "sha256": "a4e0717bf02d4c6c5e8c2eb8762cbd12a4ed96bf11412c0af7605150601df93b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/data_v2.py",
+      "source": "src/data_v2.py",
+      "bytes": 3676,
+      "sha256": "396baeaec83fad0cb45aafe6579ec14af5d89a917e2a422ccbea70b21f116bbb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/dense_topk_mil.py",
+      "source": "src/dense_topk_mil.py",
+      "bytes": 2432,
+      "sha256": "4ebb48f07a4ab66004dc4c4b876d14a51d8e8c4928bff00c2760c11cdb3f77b4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/dgcnn_encoder.py",
+      "source": "src/dgcnn_encoder.py",
+      "bytes": 2776,
+      "sha256": "564433e93a555797e8f132ef3067d6c2ad507e923f99dbfa9be07ca342e86694",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/dino_patch_normality.py",
+      "source": "src/dino_patch_normality.py",
+      "bytes": 3198,
+      "sha256": "654dcfa37797836cf52e5dd52d85824d025a5873d78742615b3ba99201b18444",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/dino_stat_net.py",
+      "source": "src/dino_stat_net.py",
+      "bytes": 2150,
+      "sha256": "6c6d2dbe9e33fe8d4a678b9dc91405c2afef91c955b249ff2bf53b7984019f5e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/dino_stat_net_v2.py",
+      "source": "src/dino_stat_net_v2.py",
+      "bytes": 2175,
+      "sha256": "52dc8dff60934a2176994c9eaea53bed5923ef76486b565c3d238c3777fc2209",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/dino_visual_lora.py",
+      "source": "src/dino_visual_lora.py",
+      "bytes": 2841,
+      "sha256": "2f43782c51959866e11f183ff2fdb39613eef424b42b12a543b61c6e8319d418",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/explain.py",
+      "source": "src/explain.py",
+      "bytes": 1221,
+      "sha256": "394f4517ea9095edc2b8ab462ef88cfa7c3c3e2d10c02cd299c6ceec1a4d6c96",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/fast_surface_boundary_features.py",
+      "source": "src/fast_surface_boundary_features.py",
+      "bytes": 4543,
+      "sha256": "0bef34824941a9757c2fd4404539eac4ea1fc3020db1cf212696ac2696083f89",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/features.py",
+      "source": "src/features.py",
+      "bytes": 8744,
+      "sha256": "340237d234d34bf9458d1e8902ddd9082a4203437fc040f7d0b3d3dc8d6ae543",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/flat_smooth_raster.py",
+      "source": "src/flat_smooth_raster.py",
+      "bytes": 5515,
+      "sha256": "b6e9cfa95332c777f1fff96af38b283dd07437ea38b27cf6f997a56e1096d097",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/foreground_crop.py",
+      "source": "src/foreground_crop.py",
+      "bytes": 1151,
+      "sha256": "8cbc7cf5d180dfd2caecf1958344501ec363731a5e0ae1258d18b10df8272ecb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/frozen_view_head.py",
+      "source": "src/frozen_view_head.py",
+      "bytes": 8893,
+      "sha256": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/frozen_view_head_v2.py",
+      "source": "src/frozen_view_head_v2.py",
+      "bytes": 433,
+      "sha256": "e2e6768f1509219c7960184d7cdfdecbbcbe4bf591936755e36916b815175625",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/inference_contract.py",
+      "source": "src/inference_contract.py",
+      "bytes": 2487,
+      "sha256": "defe84d810d9af4a7ab40b7f4bf9728196172f799c3e5d954182a5da1dcc59f6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/inference_preflight.py",
+      "source": "src/inference_preflight.py",
+      "bytes": 5244,
+      "sha256": "da3fc2fd081c1cca02046d3822bb9be9e279299dcb2a4273ef2ed077b5c3a454",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/input_contracts.py",
+      "source": "src/input_contracts.py",
+      "bytes": 2843,
+      "sha256": "a8b7dd88dfed057a5eec9983c0e2ed51cc8dd6ca8f92dc8101fe3556750ee978",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/label_schema.py",
+      "source": "src/label_schema.py",
+      "bytes": 1619,
+      "sha256": "5968123dd54e60bc7b19f4f1f03a9ed03f1c678dd7d06f73d587cbe5b21dd1f4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/mesh_face_features.py",
+      "source": "src/mesh_face_features.py",
+      "bytes": 1740,
+      "sha256": "193845da69645be68e6d4a038feeff698cea1a6819b068fa02a216fda4f52a81",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/mesh_geometry_v2.py",
+      "source": "src/mesh_geometry_v2.py",
+      "bytes": 5855,
+      "sha256": "cfc19c2d57eabcb6ebf435f0c71d4cffa0d4a4c3077a7781a007419610a8cd0e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/metrics.py",
+      "source": "src/metrics.py",
+      "bytes": 2330,
+      "sha256": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/model.py",
+      "source": "src/model.py",
+      "bytes": 2279,
+      "sha256": "82488252b5cfdc9bdb861d00b84f1f131f7bedc5df36dcd30ddc1e3222d14678",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/native_normal_raster.py",
+      "source": "src/native_normal_raster.py",
+      "bytes": 4121,
+      "sha256": "55740a4cf200bed13cbb4d4c70ca4df3a0ec22ba9eead5200c15de265761b243",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/nested_seven_contract.py",
+      "source": "src/nested_seven_contract.py",
+      "bytes": 4029,
+      "sha256": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/normal_reflection.py",
+      "source": "src/normal_reflection.py",
+      "bytes": 1902,
+      "sha256": "6df4127d5ea83e8932a3fcd3ba9444f2f67d4cbc83b9bb42679b03a4f8deb464",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/normal_shading.py",
+      "source": "src/normal_shading.py",
+      "bytes": 650,
+      "sha256": "6e062fc3ef7bebc25daaf251ba0243bdc7e1e47609d0072a0c7a6ff346fa481e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/openshape_features.py",
+      "source": "src/openshape_features.py",
+      "bytes": 1570,
+      "sha256": "fc860b46ae9e9ec8aa1f9e2f9c9e49d11053d22b04a4650209c4953689c72cc3",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/paqa_features.py",
+      "source": "src/paqa_features.py",
+      "bytes": 10732,
+      "sha256": "51454ec62d36462c2f0fbfc7730a68a07a10a7fe2f7c2efec2c586ac16b50552",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/paths.py",
+      "source": "src/paths.py",
+      "bytes": 1430,
+      "sha256": "75048810e549ac7301ace918cc9b9a95cf1aa3e7605b1c6afd3c915bdf608bc8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/paths_v2.py",
+      "source": "src/paths_v2.py",
+      "bytes": 957,
+      "sha256": "8507bf5bd5675cc08534f029c74c569510c012b04bf894790e6776c02421d049",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/point_patch_encoder.py",
+      "source": "src/point_patch_encoder.py",
+      "bytes": 2776,
+      "sha256": "74233fe32ca50cebbf8623736724e79da3d6811b470530012aff505e7d4a8551",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/precision_contract.py",
+      "source": "src/precision_contract.py",
+      "bytes": 3150,
+      "sha256": "869fcf445c416d332e334cd92d0c16583762481088f768d0e5e98d1895308759",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/prediction_inputs.py",
+      "source": "src/prediction_inputs.py",
+      "bytes": 3697,
+      "sha256": "bc6510242e420c3410818b54b32fd5226e8eb7656576ccfc0d3994bd7f0584ea",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/pretrained_policy.py",
+      "source": "src/pretrained_policy.py",
+      "bytes": 1257,
+      "sha256": "7de4974afad380fe3d54e3c63bee9f6329de3c7dd5a0ecdb85ccb676ac467a37",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/primitive_features.py",
+      "source": "src/primitive_features.py",
+      "bytes": 2244,
+      "sha256": "87e7636f6ad851d74b009de9a1a07d00ed7ce57b25c6ee6cc9c476e5c00b42bf",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/quality_ranking.py",
+      "source": "src/quality_ranking.py",
+      "bytes": 720,
+      "sha256": "8ceb390f1c34d71c73cedd2b9ae064127b1fd16363bdd2cd1398d75e3f2fef0d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/quality_sample_weights.py",
+      "source": "src/quality_sample_weights.py",
+      "bytes": 1332,
+      "sha256": "b7e17805272c6caa18f58f1b92977f6162c13a2ffd33c6273454906c0df18e03",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/reflection_protocol.py",
+      "source": "src/reflection_protocol.py",
+      "bytes": 827,
+      "sha256": "45346d7466500214c647f2a91076190e446c5c283919dcfaf6be7634557cae6d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/self_intersections.py",
+      "source": "src/self_intersections.py",
+      "bytes": 3681,
+      "sha256": "e1f21a08966253394481b3f8572c5babfee8c4097d031f22fada6db2b0fe42fe",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/shape_distributions.py",
+      "source": "src/shape_distributions.py",
+      "bytes": 1214,
+      "sha256": "6defb9ebf0321c5663a9a20d991ae92c586d64f89ce80804952205d44da6f092",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_camera_raster.py",
+      "source": "src/single19_camera_raster.py",
+      "bytes": 2087,
+      "sha256": "06c20ea1bb3286e701a4ab708972b4d7139d90d19dc2f97f508b101458ca8bb9",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_dense.py",
+      "source": "src/single19_dense.py",
+      "bytes": 4362,
+      "sha256": "da2d958551a4493fa8acfcf420fb2647c25cd50c8d8ff0e46cd3860b70082ddb",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_domain.py",
+      "source": "src/single19_domain.py",
+      "bytes": 5209,
+      "sha256": "f3a96e5c8bc4a0b2196eb37319ef11ee95edea969111c19e8f8784ad76caeca6",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_dora_raw_policy.py",
+      "source": "src/single19_dora_raw_policy.py",
+      "bytes": 5316,
+      "sha256": "9504fd7c7f4cbfe1d720fa6e5df16dcd9d0e6ae954c5eb6a3966c9a99fa80d37",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_dora_sampling.py",
+      "source": "src/single19_dora_sampling.py",
+      "bytes": 3274,
+      "sha256": "fc7d573758e426531b52c374a835519cb5c9c7b6581e6aaed8bad555861b8856",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_fcgf_cpu.py",
+      "source": "src/single19_fcgf_cpu.py",
+      "bytes": 1788,
+      "sha256": "38037c37294078a7e336d233ba5f12a417aae5e7083c538af830e9f6cd216bb2",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_gpu_lease.py",
+      "source": "src/single19_gpu_lease.py",
+      "bytes": 3585,
+      "sha256": "e4c5b2e4d04a6bf26eacb16c48d93857785c74710a10645ccb6ab66a86daacbf",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_openshape_cache.py",
+      "source": "src/single19_openshape_cache.py",
+      "bytes": 3916,
+      "sha256": "07d1901555ef02271d0c579dc35c9b9fdd68efb5fcd855ea14a7c18b4b44456b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_openshape_gate.py",
+      "source": "src/single19_openshape_gate.py",
+      "bytes": 3538,
+      "sha256": "7d121a0761d51c2d47a4bda93d396f077d501c489b323deb663fdaf4e9fb6a23",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_patch_pool.py",
+      "source": "src/single19_patch_pool.py",
+      "bytes": 720,
+      "sha256": "9352c221efefa4f38d068252af4cbb257d6419ddb3b079cf22d090070fbffe0b",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_pointmamba_cpu.py",
+      "source": "src/single19_pointmamba_cpu.py",
+      "bytes": 2138,
+      "sha256": "c848f6b4386fb0aaf5f704a0b5d3abb8a41138c52845a49f69d134e1ec501f59",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_pointsam_cpu.py",
+      "source": "src/single19_pointsam_cpu.py",
+      "bytes": 4464,
+      "sha256": "94bf863a565c063f7d65e86e0aed37bc9d43ef9854663b94ed4337a44c89c845",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_ptv3_cpu.py",
+      "source": "src/single19_ptv3_cpu.py",
+      "bytes": 4316,
+      "sha256": "3e3c3bbd0efab4b63d02f69220d7e61ef4a07b3a122283e696f183264556386e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_quality_curriculum.py",
+      "source": "src/single19_quality_curriculum.py",
+      "bytes": 1021,
+      "sha256": "98c3c9ad149839a69bb688620f387e6ba4833d3d1a16f90d6fdbc258a7f228f0",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_quality_feature_adversary.py",
+      "source": "src/single19_quality_feature_adversary.py",
+      "bytes": 1259,
+      "sha256": "f5d04f26b75b89c567cac452bc71d3a5f3678c0251d95b571f629bb5141e6ffd",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_quality_strata.py",
+      "source": "src/single19_quality_strata.py",
+      "bytes": 2145,
+      "sha256": "6c397e122bfd2e5904275971deaf718f9d54a1d91c6407e419fb0696308555bc",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_sam.py",
+      "source": "src/single19_sam.py",
+      "bytes": 2362,
+      "sha256": "6f554edd2c30cc180d448293585745f8586daf68b52d587a6e4331763ee59fe5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_topology.py",
+      "source": "src/single19_topology.py",
+      "bytes": 4422,
+      "sha256": "55b0f255794a9d31ab9fe8720cfd55df1e4e40e8cd3f39b23a8ef17dde18ede4",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_topology_csr.py",
+      "source": "src/single19_topology_csr.py",
+      "bytes": 1531,
+      "sha256": "9d84666a4903085f4e03d9c66c65700b21331b5c2779f8df8e6f7c8a88fdd240",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_topology_head.py",
+      "source": "src/single19_topology_head.py",
+      "bytes": 2988,
+      "sha256": "eeb9bef6750cb2ac50c981bbb371cbf6ff1b4232a3edfdd554817bf203434dbe",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_trellis_voxel.py",
+      "source": "src/single19_trellis_voxel.py",
+      "bytes": 6576,
+      "sha256": "ca1b6881161fde8fff99a39b35ba2d441d90abab62928cc42d7f7a21f3546ecc",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_triposg_preprocess.py",
+      "source": "src/single19_triposg_preprocess.py",
+      "bytes": 2270,
+      "sha256": "db26552bf1782f79d1a784a017d9781ec0cf229b596791648a482520409b05f5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_uni3d_checkpoint.py",
+      "source": "src/single19_uni3d_checkpoint.py",
+      "bytes": 1065,
+      "sha256": "3e94e124dcdba110ba0f6a7e04aac9bd28cd1f8226cc1a38ef57e76616a3fe4a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_uni3d_grouping.py",
+      "source": "src/single19_uni3d_grouping.py",
+      "bytes": 2923,
+      "sha256": "428183a8c7ee9f253565a9be043d27ea957bdc0e110d44eb14a107b818942e5a",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_view_mil_aux.py",
+      "source": "src/single19_view_mil_aux.py",
+      "bytes": 1307,
+      "sha256": "bf2c0a96269c4a0dfa7291d8b5c7469a46c30aec90fb2f976cba042088acb5da",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_view_pool.py",
+      "source": "src/single19_view_pool.py",
+      "bytes": 1491,
+      "sha256": "79cd12780de59e5cfa87e0890a4d2791e94a129a91634be7687a99553130dcc5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_visual_geo_gate.py",
+      "source": "src/single19_visual_geo_gate.py",
+      "bytes": 1530,
+      "sha256": "18673a7009205564569a934af3540284d7fb8620b2e92aada9f31759b43cc27d",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/single19_visual_geometry_aux.py",
+      "source": "src/single19_visual_geometry_aux.py",
+      "bytes": 1199,
+      "sha256": "19ed7bd5f2279f5e91f1b5e8518d01b4ae6b3359101fe7d662866c3189423ddf",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/spatial_mesh_features.py",
+      "source": "src/spatial_mesh_features.py",
+      "bytes": 1232,
+      "sha256": "782ce00f788ba778801b0f95e7fb40a537fb36db7e596b08766f465f7184cae7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/spatial_visual_lora.py",
+      "source": "src/spatial_visual_lora.py",
+      "bytes": 1936,
+      "sha256": "1ebe079cba47b435169e658763b82764782996c66314a9f271225543b542e86e",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/stat_features.py",
+      "source": "src/stat_features.py",
+      "bytes": 7430,
+      "sha256": "8bfd1cf6649c8cab0ee3508eb6a5ea510ceed41050ec1ca357aaa111193cabc8",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/stat_features_v2.py",
+      "source": "src/stat_features_v2.py",
+      "bytes": 5047,
+      "sha256": "c875fe0c4ce7f3eb90ad18baea6b4487e58fb5e8ea9dc86d0c54e1a0c91d057f",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/surface_boundary_features.py",
+      "source": "src/surface_boundary_features.py",
+      "bytes": 4584,
+      "sha256": "1c6acd22e47930829b6de415d0c0601513bcf560650108ecc72ba1aecdecc2cd",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/tabular_pipeline.py",
+      "source": "src/tabular_pipeline.py",
+      "bytes": 2900,
+      "sha256": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/topology.py",
+      "source": "src/topology.py",
+      "bytes": 2608,
+      "sha256": "5c63d7aea73f4ae4674a314f47a9bbd3b1c3681bf5fb408f8c7b841fbb591dad",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/training_contracts.py",
+      "source": "src/training_contracts.py",
+      "bytes": 1896,
+      "sha256": "1a915a3d73232c71e0a0e49ecd509fbcb3f3b6959c0530595921bd55a4039328",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/view_relations.py",
+      "source": "src/view_relations.py",
+      "bytes": 686,
+      "sha256": "4e5f2a6c2d654e89a6fb049d09244a557efcd8f76a071e1c9482122db7083951",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    },
+    {
+      "path": "src/visual_lora.py",
+      "source": "src/visual_lora.py",
+      "bytes": 2844,
+      "sha256": "6adb160085b65c5ad656b1ac2991041703666b30ecf9651cc45a2997448de3d7",
+      "materialized_regular_file": true,
+      "source_is_symlink": false
+    }
+  ],
+  "total_payload_bytes": 2081088416
+}

@@ -11,10 +11,12 @@ from catboost import CatBoostClassifier
 from torch.utils.data import DataLoader
 
 from src.config import TARGET_COLUMNS, SUBMISSION_COLUMNS
-from src.data import MultiViewDataset, flip_normalized_normal_maps
+from src.data import flip_normalized_normal_maps
+from src.data_v2 import MultiViewDatasetStrict as MultiViewDataset
 from src.metrics import enforce_quality_consistency
 from src.inference_preflight import preflight_components
 from src.inference_contract import validate_legacy_inference_contract
+from src.precision_contract import apply_precision_contract, resolve_precision_contract
 from src.model import MultiViewNet
 from src.paths import resolve_data_root
 from src.prediction_inputs import read_prediction_inputs
@@ -45,7 +47,7 @@ def main():
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--test-ids", help="Authoritative test.csv; defaults to data/test.csv")
     ap.add_argument("--image-only", action="store_true", help="Skip CatBoost blending and use image calibration")
-    ap.add_argument("--disable-tf32", action="store_true", help="Use full FP32 for CUDA matmul and cuDNN; useful for T4 reproduction")
+    ap.add_argument("--disable-tf32", action="store_true", help="Disable TF32 for an unversioned historical replay; must agree with any saved precision contract")
     ap.add_argument("--raw-probabilities-dir", help="Separate raw-probability cache directory; default is the model directory")
     ap.add_argument('--tta-mode', choices=('foreground', 'none', 'legacy'),
                     help='Must agree with the saved OOF calibration')
@@ -54,9 +56,6 @@ def main():
     args = ap.parse_args()
     if args.no_tta and args.tta_mode not in (None, 'none'):
         raise ValueError('--no-tta conflicts with --tta-mode')
-    if args.disable_tf32:
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
     root, models = resolve_data_root(args.data), model_path(args.models)
     checkpoints, cat_folds, calibration_path, checkpoint_metadata = preflight_components(
         models, image_only=args.image_only, include_checkpoint_metadata=True)
@@ -64,8 +63,17 @@ def main():
     requested_tta = 'none' if args.no_tta else args.tta_mode
     tta_mode = validate_legacy_inference_contract(
         config, checkpoint_metadata, ensemble=bool(cat_folds), requested_tta=requested_tta)
+    precision, precision_source = resolve_precision_contract(
+        config, checkpoint_metadata, disable_tf32=args.disable_tf32)
+    apply_precision_contract(precision)
     frame, image_index, geometry = read_prediction_inputs(args.data, root, args.test_ids)
     raw_output = raw_output_directory(models, args.raw_probabilities_dir)
+    (raw_output / 'inference_runtime.json').write_text(json.dumps({
+        'precision_contract': precision, 'precision_source': precision_source,
+        'torch_version': torch.__version__, 'image_tta_mode': tta_mode,
+        'calibration_path': str(calibration_path), 'checkpoints': [str(p) for p in checkpoints],
+        'note': 'Backend flags only; model-internal autocast is a separate setting.',
+    }, indent=2) + '\n', encoding='utf-8')
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu"); image_probabilities = []
     for path in checkpoints:
         saved = torch.load(path, map_location="cpu", weights_only=False)

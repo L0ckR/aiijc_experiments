@@ -1,0 +1,49 @@
+{
+  "input_resolution_regression": {
+    "actual_layout": "authoritative_test_ids(data/AIC_data,data/AIC_data) -> 669 IDs PASS",
+    "tests": "9 input guard tests passed including AIC parent, custom-root isolation, and python -O binary invalid"
+  },
+  "new_or_unpinned_source_sha256": {
+    "experiments/baseline_and_other/reports/20260908_repository_score_fixes_r01/audit_saved_catboost_input_parity.py": "545f3c3e980705f93009d8bbfdc4cf35c0f0bf3e836bb9846a923e6b596efbf1",
+    "scripts/predict.py": "1c7ab9d2713408416ab3ce03f70da5fa156cd73695b87103f02afcd3505f67f1",
+    "scripts/predict_stat_features.py": "0fa67640e3936f8a78561c60ec5cd4b27214e19d442bd5118e8481173e856b74",
+    "scripts/validate_submission.py": "7afe3c686d746be759700e6e491ce68d743c40b342edd1f692c052559214caa7",
+    "src/data_v2.py": "396baeaec83fad0cb45aafe6579ec14af5d89a917e2a422ccbea70b21f116bbb",
+    "src/input_contracts.py": "a8b7dd88dfed057a5eec9983c0e2ed51cc8dd6ca8f92dc8101fe3556750ee978",
+    "src/paths_v2.py": "8507bf5bd5675cc08534f029c74c569510c012b04bf894790e6776c02421d049",
+    "tests/test_input_guards_v2.py": "1a0a86583cfae1049dbb07400029aaf70dad9ff3647c35f42b31b030a556adbc"
+  },
+  "notes": [
+    "No GPU/training/inference run.",
+    "No credentials or Colab files accessed."
+  ],
+  "pinned_runtime_unchanged": [
+    "src/paths.py",
+    "src/data.py",
+    "src/tabular_pipeline.py",
+    "src/config.py"
+  ],
+  "saved_catboost_parity": {
+    "legacy_submission": "stat_legacy_submission.csv",
+    "probabilities": "stat_input_parity.npz",
+    "report": "stat_input_parity.json",
+    "result": "PASS; matrices/probabilities/binaries exact",
+    "strict_submission": "stat_strict_submission.csv",
+    "submission_csv_sha256": "33fd5d4e1bd73b37c56ff4e6fb5f1e31757544f4acfea176ca95c846b2272ebc"
+  },
+  "status": "PASS",
+  "tests": [
+    {
+      "command": "PYTHONPATH=. .venv/bin/python -m unittest discover -s tests -p test_input_guards_v2.py -v",
+      "result": "6 passed"
+    },
+    {
+      "command": "PYTHONPATH=. .venv/bin/python -m unittest discover -s tests -p test_prediction_outputs.py -v",
+      "result": "4 passed"
+    },
+    {
+      "command": "PYTHONPATH=. .venv/bin/python scripts/{predict,predict_stat_features,validate_submission}.py --help",
+      "result": "all CLI help passed"
+    }
+  ]
+}
