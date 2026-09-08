@@ -14,6 +14,8 @@
 | [Полная геометрия v2](../experiments/geometry/reports/20260908_mesh_geometry_v2_all_r02/experiment.json) и [global-area](../experiments/geometry/reports/20260908_stat_global_area_all_r01/experiment.json) | Completed: оба cache9633 готовы; 18 OOF fits и6 full8964 fits. Quality geom2/global: +0.014122/+0.016296 к production; дефекты хуже, оба CI через0. |
 | [Полный Colab replay](../experiments/ensembles/reports/20260908_stat10_colab_execution_r01/experiment.json) | Raw features669 PASS в реальном Colab; DINO fallback исправлен. Локальный raw replay669 дал точные три component CSV и submission. Colab VM потеряна; повторная T4-заявка503, L4/defaultGPU400. Dedicated r03 bootstrap/launcher проверены, remote CSV gate открыт: нет GPU-сессии. |
 
+[Локальный replay с зависимостями Colab](../experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/results.json) **завершён**: RTX4070, Torch2.11/cu128,669объектов за75.20с,0изменённых ячеек и точныйCSV. Программная переносимость проверена; remoteGPU всё ещё не проверена. ВероятностиDINO/SigLIP слегка отличаются от2.14, итоговые ответы — точные.
+
 [Два новых quality-only CSV](../experiments/ensembles/reports/20260908_geometry_quality_candidates_submission_r01/experiment.json) готовы после полного8964 refit: geom2 меняет7 quality-ячеек, global-area4; дефекты точно сохранены. [Локальный raw replay](../experiments/ensembles/reports/20260908_stat10_local_raw_recovery_r01/results.json) воспроизвёл лучший submission побайтово за72.83с после проверок входов.
 
 Матрица замечаний и границы закрытия — [AUDIT_CLOSURE.md](../experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/AUDIT_CLOSURE.md). Лучший подтверждённый LB не изменён: 14.583071.
@@ -1230,3 +1232,9 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 В r03 исправлена ссылка на старый r02 launcher, добавлены отдельная установка зависимостей и запуск с явными аргументами. Проверены три контракта: строгий успех только при boolTrue + integer0, команда именно r03, отсутствие наследованных notebook argv. Архивы/source/config сохраняют прежние SHA. [Команды и подготовка](../experiments/ensembles/reports/20260908_stat10_colab_execution_r03/REMOTE_LAUNCH.md), [фактические попытки GPU](../experiments/ensembles/reports/20260908_stat10_colab_execution_r03/allocation_attempts_resume.json). Новый remote inference не состоялся; оценки и сабмиты не менялись.
 
 [Дополнительная сверка незавершённых пунктов](../experiments/baseline_and_other/reports/20260908_shared_audit_review_r01/REMAINING_GAPS.md): точный nested-повтор семи исторических producers — отдельное исследование минимум84fits, включая60GPU. Его отсутствие явно отражено; имеющийся результат3-source nested не выдаётся за этот повтор.
+
+- [20260908_stat10_local_pinned_recovery_r02](../experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r02/experiment.json): prepared 2026-09-08T08:05:49.253079+00:00; отдельный локальный CUDA runtime с точными Colab-зависимостями. Неизменённый r03 проверит669ответов; это переносимость, без нового обучения или оценки.
+
+- [20260908_stat10_local_pinned_recovery_r03](../experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/experiment.json): prepared 2026-09-08T08:14:20.304887+00:00; повтор послеAF_UNIX path too long в r02. CUDA/pins прошли, теперь TMPDIR=/tmp/s10r03; socket bind проверен, source/модели неизменны.
+
+- [20260908_stat10_local_pinned_recovery_r03](../experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/experiment.json): completed;75.204841с,669объектов,0changedcells, exactsubmissionSHA. r02failure сохранён, shortIPCисправление проверено.

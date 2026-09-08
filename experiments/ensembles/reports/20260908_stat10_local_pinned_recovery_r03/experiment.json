@@ -1,0 +1,83 @@
+{
+  "id": "20260908_stat10_local_pinned_recovery_r03",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Retry exact local Colab-pinned r03 inference with a short AF_UNIX socket path; no changes to weights, predictions, thresholds, source or normalization.",
+  "baseline_id": "20260908_stat10_local_pinned_recovery_r02",
+  "created_at": "2026-09-08T08:14:20.304887+00:00",
+  "updated_at": "2026-09-08T08:18:05.969724+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "669 official test objects; prior fullraw Colab r01 mesh features SHA-pinned; current runtime only669 PNGs SHA-verified",
+    "target": "Exact best-LB submission reproduction; no model training, label access, calibration, or score measurement",
+    "split": null,
+    "seed": 42,
+    "metric": "Exact output comparison, no new challenge score; original score definition10*positive-quality-F1+10*support-weighted-defect-F1",
+    "gate": "boolTrue exact_binary_reproduction, integer0 changed_cells, exact best submission SHA; priorruntime gate unchanged",
+    "runtime_pins": {
+      "torch": "2.11.0",
+      "torchvision": "0.26.0",
+      "timm": "1.0.29",
+      "numpy": "2.5.2",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "catboost": "1.2.10",
+      "scikit-learn": "1.9.0",
+      "Pillow": "12.3.0"
+    },
+    "device": "Local NVIDIA GeForce RTX4070TiSUPER; actual CUDAprobe pending",
+    "limitation": "Local environment-portability experiment does not prove remote Colab hardware execution",
+    "ensemble": {
+      "components": [
+        "full-refit SigLIP",
+        "full-refit DINO",
+        "stat CatBoost"
+      ],
+      "quality_probabilities": "all11 columns .5SigLIP+.5DINO before frozen consistency and threshold",
+      "defect_probabilities": "first10 columns .45SigLIP+.45DINO+.10stat before frozen defect thresholds",
+      "alignment": "669 authoritative IDs sorted and exact11 target columns",
+      "weights_and_recipes_fit": "unchanged historical recipe; no fitting or label read in replay"
+    }
+  },
+  "provenance": {
+    "commit": "3d5367649335905fd49c40ad74bcf6d466acac4c",
+    "runner_sha256": "2abbe958c571f4cf35d4943f1b4b912001250465db8c896ccda6ce839010af4d",
+    "config_sha256": "61c6a39da007be187782b67ba9cdf5e8594a7c46cd93f89949041cf2d6be2c9c",
+    "actual_environment": "/mnt/c/Users/doly2/ai_challenge_artifacts/20260908_stat10_local_pinned_recovery_r02/venv",
+    "ipc_tmpdir": "/tmp/s10r03",
+    "weights_and_payload_source": "/mnt/c/Users/doly2/ai_challenge_artifacts/20260908_stat10_local_pinned_recovery_r02/payload",
+    "execution_change": "TMPDIR/TMP/TEMP=/tmp/s10r03; output new canonical report path; source/model/math identical",
+    "runtime_gate_sha256": "c48777e877f78ea57e5113ba1833419cfe142af3f6de0a80be6e3204e18645d8"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/config.json",
+    "command": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/command.txt",
+    "ipc_preflight": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/ipc_preflight.json",
+    "reused_runtime_gate": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r02/runtime_gate.json",
+    "reused_runtime_packages": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r02/requirements_resolved.txt",
+    "runner": "scripts/reproduce_stat10_from_raw_r03.py",
+    "log": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/train.log",
+    "process": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/process.json",
+    "results": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/results.json",
+    "submission": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/submission.csv",
+    "recipes": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/recipes.json",
+    "runtime_gate_recovery": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/runtime_gate_recovery.json",
+    "gpu_execution_observation": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/gpu_execution_observation.json",
+    "stat_probabilities": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/stat_probabilities.csv",
+    "dino_probabilities": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/dino_probabilities.csv",
+    "siglip_probabilities": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/siglip_probabilities.csv",
+    "status": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/status.json",
+    "independent_audit": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/INDEPENDENT_AUDIT.json"
+  },
+  "observations": [
+    "Registered before inference. Actual short Unix socket bind PASS. Exact dependencies and CUDA probe passed in parent preparation; runtime gate is enforced again by unchanged runner.",
+    "Actual local CUDA inference observed at96% GPU utilization; DINO669 followed by SigLIP669.",
+    "Completed75.204841sec after imports/input preflight; final0 changedcells SHA6f58e5 exact. Component probabilities differ vsTorch2.14: DINO maxabs.00164021456, SigLIP.00211137375; do not claim component byte parity.",
+    "Independent audit PASS: all authoritative IDs and all11 binary columns independently rebuilt; every column matches reference. Raw probability drift explicitly recorded."
+  ],
+  "decision": {
+    "status": "local_pinned_portability_pass",
+    "reason": "All669 final answers and CSV bytes exact. New runtime2.11/cu128 passed; no new training or LB measurement, remotehardware execution still unverified."
+  }
+}

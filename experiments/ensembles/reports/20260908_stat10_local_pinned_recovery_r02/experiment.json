@@ -1,0 +1,58 @@
+{
+  "id": "20260908_stat10_local_pinned_recovery_r02",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Execute unchanged r03 recovery on local RTX4070TiSUPER with exact prior Colab dependency pins; test runtime portability distinct from completed localTorch2.14 replay.",
+  "baseline_id": "20260908_stat10_local_raw_recovery_r01",
+  "created_at": "2026-09-08T08:05:49.253079+00:00",
+  "updated_at": "2026-09-08T08:14:20.304887+00:00",
+  "state": "historical",
+  "execution_status": "failed",
+  "protocol": {
+    "data": "669 official test objects; prior fullraw Colab r01 mesh features SHA-pinned; current runtime only669 PNGs SHA-verified",
+    "target": "Exact best-LB submission reproduction; no model training, label access, calibration, or score measurement",
+    "split": null,
+    "seed": 42,
+    "metric": "Exact output comparison, no new challenge score; original score definition10*positive-quality-F1+10*support-weighted-defect-F1",
+    "gate": "boolTrue exact_binary_reproduction, integer0 changed_cells, exact best submission SHA; priorruntime gate unchanged",
+    "runtime_pins": {
+      "torch": "2.11.0",
+      "torchvision": "0.26.0",
+      "timm": "1.0.29",
+      "numpy": "2.5.2",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "catboost": "1.2.10",
+      "scikit-learn": "1.9.0",
+      "Pillow": "12.3.0"
+    },
+    "device": "Local NVIDIA GeForce RTX4070TiSUPER; actual CUDAprobe pending",
+    "limitation": "Local environment-portability experiment does not prove remote Colab hardware execution"
+  },
+  "provenance": {
+    "commit": "3d5367649335905fd49c40ad74bcf6d466acac4c",
+    "runner_sha256": "19a9a93b3b1f7996630ef1cf6f52484d6644e4e35d8797559361a5066ca167d0",
+    "config_sha256": "ff20ae7dc9e651eb38bf202c3f5d959b65c052e9998bd13bb212b0d08d539992",
+    "replay_config_sha256": "3f064b033d7d92205d69974fabad9305cfdd332e42c8d155058587f53c15e40d",
+    "validation": "local pure acceptance test PASS; Colab launcher3 unittest tests PASS; pytest absent",
+    "external_path_exception": "Isolated runtime/workdir on Windows disk due<1GB free Linux; canonical reports in repository. No original weights/config modified."
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r02/config.json",
+    "replay_config": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r02/replay_config.json",
+    "command": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r02/command.txt",
+    "runner": "scripts/run_local_pinned_stat10_recovery.py",
+    "log": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r02/train.log",
+    "status": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r02/status.json",
+    "process": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r02/process.json",
+    "runtime_install_log": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r02/runtime_install.log"
+  },
+  "observations": [
+    "Prepared before execution; this is inference verification, not training or an improvement claim.",
+    "Supervisor854383 observed live; runtime download/install in progress. CUDA inference has not started yet."
+  ],
+  "decision": {
+    "status": "retry_with_short_ipc_path",
+    "reason": "CUDA and pins PASS, DataLoader AF_UNIX path too long; stopped owned process group854383. No completed prediction or score."
+  }
+}

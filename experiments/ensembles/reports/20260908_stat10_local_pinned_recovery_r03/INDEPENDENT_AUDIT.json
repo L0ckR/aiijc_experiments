@@ -1,0 +1,85 @@
+{
+  "status": "pass",
+  "rows": 669,
+  "columns": [
+    "abstract",
+    "artifacts",
+    "intersection",
+    "lowpoly",
+    "noisy",
+    "open",
+    "partial",
+    "scale",
+    "set",
+    "simple",
+    "quality"
+  ],
+  "authoritative_ids_exact_order": true,
+  "probability_csv_contract": true,
+  "independent_recipe_binary_exact": true,
+  "per_column_changed_vs_reference": {
+    "abstract": 0,
+    "artifacts": 0,
+    "intersection": 0,
+    "lowpoly": 0,
+    "noisy": 0,
+    "open": 0,
+    "partial": 0,
+    "scale": 0,
+    "set": 0,
+    "simple": 0,
+    "quality": 0
+  },
+  "total_changed_vs_reference": 0,
+  "submission_sha256": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+  "reference_sha256": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+  "runtime": {
+    "status": "PASS",
+    "actual": {
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "timm": "1.0.29",
+      "numpy": "2.5.2",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "catboost": "1.2.10",
+      "scikit-learn": "1.9.0",
+      "Pillow": "12.3.0"
+    },
+    "pins": {
+      "torch": "2.11.0",
+      "torchvision": "0.26.0",
+      "timm": "1.0.29",
+      "numpy": "2.5.2",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "catboost": "1.2.10",
+      "scikit-learn": "1.9.0",
+      "Pillow": "12.3.0"
+    }
+  },
+  "reported_probability_parity": {
+    "stat": {
+      "max_abs": 1.1102230246251565e-16,
+      "mean_abs": 3.9965505193333434e-17
+    },
+    "dino": {
+      "max_abs": 0.0016402145595550421,
+      "mean_abs": 3.849667349218664e-05
+    },
+    "siglip": {
+      "max_abs": 0.002111373753280632,
+      "mean_abs": 5.549361345485879e-05
+    }
+  },
+  "interpretation": "Final 11-column binary/CSV reproduction is exact. Raw DINO/SigLIP probabilities are not numerically identical to the Torch2.14 reference (max abs .00164021456/.00211137375); threshold margins were sufficient to preserve every final bit. This validates pinned-runtime output portability on local RTX, not execution on Colab hardware.",
+  "source_sha256": {
+    "results.json": "bb20ea90eea9b6afccc96c8905b8e914438a634a5a6bcd747d762d4f3b9c5d99",
+    "recipes.json": "6756fa02334b0a7aeb3720247fe8cf05fffab217d34d88c16e43454c77b10a6c",
+    "siglip_probabilities.csv": "efba475a1b7e537d483517782719c0e17b6dd2ee14a8edcd93cc2da2ae7ad79a",
+    "dino_probabilities.csv": "b9de9a1ca2c25d190cccdca83f6f6b0dbcd960abb3aa84e7757f676c8c1d2c95",
+    "stat_probabilities.csv": "0fff0d7bfc5d7b11396cd4dc0df21c8a0f6dd749fe00aee6e12b7d4cd2932250",
+    "submission.csv": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+    "test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2"
+  }
+}

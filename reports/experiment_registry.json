@@ -2307,9 +2307,33 @@
       "registered_at": "2026-09-08T00:27:51.730804+00:00",
       "config_sha256": "02654a3bc60f47f5afe63490e0bf00ce4d4dc7a48926c485ff23732df3170b10",
       "updated_at": "2026-09-08T00:32:10.460607+00:00"
+    },
+    {
+      "id": "20260908_stat10_local_pinned_recovery_r02",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "failed",
+      "report": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r02/experiment.json",
+      "registered_at": "2026-09-08T08:05:49.253079+00:00",
+      "config_sha256": "ff20ae7dc9e651eb38bf202c3f5d959b65c052e9998bd13bb212b0d08d539992",
+      "note": "CUDA/pinsPASS; DataLoader AF_UNIX longTMPDIR failure; no prediction score. Retryr03 short IPC.",
+      "updated_at": "2026-09-08T08:14:20.304887+00:00"
+    },
+    {
+      "id": "20260908_stat10_local_pinned_recovery_r03",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/experiment.json",
+      "registered_at": "2026-09-08T08:14:20.304887+00:00",
+      "config_sha256": "61c6a39da007be187782b67ba9cdf5e8594a7c46cd93f89949041cf2d6be2c9c",
+      "note": "LocalRTX4070, exactColabpins2.11/cu128:669 rows,0 changedcells,75.204841sec, CSV byteexact. GPUremote not verified; no new score.",
+      "updated_at": "2026-09-08T08:18:05.969724+00:00"
     }
   ],
-  "updated_at": "2026-09-08T07:20:15.536592+00:00",
+  "updated_at": "2026-09-08T08:18:05.969724+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -14104,6 +14128,58 @@
           72.8293824630091
         ]
       ]
+    },
+    {
+      "id": "20260908_stat10_local_pinned_recovery_r03",
+      "source": "experiments/ensembles/reports/20260908_stat10_local_pinned_recovery_r03/results.json",
+      "source_sha256": "bb20ea90eea9b6afccc96c8905b8e914438a634a5a6bcd747d762d4f3b9c5d99",
+      "protocol": {
+        "data": "669 official test objects; prior fullraw Colab r01 mesh features SHA-pinned; current runtime only669 PNGs SHA-verified",
+        "target": "Exact best-LB submission reproduction; no model training, label access, calibration, or score measurement",
+        "split": null,
+        "seed": 42,
+        "metric": "Exact output comparison, no new challenge score; original score definition10*positive-quality-F1+10*support-weighted-defect-F1",
+        "gate": "boolTrue exact_binary_reproduction, integer0 changed_cells, exact best submission SHA; priorruntime gate unchanged",
+        "runtime_pins": {
+          "torch": "2.11.0",
+          "torchvision": "0.26.0",
+          "timm": "1.0.29",
+          "numpy": "2.5.2",
+          "scipy": "1.18.1",
+          "pandas": "3.0.5",
+          "catboost": "1.2.10",
+          "scikit-learn": "1.9.0",
+          "Pillow": "12.3.0"
+        },
+        "device": "Local NVIDIA GeForce RTX4070TiSUPER; actual CUDAprobe pending",
+        "limitation": "Local environment-portability experiment does not prove remote Colab hardware execution",
+        "ensemble": {
+          "components": [
+            "full-refit SigLIP",
+            "full-refit DINO",
+            "stat CatBoost"
+          ],
+          "quality_probabilities": "all11 columns .5SigLIP+.5DINO before frozen consistency and threshold",
+          "defect_probabilities": "first10 columns .45SigLIP+.45DINO+.10stat before frozen defect thresholds",
+          "alignment": "669 authoritative IDs sorted and exact11 target columns",
+          "weights_and_recipes_fit": "unchanged historical recipe; no fitting or label read in replay"
+        }
+      },
+      "metrics": [
+        [
+          "raw_test_objects",
+          669
+        ],
+        [
+          "changed_cells_vs_reference",
+          0
+        ],
+        [
+          "seconds",
+          75.20484127098462
+        ]
+      ],
+      "config_sha256": "61c6a39da007be187782b67ba9cdf5e8594a7c46cd93f89949041cf2d6be2c9c"
     }
   ],
   "model_directories": [
