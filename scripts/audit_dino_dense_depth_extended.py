@@ -16,7 +16,8 @@ def main(cpath):
  c=json.loads(Path(cpath).read_text())
  for p,h in c['input_sha256'].items():
   if sha(p)!=h:raise ValueError('pin changed: '+p)
- source=json.loads(Path(c['source_config']).read_text()); manifest=json.loads(Path(source['manifest']).read_text())
+ source=json.loads(Path(c['source_config']).read_text()); model_config=json.loads(Path(source['model_config']).read_text())
+ manifest=json.loads(Path(model_config['manifest']).read_text())
  known=[i for k in ('train','calibration','screen') for i in manifest['parts'][k]['ids']]
  full=pd.read_csv(c['labels'],dtype={'item_id':str}); assert full.item_id.is_unique and len(full)==8964
  ids=c['predict_ids'];assert len(ids)==5890 and len(set(ids))==5890 and not set(ids)&set(known) and set(ids)|set(known)==set(full.item_id)
@@ -27,7 +28,7 @@ def main(cpath):
  for key,entry in entries.items():
   seed,depth=key;arm=f'depth{depth}_seed{seed}';rec=evidence[arm]
   assert rec['seed']==seed and rec['depth']==depth and rec['replay_binary_exact'] is True and rec['replay_max_abs']<=1e-6
-  assert sha(entry['checkpoint'])==entry['checkpoint_sha256'] and sha(entry['calibration'])==entry['calibration_sha256']
+  assert sha(entry['checkpoint'])==entry['checkpoint_sha256'] and sha(entry['calibration'])==c['input_sha256'][entry['calibration']]
   ck=torch.load(entry['checkpoint'],map_location='cpu',weights_only=False)
   assert ck['seed']==seed and ck['depth']==depth and ck['training_ids']==manifest['parts']['train']['ids']
   pp=Path(c['prediction_dir'])/(arm+'_predictions.npz');assert sha(pp)==rec['predictions_sha256']
@@ -36,7 +37,7 @@ def main(cpath):
    assert np.isfinite(z['probability']).all() and np.isin(z['prediction'],[0,1]).all()
    arrays[key]=(z['probability'].astype(np.float64),z['prediction'].astype(np.uint8))
   metadata[arm]={'checkpoint_seed':ck['seed'],'checkpoint_depth':ck['depth'],'training_ids':len(ck['training_ids']),
-   'checkpoint_sha256':entry['checkpoint_sha256'],'calibration_sha256':entry['calibration_sha256'],
+   'checkpoint_sha256':entry['checkpoint_sha256'],'calibration_sha256':c['input_sha256'][entry['calibration']],
    'producer_known16_replay_max_abs':rec['replay_max_abs'],'producer_known16_binary_exact':rec['replay_binary_exact']}
  y=full.set_index('item_id').loc[ids,TARGET_COLUMNS].to_numpy(np.uint8); records=[];saved={(x['seed'],x['arm']):x for x in primary['records']}
  rng=np.random.default_rng(c['bootstrap_seed'])

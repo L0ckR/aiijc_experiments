@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "scope": "Saved prediction/calibration/metadata/metric replay on CPU, no new model fit or GPU forward",
+  "checks": [
+    {
+      "arm": "depth4_seed42",
+      "metadata_seed_depth_exact": true,
+      "training_ids_exact1553_and_disjoint5890": true,
+      "known16_saved_replay_bitexact": true,
+      "frozen_calibration_binary_exact": true,
+      "prediction_sha256": "0550ca3ed7420340af7ceec467adf34cfa28016cf4407630929c0792ff859c96",
+      "checkpoint_sha256": "d1b8cb00fbf0505629b348d3b258e50a9077d55971a920a352bb8f055aa1799a"
+    },
+    {
+      "arm": "depth12_seed42",
+      "metadata_seed_depth_exact": true,
+      "training_ids_exact1553_and_disjoint5890": true,
+      "known16_saved_replay_bitexact": true,
+      "frozen_calibration_binary_exact": true,
+      "prediction_sha256": "2da276ba09717c173f009d365200e6f364c994b7a14372b8942a142c4978a69a",
+      "checkpoint_sha256": "df07a37a1f5bc50b06c72e88932fc019e26b3a0db6ff661c3a5757d4cc31447e"
+    },
+    {
+      "arm": "depth4_seed43",
+      "metadata_seed_depth_exact": true,
+      "training_ids_exact1553_and_disjoint5890": true,
+      "known16_saved_replay_bitexact": true,
+      "frozen_calibration_binary_exact": true,
+      "prediction_sha256": "b9237247a3815ec17cb4788632410bf5082e23525de88f904eab3c8a0e8d2442",
+      "checkpoint_sha256": "84c9bde376612ec978f51027bf98637f6df5e66e214dadfe07cd9e7da99c9a66"
+    },
+    {
+      "arm": "depth12_seed43",
+      "metadata_seed_depth_exact": true,
+      "training_ids_exact1553_and_disjoint5890": true,
+      "known16_saved_replay_bitexact": true,
+      "frozen_calibration_binary_exact": true,
+      "prediction_sha256": "4e64c0eab1b38d71b48fae27e878551b4960461e9c1e398548a9de421c04143c",
+      "checkpoint_sha256": "d36d51c16a5bdc7b17f416084d2e5f9bfeb1d61d47b603bc7b45bf548275dc06"
+    }
+  ],
+  "frozen_prediction_timestamp": 1788996585.1078696,
+  "evaluation_timestamp": 1788996605.2444913,
+  "quality_transitions_full12_vs4": [
+    {
+      "seed": 42,
+      "quality_TP_to_FN": 90,
+      "quality_FN_to_TP": 26,
+      "quality_FP_to_TN": 141,
+      "quality_TN_to_FP": 56
+    },
+    {
+      "seed": 43,
+      "quality_TP_to_FN": 118,
+      "quality_FN_to_TP": 21,
+      "quality_FP_to_TN": 156,
+      "quality_TN_to_FP": 28
+    }
+  ],
+  "results_sha256": "f8277ba3fa769235ec8545098387bdf6acad295cbcc903c3126b815f363baf16",
+  "source_pins_unchanged": true
+}

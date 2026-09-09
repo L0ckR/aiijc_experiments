@@ -2686,8 +2686,8 @@
       "id": "20260910_dino_dense_depth_extended_r01",
       "family": "dino",
       "kind": "single",
-      "state": "active",
-      "execution_status": "running",
+      "state": "historical",
+      "execution_status": "completed",
       "report": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/experiment.json",
       "registered_at": "2026-09-09T23:07:34.594844+00:00",
       "config": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/config.json",
@@ -2712,10 +2712,14 @@
         "label_access": "full predictions +hashcomplete marker beforeevaluate opensextendedlabels",
         "preprocessing": "originalorganizerRGB6views336, noneTTA/augmentation; savedtrain1553scaler only"
       },
-      "updated_at": "2026-09-09T23:22:58.455106+00:00",
+      "updated_at": "2026-09-09T23:37:27.116308+00:00",
       "pid": 1174550,
       "launcher_pid": 1174549,
-      "decision": "Frozen inference in progress; two known16 replay gates and two5890 prediction files complete. Additional labels remain unopened until all4 predictionfiles completed."
+      "decision": "Independent audit PASS. All10defects-only observed gain +0.061982/+0.059774; conditional CI95 [.006032,.117732]/[-.004279,.123313]. Keep aggregate defect expert for further fixed production comparison; reject full replacement and preselected partial+scale transfer. No production/LB gain established.",
+      "results": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json",
+      "results_sha256": "f8277ba3fa769235ec8545098387bdf6acad295cbcc903c3126b815f363baf16",
+      "independent_audit": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/independent_audit/output/results.json",
+      "independent_audit_sha256": "379f1b9d445b05b6c63c1bc9ce205235519008541303758084a146a791cb7d69"
     },
     {
       "id": "20260910_component_context_screen_r01",
@@ -2761,7 +2765,7 @@
       "protocol": "Predeclared descriptive component geometry/visibility summaries: real groups, overflow, original area fractions, invisible groups, own-frame best-view occupancies, and original slot thinness. Compare label-positive vs negative distributions and fixed independent nested-stack7 outer-held FP/FN cohorts only; no feature thresholds, model fit, score, or causal claim."
     }
   ],
-  "updated_at": "2026-09-09T23:22:58.455106+00:00",
+  "updated_at": "2026-09-09T23:37:27.116308+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -15606,6 +15610,164 @@
       "protocol": "Exact saved1021screen transition diagnostic; no fitting/calibration, subset loader revisionr02 before any metrics.",
       "decision": "Positive quality F1 falls although total quality error count drops by4 perseed: TP→FN18/22 vsFN→TP2/3; falsepositives removed24/26 vsintroduced4/3. Descriptive fixedscreen analysis, no tuning/model change.",
       "leaderboard_score": null
+    },
+    {
+      "id": "20260910_dino_dense_depth_extended_r01",
+      "source": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json",
+      "source_sha256": "f8277ba3fa769235ec8545098387bdf6acad295cbcc903c3126b815f363baf16",
+      "protocol": "5890 exact complement of3074 training/cal/screen for these fourmodels. Fixed savedweights and cal recipes; fourrawoutputs/hashmanifest completed before labels. Otherproject label history remains; not pristine independent validation.",
+      "runs": [
+        {
+          "seed": 42,
+          "variant": "last4",
+          "metrics": {
+            "quality_f1": 0.6574358974358975,
+            "artefacts_f1": 0.6293551525685939,
+            "score": 12.867910500044912
+          },
+          "score_delta_vs_last4": 0.0,
+          "metric_key": "records.0.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json"
+        },
+        {
+          "seed": 42,
+          "variant": "all12",
+          "metrics": {
+            "quality_f1": 0.6407551360355358,
+            "artefacts_f1": 0.6355533050214596,
+            "score": 12.763084410569954
+          },
+          "score_delta_vs_last4": -0.1048260894749582,
+          "metric_key": "records.1.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json"
+        },
+        {
+          "seed": 42,
+          "variant": "all10_defects_only",
+          "metrics": {
+            "quality_f1": 0.6574358974358975,
+            "artefacts_f1": 0.6355533050214596,
+            "score": 12.92989202457357
+          },
+          "score_delta_vs_last4": 0.06198152452865813,
+          "metric_key": "records.2.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json"
+        },
+        {
+          "seed": 42,
+          "variant": "partial_scale_only",
+          "metrics": {
+            "quality_f1": 0.6574358974358975,
+            "artefacts_f1": 0.6286753347853019,
+            "score": 12.861112322211994
+          },
+          "score_delta_vs_last4": -0.006798177832918029,
+          "metric_key": "records.3.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json"
+        },
+        {
+          "seed": 43,
+          "variant": "last4",
+          "metrics": {
+            "quality_f1": 0.6458007303077725,
+            "artefacts_f1": 0.6307186953313413,
+            "score": 12.765194256391137
+          },
+          "score_delta_vs_last4": 0.0,
+          "metric_key": "records.4.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json"
+        },
+        {
+          "seed": 43,
+          "variant": "all12",
+          "metrics": {
+            "quality_f1": 0.6170212765957447,
+            "artefacts_f1": 0.636696103152185,
+            "score": 12.537173797479294
+          },
+          "score_delta_vs_last4": -0.22802045891184264,
+          "metric_key": "records.5.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json"
+        },
+        {
+          "seed": 43,
+          "variant": "all10_defects_only",
+          "metrics": {
+            "quality_f1": 0.6458007303077725,
+            "artefacts_f1": 0.636696103152185,
+            "score": 12.824968334599575
+          },
+          "score_delta_vs_last4": 0.05977407820843794,
+          "metric_key": "records.6.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json"
+        },
+        {
+          "seed": 43,
+          "variant": "partial_scale_only",
+          "metrics": {
+            "quality_f1": 0.6458007303077725,
+            "artefacts_f1": 0.6305264703270431,
+            "score": 12.763272006348156
+          },
+          "score_delta_vs_last4": -0.0019222500429805223,
+          "metric_key": "records.7.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json"
+        }
+      ],
+      "decision": "Independent audit PASS. All10defects-only observed gain +0.061982/+0.059774; conditional CI95 [.006032,.117732]/[-.004279,.123313]. Keep aggregate defect expert for further fixed production comparison; reject full replacement and preselected partial+scale transfer. No production/LB gain established.",
+      "leaderboard_score": null,
+      "independent_audit": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/independent_audit/output/results.json",
+      "independent_audit_sha256": "379f1b9d445b05b6c63c1bc9ce205235519008541303758084a146a791cb7d69",
+      "conditional_bootstrap": [
+        {
+          "seed": 42,
+          "arm": "all12",
+          "ci95": [
+            -0.28426828139169086,
+            0.08493101022738939
+          ]
+        },
+        {
+          "seed": 42,
+          "arm": "all10_defects_only",
+          "ci95": [
+            0.0060321214140206525,
+            0.11773222017908658
+          ]
+        },
+        {
+          "seed": 42,
+          "arm": "partial_scale_only",
+          "ci95": [
+            -0.02435474267508071,
+            0.011268549434734428
+          ]
+        },
+        {
+          "seed": 43,
+          "arm": "all12",
+          "ci95": [
+            -0.43326187293369606,
+            -0.0012783158498097112
+          ]
+        },
+        {
+          "seed": 43,
+          "arm": "all10_defects_only",
+          "ci95": [
+            -0.004279436762406652,
+            0.12331333445615583
+          ]
+        },
+        {
+          "seed": 43,
+          "arm": "partial_scale_only",
+          "ci95": [
+            -0.014986990182044035,
+            0.010326038501773912
+          ]
+        }
+      ]
     }
   ],
   "model_directories": [

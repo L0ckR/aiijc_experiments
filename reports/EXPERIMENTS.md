@@ -1361,3 +1361,7 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - [20260910_component_own_sphere_associations_r01](../experiments/geometry/reports/20260910_component_own_sphere_associations_r01/experiment.json): prepared fixed descriptive component/visibility associations with labels and actual stack7 outer-held FP/FN. No classifier or scoreclaim; finalrendercompletionhash waits thenconfigrevision pinned beforeanalysis.
 
 - Component encoder/context heads: queued registered pipeline after fullrender completion and extendedDINO process exit. Source/config hashes rechecked before each stage; failure stops downstream work. [Pipeline recipe](../experiments/dino/reports/20260910_component_context_screen_r01/pipeline_config.json).
+
+- 20260910_dino_dense_depth_extended_r01: completed5890, all4known16rawreplaysmaxabs0/binariesexact; predictionsfrozenbeforelabels. Wholeall12 Δ−0.104826/−0.228020; all10defect-only Δ**+0.061982/+0.059774**, finalqualityexact; partial+scale Δ−0.006798/−0.001922. No recalibration, newsubset selection, or productionpromotion.
+
+- Extended5890 independent completion audit PASS: exact all8scores/AP/F1, checkpointseed/depth/train1553, calhashes and finalqualityisolation. All10defect CI95 seed42[+.006032,+.117732], seed43[−.004279,+.123313]; conditional on fixedmodels/recipes and reused label history. [Audit](../experiments/dino/reports/20260910_dino_dense_depth_extended_r01/independent_audit/REPORT.md).

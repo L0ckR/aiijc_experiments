@@ -5,9 +5,9 @@
   "hypothesis": "Confirm preserved denseall12 defect signal beyond all3074 original screen IDs with frozenmodels/calibration and finalquality-preserving splices.",
   "baseline_id": "20260910_dino_dense_depth_screen_r01",
   "created_at": "2026-09-09T23:05:57.520722+00:00",
-  "updated_at": "2026-09-09T23:08:48.552603+00:00",
-  "state": "active",
-  "execution_status": "running",
+  "updated_at": "2026-09-09T23:33:20.476883+00:00",
+  "state": "historical",
+  "execution_status": "completed",
   "protocol": {
     "split": "5890train IDs outside all3074 fixedmanifest; extended held-for-these-models, project-history labels, NOT pristine independent validation",
     "fold": null,
@@ -39,14 +39,21 @@
     "command": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/command.txt",
     "launch": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/launch.json",
     "predict_log": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/predict.log",
-    "evaluate_log": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/evaluate.log"
+    "evaluate_log": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/evaluate.log",
+    "results": "/home/lockr/projects/ai_challenge_main_stage/experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json",
+    "predictions_complete": "/home/lockr/projects/ai_challenge_main_stage/experiments/dino/reports/20260910_dino_dense_depth_extended_r01/predictions_complete.json",
+    "report": "/home/lockr/projects/ai_challenge_main_stage/experiments/dino/reports/20260910_dino_dense_depth_extended_r01/REPORT.md",
+    "audit": "/home/lockr/projects/ai_challenge_main_stage/experiments/dino/reports/20260910_dino_dense_depth_extended_r01/completion_audit.json"
   },
   "planned_artifacts": {
     "prediction_complete": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/predictions_complete.json",
     "results": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json"
   },
   "observations": [
-    "Prepared,noGPUinference/extendedmetric yet",
-    "Sourceincludes labelblindprediction mode distinctfromevaluate mode. Expected~15\u201330min4models\u00d75890 dependingGPUcontention."
-  ]
+    "All4known16replays raw0/binaryexact;5890probabilitiesfrozen beforeextendedlabelread",
+    "All10defect-onlyscore+.061982/+.059774 withfinalqualityexact",
+    "Whole12score-.104826/-.228020;partialscale-.006798/-.001922; no reselection",
+    "MatchedDINOcontrol only, not productionstack7 or pristinevalidation"
+  ],
+  "decision": "Preserve fixedall10-defect-only positive branch; no promotion of wholeall12 or preselectedpartial+scale; no newselection"
 }
