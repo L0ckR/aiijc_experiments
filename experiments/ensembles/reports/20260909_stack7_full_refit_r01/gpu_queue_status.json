@@ -1,0 +1,25 @@
+{
+  "status": "running",
+  "pid": 1105945,
+  "config_sha256": "34176d30aadeb1f52f0efe016fbaf9bb536330d8593233b5aaa6c56fabf010ff",
+  "jobs": [
+    {
+      "id": "full_siglip_current",
+      "source": "siglip_current",
+      "state": "train",
+      "started_unix": 1788968330.1985996,
+      "pid": 1105946,
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/refit_seven_gpu_producer.py",
+        "--config",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_config.json",
+        "--job",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_siglip_current.json"
+      ],
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/full_siglip_current_train.log"
+    }
+  ],
+  "started_unix": 1788968330.195483
+}

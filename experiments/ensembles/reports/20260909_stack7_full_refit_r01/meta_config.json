@@ -1,0 +1,41 @@
+{
+  "id": "20260909_stack7_full_refit_r01_meta",
+  "sources": [
+    "siglip_current",
+    "dino_current",
+    "stat_current",
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
+  ],
+  "labels": "data/AIC_data/train.csv",
+  "folds": "experiments/tabular/models/models_stat_v1/folds.csv",
+  "fold_column": "fold",
+  "oof_package": {
+    "path": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_input/base7_oof.npz",
+    "ids_key": "item_id",
+    "source_keys": [
+      "siglip_current",
+      "dino_current",
+      "stat_current",
+      "convnext_base",
+      "convnext_run_a",
+      "convnext_geometry",
+      "convnext_run_b"
+    ]
+  },
+  "output_dir": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_fit",
+  "meta_seed": 42,
+  "meta_recipe": "same-label unscaled logits clipped to [1e-5,1-1e-5], LogisticRegression C=0.1 max_iter=2000 solver=lbfgs class_weight=None; 3-original-fold cross-fitted meta predictions calibrate block_v2; final meta refit on all 8964 base OOF rows",
+  "input_sha256": {
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/tabular/models/models_stat_v1/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_input/base7_oof.npz": "baf7788637fdb8f20621a1ba0e77c2350f08e206baf1cc27b46ac0d93818f351",
+    "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_input/provenance.json": "b74855eb3677b63db1147c1729bcbad7a52be068114678d7efe9757fc9b9a360",
+    "scripts/build_refit_seven_meta.py": "6b56638db7d1631e268d29a1ccc581d1a3cc3af91f0f5019a75c0d51e93721e5",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-09-09T15:46:54.449663+00:00",
+  "status": "PASS",
+  "cpu_unit_tests": 15,
+  "meta_direct_function_tests": 3,
+  "total_tests": 18,
+  "commands": [
+    "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:tests .venv/bin/python -m unittest test_refit_seven_cpu_producer test_refit_seven_gpu_producer test_seven_full_refit_export test_finalize_seven_full_refit -v",
+    "Direct invocation of 3 tests/test_refit_seven_meta.py functions in temporary directory"
+  ],
+  "actual_cpu_replay": {
+    "stat_current": {
+      "rows": 669,
+      "max_abs_delta": 0
+    },
+    "convnext_geometry": {
+      "rows": 669,
+      "max_abs_delta": 0
+    }
+  },
+  "actual_meta_replay": "meta_fit/INDEPENDENT_AUDIT.json",
+  "gpu_replay": "pending until each fit completes",
+  "submission": "not generated yet"
+}

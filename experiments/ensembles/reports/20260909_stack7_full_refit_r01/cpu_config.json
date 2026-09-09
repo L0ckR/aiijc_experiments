@@ -1,0 +1,45 @@
+{
+  "id": "20260909_stack7_full_refit_r01_cpu",
+  "parent_run_id": "20260909_stack7_full_refit_r01",
+  "report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01",
+  "model_root": "/mnt/c/Users/doly2/ai_challenge_artifacts/stack7_full_refit_r01/models",
+  "labels": "data/AIC_data/train.csv",
+  "test_ids": "data/test.csv",
+  "data_root": "data/AIC_data",
+  "cpu_recipe_file": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/cpu_recipes.json",
+  "expected_train_rows": 8964,
+  "expected_test_rows": 669,
+  "input_sha256": {
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/test_features.csv": "aa955158c392dbf66c2b119689e5eef6c0807625ea7a2906ecb1fac974e307a5",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/test_topology.csv": "b1219c4a4817c278a840f7e126f8854524de0e79ece2f1499479772107532339",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "data/AIC_data/test_stat_v1.csv": "c5823062a7c663e3292be13defcbba8c9ce01f5f2692377665c65dbfaa93a031",
+    "experiments/baseline_and_other/models/models/catboost.json": "75c2a2b616a33dae2d033320271476b517a84fc8511d03b9181c4fc494983ac5",
+    "experiments/ensembles/reports/20260909_stack7_full_refit_r01/cpu_recipes.json": "830c15e6a5e8a1ce9d2df8944ae466c5d000c91306f541094612421f30e28738",
+    "scripts/refit_seven_cpu_producer.py": "f177aa127dc105eae2be1b788f877020e87a638bb2232e201efeac18d894a781",
+    "scripts/replay_refit_seven_cpu.py": "8c912337605f09e1db2bc76fd66599397add5b60de3fe6febb5d5d7f8bf2a189",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/input_contracts.py": "a8b7dd88dfed057a5eec9983c0e2ed51cc8dd6ca8f92dc8101fe3556750ee978",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "src/stat_features.py": "8bfd1cf6649c8cab0ee3508eb6a5ea510ceed41050ec1ca357aaa111193cabc8"
+  },
+  "protocol": {
+    "role": "full",
+    "sources": [
+      "stat_current",
+      "convnext_geometry"
+    ],
+    "seed": 42,
+    "feature_selection": "all declared label-blind source columns then FeatureCleaner fitted on all 8964 training IDs; no historical selected408",
+    "test_labels_read": false,
+    "calibration": "none in CPU producer"
+  },
+  "jobs": [
+    "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_stat_current.json",
+    "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_convnext_geometry.json"
+  ]
+}

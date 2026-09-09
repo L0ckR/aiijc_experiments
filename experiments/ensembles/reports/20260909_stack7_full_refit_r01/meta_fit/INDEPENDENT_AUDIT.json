@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "rows": 8964,
+  "id_exact_nested": true,
+  "outer_fold_exact_nested": true,
+  "crossfit_binary_replay": true,
+  "meta_sha256": "6fdf4e705a433fd22d46b40f7594d64c2938b0cdc3deb13f330c9b7115ca20b6",
+  "predictions_sha256": "36b6aae2313172e305cb1baa84d73ef278d1a2fe73b5b73529d61ad63ae61309",
+  "results_sha256": "d64b3fd1d618d832104077acc7174d1fc87dac5d53b09d660ff7507553b6be33",
+  "descriptive_nested_raw_comparison": {
+    "mean_abs_delta": 0.009214669502769585,
+    "per_label_correlation": [
+      0.9971912320066854,
+      0.9753274330211573,
+      0.8929929384581436,
+      0.9950560437823615,
+      0.9979288849023596,
+      0.9791973635691174,
+      0.9796834054882904,
+      0.928018023218841,
+      0.9959791217758406,
+      0.9986603683253579,
+      0.9939134661164069
+    ],
+    "note": "Expected nonidentity: deployment crossfit meta trains on two complete outer folds; nested validation meta trained on each outer dev inner-OOF. This is not a score comparison."
+  },
+  "calibration": {
+    "schema": "ai_challenge.block_calibration",
+    "version": 2,
+    "target_columns": [
+      "OUTPUT:abstract",
+      "OUTPUT:artifacts",
+      "OUTPUT:intersection",
+      "OUTPUT:lowpoly",
+      "OUTPUT:noisy",
+      "OUTPUT:open",
+      "OUTPUT:partial",
+      "OUTPUT:scale",
+      "OUTPUT:set",
+      "OUTPUT:simple",
+      "OUTPUT:quality"
+    ],
+    "quality": {
+      "alpha": 0.6000000000000001,
+      "rule": "product",
+      "threshold": 0.37083124232287634
+    },
+    "defects": {
+      "thresholds": [
+        0.29120716246066036,
+        0.13414595119556716,
+        0.037142286484431346,
+        0.3129446164898758,
+        0.35007985286285637,
+        0.12718721033281694,
+        0.21092995845963164,
+        0.11276601128700088,
+        0.35131780962099013,
+        0.35592599119974944
+      ]
+    }
+  },
+  "limitations": [
+    "No new independent score is claimed.",
+    "Final base producers train on 8964 rather than the roughly outer-dev size used by validation producers."
+  ]
+}

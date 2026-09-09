@@ -1,0 +1,5 @@
+PYTHONPATH=. .venv/bin/python scripts/refit_seven_cpu_producer.py --config experiments/ensembles/reports/20260909_stack7_full_refit_r01/cpu_config.json --job experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_stat_current.json
+PYTHONPATH=. .venv/bin/python scripts/refit_seven_cpu_producer.py --config experiments/ensembles/reports/20260909_stack7_full_refit_r01/cpu_config.json --job experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_convnext_geometry.json
+/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python -u scripts/run_refit_seven_gpu_queue.py --config experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_config.json
+.venv/bin/python scripts/build_refit_seven_meta.py --config experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_config.json
+/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python -u scripts/finalize_seven_full_refit.py --config experiments/ensembles/reports/20260909_stack7_full_refit_r01/finalizer_config.json

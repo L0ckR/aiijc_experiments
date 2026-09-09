@@ -1,0 +1,55 @@
+{
+  "status": "completed",
+  "rows": 8964,
+  "sources": [
+    "siglip_current",
+    "dino_current",
+    "stat_current",
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
+  ],
+  "calibration": {
+    "schema": "ai_challenge.block_calibration",
+    "version": 2,
+    "target_columns": [
+      "OUTPUT:abstract",
+      "OUTPUT:artifacts",
+      "OUTPUT:intersection",
+      "OUTPUT:lowpoly",
+      "OUTPUT:noisy",
+      "OUTPUT:open",
+      "OUTPUT:partial",
+      "OUTPUT:scale",
+      "OUTPUT:set",
+      "OUTPUT:simple",
+      "OUTPUT:quality"
+    ],
+    "quality": {
+      "alpha": 0.6000000000000001,
+      "rule": "product",
+      "threshold": 0.37083124232287634
+    },
+    "defects": {
+      "thresholds": [
+        0.29120716246066036,
+        0.13414595119556716,
+        0.037142286484431346,
+        0.3129446164898758,
+        0.35007985286285637,
+        0.12718721033281694,
+        0.21092995845963164,
+        0.11276601128700088,
+        0.35131780962099013,
+        0.35592599119974944
+      ]
+    }
+  },
+  "calibration_role": "all-row cross-fitted meta predictions; deployment calibration, not an independent score",
+  "meta_fit_role": "final same-label LR fit on all base OOF rows",
+  "config_sha256": "994de4ee929f74718de9fb534313188c70714c1c3cc22f4201377450420c9164",
+  "runner_sha256": "6b56638db7d1631e268d29a1ccc581d1a3cc3af91f0f5019a75c0d51e93721e5",
+  "meta_sha256": "6fdf4e705a433fd22d46b40f7594d64c2938b0cdc3deb13f330c9b7115ca20b6",
+  "predictions_sha256": "36b6aae2313172e305cb1baa84d73ef278d1a2fe73b5b73529d61ad63ae61309"
+}

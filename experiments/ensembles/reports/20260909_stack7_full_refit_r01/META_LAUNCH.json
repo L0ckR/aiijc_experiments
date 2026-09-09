@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "command": ".venv/bin/python scripts/build_refit_seven_meta.py --config experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_config.json",
+  "evidence_source": "20260908_nested_seven_producers_r02 nested outer-held score 14.252818100693684",
+  "calibration_role": "deployment calibration fit to cross-fitted meta predictions; not a new independent evaluation",
+  "remaining_limitations": [
+    "Base OOF producers train on outer dev only, whereas deployment producers train on all 8964 rows.",
+    "Original development folds are reused."
+  ],
+  "artifacts": {
+    "meta": "meta_fit/meta.joblib",
+    "predictions": "meta_fit/predictions.npz",
+    "results": "meta_fit/results.json",
+    "audit": "meta_fit/INDEPENDENT_AUDIT.json"
+  }
+}

@@ -1262,3 +1262,9 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - [20260908_repository_score_fixes_r01](../experiments/baseline_and_other/reports/20260908_repository_score_fixes_r01/experiment.json): active 2026-09-08T11:31:09.779437+00:00; исправления замечаний review, проверки CPU и saved-output parity. Версии новых training runners сохраняют pinned текущего nested-прогона; новых fit/score нет.
 
 - [20260908_repository_score_fixes_r01](../experiments/baseline_and_other/reports/20260908_repository_score_fixes_r01/FIXES.md): completed 2026-09-08T11:46:35.685777+00:00;61 CPU tests PASS, real CatBoost669 probability/CSV exact, canonical9PT+33CBM package checked. Fixed-final-epoch v2 runners + sample-weighted accumulation, explicit precision/TTA, strict inputs and separate quality AP. Active r02 retains53 unchanged pins; CPU24/24,GPU7/60; additive AP job waits for full evaluation. No new score.
+
+- [20260909_stack7_full_refit_r01](../experiments/ensembles/reports/20260909_stack7_full_refit_r01/experiment.json): prepared 2026-09-09T15:30:43.445838+00:00; user-authorized full8964 refit of validatedstack7 and669-row submission. CPU/GPU/meta separateimmutablelaneconfigs; no newfit yet, calibrationtransfer notnewindependentscore.
+
+- 20260909_stack7_full_refit_r01: active 2026-09-09T15:40:52.844225+00:00; оба CatBoost-источника обучаются на всех8964 строках, последовательная очередь5GPU запущена. Отдельно строится метамодель на8964 held-OOF; экспорт разрешён только после replay всех669 объектов каждого источника. Нового score пока нет.
+
+- 20260909_stack7_full_refit_r01, 2026-09-09T15:46:54.449663+00:00: CPU2/2 и метамодель готовы, оба CPU replay669 exact. GPU5 в очереди; первый SigLIP активен.18 CPU-проверок PASS. Финализатор и фоновая проверка запущены; CSV ещё не создан.

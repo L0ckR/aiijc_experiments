@@ -1,0 +1,68 @@
+{
+  "id": "20260909_stack7_full_refit_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Transfer the completed seven-source nested improvement to all-data refit and produce a reproducible669-row submission.",
+  "baseline_id": "20260908_nested_seven_producers_r02",
+  "created_at": "2026-09-09T15:30:43.445838+00:00",
+  "updated_at": "2026-09-09T15:46:54.449663+00:00",
+  "state": "active",
+  "execution_status": "running",
+  "protocol": {
+    "data": "8964 labeled training objects;669 unlabeledtest",
+    "target": "10 defects+quality",
+    "split": "All8964 basefit; meta trained on nested outerheldOOF; calibration on metacrossfit",
+    "fold": "3meta crossfitfolds for calibration only",
+    "seed": 42,
+    "metric": "10*quality positive F1+10*weighteddefects F1; no newindependentmetric measuredduringdeployment",
+    "preprocessing": "Preserve exactlabel-free sourceuniverse; fit alllearnedcleaning/scaling on8964train only",
+    "calibration": "fit_block_calibration_v2 on meta-crossfit predictions with fixed algorithm; do not claim a new unbiased score. Saved nested 14.252818 remains model-family validation evidence.",
+    "sources": [
+      "siglip_current",
+      "dino_current",
+      "stat_current",
+      "convnext_base",
+      "convnext_run_a",
+      "convnext_geometry",
+      "convnext_run_b"
+    ],
+    "nested_reference_score": 14.252818100693684
+  },
+  "provenance": {
+    "commit": "9c1090c45f22dfb00f6380231728db1781cf5d15",
+    "config_sha256": "025212ce99aa258529cf6d8f680c138771377e443b6a13110110af2c0619c445",
+    "authorization": "User: ладно, давай рефит и сабмит",
+    "external_path_exception": "Weights onWindowsvolume,canonicalexperimentreportinrepo; no rootsymlinks.",
+    "runtime_file": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/runtime.json",
+    "heartbeat_automation_id": "stack7"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/config.json",
+    "cpu_config": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/cpu_config.json",
+    "gpu_config": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_config.json",
+    "cpu_launch": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/CPU_LAUNCH.json",
+    "gpu_launch": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/GPU_LAUNCH.json",
+    "meta_config": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_config.json",
+    "meta": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_fit/meta.joblib",
+    "meta_results": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_fit/results.json",
+    "meta_audit": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_fit/INDEPENDENT_AUDIT.json",
+    "finalizer_config": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/finalizer_config.json",
+    "finalizer_launch": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/FINALIZER_LAUNCH.json",
+    "command": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/command.txt",
+    "runtime": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/runtime.json",
+    "validation": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/VALIDATION.json"
+  },
+  "planned_artifacts": {
+    "cpu": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/cpu_config.json",
+    "gpu": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_config.json",
+    "meta": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_config.json"
+  },
+  "observations": [
+    "Prepared before anynewfit. Root orchestrates, GPUAstra/CPUTerra/metricSol workinparallel.",
+    "Common plan immutable; each lane receives its own pinnedconfiguration before launching.",
+    "Actual CPU full refits observed running with PID/start/command; GPU sequential queue launched. Seven base sources will be replayed on all669 test rows before export.",
+    "CPU sources both completed:22 CBM files; both saved-model replays exact on669 rows. Meta saved-state replay PASS.",
+    "GPU queue and finalizer processes verified alive. Five fresh GPU fits pending; first SigLIP fine-tuning active. Estimated3–3.5hours from GPU start.",
+    "18 targeted CPU checks PASS. Automatic finalizer only publishes successful results after7 producer replay gates, independent coefficient/CSV replay, and authoritative669 submission validation."
+  ]
+}

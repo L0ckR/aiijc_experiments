@@ -1,0 +1,38 @@
+{
+  "id": "20260909_stack7_full_refit_r01",
+  "report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01",
+  "model_root": "/mnt/c/Users/doly2/ai_challenge_artifacts/stack7_full_refit_r01/models",
+  "data_root": "data/AIC_data",
+  "labels": "data/AIC_data/train.csv",
+  "test_ids": "data/test.csv",
+  "expected_train_rows": 8964,
+  "expected_test_rows": 669,
+  "nested_run": "experiments/ensembles/reports/20260908_nested_seven_producers_r02",
+  "nested_results_sha256": "607686e75e3ea27c4a04388c1cdb2c55daf3bc64727e8306cf1fcb42dde1d024",
+  "sources": [
+    "siglip_current",
+    "dino_current",
+    "stat_current",
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
+  ],
+  "base_training": "Seven fresh full8964 producers, exact nestedr02 budgets/preprocessing/math including legacy Conv accumulation tail; operational strict input/precision/minimum-successful-update guards. GPU5 sequential, CPU2 parallel4threads.",
+  "meta_training": "Assemble seven-source full8964 outer-held OOF from frozen nested dev producers; fit same-label LR C=.1 on all rows. Generate meta crossfit predictions on original3outerfolds for final calibration.",
+  "calibration": "fit_block_calibration_v2 on meta-crossfit predictions with fixed algorithm; do not claim a new unbiased score. Saved nested 14.252818 remains model-family validation evidence.",
+  "seed": 42,
+  "quality": "Meta7 predicts11; quality reconciliation receives all11 meta scores; defect thresholding uses same meta first10, as validatedstack7.",
+  "output": "submission.csv",
+  "limits": [
+    "Base training sample-size changes from nesteddev~4k to8964; calibration transfer drift remains unmeasured.",
+    "Meta crossfit on existing baseOOF is a deployment-calibration device; crossfold base feature dependencies prevent calling it new strictnested evaluation.",
+    "No LB upload is part of file generation.",
+    "Existing bestsubmission and all historicalconfigs/weights remain immutable."
+  ],
+  "planned_lane_configs": {
+    "cpu": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/cpu_config.json",
+    "gpu": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_config.json",
+    "meta": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_config.json"
+  }
+}

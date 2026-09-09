@@ -1,0 +1,56 @@
+{
+  "status": "completed",
+  "started_at": "2026-09-09T15:38:42.756603+00:00",
+  "config": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/cpu_config.json",
+  "config_sha256": "11e8c559afbb9abea7029c93b71874409047c2450224d8ec3f6c460e9642ef4f",
+  "runner": "scripts/refit_seven_cpu_producer.py",
+  "runner_sha256": "f177aa127dc105eae2be1b788f877020e87a638bb2232e201efeac18d894a781",
+  "replayer": "scripts/replay_refit_seven_cpu.py",
+  "replayer_sha256": "8c912337605f09e1db2bc76fd66599397add5b60de3fe6febb5d5d7f8bf2a189",
+  "jobs": [
+    {
+      "source": "stat_current",
+      "pid": 1105828,
+      "job": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_stat_current.json",
+      "job_sha256": "fda4b3755f202f69bb0cc354c4341ad8fa332d6c370924612d5dfb14c5aa3444",
+      "command": "PYTHONPATH=. .venv/bin/python scripts/refit_seven_cpu_producer.py --config experiments/ensembles/reports/20260909_stack7_full_refit_r01/cpu_config.json --job experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_stat_current.json",
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/logs/full_stat_current.train.log",
+      "replay_output": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_stat_current/replay.json",
+      "status": "completed",
+      "fit_report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_stat_current/fit_report.json",
+      "fit_report_sha256": "c7ed9dcc7990d9bbc894e8222d4b36a9d7e2957f09062b27f47c84fdffcc53bb",
+      "predictions": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_stat_current/predictions.npz",
+      "predictions_sha256": "6db0c4f3840d2534faa924f9061fa6156c106ce6f52ae76155e2853fd5a9965c",
+      "replay_sha256": "163ffd0d4b03efbc28a4eee8f50896fdc5234fdacbe2ea545e6ec9cdb349d294",
+      "replay_status": "PASS",
+      "replay_rows": 669,
+      "replay_max_abs_delta": 0.0
+    },
+    {
+      "source": "convnext_geometry",
+      "pid": 1105829,
+      "job": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_convnext_geometry.json",
+      "job_sha256": "2e3a1da290a83f3512e3d2cdf7d064abf24715f61500f5fdafb33716b8c69f45",
+      "command": "PYTHONPATH=. .venv/bin/python scripts/refit_seven_cpu_producer.py --config experiments/ensembles/reports/20260909_stack7_full_refit_r01/cpu_config.json --job experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_convnext_geometry.json",
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/logs/full_convnext_geometry.train.log",
+      "replay_output": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_convnext_geometry/replay.json",
+      "status": "completed",
+      "fit_report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_convnext_geometry/fit_report.json",
+      "fit_report_sha256": "1c685fa73c6ac6434fc8209731d1cd40a464dcb1e9141d37282c72c78d17478c",
+      "predictions": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_convnext_geometry/predictions.npz",
+      "predictions_sha256": "8a54d926da702be09e24326ab015ba76514e068255dabf48633b8e81eedab7e5",
+      "replay_sha256": "7c927a6e3bdef8be7e0115aa4222338734856974aeb5b400d68dd5506fdbdf2d",
+      "replay_status": "PASS",
+      "replay_rows": 669,
+      "replay_max_abs_delta": 0.0
+    }
+  ],
+  "initial_background_attempt": {
+    "pids": [
+      1105422,
+      1105423
+    ],
+    "outcome": "no runner output or artifacts; processes did not persist after detached shell returned"
+  },
+  "completed_at": "2026-09-09T15:45:49.666635+00:00"
+}
