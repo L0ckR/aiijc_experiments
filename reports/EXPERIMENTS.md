@@ -1270,3 +1270,5 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - 20260909_stack7_full_refit_r01, 2026-09-09T15:46:54.449663+00:00: CPU2/2 и метамодель готовы, оба CPU replay669 exact. GPU5 в очереди; первый SigLIP активен.18 CPU-проверок PASS. Финализатор и фоновая проверка запущены; CSV ещё не создан.
 
 - [20260909_stack7_full_refit_r01](../experiments/ensembles/reports/20260909_stack7_full_refit_r01/experiment.json): completed 2026-09-09T18:45:06.531829+00:00; все 7 источников обучены на 8 964 объектах. Все 7 replay на 669 test-объектах exact, итоговый meta/CSV replay exact. [Submission](../experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv), SHA `b158856d…a33dab3`. Новый local/LB score не измерялся; готов к загрузке.
+
+- 20260909_stack7_full_refit_r01, LB от пользователя: **14.59367**, новый лучший результат; **+0.010599** к прежнему14.58307118. CSV SHA `b158856d…a33dab3` подтверждён. [Первичная запись LB](../experiments/ensembles/reports/20260909_stack7_full_refit_r01/leaderboard_result.json). Прирост небольшой; вклад quality и дефектов по одному итоговому баллу не определяется.

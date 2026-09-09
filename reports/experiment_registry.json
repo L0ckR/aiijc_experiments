@@ -2387,13 +2387,14 @@
       "execution_status": "completed",
       "report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/experiment.json",
       "registered_at": "2026-09-09T15:30:43.445838+00:00",
-      "updated_at": "2026-09-09T18:55:25.651585+00:00",
-      "decision": "Full8964 stack7 refit and669-row submission complete; all7 checkpoint replays and finalCSV replay exact. Ready for LB upload; no new score measured.",
+      "updated_at": "2026-09-09T19:36:26.745777+00:00",
+      "decision": "New best observed LB14.59367, +0.01059882 over previous14.58307118; keep as reference, no per-block attribution from aggregate score.",
       "submission": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
-      "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3"
+      "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3",
+      "leaderboard_score": 14.59367
     }
   ],
-  "updated_at": "2026-09-09T18:55:25.651585+00:00",
+  "updated_at": "2026-09-09T19:36:26.745777+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -2523,6 +2524,21 @@
       "delta_vs_previous_best_lb": -0.3735555109941746,
       "delta_vs_old_dino_stack_lb": -0.05834779295715897,
       "kind": "Old SigLIP and fixed trained logistic stack/calibration; DINO replaced by meanfold1/2 test predictions"
+    },
+    {
+      "name": "stack7_full_refit",
+      "experiment_id": "20260909_stack7_full_refit_r01",
+      "submission": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
+      "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3",
+      "leaderboard_score": 14.59367,
+      "reported_score_text": "14.59367",
+      "platform_reported_at": null,
+      "recorded_at": "2026-09-09T19:36:26.745777+00:00",
+      "source": "User reported 14.59367 for the immediately preceding delivered stack7 full-refit submission; local file identity verified by SHA256.",
+      "metric_source": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/leaderboard_result.json",
+      "metric_source_sha256": "8e718cfc072579ab27772a17e1e211e2cbf0cf70252d829902b7f37a5c0dcf20",
+      "delta_vs_previous_best_lb": 0.010598819720372,
+      "kind": "Seven fresh full8964 base producers and learned same-label meta on full8964 outer-held OOF; deployment meta-crossfit calibration"
     }
   ],
   "recorded_experiments": [
@@ -14523,8 +14539,29 @@
       "submission": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
       "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3",
       "local_score": null,
-      "leaderboard_score": null,
-      "config_sha256": "025212ce99aa258529cf6d8f680c138771377e443b6a13110110af2c0619c445"
+      "leaderboard_score": 14.59367,
+      "config_sha256": "025212ce99aa258529cf6d8f680c138771377e443b6a13110110af2c0619c445",
+      "additional_measurements": [
+        {
+          "source": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/leaderboard_result.json",
+          "source_sha256": "8e718cfc072579ab27772a17e1e211e2cbf0cf70252d829902b7f37a5c0dcf20",
+          "protocol": {
+            "type": "User-reported leaderboard score for exact full-refit submission SHA; not a local metric",
+            "platform_reported_at": null,
+            "reported_precision": "5decimalplaces as supplied"
+          },
+          "metrics": [
+            [
+              "leaderboard_score",
+              14.59367
+            ],
+            [
+              "delta_vs_previous_best_lb",
+              0.010598819720372
+            ]
+          ]
+        }
+      ]
     }
   ],
   "model_directories": [

@@ -5,7 +5,7 @@
   "hypothesis": "Transfer the completed seven-source nested improvement to all-data refit and produce a reproducible669-row submission.",
   "baseline_id": "20260908_nested_seven_producers_r02",
   "created_at": "2026-09-09T15:30:43.445838+00:00",
-  "updated_at": "2026-09-09T18:56:31.504088+00:00",
+  "updated_at": "2026-09-09T19:36:26.745777+00:00",
   "state": "historical",
   "execution_status": "completed",
   "protocol": {
@@ -62,7 +62,8 @@
     "completion_summary": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/COMPLETION_SUMMARY.json",
     "finalizer_status": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/finalizer_status.json",
     "gpu_queue_status": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_queue_status.json",
-    "independent_completion_audit": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/COMPLETION_AUDIT.json"
+    "independent_completion_audit": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/COMPLETION_AUDIT.json",
+    "leaderboard_result": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/leaderboard_result.json"
   },
   "planned_artifacts": {},
   "observations": [
@@ -76,11 +77,13 @@
     "All four finalization commands exited0. Independent coefficient replay maxabs0 and finalCSV0 changedcells. Submission SHA256 b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3.",
     "GPU lane took11175.011s including all replays. Relative to previous best-LB submission,289 binary cells across225 objects differ; these are prediction changes without test labels, not a measured gain.",
     "Mixed-precision GradScaler recorded4 skipped updates forDINO/small/base and6 fortiny; all recipes completed the fixed epoch budget with finite outputs and successful weight updates.",
-    "Separate completion audit PASS: read and matched all27 checkpoint file hashes, all7 fit/replay contracts and final coefficient/calibration CSV. Completion heartbeat stack7 paused."
+    "Separate completion audit PASS: read and matched all27 checkpoint file hashes, all7 fit/replay contracts and final coefficient/calibration CSV. Completion heartbeat stack7 paused.",
+    "User reported LB14.59367 for submission SHA b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3. Previous best14.583071180279628; delta+0.010598819720372. Recorded precision5decimals, platform timestamp not supplied."
   ],
   "completed_at": "2026-09-09T18:45:06.531829+00:00",
   "decision": {
-    "status": "ready_for_submission",
-    "reason": "All seven full8964 fits and independent669-row checkpoint replays passed; final meta/CSV replay exact. No new LB or independent local score measured."
-  }
+    "status": "best_observed_lb",
+    "reason": "User-reported14.59367 for exactCSV: +0.01059882 over previous best14.58307118. Adopt as reference; aggregate score cannot attribute quality/defect gains."
+  },
+  "leaderboard_score": 14.59367
 }
