@@ -1,0 +1,52 @@
+{
+  "id": "20260910_dino_dense_depth_extended_r01",
+  "family": "dino",
+  "kind": "ensemble",
+  "hypothesis": "Confirm preserved denseall12 defect signal beyond all3074 original screen IDs with frozenmodels/calibration and finalquality-preserving splices.",
+  "baseline_id": "20260910_dino_dense_depth_screen_r01",
+  "created_at": "2026-09-09T23:05:57.520722+00:00",
+  "updated_at": "2026-09-09T23:08:48.552603+00:00",
+  "state": "active",
+  "execution_status": "running",
+  "protocol": {
+    "split": "5890train IDs outside all3074 fixedmanifest; extended held-for-these-models, project-history labels, NOT pristine independent validation",
+    "fold": null,
+    "seeds": [
+      42,
+      43
+    ],
+    "target": "all11 canonical outputs",
+    "training": "none; restore4 exact saved3epochmodels and train1553-onlyscalers",
+    "calibration": "reuse savedcal500v2 exactly, no fitting",
+    "contrasts": [
+      "fullall12vs last4",
+      "all10defectsfromall12 withlast4FINALqualityunchanged",
+      "partial+scaleonlyfromall12 withother9last4binariesunchanged"
+    ],
+    "replay": "sameB2 knownscreenfirst16 raw<=1e-6 andbinaryexact eachmodel beforeextension",
+    "label_access": "full predictions +hashcomplete marker beforeevaluate opensextendedlabels",
+    "preprocessing": "originalorganizerRGB6views336, noneTTA/augmentation; savedtrain1553scaler only"
+  },
+  "provenance": {
+    "runner": "scripts/evaluate_dino_dense_depth_extended.py",
+    "source_sha256": "173ac7cb14548e3d35785b8590a2a688b2c98312b34f27c50b5323ff6e6291c7",
+    "config": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/config.json",
+    "config_sha256": "49f28e2275b4b8fcfeb5ff5f8d9c85b79bfb8ea6e1279a0f55f8d53c9b4e9d76",
+    "command": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/command.txt"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/config.json",
+    "command": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/command.txt",
+    "launch": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/launch.json",
+    "predict_log": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/predict.log",
+    "evaluate_log": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/evaluate.log"
+  },
+  "planned_artifacts": {
+    "prediction_complete": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/predictions_complete.json",
+    "results": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json"
+  },
+  "observations": [
+    "Prepared,noGPUinference/extendedmetric yet",
+    "Sourceincludes labelblindprediction mode distinctfromevaluate mode. Expected~15\u201330min4models\u00d75890 dependingGPUcontention."
+  ]
+}

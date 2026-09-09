@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "scope": "Saved checkpoints/IDs/scalers/predictions/calibration/metric consistency; no independent GPU rerun, original runner already reran all1521 per arm. No fitting.",
+  "checks": [
+    {
+      "arm": "depth4_seed42",
+      "probabilities_sha256": "8b7ba59360038f0a0f937900bd555a150b7b79f16c2fa7774d858a6a3141e690",
+      "checkpoint_sha256": "d1b8cb00fbf0505629b348d3b258e50a9077d55971a920a352bb8f055aa1799a",
+      "trainable_parameters": 29327773,
+      "saved_raw_replay_exact": true,
+      "saved_binary_replay_exact": true,
+      "screen_metric_recomputation_exact": true,
+      "training_rows": 1553,
+      "scaler_width": 766
+    },
+    {
+      "arm": "depth12_seed42",
+      "probabilities_sha256": "57fbd636774cccf148fe68baa332bdbc156260dfebe41ecad52e733d670c93da",
+      "checkpoint_sha256": "df07a37a1f5bc50b06c72e88932fc019e26b3a0db6ff661c3a5757d4cc31447e",
+      "trainable_parameters": 86043037,
+      "saved_raw_replay_exact": true,
+      "saved_binary_replay_exact": true,
+      "screen_metric_recomputation_exact": true,
+      "training_rows": 1553,
+      "scaler_width": 766
+    },
+    {
+      "arm": "depth4_seed43",
+      "probabilities_sha256": "184741b0c40ead68ed42851693649a98ca9357a999ce087ba614a6bf6ea0157f",
+      "checkpoint_sha256": "84c9bde376612ec978f51027bf98637f6df5e66e214dadfe07cd9e7da99c9a66",
+      "trainable_parameters": 29327773,
+      "saved_raw_replay_exact": true,
+      "saved_binary_replay_exact": true,
+      "screen_metric_recomputation_exact": true,
+      "training_rows": 1553,
+      "scaler_width": 766
+    },
+    {
+      "arm": "depth12_seed43",
+      "probabilities_sha256": "06a5fc642ba600ce48d76b6357e8e924691d02002720ec18418ef65ffc42ea73",
+      "checkpoint_sha256": "d36d51c16a5bdc7b17f416084d2e5f9bfeb1d61d47b603bc7b45bf548275dc06",
+      "trainable_parameters": 86043037,
+      "saved_raw_replay_exact": true,
+      "saved_binary_replay_exact": true,
+      "screen_metric_recomputation_exact": true,
+      "training_rows": 1553,
+      "scaler_width": 766
+    }
+  ],
+  "paired_differences": [
+    {
+      "seed": 42,
+      "score_delta": -0.10386058345798865,
+      "quality_F1_delta": -0.026254947294172992,
+      "defect_F1_delta": 0.015868888948374016,
+      "raw_AP_delta": [
+        -0.0019296478304231535,
+        0.00014941852939012734,
+        0.004804695888251772,
+        0.007469272564792129,
+        0.0015071497943727197,
+        -0.005548186007258926,
+        0.07717544416439448,
+        0.020008915504967195,
+        -0.007871227626404687,
+        0.022940647329748987,
+        -0.0030512832786034894
+      ],
+      "label_F1_delta": [
+        0.05920826161790016,
+        -0.03589743589743588,
+        0.08080808080808081,
+        -0.007869142351900948,
+        0.0018879959178467187,
+        -0.009284332688588026,
+        0.09724157146837559,
+        0.08144796380090497,
+        0.024978466838932012,
+        0.011963843781845118,
+        -0.026254947294172992
+      ],
+      "warm_sha_equal": true,
+      "all3_training_orders_equal": true
+    },
+    {
+      "seed": 43,
+      "score_delta": -0.19515093435242825,
+      "quality_F1_delta": -0.03365705389576701,
+      "defect_F1_delta": 0.014141960460524294,
+      "raw_AP_delta": [
+        0.016279954178042955,
+        0.013471903985130096,
+        -0.009126308636046375,
+        0.017097888393565075,
+        -0.0007393676895567358,
+        0.02432247662769682,
+        0.07407717175724571,
+        0.03304366480358542,
+        0.03223860517348354,
+        -0.0011061102223165475,
+        0.014618906810816457
+      ],
+      "label_F1_delta": [
+        -0.012271133619010444,
+        0.012371862849063275,
+        0.0,
+        0.01646740356417775,
+        0.012935946201871329,
+        -0.012525326947872562,
+        0.07351351351351354,
+        0.04063860667634253,
+        0.029495997293945253,
+        0.018942077387578915,
+        -0.03365705389576701
+      ],
+      "warm_sha_equal": true,
+      "all3_training_orders_equal": true
+    }
+  ],
+  "source_pins_verified": true,
+  "results_sha256": "1c49211c9b9b6d340201cbf743ea62078760ae7fd12b02ada06f4c86bc94da43"
+}

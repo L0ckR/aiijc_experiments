@@ -1,0 +1,43 @@
+{
+  "id": "20260910_component_own_sphere_screen_r01_resource_recovery_r02",
+  "family": "geometry",
+  "kind": "resource_recovery",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": "No rerender. Verify r01 failure signature, record/NPZ SHA, schema, IDs, mesh SHA, finite relation metadata, masks, and explicit availability before reconstructing terminal aggregate.",
+  "provenance": {
+    "runner": "scripts/recover_component_own_sphere_resource_r02.py",
+    "runner_sha256": "209f67fc40392dd9db15b4ce81d1b57d18db2502a558339fd9abb97d0d74e5fc",
+    "config": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/resource_recovery_r02/config.json",
+    "config_sha256": "a84f71d303b000debe5f58caad72e47062aa46879249c7ea56592ed4c4929d3c"
+  },
+  "artifacts": {
+    "failed_r01_output": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_own_sphere_screen_r01/resource_largest2",
+    "planned_recovery_output": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_own_sphere_screen_r01/resource_largest2_recovery_r02",
+    "results": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_own_sphere_screen_r01/resource_largest2_recovery_r02/results.json",
+    "results_sha256": "6f9a8a1f9e0b8b3414c4151ac25425dccfd7460293e3374f8c0d22dfc77d9db3"
+  },
+  "observations": [
+    "r01 worker artifacts completed; terminal aggregation only failed because failure:null was dereferenced. This version validates already saved worker artifacts and writes aggregate only; it does not rerender.",
+    "Validated both r01 worker NPZs without rerender: SHA, ID/schema/shapes, finite relation metadata, binary masks, availability, and record mesh hashes. No unexpected failures."
+  ],
+  "updated_at": "2026-09-09T22:58:59.530481+00:00",
+  "actual": {
+    "rows": 2,
+    "rerendered": false,
+    "seconds": {
+      "d30b17bf-258a-4250-a280-01b3d8e79f0f": 73.69109653797932,
+      "702c8915-d2d4-42be-924f-ba56cc266504": 58.88827533001313
+    },
+    "peak_worker_rss": {
+      "d30b17bf-258a-4250-a280-01b3d8e79f0f": {
+        "mib": 3461.07421875,
+        "gib": 3.38
+      },
+      "702c8915-d2d4-42be-924f-ba56cc266504": {
+        "mib": 2639.703125,
+        "gib": 2.578
+      }
+    }
+  }
+}

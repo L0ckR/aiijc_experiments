@@ -1,0 +1,47 @@
+{
+  "id": "20260910_component_embedding_resource_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Component isolation plus own framing can expose part appearance absent from same-rig whole views; resource feasibility only.",
+  "baseline_id": "20260910_component_relations_own_sphere_resource_r03",
+  "created_at": "2026-09-09T22:49:21.575621+00:00",
+  "updated_at": "2026-09-09T23:01:06.954475+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "split": "fixedfirst16train",
+    "fold": null,
+    "seed": 42,
+    "calibration": null,
+    "metric": null,
+    "labels_read": false,
+    "head_inputs": "Common originalorganizerRGB6 tokens plus9groupvisualtokens width1536 and same9 centroid/size/area/geometricavailability; different visual content only; semantic/groupavailability distinct from visualavailability.",
+    "visibility": "Exact own-group foreground pixel fraction weights normalize across6; no emptyview pooling, all6empty tokenzero +visualvalidfalse botharms",
+    "encoding": "Pinned frozen externalDINO-B336 CLS+meanpatch float16, no head/fit",
+    "gate": "Nativewhole repeat maxabs<=1e-6; actual freshorganizer/cache cos>=.999 eachview with abs/norm/dtypes reported separately; finite tensors,8GiBcap,180sec"
+  },
+  "provenance": {
+    "runner": "scripts/probe_component_embeddings.py",
+    "source_sha256": "4afe6c7a8f5d5925503b549c33d253568f41f6aa15be4f889eb3ee991b50227c",
+    "config": "experiments/dino/reports/20260910_component_embedding_resource_r01/config.json",
+    "config_sha256": "1549bf9736fb07142ee4513e8d81a3c2981dcc78d7297865507483e0b42550d2",
+    "command": "experiments/dino/reports/20260910_component_embedding_resource_r01/command.txt"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_component_embedding_resource_r01/config.json",
+    "command": "experiments/dino/reports/20260910_component_embedding_resource_r01/command.txt",
+    "log": "experiments/dino/reports/20260910_component_embedding_resource_r01/train.log",
+    "launch": "experiments/dino/reports/20260910_component_embedding_resource_r01/launch.json",
+    "results": "experiments/dino/reports/20260910_component_embedding_resource_r01/output/results.json",
+    "report": "experiments/dino/reports/20260910_component_embedding_resource_r01/REPORT.md",
+    "audit": "experiments/dino/reports/20260910_component_embedding_resource_r01/completion_audit.json"
+  },
+  "planned_artifacts": {
+    "results": "experiments/dino/reports/20260910_component_embedding_resource_r01/output/results.json"
+  },
+  "observations": [
+    "Resource16PASS29.973s,.416GiB; nativewhole repeat0, organizer/cache maxabs0 normdiff0 across96views",
+    "89groups88visualvalid,1all6emptygroup zero+false;34emptycomponentviews skipped,whole6alwaysencoded",
+    "No classifier/fullencoding. Savedweights exactly prescribedformula; float32sumroundoff1ULP disclosed"
+  ]
+}

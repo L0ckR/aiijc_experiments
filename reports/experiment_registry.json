@@ -2528,15 +2528,17 @@
       "id": "20260910_dino_dense_depth_screen_r01",
       "family": "dino",
       "kind": "single",
-      "state": "active",
-      "execution_status": "running",
+      "state": "historical",
+      "execution_status": "completed",
       "registered_at": "2026-09-09T22:18:29.611159+00:00",
       "report": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/experiment.json",
       "config": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/config.json",
       "config_sha256": "506f77852049616ea813ebfc438a377e0e8bb2dad509b81ac195dbbf5c8b4d6e",
       "source_sha256": "6d806d073ea3c8864658d6a63ece0f43431f8c679a68778d385f6aadb4ca3955",
-      "decision": "Pre-fit audited paired protocol; launch authorized after central registration.",
-      "updated_at": "2026-09-09T22:25:59.774753+00:00"
+      "decision": "Full-depth total loses on both seeds, while defect contribution gains +0.158689/+0.141420 points. Preserve all12 defect expert; no whole-model or production promotion. Frozen extended evaluation is next.",
+      "updated_at": "2026-09-09T23:02:38.654215+00:00",
+      "results": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/results.json",
+      "results_sha256": "1c49211c9b9b6d340201cbf743ea62078760ae7fd12b02ada06f4c86bc94da43"
     },
     {
       "id": "20260910_seven_source_error_overlap_r01",
@@ -2575,9 +2577,191 @@
       "source_sha256": "d11a00f8e1db6cf2a3215efa3e656d6e6ba9da345c51c9735f013d6b11d689b2",
       "updated_at": "2026-09-09T22:40:18.672378+00:00",
       "results": "experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/summary.json"
+    },
+    {
+      "id": "20260910_component_own_sphere_screen_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "running",
+      "report": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/experiment.json",
+      "registered_at": "2026-09-09T22:53:07.282926+00:00",
+      "resource_config": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/resource_config.json",
+      "config_sha256": "eae4081a47be0aa586741297cf0e603391032c2acf093f648b30addb9fd53b68",
+      "protocol": {
+        "manifest": "train1553/cal500/screen1021 exact",
+        "resource": "two largest raw-face meshes, selected label-blind from train_features.log_faces",
+        "full": "3074 exact manifest order; first16 r03 exact reuse only after raw mesh/artifact/schema/camera checks",
+        "images": "whole gray6 plus max9 own-sphere group gray6, 224px; no duplicated global component images",
+        "failure_contract": "Only explicit empty/no-positive-area geometry gets zero payload with availability masks; unexpected schema/render/coverage/hash failure stops the run."
+      },
+      "updated_at": "2026-09-09T23:06:56.615298+00:00",
+      "full_config_r02": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/full_config_r02.json",
+      "full_config_r02_sha256": "0bd21f1d7dd76bfa15e686317347c46f6e05caf1820b9c9883cb8fb3301a118d",
+      "runner_r02": "scripts/extract_component_own_sphere_screen_v2.py",
+      "runner_r02_sha256": "60fbf986be5362534496840ff7288db9333d911eba6074f955d31ab84244c6af",
+      "resource_recovery_config": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/resource_recovery_r02/config.json",
+      "resource_recovery_results": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_own_sphere_screen_r01/resource_largest2_recovery_r02/results.json",
+      "resource_recovery_results_sha256": "6f9a8a1f9e0b8b3414c4151ac25425dccfd7460293e3374f8c0d22dfc77d9db3",
+      "decision": "Largest2 render workers succeeded; r01 terminal aggregation failed on failure:null. Versioned recovery validates saved NPZs without rerender; full3074 r02 centrally pinned before launch.",
+      "pid": 1173644,
+      "workers": [
+        1173712,
+        1173713
+      ]
+    },
+    {
+      "id": "20260910_component_embedding_resource_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_component_embedding_resource_r01/experiment.json",
+      "registered_at": "2026-09-09T22:53:07.282926+00:00",
+      "resource_config": "experiments/dino/reports/20260910_component_embedding_resource_r01/config.json",
+      "config_sha256": "1549bf9736fb07142ee4513e8d81a3c2981dcc78d7297865507483e0b42550d2",
+      "protocol": {
+        "split": "fixedfirst16train",
+        "fold": null,
+        "seed": 42,
+        "calibration": null,
+        "metric": null,
+        "labels_read": false,
+        "head_inputs": "Common originalorganizerRGB6 tokens plus9groupvisualtokens width1536 and same9 centroid/size/area/geometricavailability; different visual content only; semantic/groupavailability distinct from visualavailability.",
+        "visibility": "Exact own-group foreground pixel fraction weights normalize across6; no emptyview pooling, all6empty tokenzero +visualvalidfalse botharms",
+        "encoding": "Pinned frozen externalDINO-B336 CLS+meanpatch float16, no head/fit",
+        "gate": "Nativewhole repeat maxabs<=1e-6; actual freshorganizer/cache cos>=.999 eachview with abs/norm/dtypes reported separately; finite tensors,8GiBcap,180sec"
+      },
+      "updated_at": "2026-09-09T23:02:38.654215+00:00",
+      "results": "experiments/dino/reports/20260910_component_embedding_resource_r01/output/results.json",
+      "results_sha256": "948688e2ec7442bafb1f7254768b1986be421a96316cf6c0c34a86d4dc8706f7",
+      "decision": "16-object label-blind encoder resource passed. No classifier score. Nativewhole repeat exact; fresh organizer matches frozen original cache exactly on96views. Explicit empty-component masks retained."
+    },
+    {
+      "id": "20260910_component_embedding_screen_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "queued",
+      "execution_status": "prepared",
+      "report": "experiments/dino/reports/20260910_component_embedding_screen_r01/experiment.json",
+      "registered_at": "2026-09-09T23:06:17.825109+00:00",
+      "config": "experiments/dino/reports/20260910_component_embedding_screen_r01/config.json",
+      "config_sha256": "ae20ddb0bc33499149f0732f155219984ae44923a6431f4e4598e1a7823442e5",
+      "source_sha256": "447c46c9c852f54ecb784d446d104e551b37e53faf832fee4a97eb885e0c173d",
+      "protocol": {
+        "split": "train1553/cal500/screen1021 exact manifest order",
+        "fold": null,
+        "seed": 42,
+        "preprocessing": "Frozen external DINO-B336 CLS+meanpatch float16. Full3074 nativewhole control vs actual own-component, same9 group visibility weights/original relations and organizer RGB6. No labels/no classifier. All6 whole views encoded, empty component views skipped. First16 actual descriptor arrays must exactly equal registered resource. Full render complete.json required and checked against pinned renderer config and everyitem SHA beforeencoding; dynamic completed render manifest SHA recorded, unchanged at end.",
+        "calibration": null,
+        "metric": null,
+        "labels_read": false
+      },
+      "updated_at": "2026-09-09T23:17:52.384655+00:00",
+      "pipeline_config": "experiments/dino/reports/20260910_component_context_screen_r01/pipeline_config.json",
+      "pipeline_config_sha256": "d8bce4b481d3b92b0610cfa1425e10b2813fe4edfc9ac1a3b3415c697b777d74",
+      "pipeline_source_sha256": "6eaeca43d6a085ed0cd7ed3665c240c07f98e3189cf4eef4c5364aab203d9106",
+      "decision": "Resource and independent preflight passed. Queued exactencoder→CPUheads after terminal fullrender and extendedDINO GPU exit; no score yet."
+    },
+    {
+      "id": "20260910_dino_dense_depth_transition_analysis_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/experiment.json",
+      "registered_at": "2026-09-09T23:06:56.615298+00:00",
+      "config": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/config.json",
+      "config_sha256": "fecca17ea919359fcb4eec8c1be2d430e17a87cb878540a1be323a85d9db0bf9",
+      "source_sha256": "6cb98c15199ffac86baa38923a0eeeeee06ce98b58929f95be806a5fb2fc9c0b",
+      "protocol": "No fitting, recalibration, thresholds, weights, or model selection. Compare already frozen depth12 vs matched depth4 screen binaries. Report exact FP/FN transitions and descriptive co-occurrence of newly introduced quality false positives with repaired true-defect cells. Reused screen is development evidence; no causal claim.",
+      "config_r02": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/config_r02.json",
+      "config_r02_sha256": "82e97df94d1633ff4bbffaff4f69cb6de0ba765174dbf00ac1ba31539912ad8c",
+      "updated_at": "2026-09-09T23:15:43.475466+00:00",
+      "decision": "Positive quality F1 falls although total quality error count drops by4 perseed: TP→FN18/22 vsFN→TP2/3; falsepositives removed24/26 vsintroduced4/3. Descriptive fixedscreen analysis, no tuning/model change.",
+      "results": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/output/results.json",
+      "results_sha256": "d6add7186e2e16f131237c505289dff5ec7d8342e706db4157c14ffdc24aea57"
+    },
+    {
+      "id": "20260910_dino_dense_depth_extended_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "running",
+      "report": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/experiment.json",
+      "registered_at": "2026-09-09T23:07:34.594844+00:00",
+      "config": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/config.json",
+      "config_sha256": "49f28e2275b4b8fcfeb5ff5f8d9c85b79bfb8ea6e1279a0f55f8d53c9b4e9d76",
+      "source_sha256": "173ac7cb14548e3d35785b8590a2a688b2c98312b34f27c50b5323ff6e6291c7",
+      "protocol": {
+        "split": "5890train IDs outside all3074 fixedmanifest; extended held-for-these-models, project-history labels, NOT pristine independent validation",
+        "fold": null,
+        "seeds": [
+          42,
+          43
+        ],
+        "target": "all11 canonical outputs",
+        "training": "none; restore4 exact saved3epochmodels and train1553-onlyscalers",
+        "calibration": "reuse savedcal500v2 exactly, no fitting",
+        "contrasts": [
+          "fullall12vs last4",
+          "all10defectsfromall12 withlast4FINALqualityunchanged",
+          "partial+scaleonlyfromall12 withother9last4binariesunchanged"
+        ],
+        "replay": "sameB2 knownscreenfirst16 raw<=1e-6 andbinaryexact eachmodel beforeextension",
+        "label_access": "full predictions +hashcomplete marker beforeevaluate opensextendedlabels",
+        "preprocessing": "originalorganizerRGB6views336, noneTTA/augmentation; savedtrain1553scaler only"
+      },
+      "updated_at": "2026-09-09T23:22:58.455106+00:00",
+      "pid": 1174550,
+      "launcher_pid": 1174549,
+      "decision": "Frozen inference in progress; two known16 replay gates and two5890 prediction files complete. Additional labels remain unopened until all4 predictionfiles completed."
+    },
+    {
+      "id": "20260910_component_context_screen_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "queued",
+      "execution_status": "prepared",
+      "report": "experiments/dino/reports/20260910_component_context_screen_r01/experiment.json",
+      "registered_at": "2026-09-09T23:13:23.843491+00:00",
+      "config": "experiments/dino/reports/20260910_component_context_screen_r01/config.json",
+      "config_sha256": "8b1a83215af42cc7842ddae5b36dc63bb6f30f830efeb2606ffddb5843db59e6",
+      "source_sha256": "634dad802314777ce5a0b8b6be26bef4a87c5e937836c6b92ab37793a3dfa2a5",
+      "protocol": {
+        "data": "same fixed3074, train1553/cal500/screen1021",
+        "seeds": [
+          42,
+          43
+        ],
+        "fold": null,
+        "recipe": "Single shared jointclassifier, frozen DINO descriptors, same organizerRGB6,9group masks/relations and train1553-only766geometry. Paired nativewhole tokens vsownpart tokens; oneTransformer128layer, fixed40epochsBCEsqrtposweight, finalepoch only. Fourfits seeds42/43, AdamW5e-4 WD.01 cosine40,batch64, gradientclip5. Calibration500v2 only, screen1021 afterfixedpredictions. Resource16train threeupdates perarm first, no metrics/hyperparam choice; fullrun requires exactfirst16 encoder parity and full3074 cache. Reuseddevelopment screen, notindependentLB.",
+        "metric": "10*F1 qualitypositive +10*supportweightedF1 ten defects",
+        "calibration": "fit_block_calibration_v2 on500 only"
+      },
+      "resource_results": "experiments/dino/reports/20260910_component_context_screen_r01/resource/results.json",
+      "resource_results_sha256": "bc5e582216d0c08f1e4e32b7520ea325a4d0c512d5a626a4a8cbec0842b83321",
+      "resource_execution_status": "completed",
+      "updated_at": "2026-09-09T23:17:52.384655+00:00",
+      "pipeline_config": "experiments/dino/reports/20260910_component_context_screen_r01/pipeline_config.json",
+      "pipeline_config_sha256": "d8bce4b481d3b92b0610cfa1425e10b2813fe4edfc9ac1a3b3415c697b777d74",
+      "pipeline_source_sha256": "6eaeca43d6a085ed0cd7ed3665c240c07f98e3189cf4eef4c5364aab203d9106",
+      "decision": "Resource and independent preflight passed. Queued exactencoder→CPUheads after terminal fullrender and extendedDINO GPU exit; no score yet."
+    },
+    {
+      "id": "20260910_component_own_sphere_associations_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "prepared",
+      "execution_status": "prepared",
+      "report": "experiments/geometry/reports/20260910_component_own_sphere_associations_r01/experiment.json",
+      "registered_at": "2026-09-09T23:15:43.475466+00:00",
+      "draft_config": "experiments/geometry/reports/20260910_component_own_sphere_associations_r01/config_draft.json",
+      "draft_config_sha256": "fee82a887ba0024a0850003b85a72ce996f98a8f52e0e4ca5a2f6442d23b0f85",
+      "protocol": "Predeclared descriptive component geometry/visibility summaries: real groups, overflow, original area fractions, invisible groups, own-frame best-view occupancies, and original slot thinness. Compare label-positive vs negative distributions and fixed independent nested-stack7 outer-held FP/FN cohorts only; no feature thresholds, model fit, score, or causal claim."
     }
   ],
-  "updated_at": "2026-09-09T22:40:18.672378+00:00",
+  "updated_at": "2026-09-09T23:22:58.455106+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -15327,6 +15511,100 @@
       ],
       "protocol": "Resource16, actual geometry of top8 and overflow independently framed from referenced vertices, relation metadata retained; all original whole/global-group images exact; no label/encoder/model score.",
       "decision": "Input visibility repaired for32/33 tiny groups; remaining empty group requires explicit availability handling. No classification claim.",
+      "leaderboard_score": null
+    },
+    {
+      "id": "20260910_dino_dense_depth_screen_r01",
+      "source": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/results.json",
+      "source_sha256": "1c49211c9b9b6d340201cbf743ea62078760ae7fd12b02ada06f4c86bc94da43",
+      "protocol": "Paired depth4/depth12, seeds42/43, train1553/cal500/screen1021, identical common warm head and sample order. Fixed3 epochs; cal-v2 only500. Reused research screen; not LB.",
+      "runs": [
+        {
+          "variant": "depth4_seed42",
+          "seed": 42,
+          "metrics": {
+            "quality_f1": 0.6686390532544378,
+            "artefacts_f1": 0.6318239439736094,
+            "score": 13.004629972280473
+          },
+          "metric_key": "records.0.screen.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/results.json"
+        },
+        {
+          "variant": "depth12_seed42",
+          "seed": 42,
+          "metrics": {
+            "quality_f1": 0.6423841059602649,
+            "artefacts_f1": 0.6476928329219834,
+            "score": 12.900769388822484
+          },
+          "metric_key": "records.1.screen.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/results.json"
+        },
+        {
+          "variant": "depth4_seed43",
+          "seed": 43,
+          "metrics": {
+            "quality_f1": 0.6747720364741642,
+            "artefacts_f1": 0.621396484676822,
+            "score": 12.961685211509861
+          },
+          "metric_key": "records.2.screen.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/results.json"
+        },
+        {
+          "variant": "depth12_seed43",
+          "seed": 43,
+          "metrics": {
+            "quality_f1": 0.6411149825783972,
+            "artefacts_f1": 0.6355384451373463,
+            "score": 12.766534277157433
+          },
+          "metric_key": "records.3.screen.score",
+          "source": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/results.json"
+        }
+      ],
+      "decision": "Full-depth total loses on both seeds, while defect contribution gains +0.158689/+0.141420 points. Preserve all12 defect expert; no whole-model or production promotion. Frozen extended evaluation is next.",
+      "leaderboard_score": null
+    },
+    {
+      "id": "20260910_component_embedding_resource_r01",
+      "source": "experiments/dino/reports/20260910_component_embedding_resource_r01/output/results.json",
+      "source_sha256": "948688e2ec7442bafb1f7254768b1986be421a96316cf6c0c34a86d4dc8706f7",
+      "metrics": [
+        [
+          "rows",
+          16
+        ],
+        [
+          "seconds",
+          29.97328459698474
+        ],
+        [
+          "peak_allocated_bytes",
+          446228480
+        ]
+      ],
+      "protocol": "Label-blind frozen externalDINO-B336,16trainIDs; identical metadata/visibility weighting for actual component versus nativewhole tokens.",
+      "decision": "16-object label-blind encoder resource passed. No classifier score. Nativewhole repeat exact; fresh organizer matches frozen original cache exactly on96views. Explicit empty-component masks retained.",
+      "leaderboard_score": null
+    },
+    {
+      "id": "20260910_dino_dense_depth_transition_analysis_r01",
+      "source": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/output/results.json",
+      "source_sha256": "d6add7186e2e16f131237c505289dff5ec7d8342e706db4157c14ffdc24aea57",
+      "metrics": [
+        [
+          "seeds.42.delta.quality_points",
+          -0.26254947294173014
+        ],
+        [
+          "seeds.43.delta.quality_points",
+          -0.33657053895766964
+        ]
+      ],
+      "protocol": "Exact saved1021screen transition diagnostic; no fitting/calibration, subset loader revisionr02 before any metrics.",
+      "decision": "Positive quality F1 falls although total quality error count drops by4 perseed: TP→FN18/22 vsFN→TP2/3; falsepositives removed24/26 vsintroduced4/3. Descriptive fixedscreen analysis, no tuning/model change.",
       "leaderboard_score": null
     }
   ],

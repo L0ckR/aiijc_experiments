@@ -1,0 +1,46 @@
+{
+  "id": "20260910_component_embedding_screen_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Component appearance may expose defects missed on whole-object views; this lane constructs matched frozen descriptors for a later controlled classifier.",
+  "baseline_id": "20260910_component_embedding_resource_r01",
+  "state": "queued",
+  "execution_status": "prepared",
+  "created_at": "2026-09-09T23:06:17.825109+00:00",
+  "updated_at": "2026-09-09T23:17:52.384655+00:00",
+  "protocol": {
+    "split": "train1553/cal500/screen1021 exact manifest order",
+    "fold": null,
+    "seed": 42,
+    "preprocessing": "Frozen external DINO-B336 CLS+meanpatch float16. Full3074 nativewhole control vs actual own-component, same9 group visibility weights/original relations and organizer RGB6. No labels/no classifier. All6 whole views encoded, empty component views skipped. First16 actual descriptor arrays must exactly equal registered resource. Full render complete.json required and checked against pinned renderer config and everyitem SHA beforeencoding; dynamic completed render manifest SHA recorded, unchanged at end.",
+    "calibration": null,
+    "metric": null,
+    "labels_read": false
+  },
+  "provenance": {
+    "commit": "ff90f8f",
+    "runner": "scripts/extract_component_embeddings_screen.py",
+    "runner_sha256": "447c46c9c852f54ecb784d446d104e551b37e53faf832fee4a97eb885e0c173d",
+    "config": "experiments/dino/reports/20260910_component_embedding_screen_r01/config.json",
+    "config_sha256": "ae20ddb0bc33499149f0732f155219984ae44923a6431f4e4598e1a7823442e5",
+    "command": "experiments/dino/reports/20260910_component_embedding_screen_r01/command.txt",
+    "dependencies": "Same local torch/timm versions as resource; runtime versions recorded by runner.",
+    "device": "local RTX4070TiSUPER"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_component_embedding_screen_r01/config.json",
+    "command": "experiments/dino/reports/20260910_component_embedding_screen_r01/command.txt",
+    "pipeline_config": "experiments/dino/reports/20260910_component_context_screen_r01/pipeline_config.json",
+    "pipeline_launch": "experiments/dino/reports/20260910_component_context_screen_r01/pipeline_launch.json"
+  },
+  "planned_artifacts": {
+    "output": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_screen_r01",
+    "results": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_screen_r01/complete.json"
+  },
+  "observations": [
+    "Resource16 passed, full CPU renders running in separate lane; no full encoding or classifier performed yet.",
+    "Two meaningful descriptor/masking unit tests passed.",
+    "Managed pipeline launched and waiting for full3074 render completion and extendedDINO GPU process exit; no fullencoder/head score yet."
+  ],
+  "decision": null
+}

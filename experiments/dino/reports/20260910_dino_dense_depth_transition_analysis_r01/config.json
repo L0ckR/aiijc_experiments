@@ -1,0 +1,47 @@
+{
+  "id": "20260910_dino_dense_depth_transition_analysis_r01",
+  "kind": "posthoc_fixed_prediction_diagnostic",
+  "source": "scripts/analyze_dino_dense_depth_transitions.py",
+  "source_experiment": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "seeds": [
+    42,
+    43
+  ],
+  "depths": [
+    4,
+    12
+  ],
+  "predictions": {
+    "depth4_seed42": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_predictions.npz",
+    "depth12_seed42": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed42_predictions.npz",
+    "depth4_seed43": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_predictions.npz",
+    "depth12_seed43": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed43_predictions.npz"
+  },
+  "calibration_recipes": [
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_calibration.json",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed42_calibration.json",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_calibration.json",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed43_calibration.json"
+  ],
+  "output": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/output",
+  "input_sha256": {
+    "scripts/analyze_dino_dense_depth_transitions.py": "6cb98c15199ffac86baa38923a0eeeeee06ce98b58929f95be806a5fb2fc9c0b",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/config.json": "506f77852049616ea813ebfc438a377e0e8bb2dad509b81ac195dbbf5c8b4d6e",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/results.json": "1c49211c9b9b6d340201cbf743ea62078760ae7fd12b02ada06f4c86bc94da43",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_predictions.npz": "8b7ba59360038f0a0f937900bd555a150b7b79f16c2fa7774d858a6a3141e690",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed42_predictions.npz": "57fbd636774cccf148fe68baa332bdbc156260dfebe41ecad52e733d670c93da",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_predictions.npz": "184741b0c40ead68ed42851693649a98ca9357a999ce087ba614a6bf6ea0157f",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed43_predictions.npz": "06a5fc642ba600ce48d76b6357e8e924691d02002720ec18418ef65ffc42ea73",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_calibration.json": "d9f097d138c05c0fc37505116aed4dce08c34d912188e34dff97d8d55e1c2be5",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed42_calibration.json": "42e27ccc45d78ab32c3b8f42d3215f42f6bfb0b3c8e1af26a3bd1f25965026ce",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_calibration.json": "e88e876dc9f2f6099f980cd31f099efa94e24f88497028bcf85544a60ebf1461",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed43_calibration.json": "c0b2ddd356f0df03e3be431d3182253af4cac458efa18e8938ed0348edfac822"
+  },
+  "protocol": "No fitting, recalibration, thresholds, weights, or model selection. Compare already frozen depth12 vs matched depth4 screen binaries. Report exact FP/FN transitions and descriptive co-occurrence of newly introduced quality false positives with repaired true-defect cells. Reused screen is development evidence; no causal claim."
+}

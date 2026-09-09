@@ -1,0 +1,216 @@
+{
+  "source": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/output/results.json",
+  "source_sha256": "d6add7186e2e16f131237c505289dff5ec7d8342e706db4157c14ffdc24aea57",
+  "quality_confusion": [
+    {
+      "seed": 42,
+      "arm": "last4",
+      "tp": 113,
+      "fp": 68,
+      "fn": 44,
+      "tn": 796,
+      "precision": 0.6243093922651933,
+      "recall": 0.7197452229299363,
+      "error_count": 112
+    },
+    {
+      "seed": 42,
+      "arm": "all12",
+      "tp": 97,
+      "fp": 48,
+      "fn": 60,
+      "tn": 816,
+      "precision": 0.6689655172413793,
+      "recall": 0.6178343949044586,
+      "error_count": 108
+    },
+    {
+      "seed": 43,
+      "arm": "last4",
+      "tp": 111,
+      "fp": 61,
+      "fn": 46,
+      "tn": 803,
+      "precision": 0.6453488372093024,
+      "recall": 0.7070063694267515,
+      "error_count": 107
+    },
+    {
+      "seed": 43,
+      "arm": "all12",
+      "tp": 92,
+      "fp": 38,
+      "fn": 65,
+      "tn": 826,
+      "precision": 0.7076923076923077,
+      "recall": 0.5859872611464968,
+      "error_count": 103
+    }
+  ],
+  "nested_stack7_one_error_sensitivity": {
+    "baseline_tp": 1038,
+    "baseline_fp": 467,
+    "baseline_fn": 334,
+    "baseline_quality_points": 7.21584984358707,
+    "correct_one_fn_points": 0.004442025766647539,
+    "correct_one_fp_points": 0.002508988123639533,
+    "formula": "10 * 2TP/(2TP+FP+FN)",
+    "scope": "Local algebraic counterfactual holding all other predictions fixed; not expected gain nor model/threshold tuning."
+  },
+  "defect_delta_decomposition": [
+    {
+      "seed": 42,
+      "total_defect_support": 1065,
+      "labels": [
+        {
+          "label": "OUTPUT:abstract",
+          "support": 137,
+          "metric_weight": 0.12863849765258217,
+          "delta_f1": 0.05920826161790016,
+          "delta_points": 0.0761646182314772
+        },
+        {
+          "label": "OUTPUT:artifacts",
+          "support": 50,
+          "metric_weight": 0.046948356807511735,
+          "delta_f1": -0.03589743589743588,
+          "delta_points": -0.016853256289876002
+        },
+        {
+          "label": "OUTPUT:intersection",
+          "support": 13,
+          "metric_weight": 0.012206572769953052,
+          "delta_f1": 0.08080808080808081,
+          "delta_points": 0.00986389718784085
+        },
+        {
+          "label": "OUTPUT:lowpoly",
+          "support": 127,
+          "metric_weight": 0.11924882629107982,
+          "delta_f1": -0.007869142351900948,
+          "delta_points": -0.009383859893816154
+        },
+        {
+          "label": "OUTPUT:noisy",
+          "support": 292,
+          "metric_weight": 0.27417840375586855,
+          "delta_f1": 0.0018879959178467187,
+          "delta_points": 0.0051764770705280926
+        },
+        {
+          "label": "OUTPUT:open",
+          "support": 62,
+          "metric_weight": 0.05821596244131456,
+          "delta_f1": -0.009284332688588026,
+          "delta_points": -0.005404963630915095
+        },
+        {
+          "label": "OUTPUT:partial",
+          "support": 43,
+          "metric_weight": 0.04037558685446009,
+          "delta_f1": 0.09724157146837559,
+          "delta_points": 0.03926185514685587
+        },
+        {
+          "label": "OUTPUT:scale",
+          "support": 13,
+          "metric_weight": 0.012206572769953052,
+          "delta_f1": 0.08144796380090497,
+          "delta_points": 0.009942004971002484
+        },
+        {
+          "label": "OUTPUT:set",
+          "support": 107,
+          "metric_weight": 0.10046948356807511,
+          "delta_f1": 0.024978466838932012,
+          "delta_points": 0.025095736636297893
+        },
+        {
+          "label": "OUTPUT:simple",
+          "support": 221,
+          "metric_weight": 0.20751173708920187,
+          "delta_f1": 0.011963843781845118,
+          "delta_points": 0.02482638005434527
+        }
+      ],
+      "partial_scale_points": 0.04920386011785836
+    },
+    {
+      "seed": 43,
+      "total_defect_support": 1065,
+      "labels": [
+        {
+          "label": "OUTPUT:abstract",
+          "support": 137,
+          "metric_weight": 0.12863849765258217,
+          "delta_f1": -0.012271133619010444,
+          "delta_points": -0.01578540193243597
+        },
+        {
+          "label": "OUTPUT:artifacts",
+          "support": 50,
+          "metric_weight": 0.046948356807511735,
+          "delta_f1": 0.012371862849063275,
+          "delta_points": 0.005808386314114214
+        },
+        {
+          "label": "OUTPUT:intersection",
+          "support": 13,
+          "metric_weight": 0.012206572769953052,
+          "delta_f1": 0.0,
+          "delta_points": 0.0
+        },
+        {
+          "label": "OUTPUT:lowpoly",
+          "support": 127,
+          "metric_weight": 0.11924882629107982,
+          "delta_f1": 0.01646740356417775,
+          "delta_points": 0.01963718547089741
+        },
+        {
+          "label": "OUTPUT:noisy",
+          "support": 292,
+          "metric_weight": 0.27417840375586855,
+          "delta_f1": 0.012935946201871329,
+          "delta_points": 0.035467570807008714
+        },
+        {
+          "label": "OUTPUT:open",
+          "support": 62,
+          "metric_weight": 0.05821596244131456,
+          "delta_f1": -0.012525326947872562,
+          "delta_points": -0.007291739631625341
+        },
+        {
+          "label": "OUTPUT:partial",
+          "support": 43,
+          "metric_weight": 0.04037558685446009,
+          "delta_f1": 0.07351351351351354,
+          "delta_points": 0.029681512498413918
+        },
+        {
+          "label": "OUTPUT:scale",
+          "support": 13,
+          "metric_weight": 0.012206572769953052,
+          "delta_f1": 0.04063860667634253,
+          "delta_points": 0.004960581096642751
+        },
+        {
+          "label": "OUTPUT:set",
+          "support": 107,
+          "metric_weight": 0.10046948356807511,
+          "delta_f1": 0.029495997293945253,
+          "delta_points": 0.02963447615448021
+        },
+        {
+          "label": "OUTPUT:simple",
+          "support": 221,
+          "metric_weight": 0.20751173708920187,
+          "delta_f1": 0.018942077387578915,
+          "delta_points": 0.03930703382774592
+        }
+      ],
+      "partial_scale_points": 0.03464209359505667
+    }
+  ]
+}

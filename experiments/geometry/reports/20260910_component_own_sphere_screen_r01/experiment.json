@@ -1,0 +1,42 @@
+{
+  "id": "20260910_component_own_sphere_screen_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "A label-blind full3074 component cache using r03 own-sphere group framing can preserve tiny-component visibility for a later expert while retaining original component relations and actual overflow.",
+  "baseline_id": "20260910_component_relations_own_sphere_resource_r03",
+  "state": "active",
+  "execution_status": "running",
+  "created_at": "2026-09-09T22:48:46.974244+00:00",
+  "updated_at": "2026-09-09T23:15:52.652054+00:00",
+  "protocol": {
+    "manifest": "train1553/cal500/screen1021 exact",
+    "resource": "two largest raw-face meshes, selected label-blind from train_features.log_faces",
+    "full": "3074 exact manifest order; first16 r03 exact reuse only after raw mesh/artifact/schema/camera checks",
+    "images": "whole gray6 plus max9 own-sphere group gray6, 224px; no duplicated global component images",
+    "failure_contract": "all IDs written; failed renderer gets zero payload plus object/group/view availability masks and an explicit record"
+  },
+  "provenance": {
+    "runner": "scripts/extract_component_own_sphere_screen.py",
+    "runner_sha256": "3c7778205ceca4cc891ab8c07db4f307bec1bc27575f2e11d52d400874d04024",
+    "resource_config": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/resource_config.json",
+    "resource_config_sha256": "eae4081a47be0aa586741297cf0e603391032c2acf093f648b30addb9fd53b68",
+    "full_config": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/full_config.json",
+    "full_config_sha256": "721990d128c73b7c106efc2376508aa03fb395979b3e6aef36a47dd52cd74be1"
+  },
+  "artifacts": {
+    "planned_resource_output": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_own_sphere_screen_r01/resource_largest2",
+    "planned_full_output": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_own_sphere_screen_r01/full3074",
+    "resource_config": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/resource_config.json",
+    "full_config": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/full_config.json",
+    "full_config_r02": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/full_config_r02.json",
+    "full_command_r02": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/full_command_r02.txt",
+    "resource_recovery_r02": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/resource_recovery_r02/experiment.json",
+    "run_status_r02": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/run_status_r02.json"
+  },
+  "observations": [
+    "Prefit failure-contract correction: only explicit empty/zero-positive-area geometry receives a zero payload. Unexpected schema/render/coverage errors write failure evidence then fail the run. Resume is disabled for this fresh cache. Negative tests pass.",
+    "r01 worker rendering completed but terminal aggregation failed on failure:null; immutable r01 failure evidence is retained. Separate r02 recovery validated its two saved worker NPZs without rerender.",
+    "Full r02 uses the null-safe aggregation runner. Only explicit empty/zero-positive-area geometry may receive a zero payload; unexpected schema/render/coverage errors write evidence and fail the run. Resume remains disabled."
+  ],
+  "decision": null
+}

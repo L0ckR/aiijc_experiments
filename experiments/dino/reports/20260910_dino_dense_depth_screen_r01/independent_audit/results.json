@@ -1,0 +1,111 @@
+{
+  "status": "pass",
+  "checks": {
+    "status": true,
+    "config_hash": true,
+    "source_hash": true,
+    "records4": true,
+    "splits": true,
+    "records": true
+  },
+  "records": [
+    {
+      "arm": "depth4_seed42",
+      "ids_exact": true,
+      "raw_gpu_replay_max_abs": 0.0,
+      "raw_gpu_replay_matches_report": true,
+      "binary_gpu_replay_reported_exact": true,
+      "recipe_exact": true,
+      "binary_exact": true,
+      "score_max_error": 1.1102230246251565e-16,
+      "label_f1_max_error": 0.0,
+      "raw_ap_max_error": 0.0,
+      "reconciled_ap_max_error": 0.0,
+      "updates_exact": true,
+      "first_update_ok": true,
+      "checkpoint_hash": true,
+      "checkpoint_metadata": true,
+      "preprocessing_checkpoint_equals_report": true
+    },
+    {
+      "arm": "depth4_seed43",
+      "ids_exact": true,
+      "raw_gpu_replay_max_abs": 0.0,
+      "raw_gpu_replay_matches_report": true,
+      "binary_gpu_replay_reported_exact": true,
+      "recipe_exact": true,
+      "binary_exact": true,
+      "score_max_error": 0.0,
+      "label_f1_max_error": 0.0,
+      "raw_ap_max_error": 0.0,
+      "reconciled_ap_max_error": 0.0,
+      "updates_exact": true,
+      "first_update_ok": true,
+      "checkpoint_hash": true,
+      "checkpoint_metadata": true,
+      "preprocessing_checkpoint_equals_report": true
+    },
+    {
+      "arm": "depth12_seed42",
+      "ids_exact": true,
+      "raw_gpu_replay_max_abs": 0.0,
+      "raw_gpu_replay_matches_report": true,
+      "binary_gpu_replay_reported_exact": true,
+      "recipe_exact": true,
+      "binary_exact": true,
+      "score_max_error": 0.0,
+      "label_f1_max_error": 0.0,
+      "raw_ap_max_error": 0.0,
+      "reconciled_ap_max_error": 0.0,
+      "updates_exact": true,
+      "first_update_ok": true,
+      "checkpoint_hash": true,
+      "checkpoint_metadata": true,
+      "preprocessing_checkpoint_equals_report": true
+    },
+    {
+      "arm": "depth12_seed43",
+      "ids_exact": true,
+      "raw_gpu_replay_max_abs": 0.0,
+      "raw_gpu_replay_matches_report": true,
+      "binary_gpu_replay_reported_exact": true,
+      "recipe_exact": true,
+      "binary_exact": true,
+      "score_max_error": 1.1102230246251565e-16,
+      "label_f1_max_error": 0.0,
+      "raw_ap_max_error": 0.0,
+      "reconciled_ap_max_error": 0.0,
+      "updates_exact": true,
+      "first_update_ok": true,
+      "checkpoint_hash": true,
+      "checkpoint_metadata": true,
+      "preprocessing_checkpoint_equals_report": true
+    }
+  ],
+  "paired_bootstrap": [
+    {
+      "seed": 42,
+      "depth12_minus_depth4": -0.10386058345798865,
+      "quality_points": -0.2625494729417299,
+      "defect_points": 0.15868888948373905,
+      "ci95": [
+        -0.5786315363162708,
+        0.33095646168700277
+      ],
+      "positive_fraction": 0.332
+    },
+    {
+      "seed": 43,
+      "depth12_minus_depth4": -0.19515093435242825,
+      "quality_points": -0.3365705389576701,
+      "defect_points": 0.14141960460524183,
+      "ci95": [
+        -0.7300624258774774,
+        0.294081271482998
+      ],
+      "positive_fraction": 0.2235
+    }
+  ],
+  "preprocessing_sha256": "c682fb1592b1b07e47a4a6c531ca26d312234e821f4e9682b54f9df4c8a7fb37",
+  "note": "CPU audit recomputes calibration/binaries/metrics from saved arrays. DINO raw replay was executed and asserted by the GPU producer; this audit verifies its saved evidence and hashes without rerunning DINO."
+}

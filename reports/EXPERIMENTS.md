@@ -1334,3 +1334,30 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - [head_candidate_r01: full-face candidate](../experiments/geometry/reports/20260910_full_triangle_screen_r01/head_candidate_r01/experiment.json): два CatBoost с двумя сохранёнными контролями на каждом seed, зарегистрировано до обучения.
 
 - [20260910_component_relations_own_sphere_resource_r03](../experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/experiment.json): индивидуальная нормализация компонент на тех же16мешах; исходные координаты/масштаб сохранены какметаданные. Зарегистрировано до расчёта, безlabels/GPU/encoder.
+
+## Компонентный визуальный эксперт: подготовка 10.09
+
+- [CPU full3074 cache](../experiments/geometry/reports/20260910_component_own_sphere_screen_r01/experiment.json): зарегистрировано; сначала resource на двух крупнейших мешах (7.72M/5.83M граней), явные состояния недоступной геометрии, неожиданные ошибки останавливают расчёт.
+- [GPU resource16](../experiments/dino/reports/20260910_component_embedding_resource_r01/experiment.json): зарегистрировано; группа против целого native-gray объекта при одинаковых масках, metadata и RGB-global tokens. Только после завершения текущего DINO; обучение головы ещё не выполнялось.
+
+- 20260910_dino_dense_depth_screen_r01: completed, independent audit PASS. Seed42 last4 **13.004630** → all12 **12.900769**; seed43 **12.961685** → **12.766534**. Defect contribution **+0.158689/+0.141420**, quality **−0.262549/−0.336571**. All4×585updates without skip; actual saved-model replay1521 exact. Retain all12 as a defect expert for frozen extended testing; no whole-model promotion. [Report](../experiments/dino/reports/20260910_dino_dense_depth_screen_r01/REPORT.md).
+
+- 20260910_component_embedding_resource_r01: completed resource16,29.973s,0.416GiB allocated CUDA. Original RGB cache reproduced exactly on96views; nativewhole repeat exact.89groups/88visible; no classifier metric.
+
+- 20260910_component_own_sphere_screen_r01: largest2 resource workers succeeded; aggregation failed on success-record failure:null. Versioned recovery verified existing artifacts without rerender. Full3074 r02 prepared and centrally pinned: config `0bd21f1d…a118d`, runner `60fbf986…6af`; original failure evidence retained.
+
+- [20260910_component_embedding_screen_r01](../experiments/dino/reports/20260910_component_embedding_screen_r01/experiment.json): prepared. Frozen matched DINO descriptors for3074 objects; own-component versus whole-view control shares organizerRGB and all relation/visibility inputs. First16 must reproduce resource exactly. No classifier fit or score; waits for completed CPU renders and free GPU.
+
+- [20260910_dino_dense_depth_transition_analysis_r01](../experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/experiment.json): prepared fixed CPU diagnostic of quality and defect FP/FN transitions, no fit/threshold tuning. Hashes and1021screen identities pinned before evaluation.
+
+- [20260910_dino_dense_depth_extended_r01](../experiments/dino/reports/20260910_dino_dense_depth_extended_r01/experiment.json): prepared frozen evaluation5890 IDs outside these models train/cal/screen3074. Four fixed models and cal recipes; predeclared all12, all10-defect splice, partial+scale splice versuslast4 perseed. Final baselinequality preserved exactly in defect-only variants. All predictions saved before opening labels; these labels have project history, so this is not pristine validation.
+
+- [20260910_component_context_screen_r01](../experiments/dino/reports/20260910_component_context_screen_r01/experiment.json): prepared matched single jointheads, four40epochCPUfits (2seeds×whole/part). Same globalRGB/geometry/relations/masks, componentvisualcontent only changes. First16resource threeupdates, no score; fullfit waits3074encoder.
+
+- 20260910_dino_dense_depth_transition_analysis_r01: completedr02. Quality errors fall by4 eachseed, yet good F1 loses because TP→FN18/22 exceeds FN→TP2/3. No refit or recalibration. [Transitions](../experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/REPORT.md).
+
+- 20260910_component_context_screen_r01: CPUresource16 passed2×3updates and savedmodelreplayexact,2.285s. Fullfit remains prepared pending3074 descriptors.
+
+- [20260910_component_own_sphere_associations_r01](../experiments/geometry/reports/20260910_component_own_sphere_associations_r01/experiment.json): prepared fixed descriptive component/visibility associations with labels and actual stack7 outer-held FP/FN. No classifier or scoreclaim; finalrendercompletionhash waits thenconfigrevision pinned beforeanalysis.
+
+- Component encoder/context heads: queued registered pipeline after fullrender completion and extendedDINO process exit. Source/config hashes rechecked before each stage; failure stops downstream work. [Pipeline recipe](../experiments/dino/reports/20260910_component_context_screen_r01/pipeline_config.json).

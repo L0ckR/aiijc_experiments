@@ -1,0 +1,53 @@
+{
+  "id": "20260910_component_context_screen_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Isolated component context can detect defects obscured by global appearance while original group relations remain available.",
+  "baseline_id": "20260910_component_embedding_resource_r01",
+  "state": "queued",
+  "execution_status": "prepared",
+  "created_at": "2026-09-09T23:13:23.843491+00:00",
+  "updated_at": "2026-09-09T23:17:52.384655+00:00",
+  "protocol": {
+    "data": "same fixed3074, train1553/cal500/screen1021",
+    "seeds": [
+      42,
+      43
+    ],
+    "fold": null,
+    "recipe": "Single shared jointclassifier, frozen DINO descriptors, same organizerRGB6,9group masks/relations and train1553-only766geometry. Paired nativewhole tokens vsownpart tokens; oneTransformer128layer, fixed40epochsBCEsqrtposweight, finalepoch only. Fourfits seeds42/43, AdamW5e-4 WD.01 cosine40,batch64, gradientclip5. Calibration500v2 only, screen1021 afterfixedpredictions. Resource16train threeupdates perarm first, no metrics/hyperparam choice; fullrun requires exactfirst16 encoder parity and full3074 cache. Reuseddevelopment screen, notindependentLB.",
+    "metric": "10*F1 qualitypositive +10*supportweightedF1 ten defects",
+    "calibration": "fit_block_calibration_v2 on500 only"
+  },
+  "provenance": {
+    "commit": "ff90f8f",
+    "runner": "scripts/train_component_context_screen.py",
+    "runner_sha256": "634dad802314777ce5a0b8b6be26bef4a87c5e937836c6b92ab37793a3dfa2a5",
+    "head_source_sha256": "4e30ccfd69a35adc2bafdb96d69419bb78c3c90dcce1351337333a6e3e476dba",
+    "config": "experiments/dino/reports/20260910_component_context_screen_r01/config.json",
+    "config_sha256": "8b1a83215af42cc7842ddae5b36dc63bb6f30f830efeb2606ffddb5843db59e6",
+    "command": "experiments/dino/reports/20260910_component_context_screen_r01/command.txt",
+    "device": "CPU4threads; noGPU classifier training"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_component_context_screen_r01/config.json",
+    "command": "experiments/dino/reports/20260910_component_context_screen_r01/command.txt",
+    "resource_results": "experiments/dino/reports/20260910_component_context_screen_r01/resource/results.json",
+    "resource_log": "experiments/dino/reports/20260910_component_context_screen_r01/resource_train.log",
+    "resource_launch": "experiments/dino/reports/20260910_component_context_screen_r01/resource_launch.json",
+    "pipeline_config": "experiments/dino/reports/20260910_component_context_screen_r01/pipeline_config.json",
+    "pipeline_launch": "experiments/dino/reports/20260910_component_context_screen_r01/pipeline_launch.json"
+  },
+  "planned_artifacts": {
+    "resource_results": "experiments/dino/reports/20260910_component_context_screen_r01/resource/results.json",
+    "results": "experiments/dino/reports/20260910_component_context_screen_r01/full/results.json",
+    "models": "experiments/dino/models/20260910_component_context_screen_r01"
+  },
+  "observations": [
+    "Four tests passed: invalidslots masked, jointgrouppermutation invariant, invisiblegroup geometry retained, impossiblevisibility rejected.",
+    "No actual training yet; labels and final validation outcomes not used to choose this newarchitecture.",
+    "Resource2.285s,peak1027.14MiB CPU RSS including imports/data preparation; same init/order, no calibration or screen labels read.",
+    "Managed pipeline launched and waiting for full3074 render completion and extendedDINO GPU process exit; no fullencoder/head score yet."
+  ],
+  "decision": "Resource16 completed:2×3actualupdates, finite gradients, exact saved-head probability replay. No metric. Full4headfits wait3074 descriptors."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "20260910_dino_dense_depth_transition_analysis_r01",
+  "family": "dino",
+  "kind": "posthoc_fixed_prediction_diagnostic",
+  "state": "prepared",
+  "execution_status": "not_started",
+  "protocol": "No fitting, recalibration, thresholds, weights, or model selection. Compare already frozen depth12 vs matched depth4 screen binaries. Report exact FP/FN transitions and descriptive co-occurrence of newly introduced quality false positives with repaired true-defect cells. Reused screen is development evidence; no causal claim.",
+  "provenance": {
+    "runner": "scripts/analyze_dino_dense_depth_transitions.py",
+    "runner_sha256": "4cf7ae85527fc40ac1d93258097e3739aa77c457b265fbf324a92049389d823b",
+    "config": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/config_r02.json",
+    "config_sha256": "82e97df94d1633ff4bbffaff4f69cb6de0ba765174dbf00ac1ba31539912ad8c"
+  },
+  "artifacts": {
+    "planned_results": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/output/results.json",
+    "planned_transitions": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/output/transitions.csv"
+  },
+  "limitations": [
+    "The 1021-row screen has been reused repeatedly and is not independent validation.",
+    "Co-occurrence is descriptive and does not establish a causal dependency between quality and defect predictions."
+  ],
+  "pre_metric_revisions": [
+    {
+      "kind": "label_table_subset_guard",
+      "before_any_metric": true,
+      "prior_runner_sha256": "6cb98c15199ffac86baa38923a0eeeeee06ce98b58929f95be806a5fb2fc9c0b"
+    }
+  ]
+}
