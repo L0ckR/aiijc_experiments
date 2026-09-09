@@ -2348,13 +2348,14 @@
       "id": "20260908_nested_seven_producers_r02",
       "family": "ensembles",
       "kind": "ensemble",
-      "state": "active",
-      "execution_status": "running",
+      "state": "historical",
+      "execution_status": "completed",
       "report": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/experiment.json",
       "registered_at": "2026-09-08T09:46:15.896178+00:00",
       "config_sha256": "cb93465ffea312d9d2ad97988f9c0112f034e8024e1cf4128a85b8bcacb994cc",
       "note": "24/24CPU complete,3/60GPU complete; exactSig/DINO/tinycheckpointreplays. InitialsupervisorfailedonConvreplayAPI, r03continuationverified+runningnextsmallfit. Frozen84job/trainingconfig unchanged.",
-      "updated_at": "2026-09-08T10:58:29.940620+00:00"
+      "updated_at": "2026-09-09T15:23:43.812248+00:00",
+      "decision": "Seven-source stack gains +0.581410 vs matched fixed blend and +0.409986 vs three-source stack; retain for full-refit/test transfer, not yet promoted by LB."
     },
     {
       "id": "20260908_repository_score_review_r01",
@@ -2379,7 +2380,7 @@
       "decision": "Apply input/inference/export fixes and use new v2 runners for subsequent registered training. Preserve active r02; no score improvement claimed."
     }
   ],
-  "updated_at": "2026-09-08T11:46:35.685777+00:00",
+  "updated_at": "2026-09-09T15:23:43.812248+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -14344,6 +14345,65 @@
             [
               "seconds",
               30.652721640013624
+            ]
+          ]
+        },
+        {
+          "source": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/results.json",
+          "source_sha256": "607686e75e3ea27c4a04388c1cdb2c55daf3bc64727e8306cf1fcb42dde1d024",
+          "protocol": {
+            "type": "Three-outer nested evaluation of 84 fixed producer fits; original development data reused; conditional bootstrap",
+            "rows": 8964,
+            "calibration": "Separate cal IDs; meta trained on inner OOF only"
+          },
+          "metrics": [
+            [
+              "pooled.baseline3.metrics.quality_f1",
+              0.6905647615826852
+            ],
+            [
+              "pooled.baseline3.metrics.artefacts_f1",
+              0.6765760119027324
+            ],
+            [
+              "pooled.baseline3.metrics.score",
+              13.671407734854174
+            ],
+            [
+              "pooled.stack3.metrics.quality_f1",
+              0.6992406734896005
+            ],
+            [
+              "pooled.stack3.metrics.artefacts_f1",
+              0.6850425190444893
+            ],
+            [
+              "pooled.stack3.metrics.score",
+              13.8428319253409
+            ],
+            [
+              "pooled.stack7.metrics.quality_f1",
+              0.721584984358707
+            ],
+            [
+              "pooled.stack7.metrics.artefacts_f1",
+              0.7036968257106615
+            ],
+            [
+              "pooled.stack7.metrics.score",
+              14.252818100693684
+            ],
+            [
+              "comparisons[0].delta",
+              0.4099861753527847
+            ],
+            [
+              "comparisons[1].delta",
+              0.17142419048672508
+            ],
+            [
+              "comparisons[2].delta",
+              0.5814103658395098
             ]
           ]
         }

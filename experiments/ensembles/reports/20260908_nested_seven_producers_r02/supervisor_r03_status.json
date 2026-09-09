@@ -1,5 +1,5 @@
 {
-  "status": "running",
+  "status": "completed",
   "pid": 886521,
   "started_at": "2026-09-08T10:52:35.716835+00:00",
   "orchestration_sha256": "0c3df21b47dcfad3750c3e444edf062e78f37b66e6dffeb5e36de6b446802c15",
@@ -196,8 +196,43 @@
       "at": "2026-09-08T11:21:41.413704+00:00",
       "stage": "remaining_gpu_running",
       "child_pid": 890586
+    },
+    {
+      "at": "2026-09-08T22:03:37.806509+00:00",
+      "stage": "remaining_gpu_finished",
+      "exit_code": 0
+    },
+    {
+      "at": "2026-09-08T22:03:37.817022+00:00",
+      "stage": "waiting_cpu"
+    },
+    {
+      "at": "2026-09-08T22:03:37.818176+00:00",
+      "stage": "nested_evaluation_starting",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/evaluate_nested_seven_stack_r02.py",
+        "--config",
+        "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json"
+      ]
+    },
+    {
+      "at": "2026-09-08T22:03:37.825477+00:00",
+      "stage": "nested_evaluation_running",
+      "child_pid": 942209
+    },
+    {
+      "at": "2026-09-08T22:05:29.626983+00:00",
+      "stage": "nested_evaluation_finished",
+      "exit_code": 0
+    },
+    {
+      "at": "2026-09-08T22:05:29.629514+00:00",
+      "stage": "completed",
+      "results_sha256": "607686e75e3ea27c4a04388c1cdb2c55daf3bc64727e8306cf1fcb42dde1d024"
     }
   ],
-  "stage": "remaining_gpu_running",
-  "updated_at": "2026-09-08T11:21:41.413698+00:00"
+  "stage": "completed",
+  "updated_at": "2026-09-08T22:05:29.629507+00:00"
 }

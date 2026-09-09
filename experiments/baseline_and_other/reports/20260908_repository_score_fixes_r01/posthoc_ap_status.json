@@ -1,6 +1,18 @@
 {
-  "status": "waiting",
+  "status": "completed",
   "pid": 898421,
   "spec_sha256": "76a3ad3a28e1f0273899b9e5075a1af3ae15a4bfcedb3b0bf8875195f4867898",
-  "updated_at": "2026-09-08T11:42:14.718150+00:00"
+  "updated_at": "2026-09-08T22:05:46.031660+00:00",
+  "command": [
+    "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+    "scripts/diagnose_nested_seven_quality_ap.py",
+    "--config",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/config.json",
+    "--evaluation",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation",
+    "--output",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation_quality_ap_addendum_r01"
+  ],
+  "result": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation_quality_ap_addendum_r01/quality_ap_addendum.json",
+  "result_sha256": "f14872beb172bede0281ae48331b010b7ecd9b761bd4c7d5830b729a1eb4a75c"
 }

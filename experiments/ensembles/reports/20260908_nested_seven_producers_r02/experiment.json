@@ -5,9 +5,9 @@
   "hypothesis": "Continue strict seven-family nested validation using larger microbatches at identical effective batch8; reuse only two independently replayed identical CPU jobs.",
   "baseline_id": "20260908_nested_seven_producers_r01",
   "created_at": "2026-09-08T09:46:15.896178+00:00",
-  "updated_at": "2026-09-08T11:47:18.763496+00:00",
-  "state": "active",
-  "execution_status": "running",
+  "updated_at": "2026-09-09T15:23:43.812248+00:00",
+  "state": "historical",
+  "execution_status": "completed",
   "protocol": {
     "data": "8964 train objects, original3folds, reused development data; not pristine external test",
     "split": "Each outertrain split dev/cal2:1 before fit; dev3innerOOF; 3inner+1devfit for each7sources and3outerfolds",
@@ -130,7 +130,13 @@
     "orchestration_r03_command": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/orchestration_r03_command.txt",
     "failed_supervisor_status": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/supervisor_status.json",
     "continuation_audit": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/SUPERVISOR_R03_AUDIT.json",
-    "convnext_replay": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits_r03/o0_i0_convnext_base/replay.json"
+    "convnext_replay": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/independent_audits_r03/o0_i0_convnext_base/replay.json",
+    "results": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/results.json",
+    "predictions": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/predictions.npz",
+    "final_report": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/FINAL_RESULTS.md",
+    "completion_summary": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/completion_summary.json",
+    "quality_ap": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation_quality_ap_addendum_r01/quality_ap_addendum.json",
+    "completion_audit": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/COMPLETION_AUDIT.json"
   },
   "observations": [
     "r01 five training-only probes PASS, peak<=2.62GiB; provisional60fit projection22–31GPUhours motivated microbatch tuning before any fullGPUfit.",
@@ -142,6 +148,9 @@
     "Verified 2026-09-08T10:07:49.462035+00:00: first full SigLIP producer complete in 936.475400s, 996 optimizer updates, 0 skipped; savedcheckpoint independent16row replay maxabs 0.0. Supervisor started DINO and its40epoch warmhead is complete. CPU8/24 complete. No challenge score computed.",
     "Repository review caught real supervisor stop onConvNeXt replay: Module.cuda does not accept memory_format. No Convprediction comparison ran; weights/training are intact. Separate replayr02 usesModule.to, CPUdevice tests2PASS; continuationr03 preparedwith2previousreplayhashes/3completedfits, newattempt outputs. No model training recipe or masterconfig changed.",
     "Continuationr03 actuallyexecuted: previousSig/DINO replayvalidated, ConvreplayfixeddeviceAPI PASS rawmaxabs0, nextsmallfitrunning. CPU24/24complete. No heldmetricyet.",
-    "Repository-fix verification: all53 master/orchestration input hashes unchanged. Snapshot in 20260908_repository_score_fixes_r01/active_pin_audit.json: CPU24/24 completed, GPU7/60 completed and nextConvNeXt active. New v2 mathematical fixes are kept separate; posthoc AP waits for original evaluator completion."
-  ]
+    "Repository-fix verification: all53 master/orchestration input hashes unchanged. Snapshot in 20260908_repository_score_fixes_r01/active_pin_audit.json: CPU24/24 completed, GPU7/60 completed and nextConvNeXt active. New v2 mathematical fixes are kept separate; posthoc AP waits for original evaluator completion.",
+    "All84 complete; fixed nested evaluation completed2026-09-08T22:05:29UTC. Pooled baseline3/stack3/stack7:13.6714077/13.8428319/14.2528181. Stack7 positive vsboth onall3outers; qualityonouter0 slightlylower. AdditiveAP replay exact, no new test submission/LB.",
+    "Independent completion audit PASS: exact8964 IDs/labels, sklearn F1 formula and saved binaries/AP replay,84 producer-report hashes and supervisor result SHA; checkpoint path/digest metadata324 checked without rereading large weight bytes."
+  ],
+  "decision": "Seven-source stack gains +0.581410 vs matched fixed blend and +0.409986 vs three-source stack; retain for full-refit/test transfer, not yet promoted by LB."
 }

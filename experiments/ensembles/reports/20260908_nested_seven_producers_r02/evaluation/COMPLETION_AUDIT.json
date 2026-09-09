@@ -1,0 +1,111 @@
+{
+  "status": "pass",
+  "scope": "independent bounded completion audit; no refit/HPO/GPU",
+  "rows": 8964,
+  "ids_unique": true,
+  "ids_exact_plan_and_original_labels": true,
+  "results_sha256": "607686e75e3ea27c4a04388c1cdb2c55daf3bc64727e8306cf1fcb42dde1d024",
+  "predictions_sha256": "4466a693717b67a9ebb60a9f71caf0fa58739fe24502ad2b37124699368b7beb",
+  "supervisor_completed_result_sha_exact": true,
+  "producer_reports": {
+    "count": 84,
+    "all_sha_exact": true,
+    "sources": [
+      "convnext_base",
+      "convnext_geometry",
+      "convnext_run_a",
+      "convnext_run_b",
+      "dino_current",
+      "siglip_current",
+      "stat_current"
+    ],
+    "checkpoint_records": 324,
+    "checkpoint_paths_exist_and_digest_fields_wellformed": true,
+    "note": "Evaluator had already content-hashed checkpoints before reading labels; this bounded audit independently rehashed all 84 fit reports and checked every checkpoint record/path, not all large checkpoint bytes."
+  },
+  "metrics_manual_exact": {
+    "baseline3": {
+      "quality_f1": 0.6905647615826852,
+      "artefacts_f1": 0.6765760119027324,
+      "score": 13.671407734854174
+    },
+    "stack3": {
+      "quality_f1": 0.6992406734896005,
+      "artefacts_f1": 0.6850425190444893,
+      "score": 13.8428319253409
+    },
+    "stack7": {
+      "quality_f1": 0.721584984358707,
+      "artefacts_f1": 0.7036968257106615,
+      "score": 14.252818100693684
+    }
+  },
+  "held_recipe_binary_replay_exact": {
+    "baseline3": true,
+    "stack3": true,
+    "stack7": true
+  },
+  "comparisons": [
+    {
+      "candidate": "stack7",
+      "baseline": "stack3",
+      "pooled_delta": 0.4099861753527847,
+      "outer_deltas": [
+        0.05010058134346629,
+        0.6644869090625374,
+        0.470492534393923
+      ],
+      "conditional_bootstrap95": [
+        0.2626113923369612,
+        0.5470988801205909
+      ]
+    },
+    {
+      "candidate": "stack3",
+      "baseline": "baseline3",
+      "pooled_delta": 0.17142419048672508,
+      "outer_deltas": [
+        0.23684889615888594,
+        0.03904492674810278,
+        0.24389221933481764
+      ],
+      "conditional_bootstrap95": [
+        0.058155499106401366,
+        0.2846312387789101
+      ]
+    },
+    {
+      "candidate": "stack7",
+      "baseline": "baseline3",
+      "pooled_delta": 0.5814103658395098,
+      "outer_deltas": [
+        0.2869494775023522,
+        0.7035318358106402,
+        0.7143847537287407
+      ],
+      "conditional_bootstrap95": [
+        0.41036890639664125,
+        0.7318319326165649
+      ]
+    }
+  ],
+  "quality_ap_addendum": {
+    "sha256": "f14872beb172bede0281ae48331b010b7ecd9b761bd4c7d5830b729a1eb4a75c",
+    "checks_exact": true,
+    "methods": {
+      "baseline3": {
+        "direct_quality_ap": 0.7430949874098474,
+        "reconciled_quality_ap": 0.7350094879835203
+      },
+      "stack3": {
+        "direct_quality_ap": 0.762982917655218,
+        "reconciled_quality_ap": 0.7586574263300997
+      },
+      "stack7": {
+        "direct_quality_ap": 0.7968482488978773,
+        "reconciled_quality_ap": 0.7924326059526415
+      }
+    }
+  },
+  "finding": "No discrepancy found. stack7 improves stack3 by 0.409986 and baseline3 by 0.581410; all three outer deltas are positive. Development-fold evidence only, not LB/external evidence."
+}
