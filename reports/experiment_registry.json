@@ -2383,15 +2383,17 @@
       "id": "20260909_stack7_full_refit_r01",
       "family": "ensembles",
       "kind": "ensemble",
-      "state": "active",
-      "execution_status": "running",
+      "state": "historical",
+      "execution_status": "completed",
       "report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/experiment.json",
       "registered_at": "2026-09-09T15:30:43.445838+00:00",
-      "updated_at": "2026-09-09T15:46:54.449663+00:00",
-      "decision": "CPU2 and meta complete with exact669 CPU replay; GPU5 queued sequentially; automated audited submission assembly is active."
+      "updated_at": "2026-09-09T18:55:25.651585+00:00",
+      "decision": "Full8964 stack7 refit and669-row submission complete; all7 checkpoint replays and finalCSV replay exact. Ready for LB upload; no new score measured.",
+      "submission": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
+      "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3"
     }
   ],
-  "updated_at": "2026-09-09T15:46:54.449663+00:00",
+  "updated_at": "2026-09-09T18:55:25.651585+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -14479,6 +14481,50 @@
           53
         ]
       ]
+    },
+    {
+      "id": "20260909_stack7_full_refit_r01",
+      "source": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/SUBMISSION_AUDIT.json",
+      "source_sha256": "ba91cf690c1d6eebbde2a37d482318dbe7441112f4016bf0379242b32267a95a",
+      "protocol": {
+        "type": "Full-data refit and independent saved-model/CSV reproduction; no independent score measurement",
+        "training_rows_per_source": 8964,
+        "test_rows": 669,
+        "seed": 42,
+        "sources": [
+          "siglip_current",
+          "dino_current",
+          "stat_current",
+          "convnext_base",
+          "convnext_run_a",
+          "convnext_geometry",
+          "convnext_run_b"
+        ],
+        "calibration": "Deployment calibration from meta crossfit on original three folds; final meta trained on all8964 base outer-held OOF rows"
+      },
+      "metrics": [
+        [
+          "rows",
+          669
+        ],
+        [
+          "training_rows_per_base_and_meta",
+          8964
+        ],
+        [
+          "changed_binary_cells",
+          0
+        ],
+        [
+          "manual_meta_max_abs_delta",
+          0.0
+        ]
+      ],
+      "submission": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
+      "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3",
+      "local_score": null,
+      "leaderboard_score": null,
+      "config_sha256": "025212ce99aa258529cf6d8f680c138771377e443b6a13110110af2c0619c445"
     }
   ],
   "model_directories": [

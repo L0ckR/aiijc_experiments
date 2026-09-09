@@ -1,25 +1,139 @@
 {
-  "status": "running",
+  "status": "completed",
   "pid": 1105945,
   "config_sha256": "34176d30aadeb1f52f0efe016fbaf9bb536330d8593233b5aaa6c56fabf010ff",
   "jobs": [
     {
       "id": "full_siglip_current",
       "source": "siglip_current",
-      "state": "train",
+      "state": "completed",
       "started_unix": 1788968330.1985996,
-      "pid": 1105946,
+      "pid": 1119529,
       "command": [
         "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
         "-u",
-        "scripts/refit_seven_gpu_producer.py",
+        "scripts/replay_refit_seven_gpu.py",
         "--config",
         "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_config.json",
         "--job",
-        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_siglip_current.json"
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_siglip_current.json",
+        "--output",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_siglip_current",
+        "--limit",
+        "669",
+        "--atol",
+        "0.000001"
       ],
-      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/full_siglip_current_train.log"
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/full_siglip_current_replay.log",
+      "replay_sha256": "42d8464aa20e0314e2ced21b8122af253f2b4a69113ef95f134c97afd92a32f2",
+      "completed_unix": 1788971202.5286922,
+      "fit_report_sha256": "096484c045789d692b64e6d4fb2778c16483ca410bada601e5b9b04a374a8c4a"
+    },
+    {
+      "id": "full_dino_current",
+      "source": "dino_current",
+      "state": "completed",
+      "started_unix": 1788971202.5392737,
+      "pid": 1122552,
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/replay_refit_seven_gpu.py",
+        "--config",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_config.json",
+        "--job",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_dino_current.json",
+        "--output",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_dino_current",
+        "--limit",
+        "669",
+        "--atol",
+        "0.000001"
+      ],
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/full_dino_current_replay.log",
+      "replay_sha256": "1a17534f1a9d1abc6606890dffa19a93422addc935e4ff1578ec717f1083c027",
+      "completed_unix": 1788972085.2309155,
+      "fit_report_sha256": "bc201bb5f7161e0fb3c4702081dd74bdaaaa494c3584f95bf5f7878a2ed6156c"
+    },
+    {
+      "id": "full_convnext_base",
+      "source": "convnext_base",
+      "state": "completed",
+      "started_unix": 1788972085.2341812,
+      "pid": 1125860,
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/replay_refit_seven_gpu.py",
+        "--config",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_config.json",
+        "--job",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_convnext_base.json",
+        "--output",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_convnext_base",
+        "--limit",
+        "669",
+        "--atol",
+        "0.000001"
+      ],
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/full_convnext_base_replay.log",
+      "replay_sha256": "0322f20fe3f1463fc43f5340d3932ef6dbf5f6573a2b523000c4d8ebafb215cf",
+      "completed_unix": 1788973265.7491505,
+      "fit_report_sha256": "7da9460634266c86678882ea3c0c4d66be923012753bf744512c0cc97b534808"
+    },
+    {
+      "id": "full_convnext_run_a",
+      "source": "convnext_run_a",
+      "state": "completed",
+      "started_unix": 1788973265.7512143,
+      "pid": 1131750,
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/replay_refit_seven_gpu.py",
+        "--config",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_config.json",
+        "--job",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_convnext_run_a.json",
+        "--output",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_convnext_run_a",
+        "--limit",
+        "669",
+        "--atol",
+        "0.000001"
+      ],
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/full_convnext_run_a_replay.log",
+      "replay_sha256": "7a3774e41a3bd09ed93ab7853ae9cdbc1e4f171444fbb8bcc3ecb33f12eb4fc5",
+      "completed_unix": 1788975383.255771,
+      "fit_report_sha256": "7551fbbd9e924e15d0510e89872ea1d84fcde7916de3c362751e7190c69ab215"
+    },
+    {
+      "id": "full_convnext_run_b",
+      "source": "convnext_run_b",
+      "state": "completed",
+      "started_unix": 1788975383.258337,
+      "pid": 1140026,
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "-u",
+        "scripts/replay_refit_seven_gpu.py",
+        "--config",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_config.json",
+        "--job",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_convnext_run_b.json",
+        "--output",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_convnext_run_b",
+        "--limit",
+        "669",
+        "--atol",
+        "0.000001"
+      ],
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/full_convnext_run_b_replay.log",
+      "replay_sha256": "6a18c2529c40790ad3cb70e8b95a32185fc8fbd29e702f0b7c6795c9e720b14c",
+      "completed_unix": 1788979505.2055879,
+      "fit_report_sha256": "16b34239e60c770a40a50e3be33d29155dfb9a6eef7f872eabb4cd2062b12e75"
     }
   ],
-  "started_unix": 1788968330.195483
+  "started_unix": 1788968330.195483,
+  "completed_unix": 1788979505.206502
 }

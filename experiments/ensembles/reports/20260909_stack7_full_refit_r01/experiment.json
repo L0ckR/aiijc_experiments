@@ -5,9 +5,9 @@
   "hypothesis": "Transfer the completed seven-source nested improvement to all-data refit and produce a reproducible669-row submission.",
   "baseline_id": "20260908_nested_seven_producers_r02",
   "created_at": "2026-09-09T15:30:43.445838+00:00",
-  "updated_at": "2026-09-09T15:46:54.449663+00:00",
-  "state": "active",
-  "execution_status": "running",
+  "updated_at": "2026-09-09T18:56:31.504088+00:00",
+  "state": "historical",
+  "execution_status": "completed",
   "protocol": {
     "data": "8964 labeled training objects;669 unlabeledtest",
     "target": "10 defects+quality",
@@ -50,19 +50,37 @@
     "finalizer_launch": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/FINALIZER_LAUNCH.json",
     "command": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/command.txt",
     "runtime": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/runtime.json",
-    "validation": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/VALIDATION.json"
+    "validation": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/VALIDATION.json",
+    "submission": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
+    "test_probabilities": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission_predictions.npz",
+    "source_package": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/test_source_package.npz",
+    "source_manifest": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/test_source_manifest.json",
+    "export_config": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/export_config.json",
+    "export_metadata": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/export_metadata.json",
+    "results": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/results.json",
+    "submission_audit": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/SUBMISSION_AUDIT.json",
+    "completion_summary": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/COMPLETION_SUMMARY.json",
+    "finalizer_status": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/finalizer_status.json",
+    "gpu_queue_status": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_queue_status.json",
+    "independent_completion_audit": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/COMPLETION_AUDIT.json"
   },
-  "planned_artifacts": {
-    "cpu": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/cpu_config.json",
-    "gpu": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_config.json",
-    "meta": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_config.json"
-  },
+  "planned_artifacts": {},
   "observations": [
     "Prepared before anynewfit. Root orchestrates, GPUAstra/CPUTerra/metricSol workinparallel.",
     "Common plan immutable; each lane receives its own pinnedconfiguration before launching.",
     "Actual CPU full refits observed running with PID/start/command; GPU sequential queue launched. Seven base sources will be replayed on all669 test rows before export.",
     "CPU sources both completed:22 CBM files; both saved-model replays exact on669 rows. Meta saved-state replay PASS.",
     "GPU queue and finalizer processes verified alive. Five fresh GPU fits pending; first SigLIP fine-tuning active. Estimated3–3.5hours from GPU start.",
-    "18 targeted CPU checks PASS. Automatic finalizer only publishes successful results after7 producer replay gates, independent coefficient/CSV replay, and authoritative669 submission validation."
-  ]
+    "18 targeted CPU checks PASS. Automatic finalizer only publishes successful results after7 producer replay gates, independent coefficient/CSV replay, and authoritative669 submission validation.",
+    "Completed at 2026-09-09T18:45:06.531829+00:00: five GPU and two CPU sources, all trained on8964; all seven checkpoint replays exact on669 test rows.",
+    "All four finalization commands exited0. Independent coefficient replay maxabs0 and finalCSV0 changedcells. Submission SHA256 b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3.",
+    "GPU lane took11175.011s including all replays. Relative to previous best-LB submission,289 binary cells across225 objects differ; these are prediction changes without test labels, not a measured gain.",
+    "Mixed-precision GradScaler recorded4 skipped updates forDINO/small/base and6 fortiny; all recipes completed the fixed epoch budget with finite outputs and successful weight updates.",
+    "Separate completion audit PASS: read and matched all27 checkpoint file hashes, all7 fit/replay contracts and final coefficient/calibration CSV. Completion heartbeat stack7 paused."
+  ],
+  "completed_at": "2026-09-09T18:45:06.531829+00:00",
+  "decision": {
+    "status": "ready_for_submission",
+    "reason": "All seven full8964 fits and independent669-row checkpoint replays passed; final meta/CSV replay exact. No new LB or independent local score measured."
+  }
 }

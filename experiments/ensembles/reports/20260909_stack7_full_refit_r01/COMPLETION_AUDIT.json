@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "rows": 669,
+  "train_rows_per_source_and_meta": 8964,
+  "sources": [
+    "siglip_current",
+    "dino_current",
+    "stat_current",
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
+  ],
+  "canonical_test_ids_order_exact": true,
+  "submission_columns": [
+    "item_id",
+    "abstract",
+    "artifacts",
+    "intersection",
+    "lowpoly",
+    "noisy",
+    "open",
+    "partial",
+    "scale",
+    "set",
+    "simple",
+    "quality"
+  ],
+  "submission_binary_exact": true,
+  "manual_meta_max_abs_delta": 0.0,
+  "manual_recipe_binary_exact": true,
+  "source_package_exact_each_producer": true,
+  "producer_replay_exact_all7": true,
+  "fit_records": [
+    {
+      "source": "siglip_current",
+      "fit_report_sha256": "096484c045789d692b64e6d4fb2778c16483ca410bada601e5b9b04a374a8c4a",
+      "prediction_sha256": "80b1f31eebb345931aa3a76b9e2c6d1f2bef067e174193d2d03a380da10dfadf",
+      "replay_sha256": "42d8464aa20e0314e2ced21b8122af253f2b4a69113ef95f134c97afd92a32f2",
+      "checkpoint_count": 1,
+      "checkpoint_hashes_exact": true
+    },
+    {
+      "source": "dino_current",
+      "fit_report_sha256": "bc201bb5f7161e0fb3c4702081dd74bdaaaa494c3584f95bf5f7878a2ed6156c",
+      "prediction_sha256": "2d29e78f7feea003c10afa2e0e914728283b1e13e44bc4f9d74d1dc32ddb2991",
+      "replay_sha256": "1a17534f1a9d1abc6606890dffa19a93422addc935e4ff1578ec717f1083c027",
+      "checkpoint_count": 1,
+      "checkpoint_hashes_exact": true
+    },
+    {
+      "source": "stat_current",
+      "fit_report_sha256": "c7ed9dcc7990d9bbc894e8222d4b36a9d7e2957f09062b27f47c84fdffcc53bb",
+      "prediction_sha256": "6db0c4f3840d2534faa924f9061fa6156c106ce6f52ae76155e2853fd5a9965c",
+      "replay_sha256": "163ffd0d4b03efbc28a4eee8f50896fdc5234fdacbe2ea545e6ec9cdb349d294",
+      "checkpoint_count": 11,
+      "checkpoint_hashes_exact": true
+    },
+    {
+      "source": "convnext_base",
+      "fit_report_sha256": "7da9460634266c86678882ea3c0c4d66be923012753bf744512c0cc97b534808",
+      "prediction_sha256": "2d50aa8fe8f2c8d54ee1d4a3f8d00d38e7ea609d7b75feaa84c6fc8457c559d5",
+      "replay_sha256": "0322f20fe3f1463fc43f5340d3932ef6dbf5f6573a2b523000c4d8ebafb215cf",
+      "checkpoint_count": 1,
+      "checkpoint_hashes_exact": true
+    },
+    {
+      "source": "convnext_run_a",
+      "fit_report_sha256": "7551fbbd9e924e15d0510e89872ea1d84fcde7916de3c362751e7190c69ab215",
+      "prediction_sha256": "11fb982faf9997783a42d7da415eb3c3e2e21b69766409e85b2003e49e636fa0",
+      "replay_sha256": "7a3774e41a3bd09ed93ab7853ae9cdbc1e4f171444fbb8bcc3ecb33f12eb4fc5",
+      "checkpoint_count": 1,
+      "checkpoint_hashes_exact": true
+    },
+    {
+      "source": "convnext_geometry",
+      "fit_report_sha256": "1c685fa73c6ac6434fc8209731d1cd40a464dcb1e9141d37282c72c78d17478c",
+      "prediction_sha256": "8a54d926da702be09e24326ab015ba76514e068255dabf48633b8e81eedab7e5",
+      "replay_sha256": "7c927a6e3bdef8be7e0115aa4222338734856974aeb5b400d68dd5506fdbdf2d",
+      "checkpoint_count": 11,
+      "checkpoint_hashes_exact": true
+    },
+    {
+      "source": "convnext_run_b",
+      "fit_report_sha256": "16b34239e60c770a40a50e3be33d29155dfb9a6eef7f872eabb4cd2062b12e75",
+      "prediction_sha256": "38b0034a7f7e54ec0680a681a48eb815ea6abfd497d5d0e4fd07d4b4d51b65c8",
+      "replay_sha256": "6a18c2529c40790ad3cb70e8b95a32185fc8fbd29e702f0b7c6795c9e720b14c",
+      "checkpoint_count": 1,
+      "checkpoint_hashes_exact": true
+    }
+  ],
+  "artifact_sha256": {
+    "config.json": "025212ce99aa258529cf6d8f680c138771377e443b6a13110110af2c0619c445",
+    "meta_config.json": "994de4ee929f74718de9fb534313188c70714c1c3cc22f4201377450420c9164",
+    "export_config.json": "301bbe448045ee06ba6d9add5502ec03fb96143b3f67cf795d102de2bf54608d",
+    "finalizer_config.json": "d202ea82ef715239d72ff825ad5bc53458195bd2e6b3bb304b9dac8ff74c3510",
+    "test_source_manifest.json": "aae85fa505b2096ef5a8d161c0d79b51a43173d5fe6948c285726b986080ab08",
+    "export_metadata.json": "1d39fd87f972eb69ea854d0bb5479d4a9f0a75e0676df4cfed45f2cc48a85a6c",
+    "results.json": "128f58404cfa84756ddba9470e9530528aaa6794c33ccc0972fabe24e3508485",
+    "SUBMISSION_AUDIT.json": "ba91cf690c1d6eebbde2a37d482318dbe7441112f4016bf0379242b32267a95a",
+    "meta_fit/meta.joblib": "6fdf4e705a433fd22d46b40f7594d64c2938b0cdc3deb13f330c9b7115ca20b6",
+    "meta_fit/results.json": "d64b3fd1d618d832104077acc7174d1fc87dac5d53b09d660ff7507553b6be33",
+    "submission_predictions.npz": "37de720b3b61ce7b502d86d73d87ec8e9959ab59546659934fd4cc1e14984b33",
+    "submission.csv": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3"
+  },
+  "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3",
+  "positive_counts": {
+    "abstract": 102,
+    "artifacts": 56,
+    "intersection": 41,
+    "lowpoly": 76,
+    "noisy": 194,
+    "open": 105,
+    "partial": 36,
+    "scale": 13,
+    "set": 70,
+    "simple": 165,
+    "quality": 136
+  },
+  "score_claim": null,
+  "note": "Full-refit deployment artifact only; nested r02 remains validation evidence."
+}

@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "rows": 669,
+  "training_rows_per_source": 8964,
+  "sources": [
+    "siglip_current",
+    "dino_current",
+    "stat_current",
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
+  ],
+  "target_columns": [
+    "OUTPUT:abstract",
+    "OUTPUT:artifacts",
+    "OUTPUT:intersection",
+    "OUTPUT:lowpoly",
+    "OUTPUT:noisy",
+    "OUTPUT:open",
+    "OUTPUT:partial",
+    "OUTPUT:scale",
+    "OUTPUT:set",
+    "OUTPUT:simple",
+    "OUTPUT:quality"
+  ],
+  "test_ids_sha256": "a79ae6981d1b66721cffeb60e1752d34f589ba26c0a9865a6ef44956956ce456",
+  "sources_evidence": [
+    {
+      "source": "siglip_current",
+      "job": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_siglip_current.json",
+      "job_sha256": "6908fb29cd2ab85ff3e456b89967b353422eab2d6a7a1ec91bedf4b3a256a1bd",
+      "fit_report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_siglip_current/fit_report.json",
+      "fit_report_sha256": "096484c045789d692b64e6d4fb2778c16483ca410bada601e5b9b04a374a8c4a",
+      "prediction": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_siglip_current/predictions.npz",
+      "prediction_sha256": "80b1f31eebb345931aa3a76b9e2c6d1f2bef067e174193d2d03a380da10dfadf",
+      "replay": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_siglip_current/replay.json",
+      "replay_sha256": "42d8464aa20e0314e2ced21b8122af253f2b4a69113ef95f134c97afd92a32f2"
+    },
+    {
+      "source": "dino_current",
+      "job": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_dino_current.json",
+      "job_sha256": "2ab87ba5aa55beacc77760d56d318d9b7fd786107fd66dea22c6c184f620d176",
+      "fit_report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_dino_current/fit_report.json",
+      "fit_report_sha256": "bc201bb5f7161e0fb3c4702081dd74bdaaaa494c3584f95bf5f7878a2ed6156c",
+      "prediction": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_dino_current/predictions.npz",
+      "prediction_sha256": "2d29e78f7feea003c10afa2e0e914728283b1e13e44bc4f9d74d1dc32ddb2991",
+      "replay": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_dino_current/replay.json",
+      "replay_sha256": "1a17534f1a9d1abc6606890dffa19a93422addc935e4ff1578ec717f1083c027"
+    },
+    {
+      "source": "stat_current",
+      "job": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_stat_current.json",
+      "job_sha256": "fda4b3755f202f69bb0cc354c4341ad8fa332d6c370924612d5dfb14c5aa3444",
+      "fit_report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_stat_current/fit_report.json",
+      "fit_report_sha256": "c7ed9dcc7990d9bbc894e8222d4b36a9d7e2957f09062b27f47c84fdffcc53bb",
+      "prediction": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_stat_current/predictions.npz",
+      "prediction_sha256": "6db0c4f3840d2534faa924f9061fa6156c106ce6f52ae76155e2853fd5a9965c",
+      "replay": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_stat_current/replay.json",
+      "replay_sha256": "163ffd0d4b03efbc28a4eee8f50896fdc5234fdacbe2ea545e6ec9cdb349d294"
+    },
+    {
+      "source": "convnext_base",
+      "job": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_convnext_base.json",
+      "job_sha256": "56547a4802a88ff4c531a3b8dd66dc2ef74928b47ab7b78dc452c806c9ed34a6",
+      "fit_report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_convnext_base/fit_report.json",
+      "fit_report_sha256": "7da9460634266c86678882ea3c0c4d66be923012753bf744512c0cc97b534808",
+      "prediction": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_convnext_base/predictions.npz",
+      "prediction_sha256": "2d50aa8fe8f2c8d54ee1d4a3f8d00d38e7ea609d7b75feaa84c6fc8457c559d5",
+      "replay": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_convnext_base/replay.json",
+      "replay_sha256": "0322f20fe3f1463fc43f5340d3932ef6dbf5f6573a2b523000c4d8ebafb215cf"
+    },
+    {
+      "source": "convnext_run_a",
+      "job": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_convnext_run_a.json",
+      "job_sha256": "8d79342057f5334a4cb79aeda8552feb8206e9bcbd13acbc98270deaeb86dbcf",
+      "fit_report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_convnext_run_a/fit_report.json",
+      "fit_report_sha256": "7551fbbd9e924e15d0510e89872ea1d84fcde7916de3c362751e7190c69ab215",
+      "prediction": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_convnext_run_a/predictions.npz",
+      "prediction_sha256": "11fb982faf9997783a42d7da415eb3c3e2e21b69766409e85b2003e49e636fa0",
+      "replay": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_convnext_run_a/replay.json",
+      "replay_sha256": "7a3774e41a3bd09ed93ab7853ae9cdbc1e4f171444fbb8bcc3ecb33f12eb4fc5"
+    },
+    {
+      "source": "convnext_geometry",
+      "job": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_convnext_geometry.json",
+      "job_sha256": "2e3a1da290a83f3512e3d2cdf7d064abf24715f61500f5fdafb33716b8c69f45",
+      "fit_report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_convnext_geometry/fit_report.json",
+      "fit_report_sha256": "1c685fa73c6ac6434fc8209731d1cd40a464dcb1e9141d37282c72c78d17478c",
+      "prediction": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_convnext_geometry/predictions.npz",
+      "prediction_sha256": "8a54d926da702be09e24326ab015ba76514e068255dabf48633b8e81eedab7e5",
+      "replay": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_convnext_geometry/replay.json",
+      "replay_sha256": "7c927a6e3bdef8be7e0115aa4222338734856974aeb5b400d68dd5506fdbdf2d"
+    },
+    {
+      "source": "convnext_run_b",
+      "job": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/jobs/full_convnext_run_b.json",
+      "job_sha256": "f98b582695a43d8c520036bbade1debff1d65d1c7a90557c90d5c770aa0b1468",
+      "fit_report": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_convnext_run_b/fit_report.json",
+      "fit_report_sha256": "16b34239e60c770a40a50e3be33d29155dfb9a6eef7f872eabb4cd2062b12e75",
+      "prediction": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/fits/full_convnext_run_b/predictions.npz",
+      "prediction_sha256": "38b0034a7f7e54ec0680a681a48eb815ea6abfd497d5d0e4fd07d4b4d51b65c8",
+      "replay": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/independent_audits/full_convnext_run_b/replay.json",
+      "replay_sha256": "6a18c2529c40790ad3cb70e8b95a32185fc8fbd29e702f0b7c6795c9e720b14c"
+    }
+  ],
+  "package": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/test_source_package.npz",
+  "package_sha256": "1e227d940531e00b80280b3c25180a6b8864a724e635cf86efd627abb4231b29",
+  "config_sha256": "025212ce99aa258529cf6d8f680c138771377e443b6a13110110af2c0619c445",
+  "runner_sha256": "329edf6ecfb86eeae659db642753062b2a8f0a89f2b5378499a8abe5c689ee98"
+}

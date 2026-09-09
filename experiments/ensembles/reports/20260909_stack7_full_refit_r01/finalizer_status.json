@@ -1,13 +1,84 @@
 {
-  "status": "waiting",
+  "status": "completed",
   "pid": 1109834,
   "started_at": "2026-09-09T15:45:33.514273+00:00",
   "config_sha256": "d202ea82ef715239d72ff825ad5bc53458195bd2e6b3bb304b9dac8ff74c3510",
-  "commands": [],
+  "commands": [
+    {
+      "phase": "package",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "scripts/package_seven_full_refit.py",
+        "--config",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/config.json"
+      ],
+      "pid": 1140081,
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/finalize_package.log",
+      "exit_code": 0
+    },
+    {
+      "phase": "export",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "scripts/export_refit_seven_stack.py",
+        "--config",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/export_config.json"
+      ],
+      "pid": 1140082,
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/finalize_export.log",
+      "exit_code": 0
+    },
+    {
+      "phase": "validate",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "scripts/validate_submission.py",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
+        "--data",
+        "data/AIC_data",
+        "--test-ids",
+        "data/test.csv"
+      ],
+      "pid": 1140083,
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/finalize_validate.log",
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "command": [
+        "/home/lockr/projects/ai_challenge_main_stage/.venv/bin/python",
+        "scripts/audit_seven_full_refit_submission.py",
+        "--config",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/config.json",
+        "--meta",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_fit/meta.joblib",
+        "--predictions",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission_predictions.npz",
+        "--submission",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
+        "--output",
+        "experiments/ensembles/reports/20260909_stack7_full_refit_r01/SUBMISSION_AUDIT.json"
+      ],
+      "pid": 1140084,
+      "log": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/finalize_audit.log",
+      "exit_code": 0
+    }
+  ],
   "ready_sources": [
+    "siglip_current",
+    "dino_current",
     "stat_current",
-    "convnext_geometry"
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
   ],
   "meta_ready": true,
-  "checked_at": "2026-09-09T15:47:33.519736+00:00"
+  "checked_at": "2026-09-09T18:45:03.839971+00:00",
+  "phase": "done",
+  "completed_at": "2026-09-09T18:45:06.531829+00:00",
+  "submission": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
+  "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3",
+  "audit": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/SUBMISSION_AUDIT.json",
+  "audit_sha256": "ba91cf690c1d6eebbde2a37d482318dbe7441112f4016bf0379242b32267a95a"
 }
