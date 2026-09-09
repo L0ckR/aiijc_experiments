@@ -1,0 +1,44 @@
+{
+  "seeds": [
+    42,
+    43
+  ],
+  "model": {
+    "loss_function": "MultiLogloss",
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10,
+    "thread_count": 4,
+    "verbose": false,
+    "allow_writing_files": false
+  },
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "data_root": "data/AIC_data",
+  "raw_v2": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz",
+  "canonical_v2": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/features_r01/features.npz",
+  "canonical_complete": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/features_r01/complete.json",
+  "output": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01",
+  "models": "experiments/geometry/models/20260910_stat_canonical_screen_r01",
+  "input_sha256": {
+    "scripts/benchmark_canonical_stat_screen.py": "b754a827341ad6a25cb9522c9d53f93da94b7cb3e905aaf526d387acbf9af9d0",
+    "scripts/stat_tail_moment_ablation_r03.py": "9c82ec99019dc6af0844935398bfef4de7deba5bebda4a897e760eb26b748054",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/stat_features.py": "8bfd1cf6649c8cab0ee3508eb6a5ea510ceed41050ec1ca357aaa111193cabc8",
+    "tests/test_canonical_stat_head.py": "734e025c07680b57a283bc06795644e0523408dba210147f687d3294f0af71de",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz": "d063dacaab8edafeb402089292e6e68d17ca44fba8137e2263eb14772daf79c2",
+    "experiments/geometry/reports/20260910_stat_canonical_screen_r01/extract_config.json": "c17a6b6a58954319e661ab55fb14c76f9b79739de1b3ce10e294ba9be8d30681",
+    "experiments/geometry/reports/20260910_stat_canonical_screen_r01/features_r01/complete.json": "9689d3cddf86b60a32357c5f344fd2627b3e33de71efeba32b80e57625ef831e",
+    "experiments/geometry/reports/20260910_stat_canonical_screen_r01/features_r01/features.npz": "2970712a0246b1d08a8653226b679b4b340f3288f12aad3600a1582e29dcc8a3"
+  },
+  "protocol": "Only487mesh-statcolumns raw-v2 versus canonical-v2; 321otherinputcolumns fixed; commonraw-train-only columnmask, separate train-onlymedians;4fixed300treefits,calv2cal500,held1021once;reuseddevelopment."
+}

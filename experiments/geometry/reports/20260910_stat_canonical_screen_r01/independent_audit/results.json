@@ -1,0 +1,105 @@
+{
+  "status": "pass",
+  "checks": {
+    "prediction_hash": true,
+    "config_hash": true,
+    "ids": true,
+    "disjoint": true,
+    "cal_labels": true,
+    "screen_labels": true,
+    "dimensions": true,
+    "records": true
+  },
+  "records": [
+    {
+      "arm": "raw_v2",
+      "seed": 42,
+      "recipe_exact": true,
+      "binary_exact": true,
+      "score": 12.403206351436857,
+      "score_error": 0.0,
+      "manual_error": 0.0,
+      "f1_error": 0.0,
+      "raw_ap_error": 0.0,
+      "reconciled_ap_error": 0.0,
+      "model_hash": true,
+      "prep_hash": true,
+      "columns": 766,
+      "trees": 300
+    },
+    {
+      "arm": "raw_v2",
+      "seed": 43,
+      "recipe_exact": true,
+      "binary_exact": true,
+      "score": 12.078475097759629,
+      "score_error": 0.0,
+      "manual_error": 0.0,
+      "f1_error": 0.0,
+      "raw_ap_error": 0.0,
+      "reconciled_ap_error": 0.0,
+      "model_hash": true,
+      "prep_hash": true,
+      "columns": 766,
+      "trees": 300
+    },
+    {
+      "arm": "canonical_v2",
+      "seed": 42,
+      "recipe_exact": true,
+      "binary_exact": true,
+      "score": 11.917446830884357,
+      "score_error": 0.0,
+      "manual_error": 1.7763568394002505e-15,
+      "f1_error": 0.0,
+      "raw_ap_error": 0.0,
+      "reconciled_ap_error": 0.0,
+      "model_hash": true,
+      "prep_hash": true,
+      "columns": 766,
+      "trees": 300
+    },
+    {
+      "arm": "canonical_v2",
+      "seed": 43,
+      "recipe_exact": true,
+      "binary_exact": true,
+      "score": 11.90347902789936,
+      "score_error": 0.0,
+      "manual_error": 1.7763568394002505e-15,
+      "f1_error": 0.0,
+      "raw_ap_error": 0.0,
+      "reconciled_ap_error": 0.0,
+      "model_hash": true,
+      "prep_hash": true,
+      "columns": 766,
+      "trees": 300
+    }
+  ],
+  "paired_bootstrap": [
+    {
+      "seed": 42,
+      "delta": -0.4857595205524987,
+      "ci95": [
+        -0.9599440301638364,
+        -0.03557168511734709
+      ],
+      "positive_fraction": 0.019
+    },
+    {
+      "seed": 43,
+      "delta": -0.17499606986026706,
+      "ci95": [
+        -0.5651084119885241,
+        0.19113871776773206
+      ],
+      "positive_fraction": 0.167
+    }
+  ],
+  "hashes": {
+    "results": "1d06ecbc3d2344e9080c9031110f73ca06a4e5946ae03e0e067a438648cb98cb",
+    "predictions": "233729ca4be891d1c55345294c646ea2f4f78e454eaaaeabb13176a75c1b3adb",
+    "config": "0a717bd7ec92ba1c1c10ecbe61924ed33c2484ed454589caab0ce9b8ef1e786e"
+  },
+  "conclusion": "Canonical ordering is verified as a real input intervention, but its supervised screen score is lower for both seeds; no promotion."
+}

@@ -1,0 +1,94 @@
+{
+  "status": "pass",
+  "checks": {
+    "pred_hash": true,
+    "config_hash": true,
+    "ids": true,
+    "labels": true,
+    "feature_counts": true,
+    "candidate_replay": true,
+    "controls_exact": true
+  },
+  "records": [
+    {
+      "seed": 42,
+      "recipe_exact": true,
+      "binary_exact": true,
+      "score_error": 0.0,
+      "f1_error": 0.0,
+      "raw_ap_error": 0.0,
+      "reconciled_quality_ap_error": 0.0,
+      "model_hash": true,
+      "prep_hash": true,
+      "trees": 300
+    },
+    {
+      "seed": 43,
+      "recipe_exact": true,
+      "binary_exact": true,
+      "score_error": 0.0,
+      "f1_error": 0.0,
+      "raw_ap_error": 0.0,
+      "reconciled_quality_ap_error": 0.0,
+      "model_hash": true,
+      "prep_hash": true,
+      "trees": 300
+    }
+  ],
+  "comparisons": [
+    {
+      "seed": 42,
+      "candidate_minus": "raw_v2",
+      "delta": -0.528697031820041,
+      "quality_points": -0.4623123355517722,
+      "defect_points": -0.06638469626826793,
+      "ci95": [
+        -0.91699890122859,
+        -0.14190736599739798
+      ],
+      "positive_fraction": 0.0035
+    },
+    {
+      "seed": 42,
+      "candidate_minus": "canonical_v2",
+      "delta": -0.04293751126754053,
+      "quality_points": -0.09479096803040488,
+      "defect_points": 0.05185345676286368,
+      "ci95": [
+        -0.4417314727669495,
+        0.33877266518204124
+      ],
+      "positive_fraction": 0.426
+    },
+    {
+      "seed": 43,
+      "candidate_minus": "raw_v2",
+      "delta": -0.023084647513371692,
+      "quality_points": -0.046566662849727436,
+      "defect_points": 0.023482015336354634,
+      "ci95": [
+        -0.6381033378605306,
+        0.5758016743703818
+      ],
+      "positive_fraction": 0.4755
+    },
+    {
+      "seed": 43,
+      "candidate_minus": "canonical_v2",
+      "delta": 0.15191142234689714,
+      "quality_points": 0.0866159523988852,
+      "defect_points": 0.06529546994801128,
+      "ci95": [
+        -0.4361982422012337,
+        0.7617722923151182
+      ],
+      "positive_fraction": 0.6945
+    }
+  ],
+  "input_sha256": {
+    "primary_results": "75ef33108f8ece9443f42b1ed2a47dc589babbb2f5da314e8481150444e8cadd",
+    "primary_predictions": "10d221e952bf1e2ae1f631231496800ab5d63496ff3190c8ab3eb99ae97ad016",
+    "control_results": "1d06ecbc3d2344e9080c9031110f73ca06a4e5946ae03e0e067a438648cb98cb",
+    "control_predictions": "233729ca4be891d1c55345294c646ea2f4f78e454eaaaeabb13176a75c1b3adb"
+  }
+}

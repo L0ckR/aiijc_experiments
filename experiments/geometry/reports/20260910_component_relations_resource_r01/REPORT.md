@@ -1,0 +1,9 @@
+# Primary lineage
+
+Parent proposal:20260910_stat_canonical_screen_r01. See README.md for measurements; no score.
+
+- experiments/geometry/reports/20260910_component_relations_resource_r01/config.json: `f0069c14093afffcd821c7df861852971941f5cb3d29d8f1379a69cbd742fb56`
+- experiments/geometry/reports/20260910_component_relations_resource_r01/output/results.json: `23ad1aac2752af469acd713efb17c508a5e8f72d9eecf4c8c5a236ecabea1602`
+- experiments/geometry/reports/20260910_component_relations_resource_r01/output/synthetic_results.json: `53344232e77175a702cc552bcb886652352a49cf57e66461576bd5696df77e62`
+- src/component_relations_geometry.py: `c148306e34ac351649ef142a119efec46e9cf279e5b2c94bf9779a9cdcbe42e2`
+- scripts/probe_component_relations.py: `967cb244f1eb39af8748385d1d6804877ce45f83d8b0a970eca613caa3ce3081`

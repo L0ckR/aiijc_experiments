@@ -1,0 +1,46 @@
+{
+  "id": "20260910_dino_dense_depth_screen_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Dense adaptation of all12 DINO-B blocks may recover task signal lost by last4 adaptation; paired shared train-only warm head.",
+  "baseline_id": "20260910_dino_dense_depth_resource_r01",
+  "created_at": "2026-09-09T22:13:41.802834+00:00",
+  "updated_at": "2026-09-09T22:19:03.082943+00:00",
+  "state": "active",
+  "execution_status": "running",
+  "protocol": {
+    "split": "fixed1553train/500cal/1021screen reused development",
+    "fold": null,
+    "seeds": [
+      42,
+      43
+    ],
+    "target": "all11 canonical targets",
+    "preprocessing": "train1553 FeatureCleaner/median/mean/std ->766; organizerRGB6views336 cache transform; none augmentation/TTA",
+    "training": "40epoch common warm perseed,3last imageepochs; dense last4 vs12 plus norm/head, other parameters frozen; backbone eval both; nonreentrantcheckpoint; AdamW1e-5/5e-5 wd.01 cosine3; B2acc4 weighted by actualsamples,585updates0skip",
+    "calibration": "block_calibration_v2 cal500 only; screen no model selection",
+    "precision": "productionTF32flags; resource-tested GradScaler1024 differs production65536 fixedbeforefit",
+    "replay": "saved trainable delta over pinned external; all1521 rawmax<=1e-6 and exactcalibratedbinaries",
+    "first_update_gate": "Each trainable block finite positive gradient; earliest trainable block parameter finite positive update; archived per arm"
+  },
+  "provenance": {
+    "runner": "scripts/train_dino_dense_depth_screen.py",
+    "source_sha256": "6d806d073ea3c8864658d6a63ece0f43431f8c679a68778d385f6aadb4ca3955",
+    "config": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/config.json",
+    "config_sha256": "506f77852049616ea813ebfc438a377e0e8bb2dad509b81ac195dbbf5c8b4d6e",
+    "command": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/command.txt"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/config.json",
+    "command": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/command.txt",
+    "launch": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/launch.json",
+    "log": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/train.log"
+  },
+  "planned_artifacts": {
+    "results": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/results.json",
+    "models": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_screen_r01/models"
+  },
+  "observations": [
+    "Resource fresh head differs actual40epochwarm; no scores yet. Training-only geometry verified766. All final models are external, no full-state copies in repository."
+  ]
+}

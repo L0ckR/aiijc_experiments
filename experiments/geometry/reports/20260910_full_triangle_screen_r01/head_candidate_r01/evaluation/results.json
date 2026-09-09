@@ -1,0 +1,669 @@
+{
+  "status": "completed",
+  "fits": 2,
+  "candidate_records": [
+    {
+      "arm": "full_triangle",
+      "seed": 42,
+      "columns": 766,
+      "tree_count": 300,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 1.0,
+          "rule": "product",
+          "threshold": 0.2411240528211542
+        },
+        "defects": {
+          "thresholds": [
+            0.28294869152759783,
+            0.07995660268972338,
+            0.00850686411878589,
+            0.2148223774937724,
+            0.248496654393558,
+            0.07598434360004272,
+            0.19547941924839196,
+            0.041705619998523624,
+            0.1475577568358242,
+            0.1875016913835382
+          ]
+        }
+      },
+      "model_path": "experiments/geometry/models/20260910_full_triangle_screen_r01_head_candidate_r01/full_triangle_seed42.cbm",
+      "model_sha256": "a10aea19dc88432a166a0207a9953195cb744ad8e4adc6d2d164adab6ef54bb7",
+      "preprocessing_path": "experiments/geometry/models/20260910_full_triangle_screen_r01_head_candidate_r01/full_triangle_preprocessing.json",
+      "preprocessing_sha256": "b795348095c950f7162395bda61ed2b338877ff1a7f89a5287549787325fc2b4",
+      "saved_model_and_preprocessing_replay_max_abs": {
+        "calibration": 0.0,
+        "screen": 0.0,
+        "binary_exact": true
+      },
+      "metrics": {
+        "quality_f1": 0.5746478873239437,
+        "artefacts_f1": 0.6128030446377379,
+        "score": 11.874509319616816
+      },
+      "quality_ap_raw": 0.6268390375530075,
+      "quality_ap_reconciled": 0.6268390375530075,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6038961038961039,
+          "ap_raw": 0.6381984353002895
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.23841059602649006,
+          "ap_raw": 0.16301350291116837
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.07462686567164178,
+          "ap_raw": 0.05874697094507343
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5563380281690141,
+          "ap_raw": 0.6212640541062727
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7851622874806801,
+          "ap_raw": 0.8652799193546186
+        },
+        "OUTPUT:open": {
+          "f1": 0.29591836734693877,
+          "ap_raw": 0.22726674971338234
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5352112676056338,
+          "ap_raw": 0.5889857910841787
+        },
+        "OUTPUT:scale": {
+          "f1": 0.08,
+          "ap_raw": 0.08190785002364698
+        },
+        "OUTPUT:set": {
+          "f1": 0.5571428571428572,
+          "ap_raw": 0.5884699589449387
+        },
+        "OUTPUT:simple": {
+          "f1": 0.701688555347092,
+          "ap_raw": 0.7680891345541823
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5746478873239437,
+          "ap_raw": 0.6268390375530075
+        }
+      }
+    },
+    {
+      "arm": "full_triangle",
+      "seed": 43,
+      "columns": 766,
+      "tree_count": 300,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.2,
+          "rule": "product",
+          "threshold": 0.48748024154985425
+        },
+        "defects": {
+          "thresholds": [
+            0.23280214067034372,
+            0.07979937548971167,
+            0.006533897456861639,
+            0.18683972406305988,
+            0.29877669089516334,
+            0.13757422495269833,
+            0.12101532142586525,
+            0.05205665420502849,
+            0.19148459519608113,
+            0.20761215652531861
+          ]
+        }
+      },
+      "model_path": "experiments/geometry/models/20260910_full_triangle_screen_r01_head_candidate_r01/full_triangle_seed43.cbm",
+      "model_sha256": "4cc203b869fc2634b3f9ffe48c1235b4d0a07fdff22e06f2a3e8760e41b47f86",
+      "preprocessing_path": "experiments/geometry/models/20260910_full_triangle_screen_r01_head_candidate_r01/full_triangle_preprocessing.json",
+      "preprocessing_sha256": "b795348095c950f7162395bda61ed2b338877ff1a7f89a5287549787325fc2b4",
+      "saved_model_and_preprocessing_replay_max_abs": {
+        "calibration": 0.0,
+        "screen": 0.0,
+        "binary_exact": true
+      },
+      "metrics": {
+        "quality_f1": 0.5915492957746479,
+        "artefacts_f1": 0.6139897492499777,
+        "score": 12.055390450246257
+      },
+      "quality_ap_raw": 0.6273920342239521,
+      "quality_ap_reconciled": 0.6142569789228671,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.5962732919254659,
+          "ap_raw": 0.6312713612231824
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.21794871794871795,
+          "ap_raw": 0.18961326523859318
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.06606606606606606,
+          "ap_raw": 0.047922593007036794
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5506329113924051,
+          "ap_raw": 0.6230627583266127
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8032,
+          "ap_raw": 0.8614516684739488
+        },
+        "OUTPUT:open": {
+          "f1": 0.25862068965517243,
+          "ap_raw": 0.20831624465594456
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5274725274725275,
+          "ap_raw": 0.6058914827962508
+        },
+        "OUTPUT:scale": {
+          "f1": 0.08,
+          "ap_raw": 0.07822526031144791
+        },
+        "OUTPUT:set": {
+          "f1": 0.5596707818930041,
+          "ap_raw": 0.5897483286361815
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7074569789674953,
+          "ap_raw": 0.7659693698126548
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5915492957746479,
+          "ap_raw": 0.6273920342239521
+        }
+      }
+    }
+  ],
+  "saved_control_replay": [
+    {
+      "arm": "raw_v2",
+      "seed": 42,
+      "raw_probability_replay_max_abs": 0.0,
+      "binary_exact": true,
+      "score_exact": true,
+      "metrics": {
+        "quality_f1": 0.6208791208791209,
+        "artefacts_f1": 0.6194415142645647,
+        "score": 12.403206351436857
+      },
+      "quality_ap_raw": 0.6303305946097358,
+      "quality_ap_reconciled": 0.6303305946097358,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6076696165191741,
+          "ap_raw": 0.6390618767757822
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.24324324324324326,
+          "ap_raw": 0.1907727200208278
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.05774278215223097,
+          "ap_raw": 0.04252837969849641
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5486725663716814,
+          "ap_raw": 0.6381434168993485
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7974068071312804,
+          "ap_raw": 0.8667540326468649
+        },
+        "OUTPUT:open": {
+          "f1": 0.31645569620253167,
+          "ap_raw": 0.2462718843550115
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5,
+          "ap_raw": 0.5782677879916032
+        },
+        "OUTPUT:scale": {
+          "f1": 0.0625,
+          "ap_raw": 0.06563036471939894
+        },
+        "OUTPUT:set": {
+          "f1": 0.5674418604651162,
+          "ap_raw": 0.6068909576897982
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7165991902834008,
+          "ap_raw": 0.7628345108149046
+        },
+        "OUTPUT:quality": {
+          "f1": 0.6208791208791209,
+          "ap_raw": 0.6303305946097358
+        }
+      }
+    },
+    {
+      "arm": "raw_v2",
+      "seed": 43,
+      "raw_probability_replay_max_abs": 0.0,
+      "binary_exact": true,
+      "score_exact": true,
+      "metrics": {
+        "quality_f1": 0.5962059620596206,
+        "artefacts_f1": 0.6116415477163423,
+        "score": 12.078475097759629
+      },
+      "quality_ap_raw": 0.6303185541743247,
+      "quality_ap_reconciled": 0.6326856024085391,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.60790273556231,
+          "ap_raw": 0.6364441881792152
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.15384615384615385,
+          "ap_raw": 0.1767347956349629
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.0916030534351145,
+          "ap_raw": 0.054714088252844365
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5526315789473685,
+          "ap_raw": 0.6394660106616814
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7968503937007874,
+          "ap_raw": 0.8586631632025054
+        },
+        "OUTPUT:open": {
+          "f1": 0.29457364341085274,
+          "ap_raw": 0.2198121816315182
+        },
+        "OUTPUT:partial": {
+          "f1": 0.547945205479452,
+          "ap_raw": 0.6013181112781796
+        },
+        "OUTPUT:scale": {
+          "f1": 0.13333333333333333,
+          "ap_raw": 0.1434234101075403
+        },
+        "OUTPUT:set": {
+          "f1": 0.5494505494505495,
+          "ap_raw": 0.5887954096408053
+        },
+        "OUTPUT:simple": {
+          "f1": 0.6969147005444646,
+          "ap_raw": 0.7624935689846268
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5962059620596206,
+          "ap_raw": 0.6303185541743247
+        }
+      }
+    },
+    {
+      "arm": "canonical_v2",
+      "seed": 42,
+      "raw_probability_replay_max_abs": 0.0,
+      "binary_exact": true,
+      "score_exact": true,
+      "metrics": {
+        "quality_f1": 0.5841269841269842,
+        "artefacts_f1": 0.6076176989614516,
+        "score": 11.917446830884357
+      },
+      "quality_ap_raw": 0.6337139478723869,
+      "quality_ap_reconciled": 0.6361810150046385,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6198830409356725,
+          "ap_raw": 0.6478835867231149
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.21839080459770116,
+          "ap_raw": 0.1719181115052899
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.0,
+          "ap_raw": 0.04915500554453374
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5448717948717948,
+          "ap_raw": 0.6387430907478935
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7950310559006211,
+          "ap_raw": 0.8662960800734117
+        },
+        "OUTPUT:open": {
+          "f1": 0.2821576763485477,
+          "ap_raw": 0.23353596437882723
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5252525252525253,
+          "ap_raw": 0.589593874804644
+        },
+        "OUTPUT:scale": {
+          "f1": 0.11764705882352941,
+          "ap_raw": 0.12440203060828152
+        },
+        "OUTPUT:set": {
+          "f1": 0.5555555555555556,
+          "ap_raw": 0.5968228727997325
+        },
+        "OUTPUT:simple": {
+          "f1": 0.6736111111111112,
+          "ap_raw": 0.7650011544450512
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5841269841269842,
+          "ap_raw": 0.6337139478723869
+        }
+      }
+    },
+    {
+      "arm": "canonical_v2",
+      "seed": 43,
+      "raw_probability_replay_max_abs": 0.0,
+      "binary_exact": true,
+      "score_exact": true,
+      "metrics": {
+        "quality_f1": 0.5828877005347594,
+        "artefacts_f1": 0.6074602022551766,
+        "score": 11.90347902789936
+      },
+      "quality_ap_raw": 0.626842810937515,
+      "quality_ap_reconciled": 0.626842810937515,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.5889212827988338,
+          "ap_raw": 0.6320758679941116
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.22429906542056074,
+          "ap_raw": 0.20108762434247884
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.049484536082474224,
+          "ap_raw": 0.03620023216861546
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5345911949685535,
+          "ap_raw": 0.6127425559512909
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8012820512820513,
+          "ap_raw": 0.8671793731278541
+        },
+        "OUTPUT:open": {
+          "f1": 0.25688073394495414,
+          "ap_raw": 0.2052010682118603
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5510204081632653,
+          "ap_raw": 0.5987470137287793
+        },
+        "OUTPUT:scale": {
+          "f1": 0.09523809523809523,
+          "ap_raw": 0.08211350049117079
+        },
+        "OUTPUT:set": {
+          "f1": 0.5350877192982456,
+          "ap_raw": 0.5739360016779363
+        },
+        "OUTPUT:simple": {
+          "f1": 0.6987522281639929,
+          "ap_raw": 0.7673057232847016
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5828877005347594,
+          "ap_raw": 0.626842810937515
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "seed": 42,
+      "candidate_minus": "raw_v2",
+      "score_delta": -0.528697031820041,
+      "quality_ap_raw_delta": -0.0034915570567283227,
+      "quality_ap_reconciled_delta": -0.0034915570567283227,
+      "quality_points_delta": -0.4623123355517722,
+      "defect_points_delta": -0.06638469626826793
+    },
+    {
+      "seed": 42,
+      "candidate_minus": "canonical_v2",
+      "score_delta": -0.04293751126754053,
+      "quality_ap_raw_delta": -0.006874910319379368,
+      "quality_ap_reconciled_delta": -0.009341977451631012,
+      "quality_points_delta": -0.09479096803040488,
+      "defect_points_delta": 0.05185345676286368
+    },
+    {
+      "seed": 43,
+      "candidate_minus": "raw_v2",
+      "score_delta": -0.023084647513371692,
+      "quality_ap_raw_delta": -0.0029265199503726302,
+      "quality_ap_reconciled_delta": -0.01842862348567198,
+      "quality_points_delta": -0.046566662849727436,
+      "defect_points_delta": 0.023482015336354634
+    },
+    {
+      "seed": 43,
+      "candidate_minus": "canonical_v2",
+      "score_delta": 0.15191142234689714,
+      "quality_ap_raw_delta": 0.0005492232864370283,
+      "quality_ap_reconciled_delta": -0.012585832014647913,
+      "quality_points_delta": 0.0866159523988852,
+      "defect_points_delta": 0.06529546994801128
+    }
+  ],
+  "feature_accounting": {
+    "full_triangle_nonlocal_replaced": [
+      "tri_log_aspect_q01",
+      "tri_log_aspect_q05",
+      "tri_log_aspect_q10",
+      "tri_log_aspect_q25",
+      "tri_log_aspect_q50",
+      "tri_log_aspect_q75",
+      "tri_log_aspect_q90",
+      "tri_log_aspect_q95",
+      "tri_log_aspect_q99",
+      "tri_log_aspect_mean",
+      "tri_log_aspect_std",
+      "tri_log_aspect_iqr",
+      "tri_log_aspect_mad",
+      "tri_log_aspect_skew",
+      "tri_log_aspect_kurtosis",
+      "tri_log_aspect_entropy",
+      "tri_log_aspect_available",
+      "tri_regular_q01",
+      "tri_regular_q05",
+      "tri_regular_q10",
+      "tri_regular_q25",
+      "tri_regular_q50",
+      "tri_regular_q75",
+      "tri_regular_q90",
+      "tri_regular_q95",
+      "tri_regular_q99",
+      "tri_regular_mean",
+      "tri_regular_std",
+      "tri_regular_iqr",
+      "tri_regular_mad",
+      "tri_regular_skew",
+      "tri_regular_kurtosis",
+      "tri_regular_entropy",
+      "tri_regular_available",
+      "tri_log_area_q01",
+      "tri_log_area_q05",
+      "tri_log_area_q10",
+      "tri_log_area_q25",
+      "tri_log_area_q50",
+      "tri_log_area_q75",
+      "tri_log_area_q90",
+      "tri_log_area_q95",
+      "tri_log_area_q99",
+      "tri_log_area_mean",
+      "tri_log_area_std",
+      "tri_log_area_iqr",
+      "tri_log_area_mad",
+      "tri_log_area_skew",
+      "tri_log_area_kurtosis",
+      "tri_log_area_entropy",
+      "tri_log_area_available",
+      "tri_long_edge_q01",
+      "tri_long_edge_q05",
+      "tri_long_edge_q10",
+      "tri_long_edge_q25",
+      "tri_long_edge_q50",
+      "tri_long_edge_q75",
+      "tri_long_edge_q90",
+      "tri_long_edge_q95",
+      "tri_long_edge_q99",
+      "tri_long_edge_mean",
+      "tri_long_edge_std",
+      "tri_long_edge_iqr",
+      "tri_long_edge_mad",
+      "tri_long_edge_skew",
+      "tri_long_edge_kurtosis",
+      "tri_long_edge_entropy",
+      "tri_long_edge_available",
+      "tri_aspect_gt2",
+      "tri_aspect_gt5",
+      "tri_aspect_gt10",
+      "tri_aspect_gt50",
+      "tri_normal_eigen0",
+      "tri_normal_eigen1",
+      "tri_normal_eigen2",
+      "tri_normal0_q01",
+      "tri_normal0_q05",
+      "tri_normal0_q10",
+      "tri_normal0_q25",
+      "tri_normal0_q50",
+      "tri_normal0_q75",
+      "tri_normal0_q90",
+      "tri_normal0_q95",
+      "tri_normal0_q99",
+      "tri_normal0_mean",
+      "tri_normal0_std",
+      "tri_normal0_iqr",
+      "tri_normal0_mad",
+      "tri_normal0_skew",
+      "tri_normal0_kurtosis",
+      "tri_normal0_entropy",
+      "tri_normal0_available",
+      "tri_normal1_q01",
+      "tri_normal1_q05",
+      "tri_normal1_q10",
+      "tri_normal1_q25",
+      "tri_normal1_q50",
+      "tri_normal1_q75",
+      "tri_normal1_q90",
+      "tri_normal1_q95",
+      "tri_normal1_q99",
+      "tri_normal1_mean",
+      "tri_normal1_std",
+      "tri_normal1_iqr",
+      "tri_normal1_mad",
+      "tri_normal1_skew",
+      "tri_normal1_kurtosis",
+      "tri_normal1_entropy",
+      "tri_normal1_available",
+      "tri_normal2_q01",
+      "tri_normal2_q05",
+      "tri_normal2_q10",
+      "tri_normal2_q25",
+      "tri_normal2_q50",
+      "tri_normal2_q75",
+      "tri_normal2_q90",
+      "tri_normal2_q95",
+      "tri_normal2_q99",
+      "tri_normal2_mean",
+      "tri_normal2_std",
+      "tri_normal2_iqr",
+      "tri_normal2_mad",
+      "tri_normal2_skew",
+      "tri_normal2_kurtosis",
+      "tri_normal2_entropy",
+      "tri_normal2_available",
+      "tri_axis_aligned"
+    ],
+    "full_triangle_nonlocal_count": 127,
+    "canonical_local_kept_count": 357,
+    "legacy_tri_indicator_kept": [
+      "tri_sampled",
+      "tri_invalid_faces",
+      "tri_nonfinite_vertices"
+    ],
+    "other_assembled_inputs_kept_count": 321,
+    "common_raw_v2_derived_model_columns": 766
+  },
+  "seconds": 205.97495888295816,
+  "config_sha256": "7f1f7f13c97dbe2f9af59de0f07d033babc1b5cd7534de0c4448fa61a61fdc2f",
+  "input_sha256": {
+    "scripts/benchmark_full_triangle_matched_head.py": "7ac459c761a3ea148b0446746c7be907d13d714b3e6251d5466275db2cf0ea1f",
+    "scripts/stat_tail_moment_ablation_r03.py": "9c82ec99019dc6af0844935398bfef4de7deba5bebda4a897e760eb26b748054",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "experiments/geometry/reports/20260910_stat_canonical_screen_r01/features_r01/features.npz": "2970712a0246b1d08a8653226b679b4b340f3288f12aad3600a1582e29dcc8a3",
+    "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/predictions.npz": "233729ca4be891d1c55345294c646ea2f4f78e454eaaaeabb13176a75c1b3adb",
+    "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/results.json": "1d06ecbc3d2344e9080c9031110f73ca06a4e5946ae03e0e067a438648cb98cb",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_preprocessing.json": "ad377c85cb7c165446d255c68c5307dd4c33d2881696276e9c7b2722137a1372",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/canonical_v2_preprocessing.json": "858e2e15756cb9dc03416096ab5224482dd169ef0399ec63765845d71dcdbe92",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_seed42.cbm": "5ce292328ec6c1c3c1b581dba4d22de0e09d249bb9b63edd8724988e7c858e6e",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_seed43.cbm": "6e6d3f25c77f404e54289d43047adc4bb184357f8464404e377590af7b69c406",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/canonical_v2_seed42.cbm": "e29b2292a7a9e77bd29a2403259828b5423f3b7b9d29ce3e0ac17d070fd14a80",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/canonical_v2_seed43.cbm": "7c3371569bd9b568274ca9a21f5352b1c99164818a22ac53e9690ecc01dc033f",
+    "experiments/geometry/reports/20260910_full_triangle_screen_r01/config.json": "62001d4ec8daa3e8e2c1aae34fc5088fdffede6e75fc3711486426b0c063e567",
+    "experiments/geometry/reports/20260910_full_triangle_screen_r01/features/features.npz": "e7f85b14a8a3f8aefbf24a1b382f01a37b43a2d1ed6da526b94d1c97638ba682",
+    "experiments/geometry/reports/20260910_full_triangle_screen_r01/features/complete.json": "f285dd1760b4b2870e3eaf4cd0dc220e321719df7bc326d80457cdfb0865d833",
+    "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz": "d063dacaab8edafeb402089292e6e68d17ca44fba8137e2263eb14772daf79c2",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee"
+  },
+  "predictions_sha256": "10d221e952bf1e2ae1f631231496800ab5d63496ff3190c8ab3eb99ae97ad016",
+  "limitations": [
+    "Resource-matched reused development screen; no held-out selection or production claim.",
+    "Controls are saved-model replays, not refits. Candidate-only medians are train1553-only.",
+    "Raw and reconciled quality AP are reported separately because calibration can change quality probabilities."
+  ]
+}

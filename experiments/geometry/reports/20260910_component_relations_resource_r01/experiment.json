@@ -1,0 +1,52 @@
+{
+  "id": "20260910_component_relations_resource_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Measure whether exact-weld full mesh components yield tractable area/centroid/spacing part structure beyond scalar counts; explicit top8 plus overflow, no labels.",
+  "baseline_id": "20260910_stat_canonical_screen_r01",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-09T21:49:58.345938+00:00",
+  "updated_at": "2026-09-09T21:51:10.712681+00:00",
+  "protocol": {
+    "rows": 16,
+    "selection": "First16 fixedmanifest train IDs, no label-based selection",
+    "workers": 2,
+    "deadline_seconds": 180,
+    "topology": "all valid positive-area faces, vertex connectivity, exact coordinate weld; no facecap",
+    "calibration": null,
+    "score": null,
+    "synthetics": "two deterministic vertex/face permutation tests including raw seams, orphan, degeneracy, eleven-part overflow"
+  },
+  "provenance": {
+    "source_sha256": "967cb244f1eb39af8748385d1d6804877ce45f83d8b0a970eca613caa3ce3081",
+    "config_sha256": "f0069c14093afffcd821c7df861852971941f5cb3d29d8f1379a69cbd742fb56",
+    "commit": "7203271",
+    "central_registration_note": "Agent prepared/pinned card and notified root before compute; central entry added after fast resource completed."
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260910_component_relations_resource_r01/config.json",
+    "command": "experiments/geometry/reports/20260910_component_relations_resource_r01/command.txt",
+    "source": "scripts/probe_component_relations.py",
+    "results": "experiments/geometry/reports/20260910_component_relations_resource_r01/output/results.json",
+    "summary": "experiments/geometry/reports/20260910_component_relations_resource_r01/summary.json",
+    "synthetic_results": "experiments/geometry/reports/20260910_component_relations_resource_r01/output/synthetic_results.json",
+    "log": "experiments/geometry/reports/20260910_component_relations_resource_r01/train.log"
+  },
+  "observations": [
+    "Prepared before any real/synthetic compute; preserves full component arrays plus top8/overflow slots. Area-threshold useful-part proxy is not projected foreground or semantic annotation.",
+    {
+      "rows": 16,
+      "seconds": 4.4226178039680235,
+      "peak_worker_rss_mib": 547.0703125,
+      "objects_welding_reduces_components": 6,
+      "objects_single_welded_component": 5,
+      "objects_overflow": 8,
+      "objects_overflow_area_gt_10pct": 2,
+      "max_overflow_area": 0.5999996437924328,
+      "components_area_ge1pct_median": 1.5,
+      "labels_read": false,
+      "decision": "decomposition resource PASS; top8-only semantic capture NOT sufficient, explicit overflow required; no projected foreground or semantic-part proof"
+    }
+  ]
+}

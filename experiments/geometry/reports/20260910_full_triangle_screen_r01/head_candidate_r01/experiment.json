@@ -1,0 +1,54 @@
+{
+  "id": "20260910_full_triangle_screen_r01_head_candidate_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Replacing only the capped 127 nonlocal triangle distributions with full-face measurements may address tail-estimation variability while preserving the canonical local/global-area and all non-stat inputs.",
+  "baseline_id": "20260910_stat_canonical_screen_r01",
+  "state": "rejected",
+  "execution_status": "completed",
+  "created_at": "2026-09-09T22:22:01.293179+00:00",
+  "updated_at": "2026-09-09T22:33:07.583130+00:00",
+  "protocol": {
+    "split": "manifest train1553/cal500/screen1021",
+    "candidate_fits": 2,
+    "seeds": [
+      42,
+      43
+    ],
+    "model": "CatBoost MultiLogloss 300/depth6/lr.05/l2=10/threads4",
+    "feature_accounting": "127 replaced full-face nonlocal; 357 canonical local retained; 3 legacy tri indicators retained; 321 other assembled fields fixed; raw-v2-derived common 766-column mask; candidate train-only medians",
+    "calibration": "src.block_calibration_v2 fit on cal500 only",
+    "evaluation": "screen1021 only; raw/reconciled quality AP separately"
+  },
+  "provenance": {
+    "runner": "scripts/benchmark_full_triangle_matched_head.py",
+    "runner_sha256": "7ac459c761a3ea148b0446746c7be907d13d714b3e6251d5466275db2cf0ea1f",
+    "config": "experiments/geometry/reports/20260910_full_triangle_screen_r01/head_candidate_r01/config_r01.json",
+    "config_sha256": "7f1f7f13c97dbe2f9af59de0f07d033babc1b5cd7534de0c4448fa61a61fdc2f",
+    "results_sha256": "75ef33108f8ece9443f42b1ed2a47dc589babbb2f5da314e8481150444e8cadd",
+    "predictions_sha256": "10d221e952bf1e2ae1f631231496800ab5d63496ff3190c8ab3eb99ae97ad016"
+  },
+  "artifacts": {
+    "planned_output": "experiments/geometry/reports/20260910_full_triangle_screen_r01/head_candidate_r01/evaluation",
+    "planned_models": "experiments/geometry/models/20260910_full_triangle_screen_r01_head_candidate_r01",
+    "control_predictions": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/predictions.npz",
+    "control_results": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/results.json",
+    "prefit_control_replay": "experiments/geometry/reports/20260910_full_triangle_screen_r01/head_candidate_r01/prefit_control_replay.json",
+    "command": "experiments/geometry/reports/20260910_full_triangle_screen_r01/head_candidate_r01/command_r01.txt",
+    "log": "experiments/geometry/reports/20260910_full_triangle_screen_r01/head_candidate_r01/evaluation/partial_results.json",
+    "results": "experiments/geometry/reports/20260910_full_triangle_screen_r01/head_candidate_r01/evaluation/results.json",
+    "predictions": "experiments/geometry/reports/20260910_full_triangle_screen_r01/head_candidate_r01/evaluation/predictions.npz",
+    "models": "experiments/geometry/models/20260910_full_triangle_screen_r01_head_candidate_r01",
+    "launch": "experiments/geometry/reports/20260910_full_triangle_screen_r01/head_candidate_r01/launch.json"
+  },
+  "observations": [
+    "Two candidate fits completed in 205.975 seconds after exact replay of four saved controls.",
+    "Full-triangle vs canonical score deltas: seed42 \u22120.042938; seed43 +0.151911. Reconciled quality AP deltas: seed42 \u22120.009342; seed43 \u22120.012586.",
+    "Not promoted: reused development screen and no stable matched evidence.",
+    "Defect-block contribution versus canonical is positive in both seeds (+0.051853, +0.065295), but it is mixed versus raw-v2 (\u22120.066385, +0.023482) and does not override the no-promotion decision."
+  ],
+  "decision": {
+    "status": "not_promoted",
+    "reason": "Relative to canonical-v2, score signs disagree across seeds and reconciled quality AP decreases in both seeds; versus raw-v2 score is negative in both seeds."
+  }
+}

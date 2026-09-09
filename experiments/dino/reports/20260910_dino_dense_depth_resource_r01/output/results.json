@@ -1,0 +1,110 @@
+{
+  "status": "passed",
+  "resource_only": true,
+  "rows": 16,
+  "validation_labels_read": false,
+  "training_labels_only": true,
+  "records": [
+    {
+      "depth": 4,
+      "trainable_parameters": 29327773,
+      "trainable_backbone_parameters": 28359168,
+      "peak_allocated_bytes": 1099395072,
+      "peak_reserved_bytes": 1155530752,
+      "within8GiB": true,
+      "seconds": 1.8894817929831333,
+      "steps": [
+        {
+          "seconds": 1.60699341801228,
+          "loss_mean": 0.7912736386060715,
+          "unclipped_grad_norm": 5.215416431427002,
+          "head_parameter_max_update": 5.003809928894043e-05
+        },
+        {
+          "seconds": 0.2811278809676878,
+          "loss_mean": 0.6859879195690155,
+          "unclipped_grad_norm": 4.423666000366211,
+          "head_parameter_max_update": 5.0090253353118896e-05
+        }
+      ],
+      "head_initial_sha256": "6d0be3515e7156b8395084bd4a8b2c580aa42c0987b77dfd442e9df34058c6bb",
+      "checkpointing": true,
+      "checkpoint_use_reentrant": false,
+      "geometry_dim": 766
+    },
+    {
+      "depth": 12,
+      "trainable_parameters": 86043037,
+      "trainable_backbone_parameters": 85074432,
+      "peak_allocated_bytes": 1977477120,
+      "peak_reserved_bytes": 2290089984,
+      "within8GiB": true,
+      "seconds": 1.1294583610142581,
+      "steps": [
+        {
+          "seconds": 0.5718692919472232,
+          "loss_mean": 0.7912736386060715,
+          "unclipped_grad_norm": 6.064751625061035,
+          "head_parameter_max_update": 5.003809928894043e-05
+        },
+        {
+          "seconds": 0.5559159790282138,
+          "loss_mean": 0.6741088926792145,
+          "unclipped_grad_norm": 5.077689170837402,
+          "head_parameter_max_update": 5.0086528062820435e-05
+        }
+      ],
+      "head_initial_sha256": "6d0be3515e7156b8395084bd4a8b2c580aa42c0987b77dfd442e9df34058c6bb",
+      "checkpointing": true,
+      "checkpoint_use_reentrant": false,
+      "geometry_dim": 766
+    }
+  ],
+  "seconds": 5.381151142006274,
+  "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "torch": "2.14.0+cu130",
+  "precision_contract": {
+    "schema_version": 1,
+    "matmul_allow_tf32": true,
+    "cudnn_allow_tf32": true,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "input_sha256": {
+    "scripts/probe_dino_dense_depth.py": "c82c893917e488096656be5971c88752e15da5ff0320d632eeba9c75d4dfba8f",
+    "src/dino_stat_net_v2.py": "52dc8dff60934a2176994c9eaea53bed5923ef76486b565c3d238c3777fc2209",
+    "src/frozen_view_head_v2.py": "e2e6768f1509219c7960184d7cdfdecbbcbe4bf591936755e36916b815175625",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/precision_contract.py": "869fcf445c416d332e334cd92d0c16583762481088f768d0e5e98d1895308759",
+    "src/data.py": "a4e0717bf02d4c6c5e8c2eb8762cbd12a4ed96bf11412c0af7605150601df93b",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "scripts/nested_seven_gpu_producer_v2.py": "5464c1071691493c93b43fda6925db257d04d57dad8878f4bc91c18e3e799ec8",
+    "scripts/finetune_dinov2_v2.py": "04bf71259df0d64d9c5134542d70048a764d9bbc1d6911a688828513fe7412e1",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "experiments/ensembles/reports/20260909_stack7_full_refit_r01/gpu_recipes.json": "97f900a805a25d4e30b729339e09c3e45177da1198693aa9adc3f7f34cf0e205",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/stack7_full_refit_r01/models/full_dino_current/last.pt": "b6cd0f24322ea35f023d81b404290730b33fbd04cbd07012bb48fc9b0dccf626",
+    "data/dinov2_b336/config.json": "a8be79d7b4b929c9ecbacab145f9551e67f6b5701db7dda8e55de5153d0ddf0f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "/home/lockr/.cache/huggingface/hub/models--timm--vit_base_patch14_dinov2.lvd142m/snapshots/4685c99dabffe5affac90bd99dbffd25801ae58d/model.safetensors": "55cbb5d887b336d430e649c277b85a1429e724871f9d02ac16203235886d8c7b",
+    "data/AIC_data/train/000ad3b9-75cf-4b8f-9786-de63f9a8ffa8.png": "cf2b51e99c17022cb5841efa6ebe9c0a19537d7279c984cbfc07c8efff5d11d8",
+    "data/AIC_data/train/00799efb-779a-4180-ae4f-bc40adcb5603.png": "c21f2320bdea5618ae1bc9522ac06e72d38b9d25f44d9561d3a0727828a01c09",
+    "data/AIC_data/train/009e4a71-e189-4c9b-be9f-b9b166bb83c6.png": "e98b7a09202c48a71b13ff5d3d901546162404e2f6d15ca95a17f60a94354750",
+    "data/AIC_data/train/00d4f18c-90f1-4cec-aef5-5e79e9443e06.png": "fcb1a8caa04e14ce145af9000f177f7195473374db5831845a2bf42d1a099bbf",
+    "data/AIC_data/train/012fd615-aab8-4e37-81bd-4c6af0f41d18.png": "f46396b78c1833ea52d5edcd3e257416fece9aaf682e0a68998dacc93cfe5be0",
+    "data/AIC_data/train/01353ea3-fa65-4f7b-bb36-f5e595a8ae58.png": "8219e66535c05334c28d5b141c67fbe723c78df34759603ea97e2c1b53b639df",
+    "data/AIC_data/train/01795852-cbdb-48ab-a8b9-1c39fe05c790.png": "9fcd5f273c789a80fad0d5c507b4ef7d01f4d5e70d7255697e93028799e742b1",
+    "data/AIC_data/train/017f5f8b-f3b4-4fe1-82e3-f071f1c3789f.png": "78afb8268edb5c4ff822499fe04847894350a435fc86bc7dd83b5d733bfeb434",
+    "data/AIC_data/train/018fa4b0-1945-4e0c-8539-bd29eca15b55.png": "dce3b06d77f5951feeccab689c9a90b13fff39e10fcb430162989d4113fbf047",
+    "data/AIC_data/train/023dc7e8-59f9-4340-81a2-3cc95bea6e19.png": "05c38fcf3d51b6a7bcaaea2d63da14140827b280e107399a5390a8a9d9775405",
+    "data/AIC_data/train/023e45a2-0fd2-4f75-aaa5-185e34b437c0.png": "1f0fb8f5eb1fb3c2d0389b08c74bd95ab6292c723f047921ca2c6b267ff63485",
+    "data/AIC_data/train/0242c848-4d2d-4a4f-8f7f-51707b050bd5.png": "7cac777437bdc97384c7ee46687b31f7e3ecad9097fd02f40a581d0a6a40c085",
+    "data/AIC_data/train/026328ab-2e2a-4688-86da-1c4827fbfcc6.png": "ad2322dd3cc358f6f02c908996a1253ce01cfcd40e4d6add2e1b55b30c6a7c73",
+    "data/AIC_data/train/0279fe9e-94ee-4964-b6fd-d54dd3ae90a0.png": "b8fc620bb9378b21222b52da13df1ea2d05e413625b2a3b4ba4efff2230115f9",
+    "data/AIC_data/train/02843e58-f55a-4b76-b9e3-794cbc0a1280.png": "11c8e746354e3bc12797f705ff68db393b363ab89de7a548a3ec01a136f95b21",
+    "data/AIC_data/train/02dc776b-201d-4244-9be8-bd2db8840caa.png": "11d4f07a036b567bc054584e58b48d0710e6d2903e498a399a2c786ed1649267",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81"
+  },
+  "notes": "Fresh identical random head; no40epochwarm. Saved fulltraining scaler only reused for exactproduction766width. Blocks4vs12+norm trained; patch/position embeddings frozen in BOTH. Two successful updates perarm on16train; no score/fulltraining."
+}

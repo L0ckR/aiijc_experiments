@@ -1,0 +1,55 @@
+{
+  "id": "20260910_stat_canonical_screen_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Canonical ordering fixes demonstrated row-order sensitivity; measure supervised effect separately from previous global-area sampler change.",
+  "baseline_id": "20260909_geometry_signal_validation_r01",
+  "created_at": "2026-09-09T21:42:39.708833+00:00",
+  "updated_at": "2026-09-09T22:05:02.184155+00:00",
+  "state": "rejected",
+  "execution_status": "completed",
+  "protocol": {
+    "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "metric": "10*positive-qualityF1+10*support-weighteddefectF1",
+    "seeds": [
+      42,
+      43
+    ],
+    "calibration": "cal500only blockv2, screen1021held once per predeclaredfit; reuseddevelopment limitation",
+    "target": "11binarycolumns; noheld-label featureselection"
+  },
+  "provenance": {
+    "commit": "7203271",
+    "config_sha256": "b19738d13e4e2fb202ad166d6499747cb441057807f85ce6e0a2573f7140f4a7",
+    "current_process_snapshot": "No own ML process observed; RTX4070TiSUPER1642MiB/39%otheractivity retained."
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/config.json",
+    "resource_config": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/resource_config.json",
+    "resource_results": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/resource_r01/complete.json",
+    "extract_config": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/extract_config.json",
+    "extract_command": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/extract_command.txt",
+    "launch": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/extract_launch.json",
+    "log": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/extract_train.log",
+    "head_template": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/head_template.json",
+    "head_pipeline_config": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/head_pipeline_config.json",
+    "head_pipeline_command": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/head_pipeline_command.txt",
+    "results": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/results.json",
+    "predictions": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/predictions.npz",
+    "report": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/REPORT.md",
+    "features": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/features_r01/features.npz",
+    "feature_completion": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/features_r01/complete.json",
+    "head_config": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/head_config.json",
+    "head_execution": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/head_execution.json",
+    "independent_audit": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/independent_audit/results.json",
+    "coverage": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/coverage/results.json",
+    "models": "experiments/geometry/models/20260910_stat_canonical_screen_r01"
+  },
+  "observations": [
+    "Parentregisteredbeforefeature/trainingcompute; coverage descriptive lane carries own priorconfig/pins.",
+    "Resource16complete8.213s,raw-v2bitexact,canonicalpermutationbitexact; full3074 extraction prepared.",
+    "Headrecipefixedbeforefirstfit; dynamicbindingonlycompletedfeature hashes. Sharedrawtraincolumnmaskexplicit, no frozenproductionchange.",
+    "Full3074 features and4fits completed; exactsavedweightreplay, independentmetricsPASS; \u0394\u2212.485760/\u2212.174996. No production modification."
+  ],
+  "decision": "No promotion: canonicalordering score negative on both seeds despite proven resource invariance."
+}

@@ -1,0 +1,454 @@
+{
+  "candidate_records": [
+    {
+      "arm": "full_triangle",
+      "seed": 42,
+      "columns": 766,
+      "tree_count": 300,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 1.0,
+          "rule": "product",
+          "threshold": 0.2411240528211542
+        },
+        "defects": {
+          "thresholds": [
+            0.28294869152759783,
+            0.07995660268972338,
+            0.00850686411878589,
+            0.2148223774937724,
+            0.248496654393558,
+            0.07598434360004272,
+            0.19547941924839196,
+            0.041705619998523624,
+            0.1475577568358242,
+            0.1875016913835382
+          ]
+        }
+      },
+      "model_path": "experiments/geometry/models/20260910_full_triangle_screen_r01_head_candidate_r01/full_triangle_seed42.cbm",
+      "model_sha256": "a10aea19dc88432a166a0207a9953195cb744ad8e4adc6d2d164adab6ef54bb7",
+      "preprocessing_path": "experiments/geometry/models/20260910_full_triangle_screen_r01_head_candidate_r01/full_triangle_preprocessing.json",
+      "preprocessing_sha256": "b795348095c950f7162395bda61ed2b338877ff1a7f89a5287549787325fc2b4",
+      "saved_model_and_preprocessing_replay_max_abs": {
+        "calibration": 0.0,
+        "screen": 0.0,
+        "binary_exact": true
+      },
+      "metrics": {
+        "quality_f1": 0.5746478873239437,
+        "artefacts_f1": 0.6128030446377379,
+        "score": 11.874509319616816
+      },
+      "quality_ap_raw": 0.6268390375530075,
+      "quality_ap_reconciled": 0.6268390375530075,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6038961038961039,
+          "ap_raw": 0.6381984353002895
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.23841059602649006,
+          "ap_raw": 0.16301350291116837
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.07462686567164178,
+          "ap_raw": 0.05874697094507343
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5563380281690141,
+          "ap_raw": 0.6212640541062727
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7851622874806801,
+          "ap_raw": 0.8652799193546186
+        },
+        "OUTPUT:open": {
+          "f1": 0.29591836734693877,
+          "ap_raw": 0.22726674971338234
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5352112676056338,
+          "ap_raw": 0.5889857910841787
+        },
+        "OUTPUT:scale": {
+          "f1": 0.08,
+          "ap_raw": 0.08190785002364698
+        },
+        "OUTPUT:set": {
+          "f1": 0.5571428571428572,
+          "ap_raw": 0.5884699589449387
+        },
+        "OUTPUT:simple": {
+          "f1": 0.701688555347092,
+          "ap_raw": 0.7680891345541823
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5746478873239437,
+          "ap_raw": 0.6268390375530075
+        }
+      }
+    },
+    {
+      "arm": "full_triangle",
+      "seed": 43,
+      "columns": 766,
+      "tree_count": 300,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.2,
+          "rule": "product",
+          "threshold": 0.48748024154985425
+        },
+        "defects": {
+          "thresholds": [
+            0.23280214067034372,
+            0.07979937548971167,
+            0.006533897456861639,
+            0.18683972406305988,
+            0.29877669089516334,
+            0.13757422495269833,
+            0.12101532142586525,
+            0.05205665420502849,
+            0.19148459519608113,
+            0.20761215652531861
+          ]
+        }
+      },
+      "model_path": "experiments/geometry/models/20260910_full_triangle_screen_r01_head_candidate_r01/full_triangle_seed43.cbm",
+      "model_sha256": "4cc203b869fc2634b3f9ffe48c1235b4d0a07fdff22e06f2a3e8760e41b47f86",
+      "preprocessing_path": "experiments/geometry/models/20260910_full_triangle_screen_r01_head_candidate_r01/full_triangle_preprocessing.json",
+      "preprocessing_sha256": "b795348095c950f7162395bda61ed2b338877ff1a7f89a5287549787325fc2b4",
+      "saved_model_and_preprocessing_replay_max_abs": {
+        "calibration": 0.0,
+        "screen": 0.0,
+        "binary_exact": true
+      },
+      "metrics": {
+        "quality_f1": 0.5915492957746479,
+        "artefacts_f1": 0.6139897492499777,
+        "score": 12.055390450246257
+      },
+      "quality_ap_raw": 0.6273920342239521,
+      "quality_ap_reconciled": 0.6142569789228671,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.5962732919254659,
+          "ap_raw": 0.6312713612231824
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.21794871794871795,
+          "ap_raw": 0.18961326523859318
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.06606606606606606,
+          "ap_raw": 0.047922593007036794
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5506329113924051,
+          "ap_raw": 0.6230627583266127
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8032,
+          "ap_raw": 0.8614516684739488
+        },
+        "OUTPUT:open": {
+          "f1": 0.25862068965517243,
+          "ap_raw": 0.20831624465594456
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5274725274725275,
+          "ap_raw": 0.6058914827962508
+        },
+        "OUTPUT:scale": {
+          "f1": 0.08,
+          "ap_raw": 0.07822526031144791
+        },
+        "OUTPUT:set": {
+          "f1": 0.5596707818930041,
+          "ap_raw": 0.5897483286361815
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7074569789674953,
+          "ap_raw": 0.7659693698126548
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5915492957746479,
+          "ap_raw": 0.6273920342239521
+        }
+      }
+    }
+  ],
+  "control_replay": [
+    {
+      "arm": "raw_v2",
+      "seed": 42,
+      "raw_probability_replay_max_abs": 0.0,
+      "binary_exact": true,
+      "score_exact": true,
+      "metrics": {
+        "quality_f1": 0.6208791208791209,
+        "artefacts_f1": 0.6194415142645647,
+        "score": 12.403206351436857
+      },
+      "quality_ap_raw": 0.6303305946097358,
+      "quality_ap_reconciled": 0.6303305946097358,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6076696165191741,
+          "ap_raw": 0.6390618767757822
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.24324324324324326,
+          "ap_raw": 0.1907727200208278
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.05774278215223097,
+          "ap_raw": 0.04252837969849641
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5486725663716814,
+          "ap_raw": 0.6381434168993485
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7974068071312804,
+          "ap_raw": 0.8667540326468649
+        },
+        "OUTPUT:open": {
+          "f1": 0.31645569620253167,
+          "ap_raw": 0.2462718843550115
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5,
+          "ap_raw": 0.5782677879916032
+        },
+        "OUTPUT:scale": {
+          "f1": 0.0625,
+          "ap_raw": 0.06563036471939894
+        },
+        "OUTPUT:set": {
+          "f1": 0.5674418604651162,
+          "ap_raw": 0.6068909576897982
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7165991902834008,
+          "ap_raw": 0.7628345108149046
+        },
+        "OUTPUT:quality": {
+          "f1": 0.6208791208791209,
+          "ap_raw": 0.6303305946097358
+        }
+      }
+    },
+    {
+      "arm": "raw_v2",
+      "seed": 43,
+      "raw_probability_replay_max_abs": 0.0,
+      "binary_exact": true,
+      "score_exact": true,
+      "metrics": {
+        "quality_f1": 0.5962059620596206,
+        "artefacts_f1": 0.6116415477163423,
+        "score": 12.078475097759629
+      },
+      "quality_ap_raw": 0.6303185541743247,
+      "quality_ap_reconciled": 0.6326856024085391,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.60790273556231,
+          "ap_raw": 0.6364441881792152
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.15384615384615385,
+          "ap_raw": 0.1767347956349629
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.0916030534351145,
+          "ap_raw": 0.054714088252844365
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5526315789473685,
+          "ap_raw": 0.6394660106616814
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7968503937007874,
+          "ap_raw": 0.8586631632025054
+        },
+        "OUTPUT:open": {
+          "f1": 0.29457364341085274,
+          "ap_raw": 0.2198121816315182
+        },
+        "OUTPUT:partial": {
+          "f1": 0.547945205479452,
+          "ap_raw": 0.6013181112781796
+        },
+        "OUTPUT:scale": {
+          "f1": 0.13333333333333333,
+          "ap_raw": 0.1434234101075403
+        },
+        "OUTPUT:set": {
+          "f1": 0.5494505494505495,
+          "ap_raw": 0.5887954096408053
+        },
+        "OUTPUT:simple": {
+          "f1": 0.6969147005444646,
+          "ap_raw": 0.7624935689846268
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5962059620596206,
+          "ap_raw": 0.6303185541743247
+        }
+      }
+    },
+    {
+      "arm": "canonical_v2",
+      "seed": 42,
+      "raw_probability_replay_max_abs": 0.0,
+      "binary_exact": true,
+      "score_exact": true,
+      "metrics": {
+        "quality_f1": 0.5841269841269842,
+        "artefacts_f1": 0.6076176989614516,
+        "score": 11.917446830884357
+      },
+      "quality_ap_raw": 0.6337139478723869,
+      "quality_ap_reconciled": 0.6361810150046385,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6198830409356725,
+          "ap_raw": 0.6478835867231149
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.21839080459770116,
+          "ap_raw": 0.1719181115052899
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.0,
+          "ap_raw": 0.04915500554453374
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5448717948717948,
+          "ap_raw": 0.6387430907478935
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7950310559006211,
+          "ap_raw": 0.8662960800734117
+        },
+        "OUTPUT:open": {
+          "f1": 0.2821576763485477,
+          "ap_raw": 0.23353596437882723
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5252525252525253,
+          "ap_raw": 0.589593874804644
+        },
+        "OUTPUT:scale": {
+          "f1": 0.11764705882352941,
+          "ap_raw": 0.12440203060828152
+        },
+        "OUTPUT:set": {
+          "f1": 0.5555555555555556,
+          "ap_raw": 0.5968228727997325
+        },
+        "OUTPUT:simple": {
+          "f1": 0.6736111111111112,
+          "ap_raw": 0.7650011544450512
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5841269841269842,
+          "ap_raw": 0.6337139478723869
+        }
+      }
+    },
+    {
+      "arm": "canonical_v2",
+      "seed": 43,
+      "raw_probability_replay_max_abs": 0.0,
+      "binary_exact": true,
+      "score_exact": true,
+      "metrics": {
+        "quality_f1": 0.5828877005347594,
+        "artefacts_f1": 0.6074602022551766,
+        "score": 11.90347902789936
+      },
+      "quality_ap_raw": 0.626842810937515,
+      "quality_ap_reconciled": 0.626842810937515,
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.5889212827988338,
+          "ap_raw": 0.6320758679941116
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.22429906542056074,
+          "ap_raw": 0.20108762434247884
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.049484536082474224,
+          "ap_raw": 0.03620023216861546
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5345911949685535,
+          "ap_raw": 0.6127425559512909
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8012820512820513,
+          "ap_raw": 0.8671793731278541
+        },
+        "OUTPUT:open": {
+          "f1": 0.25688073394495414,
+          "ap_raw": 0.2052010682118603
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5510204081632653,
+          "ap_raw": 0.5987470137287793
+        },
+        "OUTPUT:scale": {
+          "f1": 0.09523809523809523,
+          "ap_raw": 0.08211350049117079
+        },
+        "OUTPUT:set": {
+          "f1": 0.5350877192982456,
+          "ap_raw": 0.5739360016779363
+        },
+        "OUTPUT:simple": {
+          "f1": 0.6987522281639929,
+          "ap_raw": 0.7673057232847016
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5828877005347594,
+          "ap_raw": 0.626842810937515
+        }
+      }
+    }
+  ]
+}

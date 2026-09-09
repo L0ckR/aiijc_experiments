@@ -1,0 +1,42 @@
+{
+  "id": "20260910_seven_source_error_overlap_r01",
+  "family": "baseline_and_other",
+  "kind": "analysis",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-09T22:22:51.007136+00:00",
+  "updated_at": "2026-09-09T22:27:50.012087+00:00",
+  "baseline_id": "20260908_nested_seven_producers_r02",
+  "hypothesis": "Locate shared and complementary errors in the seven outer-held producers before proposing another ensemble or input change.",
+  "protocol": {
+    "sources": [
+      "siglip_current",
+      "dino_current",
+      "stat_current",
+      "convnext_base",
+      "convnext_run_a",
+      "convnext_geometry",
+      "convnext_run_b"
+    ],
+    "primary": "individually block-v2 calibrated decisions; cal labels only",
+    "sensitivity": "direct independently F1-calibrated probabilities, no quality reconciliation",
+    "model_fits": 0,
+    "test_access": false,
+    "diagnostics": "Fixed stack error histograms by correct-source count, per-label and per-outer; singleton quality errors and shared defect misses; per-source raw AP separately from reconciled quality AP."
+  },
+  "provenance": {
+    "runner": "scripts/analyze_seven_source_error_overlap.py",
+    "source_sha256": "e945b5bdecb2d24c12ffc933e5914df9cb230853924ce787fb818ee885ba4187",
+    "config_sha256": "148bb001b70c95bd9e96a1b7c7aca036bfa89a65a718aba1e4c72d7fd46ec50e"
+  },
+  "artifacts": {
+    "config": "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/config.json",
+    "report": "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/REPORT.md",
+    "results": "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/results.json",
+    "predictions": "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/predictions.npz",
+    "recipes": "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/recipes.json",
+    "command": "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/command.txt",
+    "independent_audit": "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/independent_audit/results.json"
+  },
+  "decision": "Data diagnosis only; no candidate or production change."
+}

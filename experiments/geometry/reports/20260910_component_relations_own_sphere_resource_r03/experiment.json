@@ -1,0 +1,60 @@
+{
+  "id": "20260910_component_relations_own_sphere_resource_r03",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Per-group own-sphere framing can repair the measured global-scale foreground starvation of tiny component groups while preserving relation metadata and actual overflow geometry.",
+  "baseline_id": "20260910_component_relations_resource_r02",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-09T22:33:43.508942+00:00",
+  "updated_at": "2026-09-09T22:38:56.708892+00:00",
+  "protocol": {
+    "rows": 16,
+    "selection": "same fixed r02 IDs, no labels",
+    "render": "6 cameras/224px/flat NormalShading/native raster; whole global sphere must be byte-exact r02",
+    "candidate": "top8 and actual overflow each normalized from only referenced vertices; no face deletion/welding/winding changes",
+    "diagnostics": "before/after occupancy, empty views, own referenced vertex counts, all valid faces accounted"
+  },
+  "provenance": {
+    "runner": "scripts/probe_component_visuals_r03.py",
+    "runner_sha256": "d11a00f8e1db6cf2a3215efa3e656d6e6ba9da345c51c9735f013d6b11d689b2",
+    "config": "experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/config.json",
+    "config_sha256": "8faf15cd738f5fc5461d991d93aa4cd975554d854bbfcba1dcf5250bcc1d50fa",
+    "results_sha256": "3c917ac27131cd73be35b1edd5fd1c5396a64ee9be543f035f451b556c2c6cb6",
+    "summary_sha256": "629512e5532ca5fb92f2f338e734309fba40b16366db4dafdef89b4f30aae1c6",
+    "montage_script_sha256": "bc1cefcf53a0c9e56ca3ac2bff53660e9dfc2e503ff62bf878467129d0a3e354",
+    "montage_sha256": "714c1ea609f9832e9b6c163250e85719db6d861c1d0eefd871804e28809e524b"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/config.json",
+    "command": "experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/command.txt",
+    "planned_output": "experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/output",
+    "results": "experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/output/results.json",
+    "summary": "experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/summary.json",
+    "report": "experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/REPORT.md",
+    "comparison_montage": "experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/output/comparison_montage.png"
+  },
+  "observations": [
+    "Prepared only. Previous r02 showed 33/89 groups with maximum occupancy below 0.1% at global scale and two empty across all six views.",
+    "Prefit correction: positive-area validity now derives from explicit triangle corners; all r02 global group images/masks, not only whole views, must replay exactly. Standard-library asymmetric-triangle test passes.",
+    {
+      "groups": 89,
+      "global_empty_views": 84,
+      "own_sphere_empty_views": 34,
+      "global_empty_all6_groups": 2,
+      "own_sphere_empty_all6_groups": 1,
+      "global_below_0_1pct_best_groups": 33,
+      "own_sphere_below_0_1pct_best_groups": 1,
+      "all_whole_r02_exact": true,
+      "all_faces_accounted": true,
+      "max_seconds": 11.40596463799011,
+      "max_worker_rss_mib": 825.69140625
+    },
+    "No geometry repair relative to r02: exact-welded positive faces, group ownership, original overflow and relation metadata are retained.",
+    "Remaining all-six-view-empty own-sphere group: 009e4a71-\u2026, rank1, area 0.539672, 32 faces/16 referenced vertices, positive-extent aspect\u2248315.0. Future encoding needs explicit visibility masking; no blind mean/whole fallback."
+  ],
+  "decision": {
+    "status": "resource_pass",
+    "reason": "All exact r02 replay/accounting guards pass; own-sphere framing materially changes resource visibility but has no model or score evaluation."
+  }
+}

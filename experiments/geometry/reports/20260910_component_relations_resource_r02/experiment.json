@@ -1,0 +1,47 @@
+{
+  "id": "20260910_component_relations_resource_r02",
+  "family": "geometry",
+  "kind": "single",
+  "baseline_id": "20260910_component_relations_resource_r01",
+  "hypothesis": "Inspect actual componentgroup visibility including alloverflowfaces whilepreservingglobalscale; nosemanticpart orclassifierclaim",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-09T21:57:40.808898+00:00",
+  "updated_at": "2026-09-09T21:59:12.634333+00:00",
+  "protocol": {
+    "rows": 16,
+    "workers": 2,
+    "render_size": 224,
+    "calibration": null,
+    "score": null,
+    "selection": "samefixed16train; montagefirst2+predeclaredmaxoverflowr01exemplar"
+  },
+  "provenance": {
+    "source_sha256": "76c5988063287335dc60ca34ee635c718362e71c2ad544f99f1e408fc8cf39e3",
+    "config_sha256": "9828d069bce264104df191ac35ee793e8d81882cd9b201230f3b80b7e772dbd0"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260910_component_relations_resource_r02/config.json",
+    "command": "experiments/geometry/reports/20260910_component_relations_resource_r02/command.txt",
+    "results": "experiments/geometry/reports/20260910_component_relations_resource_r02/output/results.json",
+    "summary": "experiments/geometry/reports/20260910_component_relations_resource_r02/summary.json",
+    "report": "experiments/geometry/reports/20260910_component_relations_resource_r02/REPORT.md",
+    "log": "experiments/geometry/reports/20260910_component_relations_resource_r02/train.log"
+  },
+  "observations": [
+    "CPUonly resource prepared beforecompute; allnondegeneratefacesassignedtop8+overflow, area/centroid originalglobalrelationships retained.",
+    {
+      "status": "completed",
+      "rows": 16,
+      "seconds": 11.565227104001679,
+      "groups": 89,
+      "group_views": 534,
+      "empty_group_views": 84,
+      "groups_empty_all6": 2,
+      "groups_maxoccupancy_below01pct": 33,
+      "peak_worker_rss_mib": 713.4375,
+      "all_valid_faces_accounted": true,
+      "labels_read": false
+    }
+  ]
+}

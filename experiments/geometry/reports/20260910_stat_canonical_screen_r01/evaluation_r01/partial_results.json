@@ -1,0 +1,400 @@
+{
+  "records": [
+    {
+      "arm": "raw_v2",
+      "seed": 42,
+      "columns": 766,
+      "metrics": {
+        "quality_f1": 0.6208791208791209,
+        "artefacts_f1": 0.6194415142645647,
+        "score": 12.403206351436857
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6076696165191741,
+          "ap_raw": 0.6390618767757822
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.24324324324324326,
+          "ap_raw": 0.1907727200208278
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.05774278215223097,
+          "ap_raw": 0.04252837969849641
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5486725663716814,
+          "ap_raw": 0.6381434168993485
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7974068071312804,
+          "ap_raw": 0.8667540326468649
+        },
+        "OUTPUT:open": {
+          "f1": 0.31645569620253167,
+          "ap_raw": 0.2462718843550115
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5,
+          "ap_raw": 0.5782677879916032
+        },
+        "OUTPUT:scale": {
+          "f1": 0.0625,
+          "ap_raw": 0.06563036471939894
+        },
+        "OUTPUT:set": {
+          "f1": 0.5674418604651162,
+          "ap_raw": 0.6068909576897982
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7165991902834008,
+          "ap_raw": 0.7628345108149046
+        },
+        "OUTPUT:quality": {
+          "f1": 0.6208791208791209,
+          "ap_raw": 0.6303305946097358
+        }
+      },
+      "quality_ap_reconciled": 0.6303305946097358,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 1.0,
+          "rule": "product",
+          "threshold": 0.23947581519942773
+        },
+        "defects": {
+          "thresholds": [
+            0.2084691841997623,
+            0.08160660778273593,
+            0.006122134986842043,
+            0.16001602429656403,
+            0.32121446529626246,
+            0.10275912250575693,
+            0.14265309599155118,
+            0.036569072889630336,
+            0.23042957438073025,
+            0.2540656797536408
+          ]
+        }
+      },
+      "tree_count": 300,
+      "model_path": "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_seed42.cbm",
+      "model_sha256": "5ce292328ec6c1c3c1b581dba4d22de0e09d249bb9b63edd8724988e7c858e6e",
+      "preprocessing_path": "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_preprocessing.json",
+      "preprocessing_sha256": "ad377c85cb7c165446d255c68c5307dd4c33d2881696276e9c7b2722137a1372",
+      "saved_model_and_preprocessing_replay_max_abs": 0.0
+    },
+    {
+      "arm": "raw_v2",
+      "seed": 43,
+      "columns": 766,
+      "metrics": {
+        "quality_f1": 0.5962059620596206,
+        "artefacts_f1": 0.6116415477163423,
+        "score": 12.078475097759629
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.60790273556231,
+          "ap_raw": 0.6364441881792152
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.15384615384615385,
+          "ap_raw": 0.1767347956349629
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.0916030534351145,
+          "ap_raw": 0.054714088252844365
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5526315789473685,
+          "ap_raw": 0.6394660106616814
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7968503937007874,
+          "ap_raw": 0.8586631632025054
+        },
+        "OUTPUT:open": {
+          "f1": 0.29457364341085274,
+          "ap_raw": 0.2198121816315182
+        },
+        "OUTPUT:partial": {
+          "f1": 0.547945205479452,
+          "ap_raw": 0.6013181112781796
+        },
+        "OUTPUT:scale": {
+          "f1": 0.13333333333333333,
+          "ap_raw": 0.1434234101075403
+        },
+        "OUTPUT:set": {
+          "f1": 0.5494505494505495,
+          "ap_raw": 0.5887954096408053
+        },
+        "OUTPUT:simple": {
+          "f1": 0.6969147005444646,
+          "ap_raw": 0.7624935689846268
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5962059620596206,
+          "ap_raw": 0.6303185541743247
+        }
+      },
+      "quality_ap_reconciled": 0.6326856024085391,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9,
+          "rule": "max",
+          "threshold": 0.25887608097979425
+        },
+        "defects": {
+          "thresholds": [
+            0.2097615765669017,
+            0.14763901399751445,
+            0.014056387417797411,
+            0.18694018633103224,
+            0.2804876591550949,
+            0.11125229060031552,
+            0.19975447578991568,
+            0.0591549121717464,
+            0.13784540944908258,
+            0.17732804591557838
+          ]
+        }
+      },
+      "tree_count": 300,
+      "model_path": "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_seed43.cbm",
+      "model_sha256": "6e6d3f25c77f404e54289d43047adc4bb184357f8464404e377590af7b69c406",
+      "preprocessing_path": "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_preprocessing.json",
+      "preprocessing_sha256": "ad377c85cb7c165446d255c68c5307dd4c33d2881696276e9c7b2722137a1372",
+      "saved_model_and_preprocessing_replay_max_abs": 0.0
+    },
+    {
+      "arm": "canonical_v2",
+      "seed": 42,
+      "columns": 766,
+      "metrics": {
+        "quality_f1": 0.5841269841269842,
+        "artefacts_f1": 0.6076176989614516,
+        "score": 11.917446830884357
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6198830409356725,
+          "ap_raw": 0.6478835867231149
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.21839080459770116,
+          "ap_raw": 0.1719181115052899
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.0,
+          "ap_raw": 0.04915500554453374
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5448717948717948,
+          "ap_raw": 0.6387430907478935
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7950310559006211,
+          "ap_raw": 0.8662960800734117
+        },
+        "OUTPUT:open": {
+          "f1": 0.2821576763485477,
+          "ap_raw": 0.23353596437882723
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5252525252525253,
+          "ap_raw": 0.589593874804644
+        },
+        "OUTPUT:scale": {
+          "f1": 0.11764705882352941,
+          "ap_raw": 0.12440203060828152
+        },
+        "OUTPUT:set": {
+          "f1": 0.5555555555555556,
+          "ap_raw": 0.5968228727997325
+        },
+        "OUTPUT:simple": {
+          "f1": 0.6736111111111112,
+          "ap_raw": 0.7650011544450512
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5841269841269842,
+          "ap_raw": 0.6337139478723869
+        }
+      },
+      "quality_ap_reconciled": 0.6361810150046385,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9,
+          "rule": "product",
+          "threshold": 0.31281569253005526
+        },
+        "defects": {
+          "thresholds": [
+            0.21500413226790605,
+            0.07012851206430026,
+            0.03313760864273316,
+            0.17781394917970747,
+            0.2527975620797335,
+            0.06693679750251808,
+            0.11122987431739483,
+            0.03617322035470649,
+            0.15325678464293213,
+            0.15678915380634195
+          ]
+        }
+      },
+      "tree_count": 300,
+      "model_path": "experiments/geometry/models/20260910_stat_canonical_screen_r01/canonical_v2_seed42.cbm",
+      "model_sha256": "e29b2292a7a9e77bd29a2403259828b5423f3b7b9d29ce3e0ac17d070fd14a80",
+      "preprocessing_path": "experiments/geometry/models/20260910_stat_canonical_screen_r01/canonical_v2_preprocessing.json",
+      "preprocessing_sha256": "858e2e15756cb9dc03416096ab5224482dd169ef0399ec63765845d71dcdbe92",
+      "saved_model_and_preprocessing_replay_max_abs": 0.0
+    },
+    {
+      "arm": "canonical_v2",
+      "seed": 43,
+      "columns": 766,
+      "metrics": {
+        "quality_f1": 0.5828877005347594,
+        "artefacts_f1": 0.6074602022551766,
+        "score": 11.90347902789936
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.5889212827988338,
+          "ap_raw": 0.6320758679941116
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.22429906542056074,
+          "ap_raw": 0.20108762434247884
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.049484536082474224,
+          "ap_raw": 0.03620023216861546
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5345911949685535,
+          "ap_raw": 0.6127425559512909
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8012820512820513,
+          "ap_raw": 0.8671793731278541
+        },
+        "OUTPUT:open": {
+          "f1": 0.25688073394495414,
+          "ap_raw": 0.2052010682118603
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5510204081632653,
+          "ap_raw": 0.5987470137287793
+        },
+        "OUTPUT:scale": {
+          "f1": 0.09523809523809523,
+          "ap_raw": 0.08211350049117079
+        },
+        "OUTPUT:set": {
+          "f1": 0.5350877192982456,
+          "ap_raw": 0.5739360016779363
+        },
+        "OUTPUT:simple": {
+          "f1": 0.6987522281639929,
+          "ap_raw": 0.7673057232847016
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5828877005347594,
+          "ap_raw": 0.626842810937515
+        }
+      },
+      "quality_ap_reconciled": 0.626842810937515,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 1.0,
+          "rule": "product",
+          "threshold": 0.220335222324546
+        },
+        "defects": {
+          "thresholds": [
+            0.19211883032855154,
+            0.11379551661871137,
+            0.004317784747255897,
+            0.1807735370604306,
+            0.3181190505664032,
+            0.1478648183984188,
+            0.11059279812636556,
+            0.06900581944138744,
+            0.20868547753991196,
+            0.17159240087953848
+          ]
+        }
+      },
+      "tree_count": 300,
+      "model_path": "experiments/geometry/models/20260910_stat_canonical_screen_r01/canonical_v2_seed43.cbm",
+      "model_sha256": "7c3371569bd9b568274ca9a21f5352b1c99164818a22ac53e9690ecc01dc033f",
+      "preprocessing_path": "experiments/geometry/models/20260910_stat_canonical_screen_r01/canonical_v2_preprocessing.json",
+      "preprocessing_sha256": "858e2e15756cb9dc03416096ab5224482dd169ef0399ec63765845d71dcdbe92",
+      "saved_model_and_preprocessing_replay_max_abs": 0.0
+    }
+  ]
+}

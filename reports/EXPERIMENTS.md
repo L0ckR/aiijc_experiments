@@ -1,5 +1,21 @@
 # Статус single-model кампании
 
+[Кадрирование компонент](../experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/REPORT.md): resource16 завершён; почти невидимые группы33→1 из89, общие рендеры и геометрические отношения сохранены точно. Прирост классификации пока не измерен.
+
+[Общие ошибки семи моделей](../experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/REPORT.md): на всех8964 outer-held у638/801 quality-ошибок есть правильный ответ источника, у163 все7 ошибаются. Ограниченный oracle18.369965 использует истинные метки и не является моделью или новым score.
+
+## Новые проверки — 10.09.2026
+
+[DINO dense depth](../experiments/dino/reports/20260910_dino_dense_depth_screen_r01/experiment.json): зарегистрировано сравнение последних 4 и всех 12 блоков, seeds 42/43, общий train-only warm head, фиксированные 3 эпохи. Предварительный аудит пройден; обучение на локальной GPU запущено. Первая пара seed42:13.004630→12.900769 (−0.103861), defects +0.158689 балла, quality −0.262549. Seed43 обучается; решение до окончания пары не принято.
+
+[Все треугольники](../experiments/geometry/reports/20260910_full_triangle_screen_r01/experiment.json): CPU-извлечение 3074×127 признаков завершено за 611.49 с; все 1428 небольших мешей воспроизводят canonical-контроль точно. Два CatBoost завершены:11.874509/12.055390; Δ к raw-v2 −0.528697/−0.023085, к canonical −0.042938/+0.151911. Ветка не продвигается; положительный вклад дефектов относительно canonical сохранён в отчёте.
+
+## Классификация после канонизации — 10.09.2026
+
+[20260910_stat_canonical_screen_r01](../experiments/geometry/reports/20260910_stat_canonical_screen_r01/REPORT.md): completed/rejected, full3074features+4fits. Raw-v2→canonical-v2 **12.403206→11.917447 (−0.485760)** и **12.078475→11.903479 (−0.174996)**; quality и defectsF1 ниже, no promotion. Инвариантность признаков на16перестановках подтверждена; точныевеса/рецепты/метрики проверены отдельно.
+
+Компонентный resource16 выявил storage-seams (424634→1 компонент после exactweld), overflow до60%площади; рендер89групп показал33группы<0.1%кадра. Перед semantic head нужны видимые изображения каждой группы и explicitoverflow. Это данные для следующей проверки, не score.
+
 ## Геометрическая устойчивость и карты рёбер — 10.09.2026
 
 [Геометрический аудит](../experiments/geometry/reports/20260909_geometry_signal_validation_r01/experiment.json): на16 крупных мешах перестановка vertex/face rows меняет frozen stat-family вероятности (макс. artifacts0.4652, quality0.1398). Исправленная координатная канонизация r03 даёт bit-exact признаки16/16; это проверка устойчивости, без измеренного score. У близкой пары найдено полное координатное сопоставление124983классов, но топологическая идентичность остаётся неподтверждённой.
@@ -1300,3 +1316,21 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - [20260910_localized_edge_dino_screen_r01](../experiments/dino/reports/20260910_localized_edge_dino_screen_r01/experiment.json): prepared 2026-09-09T21:12:59.199882+00:00; streaming3074pairedfeatureextraction then matched4CPUheadfits, seeds42/43,200updates perhead, freshbotharmsnormal descriptors. No newscore yet.
 
 - Итоги10.09: geometry signal validation completed; localized render3074 completed; DINO paired4fits rejected, tail-moment paired4fits rejected. Первичные ссылки и значения — в разделе10.09 в начале документа.
+
+- [20260910_stat_canonical_screen_r01](../experiments/geometry/reports/20260910_stat_canonical_screen_r01/experiment.json): prepared 2026-09-09T21:42:39.708833+00:00; matched canonical-vs-raw-v2 geometry screen, coverage/history audits parallel. No new score yet.
+
+- [20260910_component_relations_resource_r01](../experiments/geometry/reports/20260910_component_relations_resource_r01/experiment.json): historical/completed; resource16 in4.42s, weldingreducescomponents6/16, top8overflowupto60%area. No model score; overflow visualgroup needed.
+
+- [20260910_component_relations_resource_r02](../experiments/geometry/reports/20260910_component_relations_resource_r02/experiment.json): resource CPU render16 whole/top8/real-overflow groups registered; no embeddings or classifier.
+
+- [20260910_dino_dense_depth_resource_r01](../experiments/dino/reports/20260910_dino_dense_depth_resource_r01/experiment.json): prepared GPU resource16 dense-last4vsall12 feasibility, no validation score.
+
+- [20260910_full_triangle_resource_r01](../experiments/geometry/reports/20260910_full_triangle_resource_r01/experiment.json): prepared full-face127trianglefeature resource16; separatefromsampling357localpoints, no classifier score.
+
+- [20260910_full_triangle_screen_r01](../experiments/geometry/reports/20260910_full_triangle_screen_r01/experiment.json): prepared full3074×127 afterresource16PASS; full-face distributions, no classifier score.
+
+- [20260910_seven_source_error_overlap_r01](../experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/experiment.json): зарегистрирован анализ общих и разных ошибок семи nested-источников; без обучения моделей и новых сабмитов.
+
+- [head_candidate_r01: full-face candidate](../experiments/geometry/reports/20260910_full_triangle_screen_r01/head_candidate_r01/experiment.json): два CatBoost с двумя сохранёнными контролями на каждом seed, зарегистрировано до обучения.
+
+- [20260910_component_relations_own_sphere_resource_r03](../experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/experiment.json): индивидуальная нормализация компонент на тех же16мешах; исходные координаты/масштаб сохранены какметаданные. Зарегистрировано до расчёта, безlabels/GPU/encoder.

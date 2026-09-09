@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "checks": {
+    "ids": true,
+    "labels": true,
+    "pred_hash": true,
+    "recipe_hash": true,
+    "sources": true,
+    "baseline": true,
+    "votes": true,
+    "lineage_21": true,
+    "quality_counts": true,
+    "oracle": true
+  },
+  "quality_histogram": [
+    163,
+    182,
+    186,
+    119,
+    111,
+    32,
+    7,
+    1
+  ],
+  "oracle_replay": {
+    "quality_f1": 0.9410488245931284,
+    "artefacts_f1": 0.8959476390467109,
+    "score": 18.369964636398393
+  },
+  "interpretation": "Oracle repair uses held truth and is a nondeployable upper-bound diagnostic, not a model score.",
+  "input_sha256": {
+    "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/results.json": "1d66de49ee59f4082386bd6fa7cf1ca351cb77c0bce7f13f0d5855ff62a3bbdb",
+    "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/predictions.npz": "a4557df5ee20232c30325e266e526ef82140555efb57d46872b8775c26ae51c0",
+    "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/recipes.json": "435295afe559d61131f0d8e80db1848ccbad268104be31121d71b23a0fa899e4"
+  }
+}
