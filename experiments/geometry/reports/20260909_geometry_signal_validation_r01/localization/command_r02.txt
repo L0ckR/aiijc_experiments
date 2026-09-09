@@ -1,0 +1,2 @@
+.venv/bin/python -c "import runpy; d=runpy.run_path('tests/test_localized_mesh_edge_raster_r02.py'); [d[k]() for k in d if k.startswith('test_')]"
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv/bin/python scripts/probe_localized_mesh_edges.py --config experiments/geometry/reports/20260909_geometry_signal_validation_r01/localization/config_r02.json > experiments/geometry/reports/20260909_geometry_signal_validation_r01/localization/train.log 2>&1

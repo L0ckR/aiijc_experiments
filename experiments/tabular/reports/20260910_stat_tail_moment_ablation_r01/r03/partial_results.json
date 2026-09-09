@@ -1,0 +1,522 @@
+{
+  "records": [
+    {
+      "arm": "all_cleaned808",
+      "seed": 42,
+      "columns": 766,
+      "excluded_by_name": [],
+      "metrics": {
+        "quality_f1": 0.5847953216374269,
+        "artefacts_f1": 0.6283057981028929,
+        "score": 12.131011197403199
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6217008797653959,
+          "ap_raw": 0.6454331460697209
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.23045267489711935,
+          "ap_raw": 0.16013094834147332
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.08403361344537816,
+          "ap_raw": 0.0447593082175028
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5608856088560885,
+          "ap_raw": 0.6114576515857122
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8056872037914692,
+          "ap_raw": 0.8730073821813389
+        },
+        "OUTPUT:open": {
+          "f1": 0.32044198895027626,
+          "ap_raw": 0.26263537770887363
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5625,
+          "ap_raw": 0.6038305439598808
+        },
+        "OUTPUT:scale": {
+          "f1": 0.20689655172413793,
+          "ap_raw": 0.1812659246013174
+        },
+        "OUTPUT:set": {
+          "f1": 0.5538461538461539,
+          "ap_raw": 0.582837023306592
+        },
+        "OUTPUT:simple": {
+          "f1": 0.718816067653277,
+          "ap_raw": 0.7723590185662658
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5847953216374269,
+          "ap_raw": 0.6416930205903645
+        }
+      },
+      "quality_ap_reconciled": 0.6430993601477863,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.8500000000000001,
+          "rule": "max",
+          "threshold": 0.3045042034818245
+        },
+        "defects": {
+          "thresholds": [
+            0.20490749189863655,
+            0.05292818338331485,
+            0.014563584676412437,
+            0.2316455226900303,
+            0.28846904895723274,
+            0.08624520283067516,
+            0.3471364734658704,
+            0.05043367221670811,
+            0.1567621418312199,
+            0.29355696335932946
+          ]
+        }
+      },
+      "model_path": "experiments/tabular/models/20260910_stat_tail_moment_ablation_r03/all_cleaned808_seed42.cbm",
+      "model_sha256": "d044a82896afb1829ac4db045011adc1469c5905c1bf421d357ce46354d9ef2c",
+      "preprocessing_path": "experiments/tabular/models/20260910_stat_tail_moment_ablation_r03/all_cleaned808_preprocessing.json",
+      "preprocessing_sha256": "e77b8a18732ad7417c1ec767f2cff39b7043f68de06c8f59c22a62c8566f86a9",
+      "saved_model_and_preprocessing_replay_max_abs": 0.0,
+      "tree_count": 300,
+      "train_ids_sha256": "daecd64153fd74325746ea7ca94ef882a089457a5e48560d056a3e0ff2d65ebe"
+    },
+    {
+      "arm": "all_cleaned808",
+      "seed": 43,
+      "columns": 766,
+      "excluded_by_name": [],
+      "metrics": {
+        "quality_f1": 0.608955223880597,
+        "artefacts_f1": 0.6004272807248534,
+        "score": 12.093825046054505
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.6007604562737643,
+          "ap_raw": 0.6514492850745205
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.125,
+          "ap_raw": 0.2111760075225216
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.04864864864864865,
+          "ap_raw": 0.04289288825516025
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5353846153846153,
+          "ap_raw": 0.6271541492746843
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7884322678843226,
+          "ap_raw": 0.8693022898750369
+        },
+        "OUTPUT:open": {
+          "f1": 0.2803738317757009,
+          "ap_raw": 0.25238923085455434
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5,
+          "ap_raw": 0.5940895972680383
+        },
+        "OUTPUT:scale": {
+          "f1": 0.1111111111111111,
+          "ap_raw": 0.18602496303815053
+        },
+        "OUTPUT:set": {
+          "f1": 0.5187713310580204,
+          "ap_raw": 0.5807620286201683
+        },
+        "OUTPUT:simple": {
+          "f1": 0.7068607068607069,
+          "ap_raw": 0.753921478533723
+        },
+        "OUTPUT:quality": {
+          "f1": 0.608955223880597,
+          "ap_raw": 0.6271451391985995
+        }
+      },
+      "quality_ap_reconciled": 0.6271451391985995,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 1.0,
+          "rule": "product",
+          "threshold": 0.2857139527305016
+        },
+        "defects": {
+          "thresholds": [
+            0.40384556280410283,
+            0.1793768113843796,
+            0.005649990913317751,
+            0.1660858368970605,
+            0.22429200854781423,
+            0.13631755780025043,
+            0.15504548140175906,
+            0.06657752452876448,
+            0.11678637485832713,
+            0.2748056750201124
+          ]
+        }
+      },
+      "model_path": "experiments/tabular/models/20260910_stat_tail_moment_ablation_r03/all_cleaned808_seed43.cbm",
+      "model_sha256": "d607f53aa36c0bdc284c3d5d00dc3665cf63bc74c24539369aa0289de88d8416",
+      "preprocessing_path": "experiments/tabular/models/20260910_stat_tail_moment_ablation_r03/all_cleaned808_preprocessing.json",
+      "preprocessing_sha256": "e77b8a18732ad7417c1ec767f2cff39b7043f68de06c8f59c22a62c8566f86a9",
+      "saved_model_and_preprocessing_replay_max_abs": 0.0,
+      "tree_count": 300,
+      "train_ids_sha256": "daecd64153fd74325746ea7ca94ef882a089457a5e48560d056a3e0ff2d65ebe"
+    },
+    {
+      "arm": "no_tail_moments",
+      "seed": 42,
+      "columns": 710,
+      "excluded_by_name": [
+        "tri_log_aspect_skew",
+        "tri_log_aspect_kurtosis",
+        "tri_regular_skew",
+        "tri_regular_kurtosis",
+        "tri_log_area_skew",
+        "tri_log_area_kurtosis",
+        "tri_long_edge_skew",
+        "tri_long_edge_kurtosis",
+        "tri_normal0_skew",
+        "tri_normal0_kurtosis",
+        "tri_normal1_skew",
+        "tri_normal1_kurtosis",
+        "tri_normal2_skew",
+        "tri_normal2_kurtosis",
+        "local_k8_variation_skew",
+        "local_k8_variation_kurtosis",
+        "local_k8_linearity_skew",
+        "local_k8_linearity_kurtosis",
+        "local_k8_planarity_skew",
+        "local_k8_planarity_kurtosis",
+        "local_k8_sphericity_skew",
+        "local_k8_sphericity_kurtosis",
+        "local_k8_entropy_skew",
+        "local_k8_entropy_kurtosis",
+        "local_k8_roughness_skew",
+        "local_k8_roughness_kurtosis",
+        "local_k8_radius_skew",
+        "local_k8_radius_kurtosis",
+        "local_k24_variation_skew",
+        "local_k24_variation_kurtosis",
+        "local_k24_linearity_skew",
+        "local_k24_linearity_kurtosis",
+        "local_k24_planarity_skew",
+        "local_k24_planarity_kurtosis",
+        "local_k24_sphericity_skew",
+        "local_k24_sphericity_kurtosis",
+        "local_k24_entropy_skew",
+        "local_k24_entropy_kurtosis",
+        "local_k24_roughness_skew",
+        "local_k24_roughness_kurtosis",
+        "local_k24_radius_skew",
+        "local_k24_radius_kurtosis",
+        "local_k64_variation_skew",
+        "local_k64_variation_kurtosis",
+        "local_k64_linearity_skew",
+        "local_k64_linearity_kurtosis",
+        "local_k64_planarity_skew",
+        "local_k64_planarity_kurtosis",
+        "local_k64_sphericity_skew",
+        "local_k64_sphericity_kurtosis",
+        "local_k64_entropy_skew",
+        "local_k64_entropy_kurtosis",
+        "local_k64_roughness_skew",
+        "local_k64_roughness_kurtosis",
+        "local_k64_radius_skew",
+        "local_k64_radius_kurtosis"
+      ],
+      "metrics": {
+        "quality_f1": 0.6026666666666667,
+        "artefacts_f1": 0.6089068050278964,
+        "score": 12.11573471694563
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.5878962536023055,
+          "ap_raw": 0.6592548934868739
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.23529411764705882,
+          "ap_raw": 0.1864146370649676
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.06691449814126393,
+          "ap_raw": 0.04078438811809695
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5325077399380805,
+          "ap_raw": 0.6209878198132471
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.7962382445141066,
+          "ap_raw": 0.8736928756512923
+        },
+        "OUTPUT:open": {
+          "f1": 0.272108843537415,
+          "ap_raw": 0.19866419754160614
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5,
+          "ap_raw": 0.6051048180212018
+        },
+        "OUTPUT:scale": {
+          "f1": 0.19047619047619047,
+          "ap_raw": 0.17325343820028388
+        },
+        "OUTPUT:set": {
+          "f1": 0.5576923076923077,
+          "ap_raw": 0.5919606947724766
+        },
+        "OUTPUT:simple": {
+          "f1": 0.6998158379373849,
+          "ap_raw": 0.768410318912592
+        },
+        "OUTPUT:quality": {
+          "f1": 0.6026666666666667,
+          "ap_raw": 0.6383921157181418
+        }
+      },
+      "quality_ap_reconciled": 0.6383921157181418,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 1.0,
+          "rule": "product",
+          "threshold": 0.22950688363513264
+        },
+        "defects": {
+          "thresholds": [
+            0.1858666206283413,
+            0.12491673968122718,
+            0.00803431459442412,
+            0.1826601684489298,
+            0.2668124554353805,
+            0.10208523820729093,
+            0.32934966546327327,
+            0.052284429952980604,
+            0.2620473049606865,
+            0.20124544615126022
+          ]
+        }
+      },
+      "model_path": "experiments/tabular/models/20260910_stat_tail_moment_ablation_r03/no_tail_moments_seed42.cbm",
+      "model_sha256": "8074b4030a9ece24470004834e34996760814853c8d6754c4f9df3e05859b233",
+      "preprocessing_path": "experiments/tabular/models/20260910_stat_tail_moment_ablation_r03/no_tail_moments_preprocessing.json",
+      "preprocessing_sha256": "6e7eb5e95038534c203892e26694157fc834526d242b5e863240f15f6658493d",
+      "saved_model_and_preprocessing_replay_max_abs": 0.0,
+      "tree_count": 300,
+      "train_ids_sha256": "daecd64153fd74325746ea7ca94ef882a089457a5e48560d056a3e0ff2d65ebe"
+    },
+    {
+      "arm": "no_tail_moments",
+      "seed": 43,
+      "columns": 710,
+      "excluded_by_name": [
+        "tri_log_aspect_skew",
+        "tri_log_aspect_kurtosis",
+        "tri_regular_skew",
+        "tri_regular_kurtosis",
+        "tri_log_area_skew",
+        "tri_log_area_kurtosis",
+        "tri_long_edge_skew",
+        "tri_long_edge_kurtosis",
+        "tri_normal0_skew",
+        "tri_normal0_kurtosis",
+        "tri_normal1_skew",
+        "tri_normal1_kurtosis",
+        "tri_normal2_skew",
+        "tri_normal2_kurtosis",
+        "local_k8_variation_skew",
+        "local_k8_variation_kurtosis",
+        "local_k8_linearity_skew",
+        "local_k8_linearity_kurtosis",
+        "local_k8_planarity_skew",
+        "local_k8_planarity_kurtosis",
+        "local_k8_sphericity_skew",
+        "local_k8_sphericity_kurtosis",
+        "local_k8_entropy_skew",
+        "local_k8_entropy_kurtosis",
+        "local_k8_roughness_skew",
+        "local_k8_roughness_kurtosis",
+        "local_k8_radius_skew",
+        "local_k8_radius_kurtosis",
+        "local_k24_variation_skew",
+        "local_k24_variation_kurtosis",
+        "local_k24_linearity_skew",
+        "local_k24_linearity_kurtosis",
+        "local_k24_planarity_skew",
+        "local_k24_planarity_kurtosis",
+        "local_k24_sphericity_skew",
+        "local_k24_sphericity_kurtosis",
+        "local_k24_entropy_skew",
+        "local_k24_entropy_kurtosis",
+        "local_k24_roughness_skew",
+        "local_k24_roughness_kurtosis",
+        "local_k24_radius_skew",
+        "local_k24_radius_kurtosis",
+        "local_k64_variation_skew",
+        "local_k64_variation_kurtosis",
+        "local_k64_linearity_skew",
+        "local_k64_linearity_kurtosis",
+        "local_k64_planarity_skew",
+        "local_k64_planarity_kurtosis",
+        "local_k64_sphericity_skew",
+        "local_k64_sphericity_kurtosis",
+        "local_k64_entropy_skew",
+        "local_k64_entropy_kurtosis",
+        "local_k64_roughness_skew",
+        "local_k64_roughness_kurtosis",
+        "local_k64_radius_skew",
+        "local_k64_radius_kurtosis"
+      ],
+      "metrics": {
+        "quality_f1": 0.5625,
+        "artefacts_f1": 0.6085780756558594,
+        "score": 11.710780756558595
+      },
+      "per_label": {
+        "OUTPUT:abstract": {
+          "f1": 0.5911949685534591,
+          "ap_raw": 0.6488645726467589
+        },
+        "OUTPUT:artifacts": {
+          "f1": 0.21875,
+          "ap_raw": 0.1743070142279801
+        },
+        "OUTPUT:intersection": {
+          "f1": 0.07228915662650602,
+          "ap_raw": 0.047186106068552225
+        },
+        "OUTPUT:lowpoly": {
+          "f1": 0.5477178423236515,
+          "ap_raw": 0.6107605748503514
+        },
+        "OUTPUT:noisy": {
+          "f1": 0.8076311605723371,
+          "ap_raw": 0.8686974822750188
+        },
+        "OUTPUT:open": {
+          "f1": 0.19230769230769232,
+          "ap_raw": 0.19190368001374555
+        },
+        "OUTPUT:partial": {
+          "f1": 0.5588235294117647,
+          "ap_raw": 0.5751411467188663
+        },
+        "OUTPUT:scale": {
+          "f1": 0.2962962962962963,
+          "ap_raw": 0.16090744409412547
+        },
+        "OUTPUT:set": {
+          "f1": 0.5668449197860963,
+          "ap_raw": 0.5940619070661614
+        },
+        "OUTPUT:simple": {
+          "f1": 0.6761061946902654,
+          "ap_raw": 0.7634595967833463
+        },
+        "OUTPUT:quality": {
+          "f1": 0.5625,
+          "ap_raw": 0.6153960981903908
+        }
+      },
+      "quality_ap_reconciled": 0.6164543794638037,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9,
+          "rule": "product",
+          "threshold": 0.3606329870622845
+        },
+        "defects": {
+          "thresholds": [
+            0.23531407028514706,
+            0.09778988213879586,
+            0.018686081188248174,
+            0.2765986673257228,
+            0.279745520135945,
+            0.1418642174922315,
+            0.26313380157186106,
+            0.04723316609264804,
+            0.3456344838789756,
+            0.16197016843120193
+          ]
+        }
+      },
+      "model_path": "experiments/tabular/models/20260910_stat_tail_moment_ablation_r03/no_tail_moments_seed43.cbm",
+      "model_sha256": "e83263646c8c803197c0c2abd92002201cc0532770e7d9381fd04255b677ff32",
+      "preprocessing_path": "experiments/tabular/models/20260910_stat_tail_moment_ablation_r03/no_tail_moments_preprocessing.json",
+      "preprocessing_sha256": "6e7eb5e95038534c203892e26694157fc834526d242b5e863240f15f6658493d",
+      "saved_model_and_preprocessing_replay_max_abs": 0.0,
+      "tree_count": 300,
+      "train_ids_sha256": "daecd64153fd74325746ea7ca94ef882a089457a5e48560d056a3e0ff2d65ebe"
+    }
+  ]
+}

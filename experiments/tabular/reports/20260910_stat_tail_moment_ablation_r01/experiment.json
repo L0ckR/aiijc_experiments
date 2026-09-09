@@ -1,0 +1,39 @@
+{
+  "id": "20260910_stat_tail_moment_ablation_r01",
+  "family": "tabular",
+  "kind": "single",
+  "state": "rejected",
+  "execution_status": "completed",
+  "hypothesis": "Columns ending _skew/_kurtosis are order-sensitive tail moments; remove them by fixed name rule.",
+  "limitations": [
+    "Reused 1553/500/1021 development screen; not independent validation."
+  ],
+  "protocol": "Four fixed MultiLogloss300 d6 models,2arms×seeds42/43;train1553/cal500/screen1021; actual saved model and preprocessing replay on cal and held.",
+  "provenance": {
+    "config_sha256": "2df1c401749d075be8e66cd111ad252abd4f1f1724e2244ce34ece68fa8cd097",
+    "runner_sha256": "9c82ec99019dc6af0844935398bfef4de7deba5bebda4a897e760eb26b748054",
+    "abandoned_r02": "interrupted due incorrect44fit implementation, no accepted score.",
+    "created_at_note": "Original prepared card omitted timestamp; exact run launch is in launch_r03.json and registration is in central registry.",
+    "environment_snapshot": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/environment.json"
+  },
+  "artifacts": {
+    "config": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/config_r03.json",
+    "command": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/command_r03.txt",
+    "results": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/r03/results.json",
+    "predictions": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/r03/predictions.npz",
+    "report": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/REPORT.md",
+    "models": "experiments/tabular/models/20260910_stat_tail_moment_ablation_r03",
+    "launch": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/launch_r03.json",
+    "log": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/train_r03.log",
+    "independent_audit": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/independent_audit/results.json"
+  },
+  "decision": "No promotion: negative total-score delta on both seeds.",
+  "baseline_id": "20260909_geometry_signal_validation_r01",
+  "created_at": null,
+  "updated_at": "2026-09-09T21:37:06.771236+00:00",
+  "observations": [
+    "This card contains four completed MultiLogloss CatBoost fits with serialized model and preprocessing replay.",
+    "Fixed two-seed total-score deltas negative; no production update.",
+    "Current pinned canonical labels verifiedbinary externally; genericr03 castslabelsint8beforevalidation, a future-run robustness limitation reportedbyaudit."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "data_root": "data/AIC_data",
+  "arms": {
+    "all_cleaned808": {
+      "exclude_suffixes": []
+    },
+    "no_tail_moments": {
+      "exclude_suffixes": [
+        "_skew",
+        "_kurtosis"
+      ]
+    }
+  },
+  "seeds": [
+    42,
+    43
+  ],
+  "iterations": 300,
+  "depth": 6,
+  "learning_rate": 0.05,
+  "l2_leaf_reg": 10,
+  "early_stopping": false,
+  "calibration": "block_calibration_v2 on cal500 only",
+  "screen": "1021 held evaluation",
+  "threads": 4,
+  "id": "20260910_stat_tail_moment_ablation_r02",
+  "output": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/r02",
+  "models": "experiments/tabular/models/20260910_stat_tail_moment_ablation_r02",
+  "input_sha256": {
+    "scripts/stat_tail_moment_ablation_r02.py": "e1f9cbafe6724ee204c7da6e14327b1edd70ac958863f54844133382030e2e12",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f"
+  }
+}

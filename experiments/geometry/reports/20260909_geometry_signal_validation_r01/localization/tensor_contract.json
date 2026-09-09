@@ -1,0 +1,60 @@
+{
+  "arrays": {
+    "item_id": {
+      "shape": [
+        16
+      ],
+      "dtype": "<U36"
+    },
+    "normal": {
+      "shape": [
+        16,
+        6,
+        336,
+        336,
+        3
+      ],
+      "dtype": "uint8"
+    },
+    "edge_maps": {
+      "shape": [
+        16,
+        6,
+        336,
+        336,
+        3
+      ],
+      "dtype": "float16"
+    },
+    "overlay": {
+      "shape": [
+        16,
+        6,
+        336,
+        336,
+        3
+      ],
+      "dtype": "uint8"
+    },
+    "camera_matrices": {
+      "shape": [
+        6,
+        3,
+        3
+      ],
+      "dtype": "float64"
+    }
+  },
+  "channel_order": [
+    "dihedral_over_pi",
+    "boundary",
+    "nonmanifold"
+  ],
+  "normal_appearance": "flat normal -> existing NormalShading grayscale",
+  "overlay": "alpha=.75*max(edgechannels); output=round(normal*(1-alpha)+255*edgechannels*alpha)",
+  "render_size": 336,
+  "camera_order": "scripts.render_twelve_view_probe.directions()[:6]",
+  "baseline_cache": "data/dino_twelve_view_render_resource_r01",
+  "baseline_parity": "16/16 exact pixels all6views",
+  "features_sha256": "01f6ba71876ff50ad904ca44254820729e5bb1fab3f886f10d36eea208adf7a9"
+}

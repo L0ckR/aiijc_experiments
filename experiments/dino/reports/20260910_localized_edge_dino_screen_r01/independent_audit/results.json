@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "rows": 1021,
+  "cal_rows": 500,
+  "ids_disjoint_unique": true,
+  "audits": [
+    {
+      "seed": 42,
+      "arm": "normal_duplicate",
+      "metrics": {
+        "quality_f1": 0.6350974930362117,
+        "artefacts_f1": 0.6520264418006566,
+        "score": 12.871239348368682
+      },
+      "direct_quality_ap": 0.7052652786152969,
+      "reconciled_quality_ap": 0.7052652786152969,
+      "checkpoint_sha256": "5228b988d4cd81198d06dae3a2922bf9849cc7469ae6ad73824c8d5ebaff4dbf"
+    },
+    {
+      "seed": 42,
+      "arm": "localized_overlay",
+      "metrics": {
+        "quality_f1": 0.6363636363636364,
+        "artefacts_f1": 0.6539024023091625,
+        "score": 12.90266038672799
+      },
+      "direct_quality_ap": 0.7012824254136898,
+      "reconciled_quality_ap": 0.7003043211158937,
+      "checkpoint_sha256": "5ede3b91909d993e1199a13f579ae325c2fc08844fb691e383551e7b4b726efc"
+    },
+    {
+      "seed": 43,
+      "arm": "normal_duplicate",
+      "metrics": {
+        "quality_f1": 0.6407185628742516,
+        "artefacts_f1": 0.6669866106779836,
+        "score": 13.077051735522351
+      },
+      "direct_quality_ap": 0.708858653405947,
+      "reconciled_quality_ap": 0.708858653405947,
+      "checkpoint_sha256": "93d361362f85a782733da2aa275bfc21cdd0fc160d17e2373eec427c7f5309b7"
+    },
+    {
+      "seed": 43,
+      "arm": "localized_overlay",
+      "metrics": {
+        "quality_f1": 0.6484641638225256,
+        "artefacts_f1": 0.6535148488439565,
+        "score": 13.019790126664821
+      },
+      "direct_quality_ap": 0.7102576159103611,
+      "reconciled_quality_ap": 0.6994941456874284,
+      "checkpoint_sha256": "f919494bf492d2c839a00bbe02c2a15a0f11457b7e7784810a554d8377270e50"
+    }
+  ],
+  "paired": [
+    {
+      "seed": 42,
+      "score_delta": 0.03142103835930676,
+      "conditional_bootstrap95": [
+        -0.23269631616295672,
+        0.2911568706555121
+      ],
+      "per_label_f1_delta": {
+        "OUTPUT:abstract": 0.02356607264582722,
+        "OUTPUT:artifacts": -0.009540929203539827,
+        "OUTPUT:intersection": 0.0,
+        "OUTPUT:lowpoly": -0.004050722085241265,
+        "OUTPUT:noisy": 0.009409858911672453,
+        "OUTPUT:open": -0.023349436392914646,
+        "OUTPUT:partial": 0.007414897202561499,
+        "OUTPUT:scale": 0.0,
+        "OUTPUT:set": -0.005689900426742445,
+        "OUTPUT:simple": -0.005652492424494615,
+        "OUTPUT:quality": 0.0012661433274246958
+      }
+    },
+    {
+      "seed": 43,
+      "score_delta": -0.05726160885753018,
+      "conditional_bootstrap95": [
+        -0.44539779540905167,
+        0.3317055201944497
+      ],
+      "per_label_f1_delta": {
+        "OUTPUT:abstract": -0.001926100628930838,
+        "OUTPUT:artifacts": 0.004557598617004555,
+        "OUTPUT:intersection": 0.0,
+        "OUTPUT:lowpoly": -0.001201480534077537,
+        "OUTPUT:noisy": -0.011997305994162932,
+        "OUTPUT:open": -0.12388377037562015,
+        "OUTPUT:partial": -0.006520905255082421,
+        "OUTPUT:scale": -0.037037037037037035,
+        "OUTPUT:set": 0.0004327505625757455,
+        "OUTPUT:simple": -0.010222892575833753,
+        "OUTPUT:quality": 0.007745600948274034
+      }
+    }
+  ],
+  "checkpoint_replay_scope": "Runner reported exact saved-model replay on cal++screen1; independent audit verifies checkpoint hashes and all saved-array calculations, without model forward reload.",
+  "limitations": [
+    "Reused screen1021; conditional bootstrap fixes fitted heads/calibration and excludes training-seed uncertainty.",
+    "Two seeds disagree in total score; no production or LB gain is established."
+  ],
+  "config_sha256": "4af39e554cf3c6e30c6a90c015ec6faff73e9ffa036f9552e9c72bf356cc61f2",
+  "runner_sha256": "171cc0a58e0dc35adbd813391147ea31d94d01749b7a70ecaf7116c86063d5b9"
+}

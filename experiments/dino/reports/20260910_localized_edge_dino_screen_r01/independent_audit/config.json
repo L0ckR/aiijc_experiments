@@ -1,0 +1,23 @@
+{
+  "results": "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/evaluation/results.json",
+  "predictions": "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/evaluation/predictions.npz",
+  "seeds": [
+    42,
+    43
+  ],
+  "arms": [
+    "normal_duplicate",
+    "localized_overlay"
+  ],
+  "bootstrap": 2000,
+  "bootstrap_seed": 20260910,
+  "output": "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/independent_audit/results.json",
+  "input_sha256": {
+    "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/evaluation/results.json": "d32ed1b0fd4a20fec0ab324ef2e34d8c17b54a141115fc0e62c1edd9b84c863f",
+    "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/evaluation/predictions.npz": "7064941a195d647ea1f1b4ea58f85b572553eac16b872659463a3ca09c87b726",
+    "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/head_config.json": "fbdfd873a948877d38506edbe91581726bd1d21e68f6b3716f0dc10c3317b5a8",
+    "scripts/audit_localized_edge_dino.py": "171cc0a58e0dc35adbd813391147ea31d94d01749b7a70ecaf7116c86063d5b9",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+  }
+}

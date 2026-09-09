@@ -1,0 +1,38 @@
+{
+  "id": "20260910_localized_edge_dino_resource_r01",
+  "family": "image_backbones",
+  "kind": "single",
+  "hypothesis": "Verify paired spatial-edge signal survives frozen DINO encoder within shared local GPU memory budget before full3074screen.",
+  "baseline_id": "20260909_geometry_signal_validation_r01",
+  "created_at": "2026-09-09T21:07:43.142102+00:00",
+  "updated_at": "2026-09-09T21:12:59.199882+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "rows": 16,
+    "target": "Resource/feature extraction only",
+    "seed": 42,
+    "metric": "No supervised score",
+    "calibration": "none"
+  },
+  "provenance": {
+    "commit": "bffa31f1260ef447677411728082503126619c56",
+    "config_sha256": "e01c2e762df66832cd1b48c491c300975fd7d303cd3641f382f311f6bb31e8f7",
+    "command": ".venv/bin/python -u scripts/extract_localized_edge_dino.py --config experiments/image_backbones/reports/20260910_localized_edge_dino_resource_r01/config.json",
+    "gpu": "4070TiSUPER; latestotherusage9286MiB17%, owncap23%",
+    "source_sha256": "8870dcf989da238972803f9b4a5d9beff9fb108fc12a58904df0c0fd8e18462e",
+    "environment_snapshot": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/environment.json"
+  },
+  "artifacts": {
+    "config": "experiments/image_backbones/reports/20260910_localized_edge_dino_resource_r01/config.json",
+    "command": "experiments/image_backbones/reports/20260910_localized_edge_dino_resource_r01/command.txt",
+    "results": "experiments/image_backbones/reports/20260910_localized_edge_dino_resource_r01/results.json",
+    "feature_complete": "data/localized_edge_dino_resource_r01/complete.json",
+    "log": "experiments/image_backbones/reports/20260910_localized_edge_dino_resource_r01/train.log"
+  },
+  "observations": [
+    "16/16 paired fresh descriptors completed;12.30049s extraction;1356500992byte peakCUDA. Five targeted unittest checks PASS.",
+    "All images finite/canonical rig; no labels or score. Historical native normal descriptors differ max0.0111694; do not silently reuse them; prospective botharms use fresh normal descriptors fromsameexactweight/preprocessing/chunkrecipe.",
+    "Resource actualweights loaded pinnedlocalfile; future streaminguses sameextractor, 23%memorycap."
+  ]
+}

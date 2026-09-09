@@ -1,0 +1,31 @@
+{
+  "feature_cache": "/mnt/c/Users/doly2/ai_challenge_artifacts/localized_edges_screen_r01/features",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "geometry_package": "reports/single19_sam_package/data.npz",
+  "output": "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/evaluation",
+  "models": "experiments/dino/models/20260910_localized_edge_dino_screen_r01",
+  "seeds": [
+    42,
+    43
+  ],
+  "threads": 4,
+  "protocol": "Matched individualFrozenViewHead256:12tokens6normal+6duplicatecontrol vs6normal+6localizedoverlay; sameg766+72marginaledgegeometry, sameinit/order/dropoutRNG,200updates fixedfinal8epochs. Train1553/devcal500/screen1021 reused. Blockcalibrationv2fitcalonly; no epochselection. RawandreconciledqualityAP distinct. All four savedhead checkpoints replayed oncal+screen.",
+  "input_sha256": {
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "reports/single19_sam_package/data.npz": "094a558e4a184b5d64e2152783ed9f4bc3511afc7edfd47c82ad0aa87b787ca8",
+    "scripts/benchmark_localized_edge_head.py": "fd8c7c99d7a327fe77d77161d8abf7035e0a64cbe255385a4e3488355d130145",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "tests/test_localized_edge_head_contract.py": "435e6603a1e9db811d34c67ca170b95c6b57c2d964271905fc57c51846649ba1",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/localized_edges_screen_r01/features/complete.json": "2a5ac7fde059cc8e69d3d15260bd9fdc9b1e548aea1898eed520e8d4c78ea8fa",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/localized_edges_screen_r01/features/ids.csv": "296976cdd1f9f196bf0a6abb7bfa3681b98bef83bcc2951f6386eee92f89ee11",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/localized_edges_screen_r01/features/normal_features.npy": "6925b1e35afb249decd81379173cdf35e44bbd0f778423441f1caefee023dec1",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/localized_edges_screen_r01/features/overlay_features.npy": "bcfbff8277c08b10bc83a56504c8af869c3a1b11676eac18af2c86c907505d4f",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/localized_edges_screen_r01/features/edge_scalar.npy": "cf414b7c006f356a9fa5b38791f9089c28c39d1f77c0b263eb40ffbe62e6ce24"
+  }
+}

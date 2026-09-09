@@ -1,0 +1,53 @@
+{
+  "config_sha256": "e01c2e762df66832cd1b48c491c300975fd7d303cd3641f382f311f6bb31e8f7",
+  "source_sha256": "8870dcf989da238972803f9b4a5d9beff9fb108fc12a58904df0c0fd8e18462e",
+  "ids_sha256": "9c473e927c4133d03725b5bd13dcb85c5405492760dfd2ce7e62b8222fe4c816",
+  "rows": 16,
+  "shapes": {
+    "normal_features": [
+      16,
+      6,
+      2048
+    ],
+    "overlay_features": [
+      16,
+      6,
+      2048
+    ],
+    "edge_scalar": [
+      16,
+      72
+    ]
+  },
+  "labels_read": false,
+  "camera_sha256": "c5b9dd649492d04f488272c85d93dd87f81c4b836db8bb5514df5673edce4804",
+  "model": {
+    "backbone": "vit_large_patch14_reg4_dinov2.lvd142m",
+    "revision": "f3c408e77602bb412aa65fb03dfa0d5f95cb3832",
+    "weight_file": "/home/lockr/.cache/huggingface/hub/models--timm--vit_large_patch14_reg4_dinov2.lvd142m/snapshots/f3c408e77602bb412aa65fb03dfa0d5f95cb3832/model.safetensors",
+    "weight_sha256": "c893d72294d4c327e631ff92f428dbc14c4f93cb5581b6c5f9d89bb5d17def27"
+  },
+  "status": "completed",
+  "done": 16,
+  "seconds": 12.30123357498087,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "peak_cuda_bytes": 1356500992,
+  "source_rows_sha256": "82b86eda430af7fe27d0f3824dfed3b5643a0c18c25e9ae9e96aa9189adeca7a",
+  "files_sha256": {
+    "ids.csv": "ee2d812b27b430426bdd6667eaa688bb3c7ab124a94606f82cc21a9be4b93127",
+    "normal_features.npy": "cfae1f51454e9b80d81ff132f3355120c7f162bc81fefa1e73f2bb4722d6c56c",
+    "overlay_features.npy": "c8d6310a8efc2ca69cbc956e4b5b4fcfd0b5379c8cc2ec21e3d12ce00bc1774a",
+    "edge_scalar.npy": "ee872bc4b380fed3902c8997f3e78c859c4904bdf347aa392a2032a509b0fec4"
+  }
+}

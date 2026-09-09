@@ -1,0 +1,43 @@
+{
+  "id": "20260909_localized_edges_screen_render_r01",
+  "family": "geometry",
+  "kind": "single",
+  "baseline_id": "20260909_geometry_signal_validation_r01",
+  "hypothesis": "Scale verified16 exact-weld visible localized maps to fixed3074 screen for distinct matched spatial-signal experiment.",
+  "created_at": "2026-09-09T20:58:05.513107+00:00",
+  "updated_at": "2026-09-09T21:28:44.418826+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "Fixed3074 train/cal/screen IDs from siglip_quality_rank_control/manifest.json; label-blind extraction",
+    "seed": 42,
+    "calibration": "none",
+    "metric": "Resource/render parity, no model score",
+    "workers": 4,
+    "output": "/mnt/c/Users/doly2/ai_challenge_artifacts/localized_edges_screen_r01/renders"
+  },
+  "provenance": {
+    "commit": "bffa31f1260ef447677411728082503126619c56",
+    "resource_results": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/localization/resource_r01/results.json",
+    "config_sha256": "891b14f07e55bb95f012a71b38c485bca57beb2cfc83ee7573ebf9e1bab3753b",
+    "source_sha256": "4e92651266544f21bd696aca8ed3e73e5ad99486d11597216198d2c588c78ccd",
+    "environment_snapshot": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/environment.json"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260909_localized_edges_screen_render_r01/config.json",
+    "command": "experiments/geometry/reports/20260909_localized_edges_screen_render_r01/command.txt",
+    "runner": "scripts/render_localized_edges_screen.py",
+    "progress": "experiments/geometry/reports/20260909_localized_edges_screen_render_r01/progress.json",
+    "log": "experiments/geometry/reports/20260909_localized_edges_screen_render_r01/train.log",
+    "launch": "experiments/geometry/reports/20260909_localized_edges_screen_render_r01/launch.json",
+    "results": "experiments/geometry/reports/20260909_localized_edges_screen_render_r01/results.json",
+    "complete": "/mnt/c/Users/doly2/ai_challenge_artifacts/localized_edges_screen_r01/renders/complete.json",
+    "completion_audit": "experiments/geometry/reports/20260909_localized_edges_screen_render_r01/COMPLETION_AUDIT.json",
+    "diagnostics": "experiments/geometry/reports/20260909_localized_edges_screen_render_r01/diagnostics_r01/results.json"
+  },
+  "observations": [
+    "Prepared before fullrender; agent owns source/config/commands and runtime progress, rootownscentral registry. New outputonexternalvolume by established large-cache convention.",
+    "Actual CPU process PID1151720 observed 115/3074 completed rows, 0 nonexact baseline rows at 46.61s;16 resource rows reused. Sources/config remain immutable.",
+    "Completed3074/3074 in1563.521s (26.059min),16resource reuse, all3074normals exact vs priorfirst6native; no labels. Artifacts838059457bytes; peakindividualworkerRSS5484.898MiB, not summed4worker memory. Allfinite/shape/range checks executed peritem. Label-free72scalar diagnostics separate; no classifier metrics."
+  ]
+}

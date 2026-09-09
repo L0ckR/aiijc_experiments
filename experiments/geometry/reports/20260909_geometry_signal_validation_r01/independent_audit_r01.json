@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "canonical_r03": {
+    "rows": 16,
+    "ids_exact_reused_raw_control": true,
+    "raw_control_exact_r01_vectors": true,
+    "raw_max_abs": 4096.714074150327,
+    "canonical_max_abs": 0.0,
+    "all_feature_arrays_bit_exact": true,
+    "actual_permutations_preserve_ordered_face_coordinates_winding_and_multiplicity": true,
+    "tests": "3 PASS",
+    "results_sha256": "e28d1fa377603b0442fc227361e30a9ffe60f8d7992f32b533af14792adf5d8d",
+    "vectors_sha256": "009b71092fe7a0a030363c6bcb09eb6181e0324679de66625b199751852e3a55",
+    "runner_sha256": "ea849141ee06cb006c387961bae2812dd62d127dd261382abde73f91636907fc",
+    "canonicalizer_sha256": "4c2ec4aa52deaf3803ad9e6337c471fa86da9490685e8ab7c14371e35da3d054"
+  },
+  "probability_addendum_r02": {
+    "rows": 16,
+    "model": "actual full-refit stat_current 11 CatBoost heads",
+    "assembled_cleaned_columns": 808,
+    "replaced_stat_family_columns": 487,
+    "fixed_other_columns": 321,
+    "assembled_vs_recomputed_original_probability_max_abs": 0.0,
+    "permutation_probability_max_abs_by_label": {
+      "OUTPUT:abstract": 0.05166792321726904,
+      "OUTPUT:artifacts": 0.46518559772015533,
+      "OUTPUT:intersection": 0.007991571980384863,
+      "OUTPUT:lowpoly": 0.17460608801450184,
+      "OUTPUT:noisy": 0.20029183898606845,
+      "OUTPUT:open": 0.016776948517239362,
+      "OUTPUT:partial": 0.003908826840087116,
+      "OUTPUT:scale": 0.0005753306475030262,
+      "OUTPUT:set": 0.02791693548834151,
+      "OUTPUT:simple": 0.05598741557034906,
+      "OUTPUT:quality": 0.1397577373114849
+    },
+    "results_sha256": "8ede04607966e6faebc5cf0635393d27350808b83b674f0ca908513b9b171915",
+    "vectors_sha256": "b3002d7a7db7ed408084e20e17550d1298ef089c0e5db4ab9bdaa7a6557f83db",
+    "runner_sha256": "320d3c6ab8bc5cee23b83d5ef46ffaa0aa2db0234352a0feda5e0e39479ffad9"
+  },
+  "interpretation": [
+    "Canonical ordering establishes exact feature invariance on these 16 fixed meshes only; it is not evidence for arbitrary rotations, remeshing, or all 8964 objects.",
+    "The probability addendum changes only 487 recomputed stat-family columns within the actual cleaned808 input; the other 321 raw/topology/render/derived columns remain from the assembled frame.",
+    "The zero control is assembled cleaned808 versus recomputed-original replacement on these 16 rows. It is not a held-out baseline score or replay of saved train probabilities.",
+    "The full-refit CatBoost models were trained on these rows. Probability sensitivity is an in-sample mechanistic diagnostic with no thresholds, binaries, F1, or causal score claim.",
+    "r01 and addendum r02 use different RNG consumption and their maxima are not repeatability deltas."
+  ]
+}

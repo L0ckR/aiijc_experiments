@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "relative_tolerance": 1e-05,
+  "absolute_tolerance": 1.3723463187924075e-05,
+  "common_bbox_diagonal": 1.3723463187924074,
+  "unique_coordinate_classes": [
+    124983,
+    124983
+  ],
+  "graph_edges": 128676,
+  "a_singleton_neighbors": 122630,
+  "a_ambiguous_neighbors": 2353,
+  "max_degree": 9,
+  "matched_rows": 124983,
+  "perfect_coordinate_matching_exists": true,
+  "labels_read": false,
+  "input_sha256": {
+    "data/AIC_data/train/b22d9f20-a0c2-4b43-9706-d2065c21b186.npz": "ef65a9c7179cb222e06e381216e227c7eb2dad15ef8cf0797fb78a1209066a85",
+    "data/AIC_data/train/fa243935-7115-4bb5-8059-e792e5297d22.npz": "eb4b37b6dbbd28da811d92e8087af53bcab7b0e71fee1d7c4cbe7c2d37e6cb3b",
+    "scripts/audit_near_copy_perfect_matching.py": "74707924456400cbcedd4d7f6a12157a9588c1c29af0854a1e082ec508fa3592",
+    "experiments/geometry/reports/20260909_geometry_signal_validation_r01/near_copy_r02/config.json": "0c5293b032458871c15125d042179e8e7d512c0ede43fa01a970b0b720125099",
+    "experiments/geometry/reports/20260909_geometry_signal_validation_r01/near_copy_r02/results.json": "c1cf006097ab4cc00de2d55a3e3cd31ee09bbaf11f8cdadab019ff33b53bf55b"
+  },
+  "chosen_mapping_distances": {
+    "mean": 1.414465777250697e-07,
+    "max": 4.1164171236214525e-06,
+    "max_normalized": 2.9995468835036354e-06
+  },
+  "triangles": {
+    "unoriented": {
+      "matched_triangle_instances": 205425,
+      "a_only_instances": 24904,
+      "b_only_instances": 24904,
+      "multiset_equal": false
+    },
+    "oriented_cyclic": {
+      "matched_triangle_instances": 205423,
+      "a_only_instances": 24906,
+      "b_only_instances": 24906,
+      "multiset_equal": false
+    },
+    "globally_reversed_cyclic": {
+      "matched_triangle_instances": 48,
+      "a_only_instances": 230281,
+      "b_only_instances": 230281,
+      "multiset_equal": false
+    }
+  },
+  "matching_sha256": "ee418ee106fb562fcee5a819fb5ffc7314e0c70774a2f5c7facc72e049ba2114",
+  "seconds": 1.5889222330297343,
+  "peak_rss_mib": 513.125,
+  "limitations": [
+    "One deterministic maximum matching on coordinate-radius graph; no search for a topology-preserving matching among alternatives.",
+    "Exact coordinate welding defines classes; duplicate vertex incidence/attributes are not preserved by this quotient test.",
+    "No ICP, tolerance tuning, label access or fold changes. Point-coordinate matching alone is not mesh identity."
+  ]
+}

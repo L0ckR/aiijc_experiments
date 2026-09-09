@@ -1,0 +1,2 @@
+.venv/bin/python -m pytest tests/test_localized_mesh_edge_raster.py -q
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv/bin/python scripts/probe_localized_mesh_edges.py --config experiments/geometry/reports/20260909_geometry_signal_validation_r01/localization/config.json

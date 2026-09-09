@@ -1,0 +1,97 @@
+{
+  "status": "completed",
+  "decision": "Data mechanisms identified; no measured canonical classifier gain and no production change.",
+  "metric_score": null,
+  "permutation": {
+    "rows": 16,
+    "stat_columns_replaced": 487,
+    "assembled_vs_recomputed_base_prob_max_abs": 0.0,
+    "permutation_prob_max_abs_by_label": {
+      "OUTPUT:abstract": 0.05166792321726904,
+      "OUTPUT:artifacts": 0.46518559772015533,
+      "OUTPUT:intersection": 0.007991571980384863,
+      "OUTPUT:lowpoly": 0.17460608801450184,
+      "OUTPUT:noisy": 0.20029183898606845,
+      "OUTPUT:open": 0.016776948517239362,
+      "OUTPUT:partial": 0.003908826840087116,
+      "OUTPUT:scale": 0.0005753306475030262,
+      "OUTPUT:set": 0.02791693548834151,
+      "OUTPUT:simple": 0.05598741557034906,
+      "OUTPUT:quality": 0.1397577373114849
+    },
+    "permutation_prob_median_abs_by_label": {
+      "OUTPUT:abstract": 0.0008045447881943175,
+      "OUTPUT:artifacts": 0.004301197558434056,
+      "OUTPUT:intersection": 0.00011258869473331681,
+      "OUTPUT:lowpoly": 0.0031966916378330284,
+      "OUTPUT:noisy": 0.009298306056742478,
+      "OUTPUT:open": 0.00091445786329287,
+      "OUTPUT:partial": 0.0003024406249285493,
+      "OUTPUT:scale": 9.027644472914817e-06,
+      "OUTPUT:set": 0.000994100442412995,
+      "OUTPUT:simple": 0.00033858267093094067,
+      "OUTPUT:quality": 0.008720236201966172
+    }
+  },
+  "canonical": {
+    "rows": 16,
+    "all_canonical_exact": true,
+    "raw_v2_max_abs": 4096.714074150327,
+    "canonical_v2_max_abs": 0.0
+  },
+  "near_copy": {
+    "perfect_coordinate_matching_exists": true,
+    "unique_coordinate_classes": [
+      124983,
+      124983
+    ],
+    "triangles": {
+      "unoriented": {
+        "matched_triangle_instances": 205425,
+        "a_only_instances": 24904,
+        "b_only_instances": 24904,
+        "multiset_equal": false
+      },
+      "oriented_cyclic": {
+        "matched_triangle_instances": 205423,
+        "a_only_instances": 24906,
+        "b_only_instances": 24906,
+        "multiset_equal": false
+      },
+      "globally_reversed_cyclic": {
+        "matched_triangle_instances": 48,
+        "a_only_instances": 230281,
+        "b_only_instances": 230281,
+        "multiset_equal": false
+      }
+    }
+  },
+  "source_refs": {
+    "permutation": {
+      "path": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/permutation/addendum_r02/output/results.json",
+      "sha256": "8ede04607966e6faebc5cf0635393d27350808b83b674f0ca908513b9b171915"
+    },
+    "canonical": {
+      "path": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/canonical_stat/r03/results.json",
+      "sha256": "e28d1fa377603b0442fc227361e30a9ffe60f8d7992f32b533af14792adf5d8d"
+    },
+    "near_copy": {
+      "path": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/near_copy_r03/results.json",
+      "sha256": "2764ef3710982e832e92d73b6b3169995c4d68585c5c5fb47863945763447a87"
+    },
+    "resource": {
+      "path": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/localization/resource_r01/results.json",
+      "sha256": "13f3d8e809b312a5ab3b1285c34230db9cdcdc4c8b700ca9d973a45d2cd8e621"
+    },
+    "independent_audit": {
+      "path": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/independent_audit_r01.json",
+      "sha256": "a630defc56531a00d85634eccea29deff9496286fd2f75e5deaa46126cc0f2ab"
+    }
+  },
+  "limitations": [
+    "16 large training meshes, not all-data feature robustness or held-out score.",
+    "487-feature intervention keeps other321 production inputs fixed.",
+    "Near-copy coordinate matching is not topology equivalence or evidence sufficient to relabel.",
+    "r01/r02 canonical implementation failures preserved; r03 is corrected coordinate-order test."
+  ]
+}

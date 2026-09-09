@@ -1,0 +1,36 @@
+{
+  "id": "20260909_geometry_signal_validation_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Shared quality/defect misses need new localized geometric information; first quantify feature order sensitivity and close-copy risks before a matched localized-map expert.",
+  "baseline_id": "20260909_post_refit_data_analysis_r01",
+  "created_at": "2026-09-09T20:50:57.383882+00:00",
+  "updated_at": "2026-09-09T21:35:45.528357+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "target": "Data/feature audit; prospective lowpoly/noisy/open expert",
+    "split": "Fixed resource objects; prospective screen must be separately pinned",
+    "seed": 42,
+    "metric": "Diagnostics first; later 10*quality positive F1+10*support-weighted defect F1",
+    "calibration": "None for data-only resource analyses"
+  },
+  "provenance": {
+    "commit": "bffa31f1260ef447677411728082503126619c56",
+    "config_sha256": "f4fe33d729f57584977e2ac366b3533bf672590954d61dbce0cec282267b6a4b",
+    "previous_goal_turn": "progress: four data analyses and nine rejected CPU fits completed, independent checks passed, committed/pushed bffa31f",
+    "process_snapshot": "No own project training processes; GPU4070TiSUPER shows8091MiB/63% unrelated activity. Do not stop it."
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/config.json",
+    "results": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/results.json",
+    "report": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/REPORT.md",
+    "independent_audit": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/independent_audit_r01.json",
+    "environment": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/environment.json"
+  },
+  "observations": [
+    "Prepared before new lane computation; root owns registry/ANALYSIS; agents own lane artifacts.",
+    "16 mesh permutation/stat-family intervention complete; corrected canonical16/16exact. Near-copy coordinateperfectmatching exists, topology unresolved. Localizedrender/head followups separately registered."
+  ],
+  "decision": "Complete data-only gates; no model promotion"
+}

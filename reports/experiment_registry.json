@@ -2404,9 +2404,67 @@
       "updated_at": "2026-09-09T20:47:04.414658+00:00",
       "decision": "no_promotion",
       "results": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/results.json"
+    },
+    {
+      "id": "20260909_geometry_signal_validation_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-09T20:50:57.383882+00:00",
+      "report": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/experiment.json",
+      "updated_at": "2026-09-09T21:37:31.138383+00:00",
+      "decision": "Complete data-only gates; no model promotion",
+      "results": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/results.json"
+    },
+    {
+      "id": "20260909_localized_edges_screen_render_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260909_localized_edges_screen_render_r01/experiment.json",
+      "registered_at": "2026-09-09T20:58:05.513107+00:00",
+      "updated_at": "2026-09-09T21:37:31.138383+00:00",
+      "results": "experiments/geometry/reports/20260909_localized_edges_screen_render_r01/results.json"
+    },
+    {
+      "id": "20260910_localized_edge_dino_resource_r01",
+      "family": "image_backbones",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-09T21:07:43.142102+00:00",
+      "report": "experiments/image_backbones/reports/20260910_localized_edge_dino_resource_r01/experiment.json",
+      "updated_at": "2026-09-09T21:12:59.199882+00:00"
+    },
+    {
+      "id": "20260910_localized_edge_dino_screen_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "rejected",
+      "execution_status": "completed",
+      "registered_at": "2026-09-09T21:12:59.199882+00:00",
+      "report": "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/experiment.json",
+      "updated_at": "2026-09-09T21:37:31.138383+00:00",
+      "decision": "no_promotion: mixed total score and no stable predeclared defect gain",
+      "results": "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/evaluation/results.json"
+    },
+    {
+      "id": "20260910_stat_tail_moment_ablation_r01",
+      "family": "tabular",
+      "kind": "single",
+      "state": "rejected",
+      "execution_status": "completed",
+      "registered_at": "2026-09-09T21:27:38.777741+00:00",
+      "report": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/experiment.json",
+      "config": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/config_r03.json",
+      "updated_at": "2026-09-09T21:37:31.138383+00:00",
+      "decision": "No promotion: negative total-score delta on both seeds.",
+      "results": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/r03/results.json"
     }
   ],
-  "updated_at": "2026-09-09T20:47:04.414658+00:00",
+  "updated_at": "2026-09-09T21:37:31.138383+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -14648,6 +14706,191 @@
       ],
       "decision": "All three quality heads rejected; descriptive data diagnostics, no production change.",
       "leaderboard_score": null
+    },
+    {
+      "id": "20260910_localized_edge_dino_resource_r01",
+      "source": "experiments/image_backbones/reports/20260910_localized_edge_dino_resource_r01/results.json",
+      "source_sha256": "11021f92865e6e5d446f69001c56558b4f44aeb4efb0c84a3bbab0f17309f214",
+      "metrics": [
+        [
+          "rows",
+          16
+        ],
+        [
+          "seconds",
+          12.30123357498087
+        ],
+        [
+          "peak_cuda_bytes",
+          1356500992
+        ]
+      ],
+      "protocol": "Paired frozenDINO label-blind resource; no supervised score."
+    },
+    {
+      "id": "20260909_geometry_signal_validation_r01",
+      "source": "experiments/geometry/reports/20260909_geometry_signal_validation_r01/results.json",
+      "source_sha256": "7415aaef7e88a64c3a8f98413e9ad5c84ae53f3d96641ab2a9ef6dd797988bea",
+      "protocol": {
+        "target": "Data/feature audit; prospective lowpoly/noisy/open expert",
+        "split": "Fixed resource objects; prospective screen must be separately pinned",
+        "seed": 42,
+        "metric": "Diagnostics first; later 10*quality positive F1+10*support-weighted defect F1",
+        "calibration": "None for data-only resource analyses"
+      },
+      "decision": "Complete data-only gates; no model promotion",
+      "leaderboard_score": null,
+      "metrics": [
+        [
+          "canonical.rows",
+          16
+        ],
+        [
+          "canonical.canonical_v2_max_abs",
+          0.0
+        ],
+        [
+          "permutation.assembled_vs_recomputed_base_prob_max_abs",
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "20260909_localized_edges_screen_render_r01",
+      "source": "experiments/geometry/reports/20260909_localized_edges_screen_render_r01/results.json",
+      "source_sha256": "021f892086c9c3a17d3c1aeb95ff893174de1de59d310c4498581887544f063d",
+      "protocol": {
+        "data": "Fixed3074 train/cal/screen IDs from siglip_quality_rank_control/manifest.json; label-blind extraction",
+        "seed": 42,
+        "calibration": "none",
+        "metric": "Resource/render parity, no model score",
+        "workers": 4,
+        "output": "/mnt/c/Users/doly2/ai_challenge_artifacts/localized_edges_screen_r01/renders"
+      },
+      "decision": "Completed descriptive resource gate; no score.",
+      "leaderboard_score": null,
+      "metrics": [
+        [
+          "rows",
+          3074
+        ],
+        [
+          "seconds",
+          1563.520652309002
+        ],
+        [
+          "max_baseline_abs",
+          0
+        ],
+        [
+          "artifact_bytes",
+          838059457
+        ]
+      ]
+    },
+    {
+      "id": "20260910_localized_edge_dino_screen_r01",
+      "source": "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/evaluation/results.json",
+      "source_sha256": "d32ed1b0fd4a20fec0ab324ef2e34d8c17b54a141115fc0e62c1edd9b84c863f",
+      "protocol": "Matched individualFrozenViewHead256:12tokens6normal+6duplicatecontrol vs6normal+6localizedoverlay; sameg766+72marginaledgegeometry, sameinit/order/dropoutRNG,200updates fixedfinal8epochs. Train1553/devcal500/screen1021 reused. Blockcalibrationv2fitcalonly; no epochselection. RawandreconciledqualityAP distinct. All four savedhead checkpoints replayed oncal+screen.",
+      "decision": "no_promotion: mixed total score and no stable predeclared defect gain",
+      "leaderboard_score": null,
+      "runs": [
+        {
+          "variant": "normal_duplicate",
+          "seed": 42,
+          "score": 12.871239348368682,
+          "metric_key": "records.0.metrics.score",
+          "source": "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/evaluation/results.json",
+          "source_sha256": "d32ed1b0fd4a20fec0ab324ef2e34d8c17b54a141115fc0e62c1edd9b84c863f"
+        },
+        {
+          "variant": "localized_overlay",
+          "seed": 42,
+          "score": 12.90266038672799,
+          "metric_key": "records.1.metrics.score",
+          "source": "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/evaluation/results.json",
+          "source_sha256": "d32ed1b0fd4a20fec0ab324ef2e34d8c17b54a141115fc0e62c1edd9b84c863f"
+        },
+        {
+          "variant": "normal_duplicate",
+          "seed": 43,
+          "score": 13.077051735522351,
+          "metric_key": "records.2.metrics.score",
+          "source": "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/evaluation/results.json",
+          "source_sha256": "d32ed1b0fd4a20fec0ab324ef2e34d8c17b54a141115fc0e62c1edd9b84c863f"
+        },
+        {
+          "variant": "localized_overlay",
+          "seed": 43,
+          "score": 13.019790126664821,
+          "metric_key": "records.3.metrics.score",
+          "source": "experiments/dino/reports/20260910_localized_edge_dino_screen_r01/evaluation/results.json",
+          "source_sha256": "d32ed1b0fd4a20fec0ab324ef2e34d8c17b54a141115fc0e62c1edd9b84c863f"
+        }
+      ],
+      "metrics": [
+        [
+          "paired.0.score_delta",
+          0.03142103835930676
+        ],
+        [
+          "paired.1.score_delta",
+          -0.05726160885753018
+        ]
+      ]
+    },
+    {
+      "id": "20260910_stat_tail_moment_ablation_r01",
+      "source": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/r03/results.json",
+      "source_sha256": "d9cc72f248136b34b30753d102a5f1d728709b509d70b1ccd4bb2f1f6bb7b058",
+      "protocol": "Four fixed MultiLogloss300 d6 models,2arms×seeds42/43;train1553/cal500/screen1021; actual saved model and preprocessing replay on cal and held.",
+      "decision": "No promotion: negative total-score delta on both seeds.",
+      "leaderboard_score": null,
+      "runs": [
+        {
+          "variant": "all_cleaned808",
+          "seed": 42,
+          "score": 12.131011197403199,
+          "metric_key": "records.0.metrics.score",
+          "source": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/r03/results.json",
+          "source_sha256": "d9cc72f248136b34b30753d102a5f1d728709b509d70b1ccd4bb2f1f6bb7b058"
+        },
+        {
+          "variant": "all_cleaned808",
+          "seed": 43,
+          "score": 12.093825046054505,
+          "metric_key": "records.1.metrics.score",
+          "source": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/r03/results.json",
+          "source_sha256": "d9cc72f248136b34b30753d102a5f1d728709b509d70b1ccd4bb2f1f6bb7b058"
+        },
+        {
+          "variant": "no_tail_moments",
+          "seed": 42,
+          "score": 12.11573471694563,
+          "metric_key": "records.2.metrics.score",
+          "source": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/r03/results.json",
+          "source_sha256": "d9cc72f248136b34b30753d102a5f1d728709b509d70b1ccd4bb2f1f6bb7b058"
+        },
+        {
+          "variant": "no_tail_moments",
+          "seed": 43,
+          "score": 11.710780756558595,
+          "metric_key": "records.3.metrics.score",
+          "source": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/r03/results.json",
+          "source_sha256": "d9cc72f248136b34b30753d102a5f1d728709b509d70b1ccd4bb2f1f6bb7b058"
+        }
+      ],
+      "metrics": [
+        [
+          "paired.0.score_delta",
+          -0.015276480457568908
+        ],
+        [
+          "paired.1.score_delta",
+          -0.38304428949590985
+        ]
+      ]
     }
   ],
   "model_directories": [

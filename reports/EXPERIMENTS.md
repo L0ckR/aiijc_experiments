@@ -1,5 +1,11 @@
 # Статус single-model кампании
 
+## Геометрическая устойчивость и карты рёбер — 10.09.2026
+
+[Геометрический аудит](../experiments/geometry/reports/20260909_geometry_signal_validation_r01/experiment.json): на16 крупных мешах перестановка vertex/face rows меняет frozen stat-family вероятности (макс. artifacts0.4652, quality0.1398). Исправленная координатная канонизация r03 даёт bit-exact признаки16/16; это проверка устойчивости, без измеренного score. У близкой пары найдено полное координатное сопоставление124983классов, но топологическая идентичность остаётся неподтверждённой.
+
+[Рендер карт рёбер](../experiments/geometry/reports/20260909_localized_edges_screen_render_r01/experiment.json) завершён3074/3074, все контрольные normal views точные. [DINO paired heads](../experiments/dino/reports/20260910_localized_edge_dino_screen_r01/REPORT.md): четыре fit завершены, Δ+0.031421/−0.057262, оба CI через0. [Отказ от skew/kurtosis](../experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/REPORT.md): четыре CatBoost завершены, Δ−0.015276/−0.383044. Обе ветки не продвинуты; новый подтверждённый прирост не получен.
+
 ## Анализ данных после full refit — 09.09.2026
 
 Лучший сообщённый пользователем LB — **14.59367**, +0.010599 к прежнему лучшему. [Полный refit и идентификатор CSV](../experiments/ensembles/reports/20260909_stack7_full_refit_r01/leaderboard_result.json).
@@ -1282,3 +1288,15 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - [20260909_post_refit_data_analysis_r01](../experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/experiment.json): prepared 2026-09-09T20:21:56.337094+00:00; анализ потерь quality/дефектов, связи ошибок с геометрией и визуальными соседями, фактического покрытия ракурсов. До3 быстрых quality-expert screens с изоляцией dev/cal/held. Постфактум исследование; новых результатов пока нет.
 
 - [20260909_post_refit_data_analysis_r01](../experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/experiment.json): completed 2026-09-09T20:47:04.414658+00:00; four analysis lanes and nine CPU fits complete. Quality raw87 heads all negative; hard-OR −0.371208,268 shared singleton misses. [Results and data-driven next checks](../experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/REPORT.md). No new submission.
+
+- [20260909_geometry_signal_validation_r01](../experiments/geometry/reports/20260909_geometry_signal_validation_r01/experiment.json): prepared 2026-09-09T20:50:57.383882+00:00; parallel geometry permutation, close-copy topology and localized-map resource gates after stack7 data analysis. No new score or GPU fit yet.
+
+- [20260909_localized_edges_screen_render_r01](../experiments/geometry/reports/20260909_localized_edges_screen_render_r01/experiment.json): prepared 2026-09-09T20:58:05.513107+00:00; localized-edge render3074 after resource16PASS; fourCPUworkers, no model score.
+
+- [20260910_localized_edge_dino_resource_r01](../experiments/image_backbones/reports/20260910_localized_edge_dino_resource_r01/experiment.json): prepared 2026-09-09T21:07:43.142102+00:00; pairedDINO resource16 after CPUrender gate;23%GPUmemorycap,no supervisedscore.
+
+- [20260910_localized_edge_dino_resource_r01](../experiments/image_backbones/reports/20260910_localized_edge_dino_resource_r01/experiment.json): completed 2026-09-09T21:12:59.199882+00:00;16pairedDINOfeatures in12.30s,1.36GBpeak,no classifier score.
+
+- [20260910_localized_edge_dino_screen_r01](../experiments/dino/reports/20260910_localized_edge_dino_screen_r01/experiment.json): prepared 2026-09-09T21:12:59.199882+00:00; streaming3074pairedfeatureextraction then matched4CPUheadfits, seeds42/43,200updates perhead, freshbotharmsnormal descriptors. No newscore yet.
+
+- Итоги10.09: geometry signal validation completed; localized render3074 completed; DINO paired4fits rejected, tail-moment paired4fits rejected. Первичные ссылки и значения — в разделе10.09 в начале документа.

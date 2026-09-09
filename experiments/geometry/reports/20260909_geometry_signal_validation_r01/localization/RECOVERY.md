@@ -1,0 +1,1 @@
+Before dataset execution: pytest unavailable; direct runpy first triangle test passed, cube factory failed because optional trimesh is unavailable. New test_r02 uses explicit cube arrays, same expectations; numeric renderer unchanged. config_r02 pins new synthetic test; resource output retains r01 because no dataset render ran.
