@@ -1,0 +1,329 @@
+{
+  "status": "completed",
+  "rows": 8964,
+  "descriptor": [
+    {
+      "cache": "data/siglip2_so400m384",
+      "views": 6,
+      "dimensions": 2304
+    },
+    {
+      "cache": "data/dinov2_b336",
+      "views": 6,
+      "dimensions": 1536
+    }
+  ],
+  "neighbors_per_row": 10,
+  "similarity_quantiles": {
+    "min": 0.6313992142677307,
+    "q25": 0.8353439420461655,
+    "median": 0.8679676949977875,
+    "q75": 0.9009947180747986,
+    "q95": 0.9506993979215622,
+    "max": 0.9999985098838806
+  },
+  "quality_strata": [
+    {
+      "group": "all",
+      "outer_fold": -1,
+      "rows": 8964,
+      "good_rows": 1372,
+      "quality_fp": 467,
+      "quality_fn": 334,
+      "quality_error_rate": 0.0893574297188755,
+      "false_good_rate_among_bad": 0.06151211801896733,
+      "missed_good_rate_among_good": 0.2434402332361516
+    },
+    {
+      "group": "all",
+      "outer_fold": 0,
+      "rows": 3003,
+      "good_rows": 457,
+      "quality_fp": 106,
+      "quality_fn": 159,
+      "quality_error_rate": 0.08824508824508824,
+      "false_good_rate_among_bad": 0.041633935585231735,
+      "missed_good_rate_among_good": 0.3479212253829322
+    },
+    {
+      "group": "all",
+      "outer_fold": 1,
+      "rows": 2965,
+      "good_rows": 458,
+      "quality_fp": 177,
+      "quality_fn": 80,
+      "quality_error_rate": 0.0866779089376054,
+      "false_good_rate_among_bad": 0.07060231352213801,
+      "missed_good_rate_among_good": 0.17467248908296942
+    },
+    {
+      "group": "all",
+      "outer_fold": 2,
+      "rows": 2996,
+      "good_rows": 457,
+      "quality_fp": 184,
+      "quality_fn": 95,
+      "quality_error_rate": 0.0931241655540721,
+      "false_good_rate_among_bad": 0.07246947617172116,
+      "missed_good_rate_among_good": 0.20787746170678337
+    },
+    {
+      "group": "all_neighbors_agree_with_quality",
+      "outer_fold": -1,
+      "rows": 4542,
+      "good_rows": 11,
+      "quality_fp": 20,
+      "quality_fn": 0,
+      "quality_error_rate": 0.004403346543372964,
+      "false_good_rate_among_bad": 0.004414036636504083,
+      "missed_good_rate_among_good": 0.0
+    },
+    {
+      "group": "all_neighbors_agree_with_quality",
+      "outer_fold": 0,
+      "rows": 1511,
+      "good_rows": 3,
+      "quality_fp": 5,
+      "quality_fn": 0,
+      "quality_error_rate": 0.0033090668431502318,
+      "false_good_rate_among_bad": 0.0033156498673740055,
+      "missed_good_rate_among_good": 0.0
+    },
+    {
+      "group": "all_neighbors_agree_with_quality",
+      "outer_fold": 1,
+      "rows": 1505,
+      "good_rows": 4,
+      "quality_fp": 8,
+      "quality_fn": 0,
+      "quality_error_rate": 0.0053156146179402,
+      "false_good_rate_among_bad": 0.005329780146568954,
+      "missed_good_rate_among_good": 0.0
+    },
+    {
+      "group": "all_neighbors_agree_with_quality",
+      "outer_fold": 2,
+      "rows": 1526,
+      "good_rows": 4,
+      "quality_fp": 7,
+      "quality_fn": 0,
+      "quality_error_rate": 0.0045871559633027525,
+      "false_good_rate_among_bad": 0.0045992115637319315,
+      "missed_good_rate_among_good": 0.0
+    },
+    {
+      "group": "mixed_quality_neighbors",
+      "outer_fold": -1,
+      "rows": 4355,
+      "good_rows": 1296,
+      "quality_fp": 445,
+      "quality_fn": 281,
+      "quality_error_rate": 0.16670493685419058,
+      "false_good_rate_among_bad": 0.14547237659365805,
+      "missed_good_rate_among_good": 0.21682098765432098
+    },
+    {
+      "group": "mixed_quality_neighbors",
+      "outer_fold": 0,
+      "rows": 1473,
+      "good_rows": 436,
+      "quality_fp": 100,
+      "quality_fn": 143,
+      "quality_error_rate": 0.164969450101833,
+      "false_good_rate_among_bad": 0.09643201542912247,
+      "missed_good_rate_among_good": 0.32798165137614677
+    },
+    {
+      "group": "mixed_quality_neighbors",
+      "outer_fold": 1,
+      "rows": 1440,
+      "good_rows": 434,
+      "quality_fp": 169,
+      "quality_fn": 66,
+      "quality_error_rate": 0.16319444444444445,
+      "false_good_rate_among_bad": 0.1679920477137177,
+      "missed_good_rate_among_good": 0.15207373271889402
+    },
+    {
+      "group": "mixed_quality_neighbors",
+      "outer_fold": 2,
+      "rows": 1442,
+      "good_rows": 426,
+      "quality_fp": 176,
+      "quality_fn": 72,
+      "quality_error_rate": 0.17198335644937587,
+      "false_good_rate_among_bad": 0.1732283464566929,
+      "missed_good_rate_among_good": 0.16901408450704225
+    },
+    {
+      "group": "all_neighbors_disagree_with_quality",
+      "outer_fold": -1,
+      "rows": 67,
+      "good_rows": 65,
+      "quality_fp": 2,
+      "quality_fn": 53,
+      "quality_error_rate": 0.8208955223880597,
+      "false_good_rate_among_bad": 1.0,
+      "missed_good_rate_among_good": 0.8153846153846154
+    },
+    {
+      "group": "all_neighbors_disagree_with_quality",
+      "outer_fold": 0,
+      "rows": 19,
+      "good_rows": 18,
+      "quality_fp": 1,
+      "quality_fn": 16,
+      "quality_error_rate": 0.8947368421052632,
+      "false_good_rate_among_bad": 1.0,
+      "missed_good_rate_among_good": 0.8888888888888888
+    },
+    {
+      "group": "all_neighbors_disagree_with_quality",
+      "outer_fold": 1,
+      "rows": 20,
+      "good_rows": 20,
+      "quality_fp": 0,
+      "quality_fn": 14,
+      "quality_error_rate": 0.7,
+      "false_good_rate_among_bad": 0.0,
+      "missed_good_rate_among_good": 0.7
+    },
+    {
+      "group": "all_neighbors_disagree_with_quality",
+      "outer_fold": 2,
+      "rows": 28,
+      "good_rows": 27,
+      "quality_fp": 1,
+      "quality_fn": 23,
+      "quality_error_rate": 0.8571428571428571,
+      "false_good_rate_among_bad": 1.0,
+      "missed_good_rate_among_good": 0.8518518518518519
+    }
+  ],
+  "target_statistics": [
+    {
+      "target": "OUTPUT:abstract",
+      "positive_rows": 1194,
+      "nearest_label_disagreement": 0.11278447121820616,
+      "mean10_label_disagreement": 0.13068942436412315,
+      "neighbor_label_frequency_auroc": 0.9033858158230018,
+      "neighbor_label_frequency_ap": 0.6379123460751998
+    },
+    {
+      "target": "OUTPUT:artifacts",
+      "positive_rows": 435,
+      "nearest_label_disagreement": 0.08009817045961624,
+      "mean10_label_disagreement": 0.08507362784471219,
+      "neighbor_label_frequency_auroc": 0.7567451413231125,
+      "neighbor_label_frequency_ap": 0.1735754975085036
+    },
+    {
+      "target": "OUTPUT:intersection",
+      "positive_rows": 107,
+      "nearest_label_disagreement": 0.021976796073181617,
+      "mean10_label_disagreement": 0.023293172690763052,
+      "neighbor_label_frequency_auroc": 0.5529028731696456,
+      "neighbor_label_frequency_ap": 0.015516684878495267
+    },
+    {
+      "target": "OUTPUT:lowpoly",
+      "positive_rows": 1107,
+      "nearest_label_disagreement": 0.15149486836233825,
+      "mean10_label_disagreement": 0.1611222668451584,
+      "neighbor_label_frequency_auroc": 0.8405490348654281,
+      "neighbor_label_frequency_ap": 0.47145827131222523
+    },
+    {
+      "target": "OUTPUT:noisy",
+      "positive_rows": 2549,
+      "nearest_label_disagreement": 0.14825970548862116,
+      "mean10_label_disagreement": 0.15227576974564927,
+      "neighbor_label_frequency_auroc": 0.9311560445662521,
+      "neighbor_label_frequency_ap": 0.8484281948667682
+    },
+    {
+      "target": "OUTPUT:open",
+      "positive_rows": 544,
+      "nearest_label_disagreement": 0.09214636323070058,
+      "mean10_label_disagreement": 0.09608433734939759,
+      "neighbor_label_frequency_auroc": 0.6909857700503004,
+      "neighbor_label_frequency_ap": 0.14761276417436497
+    },
+    {
+      "target": "OUTPUT:partial",
+      "positive_rows": 376,
+      "nearest_label_disagreement": 0.05555555555555555,
+      "mean10_label_disagreement": 0.06760374832663989,
+      "neighbor_label_frequency_auroc": 0.8811260331090389,
+      "neighbor_label_frequency_ap": 0.4510901453729769
+    },
+    {
+      "target": "OUTPUT:scale",
+      "positive_rows": 107,
+      "nearest_label_disagreement": 0.01929941990182954,
+      "mean10_label_disagreement": 0.020560017849174477,
+      "neighbor_label_frequency_auroc": 0.7407573501713096,
+      "neighbor_label_frequency_ap": 0.07796352177870398
+    },
+    {
+      "target": "OUTPUT:set",
+      "positive_rows": 936,
+      "nearest_label_disagreement": 0.12159750111557341,
+      "mean10_label_disagreement": 0.1356537260151718,
+      "neighbor_label_frequency_auroc": 0.8237315895434356,
+      "neighbor_label_frequency_ap": 0.4206092733161779
+    },
+    {
+      "target": "OUTPUT:simple",
+      "positive_rows": 1929,
+      "nearest_label_disagreement": 0.17269076305220885,
+      "mean10_label_disagreement": 0.18422579205711737,
+      "neighbor_label_frequency_auroc": 0.9098942818308664,
+      "neighbor_label_frequency_ap": 0.7288794913933611
+    },
+    {
+      "target": "OUTPUT:quality",
+      "positive_rows": 1372,
+      "nearest_label_disagreement": 0.16231593038821954,
+      "mean10_label_disagreement": 0.17019187862561355,
+      "neighbor_label_frequency_auroc": 0.8795975873790733,
+      "neighbor_label_frequency_ap": 0.5510003614235478
+    }
+  ],
+  "high_similarity_pairs": [
+    {
+      "minimum_similarity": 0.9,
+      "directed_rows": 2307,
+      "different_quality_rows": 214,
+      "different_any_label_rows": 1245
+    },
+    {
+      "minimum_similarity": 0.95,
+      "directed_rows": 468,
+      "different_quality_rows": 6,
+      "different_any_label_rows": 239
+    },
+    {
+      "minimum_similarity": 0.98,
+      "directed_rows": 45,
+      "different_quality_rows": 2,
+      "different_any_label_rows": 34
+    },
+    {
+      "minimum_similarity": 0.995,
+      "directed_rows": 6,
+      "different_quality_rows": 0,
+      "different_any_label_rows": 4
+    }
+  ],
+  "seconds": 11.399345235025976,
+  "config_sha256": "19784e1d37a2e3bae1e344f1f05cfbd292dd5076f10e5c7bda55eef58e540686",
+  "runner_sha256": "3ee2af89f1b42befbf704dbc122583d0ce981d98191ad274799884a64277e597",
+  "limitations": [
+    "Descriptive posthoc audit on reused data, not independently validated score improvement.",
+    "Frozen pretrained mean-view similarity measures visual/semantic proximity, not geometric identity.",
+    "Label disagreement is not evidence of annotation error or an upper bound on achievable score.",
+    "All neighbors exclude the query outer fold; train-only labels, no test-label inference.",
+    "Uniform mean-view aggregation can hide a local defect; inspect representative raw render pairs before drawing conclusions."
+  ]
+}

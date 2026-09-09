@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "cpu": {
+    "rows": 8964,
+    "ids_labels_exact_nested": true,
+    "baseline_binary_exact_stack7": true,
+    "baseline_score": {
+      "quality_f1": 0.721584984358707,
+      "artefacts_f1": 0.7036968257106615,
+      "score": 14.252818100693684
+    },
+    "candidate_replay_exact": true,
+    "defects_exact_all_candidates": true,
+    "split_hashes_exact": true,
+    "deltas": {
+      "logistic_raw87": -0.11691936230364597,
+      "catboost_raw87_d3": -0.06813030648700114,
+      "catboost_raw87_d4": -0.1195227472599747
+    },
+    "results_sha256": "5f62dc8b72d8cf3f7ea42e0bcd39584ba6211bda2d5b4aad0223cb000fc7f824",
+    "predictions_sha256": "df9c68f00c5d73ba887d71c9b20092fbdb2ca685a61673ebeaf1a394e6377591"
+  },
+  "neighborhood": {
+    "ids_folds_exact": true,
+    "all_neighbors_exclude_query_outer_fold": true,
+    "all_agree": {
+      "rows": 4542,
+      "good": 11
+    },
+    "all_disagree": {
+      "rows": 67,
+      "good": 65
+    },
+    "interpretation": "The extreme error rates are inseparable from extreme class composition. They do not establish neighborhood purity as a causal error mechanism or imply 82% label noise.",
+    "results_sha256": "f88e0316f9b6679a95a8e4c1de9defd98699ec4f697a60150685f5cf633e172d",
+    "neighbors_sha256": "a5962d37bc34e489f7c9661929598d2d8ef740ff75e6562629c76ecfaba48460"
+  },
+  "geometry_methodology": {
+    "finding": "size_label_adjusted_spearman residualizes each feature using log size variables AND all ten true defect labels, then correlates the residual with target/error events. This is a target-derived descriptive conditional association; it is not a deployable feature transformation, causal estimate, or valid feature-selection score. Quality is deterministically tied to the defect labels in this corpus, strengthening this caveat.",
+    "source": "cpu/analyze_geometry_stack7_errors.py:29-45"
+  },
+  "recommendations": [
+    "Reject all three raw87 quality heads for promotion: pooled deltas are negative and only outer1 is favorable.",
+    "Use neighborhood membership only to define a preregistered training or review cohort; evaluate any correction on a new held partition and report class-normalized FP/FN rates.",
+    "Prioritize new visual signal for singleton-defect versus zero-defect quality and simple/lowpoly heads; do not select geometry features from target-adjusted associations.",
+    "Do not repeat the raw87 quality-head family: all three current CPU arms are negative and related quality-head screens already exist."
+  ],
+  "limitations": [
+    "Read-only replay; no refit or new model selection.",
+    "All analyses reuse the development corpus."
+  ],
+  "report_wording_correction": {
+    "old_report_sha256": "a79f993ce745024980e4ff1c2545c58dda1fbfaca68bcfb5fea3b315ae0663cf",
+    "new_report_sha256": "7490fc263125abc6583263b33473cc53b81b6682dd7076450ad6b8aa344975a5",
+    "proof": {
+      "perfect_label_budget_sum": 5.747181899306316,
+      "maximum_minus_stack7": 5.747181899306316,
+      "identity_exact_within_float64": true
+    },
+    "interpretation": "Per-label perfect corrections are additive only with supports and all other binary columns fixed; overlapping deployable repair mechanisms need not be additive."
+  }
+}

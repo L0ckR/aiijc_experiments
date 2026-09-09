@@ -1,0 +1,195 @@
+{
+  "resized_inputs": [
+    {
+      "recipe": "conv224",
+      "shape": [
+        6,
+        3,
+        224,
+        224
+      ],
+      "exact_equal": false,
+      "mae_normalized_tensor": 2.250364104838809e-06,
+      "maxabs_normalized_tensor": 0.03501403331756592,
+      "unequal_elements": 116,
+      "total_elements": 903168,
+      "per_view_mae": [
+        2.5418539735255763e-06,
+        0.0,
+        2.777517465801793e-06,
+        2.540349214541493e-06,
+        5.412395694293082e-06,
+        2.3006852245543996e-07
+      ]
+    },
+    {
+      "recipe": "conv320",
+      "shape": [
+        6,
+        3,
+        320,
+        320
+      ],
+      "exact_equal": false,
+      "mae_normalized_tensor": 2.41054067373625e-06,
+      "maxabs_normalized_tensor": 0.0525209903717041,
+      "unequal_elements": 245,
+      "total_elements": 1843200,
+      "per_view_mae": [
+        3.2831449061632156e-06,
+        0.0,
+        2.492792418706813e-06,
+        3.1624654184270184e-06,
+        5.410863195720594e-06,
+        1.1397787602618337e-07
+      ]
+    },
+    {
+      "recipe": "siglip384",
+      "shape": [
+        6,
+        3,
+        384,
+        384
+      ],
+      "exact_equal": false,
+      "mae_normalized_tensor": 1.4213464964996092e-06,
+      "maxabs_normalized_tensor": 0.0313725471496582,
+      "unequal_elements": 450,
+      "total_elements": 2654208,
+      "per_view_mae": [
+        1.7197997976836632e-06,
+        0.0,
+        1.3297418490765267e-06,
+        1.9680182958836667e-06,
+        3.3864096167235402e-06,
+        1.2410924910000176e-07
+      ]
+    },
+    {
+      "recipe": "dino336",
+      "shape": [
+        6,
+        3,
+        336,
+        336
+      ],
+      "exact_equal": false,
+      "mae_normalized_tensor": 3.0497349143843167e-06,
+      "maxabs_normalized_tensor": 0.0525209903717041,
+      "unequal_elements": 330,
+      "total_elements": 2032128,
+      "per_view_mae": [
+        3.954809926653979e-06,
+        0.0,
+        2.7251219307800056e-06,
+        3.7893737498961855e-06,
+        7.47178364690626e-06,
+        3.573200615392125e-07
+      ]
+    }
+  ],
+  "raw_geometry": {
+    "columns": 87,
+    "finite_pairs": 87,
+    "exact_equal_finite_columns": 35,
+    "unequal_columns": 52,
+    "largest_symmetric_relative_differences": [
+      {
+        "column": "face_area_max",
+        "a": 0.1885634921492114,
+        "b": 0.2493375092744827,
+        "absolute_difference": 0.06077401712527131,
+        "relative_to_maxabs": 0.24374197569435233
+      },
+      {
+        "column": "face_area_std",
+        "a": 0.0007835706811007,
+        "b": 0.0010283430957014,
+        "absolute_difference": 0.0002447724146007001,
+        "relative_to_maxabs": 0.23802602032714446
+      },
+      {
+        "column": "surface_area",
+        "a": 0.6322953802428558,
+        "b": 0.7519174352940119,
+        "absolute_difference": 0.11962205505115608,
+        "relative_to_maxabs": 0.15908934869209665
+      },
+      {
+        "column": "face_area_mean",
+        "a": 5.2691281686904655e-06,
+        "b": 6.265978627450099e-06,
+        "absolute_difference": 9.968504587596338e-07,
+        "relative_to_maxabs": 0.15908934869209662
+      },
+      {
+        "column": "surface_compactness",
+        "a": 3.789307574417144,
+        "b": 4.318106196071246,
+        "absolute_difference": 0.5287986216541016,
+        "relative_to_maxabs": 0.1224607727654359
+      },
+      {
+        "column": "vertex_degree_max",
+        "a": 46.0,
+        "b": 42.0,
+        "absolute_difference": 4.0,
+        "relative_to_maxabs": 0.08695652173913043
+      },
+      {
+        "column": "signed_volume_abs",
+        "a": 0.0681616705943585,
+        "b": 0.0726633229602563,
+        "absolute_difference": 0.004501652365897793,
+        "relative_to_maxabs": 0.061952195172246705
+      },
+      {
+        "column": "absolute_tetra_volume",
+        "a": 0.0719912567382524,
+        "b": 0.076561289010262,
+        "absolute_difference": 0.004570032272009611,
+        "relative_to_maxabs": 0.059691161565958745
+      },
+      {
+        "column": "unused_vertex_ratio",
+        "a": 0.1631160718386844,
+        "b": 0.1549905838041431,
+        "absolute_difference": 0.0081254880345413,
+        "relative_to_maxabs": 0.04981414733047949
+      },
+      {
+        "column": "euler_over_faces",
+        "a": 0.3927833333333333,
+        "b": 0.3732583333333333,
+        "absolute_difference": 0.019525000000000015,
+        "relative_to_maxabs": 0.0497093393304197
+      },
+      {
+        "column": "edge_length_max",
+        "a": 1.0687491577947108,
+        "b": 1.117441615267674,
+        "absolute_difference": 0.048692457472963246,
+        "relative_to_maxabs": 0.043574945489478094
+      },
+      {
+        "column": "manifold_edge_ratio",
+        "a": 0.2389185617532074,
+        "b": 0.2290087020643932,
+        "absolute_difference": 0.009909859688814193,
+        "relative_to_maxabs": 0.04147798151845001
+      }
+    ],
+    "no_scaler_fitted": true
+  },
+  "input_sha256": {
+    "data/AIC_data/train/b22d9f20-a0c2-4b43-9706-d2065c21b186.png": "23efd04fd2f294cd297ed7d00b3210987e10e5876160c1b5420f53c00fb290e2",
+    "data/AIC_data/train/fa243935-7115-4bb5-8059-e792e5297d22.png": "0a7d96e319940101c46452a933f6f5b7a9761256a32f8ab039eba6f40d5a5a52",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/siglip2_so400m384/config.json": "623d206bbfb4c02c2cd54e69713b5eff065a32530adb5050c8b07d2077dc9647",
+    "data/dinov2_b336/config.json": "a8be79d7b4b929c9ecbacab145f9551e67f6b5701db7dda8e55de5153d0ddf0f",
+    "scripts/review_stack7_neighbor_inputs.py": "3bc706339d0a69b6d19d5d201694f1663bc539c983427c827531a5492bc8281e",
+    "src/data.py": "a4e0717bf02d4c6c5e8c2eb8762cbd12a4ed96bf11412c0af7605150601df93b",
+    "scripts/finetune_dinov2_v2.py": "04bf71259df0d64d9c5134542d70048a764d9bbc1d6911a688828513fe7412e1"
+  }
+}

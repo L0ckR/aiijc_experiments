@@ -1,0 +1,51 @@
+{
+  "metrics": {
+    "baseline3": {
+      "score": {
+        "quality_f1": 0.6905647615826852,
+        "artefacts_f1": 0.6765760119027324,
+        "score": 13.671407734854174
+      },
+      "quality_contribution": 6.905647615826852,
+      "defect_contribution": 6.765760119027324
+    },
+    "stack7": {
+      "score": {
+        "quality_f1": 0.721584984358707,
+        "artefacts_f1": 0.7036968257106615,
+        "score": 14.252818100693684
+      },
+      "quality_contribution": 7.21584984358707,
+      "defect_contribution": 7.036968257106616
+    },
+    "quality_cal_ablation": {
+      "score": {
+        "quality_f1": 0.721584984358707,
+        "artefacts_f1": 0.7036968257106615,
+        "score": 14.252818100693684
+      },
+      "quality_contribution": 7.21584984358707,
+      "defect_contribution": 7.036968257106616
+    }
+  },
+  "top_oracle": [
+    {
+      "label": "OUTPUT:quality",
+      "score_delta_if_perfect": 2.784150156412931
+    },
+    {
+      "label": "OUTPUT:simple",
+      "score_delta_if_perfect": 0.5366220408484885
+    },
+    {
+      "label": "OUTPUT:lowpoly",
+      "score_delta_if_perfect": 0.404053365041797
+    }
+  ],
+  "quality_confusion": {
+    "tp": 1038,
+    "fp": 467,
+    "fn": 334,
+    "tn": 7125
+  }
+}

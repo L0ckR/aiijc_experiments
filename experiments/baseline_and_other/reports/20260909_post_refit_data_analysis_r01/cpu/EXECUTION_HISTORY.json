@@ -1,0 +1,46 @@
+{
+  "schema": "quality_geometry_heads_execution_history_v1",
+  "updated_at": "2026-09-09T20:26:14.647738+00:00",
+  "runs": [
+    {
+      "version": "r01",
+      "status": "failed_pre_fit",
+      "reason": "attempted to read unused cleaned_geometry placeholder; no output/metrics"
+    },
+    {
+      "version": "r02",
+      "status": "failed_pre_metric",
+      "reason": "threshold optimizer received one-dimensional calibration labels; no result output"
+    },
+    {
+      "version": "r03",
+      "status": "completed",
+      "runner": "run_quality_geometry_heads_r03.py",
+      "config": "quality_heads_config_r03.json",
+      "results": "quality_heads_r03/results.json",
+      "integration_smoke": "optimize_f1_thresholds labels/probabilities shape (4,1): PASS"
+    }
+  ],
+  "association_audits": [
+    {
+      "version": "r01",
+      "path": "geometry_stack7_associations.json",
+      "status": "superseded_descriptive_unusable",
+      "reason": "label event was included among controls; residualized feature only, not both ranks"
+    },
+    {
+      "version": "r02",
+      "path": "geometry_stack7_associations_r02.json",
+      "status": "completed",
+      "method": "raw Spearman plus size-only partial rank correlation residualizing both ranks",
+      "sha256": "0b21d114392acdda8fffc94eb092558b16f9ccff41563582cb28508692762a1d"
+    }
+  ],
+  "association_r02_reproducibility": {
+    "pre_run_config_file": null,
+    "pre_run_command_file": null,
+    "preregistration_status": "No separate pinned config or command file was saved before r02 execution. The method was specified in root steering, which is not equivalent to a pinned artifact.",
+    "post_run_reproduction_command": "PYTHONPATH=. .venv/bin/python experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/analyze_geometry_stack7_errors_r02.py --output experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/geometry_stack7_associations_r02_reproduced.json",
+    "recorded_at": "2026-09-09T20:37:39.159257+00:00"
+  }
+}

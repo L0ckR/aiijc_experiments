@@ -1,0 +1,228 @@
+{
+  "status": "completed",
+  "rows": 8964,
+  "metrics": {
+    "baseline3": {
+      "score": {
+        "quality_f1": 0.6905647615826852,
+        "artefacts_f1": 0.6765760119027324,
+        "score": 13.671407734854174
+      },
+      "quality_contribution": 6.905647615826852,
+      "defect_contribution": 6.765760119027324
+    },
+    "stack7": {
+      "score": {
+        "quality_f1": 0.721584984358707,
+        "artefacts_f1": 0.7036968257106615,
+        "score": 14.252818100693684
+      },
+      "quality_contribution": 7.21584984358707,
+      "defect_contribution": 7.036968257106616
+    },
+    "quality_cal_ablation": {
+      "score": {
+        "quality_f1": 0.721584984358707,
+        "artefacts_f1": 0.7036968257106615,
+        "score": 14.252818100693684
+      },
+      "quality_contribution": 7.21584984358707,
+      "defect_contribution": 7.036968257106616
+    }
+  },
+  "quality_recipes": [
+    {
+      "outer": 0,
+      "rule": "product",
+      "threshold": 0.5072236171719054,
+      "alpha": 0.45
+    },
+    {
+      "outer": 1,
+      "rule": "product",
+      "threshold": 0.3041101369678382,
+      "alpha": 0.65
+    },
+    {
+      "outer": 2,
+      "rule": "product",
+      "threshold": 0.3046401173930603,
+      "alpha": 0.8
+    }
+  ],
+  "transitions": {
+    "quality": {
+      "baseline_wrong_stack_right": 310,
+      "baseline_right_stack_wrong": 196
+    },
+    "all_cells": {
+      "baseline_wrong_stack_right": 2041,
+      "baseline_right_stack_wrong": 1848
+    }
+  },
+  "stack7_quality_confusion": {
+    "tp": 1038,
+    "fp": 467,
+    "fn": 334,
+    "tn": 7125
+  },
+  "quality_error_strata": [
+    {
+      "true_defect_count": 0,
+      "rows": 1372,
+      "quality_fp": 0,
+      "quality_fn": 334
+    },
+    {
+      "true_defect_count": 1,
+      "rows": 6372,
+      "quality_fp": 363,
+      "quality_fn": 0
+    },
+    {
+      "true_defect_count": 2,
+      "rows": 878,
+      "quality_fp": 40,
+      "quality_fn": 0
+    },
+    {
+      "true_defect_count": 3,
+      "rows": 251,
+      "quality_fp": 50,
+      "quality_fn": 0
+    },
+    {
+      "true_defect_count": 4,
+      "rows": 59,
+      "quality_fp": 9,
+      "quality_fn": 0
+    },
+    {
+      "true_defect_count": 5,
+      "rows": 25,
+      "quality_fp": 3,
+      "quality_fn": 0
+    },
+    {
+      "true_defect_count": 6,
+      "rows": 7,
+      "quality_fp": 2,
+      "quality_fn": 0
+    }
+  ],
+  "quality_errors_by_true_defect": [
+    {
+      "defect": "OUTPUT:abstract",
+      "support": 1194,
+      "quality_fp": 22,
+      "quality_fn": 0
+    },
+    {
+      "defect": "OUTPUT:artifacts",
+      "support": 435,
+      "quality_fp": 41,
+      "quality_fn": 0
+    },
+    {
+      "defect": "OUTPUT:intersection",
+      "support": 107,
+      "quality_fp": 29,
+      "quality_fn": 0
+    },
+    {
+      "defect": "OUTPUT:lowpoly",
+      "support": 1107,
+      "quality_fp": 154,
+      "quality_fn": 0
+    },
+    {
+      "defect": "OUTPUT:noisy",
+      "support": 2549,
+      "quality_fp": 142,
+      "quality_fn": 0
+    },
+    {
+      "defect": "OUTPUT:open",
+      "support": 544,
+      "quality_fp": 47,
+      "quality_fn": 0
+    },
+    {
+      "defect": "OUTPUT:partial",
+      "support": 376,
+      "quality_fp": 40,
+      "quality_fn": 0
+    },
+    {
+      "defect": "OUTPUT:scale",
+      "support": 107,
+      "quality_fp": 10,
+      "quality_fn": 0
+    },
+    {
+      "defect": "OUTPUT:set",
+      "support": 936,
+      "quality_fp": 47,
+      "quality_fn": 0
+    },
+    {
+      "defect": "OUTPUT:simple",
+      "support": 1929,
+      "quality_fp": 124,
+      "quality_fn": 0
+    }
+  ],
+  "nondeployable_perfect_label_upper_bounds": [
+    {
+      "label": "OUTPUT:abstract",
+      "score_delta_if_perfect": 0.2564091291240942
+    },
+    {
+      "label": "OUTPUT:artifacts",
+      "score_delta_if_perfect": 0.3065695181225774
+    },
+    {
+      "label": "OUTPUT:intersection",
+      "score_delta_if_perfect": 0.10194459373625975
+    },
+    {
+      "label": "OUTPUT:lowpoly",
+      "score_delta_if_perfect": 0.404053365041797
+    },
+    {
+      "label": "OUTPUT:noisy",
+      "score_delta_if_perfect": 0.3947490896832182
+    },
+    {
+      "label": "OUTPUT:open",
+      "score_delta_if_perfect": 0.39202803553086696
+    },
+    {
+      "label": "OUTPUT:partial",
+      "score_delta_if_perfect": 0.1585766212960671
+    },
+    {
+      "label": "OUTPUT:scale",
+      "score_delta_if_perfect": 0.07601730728684508
+    },
+    {
+      "label": "OUTPUT:set",
+      "score_delta_if_perfect": 0.3360620422231797
+    },
+    {
+      "label": "OUTPUT:simple",
+      "score_delta_if_perfect": 0.5366220408484885
+    },
+    {
+      "label": "OUTPUT:quality",
+      "score_delta_if_perfect": 2.784150156412931
+    }
+  ],
+  "config_sha256": "81e272855e16643155ab6f8edef2f044f1b18ed7829cef2e1b3fadcc896bb5cc",
+  "runner_sha256": "9657ede79584e6a3ad4da862a515cb81c5219a9cefe69f1275470d274beadde5",
+  "limitations": [
+    "All findings reuse development objects and fixed outer history.",
+    "Oracle corrections are diagnostic upper bounds, not expected gains.",
+    "The ablation selects only on each saved outer calibration partition and preserves held defects exactly."
+  ]
+}

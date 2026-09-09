@@ -1,0 +1,218 @@
+{
+  "schema": "post_refit_data_analysis_summary_v1",
+  "status": "completed",
+  "recorded_at": "2026-09-09T20:47:04.414658+00:00",
+  "rows": 8964,
+  "protocol": "Descriptive analysis and three quality-only downstream screens on reused nested-r02 development folds. No test labels, no new submission or measured improvement.",
+  "baseline": {
+    "quality_f1": 0.721584984358707,
+    "artefacts_f1": 0.7036968257106615,
+    "score": 14.252818100693684
+  },
+  "quality_confusion": {
+    "tp": 1038,
+    "fp": 467,
+    "fn": 334,
+    "tn": 7125
+  },
+  "quality_precision": 0.6897009966777409,
+  "quality_recall": 0.7565597667638484,
+  "singleton_quality_fp": {
+    "rows": 363,
+    "true_defect_predicted_positive": 95,
+    "missed_true_defect": 268,
+    "per_defect": [
+      {
+        "label": "OUTPUT:abstract",
+        "rows": 10,
+        "true_defect_predicted_positive": 1,
+        "missed_true_defect": 9
+      },
+      {
+        "label": "OUTPUT:artifacts",
+        "rows": 11,
+        "true_defect_predicted_positive": 1,
+        "missed_true_defect": 10
+      },
+      {
+        "label": "OUTPUT:intersection",
+        "rows": 12,
+        "true_defect_predicted_positive": 0,
+        "missed_true_defect": 12
+      },
+      {
+        "label": "OUTPUT:lowpoly",
+        "rows": 102,
+        "true_defect_predicted_positive": 31,
+        "missed_true_defect": 71
+      },
+      {
+        "label": "OUTPUT:noisy",
+        "rows": 89,
+        "true_defect_predicted_positive": 31,
+        "missed_true_defect": 58
+      },
+      {
+        "label": "OUTPUT:open",
+        "rows": 7,
+        "true_defect_predicted_positive": 0,
+        "missed_true_defect": 7
+      },
+      {
+        "label": "OUTPUT:partial",
+        "rows": 16,
+        "true_defect_predicted_positive": 3,
+        "missed_true_defect": 13
+      },
+      {
+        "label": "OUTPUT:scale",
+        "rows": 1,
+        "true_defect_predicted_positive": 0,
+        "missed_true_defect": 1
+      },
+      {
+        "label": "OUTPUT:set",
+        "rows": 31,
+        "true_defect_predicted_positive": 5,
+        "missed_true_defect": 26
+      },
+      {
+        "label": "OUTPUT:simple",
+        "rows": 84,
+        "true_defect_predicted_positive": 23,
+        "missed_true_defect": 61
+      }
+    ]
+  },
+  "quality_fp_rate_singleton": 0.05696798493408663,
+  "quality_fp_rate_multiple_defects": 0.08524590163934426,
+  "perfect_label_score_budgets": {
+    "abstract": 0.2564091291240942,
+    "artifacts": 0.3065695181225774,
+    "intersection": 0.10194459373625975,
+    "lowpoly": 0.404053365041797,
+    "noisy": 0.3947490896832182,
+    "open": 0.39202803553086696,
+    "partial": 0.1585766212960671,
+    "scale": 0.07601730728684508,
+    "set": 0.3360620422231797,
+    "simple": 0.5366220408484885,
+    "quality": 2.784150156412931
+  },
+  "score_if_only_quality_perfect": 17.036968257106615,
+  "score_if_only_defects_perfect": 17.21584984358707,
+  "quality_geometry_heads": {
+    "baseline": {
+      "metrics": {
+        "quality_f1": 0.721584984358707,
+        "artefacts_f1": 0.7036968257106615,
+        "score": 14.252818100693684
+      },
+      "delta_vs_baseline": 0.0
+    },
+    "logistic_raw87": {
+      "metrics": {
+        "quality_f1": 0.7098930481283422,
+        "artefacts_f1": 0.7036968257106615,
+        "score": 14.135898738390038
+      },
+      "delta_vs_baseline": -0.11691936230364597
+    },
+    "catboost_raw87_d3": {
+      "metrics": {
+        "quality_f1": 0.7147719537100068,
+        "artefacts_f1": 0.7036968257106615,
+        "score": 14.184687794206683
+      },
+      "delta_vs_baseline": -0.06813030648700114
+    },
+    "catboost_raw87_d4": {
+      "metrics": {
+        "quality_f1": 0.7096327096327096,
+        "artefacts_f1": 0.7036968257106615,
+        "score": 14.13329535343371
+      },
+      "delta_vs_baseline": -0.1195227472599747
+    }
+  },
+  "fixed_hard_or_diagnostic": {
+    "baseline": {
+      "quality_f1": 0.721584984358707,
+      "artefacts_f1": 0.7036968257106615,
+      "score": 14.252818100693684
+    },
+    "hard_or": {
+      "quality_f1": 0.6844642195031516,
+      "artefacts_f1": 0.7036968257106615,
+      "score": 13.881610452138132
+    },
+    "delta": -0.37120764855555244,
+    "changed_quality_rows": 472,
+    "interpretation": "Historical diagnostic only; no fit, selection, or promotion."
+  },
+  "visual_sample": {
+    "occupancy_sample_rows": 512,
+    "sample_views_below_1pct": 48,
+    "sample_objects_any_view_below_1pct": 20
+  },
+  "visual_sample_median_occupancy": 0.21846389770507812,
+  "neighbors": {
+    "count": 10,
+    "exclude_entire_query_outer_fold": true,
+    "isolated_good_objects": 65,
+    "isolated_good_fn": 53,
+    "fraction_all_quality_fn": 0.15868263473053892
+  },
+  "near_pair_max_normalized_vertex_distance": 1.2694883925317306e-06,
+  "primary_sources": [
+    {
+      "path": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/metric/output/results.json",
+      "sha256": "28563a237a7faff774f74fdaaba554f0b8c05b8fec407c2591ad4225eb2cf451"
+    },
+    {
+      "path": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/metric/consistency_addendum/output/results.json",
+      "sha256": "aeb9ce52532ae98fe604b24b643c887e6db99189aa1300bd8e1b2b86f162b89f"
+    },
+    {
+      "path": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/quality_heads_r03/results.json",
+      "sha256": "5f62dc8b72d8cf3f7ea42e0bcd39584ba6211bda2d5b4aad0223cb000fc7f824"
+    },
+    {
+      "path": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/geometry_stack7_associations_r02.json",
+      "sha256": "0b21d114392acdda8fffc94eb092558b16f9ccff41563582cb28508692762a1d"
+    },
+    {
+      "path": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/visual/white_background_r02/results.json",
+      "sha256": "ad6b50435d8e6b7b26e95346ea5825a00cbcc80fea70939edb80491e30a686cb"
+    },
+    {
+      "path": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/neighborhood/output/results.json",
+      "sha256": "f88e0316f9b6679a95a8e4c1de9defd98699ec4f697a60150685f5cf633e172d"
+    },
+    {
+      "path": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/visual/neighbor_pairs_review/results.json",
+      "sha256": "5f0ca83ed21dbd390e57f8d90e9df5d3353a27bddb98f4cd6bdb57baf65ae1ee"
+    },
+    {
+      "path": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/visual/neighbor_pairs_review/input_results.json",
+      "sha256": "9bb76a90711512f12efa66b7aca75f5eb3664e7cea8d623651eeeede84a38ce3"
+    },
+    {
+      "path": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/visual/neighbor_pairs_review/exact_mesh_certificate.json",
+      "sha256": "dcdfce68721c99c8a58635b2d82ca9516daedcdae50c470f4a029498c15bc803"
+    },
+    {
+      "path": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/visual/neighbor_pairs_review/vertex_distance_results.json",
+      "sha256": "fd36803ddda56d0fe9a96887bcf4455b21260e21a4b813013a63a5918d0b27e3"
+    }
+  ],
+  "decision": "Reject all three quality-geometry arms; preserve current best full-refit submission. Prioritize additional localized defect information and label-blind geometric grouping audits.",
+  "limitations": [
+    "All new diagnostics reuse previously studied development objects; no fresh independent validation.",
+    "Perfect-label budgets and descriptive rank associations are not expected deployable gains.",
+    "CPU rejected-head weights were not retained; saved predictions support metric replay but not new-checkpoint replay.",
+    "Corrected association r02 has no separate pre-run config file; method was specified in root steering, reproduction command recorded afterwards.",
+    "Near vertex sets and images do not establish identical triangle connectivity or incorrect labels.",
+    "No new leaderboard measurement; previously reported best14.59367 remains the only current production result."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "recorded_at": "2026-09-09T20:47:04.414658+00:00",
+  "unit_tests": {
+    "command": "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONPATH=.:tests .venv/bin/python -m unittest test_quality_geometry_head_contract test_stack7_neighborhoods -v",
+    "passed": 4,
+    "failures": 0,
+    "note": "Includes actual cal/held label flip invariance and successful threshold-optimizer integration on one quality column."
+  },
+  "independent_audit": {
+    "path": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/INDEPENDENT_ANALYSIS_AUDIT.json",
+    "sha256": "da10e8629e5ef5ce40875d2dbffc1011bf91881e256813608d2a85aa8cd2f4cb"
+  },
+  "perfect_label_additivity_residual": 8.881784197001252e-15
+}

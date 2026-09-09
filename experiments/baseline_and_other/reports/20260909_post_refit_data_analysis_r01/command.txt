@@ -1,0 +1,10 @@
+# Reproduction commands recorded after completion; original configs remain immutable.
+# Run from repository root. These runners refuse existing outputs: reproduce in a new
+# run/config with new output paths and renewed hashes; do not overwrite primary files.
+PYTHONPATH=. .venv/bin/python scripts/analyze_stack7_error_budget.py --config experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/metric/metric_config.json
+PYTHONPATH=. .venv/bin/python scripts/analyze_stack7_neighborhoods.py --config experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/neighborhood/config.json
+PYTHONPATH=. .venv/bin/python experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/run_quality_geometry_heads_r03.py --config experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/quality_heads_config_r03.json
+PYTHONPATH=. .venv/bin/python scripts/analyze_stack7_quality_consistency.py --config experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/metric/consistency_addendum/config.json
+# Visual commands: visual/command_r02.txt and visual/neighbor_pairs_review/*command.txt.
+# Association r02 post-run reproduction command: cpu/EXECUTION_HISTORY.json.
+CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONPATH=.:tests .venv/bin/python -m unittest test_quality_geometry_head_contract test_stack7_neighborhoods -v

@@ -1,0 +1,22 @@
+{
+  "id": "20260909_post_refit_data_analysis_r01",
+  "report": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01",
+  "nested_run": "experiments/ensembles/reports/20260908_nested_seven_producers_r02",
+  "refit_run": "experiments/ensembles/reports/20260909_stack7_full_refit_r01",
+  "labels": "data/AIC_data/train.csv",
+  "test_ids": "data/test.csv",
+  "seed": 42,
+  "lanes": {
+    "metric": "Frozen nested prediction confusion, score-loss, quality/defect association, fixed cal-only reconciliation screens.",
+    "cpu": "Geometry associations and up to3 quick quality expert screens; dev-only fit, cal-only thresholds, held evaluation.",
+    "visual": "Actual consumed view count,512 deterministic occupancy sample,24 train hard cases.",
+    "neighborhood": "Frozen image-embedding cross-fold nearest-neighbor label disagreement and relation to errors; descriptive, no claim that disagreement proves annotation errors."
+  },
+  "limits": [
+    "Posthoc analysis of reused development/outer-held data; label-aware prioritization needs future matched validation.",
+    "No test labels or manual test annotation; reported LB14.59367 onlyaggregate.",
+    "Existing raw-feature domain audit reused ifinputs match; do notrepeat it asnewidea.",
+    "Immutable per-lane configs pinactualsources before each run."
+  ],
+  "execution": "CPU-only analysis/screens; no GPU training or Colab auth changes."
+}

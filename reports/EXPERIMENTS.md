@@ -1,8 +1,14 @@
 # Статус single-model кампании
 
+## Анализ данных после full refit — 09.09.2026
+
+Лучший сообщённый пользователем LB — **14.59367**, +0.010599 к прежнему лучшему. [Полный refit и идентификатор CSV](../experiments/ensembles/reports/20260909_stack7_full_refit_r01/leaderboard_result.json).
+
+[20260909_post_refit_data_analysis_r01](../experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/experiment.json) — **historical / completed**, четыре параллельные ветки. На frozen nested-OOF8964: 467 quality FP и334 FN; у268 из363 singleton FP одновременно пропущен истинный дефект. Hard-OR ухудшает score на0.371208. Три quality-головы с7logits+raw87geometry: **−0.116919 / −0.068130 / −0.119523** к текущему стеку, все отклонены. Исправленные ассоциации noisy/регулярности треугольников и визуальный аудит выявили направления проверки входной информации; одна почти одинаковая пара мешей имеет разные дефектные метки, топологическая идентичность не доказана. [Разбор и дальнейшие проверки](../experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/REPORT.md), [ANALYSIS.md](../ANALYSIS.md). Нового кандидата с подтверждённым приростом этот запуск не дал.
+
 ## Итог nested-стека семи источников — 09.09.2026
 
-[Все84 обучения завершены](../experiments/ensembles/reports/20260908_nested_seven_producers_r02/FINAL_RESULTS.md). На8964 outer-held: fixed blend3 **13.671408**, stack3 **13.842832**, stack7 **14.252818**. Stack7 даёт **+0.581410** к бленду и **+0.409986** к стеку3; общая дельта положительна во всех3outer. Вклад quality +0.310202, defects +0.271208. Условный95%CI для stack7−blend3 [+0.410369;+0.731832]. AP-replay точный. Новый test submission/LB не создавался; перенос на full-refit следующий этап.
+[Все84 обучения завершены](../experiments/ensembles/reports/20260908_nested_seven_producers_r02/FINAL_RESULTS.md). На8964 outer-held: fixed blend3 **13.671408**, stack3 **13.842832**, stack7 **14.252818**. Stack7 даёт **+0.581410** к бленду и **+0.409986** к стеку3; общая дельта положительна во всех3outer. Вклад quality +0.310202, defects +0.271208. Условный95%CI для stack7−blend3 [+0.410369;+0.731832]. AP-replay точный. Последующий полный refit завершён и получил LB14.59367; локальные дельты относятся к matched baseline этого nested-прогона.
 
 ## Закрытие оставшихся пунктов аудита по возрастанию стоимости (2026-09-08)
 
@@ -1272,3 +1278,7 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - [20260909_stack7_full_refit_r01](../experiments/ensembles/reports/20260909_stack7_full_refit_r01/experiment.json): completed 2026-09-09T18:45:06.531829+00:00; все 7 источников обучены на 8 964 объектах. Все 7 replay на 669 test-объектах exact, итоговый meta/CSV replay exact. [Submission](../experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv), SHA `b158856d…a33dab3`. Новый local/LB score не измерялся; готов к загрузке.
 
 - 20260909_stack7_full_refit_r01, LB от пользователя: **14.59367**, новый лучший результат; **+0.010599** к прежнему14.58307118. CSV SHA `b158856d…a33dab3` подтверждён. [Первичная запись LB](../experiments/ensembles/reports/20260909_stack7_full_refit_r01/leaderboard_result.json). Прирост небольшой; вклад quality и дефектов по одному итоговому баллу не определяется.
+
+- [20260909_post_refit_data_analysis_r01](../experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/experiment.json): prepared 2026-09-09T20:21:56.337094+00:00; анализ потерь quality/дефектов, связи ошибок с геометрией и визуальными соседями, фактического покрытия ракурсов. До3 быстрых quality-expert screens с изоляцией dev/cal/held. Постфактум исследование; новых результатов пока нет.
+
+- [20260909_post_refit_data_analysis_r01](../experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/experiment.json): completed 2026-09-09T20:47:04.414658+00:00; four analysis lanes and nine CPU fits complete. Quality raw87 heads all negative; hard-OR −0.371208,268 shared singleton misses. [Results and data-driven next checks](../experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/REPORT.md). No new submission.

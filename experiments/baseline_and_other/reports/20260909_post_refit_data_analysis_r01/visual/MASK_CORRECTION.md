@@ -1,0 +1,1 @@
+Initial r01 occupancy is invalid: maxRGB>8 includes the white PNG background. Case selection and montage are unaffected. Keep original outputs for audit, use only r02 white-distance occupancy after pre-run registration. This correction follows actual image inspection and changes no classifier, labels, thresholds or selection.

@@ -1,0 +1,68 @@
+{
+  "id": "20260909_post_refit_data_analysis_r01",
+  "family": "baseline_and_other",
+  "kind": "ensemble",
+  "hypothesis": "Identify score bottlenecks and missing input information after seven-source full refit improves LB by only0.010599; test bounded data-driven specialist alternatives.",
+  "baseline_id": "20260909_stack7_full_refit_r01",
+  "created_at": "2026-09-09T20:21:56.337094+00:00",
+  "updated_at": "2026-09-09T20:47:04.414658+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "8964 labeled train,669 unlabeledtest; frozen nested outer/cal/dev partitions",
+    "target": "quality and10defects",
+    "split": "Reuse frozen nestedr02; exploratoryposthoc, candidatefits isolatedtooriginaldev",
+    "seed": 42,
+    "metric": "10*quality positiveF1 +10*support-weighted defectF1",
+    "calibration": "Existingrecipe asbaseline; anynewthresholds/calibration fitonlycal,neverouterheld",
+    "preprocessing": "See per-lane configs; frozen six-view embeddings, geometry associations, independent dev-only quality head preprocessing.",
+    "split_source": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json",
+    "split_sha256": "d318973ebeb2fad599e52a3b01f64b727e76f75bc5e79ce73306fd884c0ee9b3",
+    "quality_head_seeds_by_outer": {
+      "0": 42,
+      "1": 43,
+      "2": 44
+    }
+  },
+  "provenance": {
+    "commit": "952f20ea6f9e4a815095af6800521b7a88c3ccc9",
+    "config_sha256": "7f98c714033adbe5154ae4ae04d43b1bb8dd1504abe1e8d0f2406963ed62227a",
+    "previous_goal_turn": "progress: user-reported exactCSV LB14.59367 recorded andpushed; refit/processescompleted",
+    "command": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/command.txt",
+    "command_registration": "Parent reproduction list recorded after completion; original per-lane configs/commands and deviations preserved.",
+    "environment": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/environment.json",
+    "hardware": "CPU; no new GPU fit",
+    "source_manifest": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/artifact_manifest.json"
+  },
+  "artifacts": {
+    "config": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/config.json",
+    "neighborhood_config": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/neighborhood/config.json",
+    "metric_results": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/metric/output/results.json",
+    "results": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/results.json",
+    "report": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/REPORT.md",
+    "consistency_results": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/metric/consistency_addendum/output/results.json",
+    "cpu_results": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/quality_heads_r03/results.json",
+    "cpu_predictions": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/quality_heads_r03/predictions.npz",
+    "associations": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/geometry_stack7_associations_r02.json",
+    "visual_results": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/visual/white_background_r02/results.json",
+    "neighborhood_results": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/neighborhood/output/results.json",
+    "near_pairs": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/visual/neighbor_pairs_review/REVIEW.md",
+    "audit": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/INDEPENDENT_ANALYSIS_AUDIT.json",
+    "verification": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/VERIFICATION.json"
+  },
+  "observations": [
+    "All four lanes completed. Three quality arms × three outer folds = nine successful small CPU fits in r03; no candidate promoted.",
+    "Shared quality/defect recognition failures:268 of363 singleton qualityFP miss the true defect. Hard-OR changes472 quality rows and loses0.371208 score.",
+    "Original CPU r01 unused-read failure beforefit and r02 threshold-shape failure beforemetrics preserved; r03 changes recovery only. New rejected head weights were not saved.",
+    "Initial visual occupancy assumed black background; corrected r02 uses distance from white. Old numbers explicitly excluded.",
+    "Initial association adjusted statistics used outcome controls and one-sided residualization; r02 corrects both with size-only controls. No separate pre-run r02 config file was saved; exact disclosure in cpu/EXECUTION_HISTORY.json.",
+    "Neighborhood primary numerics completed before missing-tabulate report failure; report-only recovery used without new numerical computation.",
+    "Consistency preflight import failed before metrics; pre-fix source hash and reason retained, not original source bytes. Revised import configuration saved before computation.",
+    "One cross-fold near point-set/image pair has conflicting defects; identical connectivity/winding and label error not established. No labels changed.",
+    "Next hypotheses are prepared conceptually in report only; spatial topology maps and new grouped fits have not been executed."
+  ],
+  "decision": {
+    "action": "no_promotion",
+    "reason": "Reject all three quality-geometry arms; preserve current best full-refit submission. Prioritize additional localized defect information and label-blind geometric grouping audits."
+  }
+}

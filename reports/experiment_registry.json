@@ -2392,9 +2392,21 @@
       "submission": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
       "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3",
       "leaderboard_score": 14.59367
+    },
+    {
+      "id": "20260909_post_refit_data_analysis_r01",
+      "family": "baseline_and_other",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/experiment.json",
+      "registered_at": "2026-09-09T20:21:56.337094+00:00",
+      "updated_at": "2026-09-09T20:47:04.414658+00:00",
+      "decision": "no_promotion",
+      "results": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/results.json"
     }
   ],
-  "updated_at": "2026-09-09T19:36:26.745777+00:00",
+  "updated_at": "2026-09-09T20:47:04.414658+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -14562,6 +14574,80 @@
           ]
         }
       ]
+    },
+    {
+      "id": "20260909_post_refit_data_analysis_r01",
+      "source": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/results.json",
+      "source_sha256": "76f7fb90a3cc5e61b70ba325cf7e69a9d88ee22502dcf955733274054565bb6e",
+      "protocol": {
+        "type": "Descriptive analysis and three quality-only downstream screens on reused nested-r02 development folds. No test labels, no new submission or measured improvement.",
+        "split_source": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json",
+        "seed": 42,
+        "calibration": "New quality head thresholds cal-only; baseline and ten defects frozen.",
+        "quality_head_seeds_by_outer": {
+          "0": 42,
+          "1": 43,
+          "2": 44
+        }
+      },
+      "metrics": [
+        [
+          "baseline.score",
+          14.252818100693684
+        ],
+        [
+          "quality_confusion.fp",
+          467
+        ],
+        [
+          "quality_confusion.fn",
+          334
+        ],
+        [
+          "singleton_quality_fp.missed_true_defect",
+          268
+        ],
+        [
+          "fixed_hard_or_diagnostic.delta",
+          -0.37120764855555244
+        ]
+      ],
+      "runs": [
+        {
+          "variant": "baseline",
+          "metric_key": "pooled.baseline.metrics.score",
+          "score": 14.252818100693684,
+          "delta_vs_baseline": 0.0,
+          "source": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/quality_heads_r03/results.json",
+          "source_sha256": "5f62dc8b72d8cf3f7ea42e0bcd39584ba6211bda2d5b4aad0223cb000fc7f824"
+        },
+        {
+          "variant": "logistic_raw87",
+          "metric_key": "pooled.logistic_raw87.metrics.score",
+          "score": 14.135898738390038,
+          "delta_vs_baseline": -0.11691936230364597,
+          "source": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/quality_heads_r03/results.json",
+          "source_sha256": "5f62dc8b72d8cf3f7ea42e0bcd39584ba6211bda2d5b4aad0223cb000fc7f824"
+        },
+        {
+          "variant": "catboost_raw87_d3",
+          "metric_key": "pooled.catboost_raw87_d3.metrics.score",
+          "score": 14.184687794206683,
+          "delta_vs_baseline": -0.06813030648700114,
+          "source": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/quality_heads_r03/results.json",
+          "source_sha256": "5f62dc8b72d8cf3f7ea42e0bcd39584ba6211bda2d5b4aad0223cb000fc7f824"
+        },
+        {
+          "variant": "catboost_raw87_d4",
+          "metric_key": "pooled.catboost_raw87_d4.metrics.score",
+          "score": 14.13329535343371,
+          "delta_vs_baseline": -0.1195227472599747,
+          "source": "experiments/baseline_and_other/reports/20260909_post_refit_data_analysis_r01/cpu/quality_heads_r03/results.json",
+          "source_sha256": "5f62dc8b72d8cf3f7ea42e0bcd39584ba6211bda2d5b4aad0223cb000fc7f824"
+        }
+      ],
+      "decision": "All three quality heads rejected; descriptive data diagnostics, no production change.",
+      "leaderboard_score": null
     }
   ],
   "model_directories": [
