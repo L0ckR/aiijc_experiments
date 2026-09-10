@@ -1,0 +1,79 @@
+{
+  "id": "20260910_nested_stack7_kd_metric_allocation_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Test one fixed transfer of existing metric block allocation to strongKD: quality=.5 and ten defects=.5*own-dev support shares applied identically to hard and soft KD terms.",
+  "baseline_id": "20260910_nested_stack7_distill_r01",
+  "created_at": "2026-09-10T07:42:58.647904+00:00",
+  "updated_at": "2026-09-10T08:10:35.765994+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Retain small positive pooled deltas+.016104/+.046055; bothCIinclude0, outerheterogeneity and mixedqualityF1. No grid/GPU/submission promotion. Independent CPU completionaudit PASS.",
+  "protocol": {
+    "data": "same8964 and original three nested outer partitions",
+    "seeds": [
+      42,
+      43
+    ],
+    "fits": 6,
+    "recipe": "Original40epochs/B64/init/orders/dev geometry/teacherT2; halfhard+halfT2soft. Only label reduction changes from equal11 to fixed own-dev support allocation.",
+    "loss_weights": "quality0.5; defects0.5*own-dev positives/sum(ten supports); same weights on both hard and soft. No sweep.",
+    "control": "Original auditedKD raw/binary/checkpoints with exact ID/lineage and frozen baseline scores; no seed selection.",
+    "staging": "Allsixraw/checkpoint replays before cal; allsixrecipes/binaries beforeheld; same blockcalibrationv2.",
+    "metric": "10*positive quality F1+10*support-weighted defect F1",
+    "limitations": "Existing historical method, new exact KD baseline interaction only; normalizedsum does not fix gradient/clipping dynamics; reused development outerfolds."
+  },
+  "provenance": {
+    "source": "scripts/train_nested_stack7_kd_metric_allocation_r01.py",
+    "source_sha256": "8b4246392e44d06df7722f30a83084f58d2190dfa6adc6b5fac02e5baad0f3d9",
+    "config_sha256": "d3bad23de7618574890cd0da37fa7d6067b20550c9fca4d02812ca45e7fad48c",
+    "commit": "3169583",
+    "cpu": "CPU4 threads/1interop; noGPU",
+    "historical_prior": "experiments/baseline_and_other/reports/20260910_kd_objective_priority_review_r01/REVIEW.md",
+    "runtime": {
+      "pid": 1304083,
+      "exec_session": 36071,
+      "verified_at": "2026-09-10T08:03:35.666620+00:00",
+      "source": "ps pid/command/start plus live training log",
+      "gpu": false,
+      "terminal_exit_code": 0,
+      "terminal_confirmed_at": "2026-09-10T08:08:33.552122+00:00",
+      "seconds": 229.42179182299878
+    },
+    "results_sha256": "419b4a21733b2e6c3c26a61268603d34fd0085c0db148f0879cc65025f6566e5",
+    "independent_audit": {
+      "status": "passed",
+      "result_sha256": "bb034bed5b2b1b32f9b6db6d366312daa6ed8f6c4d8b71ec08f6b3433eb2ff8e",
+      "source_sha256": "923833aa216a02436ded2072a5c5cec93424605b53a48453eda5f8e6b0e28097",
+      "config_sha256": "2ee6d1679e78417b74fae3b51692ef3e77aef75cde0bcbd620092d8a6529d379",
+      "terminal_exit_code": 0,
+      "exec_session": 15517,
+      "confirmed_at": "2026-09-10T08:10:35.765994+00:00"
+    }
+  },
+  "artifacts": {
+    "planned_models": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_kd_metric_allocation_r01/models",
+    "config": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/config.json",
+    "source": "scripts/train_nested_stack7_kd_metric_allocation_r01.py",
+    "command": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/command.txt",
+    "fit_registration": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/fit_registration.json",
+    "input_preflight": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/metric_review/PREFLIGHT_RESULT.json",
+    "log": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/train.log",
+    "results": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/output/results.json",
+    "report": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/REPORT.md",
+    "predictions": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/output/predictions.npz",
+    "adversarial_outcome": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/adversarial_review/OUTCOME.md",
+    "independent_audit_registration": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/independent_audit/registration.json",
+    "independent_audit_config": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/independent_audit/config.json",
+    "independent_audit_source": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/independent_audit/audit.py",
+    "independent_audit_results": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/independent_audit/results.json"
+  },
+  "observations": [
+    "Registered preparation; no model fit or measurements. External model storage exception to protect project disk; no aliases.",
+    "Actual CPU-only preflight verified6KDparents/geometry/initialization/40orders and qualityindex10. Source/config fixed before launch; initial checker target-name typo preserved separately, producer unaffected.",
+    "Pooled42:13.921631800117304\u219213.937735368390975;43:13.865475795404734\u219213.911531245967023. RawqualityAP allsixpositive; intersection/scale rawAP/F1 bothpoolednegative.",
+    "Independent audit draft source review caught two schema mistakes (relative stage paths; pooled ID key) before execution. Fixes pending; no audit PASS claimed.",
+    "Independent audit PASS: allsixfullraw/binary, own-devallocationmaps, exactinitial/all40orders/geometry and originalKD provenance; calibration/manualF1/AP/counts and2kpairedCI confirmed. No new training."
+  ],
+  "audit_execution_status": "completed"
+}

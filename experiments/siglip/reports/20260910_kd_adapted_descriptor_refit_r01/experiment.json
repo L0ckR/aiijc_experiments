@@ -2,8 +2,8 @@
   "id": "20260910_kd_adapted_descriptor_refit_r01",
   "family": "siglip",
   "kind": "single",
-  "state": "active",
-  "execution_status": "running",
+  "state": "historical",
+  "execution_status": "completed",
   "hypothesis": "A fixed descriptor from the completed seed-specific last4 adapted backbone may support a 40-epoch KD head refit better than the original frozen SigLIP descriptor.",
   "baseline_id": "20260910_nested_stack7_distill_r01",
   "protocol": {
@@ -45,19 +45,26 @@
     "extraction_preflight": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/metric_review/FINAL_EXTRACTION_CHECK.json",
     "adversarial_preflight": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adversarial_review/PREFLIGHT.md",
     "cpu_preflight": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/metric_review/PREFLIGHT_CPU_RESULT.json",
-    "cpu_preflight_source": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/metric_review/preflight_cpu.py"
+    "cpu_preflight_source": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/metric_review/preflight_cpu.py",
+    "cpu_registration": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/cpu_fit_registration.json",
+    "results": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/output/results.json",
+    "log": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/train.log",
+    "audit_registration": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/independent_audit/registration.json",
+    "report": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/REPORT.md",
+    "independent_audit": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/independent_audit/results.json",
+    "adversarial_outcome": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adversarial_review/OUTCOME.md"
   },
   "provenance": {
     "runner_sha256": "b569d7969bb820b9583ef534d745ce0a74e353fd28d9c05e059f8be8d0885816",
     "test_sha256": "a4bc7212b4e3fb5d293e2ad0a577b4d714491766c16d787557d7195abb0b4b12",
-    "config_sha256": "9668d68cbc490557afb8d3fe462318041df3db2dec84c04024bde0b9596f8ccc",
+    "config_sha256": "ee3d8cdc1b0f5b92021eaf27de2a34f867d4bf1b904ec6807d9c6daa5d918b16",
     "command": "command.txt",
     "cpu_threads": 4,
     "gpu": "local RTX4070TiSUPER for extraction only",
     "external_models_exception": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/models",
     "runner": "scripts/train_siglip_adapted_descriptor_refit_r01.py",
     "test": "tests/test_siglip_adapted_descriptor_refit_r01.py",
-    "config_state": "CPU draft awaiting two completion hashes; execution config will be separately bound/registered",
+    "config_state": "Final completed-cache bindings registered before CPU launch",
     "tests": "7 targeted unittest tests PASS; independent actual two-parent CPU metadata preflight PASS",
     "torch": "2.14.0+cu130",
     "numpy": "2.5.2",
@@ -71,12 +78,57 @@
     }
   },
   "created_at": "2026-09-10T07:19:22.917797+00:00",
-  "updated_at": "2026-09-10T07:32:15.494699+00:00",
-  "decision": "Two registered fixed GPU extractions active sequentially. CPU four-fit stage prepared with completed-cache binding still pending; no score or promotion.",
+  "updated_at": "2026-09-10T07:54:30.951728+00:00",
+  "decision": "Audited positive full deltas +.065102/+.065301, both defect-block deltas positive and both qualityAP variants positive. Retain artifacts without promotion/expensive outerGPU escalation: both conditionalCIs include0 and qualityF1 mixed.",
   "observations": [
     "GPU input preflight passed both checkpoint/config pairs; exact extractor f303842 is running.",
     "CPU actual source/schema preflight passed both originalKD checkpoints, exact randominit/all40orders, scaler, oldpredict IDs and audit binding. Seven targetedtests passed. Future completed-cache hashes remain required before training.",
     "Future completed-cache hashes are deliberately null until both GPU passes terminate; no CPU fit or held score yet.",
-    "Generated descriptor caches and model weights use external artifact disk because root disk space is limited; no root aliases."
-  ]
+    "Generated descriptor caches and model weights use external artifact disk because root disk space is limited; no root aliases.",
+    "Both GPU extraction passes terminalexit0; all8964descriptors perseed completed and actual bytes matched. CPUconfig bound beforelaunch.",
+    {
+      "cpu_exit_code": 0,
+      "cpu_seconds": 225.78164492401993,
+      "score_contrasts": [
+        {
+          "seed": 42,
+          "comparison": "adapted-unadapted",
+          "score_delta": 0.06510211976086921,
+          "quality_points_delta": 0.03082058668861687,
+          "defect_points_delta": 0.034281533072252346,
+          "bootstrap_seed": 20260910,
+          "bootstrap_reps": 2000,
+          "conditional_fixed_predictions": true,
+          "ci95": [
+            -0.1148266575508687,
+            0.24651397475701214
+          ]
+        },
+        {
+          "seed": 43,
+          "comparison": "adapted-unadapted",
+          "score_delta": 0.06530059098307106,
+          "quality_points_delta": -0.020683949255377865,
+          "defect_points_delta": 0.08598454023844959,
+          "bootstrap_seed": 20260910,
+          "bootstrap_reps": 2000,
+          "conditional_fixed_predictions": true,
+          "ci95": [
+            -0.12883409101372298,
+            0.27305246913138126
+          ]
+        }
+      ]
+    }
+  ],
+  "independent_audit": {
+    "status": "passed",
+    "execution_status": "completed",
+    "exec_session": 49068,
+    "exit_code": 0,
+    "source_sha256": "c8303a1d211d416c9035eaa35b13dc2e412cb1014532e9b9eebe7eb95ce0090e",
+    "config_sha256": "62de4c1f287294fda99047f07e6f8c95d98f939d3c05b6b40d25c6267a53cef3",
+    "results_sha256": "69e7d276b7cf2272ccb065c8217dbaafdc4f1d50349b584aeaefef11b7fd2685",
+    "verified_at": "2026-09-10T07:54:30.951728+00:00"
+  }
 }

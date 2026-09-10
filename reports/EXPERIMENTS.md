@@ -1599,3 +1599,27 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - Adapted-descriptor extraction started 2026-09-10T07:24:17.129193+00:00, exec76022: seed42 active /43 sequential queue, frozen sourcef303842; configs4aa95ff8/bbc0f247. Actual two-parent hash/schema preflight PASS; CPU refit remains prepared awaiting completed caches and final gates.
 
 - Adapted CPU refit preparation: actual2parent originalKD lineage/scaler/init/all40orders/oldIDs preflight PASS; seven regression checks PASS. Final cache binding still pending; no CPU scores.
+
+- [KD objective priority inventory](../experiments/baseline_and_other/reports/20260910_kd_objective_priority_review_r01/experiment.json) registered 2026-09-10T07:38:02.749653+00:00: read-only actual prior F1/Dice/Tversky/Lovasz/ASL/focal/quality-head results and applicability to currentstrongKD; no model fit or metric recomputation.
+
+- [StrongKD fixed loss allocation](../experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/experiment.json) registered 2026-09-10T07:42:58.647904+00:00: six CPUcandidatefits planned, quality.5/defectsupport.5 identically onhard+soft; exactaudited originalKD control. Prior BCE versions negative; no grid or promisedgain.
+
+- Adapted caches both completed/verified8964rows each, GPUexec76022 terminalexit0. FourCPUfits registered 2026-09-10T07:44:26.873869+00:00, sourceb569d7969bb8/configee3d8cdc1b0f; no head score yet.
+
+- [TripoSG sparse surface-response review](../experiments/baseline_and_other/reports/20260910_triposg_surface_response_review_r01/experiment.json) registered 2026-09-10T07:48:33.057961+00:00: officiallicense/code/decodercost and difference from prior encoder-only attempts; research only, no modelmeasurement.
+
+- Adapted-feature KD refit completed4fits/225.782s:13.936182/13.864462 vs exact originalKD13.871080/13.799161, Δ+.065102/+.065301; bothCI include0, bothdefects+, qualitymixed. Independent4checkpoint audit registered 2026-09-10T07:50:24.168559+00:00, sourcec8303a1d211d/config62de4c1f2872; no promotion.
+
+- Adapted KD refit audit PASS: all4fullraw/binary/checkpoint and exactoldKDcontrols, calibration/metrics/AP/2kCI confirmed. Retain bothsmallpositive fullscore/defect effects; no expensiveGPUescalation. [Report](../experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/REPORT.md).
+
+- StrongKD allocation6CPUfits registered 2026-09-10T08:01:46.533158+00:00, source8b4246392e44/configd3bad23de761; actual6parent/input preflightPASS. Onefixedcontrast, noGPU/grid; execution pending.
+
+- Objective inventory completed: actual historical blockweight/softF1/ASL screens allnegative; corrected absence claims. Fixed strongKD allocation now active CPU PID1304083/session36071 verified2026-09-10T08:03:35.666620+00:00; noGPU.
+
+- TripoSG review completed and corrected after transitive-source/adversarial check: requiredDiTBlock source explicitly HunyuanCommunityLicense, so directupstreampilot deferred under permissive-only constraint. No download/runtime/model. Numeric/split objections accepted; [decision](../experiments/baseline_and_other/reports/20260910_triposg_surface_response_review_r01/ADVERSARIAL_DECISION.md).
+
+- StrongKD allocation completed6fits/229.422s, exec36071 terminal0:13.937735/13.911531, originalKD deltas+.016104/+.046055; bothCIinclude0. RawqualityAPall6positive but qualityF1mixed and intersection/scaleAP/F1downbothpooled. Retain smallsignal; independentaudit preparation, no promotion.
+
+- StrongKD allocation independent6checkpointCPUaudit registered2026-09-10T08:09:22.343445+00:00, source923833aa216a/config2ee6d1679e78; rootcorrected2draftschemas beforeexecution, fullybound producerresult andsixcheckpoints.
+
+- StrongKD allocation independentCPUaudit PASS, exec15517 terminal0: all6fullraw/binary, maps/geometry/init/40orders/calibration/manualF1/AP/2kCI agree. Smallpositive pooled result retained, no newsubmission.

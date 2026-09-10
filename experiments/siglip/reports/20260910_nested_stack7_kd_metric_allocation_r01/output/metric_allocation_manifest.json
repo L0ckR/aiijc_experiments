@@ -1,0 +1,101 @@
+{
+  "status": "completed",
+  "maps_sha256": "15ac7a22d32295ad30bd690188af8a4049e66f3a42fcddb74efbf8c71f8d760b",
+  "records": [
+    {
+      "quality_weight": 0.5,
+      "defect_positive_support": [
+        531,
+        193,
+        48,
+        492,
+        1133,
+        242,
+        167,
+        48,
+        416,
+        857
+      ],
+      "defect_weights": [
+        0.06433244794607162,
+        0.023382602259516716,
+        0.005815362092107534,
+        0.05960746482014656,
+        0.13726678490638733,
+        0.029319118708372116,
+        0.020232614129781723,
+        0.005815362092107534,
+        0.05039980635046959,
+        0.10382844507694244
+      ],
+      "outer": 0,
+      "ids_sha256": "40cc45a97b3c7467ab06d463bdd732c62442b30ebf0d6e1615144de3b24ea641",
+      "teacher_t2_sha256": "c5cf9ac8be739c2e474ca9a5dd2f8243a53bebdccb2214573bebc7e8b2c6c40d",
+      "label_allocation_sha256": "6bed658e7dcde2cda793d488e4cb8d3076ce5c0afd96fa4c60887a93e5e6b68f"
+    },
+    {
+      "quality_weight": 0.5,
+      "defect_positive_support": [
+        530,
+        193,
+        47,
+        492,
+        1132,
+        241,
+        168,
+        47,
+        416,
+        857
+      ],
+      "defect_weights": [
+        0.06427358835935593,
+        0.0234052874147892,
+        0.005699733272194862,
+        0.059665292501449585,
+        0.13727867603302002,
+        0.029226291924715042,
+        0.0203735139220953,
+        0.005699733272194862,
+        0.0504487007856369,
+        0.10392917692661285
+      ],
+      "outer": 1,
+      "ids_sha256": "3df5c5c8b631b68de706df60bb08da2d7bf36b890c18fc9c320eeb2b38bf7e28",
+      "teacher_t2_sha256": "09557a2c89fa00d40a2d382701b47abb8eff7771460bb420278d7bc815080943",
+      "label_allocation_sha256": "bb94b2ab454499b2e05068dd4d9831dc3a0b9aa49396f15cb8053adc396dbe81"
+    },
+    {
+      "quality_weight": 0.5,
+      "defect_positive_support": [
+        530,
+        193,
+        47,
+        492,
+        1133,
+        242,
+        168,
+        48,
+        416,
+        858
+      ],
+      "defect_weights": [
+        0.06421129405498505,
+        0.023382602259516716,
+        0.005694208666682243,
+        0.05960746482014656,
+        0.13726678490638733,
+        0.029319118708372116,
+        0.0203537680208683,
+        0.005815362092107534,
+        0.05039980635046959,
+        0.10394959896802902
+      ],
+      "outer": 2,
+      "ids_sha256": "c91666f532a3c19ccf994b06467741ceff5ca38415669d38ec0d11bc7423023f",
+      "teacher_t2_sha256": "72aaa28697bb9699be54f2ecf99899b7318db37ea2eb5e13a5874afa4c9cc9e1",
+      "label_allocation_sha256": "814c5802bfb67fe06dccf8588f0d5591d2b8d8962ca24f14e89a67adf044fdb5"
+    }
+  ],
+  "config_sha256": "d3bad23de7618574890cd0da37fa7d6067b20550c9fca4d02812ca45e7fad48c",
+  "note": "Quality has weight.5 and all ten defects sum.5 proportional to own-dev support; identical weights reduce both hard and soft terms. This preserves the per-target hard/KD ratio, not actual gradient size or clipping behavior."
+}

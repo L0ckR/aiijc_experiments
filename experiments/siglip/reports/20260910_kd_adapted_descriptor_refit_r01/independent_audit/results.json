@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "all_four_full_raw_exact": true,
+  "all_four_binary_exact": true,
+  "old_kd_control_exact": true,
+  "calibration_rows": 1985,
+  "comparisons": [
+    {
+      "training_seed": 42,
+      "score_delta": 0.06510211976086921,
+      "quality_points_delta": 0.03082058668861687,
+      "defect_points_delta": 0.034281533072252346,
+      "paired_bootstrap": {
+        "bootstrap_reps": 2000,
+        "bootstrap_seed": 20260910,
+        "mean": 0.06615521323051433,
+        "ci95": [
+          -0.11482665755086865,
+          0.24651397475701214
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    {
+      "training_seed": 43,
+      "score_delta": 0.06530059098307461,
+      "quality_points_delta": -0.020683949255377865,
+      "defect_points_delta": 0.08598454023844959,
+      "paired_bootstrap": {
+        "bootstrap_reps": 2000,
+        "bootstrap_seed": 20260910,
+        "mean": 0.06397641228014903,
+        "ci95": [
+          -0.1288340910137229,
+          0.27305246913138126
+        ],
+        "conditional_fixed_predictions": true
+      }
+    }
+  ],
+  "limitations": [
+    "Reused outer0 held; conditional fixed-prediction intervals.",
+    "No model refitting occurred in this audit."
+  ]
+}

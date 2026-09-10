@@ -1,15 +1,20 @@
 {
-  "execution_status": "running",
-  "stage": "seed42 GPU extraction; seed43 sequentially queued",
+  "execution_status": "completed",
+  "stage": "Both GPU descriptor caches completed",
   "exec_session": 76022,
-  "verified_at": "2026-09-10T07:24:17.129193+00:00",
+  "verified_at": "2026-09-10T07:44:26.873869+00:00",
   "ps_evidence": [
-    "1295342 Thu Sep 10 10:23:20 2026       00:56 .venv/bin/python scripts/extract_siglip_adapted_descriptors_r01.py --config experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed42_config.json",
-    "1295596 Thu Sep 10 10:23:56 2026       00:20 .venv/bin/python scripts/extract_siglip_adapted_descriptors_r01.py --config experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed42_config.json",
-    "1295598 Thu Sep 10 10:23:56 2026       00:20 .venv/bin/python scripts/extract_siglip_adapted_descriptors_r01.py --config experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed42_config.json"
+    "1295336 1112891 Thu Sep 10 10:23:20 2026       10:54 bash experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/extraction_command.txt",
+    "1297242 1295336 Thu Sep 10 10:33:14 2026       00:59 .venv/bin/python scripts/extract_siglip_adapted_descriptors_r01.py --config experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed43_config.json",
+    "1297484 1297242 Thu Sep 10 10:33:52 2026       00:21 .venv/bin/python scripts/extract_siglip_adapted_descriptors_r01.py --config experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed43_config.json",
+    "1297486 1297242 Thu Sep 10 10:33:52 2026       00:21 .venv/bin/python scripts/extract_siglip_adapted_descriptors_r01.py --config experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed43_config.json"
   ],
   "command": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/extraction_command.txt",
   "command_sha256": "76ba006d7e2862c0cc510ed0162dd8bac67af4bac4c752af2783241bd638f192",
   "preflight": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/metric_review/FINAL_EXTRACTION_CHECK.json",
-  "cpu_refit_status": "prepared; futurecache bindings/tests pending; not launched"
+  "cpu_refit_status": "prepared; futurecache bindings/tests pending; not launched",
+  "seed42_completion": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/adapted_cache_seed42/complete.json",
+  "seed42_completion_sha256": "5d1e934da8e9194dd47c4ad963371b32629a7a43e16b86c1a9edc7a9e26c0736",
+  "seed42_descriptors_sha256": "980d6e034b241ac04b22d044756c03b231d34b77a49ff3e63da49598aac7108e",
+  "exit_code": 0
 }

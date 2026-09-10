@@ -3681,17 +3681,60 @@
       "id": "20260910_kd_adapted_descriptor_refit_r01",
       "family": "siglip",
       "kind": "single",
-      "state": "active",
-      "execution_status": "running",
+      "state": "historical",
+      "execution_status": "completed",
       "registered_at": "2026-09-10T07:19:22.917797+00:00",
-      "updated_at": "2026-09-10T07:24:17.129193+00:00",
+      "updated_at": "2026-09-10T07:54:30.951728+00:00",
       "report": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/experiment.json",
       "hypothesis": "Measure whether the adapted backbone representation with a fresh originalKD40 head improves same-seed exact oldKD control. Not proof of head undertraining.",
-      "decision": "Only the registered two-seed GPU descriptor extraction is running; matched CPU refit prepared and awaits completed caches.",
-      "runtime": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/extraction_runtime.json"
+      "decision": "Audited positive full deltas +.065102/+.065301, both defect-block deltas positive and both qualityAP variants positive. Retain artifacts without promotion/expensive outerGPU escalation: both conditionalCIs include0 and qualityF1 mixed.",
+      "runtime": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/extraction_runtime.json",
+      "cpu_fit_registration": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/cpu_fit_registration.json",
+      "audit_registration": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/independent_audit/registration.json",
+      "audit_execution_status": "completed",
+      "independent_audit": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/independent_audit/results.json",
+      "independent_audit_sha256": "69e7d276b7cf2272ccb065c8217dbaafdc4f1d50349b584aeaefef11b7fd2685"
+    },
+    {
+      "id": "20260910_kd_objective_priority_review_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "updated_at": "2026-09-10T08:03:35.666620+00:00",
+      "decision": "Completed inventory confirms historical block weighting, soft-F1 and ASL were executed and negative. At most one fixed strong-KD allocation transfer; no grid or new-method claim.",
+      "report": "experiments/baseline_and_other/reports/20260910_kd_objective_priority_review_r01/experiment.json",
+      "registered_at": "2026-09-10T07:38:02.749653+00:00"
+    },
+    {
+      "id": "20260910_nested_stack7_kd_metric_allocation_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "decision": "Retain small positive pooled deltas+.016104/+.046055; bothCIinclude0, outerheterogeneity and mixedqualityF1. No grid/GPU/submission promotion. Independent CPU completionaudit PASS.",
+      "updated_at": "2026-09-10T08:10:35.765994+00:00",
+      "registered_at": "2026-09-10T07:42:58.647904+00:00",
+      "report": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/experiment.json",
+      "source_sha256": "8b4246392e44d06df7722f30a83084f58d2190dfa6adc6b5fac02e5baad0f3d9",
+      "config_sha256": "d3bad23de7618574890cd0da37fa7d6067b20550c9fca4d02812ca45e7fad48c",
+      "audit_execution_status": "completed",
+      "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/independent_audit/results.json",
+      "independent_audit_sha256": "bb034bed5b2b1b32f9b6db6d366312daa6ed8f6c4d8b71ec08f6b3433eb2ff8e"
+    },
+    {
+      "id": "20260910_triposg_surface_response_review_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "updated_at": "2026-09-10T08:05:52.548181+00:00",
+      "decision": "Research complete; direct upstream pilot deferred because required transformer source explicitly has Hunyuan Community License, so permissive dependency chain is not established. No weights/runtime/GPU execution.",
+      "registered_at": "2026-09-10T07:48:33.057961+00:00",
+      "report": "experiments/baseline_and_other/reports/20260910_triposg_surface_response_review_r01/experiment.json"
     }
   ],
-  "updated_at": "2026-09-10T07:24:17.129193+00:00",
+  "updated_at": "2026-09-10T08:10:35.765994+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -17472,6 +17515,56 @@
       "audit_execution_status": "completed",
       "independent_audit": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/results.json",
       "independent_audit_sha256": "fe11f75d1cebc3d17a93b957bd285a28d424995b2a95700ebfc4970179df16a9"
+    },
+    {
+      "id": "20260910_kd_adapted_descriptor_refit_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/experiment.json",
+      "metric_source": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/output/results.json",
+      "metric_key": "per_seed",
+      "scores": {
+        "42": {
+          "unadapted": 13.871080023187137,
+          "adapted": 13.936182142948006
+        },
+        "43": {
+          "unadapted": 13.799160989850236,
+          "adapted": 13.864461580833307
+        }
+      },
+      "decision": "Audited positive full deltas +.065102/+.065301, both defect-block deltas positive and both qualityAP variants positive. Retain artifacts without promotion/expensive outerGPU escalation: both conditionalCIs include0 and qualityF1 mixed.",
+      "updated_at": "2026-09-10T07:54:30.951728+00:00",
+      "audit_execution_status": "completed",
+      "independent_audit": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/independent_audit/results.json",
+      "independent_audit_sha256": "69e7d276b7cf2272ccb065c8217dbaafdc4f1d50349b584aeaefef11b7fd2685"
+    },
+    {
+      "id": "20260910_nested_stack7_kd_metric_allocation_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/experiment.json",
+      "metric_source": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/output/results.json",
+      "metric_key": "pooled_outer_held",
+      "scores": {
+        "42": {
+          "stack7_kd": 13.921631800117304,
+          "metric_allocated_kd": 13.937735368390975
+        },
+        "43": {
+          "stack7_kd": 13.865475795404734,
+          "metric_allocated_kd": 13.911531245967023
+        }
+      },
+      "decision": "Retain small positive pooled deltas+.016104/+.046055; bothCIinclude0, outerheterogeneity and mixedqualityF1. No grid/GPU/submission promotion. Independent CPU completionaudit PASS.",
+      "updated_at": "2026-09-10T08:10:35.765994+00:00",
+      "audit_execution_status": "completed",
+      "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/independent_audit/results.json",
+      "independent_audit_sha256": "bb034bed5b2b1b32f9b6db6d366312daa6ed8f6c4d8b71ec08f6b3433eb2ff8e"
     }
   ],
   "model_directories": [

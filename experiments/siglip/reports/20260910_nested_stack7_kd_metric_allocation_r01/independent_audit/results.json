@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "audit_source_sha256": "923833aa216a02436ded2072a5c5cec93424605b53a48453eda5f8e6b0e28097",
+  "audit_config_sha256": "2ee6d1679e78417b74fae3b51692ef3e77aef75cde0bcbd620092d8a6529d379",
+  "producer_source_sha256": "8b4246392e44d06df7722f30a83084f58d2190dfa6adc6b5fac02e5baad0f3d9",
+  "producer_config_sha256": "d3bad23de7618574890cd0da37fa7d6067b20550c9fca4d02812ca45e7fad48c",
+  "producer_results_sha256": "419b4a21733b2e6c3c26a61268603d34fd0085c0db148f0879cc65025f6566e5",
+  "all_six_raw_exact": true,
+  "all_six_binary_exact": true,
+  "allocation_maps_exact": true,
+  "allocation_summary": [
+    {
+      "outer": 0,
+      "quality_index": 10,
+      "quality_weight": 0.5,
+      "defect_weight_sum": 0.5
+    },
+    {
+      "outer": 1,
+      "quality_index": 10,
+      "quality_weight": 0.5,
+      "defect_weight_sum": 0.5
+    },
+    {
+      "outer": 2,
+      "quality_index": 10,
+      "quality_weight": 0.5,
+      "defect_weight_sum": 0.5
+    }
+  ],
+  "comparisons": [
+    {
+      "training_seed": 42,
+      "comparison": "metricAllocatedKD-originalKD",
+      "score_delta": 0.016103568273670987,
+      "quality_f1_delta": 0.00043703252839788487,
+      "weighted_defect_f1_delta": 0.0011733242989692139,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260952,
+        "mean": 0.017429119868247904,
+        "ci95": [
+          -0.08548632231196573,
+          0.12117254389201942
+        ],
+        "stratified_by_outer": true,
+        "conditional_fixed_predictions": true
+      }
+    },
+    {
+      "training_seed": 43,
+      "comparison": "metricAllocatedKD-originalKD",
+      "score_delta": 0.04605545056228877,
+      "quality_f1_delta": -0.0006289153610461451,
+      "weighted_defect_f1_delta": 0.005234460417275155,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260953,
+        "mean": 0.043869011380516604,
+        "ci95": [
+          -0.06523638072678443,
+          0.15358909041647875
+        ],
+        "stratified_by_outer": true,
+        "conditional_fixed_predictions": true
+      }
+    }
+  ],
+  "limitations": [
+    "Allocation uses own-dev positive support and weights quality .5 and the ten defects a total .5 in both hard and soft loss terms.",
+    "Outer folds are reused development data; fixed predictions only."
+  ]
+}

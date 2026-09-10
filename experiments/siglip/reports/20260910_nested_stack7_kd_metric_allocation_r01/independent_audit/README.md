@@ -1,0 +1,3 @@
+# Independent completion audit
+
+Prepared and unexecuted CPU audit for the six metric-allocated Stack7-KD fits. It is fail-closed until the terminal results and six checkpoint hashes are bound. It validates the saved allocation maps and pinned loss source, original KD parents, scalers, initialization and orders; replays all six checkpoints over their calibration+held rows; independently calibrates each outer split; verifies binaries and stage hashes; and manually recomputes counts, positive-class F1, support-weighted defect score, raw/reconciled AP and two 2,000-draw outer-stratified paired intervals.
