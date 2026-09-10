@@ -1,0 +1,45 @@
+{
+  "id": "20260910_quality_expert_stack7_fixed_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Measure whether fixedquality expert heads outperform nested stack7 finalquality on common held5890; all six endpoints retained.",
+  "baseline_id": "20260908_nested_seven_producers_r02/stack7",
+  "created_at": "2026-09-10T00:55:25.800935+00:00",
+  "updated_at": "2026-09-10T01:11:16.998862+00:00",
+  "state": "rejected",
+  "execution_status": "completed",
+  "protocol": [
+    "Fixed all6 endpoints on5890 IDs disjoint from expert train/cal/screen; no new fitting, thresholds or blend search.",
+    "Expert train1553/cal500 differs from nested stack7 producer/meta fit sets; this is descriptive held-prediction replacement utility, not a causal training comparison.",
+    "5890 labels and uniform preference have research history; no pristine validation or LB claim.",
+    "Ten final stack7 defect binaries preserved exactly; quality-only delta equals10 times quality F1 delta."
+  ],
+  "provenance": {
+    "runner": "scripts/compare_quality_experts_stack7.py",
+    "runner_sha256": "8751a2909468586f12baff9450ac7243541fac166c789d90bf329c325dfe7ab9",
+    "config": "experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/config.json",
+    "config_sha256": "cee3a639b8e13047c1fa444dd30c2afaee90fc043cab491f96672aa511db0aa9",
+    "seeds": [
+      42,
+      43
+    ],
+    "completion_audit_sha256": {
+      "experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/independent_audit/audit.py": "fa990b60dac1413a586bc24767aa32502307ceb99d29cb96a673457d57f52940",
+      "experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/independent_audit/results.json": "7b1b04f947ed28cb4a333bed57f52dc307c5fccff02e41214bff34dac0eb00e6",
+      "experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/independent_audit/REPORT.md": "6df48b20121d895547ec5027536e5ce0c04dd62933ef449865167a786562269a"
+    }
+  },
+  "artifacts": {
+    "command": "experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/command.txt",
+    "config": "experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/config.json",
+    "results": "experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/output/results.json",
+    "report": "experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/REPORT.md",
+    "independent_audit": "experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/independent_audit/results.json"
+  },
+  "planned_artifacts": {},
+  "decision": "Reject all six direct small-expert quality replacements in stack7; every fixed5890 delta and conditional interval is negative.",
+  "observations": [
+    "Reject all six direct small-expert quality replacements in stack7; every fixed5890 delta and conditional interval is negative."
+  ],
+  "audit_status": "PASS"
+}

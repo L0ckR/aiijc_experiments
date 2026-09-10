@@ -1,0 +1,52 @@
+{
+  "id": "20260910_component_semantic_global_r02",
+  "family": "dino",
+  "kind": "single",
+  "state": "rejected",
+  "execution_status": "completed",
+  "recovery_of": "20260910_component_semantic_global_r01",
+  "reason": "r01 failed before any fit because its local newline-separated IDs hash did not match the canonical compact-JSON ids_sha256 recorded by the saved train1553 scaler.",
+  "unchanged_protocol": "Model, frozen inputs, three arms, training, calibration and evaluation are exactly r01. r02 only delegates IDs hashing to src.nested_seven_contract.ids_sha256 and uses fresh output/model paths.",
+  "artifacts": {
+    "r01_failure": "experiments/dino/reports/20260910_component_semantic_global_r01/failure_r01.json",
+    "config": "experiments/dino/reports/20260910_component_semantic_global_r01/config_r02.json",
+    "command": "experiments/dino/reports/20260910_component_semantic_global_r01/command_r02.txt",
+    "runner": "scripts/train_component_semantic_global_r02.py",
+    "tests": "tests/test_component_semantic_global_r02.py",
+    "runtime_snapshot": "experiments/dino/reports/20260910_component_semantic_global_r01/runtime_r02.json",
+    "results": "experiments/dino/reports/20260910_component_semantic_global_r01/output_r02/results.json",
+    "report": "experiments/dino/reports/20260910_component_semantic_global_r01/REPORT.md",
+    "output": "experiments/dino/reports/20260910_component_semantic_global_r01/output_r02",
+    "models": "experiments/dino/models/20260910_component_semantic_global_r02",
+    "independent_audit": "experiments/dino/reports/20260910_component_semantic_global_r01/independent_audit_r02/results.json"
+  },
+  "planned_artifacts": {},
+  "updated_at": "2026-09-10T01:27:27.942120+00:00",
+  "observations": [
+    "Reject this component fusion recipe for promotion or costly extension: part−whole is negative for both seeds; preserve earlier DINO-only evidence and descriptive whole−zero gains."
+  ],
+  "decision": "Reject this component fusion recipe for promotion or costly extension: part−whole is negative for both seeds; preserve earlier DINO-only evidence and descriptive whole−zero gains.",
+  "protocol": {
+    "data": "Fixed 1553/500/1021 manifest and completed frozen component embedding cache.",
+    "inputs": "All arms receive the same six global views: per-view L2 DINO1536 + SigLIP2304, concatenated and divided by sqrt(2); same train1553-only standardized 766 geometry, relations, slot and visibility masks.",
+    "arms": {
+      "zero": "all nine part visual tokens zero; relation/mask inputs remain unchanged.",
+      "whole": "Nine DINO descriptors formed from whole-object gray views with original component visibility weights.",
+      "part": "nine own-framed component DINO tokens."
+    },
+    "model": "New ComponentSemanticGlobalHead with separate 3840-D global and 1536-D part projections; width128, same transformer/rest architecture across arms.",
+    "training": "B64, 40 fixed epochs/orders, AdamW 5e-4 weight decay .01, cosine40, BCE sqrt positive class weights clipped [.75,6], gradient clip5, CPU4, seeds42/43; same initialization/orders/dropout RNG per seed across arms.",
+    "calibration": "v2 block calibration on calibration500 after all six raw/reload tensors are saved; all recipes/binaries freeze before screen metrics.",
+    "evaluation": "screen1021 all-target score, raw/reconciled AP, F1 and TP/FP/FN; fixed comparisons part-whole, part-zero and whole-zero by seed.",
+    "recovery": "r02 changes only ID-hash serialization to the canonical contract; original r01 did not start any fit."
+  },
+  "audit_status": "PASS",
+  "provenance": {
+    "completion_audit_sha256": {
+      "experiments/dino/reports/20260910_component_semantic_global_r01/independent_audit_r02/audit.py": "43ed883af8e9810779706f524a0206e314a4ee97ef21dab0d674b88c737c284b",
+      "experiments/dino/reports/20260910_component_semantic_global_r01/independent_audit_r02/config.json": "25fd7acbda7d32bb8dafffb66e97d88854ece3709b4cd1e6d9dbdf3a62f0fca0",
+      "experiments/dino/reports/20260910_component_semantic_global_r01/independent_audit_r02/results.json": "eb7b9f5b935931b3c5936f13e8525aefe5945f35e88a9675c9f7433c7ca8c03c",
+      "experiments/dino/reports/20260910_component_semantic_global_r01/independent_audit_r02/REPORT.md": "7bf0ee183711996ed03a717d1c343ddc179e640fb07abaa542909359b7c196b4"
+    }
+  }
+}

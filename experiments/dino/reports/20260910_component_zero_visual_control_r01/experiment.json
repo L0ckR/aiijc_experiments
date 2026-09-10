@@ -1,0 +1,48 @@
+{
+  "id": "20260910_component_zero_visual_control_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Measure whether isolated component visual tokens add value beyond organizer RGB with unchanged geometry, relations and masks by training the same architecture with all nine extra visual tokens set to zero.",
+  "baseline_id": "20260910_component_context_streaming_r02/full_r03/full",
+  "created_at": "2026-09-10T00:52:38.779221+00:00",
+  "updated_at": "2026-09-10T01:11:16.998862+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "inputs": "Uses the completed r03 encoder artifact. Organizer RGB features, geometry, relation metadata, slot masks and visual-valid masks are retained; only all nine extra component visual tokens are zero.",
+    "training": "Exactly 2 fits (zero seed42/43), ComponentContextHead, B64, 40 epochs, AdamW 5e-4 WD.01, cosine schedule and existing r03 fixed 40 orders. The saved existing initial state SHA and control/candidate order equality are asserted before fit.",
+    "calibration": "For each seed, its final raw cal+screen tensor and exact CPU reload are persisted before that seed’s calibration500-only block-v2 recipe and screen evaluation. Seed 43 does not read or use seed 42 metrics; no HPO or between-seed selection occurs.",
+    "comparison": "Existing whole and isolated-part r03 results are pinned references; not retrained."
+  },
+  "provenance": {
+    "runner": "scripts/train_component_zero_visual_control_r01.py",
+    "runner_sha256": "5749c3861dfed2ac7221ccfae08dd80059693d093e54156520098c0570f5c068",
+    "config": "experiments/dino/reports/20260910_component_zero_visual_control_r01/config.json",
+    "command": "experiments/dino/reports/20260910_component_zero_visual_control_r01/command.txt",
+    "tests": "tests/test_component_zero_visual_control.py",
+    "tests_sha256": "032790140c56c88506dc67a4623c6366ce66f0d3538260b6081c05c6c4f6cafa",
+    "completion_audit_sha256": {
+      "experiments/dino/reports/20260910_component_zero_visual_control_r01/independent_audit/audit.py": "53f4e9b39b11d39477385263540d5ce41e5b68cf239249ef86f3e37e0ee13426",
+      "experiments/dino/reports/20260910_component_zero_visual_control_r01/independent_audit/results.json": "d2c6097d3ec7654fe4b513263186c3fe75c6b1cb37d758f04367731dafbbec5f",
+      "experiments/dino/reports/20260910_component_zero_visual_control_r01/independent_audit/REPORT.md": "941f418715594cb16b33cbb2b36c820c70d53839926b1043cdf7e6d01653ccf3"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_component_zero_visual_control_r01/config.json",
+    "command": "experiments/dino/reports/20260910_component_zero_visual_control_r01/command.txt",
+    "runner": "scripts/train_component_zero_visual_control_r01.py",
+    "results": "experiments/dino/reports/20260910_component_zero_visual_control_r01/output/results.json",
+    "report": "experiments/dino/reports/20260910_component_zero_visual_control_r01/REPORT.md",
+    "log": "experiments/dino/reports/20260910_component_zero_visual_control_r01/train.log",
+    "models": "experiments/dino/models/20260910_component_zero_visual_control_r01",
+    "independent_audit": "experiments/dino/reports/20260910_component_zero_visual_control_r01/independent_audit/results.json"
+  },
+  "planned_artifacts": {},
+  "observations": [
+    "Clarification: raw/replay staging is per seed, matching the existing component-head execution contract, rather than a cross-seed raw-freeze gate.",
+    "Retain component visual branch for fixed stronger-global comparison; part > whole > zero both seeds, intervals cross zero.",
+    "Executed runner retains one trailing space at line62 to preserve its pinned source bytes. All other staged changes pass git diff --check; no executable or model change was made for whitespace."
+  ],
+  "decision": "Retain component visual branch for fixed stronger-global comparison; part > whole > zero both seeds, intervals cross zero.",
+  "audit_status": "PASS"
+}

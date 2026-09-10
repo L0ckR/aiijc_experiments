@@ -1,0 +1,61 @@
+{
+  "id": "20260910_component_semantic_global_r02",
+  "config_path": "experiments/dino/reports/20260910_component_semantic_global_r01/config_r02.json",
+  "output": "experiments/dino/reports/20260910_component_semantic_global_r01/output_r02",
+  "models": "experiments/dino/models/20260910_component_semantic_global_r02",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "data_root": "data/AIC_data",
+  "preprocessing": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/preprocessing.json",
+  "encoder_config": "experiments/dino/reports/20260910_component_embedding_streaming_r02/full_config.json",
+  "encoder_runner": "scripts/extract_component_embeddings_streaming_r02.py",
+  "encoder_complete": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_streaming_r02/complete.json",
+  "dino_cache": "data/dinov2_b336/train.npy",
+  "dino_ids": "data/dinov2_b336/train_ids.csv",
+  "siglip_cache": "data/siglip2_so400m384/train.npy",
+  "siglip_ids": "data/siglip2_so400m384/train_ids.csv",
+  "recipe": {
+    "epochs": 40,
+    "batch_size": 64,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "threads": 4,
+    "width": 128,
+    "seeds": [
+      42,
+      43
+    ],
+    "arms": [
+      "zero",
+      "whole",
+      "part"
+    ]
+  },
+  "input_sha256": {
+    "src/component_semantic_global_head.py": "6eabb47a68fee95b78af0388831bd1291f0375401f340e9b8bedae9587b20881",
+    "src/component_context_head.py": "4e30ccfd69a35adc2bafdb96d69419bb78c3c90dcce1351337333a6e3e476dba",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "scripts/evaluate_dino_dense_depth_extended.py": "173ac7cb14548e3d35785b8590a2a688b2c98312b34f27c50b5323ff6e6291c7",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/preprocessing.json": "c682fb1592b1b07e47a4a6c531ca26d312234e821f4e9682b54f9df4c8a7fb37",
+    "experiments/dino/reports/20260910_component_embedding_streaming_r02/full_config.json": "2f8369d75848eb34040da53804f86ad6237955617585e6d6ef330bda76d30aa7",
+    "scripts/extract_component_embeddings_streaming_r02.py": "c0d6454308ea14276b4027f4b9c17c802fd2eea2da6de437db9e6bd90a01d320",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_streaming_r02/complete.json": "e1f78eb3f4c4932181725f58a830fa0c3f88aced04d4699f4d68ab935e4c010f",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "tests/test_component_semantic_global_head.py": "f128d2ea08ec7c9b728159fef4e9edb7ac2d43c4b5b357b6478aa071ecc41cda",
+    "scripts/train_component_semantic_global_r02.py": "cda43da35fa82838fde68ae523b128d72d30a25d400a399ce002bb05eec943c9",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "tests/test_component_semantic_global_r02.py": "4a4de0303ab13c10e8f9a2cd2982e225e90c63cfba9ea10bbdb45b3a0531fdff"
+  }
+}

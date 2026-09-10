@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "rows": 5890,
+  "canonical_ids_labels_exact": true,
+  "full_stack_replay_exact": true,
+  "all6_scores_confusions_exact": true,
+  "all6_defects10_exact": true,
+  "baseline_quality": {
+    "tp": 640,
+    "fp": 280,
+    "fn": 261,
+    "tn": 4709
+  },
+  "records": [
+    {
+      "seed": 42,
+      "arm": "uniform",
+      "metrics": {
+        "quality_f1": 0.6690537084398976,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.718243525776233
+      },
+      "delta_score": -0.3385678030255157,
+      "quality": {
+        "tp": 654,
+        "fp": 400,
+        "fn": 247,
+        "tn": 4589
+      },
+      "defects10_exact": true,
+      "bootstrap_ci95": [
+        -0.5514637204998681,
+        -0.10745968986279957
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "good_x2",
+      "metrics": {
+        "quality_f1": 0.6467780429594272,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.49548687097153
+      },
+      "delta_score": -0.561324457830219,
+      "quality": {
+        "tp": 542,
+        "fp": 233,
+        "fn": 359,
+        "tn": 4756
+      },
+      "defects10_exact": true,
+      "bootstrap_ci95": [
+        -0.823409074480296,
+        -0.3162426159264268
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "rare_good",
+      "metrics": {
+        "quality_f1": 0.6659815005138746,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.687521446516001
+      },
+      "delta_score": -0.3692898822857469,
+      "quality": {
+        "tp": 648,
+        "fp": 397,
+        "fn": 253,
+        "tn": 4592
+      },
+      "defects10_exact": true,
+      "bootstrap_ci95": [
+        -0.5959474286247173,
+        -0.1361123506817677
+      ]
+    },
+    {
+      "seed": 43,
+      "arm": "uniform",
+      "metrics": {
+        "quality_f1": 0.6684155299055614,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.711861740432871
+      },
+      "delta_score": -0.3449495883688769,
+      "quality": {
+        "tp": 637,
+        "fp": 368,
+        "fn": 264,
+        "tn": 4621
+      },
+      "defects10_exact": true,
+      "bootstrap_ci95": [
+        -0.5672522765964337,
+        -0.11407090077696576
+      ]
+    },
+    {
+      "seed": 43,
+      "arm": "good_x2",
+      "metrics": {
+        "quality_f1": 0.6656534954407295,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.68424139578455
+      },
+      "delta_score": -0.3725699330171981,
+      "quality": {
+        "tp": 657,
+        "fp": 416,
+        "fn": 244,
+        "tn": 4573
+      },
+      "defects10_exact": true,
+      "bootstrap_ci95": [
+        -0.5849620452822016,
+        -0.1390597936790457
+      ]
+    },
+    {
+      "seed": 43,
+      "arm": "rare_good",
+      "metrics": {
+        "quality_f1": 0.6748768472906403,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.77647491428366
+      },
+      "delta_score": -0.28033641451808755,
+      "quality": {
+        "tp": 685,
+        "fp": 444,
+        "fn": 216,
+        "tn": 4545
+      },
+      "defects10_exact": true,
+      "bootstrap_ci95": [
+        -0.49671104031217383,
+        -0.050001312919346515
+      ]
+    }
+  ],
+  "results_sha256": "61fa23f547647147abd77cd1c6e56e346645ac8f468231cd19318b83322ed50f",
+  "splices_sha256": "a391dbec4aadd091de95e2a00e9e2eab02ab20b4f590614d313d1276871f0ffd",
+  "limitations": "Fixed saved endpoints on reused labels; no fitting, selection, or LB claim."
+}

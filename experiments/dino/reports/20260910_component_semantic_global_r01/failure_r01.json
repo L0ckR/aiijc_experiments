@@ -1,0 +1,8 @@
+{
+  "status": "failed_before_fit",
+  "fits_started": 0,
+  "failure": "ValueError: geometry scaler train1553",
+  "cause": "r01 serialized the manifest IDs with newline joining, while the saved preprocessing and canonical nested producer use JSON-compact ids_sha256.",
+  "evidence": "experiments/dino/reports/20260910_component_semantic_global_r01/train.log",
+  "recovery": "r02 imports src.nested_seven_contract.ids_sha256 through a local wrapper; model, inputs, recipe, and evaluation are unchanged."
+}

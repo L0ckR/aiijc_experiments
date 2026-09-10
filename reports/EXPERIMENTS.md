@@ -1427,3 +1427,27 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - Component visual head r03 completed/auditv2PASS:12.620729→12.767018 and12.314855→12.663415, Δ+.146289/+.348559; both conditionalCI include0. Retain for incremental control, no production/LB claim. [Report](../experiments/dino/reports/20260910_component_context_streaming_r02/full_r03/REPORT.md).
 
 - Frozen quality5890 completed/auditPASS: uniform externalDINO Δ+.116178/+.226148, conditionalCI[-.075668,.303940]/[.023149,.438036]. Weights vsuniform: x2−.222757/−.027620, rare−.030722/+.064613. Retain separateuniformexpert, no weighted or production promotion. [Report](../experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/REPORT.md).
+
+- [20260910_quality_expert_stack7_fixed_r01](../experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/experiment.json): prepared; exact source/input pins checked, config `cee3a639b8e13047c1fa444dd30c2afaee90fc043cab491f96672aa511db0aa9`. No new score yet.
+
+- [20260910_component_zero_visual_control_r01](../experiments/dino/reports/20260910_component_zero_visual_control_r01/experiment.json): prepared; exact source/input pins checked, config `b79072cc886111f2dbd48d1fafd24471a3d8c02bd678ced3f91e99d3814bed47`. No new score yet.
+
+- [20260910_quality_outer_split_expert_r01](../experiments/dino/reports/20260910_quality_outer_split_expert_r01/experiment.json): prepared; all static pins verified, config `36938fda8c8b79a08c1bac0d24f2fcdc80bf7ede89910f349122254cc8f8100d`. Six uniform quality fits on original three outer dev/cal/held splits × seeds42/43. Same stack7 defect binaries, per-dev scalers, all-six raw before calibration, no new score yet.
+
+- Fixed5890 quality experts versus stack7 completed/auditPASS: all six direct replacements negative; uniform Δ−0.338568/−0.344950 with CI below0. Rejected. [Report](../experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/REPORT.md).
+
+- Component zero visual two fits completed48.19s/auditPASS: zero12.401060/12.202698; whole12.620729/12.314855; part12.767018/12.663415. Part−zero +.365958/+.460717, CI includes0 bothseeds. [Report](../experiments/dino/reports/20260910_component_zero_visual_control_r01/REPORT.md).
+
+- Outer uniform quality six fits completed37.77s: score13.913035/13.885164 versus matched stack7 14.252818, Δ−.339783/−.367654. All ten defect bits exact; rejected direct replacement, completion audit pending. [Report](../experiments/dino/reports/20260910_quality_outer_split_expert_r01/REPORT.md).
+
+- [20260910_component_semantic_global_r01](../experiments/dino/reports/20260910_component_semantic_global_r01/experiment.json): prepared; all static pins verified, config `bd09a572835b5a2a0d78bea8dd6c570b34af394b4220da576251aca643602eeb`. Fixed joint11-output semantic globals + component zero/whole/part six-fit ablation; same architecture and 40 epochs, all6 raw before cal, no new score yet.
+
+- Component semantic global r01 stopped before any fit at scaler training-ID hash contract. Source/config/log preserved; equivalent ID serialization fix in preparation, no score.
+
+- [20260910_component_semantic_global_r02](../experiments/dino/reports/20260910_component_semantic_global_r01/RECOVERY_R02.json): recovery prepared; all static pins verified, config `363e49e7efaebdbaea16da4d70a2e681337a95d6af799ec6baf87f6402cff7b3`. Correct canonical serialization of unchanged training IDs; same six-fit recipe, fresh outputs/models; r01 failure retained.
+
+- Outer quality completion audit v3 PASS: all six cal/held raw arrays exact under original CPU4/B64; dev-only scalers and all binary/metric replay exact. Conditional CI deltas [−.493952,−.179814]/[−.531739,−.206315]. Auditor v1 dtype failure and v2 thread/tolerance issue preserved; producer unchanged. [Audit](../experiments/dino/reports/20260910_quality_outer_split_expert_r01/independent_audit_v3/REPORT.md).
+
+- Component semantic global r02 completed six fits146.69s: zero12.990041/13.005710, whole13.427906/13.304133, part13.046932/13.042166. Part−whole −.380974/−.261967, part−zero +.056891/+.036455. Reject this recipe for promotion, preserve prior DINO-only part positives; audit pending. [Report](../experiments/dino/reports/20260910_component_semantic_global_r01/REPORT.md).
+
+- Semantic component r02 independent audit PASS: all6 raw replays exact; independent NumPy score agrees to1.78e-15. Part−whole conditional CI [−.807665,+.052678]/[−.637531,+.103667], no demonstrated gain. No promotion/refit/submission. [Audit](../experiments/dino/reports/20260910_component_semantic_global_r01/independent_audit_r02/REPORT.md).

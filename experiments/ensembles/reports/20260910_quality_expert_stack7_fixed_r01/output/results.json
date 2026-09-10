@@ -1,0 +1,450 @@
+{
+  "status": "completed",
+  "full_stack_replay": {
+    "quality_f1": 0.721584984358707,
+    "defects_f1": 0.7036968257106615,
+    "score": 14.252818100693684
+  },
+  "rows": 5890,
+  "baseline": {
+    "quality_f1": 0.7029104887424492,
+    "defects_f1": 0.7027706441377256,
+    "score": 14.056811328801748
+  },
+  "baseline_quality": {
+    "tp": 640,
+    "fp": 280,
+    "fn": 261,
+    "tn": 4709
+  },
+  "records": [
+    {
+      "seed": 42,
+      "arm": "uniform",
+      "metrics": {
+        "quality_f1": 0.6690537084398976,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.718243525776233
+      },
+      "delta_score": -0.3385678030255157,
+      "quality": {
+        "tp": 654,
+        "fp": 400,
+        "fn": 247,
+        "tn": 4589
+      },
+      "bootstrap": {
+        "replicates": 2000,
+        "seed": 20260910,
+        "ci95": [
+          -0.5514637204998681,
+          -0.10745968986279957
+        ],
+        "conditional_on_fixed_predictions": true
+      },
+      "ten_stack_defects_exact": true,
+      "per_outer_fold": {
+        "0": {
+          "rows": 3003,
+          "candidate": {
+            "quality_f1": 0.6639344262295082,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.696585241294184
+          },
+          "baseline": {
+            "quality_f1": 0.6922183507549361,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.979424486548462
+          },
+          "delta_score": -0.2828392452542783
+        },
+        "1": {
+          "rows": 1444,
+          "candidate": {
+            "quality_f1": 0.6773547094188377,
+            "defects_f1": 0.6991299793166733,
+            "score": 13.764846887355109
+          },
+          "baseline": {
+            "quality_f1": 0.7186858316221766,
+            "defects_f1": 0.6991299793166733,
+            "score": 14.178158109388498
+          },
+          "delta_score": -0.4133112220333892
+        },
+        "2": {
+          "rows": 1443,
+          "candidate": {
+            "quality_f1": 0.6708333333333333,
+            "defects_f1": 0.6989153969502525,
+            "score": 13.697487302835858
+          },
+          "baseline": {
+            "quality_f1": 0.7061310782241015,
+            "defects_f1": 0.6989153969502525,
+            "score": 14.05046475174354
+          },
+          "delta_score": -0.3529774489076818
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "good_x2",
+      "metrics": {
+        "quality_f1": 0.6467780429594272,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.49548687097153
+      },
+      "delta_score": -0.561324457830219,
+      "quality": {
+        "tp": 542,
+        "fp": 233,
+        "fn": 359,
+        "tn": 4756
+      },
+      "bootstrap": {
+        "replicates": 2000,
+        "seed": 20260910,
+        "ci95": [
+          -0.823409074480296,
+          -0.3162426159264268
+        ],
+        "conditional_on_fixed_predictions": true
+      },
+      "ten_stack_defects_exact": true,
+      "per_outer_fold": {
+        "0": {
+          "rows": 3003,
+          "candidate": {
+            "quality_f1": 0.6348448687350835,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.405689666349936
+          },
+          "baseline": {
+            "quality_f1": 0.6922183507549361,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.979424486548462
+          },
+          "delta_score": -0.573734820198526
+        },
+        "1": {
+          "rows": 1444,
+          "candidate": {
+            "quality_f1": 0.6666666666666666,
+            "defects_f1": 0.6991299793166733,
+            "score": 13.6579664598334
+          },
+          "baseline": {
+            "quality_f1": 0.7186858316221766,
+            "defects_f1": 0.6991299793166733,
+            "score": 14.178158109388498
+          },
+          "delta_score": -0.5201916495550982
+        },
+        "2": {
+          "rows": 1443,
+          "candidate": {
+            "quality_f1": 0.6502463054187192,
+            "defects_f1": 0.6989153969502525,
+            "score": 13.491617023689717
+          },
+          "baseline": {
+            "quality_f1": 0.7061310782241015,
+            "defects_f1": 0.6989153969502525,
+            "score": 14.05046475174354
+          },
+          "delta_score": -0.5588477280538235
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "rare_good",
+      "metrics": {
+        "quality_f1": 0.6659815005138746,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.687521446516001
+      },
+      "delta_score": -0.3692898822857469,
+      "quality": {
+        "tp": 648,
+        "fp": 397,
+        "fn": 253,
+        "tn": 4592
+      },
+      "bootstrap": {
+        "replicates": 2000,
+        "seed": 20260910,
+        "ci95": [
+          -0.5959474286247173,
+          -0.1361123506817677
+        ],
+        "conditional_on_fixed_predictions": true
+      },
+      "ten_stack_defects_exact": true,
+      "per_outer_fold": {
+        "0": {
+          "rows": 3003,
+          "candidate": {
+            "quality_f1": 0.6584615384615384,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.641856363614483
+          },
+          "baseline": {
+            "quality_f1": 0.6922183507549361,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.979424486548462
+          },
+          "delta_score": -0.33756812293397864
+        },
+        "1": {
+          "rows": 1444,
+          "candidate": {
+            "quality_f1": 0.680161943319838,
+            "defects_f1": 0.6991299793166733,
+            "score": 13.792919226365115
+          },
+          "baseline": {
+            "quality_f1": 0.7186858316221766,
+            "defects_f1": 0.6991299793166733,
+            "score": 14.178158109388498
+          },
+          "delta_score": -0.3852388830233835
+        },
+        "2": {
+          "rows": 1443,
+          "candidate": {
+            "quality_f1": 0.6666666666666666,
+            "defects_f1": 0.6989153969502525,
+            "score": 13.655820636169192
+          },
+          "baseline": {
+            "quality_f1": 0.7061310782241015,
+            "defects_f1": 0.6989153969502525,
+            "score": 14.05046475174354
+          },
+          "delta_score": -0.39464411557434786
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "uniform",
+      "metrics": {
+        "quality_f1": 0.6684155299055614,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.711861740432871
+      },
+      "delta_score": -0.3449495883688769,
+      "quality": {
+        "tp": 637,
+        "fp": 368,
+        "fn": 264,
+        "tn": 4621
+      },
+      "bootstrap": {
+        "replicates": 2000,
+        "seed": 20260910,
+        "ci95": [
+          -0.5672522765964337,
+          -0.11407090077696576
+        ],
+        "conditional_on_fixed_predictions": true
+      },
+      "ten_stack_defects_exact": true,
+      "per_outer_fold": {
+        "0": {
+          "rows": 3003,
+          "candidate": {
+            "quality_f1": 0.6505771248688352,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.563012227687455
+          },
+          "baseline": {
+            "quality_f1": 0.6922183507549361,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.979424486548462
+          },
+          "delta_score": -0.41641225886100663
+        },
+        "1": {
+          "rows": 1444,
+          "candidate": {
+            "quality_f1": 0.6818181818181818,
+            "defects_f1": 0.6991299793166733,
+            "score": 13.80948161134855
+          },
+          "baseline": {
+            "quality_f1": 0.7186858316221766,
+            "defects_f1": 0.6991299793166733,
+            "score": 14.178158109388498
+          },
+          "delta_score": -0.36867649803994773
+        },
+        "2": {
+          "rows": 1443,
+          "candidate": {
+            "quality_f1": 0.6908315565031983,
+            "defects_f1": 0.6989153969502525,
+            "score": 13.897469534534508
+          },
+          "baseline": {
+            "quality_f1": 0.7061310782241015,
+            "defects_f1": 0.6989153969502525,
+            "score": 14.05046475174354
+          },
+          "delta_score": -0.15299521720903186
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "good_x2",
+      "metrics": {
+        "quality_f1": 0.6656534954407295,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.68424139578455
+      },
+      "delta_score": -0.3725699330171981,
+      "quality": {
+        "tp": 657,
+        "fp": 416,
+        "fn": 244,
+        "tn": 4573
+      },
+      "bootstrap": {
+        "replicates": 2000,
+        "seed": 20260910,
+        "ci95": [
+          -0.5849620452822016,
+          -0.1390597936790457
+        ],
+        "conditional_on_fixed_predictions": true
+      },
+      "ten_stack_defects_exact": true,
+      "per_outer_fold": {
+        "0": {
+          "rows": 3003,
+          "candidate": {
+            "quality_f1": 0.6578947368421053,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.636188347420152
+          },
+          "baseline": {
+            "quality_f1": 0.6922183507549361,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.979424486548462
+          },
+          "delta_score": -0.34323613912830986
+        },
+        "1": {
+          "rows": 1444,
+          "candidate": {
+            "quality_f1": 0.6746506986027944,
+            "defects_f1": 0.6991299793166733,
+            "score": 13.737806779194678
+          },
+          "baseline": {
+            "quality_f1": 0.7186858316221766,
+            "defects_f1": 0.6991299793166733,
+            "score": 14.178158109388498
+          },
+          "delta_score": -0.44035133019382044
+        },
+        "2": {
+          "rows": 1443,
+          "candidate": {
+            "quality_f1": 0.6721649484536083,
+            "defects_f1": 0.6989153969502525,
+            "score": 13.710803454038608
+          },
+          "baseline": {
+            "quality_f1": 0.7061310782241015,
+            "defects_f1": 0.6989153969502525,
+            "score": 14.05046475174354
+          },
+          "delta_score": -0.33966129770493225
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "rare_good",
+      "metrics": {
+        "quality_f1": 0.6748768472906403,
+        "defects_f1": 0.7027706441377256,
+        "score": 13.77647491428366
+      },
+      "delta_score": -0.28033641451808755,
+      "quality": {
+        "tp": 685,
+        "fp": 444,
+        "fn": 216,
+        "tn": 4545
+      },
+      "bootstrap": {
+        "replicates": 2000,
+        "seed": 20260910,
+        "ci95": [
+          -0.49671104031217383,
+          -0.050001312919346515
+        ],
+        "conditional_on_fixed_predictions": true
+      },
+      "ten_stack_defects_exact": true,
+      "per_outer_fold": {
+        "0": {
+          "rows": 3003,
+          "candidate": {
+            "quality_f1": 0.6745098039215687,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.802339018214788
+          },
+          "baseline": {
+            "quality_f1": 0.6922183507549361,
+            "defects_f1": 0.7057240978999101,
+            "score": 13.979424486548462
+          },
+          "delta_score": -0.177085468333674
+        },
+        "1": {
+          "rows": 1444,
+          "candidate": {
+            "quality_f1": 0.6744639376218323,
+            "defects_f1": 0.6991299793166733,
+            "score": 13.735939169385055
+          },
+          "baseline": {
+            "quality_f1": 0.7186858316221766,
+            "defects_f1": 0.6991299793166733,
+            "score": 14.178158109388498
+          },
+          "delta_score": -0.44221894000344264
+        },
+        "2": {
+          "rows": 1443,
+          "candidate": {
+            "quality_f1": 0.676056338028169,
+            "defects_f1": 0.6989153969502525,
+            "score": 13.749717349784216
+          },
+          "baseline": {
+            "quality_f1": 0.7061310782241015,
+            "defects_f1": 0.6989153969502525,
+            "score": 14.05046475174354
+          },
+          "delta_score": -0.3007474019593239
+        }
+      }
+    }
+  ],
+  "config_sha256": "cee3a639b8e13047c1fa444dd30c2afaee90fc043cab491f96672aa511db0aa9",
+  "fixed_splices_sha256": "a391dbec4aadd091de95e2a00e9e2eab02ab20b4f590614d313d1276871f0ffd",
+  "limitations": [
+    "Fixed all6 endpoints on5890 IDs disjoint from expert train/cal/screen; no new fitting, thresholds or blend search.",
+    "Expert train1553/cal500 differs from nested stack7 producer/meta fit sets; this is descriptive held-prediction replacement utility, not a causal training comparison.",
+    "5890 labels and uniform preference have research history; no pristine validation or LB claim.",
+    "Ten final stack7 defect binaries preserved exactly; quality-only delta equals10 times quality F1 delta."
+  ]
+}

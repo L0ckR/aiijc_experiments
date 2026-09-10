@@ -1,0 +1,34 @@
+{
+  "id": "20260910_quality_expert_stack7_fixed_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "experts": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/output_r02/raw_predictions_before_extended_labels.npz",
+  "stack": "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/predictions.npz",
+  "labels": "data/AIC_data/train.csv",
+  "expected_full_stack_score": 14.252818100693684,
+  "output": "experiments/ensembles/reports/20260910_quality_expert_stack7_fixed_r01/output",
+  "arms": [
+    "uniform",
+    "good_x2",
+    "rare_good"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "limitations": [
+    "Fixed all6 endpoints on5890 IDs disjoint from expert train/cal/screen; no new fitting, thresholds or blend search.",
+    "Expert train1553/cal500 differs from nested stack7 producer/meta fit sets; this is descriptive held-prediction replacement utility, not a causal training comparison.",
+    "5890 labels and uniform preference have research history; no pristine validation or LB claim.",
+    "Ten final stack7 defect binaries preserved exactly; quality-only delta equals10 times quality F1 delta."
+  ],
+  "input_sha256": {
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/output_r02/raw_predictions_before_extended_labels.npz": "a4aacc81976d116878a7841dd43d0126887d4dbf4e5632cfd1ac542653736233",
+    "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/predictions.npz": "a4557df5ee20232c30325e266e526ef82140555efb57d46872b8775c26ae51c0",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "scripts/compare_quality_experts_stack7.py": "8751a2909468586f12baff9450ac7243541fac166c789d90bf329c325dfe7ab9",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/output_r02/results.json": "e7143e5632fe1237b4bc607d3f2f64ce36b6cd0565808407c589e549d624251f",
+    "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/results.json": "1d66de49ee59f4082386bd6fa7cf1ca351cb77c0bce7f13f0d5855ff62a3bbdb"
+  }
+}

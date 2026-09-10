@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "records": [
+    {
+      "seed": 42,
+      "arm": "zero",
+      "raw_replay_max_abs": 0.0,
+      "checkpoint_sha256": "9b2bd077777e1b1e038191f7dcf3e12fe7d258b9911cea365e50083b43f05ebd",
+      "manual_score": {
+        "quality_f1": 0.662613981762918,
+        "artefacts_f1": 0.6363901223233107,
+        "score": 12.990041040862288
+      },
+      "manual_vs_sklearn_max_abs": 1.7763568394002505e-15,
+      "exact_all_discrete": true
+    },
+    {
+      "seed": 42,
+      "arm": "whole",
+      "raw_replay_max_abs": 0.0,
+      "checkpoint_sha256": "111c8749d6d9ff7339cddc64819409d1f50481570868dfd2ca929121b63678ea",
+      "manual_score": {
+        "quality_f1": 0.7066246056782335,
+        "artefacts_f1": 0.6361660101159876,
+        "score": 13.42790615794221
+      },
+      "manual_vs_sklearn_max_abs": 0.0,
+      "exact_all_discrete": true
+    },
+    {
+      "seed": 42,
+      "arm": "part",
+      "raw_replay_max_abs": 0.0,
+      "checkpoint_sha256": "27340feff23489e7bc6d50b9e1fc7cbc208cf0d88824a4731935e37c636d9fb7",
+      "manual_score": {
+        "quality_f1": 0.6804123711340206,
+        "artefacts_f1": 0.6242808190562372,
+        "score": 13.046931901902578
+      },
+      "manual_vs_sklearn_max_abs": 0.0,
+      "exact_all_discrete": true
+    },
+    {
+      "seed": 43,
+      "arm": "zero",
+      "raw_replay_max_abs": 0.0,
+      "checkpoint_sha256": "85f747d2455e0c96dab5764beea109771fac830389605454e6415023772c8588",
+      "manual_score": {
+        "quality_f1": 0.6642335766423357,
+        "artefacts_f1": 0.636337466181308,
+        "score": 13.005710428236437
+      },
+      "manual_vs_sklearn_max_abs": 1.1102230246251565e-16,
+      "exact_all_discrete": true
+    },
+    {
+      "seed": 43,
+      "arm": "whole",
+      "raw_replay_max_abs": 0.0,
+      "checkpoint_sha256": "f585e73483c3716a87ddee28c772604fa28e51de859028db85afa50957527376",
+      "manual_score": {
+        "quality_f1": 0.691131498470948,
+        "artefacts_f1": 0.6392818050339476,
+        "score": 13.304133035048956
+      },
+      "manual_vs_sklearn_max_abs": 0.0,
+      "exact_all_discrete": true
+    },
+    {
+      "seed": 43,
+      "arm": "part",
+      "raw_replay_max_abs": 0.0,
+      "checkpoint_sha256": "31841de1bdec233584eb9de469b914bc7a0381b99bbcf9d6d42bbb9a2001ea8f",
+      "manual_score": {
+        "quality_f1": 0.6687116564417178,
+        "artefacts_f1": 0.6355049133297567,
+        "score": 13.042165697714745
+      },
+      "manual_vs_sklearn_max_abs": 0.0,
+      "exact_all_discrete": true
+    }
+  ],
+  "comparisons": {
+    "part-whole_seed42": {
+      "delta": -0.3809742560396323,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20260952,
+        "mean": -0.38013866298788757,
+        "ci95": [
+          -0.8076645347776785,
+          0.052678307011319835
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "part-zero_seed42": {
+      "delta": 0.05689086104029073,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20260952,
+        "mean": 0.06551510789831673,
+        "ci95": [
+          -0.41387173267549365,
+          0.5468019132239104
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "whole-zero_seed42": {
+      "delta": 0.43786511707992304,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20260952,
+        "mean": 0.4456537708862044,
+        "ci95": [
+          0.002834855312125884,
+          0.8964186520878538
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "part-whole_seed43": {
+      "delta": -0.2619673373342106,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20260953,
+        "mean": -0.2599767967793247,
+        "ci95": [
+          -0.6375306461882035,
+          0.1036670689151324
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "part-zero_seed43": {
+      "delta": 0.03645526947830824,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20260953,
+        "mean": 0.03729931136786091,
+        "ci95": [
+          -0.45500236278035283,
+          0.5496740814049241
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "whole-zero_seed43": {
+      "delta": 0.29842260681251886,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20260953,
+        "mean": 0.29727610814718564,
+        "ci95": [
+          -0.2088602136763096,
+          0.8148185013676861
+        ],
+        "conditional_fixed_predictions": true
+      }
+    }
+  }
+}

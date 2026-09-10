@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "rows_replayed": 1521,
+  "records": [
+    {
+      "seed": 42,
+      "checkpoint_sha256": "76243454fa3ab2ce43e0c15000ebed99406e28b6d3b2cff16ac952add7e2ecda",
+      "probability_replay_exact": true,
+      "binary_metrics_ap_exact": true,
+      "initial_and_orders_matched": true
+    },
+    {
+      "seed": 43,
+      "checkpoint_sha256": "189008d391866d85101cc57ec5a4fa9ecd7ff67153c67d3c5b12961d7c542fa2",
+      "probability_replay_exact": true,
+      "binary_metrics_ap_exact": true,
+      "initial_and_orders_matched": true
+    }
+  ],
+  "contrasts": {
+    "42": {
+      "control_minus_zero": {
+        "score_delta": 0.21966928821234433,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20260952,
+          "mean": 0.2177875652532495,
+          "ci95": [
+            -0.24202416771962193,
+            0.7023612622544301
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      },
+      "candidate_minus_zero": {
+        "score_delta": 0.36595809077162755,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20261052,
+          "mean": 0.36350820290047636,
+          "ci95": [
+            -0.13737893451449396,
+            0.88722281315836
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      }
+    },
+    "43": {
+      "control_minus_zero": {
+        "score_delta": 0.11215750417381898,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20260953,
+          "mean": 0.11642998889265811,
+          "ci95": [
+            -0.49078674728747623,
+            0.706137412194092
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      },
+      "candidate_minus_zero": {
+        "score_delta": 0.46071699367438335,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20261053,
+          "mean": 0.46051950714773554,
+          "ci95": [
+            -0.13352264134120717,
+            1.0924525051252625
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      }
+    }
+  },
+  "arm_semantics": {
+    "zero": "organizer RGB + geometry/relations/masks; zero extra group visual tokens",
+    "control": "native whole-object gray group tokens",
+    "candidate": "own-sphere component gray group tokens"
+  },
+  "limitations": "Fixed reused screen, existing whole/part references were not retrained; conditional paired bootstrap."
+}

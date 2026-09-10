@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "raw_replay_exact": true,
+  "held_count_exactly_one": true,
+  "baseline": {
+    "quality_f1": 0.721584984358707,
+    "artefacts_f1": 0.7036968257106615,
+    "score": 14.252818100693684
+  },
+  "records": [
+    {
+      "outer": 0,
+      "seed": 42,
+      "raw_replay_max_abs": 0.0,
+      "all_checks": true
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "raw_replay_max_abs": 0.0,
+      "all_checks": true
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "raw_replay_max_abs": 0.0,
+      "all_checks": true
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "raw_replay_max_abs": 0.0,
+      "all_checks": true
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "raw_replay_max_abs": 0.0,
+      "all_checks": true
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "raw_replay_max_abs": 0.0,
+      "all_checks": true
+    }
+  ],
+  "pooled": {
+    "42": {
+      "quality": {
+        "ap_raw": 0.7350927538843879,
+        "f1": 0.6876066917036531,
+        "tp": 1007,
+        "fp": 550,
+        "fn": 365,
+        "positives": 1372,
+        "binary_positive": 1557
+      },
+      "full_score": {
+        "quality_f1": 0.6876066917036531,
+        "artefacts_f1": 0.7036968257106615,
+        "score": 13.913035174143147
+      },
+      "delta": -0.3397829265505372,
+      "bootstrap": {
+        "replicates": 2000,
+        "seed": 20260952,
+        "ci95": [
+          -0.49395229262255236,
+          -0.17981374014883347
+        ],
+        "mean": -0.33932965657374686,
+        "conditional_on_fixed_predictions": true
+      }
+    },
+    "43": {
+      "quality": {
+        "ap_raw": 0.7410681762626287,
+        "f1": 0.6848196051735874,
+        "tp": 1006,
+        "fp": 560,
+        "fn": 366,
+        "positives": 1372,
+        "binary_positive": 1566
+      },
+      "full_score": {
+        "quality_f1": 0.6848196051735874,
+        "artefacts_f1": 0.7036968257106615,
+        "score": 13.885164308842487
+      },
+      "delta": -0.36765379185119684,
+      "bootstrap": {
+        "replicates": 2000,
+        "seed": 20260953,
+        "ci95": [
+          -0.5317388688918258,
+          -0.20631465655136674
+        ],
+        "mean": -0.36773377493353054,
+        "conditional_on_fixed_predictions": true
+      }
+    }
+  }
+}

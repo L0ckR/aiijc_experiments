@@ -1,0 +1,53 @@
+{
+  "id": "20260910_quality_outer_split_expert_r01",
+  "config_path": "experiments/dino/reports/20260910_quality_outer_split_expert_r01/config.json",
+  "splits": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json",
+  "evaluation_predictions": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/predictions.npz",
+  "labels": "data/AIC_data/train.csv",
+  "data_root": "data/AIC_data",
+  "dino_cache": "data/dinov2_b336/train.npy",
+  "dino_ids": "data/dinov2_b336/train_ids.csv",
+  "siglip_cache": "data/siglip2_so400m384/train.npy",
+  "siglip_ids": "data/siglip2_so400m384/train_ids.csv",
+  "geometry_preprocessing": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/preprocessing.json",
+  "output": "experiments/dino/reports/20260910_quality_outer_split_expert_r01/output",
+  "models": "experiments/dino/models/20260910_quality_outer_split_expert_r01",
+  "baseline_score": 14.252818100693684,
+  "recipe": {
+    "epochs": 8,
+    "batch_size": 64,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "threads": 4,
+    "width": 128,
+    "seeds": [
+      42,
+      43
+    ],
+    "outer_folds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "input_sha256": {
+    "scripts/train_quality_outer_split_expert_r01.py": "b03a917aa4e2ce5925e211c8ab6db601c2c3c7246461e7962f542c688d740e49",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json": "d318973ebeb2fad599e52a3b01f64b727e76f75bc5e79ce73306fd884c0ee9b3",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/predictions.npz": "4466a693717b67a9ebb60a9f71caf0fa58739fe24502ad2b37124699368b7beb",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/preprocessing.json": "c682fb1592b1b07e47a4a6c531ca26d312234e821f4e9682b54f9df4c8a7fb37",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "tests/test_quality_outer_split_expert.py": "3ea9d1b862f8b020c2a2f2a363cd1c10b11032be9565abd451e7df040e7b508a"
+  }
+}
