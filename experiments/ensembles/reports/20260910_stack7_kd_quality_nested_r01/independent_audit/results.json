@@ -1,0 +1,243 @@
+{
+  "status": "passed",
+  "audit_source_sha256": "83fdb7c9095e279c5f28b24fa9b8925e284b521c0b09e3fa32600d7554d98f8e",
+  "producer_source_sha256": "388153f4650c674deb4a5f9c259ce2faf4e87492bbddc9633f0388126f4f6bf7",
+  "producer_config_sha256": "356cf73a391d5429b74cefd453e1b3a57b7025c46948cd027db34357f5416a86",
+  "producer_results_sha256": "c0cef61bc0c7d18566523cc51f326424065a96c6ee2cad2099f521080897c694",
+  "raw_sha256": "52033a2b4895d47962155d77f6886e311f7c25702145f213bcf9df287b007661",
+  "binaries_sha256": "e415464598e9ef662cd66ebe746df724d0c387b9698ecf207d3bcf3b15478772",
+  "recipes_sha256": "c96d0d2e89db09240ff79852bbe231a2d00322faa7ad41084f9b6111f7344ca2",
+  "checks": {
+    "raw_mixtures_exact": 9,
+    "recipes_refit_exact": 9,
+    "quality_binaries_exact": 9,
+    "stack7_defect_bits_exact": 9,
+    "manual_pooled_and_outer_metrics_exact": true
+  },
+  "pooled": {
+    "stack7": {
+      "quality_f1": 0.721584984358707,
+      "artefacts_f1": 0.7036968257106615,
+      "score": 14.252818100693684,
+      "tp": [
+        1020,
+        177,
+        28,
+        757,
+        2263,
+        209,
+        216,
+        40,
+        662,
+        1525,
+        1038
+      ],
+      "fp": [
+        334,
+        412,
+        350,
+        426,
+        474,
+        510,
+        118,
+        88,
+        388,
+        658,
+        467
+      ],
+      "fn": [
+        174,
+        258,
+        79,
+        350,
+        286,
+        335,
+        160,
+        67,
+        274,
+        404,
+        334
+      ]
+    },
+    "seed42": {
+      "quality_f1": 0.7167919799498746,
+      "artefacts_f1": 0.7036968257106615,
+      "score": 14.204888056605363,
+      "tp": [
+        1020,
+        177,
+        28,
+        757,
+        2263,
+        209,
+        216,
+        40,
+        662,
+        1525,
+        1001
+      ],
+      "fp": [
+        334,
+        412,
+        350,
+        426,
+        474,
+        510,
+        118,
+        88,
+        388,
+        658,
+        420
+      ],
+      "fn": [
+        174,
+        258,
+        79,
+        350,
+        286,
+        335,
+        160,
+        67,
+        274,
+        404,
+        371
+      ]
+    },
+    "seed43": {
+      "quality_f1": 0.7266993693062369,
+      "artefacts_f1": 0.7036968257106615,
+      "score": 14.303961950168985,
+      "tp": [
+        1020,
+        177,
+        28,
+        757,
+        2263,
+        209,
+        216,
+        40,
+        662,
+        1525,
+        1037
+      ],
+      "fp": [
+        334,
+        412,
+        350,
+        426,
+        474,
+        510,
+        118,
+        88,
+        388,
+        658,
+        445
+      ],
+      "fn": [
+        174,
+        258,
+        79,
+        350,
+        286,
+        335,
+        160,
+        67,
+        274,
+        404,
+        335
+      ]
+    },
+    "mean42_43": {
+      "quality_f1": 0.7182596291012838,
+      "artefacts_f1": 0.7036968257106615,
+      "score": 14.219564548119452,
+      "tp": [
+        1020,
+        177,
+        28,
+        757,
+        2263,
+        209,
+        216,
+        40,
+        662,
+        1525,
+        1007
+      ],
+      "fp": [
+        334,
+        412,
+        350,
+        426,
+        474,
+        510,
+        118,
+        88,
+        388,
+        658,
+        425
+      ],
+      "fn": [
+        174,
+        258,
+        79,
+        350,
+        286,
+        335,
+        160,
+        67,
+        274,
+        404,
+        365
+      ]
+    }
+  },
+  "score_delta": {
+    "seed42": -0.047930044088321466,
+    "seed43": 0.051143849475300485,
+    "mean42_43": -0.033253552574231904
+  },
+  "primary": "mean42_43",
+  "primary_criterion_met": false,
+  "posthoc_note": "seed43 is positive but is not the predeclared primary and is not promoted.",
+  "held_ap_diagnostic_not_for_selection": {
+    "outer1": {
+      "stack7": {
+        "raw_quality_ap": 0.8201616749470794,
+        "reconciled_quality_ap": 0.8201616749470794,
+        "quality_f1": 0.7462981243830207,
+        "recipe_quality": null
+      },
+      "seed42": {
+        "raw_quality_ap": 0.8244783426329949,
+        "reconciled_quality_ap": 0.8009726295151345,
+        "quality_f1": 0.7334754797441365,
+        "recipe_quality": {
+          "alpha": 0.35000000000000003,
+          "rule": "max",
+          "threshold": 0.5764055388812322
+        }
+      },
+      "seed43": {
+        "raw_quality_ap": 0.8235180727202203,
+        "reconciled_quality_ap": 0.8200668024855591,
+        "quality_f1": 0.7484909456740443,
+        "recipe_quality": {
+          "alpha": 0.65,
+          "rule": "product",
+          "threshold": 0.34561903341706823
+        }
+      },
+      "mean42_43": {
+        "raw_quality_ap": 0.824188036625139,
+        "reconciled_quality_ap": 0.7981638785550476,
+        "quality_f1": 0.7259565667011375,
+        "recipe_quality": {
+          "alpha": 0.30000000000000004,
+          "rule": "max",
+          "threshold": 0.5579511982420151
+        }
+      }
+    }
+  }
+}

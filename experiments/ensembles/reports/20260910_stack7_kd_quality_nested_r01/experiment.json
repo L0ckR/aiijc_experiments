@@ -1,0 +1,44 @@
+{
+  "id": "20260910_stack7_kd_quality_nested_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "state": "historical",
+  "execution_status": "completed",
+  "hypothesis": "Keep observed KD quality gain while preserving exact final Stack7 defects; fixed equal seed averaging and .2 quality-side addition.",
+  "baseline_id": "20260908_nested_seven_producers_r02",
+  "created_at": "2026-09-10T10:37:10.963545+00:00",
+  "updated_at": "2026-09-10T10:49:38.893890+00:00",
+  "protocol": {
+    "metric": "10 positive quality F1 + 10 support-weighted defect F1",
+    "seeds": [
+      42,
+      43
+    ],
+    "primary": "raw mean42_43 then .8/.2 all11 quality-side blend",
+    "calibration": "own outer cal only; three outer-held pooled8964",
+    "candidate_criterion": "primary pooled positive; >=2 positive outers; pooled outer1+2 positive; bothseed pooled nonnegative; CIzero notautomaticveto"
+  },
+  "provenance": {
+    "commit": "150eae397aeccce4366d193ace99a7b3042ddfe3",
+    "source_sha256": "388153f4650c674deb4a5f9c259ce2faf4e87492bbddc9633f0388126f4f6bf7",
+    "config_sha256": "356cf73a391d5429b74cefd453e1b3a57b7025c46948cd027db34357f5416a86",
+    "command": ".venv/bin/python scripts/evaluate_stack7_kd_quality_nested_r01.py --config experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/config.json",
+    "python": "3.12.11",
+    "numpy": "2.5.2",
+    "torch": "2.14.0+cu130",
+    "sklearn": "1.9.0",
+    "terminal_exit_code": 0
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/config.json",
+    "command": "experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/output/results.json",
+    "report": "experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/REPORT.md",
+    "independent_audit": "experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/independent_audit/results.json"
+  },
+  "observations": [
+    "Outer0 already informed quality-only hypothesis; no fresh uncontaminated holdout.",
+    "Exact original KD40 sources, no adapted backbone or source training changes."
+  ],
+  "decision": "Primarymeanfailed; posthocseed43positiveall3outers retained for explicit experimental candidate."
+}

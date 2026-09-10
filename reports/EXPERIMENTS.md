@@ -1,5 +1,11 @@
 # Статус single-model кампании
 
+[Прямой quality-порог KD](../experiments/ensembles/reports/20260910_stack7_kd_direct_quality_r01/experiment.json): completed: primarymean−.000111, итог почти нулевой; положительныевторичныеконтроли сохранены, productionrecipe не заменён.
+
+[Новый quality-кандидат KD43](../experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/experiment.json): completed: полный8964KD43refit, новыйCSV с6изменениямиquality; дефектыточные, независимыйforward669PASS. Локально14.303962(+.051144), posthocseed43; новыйLBнеизвестен.
+
+[Quality-добавка KD с точными дефектами Stack7](../experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/experiment.json): completed: mean14.219565 нижеStack7; seed43posthoc14.303962(+.051144) ивсе3outerположительны; независимыйаудитPASS.
+
 ## Сборка лучшего доступного submission — 10.09.2026
 
 [20260910_best_available_submission_r01](../experiments/ensembles/reports/20260910_best_available_submission_r01/experiment.json): completed. Все10 фиксированных дефектных добавок ухудшают actual Stack7; full11 KD даёт слабый плюс с CI через0, adapted ниже original. Независимый численный аудит PASS. Выдан побайтово точный повторный экспорт полного Stack7, ранее получившего LB14.59367; нового LB или новой модели нет.

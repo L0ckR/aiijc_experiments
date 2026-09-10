@@ -3828,9 +3828,42 @@
       "independent_audit": "experiments/ensembles/reports/20260910_best_available_submission_r01/independent_audit/saved_additions_results.json",
       "submission": "experiments/ensembles/reports/20260910_best_available_submission_r01/submission.csv",
       "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3"
+    },
+    {
+      "id": "20260910_stack7_kd_quality_nested_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T10:37:10.963545+00:00",
+      "updated_at": "2026-09-10T10:49:38.893890+00:00",
+      "report": "experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/experiment.json",
+      "decision": "Primarymeanfailed; posthocseed43positiveall3outers retained for explicit experimental candidate."
+    },
+    {
+      "id": "20260910_stack7_kd_quality_refit_seed43_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T10:43:06.800031+00:00",
+      "updated_at": "2026-09-10T10:49:38.893890+00:00",
+      "report": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/experiment.json",
+      "decision": "Deliver new fully refitted KD43 quality-only CSV; six changed quality cells, defects exact; independent audit PASS; LB unknown."
+    },
+    {
+      "id": "20260910_stack7_kd_direct_quality_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T10:44:42.826735+00:00",
+      "updated_at": "2026-09-10T10:49:38.893890+00:00",
+      "report": "experiments/ensembles/reports/20260910_stack7_kd_direct_quality_r01/experiment.json",
+      "decision": "Primarydirectmeanflat/failed; secondarypositivepointestimates retained, no recipe replacement."
     }
   ],
-  "updated_at": "2026-09-10T10:28:47.581927+00:00",
+  "updated_at": "2026-09-10T10:49:38.893890+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -17788,6 +17821,66 @@
       "protocol": "Reused outer0 held3003; alpha.2; SigLIPcal1985; DINOcommoncal157 diagnostic; seeds42/43. No weight/seed/target selection.",
       "decision": "Retain verified Stack7 full8964 refit; fresh exact re-export. No new model or new LB measurement.",
       "updated_at": "2026-09-10T10:28:47.581927+00:00"
+    },
+    {
+      "id": "20260910_stack7_kd_quality_nested_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/experiment.json",
+      "metric_source": "experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/output/results.json",
+      "metric_key": "pooled.<variant>.score",
+      "scores": {
+        "stack7": 14.252818100693684,
+        "seed42": 14.204888056605363,
+        "seed43": 14.303961950168985,
+        "mean42_43": 14.219564548119452
+      },
+      "primary_passed": false,
+      "decision": "Primarymeanfailed; posthocseed43positiveall3outers retained for explicit experimental candidate.",
+      "updated_at": "2026-09-10T10:49:38.893890+00:00"
+    },
+    {
+      "id": "20260910_stack7_kd_direct_quality_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260910_stack7_kd_direct_quality_r01/experiment.json",
+      "metric_source": "experiments/ensembles/reports/20260910_stack7_kd_direct_quality_r01/output/results.json",
+      "metric_key": "pooled.<variant>.score",
+      "scores": {
+        "stack7": 14.252818100693684,
+        "stack_direct": 14.242592158688336,
+        "seed42_direct": 14.274684060559471,
+        "seed42_baseline_rule": 14.277283649633183,
+        "seed43_direct": 14.290012912045722,
+        "seed43_baseline_rule": 14.294292648211451,
+        "mean42_43_direct": 14.252706836633124,
+        "mean42_43_baseline_rule": 14.284577183780364
+      },
+      "primary_passed": false,
+      "decision": "Primarydirectmeanflat/failed; secondarypositivepointestimates retained, no recipe replacement.",
+      "updated_at": "2026-09-10T10:49:38.893890+00:00"
+    },
+    {
+      "id": "20260910_stack7_kd_quality_refit_seed43_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/experiment.json",
+      "metric_source": "experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/output/results.json",
+      "metric_key": "pooled.seed43.score",
+      "score": 14.303961950168985,
+      "metric_role": "historical nested developmental evidence for selected seed; no new score from full fit",
+      "submission": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/submission_kd43_quality.csv",
+      "submission_sha256": "0a9625a3ab5294f56684c635abf16021069956f5283a6122a8837b8ada76223f",
+      "quality_changed_cells": 6,
+      "defect_changed_cells": 0,
+      "decision": "Deliver new fully refitted KD43 quality-only CSV; six changed quality cells, defects exact; independent audit PASS; LB unknown.",
+      "updated_at": "2026-09-10T10:49:38.893890+00:00"
     }
   ],
   "model_directories": [

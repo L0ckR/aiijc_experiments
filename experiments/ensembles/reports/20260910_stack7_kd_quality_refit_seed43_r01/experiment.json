@@ -1,0 +1,50 @@
+{
+  "id": "20260910_stack7_kd_quality_refit_seed43_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T10:43:06.800031+00:00",
+  "updated_at": "2026-09-10T10:49:38.893890+00:00",
+  "hypothesis": "Exploratory seed43 quality-only addition after positive development point estimates on all3outers; produce genuinely changed candidate.",
+  "baseline_id": "20260909_stack7_full_refit_r01",
+  "protocol": {
+    "selection": "POSTHOC seed43, primary mean42/43 failed; not independent validation",
+    "local_evidence": "20260910_stack7_kd_quality_nested_r01 seed43 14.303961950168985 vs14.252818100693684",
+    "metric": "10 positive quality F1+10 support-weighted defect F1",
+    "training": "All8964; original FrozenViewHeadV2 KD40 seed43,6 frozenSigLIP views+train-fitgeometry,AdamW lr.0005 wd.01 cosine40,T2 loss .5hard+.5T2soft;B64 CPU4",
+    "teacher": "Final Stack7 meta in-sample on all8964 over base7 OOF; training target only, same parent role",
+    "calibration": "Meta crossfit raw + KD ownouterheld raw at.8/.2; fitalltrainlabels only fordeployment; never fullstudenttraining predictions",
+    "inference": "fullStack7test raw all11 mixed.8/.2 student all11 qualityside; final10Stack7defbits exact"
+  },
+  "provenance": {
+    "commit": "150eae397aeccce4366d193ace99a7b3042ddfe3",
+    "command": ".venv/bin/python scripts/refit_stack7_kd_quality_r01.py --config experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/config.json",
+    "source_sha256": "1f2663a5339183787e38d40d9ad8fff132fded5628cf782f82ab12459973ebcd",
+    "config_sha256": "1613d73916c4d82badc98f486acf7a629fe803e59b700ae8217e69193850edb5",
+    "hardware": "CPU4; frozen pretrained descriptors",
+    "path_exception": "largecheckpoints externalWindows artifactstore by established repository convention",
+    "python": "3.12.11",
+    "numpy": "2.5.2",
+    "torch": "2.14.0+cu130",
+    "sklearn": "1.9.0",
+    "terminal_exit_code": 0
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/config.json",
+    "command": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/command.txt",
+    "results": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/output/results.json",
+    "report": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/REPORT.md",
+    "submission": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/submission_kd43_quality.csv",
+    "producer_submission": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/output/submission.csv",
+    "delivery": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/DELIVERY.json",
+    "checkpoint": "/mnt/c/Users/doly2/ai_challenge_artifacts/stack7_kd_quality_refit_seed43_r01/models/kd40_full_seed43.pt",
+    "independent_audit": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/independent_audit/results.json",
+    "train_log": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/train.log"
+  },
+  "decision": "Deliver new fully refitted KD43 quality-only CSV; six changed quality cells, defects exact; independent audit PASS; LB unknown.",
+  "observations": [
+    "Explicit user request authorizes new experimental submission despite uncertainty.",
+    "Positive seed43 point estimate retained; no assertion of confirmed new LB advantage."
+  ]
+}

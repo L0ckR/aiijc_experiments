@@ -1,0 +1,43 @@
+{
+  "calibration": {
+    "schema": "ai_challenge.block_calibration",
+    "version": 2,
+    "target_columns": [
+      "OUTPUT:abstract",
+      "OUTPUT:artifacts",
+      "OUTPUT:intersection",
+      "OUTPUT:lowpoly",
+      "OUTPUT:noisy",
+      "OUTPUT:open",
+      "OUTPUT:partial",
+      "OUTPUT:scale",
+      "OUTPUT:set",
+      "OUTPUT:simple",
+      "OUTPUT:quality"
+    ],
+    "quality": {
+      "alpha": 0.7000000000000001,
+      "rule": "product",
+      "threshold": 0.32863199400665377
+    },
+    "defects": {
+      "thresholds": [
+        0.29120716246066036,
+        0.13414595119556716,
+        0.037142286484431346,
+        0.3129446164898758,
+        0.35007985286285637,
+        0.12718721033281694,
+        0.21092995845963164,
+        0.11276601128700088,
+        0.35131780962099013,
+        0.35592599119974944
+      ]
+    }
+  },
+  "role": "deployment calibration, not a validation score",
+  "stack_source": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_fit/predictions.npz",
+  "student_source": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/predictions.npz",
+  "alpha": 0.2,
+  "seed": 43
+}
