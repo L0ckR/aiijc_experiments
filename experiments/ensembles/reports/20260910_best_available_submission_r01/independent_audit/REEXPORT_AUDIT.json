@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "audit_kind": "fresh_independent_reexport_identity",
+  "created_at": "2026-09-10T10:28:53.452951+00:00",
+  "scope": "Byte identity against the historical 20260909 Stack7 full-refit export plus explicit NPZ array/schema and CSV row-ID checks. This does not repeat the inherited 27-checkpoint model replay.",
+  "new_run": "experiments/ensembles/reports/20260910_best_available_submission_r01",
+  "historical_run": "experiments/ensembles/reports/20260909_stack7_full_refit_r01",
+  "files": {
+    "submission.csv": {
+      "new_path": "experiments/ensembles/reports/20260910_best_available_submission_r01/submission.csv",
+      "historical_path": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
+      "size_bytes": 39563,
+      "sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3",
+      "historical_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3",
+      "byte_exact": true,
+      "expected_sha256_exact": true
+    },
+    "submission_predictions.npz": {
+      "new_path": "experiments/ensembles/reports/20260910_best_available_submission_r01/submission_predictions.npz",
+      "historical_path": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission_predictions.npz",
+      "size_bytes": 312800,
+      "sha256": "37de720b3b61ce7b502d86d73d87ec8e9959ab59546659934fd4cc1e14984b33",
+      "historical_sha256": "37de720b3b61ce7b502d86d73d87ec8e9959ab59546659934fd4cc1e14984b33",
+      "byte_exact": true,
+      "expected_sha256_exact": true
+    },
+    "export_metadata.json": {
+      "new_path": "experiments/ensembles/reports/20260910_best_available_submission_r01/export_metadata.json",
+      "historical_path": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/export_metadata.json",
+      "size_bytes": 1216,
+      "sha256": "1d39fd87f972eb69ea854d0bb5479d4a9f0a75e0676df4cfed45f2cc48a85a6c",
+      "historical_sha256": "1d39fd87f972eb69ea854d0bb5479d4a9f0a75e0676df4cfed45f2cc48a85a6c",
+      "byte_exact": true,
+      "expected_sha256_exact": true
+    }
+  },
+  "npz_arrays": {
+    "test_item_id": {
+      "shape": [
+        669
+      ],
+      "dtype": "<U36",
+      "array_sha256": "a0746c50e4f8ec91dbbecbe1f71f191ca84dd514dea7b5a5649b5953242b4246",
+      "historical_array_sha256": "a0746c50e4f8ec91dbbecbe1f71f191ca84dd514dea7b5a5649b5953242b4246",
+      "exact": true
+    },
+    "source_probabilities": {
+      "shape": [
+        669,
+        11,
+        7
+      ],
+      "dtype": "float64",
+      "array_sha256": "82eed8b0f097b8496864cc65db176e8917de0d6fd0e4be77abcf3a23bc055150",
+      "historical_array_sha256": "82eed8b0f097b8496864cc65db176e8917de0d6fd0e4be77abcf3a23bc055150",
+      "exact": true
+    },
+    "test_raw": {
+      "shape": [
+        669,
+        11
+      ],
+      "dtype": "float64",
+      "array_sha256": "10d108bc53a07713847a4d825e671be572dac78894c08ffeab0c5af8e463a404",
+      "historical_array_sha256": "10d108bc53a07713847a4d825e671be572dac78894c08ffeab0c5af8e463a404",
+      "exact": true
+    },
+    "test_binary": {
+      "shape": [
+        669,
+        11
+      ],
+      "dtype": "int8",
+      "array_sha256": "37f039393229da81b5d8b755f7a47a7ce8c861af6a1d3d4cd5c978c0f944b3af",
+      "historical_array_sha256": "37f039393229da81b5d8b755f7a47a7ce8c861af6a1d3d4cd5c978c0f944b3af",
+      "exact": true
+    }
+  },
+  "semantic_checks": {
+    "csv_rows": 669,
+    "csv_columns": 12,
+    "csv_item_ids_exact_npz_order": true,
+    "item_ids_unique": true,
+    "target_width": 11,
+    "binary_int8_zero_one": true,
+    "raw_float64_finite": true,
+    "source_probabilities_float64_finite": true,
+    "metadata_json_equal": true,
+    "metadata_self_hashes_match": true
+  },
+  "conclusion": "The re-export is byte-for-byte identical to the historical best submission and its saved prediction and metadata artifacts."
+}

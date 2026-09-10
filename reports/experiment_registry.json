@@ -3812,9 +3812,25 @@
       "audit_execution_status": "completed",
       "independent_audit": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/independent_audit/results.json",
       "independent_audit_sha256": "8612065dea308ab52b4747680c099b7a88db76422178bf58a0157e76df41124e"
+    },
+    {
+      "id": "20260910_best_available_submission_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T10:17:54.916012+00:00",
+      "updated_at": "2026-09-10T10:28:47.581927+00:00",
+      "report": "experiments/ensembles/reports/20260910_best_available_submission_r01/experiment.json",
+      "decision": "Retain verified Stack7 full8964 refit; fresh exact re-export. No new model or new LB measurement.",
+      "source_sha256": "ee555d337f188a75e9503483bd085ba1782fd630393c37cb2734e33c3449a753",
+      "config_sha256": "2c6c0320e92db7818a2bd1b1d121280a5adb224136f8a86e9f68a68776fcd9a5",
+      "independent_audit": "experiments/ensembles/reports/20260910_best_available_submission_r01/independent_audit/saved_additions_results.json",
+      "submission": "experiments/ensembles/reports/20260910_best_available_submission_r01/submission.csv",
+      "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3"
     }
   ],
-  "updated_at": "2026-09-10T10:06:22.460527+00:00",
+  "updated_at": "2026-09-10T10:28:47.581927+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -17740,6 +17756,38 @@
       "updated_at": "2026-09-10T10:06:22.460527+00:00",
       "independent_audit": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/independent_audit/results.json",
       "independent_audit_sha256": "8612065dea308ab52b4747680c099b7a88db76422178bf58a0157e76df41124e"
+    },
+    {
+      "id": "20260910_best_available_submission_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260910_best_available_submission_r01/experiment.json",
+      "metric_source": "experiments/ensembles/reports/20260910_best_available_submission_r01/output/results.json",
+      "metric_key": "results.<variant>.score",
+      "scores": {
+        "stack7_original": 13.979424486548462,
+        "stack7_cal157": 13.937164389154816,
+        "kd_unadapted_seed42_full11": 14.002221635903066,
+        "kd_unadapted_seed42_defects_only": 13.948187702908825,
+        "kd_adapted_seed42_full11": 13.996652236836063,
+        "kd_adapted_seed42_defects_only": 13.950194629402844,
+        "dino_depth4_3ep_seed42_defects_only": 13.889470990817172,
+        "dino_depth12_3ep_seed42_defects_only": 13.912823504715577,
+        "dino_depth4_6ep_seed42_defects_only": 13.839186564801054,
+        "kd_unadapted_seed43_full11": 14.117880140902525,
+        "kd_unadapted_seed43_defects_only": 13.96417079130903,
+        "kd_adapted_seed43_full11": 14.050022716029032,
+        "kd_adapted_seed43_defects_only": 13.934748788845134,
+        "dino_depth4_3ep_seed43_defects_only": 13.93364750151038,
+        "dino_depth12_3ep_seed43_defects_only": 13.933422659309475,
+        "dino_depth4_6ep_seed43_defects_only": 13.876095983593133
+      },
+      "comparisons_source_key": "comparisons",
+      "protocol": "Reused outer0 held3003; alpha.2; SigLIPcal1985; DINOcommoncal157 diagnostic; seeds42/43. No weight/seed/target selection.",
+      "decision": "Retain verified Stack7 full8964 refit; fresh exact re-export. No new model or new LB measurement.",
+      "updated_at": "2026-09-10T10:28:47.581927+00:00"
     }
   ],
   "model_directories": [

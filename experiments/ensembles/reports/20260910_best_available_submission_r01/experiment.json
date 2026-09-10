@@ -1,0 +1,64 @@
+{
+  "id": "20260910_best_available_submission_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Saved adapted SigLIP and DINO improvements may complement actual Stack7. Test fixed 0.2 additions without held-driven weight, seed or target selection; deliver best audited export.",
+  "baseline_id": "20260909_stack7_full_refit_r01",
+  "created_at": "2026-09-10T10:17:54.916012+00:00",
+  "updated_at": "2026-09-10T10:28:47.581927+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Retain verified Stack7 full8964 refit; fresh exact re-export. No new model or new LB measurement.",
+  "protocol": {
+    "data": "AIC_data/train.csv8964; test669",
+    "target": "11 binary outputs",
+    "metric": "10*positive quality F1+10*support-weighted defect F1",
+    "split": "nested7 outer0 dev3976/cal1985/held3003; DINO has safe common cal157 only",
+    "seeds": [
+      42,
+      43
+    ],
+    "calibration": "SigLIP cal1985; DINO commoncal157 with matched Stack7 recalibration control. All-ten defect changes preserve frozen Stack7 FINAL quality bit. Full11 SigLIP alternatives separately named.",
+    "fixed_weight": 0.2,
+    "promotion": "No automatic promotion from reused outer0; require consistent incremental gain against actual Stack7, matched source control, independent audit, complete test export; preserve existing best if unsupported. DINO commoncal157 is diagnostic, not sufficient promotion evidence."
+  },
+  "provenance": {
+    "commit": "010207dd091f0aa9a892ce5ab6b544a69bd1e693",
+    "hardware": "CPU saved-probability evaluation and re-export; no training started",
+    "source_sha256": "ee555d337f188a75e9503483bd085ba1782fd630393c37cb2734e33c3449a753",
+    "config_sha256": "2c6c0320e92db7818a2bd1b1d121280a5adb224136f8a86e9f68a68776fcd9a5",
+    "python": "3.12.11",
+    "execution_terminal_exit_code": 0,
+    "export_terminal_exit_code": 0,
+    "audit_terminal_exit_code": 0,
+    "numpy": "2.5.2",
+    "sklearn": "1.9.0"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260910_best_available_submission_r01/config.json",
+    "command": "experiments/ensembles/reports/20260910_best_available_submission_r01/command.txt",
+    "tests": "tests/test_stack7_saved_additions_r01.py",
+    "results": "experiments/ensembles/reports/20260910_best_available_submission_r01/output/results.json",
+    "raw_mixes": "experiments/ensembles/reports/20260910_best_available_submission_r01/output/raw_mixes_before_calibration.npz",
+    "binaries": "experiments/ensembles/reports/20260910_best_available_submission_r01/output/binaries_before_held.npz",
+    "recipes": "experiments/ensembles/reports/20260910_best_available_submission_r01/output/recipes.json",
+    "evaluation_log": "experiments/ensembles/reports/20260910_best_available_submission_r01/evaluation.log",
+    "independent_audit": "experiments/ensembles/reports/20260910_best_available_submission_r01/independent_audit/saved_additions_results.json",
+    "report": "experiments/ensembles/reports/20260910_best_available_submission_r01/REPORT.md",
+    "delivery": "experiments/ensembles/reports/20260910_best_available_submission_r01/DELIVERY.json",
+    "submission": "experiments/ensembles/reports/20260910_best_available_submission_r01/submission.csv",
+    "export_config": "experiments/ensembles/reports/20260910_best_available_submission_r01/export_config.json",
+    "export_metadata": "experiments/ensembles/reports/20260910_best_available_submission_r01/export_metadata.json",
+    "adversarial_outcome": "experiments/ensembles/reports/20260910_best_available_submission_r01/ADVERSARIAL_OUTCOME.md",
+    "reexport_audit": "experiments/ensembles/reports/20260910_best_available_submission_r01/independent_audit/REEXPORT_AUDIT.json"
+  },
+  "observations": [
+    "Stack7 full8964 refit and LB14.59367 already exist. New package must distinguish exact re-export from a new model.",
+    "DINO common calibration157 is the only set excluded from both source training populations; original500/1985 are unsafe for fresh combined calibration.",
+    "Router results are negative and excluded. Existing small positive branches are not yet demonstrated above Stack7.",
+    "Three targeted unittest checks passed; pytest unavailable, no dependencies changed.",
+    "All ten fixed defect additions reduce actual Stack7 outer0 score.",
+    "Full11 KD yields small positive point estimates, all CIs include zero; adapted below original KD controls at both seeds. Preserve evidence; no promotion.",
+    "Export is byte-identical to historical LB14.59367 file, not a new model or new score."
+  ]
+}

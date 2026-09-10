@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "checked_at": "2026-09-10T10:18:27.125768+00:00",
+  "scope": "Fresh byte/schema/export-input audit; no model inference and no checkpoint replay.",
+  "fresh_checks": {
+    "submission_path": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
+    "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3",
+    "rows": 669,
+    "unique_item_ids": 669,
+    "columns": [
+      "item_id",
+      "abstract",
+      "artifacts",
+      "intersection",
+      "lowpoly",
+      "noisy",
+      "open",
+      "partial",
+      "scale",
+      "set",
+      "simple",
+      "quality"
+    ],
+    "canonical_template_ids_exact": true,
+    "binary_targets_exact": true,
+    "raw_export_path": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission_predictions.npz",
+    "raw_export_sha256": "37de720b3b61ce7b502d86d73d87ec8e9959ab59546659934fd4cc1e14984b33",
+    "raw_export_schema": {
+      "test_item_id": {
+        "shape": [
+          669
+        ],
+        "dtype": "<U36",
+        "finite": null
+      },
+      "source_probabilities": {
+        "shape": [
+          669,
+          11,
+          7
+        ],
+        "dtype": "float64",
+        "finite": true
+      },
+      "test_raw": {
+        "shape": [
+          669,
+          11
+        ],
+        "dtype": "float64",
+        "finite": true
+      },
+      "test_binary": {
+        "shape": [
+          669,
+          11
+        ],
+        "dtype": "int8",
+        "finite": null
+      }
+    },
+    "raw_ids_exact_csv": true,
+    "raw_binary_exact_csv": true,
+    "export_config_path": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/export_config.json",
+    "export_config_sha256": "301bbe448045ee06ba6d9add5502ec03fb96143b3f67cf795d102de2bf54608d",
+    "all_export_input_pins_current": true,
+    "export_input_pins": {
+      "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_fit/meta.joblib": {
+        "expected": "6fdf4e705a433fd22d46b40f7594d64c2938b0cdc3deb13f330c9b7115ca20b6",
+        "actual": "6fdf4e705a433fd22d46b40f7594d64c2938b0cdc3deb13f330c9b7115ca20b6",
+        "match": true
+      },
+      "experiments/ensembles/reports/20260909_stack7_full_refit_r01/test_source_package.npz": {
+        "expected": "1e227d940531e00b80280b3c25180a6b8864a724e635cf86efd627abb4231b29",
+        "actual": "1e227d940531e00b80280b3c25180a6b8864a724e635cf86efd627abb4231b29",
+        "match": true
+      },
+      "data/submission.csv": {
+        "expected": "e5c8e31bb2a515144d61d2d861ba9cafc91747425636a2206906b35f125e0d90",
+        "actual": "e5c8e31bb2a515144d61d2d861ba9cafc91747425636a2206906b35f125e0d90",
+        "match": true
+      },
+      "scripts/export_refit_seven_stack.py": {
+        "expected": "26838e55b7b67d0cce6cbb84b2aedde76f7c42d36be859c91f2edfc9b204228f",
+        "actual": "26838e55b7b67d0cce6cbb84b2aedde76f7c42d36be859c91f2edfc9b204228f",
+        "match": true
+      },
+      "scripts/build_refit_seven_meta.py": {
+        "expected": "6b56638db7d1631e268d29a1ccc581d1a3cc3af91f0f5019a75c0d51e93721e5",
+        "actual": "6b56638db7d1631e268d29a1ccc581d1a3cc3af91f0f5019a75c0d51e93721e5",
+        "match": true
+      },
+      "src/block_calibration_v2.py": {
+        "expected": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+        "actual": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+        "match": true
+      },
+      "src/config.py": {
+        "expected": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+        "actual": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+        "match": true
+      }
+    },
+    "export_metadata_path": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/export_metadata.json",
+    "export_metadata_sha256": "1d39fd87f972eb69ea854d0bb5479d4a9f0a75e0676df4cfed45f2cc48a85a6c",
+    "metadata_submission_sha256_exact": true,
+    "metadata_raw_sha256_exact": true,
+    "leaderboard_result_path": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/leaderboard_result.json",
+    "leaderboard_result_sha256": "8e718cfc072579ab27772a17e1e211e2cbf0cf70252d829902b7f37a5c0dcf20",
+    "leaderboard_submission_sha256_exact": true,
+    "reported_leaderboard_score": 14.59367,
+    "reported_decimal_places": 5
+  },
+  "inherited_evidence": {
+    "path": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/COMPLETION_AUDIT.json",
+    "sha256": "4ff20236a24a5d461279cf9edc2380e19aa9a478496a790b8375bcede42982e3",
+    "status": "PASS",
+    "not_recomputed_here": true,
+    "claims_as_recorded": {
+      "train_rows_per_source_and_meta": 8964,
+      "producer_replay_exact_all7": true,
+      "manual_meta_max_abs_delta": 0.0,
+      "manual_recipe_binary_exact": true,
+      "fit_record_count": 7,
+      "checkpoint_count_total": 27
+    }
+  },
+  "reexport": {
+    "available": true,
+    "runner": "scripts/export_refit_seven_stack.py",
+    "safe_method": "Copy export_config.json, change output/raw_output/export_metadata to fresh paths, execute once, and require resulting CSV SHA to equal the reference. The historical output path is immutable and must not be overwritten."
+  },
+  "limitations": [
+    "LB score is user-reported to five decimals; no platform timestamp or per-block score is available.",
+    "This audit does not rerun seven models, the meta model, or the inherited 27-checkpoint completion audit.",
+    "A 157-row common calibration screen for future mixtures is mathematically label-separated but weak and is not automatic promotion evidence."
+  ]
+}

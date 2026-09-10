@@ -1,5 +1,10 @@
 # Статус single-model кампании
 
+## Сборка лучшего доступного submission — 10.09.2026
+
+[20260910_best_available_submission_r01](../experiments/ensembles/reports/20260910_best_available_submission_r01/experiment.json): completed. Все10 фиксированных дефектных добавок ухудшают actual Stack7; full11 KD даёт слабый плюс с CI через0, adapted ниже original. Независимый численный аудит PASS. Выдан побайтово точный повторный экспорт полного Stack7, ранее получившего LB14.59367; нового LB или новой модели нет.
+
+
 [Выбор эксперта quality](../experiments/ensembles/reports/20260910_conditional_expert_router_r01/REPORT.md):18fits и независимый replay завершены. Context-hard13.825059/13.798679 противStack714.252818; контекст улучшает выбор по прогнозам на+.172069/+.152774, но все шестьouter/seed нижеStack7. Частичный сигнал сохранён, productionнеизменён.
 
 [Кадрирование компонент](../experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/REPORT.md): resource16 завершён; почти невидимые группы33→1 из89, общие рендеры и геометрические отношения сохранены точно. Прирост классификации пока не измерен.

@@ -1,0 +1,38 @@
+{
+  "sources": [
+    "siglip_current",
+    "dino_current",
+    "stat_current",
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
+  ],
+  "template": "data/submission.csv",
+  "meta": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_fit/meta.joblib",
+  "test_package": {
+    "path": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/test_source_package.npz",
+    "ids_key": "item_id",
+    "source_keys": [
+      "siglip_current",
+      "dino_current",
+      "stat_current",
+      "convnext_base",
+      "convnext_run_a",
+      "convnext_geometry",
+      "convnext_run_b"
+    ]
+  },
+  "output": "experiments/ensembles/reports/20260910_best_available_submission_r01/submission.csv",
+  "raw_output": "experiments/ensembles/reports/20260910_best_available_submission_r01/submission_predictions.npz",
+  "export_metadata": "experiments/ensembles/reports/20260910_best_available_submission_r01/export_metadata.json",
+  "input_sha256": {
+    "experiments/ensembles/reports/20260909_stack7_full_refit_r01/meta_fit/meta.joblib": "6fdf4e705a433fd22d46b40f7594d64c2938b0cdc3deb13f330c9b7115ca20b6",
+    "experiments/ensembles/reports/20260909_stack7_full_refit_r01/test_source_package.npz": "1e227d940531e00b80280b3c25180a6b8864a724e635cf86efd627abb4231b29",
+    "data/submission.csv": "e5c8e31bb2a515144d61d2d861ba9cafc91747425636a2206906b35f125e0d90",
+    "scripts/export_refit_seven_stack.py": "26838e55b7b67d0cce6cbb84b2aedde76f7c42d36be859c91f2edfc9b204228f",
+    "scripts/build_refit_seven_meta.py": "6b56638db7d1631e268d29a1ccc581d1a3cc3af91f0f5019a75c0d51e93721e5",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc"
+  }
+}
