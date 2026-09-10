@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "records": [
+    {
+      "training_seed": 42,
+      "arm": "zero",
+      "known64_exact": true,
+      "all5890_raw_exact": true,
+      "all5890_binary_exact": true
+    },
+    {
+      "training_seed": 42,
+      "arm": "shaded",
+      "known64_exact": true,
+      "all5890_raw_exact": true,
+      "all5890_binary_exact": true
+    },
+    {
+      "training_seed": 43,
+      "arm": "zero",
+      "known64_exact": true,
+      "all5890_raw_exact": true,
+      "all5890_binary_exact": true
+    },
+    {
+      "training_seed": 43,
+      "arm": "shaded",
+      "known64_exact": true,
+      "all5890_raw_exact": true,
+      "all5890_binary_exact": true
+    }
+  ],
+  "comparisons": [
+    {
+      "training_seed": 42,
+      "score_delta": 0.25195688127232074,
+      "quality_f1_delta": 0.013020357817618011,
+      "artefacts_f1_delta": 0.012175330309614263,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260952,
+        "mean": 0.25236356384767045,
+        "ci95": [
+          0.10781135333944195,
+          0.3945767352286366
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    {
+      "training_seed": 43,
+      "score_delta": -0.0007685304083331346,
+      "quality_f1_delta": -0.006867627785059005,
+      "artefacts_f1_delta": 0.006790774744225625,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260953,
+        "mean": -0.0019482388073824818,
+        "ci95": [
+          -0.12544501504219027,
+          0.12003273535013301
+        ],
+        "conditional_fixed_predictions": true
+      }
+    }
+  ],
+  "limitations": "Reused development5890; frozen fixed-arm evidence only."
+}

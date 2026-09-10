@@ -3462,15 +3462,69 @@
       "id": "20260910_dino_duration_large_r02",
       "family": "dino",
       "kind": "single",
-      "state": "active",
-      "execution_status": "running",
+      "state": "historical",
+      "execution_status": "failed",
       "registered_at": "2026-09-10T03:57:42.468764+00:00",
       "report": "experiments/dino/reports/20260910_dino_duration_large_r02/experiment.json",
-      "decision": "Two fixed six-epoch fits running; no score. Completion audit follows after producer exits.",
-      "updated_at": "2026-09-10T03:59:47.663221+00:00"
+      "decision": "Seed42 completed6epochs/4098updates/rawreload; seed43 initialnorm8delta1.69277e-5 exceedsfixed1.30107e-5. Session44018terminalexit1/PIDabsent. No calibration orheldscore; no wideningguard.",
+      "updated_at": "2026-09-10T04:22:10.356460+00:00"
+    },
+    {
+      "id": "20260910_dino_large_warm_control_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T04:08:57.055379+00:00",
+      "report": "experiments/dino/reports/20260910_dino_large_warm_control_r01/experiment.json",
+      "decision": "IndependentCPUauditPASS both3503raw/binary/recipes/AP/manualmetrics. Savedwarm inferior tolast4 by.309593/.184800; CInegativeonlyseed42. No newcandidate.",
+      "updated_at": "2026-09-10T04:34:09.783959+00:00"
+    },
+    {
+      "id": "20260910_single_model_signal_priority_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T04:11:30.741349+00:00",
+      "report": "experiments/baseline_and_other/reports/20260910_single_model_signal_priority_r01/REVIEW.md",
+      "decision": "Adversarial review retains only one bounded shaded CLIP residual trial; old CLIP fusion positives were versus weakened control. No new measured gain."
+    },
+    {
+      "id": "20260910_shaded_clip_residual_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T04:11:30.741349+00:00",
+      "report": "experiments/dino/reports/20260910_shaded_clip_residual_r01/experiment.json",
+      "decision": "Screen4fit positive, frozen5890 full11 mixed; preserve defect improvements, no exactrecipe escalation or promotion.",
+      "updated_at": "2026-09-10T04:37:32.522648+00:00"
+    },
+    {
+      "id": "20260910_dino_deterministic_backward_probe_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T04:22:10.356460+00:00",
+      "report": "experiments/dino/reports/20260910_dino_deterministic_backward_probe_r01/experiment.json",
+      "decision": "Both seeds exact initial/forward/all-gradient/post-update one-step tensor replay under deterministic algorithms. Four train-only updates; no new score or full-fit proof.",
+      "updated_at": "2026-09-10T04:34:09.783959+00:00"
+    },
+    {
+      "id": "20260910_shaded_clip_frozen5890_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T04:32:33.004435+00:00",
+      "report": "experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/experiment.json",
+      "decision": "Do not escalate exact full11 recipe: fixed frozen5890 contrasts +0.251957/-0.000769, second interval includes0. Preserve positive defect point estimates +0.121753/+0.067908 score points; tiny total negative is not proof of uselessness. No seed selection, refit, submission or LB improvement.",
+      "updated_at": "2026-09-10T04:37:32.522648+00:00"
     }
   ],
-  "updated_at": "2026-09-10T03:59:47.663221+00:00",
+  "updated_at": "2026-09-10T04:37:32.522648+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -16929,6 +16983,75 @@
       "updated_at": "2026-09-10T03:25:35.874837+00:00",
       "independent_audit": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/independent_audit/results.json",
       "independent_audit_sha256": "9ddf3cef0eb84ff3a96a9c400cc965e55ed00c1174e71ec2da719b06c26b059a"
+    },
+    {
+      "id": "20260910_dino_large_warm_control_r01",
+      "source": "experiments/dino/reports/20260910_dino_large_warm_control_r01/output/results.json",
+      "source_sha256": "ff7cdc3241140674ac053dcfa7fc6ef667bd8f2d90686d527969e053cda49bd7",
+      "protocol": {
+        "models": "two saved warm_{42,43}.pt only; strict FrozenViewHeadV2(1536,766) load",
+        "features": "saved fit-only checkpoint geometry preprocessing and frozen DINO cache; no scaler refit",
+        "staging": "both raw and independent CPU reload before cal labels; two fixed cal500 block-v2 recipes/binaries before held labels",
+        "comparison": "saved last4/all12 source predictions on exact cal500/held3003",
+        "limitation": "cached frozen-head versus image fine-tune has cache/backbone numerical-path and provenance differences; not isolated update effect"
+      },
+      "score": null,
+      "metric_source": "experiments/dino/reports/20260910_dino_large_warm_control_r01/output/results.json",
+      "metric_key": "warm_metrics",
+      "execution_status": "completed",
+      "audit_status": "PASS",
+      "independent_audit": "experiments/dino/reports/20260910_dino_large_warm_control_r01/independent_audit/results.json",
+      "independent_audit_sha256": "d82301d6703e12f3b27d3cf25f7c6936a1a37023a86debb34f0552f31a7878f8",
+      "updated_at": "2026-09-10T04:34:09.783959+00:00",
+      "decision": "Saved warm control below last4 fine-tuned source on both seeds; numerical path differs, not isolated update effect."
+    },
+    {
+      "id": "20260910_shaded_clip_residual_r01",
+      "source": "experiments/dino/reports/20260910_shaded_clip_residual_r01/output/results.json",
+      "source_sha256": "ac9ed257ba272874ca722c81da332464bb066ad22e944553a6d11b5414c89d1c",
+      "protocol": {
+        "fits": "zero/shaded x seeds42/43; fixed 40 epochs/B64 CPU4",
+        "inputs": "DINO+Sig six-view L2 concat/sqrt2, historical train1553 geometry scaler, fixed per-view L2 shaded CLIP2048",
+        "gating": "all four raw/reloads before calibration; zero raw and post-cal binary exact historical replay",
+        "limits": "reused screen, shaded normal-map derivative not new raw data; no standalone CLIP claim or promotion"
+      },
+      "score": null,
+      "metric_source": "experiments/dino/reports/20260910_shaded_clip_residual_r01/output/results.json",
+      "metric_key": "metrics",
+      "execution_status": "completed",
+      "audit_status": "PASS",
+      "independent_audit": "experiments/dino/reports/20260910_shaded_clip_residual_r01/independent_audit/results.json",
+      "independent_audit_sha256": "3be7998952ff69d0eb42aa284fd6c1a54706eb5a5bb1160b8a63739a978fd48f",
+      "updated_at": "2026-09-10T04:34:09.783959+00:00",
+      "decision": "Screen4fit positive, frozen5890 full11 mixed; preserve defect improvements, no exactrecipe escalation or promotion."
+    },
+    {
+      "id": "20260910_shaded_clip_frozen5890_r01",
+      "source": "experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/output/results.json",
+      "source_sha256": "44ba10d2a65631d9cc02702736f09b778f02c81f98bbde74225ce1ac5e394be2",
+      "protocol": {
+        "models": "four saved checkpoints and saved cal500 recipes exactly",
+        "gate": "first64 calibration raw exact, CPU B64 reload; all frozen raw/binaries manifest before target labels",
+        "limits": "reused development5890, no fit/recalibration/selection",
+        "seeds": [
+          42,
+          43
+        ],
+        "target": "all 11 outputs",
+        "split": "canonical train8964 minus fixed train1553/cal500/screen1021 = 5890; first64cal only exact replay gate",
+        "preprocessing": "Saved train1553 geometry scaler and per-view L2 DINO/SigLIP/shadedCLIP; no refit",
+        "calibration": "Reuse four source cal500 block-v2 recipes unchanged",
+        "metric": "10 * positive quality F1 + 10 * support-weighted defect F1"
+      },
+      "score": null,
+      "metric_source": "experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/output/results.json",
+      "metric_key": "metrics",
+      "execution_status": "completed",
+      "decision": "Do not escalate exact full11 recipe: fixed frozen5890 contrasts +0.251957/-0.000769, second interval includes0. Preserve positive defect point estimates +0.121753/+0.067908 score points; tiny total negative is not proof of uselessness. No seed selection, refit, submission or LB improvement.",
+      "audit_status": "PASS",
+      "independent_audit": "experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/independent_audit/results.json",
+      "independent_audit_sha256": "50970616287f4cc84a87f0461f86c0c8de828be9eda48fe30103599f66076f0a",
+      "updated_at": "2026-09-10T04:37:32.522648+00:00"
     }
   ],
   "model_directories": [

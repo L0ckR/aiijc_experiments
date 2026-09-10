@@ -1,0 +1,53 @@
+{
+  "id": "20260910_dino_large_warm_control_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T04:04:09Z",
+  "updated_at": "2026-09-10T04:34:09.783959+00:00",
+  "hypothesis": "A saved 40-epoch frozen cached-DINO head is a bounded control against saved 3-epoch image fine-tuned last4/all12 predictions on the identical cal500/held3003 partition.",
+  "baseline_id": "20260910_dino_dense_depth_large_r01",
+  "protocol": {
+    "models": "two saved warm_{42,43}.pt only; strict FrozenViewHeadV2(1536,766) load",
+    "features": "saved fit-only checkpoint geometry preprocessing and frozen DINO cache; no scaler refit",
+    "staging": "both raw and independent CPU reload before cal labels; two fixed cal500 block-v2 recipes/binaries before held labels",
+    "comparison": "saved last4/all12 source predictions on exact cal500/held3003",
+    "limitation": "cached frozen-head versus image fine-tune has cache/backbone numerical-path and provenance differences; not isolated update effect"
+  },
+  "provenance": {
+    "config": "config.json",
+    "command": "command.txt",
+    "source": "scripts/evaluate_dino_large_warm_control_r01.py",
+    "tests": "tests/test_dino_large_warm_control_r01.py",
+    "sha256": {
+      "config.json": "8ed307d8d889def0fde3421398e9917540cc8071c5843cd311724ef95aadee59",
+      "scripts/evaluate_dino_large_warm_control_r01.py": "30c7c997beea97a1ae88283dc9075f0b6167ac940389d5889ca736b5e55d65a8",
+      "tests/test_dino_large_warm_control_r01.py": "8e37c4f35a8132e071627a6bc4882641296328258696c595bf333f93927cb25e"
+    },
+    "source_sha256": "30c7c997beea97a1ae88283dc9075f0b6167ac940389d5889ca736b5e55d65a8",
+    "config_sha256": "8ed307d8d889def0fde3421398e9917540cc8071c5843cd311724ef95aadee59"
+  },
+  "artifacts": {
+    "config": "config.json",
+    "command": "command.txt",
+    "results": "output/results.json",
+    "report": "REPORT.md",
+    "predictions": "output/predictions.npz",
+    "independent_audit": "experiments/dino/reports/20260910_dino_large_warm_control_r01/independent_audit"
+  },
+  "observations": [
+    "Both saved warm checkpoints reloaded with exact CPU raw replay; results are reported in output/results.json.",
+    "Frozen cached-head control is not an isolated image-fine-tuning/update effect and has no promotion decision."
+  ],
+  "independent_audit": {
+    "source_sha256": "a2401e908f086c75ae21cebf902b5f9619c5a06f9081a9e69b5f9bcaabfbf2ca",
+    "config_sha256": "446011a476963c8c777ae1ba3b151625f34b987ea89125befb895f31040a031d",
+    "registered_at": "2026-09-10T04:14:19.147853+00:00",
+    "execution_status": "passed",
+    "root_review": "Read complete verifier; independent raw3503, recipes/int8binaries/manualmetrics/AP and all4pairedbootstrap. CPU4testsPASS.",
+    "results_sha256": "d82301d6703e12f3b27d3cf25f7c6936a1a37023a86debb34f0552f31a7878f8",
+    "report": "independent_audit/REPORT.md",
+    "result": "PASS: both 3503-row CPU raw and binary replays exact; manual metrics/AP and four paired 2000-replicate comparisons verified."
+  }
+}

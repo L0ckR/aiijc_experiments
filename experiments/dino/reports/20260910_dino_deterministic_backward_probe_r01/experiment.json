@@ -1,0 +1,54 @@
+{
+  "id": "20260910_dino_deterministic_backward_probe_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T04:22:10.356460+00:00",
+  "hypothesis": "Deterministic-algorithms mode can make same-seed training first updates exactly repeatable; no score or completed-fit claim.",
+  "protocol": {
+    "seeds": [
+      42,
+      43
+    ],
+    "replicas_per_seed": 2,
+    "training_rows_per_replica": 8,
+    "optimizer_updates_per_replica": 1,
+    "calibration_or_held_targets": false,
+    "gate": "Initialmodel, all4forwardrecords, allgradients andpostupdatemodel exactlyequalwithinseed; historicalnorms not used aspasscondition.",
+    "limitation": "Firstupdate reproducibility not proof of entiretrainingtrajectory; this is a newruntime, not identical oldstochasticrecipe."
+  },
+  "provenance": {
+    "source": "scripts/probe_dino_deterministic_backward_r01.py",
+    "source_sha256": "a6101a83af48a75d1a82bb6d5e0dca2791672d520844600b2d7f6a9a0e2b05cc",
+    "command": "experiments/dino/reports/20260910_dino_deterministic_backward_probe_r01/command.txt",
+    "config_seed42_sha256": "bb26726412b768fb3af0fad1032bb79c2b8298c714a3a7bb0893fdf2409a362e",
+    "config_seed43_sha256": "8397bc5482ca60c80d27cf7284128794507c6b8fd58874506075c7bc86cef772",
+    "documentation": "https://docs.pytorch.org/docs/2.14/notes/randomness.html#cuda-scaled-dot-product-attention"
+  },
+  "decision": "Only bounded4updates now; no automatic4fullGPUfits. Prioritize positive shaded residual CPUtransfer first.",
+  "updated_at": "2026-09-10T04:34:09.783959+00:00",
+  "artifacts": {
+    "results": [
+      {
+        "seed": 42,
+        "result": "experiments/dino/reports/20260910_dino_deterministic_backward_probe_r01/seed42/results.json",
+        "sha256": "793b4f6c8ecf61066a584d14322d18166e83971c80bdf058a42e6fe2fae4ec7d",
+        "seconds": 6.779718237987254,
+        "all_checked_tensors_exact": true
+      },
+      {
+        "seed": 43,
+        "result": "experiments/dino/reports/20260910_dino_deterministic_backward_probe_r01/seed43/results.json",
+        "sha256": "e98ab1a3db1ea34972a82f733806d5f9c226a85a694231f5d8820d3662820b6c",
+        "seconds": 6.905202750989702,
+        "all_checked_tensors_exact": true
+      }
+    ],
+    "report": "experiments/dino/reports/20260910_dino_deterministic_backward_probe_r01/REPORT.md"
+  },
+  "observations": [
+    "Actual terminal exit0 for both processes (sessions32580/86559). All four train-only one-update replicas passed exact initial, forward, gradient and post-update tensor equality within seed.",
+    "No calibration or heldout targets used. Multi-epoch training repeatability and original backward operation remain unproven."
+  ]
+}

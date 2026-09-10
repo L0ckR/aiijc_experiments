@@ -1499,3 +1499,30 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - Duration first-update probe completed2 train-only updates: exactforward,45/76 gradienthashes differ, maxnormdifference2.861e-6. Fixed scalar-only guard registered in [duration r02](../experiments/dino/reports/20260910_dino_duration_large_r02/experiment.json);7CPUtestsPASS, no new score.
 
 - Duration r02 live localGPU verified PID1244073/session44018, seed42 initial guardPASS and192successful/0skippedupdates. Source0c13c003…, configa5b5f5f7… fixed; completionauditor e13b0694… prepared,6CPUtestsPASS. No score yet.
+
+- [Saved DINO warm-head control](../experiments/dino/reports/20260910_dino_large_warm_control_r01/experiment.json): registered; rawcache unnormalized exactly originalwarm input, seeds42/43, samecal500/held3003, nofit. Config8ed307d8…, runner30c7c997… fixed beforeexecution.
+
+- DINO savedwarm control completed8.1s:12.957885/13.183428; last4fine-tuning gains+.309593/+.184800 versus samewarm, quality/defects contributions both positive. ExactCPU checkpointreload all3503; independentaudit preparing.
+
+- Adversarial [single-model priority review](../experiments/baseline_and_other/reports/20260910_single_model_signal_priority_r01/REVIEW.md): old shadedCLIP fusion gains versus weakcontrol are not strongbaseline improvements. One [shaded residual contrast](../experiments/dino/reports/20260910_shaded_clip_residual_r01/experiment.json) in preparation; exacthistoricalbaseline required, no newscore.
+
+- Warmcontrol independent CPUaudit registered: verifier a2401e90…, config446011a4…,4CPUtestsPASS; root reviewed full source beforeexecution.
+
+- Shaded residual final4CPUfits registered: sourcefc48ef20/config57e4925c,3targetedtestsPASS. Require exactly historicalzero raw1521 andbinary, fullshadedcache only, no fit yet.
+
+- Warmcontrol independentCPUauditPASS both3503 raw/binary andmetrics; warm-last4 CI[−.589542,−.057560]/[−.425520,+.056998].
+
+- Shaded final UNEXECUTED preflight repinned after critic provenance fix: source6902f11ee4de / configc8eb83332c6f. Revalidate startup config/input/checkpoint hashes beforecal; same trainingrecipe.
+
+- Durationr02 terminalfailed seed43 normguard, delta1.69277e-5>1.30107e-5; seed42completedcheckpoint+raw retained withoutcal/score. No guard widening. [Deterministic train-only4update probe](../experiments/dino/reports/20260910_dino_deterministic_backward_probe_r01/experiment.json) preregistered; no fullGPUrefit automatic.
+
+- Shaded source completed80.98s: zero13.258241/13.246770 → shaded13.759282/13.428298, delta+.501040/+.181528; bothhistoriczero raw/binary exact. Indepaudit5098c2a1… config8d0e9780… preregistered beforeexecution.
+
+- [Frozen shaded CLIP transfer5890](../experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/experiment.json): registered all4 saved models/recipes, first64cal exact replay and raw/binary staging before remaining5890 labels. No fitting or retuning; reused development data. Independent adversarial review supports this bounded check; mixed full11 stops exact recipe. Source `21731a83018e`, config `433f4a194ae3`.
+
+- Deterministic first-update probe completed bothseeds/4updates: all checked forward, gradient and post-update tensors exact; no heldout targets or score. Durationr02 remains failed; no automatic4GPUfits.
+- Shaded residual source independent audit PASS all4×1521 exactraw/binary, zero historical parity, independent counts/AP. Total improvements +0.501040/+0.181528; conditional 95% intervals [+0.175416,+0.846746]/[−0.112945,+0.479078]. No stable-gain or LB claim; frozen5890 transfer is the next registered check.
+
+- Frozen shaded5890 completed (+0.251957/−0.000769); independent audit registered at2026-09-10T04:35:25.689970+00:00, sourced44b13c71c4a/configfd4095dcce68. No further exact-recipe training selected.
+
+- Frozen shaded5890 independent audit PASS: all4 known64 and5890 raw/binary exact; manual component metrics/AP/provenance verified. Total +0.251957/−0.000769 with conditional95% CI [+0.107811,+0.394577]/[−0.125445,+0.120033]. Defect contributions +0.121753/+0.067908 score points retained. Exact full11 recipe not escalated; tiny negative is insufficient positive evidence, not proof the branch is useless. [Outcome and critic response](../experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/adversarial_review/REVIEW.md).

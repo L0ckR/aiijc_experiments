@@ -1,0 +1,51 @@
+{
+  "id": "20260910_shaded_clip_residual_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T04:12:23Z",
+  "updated_at": "2026-09-10T04:37:32.522648+00:00",
+  "hypothesis": "A no-dropout, zero-initialized residual over fixed shaded normal-map CLIP descriptors can add information to the exact audited PointNeXt zero path.",
+  "baseline_id": "20260910_pointnext_local_head_r01 zero",
+  "protocol": {
+    "fits": "zero/shaded x seeds42/43; fixed 40 epochs/B64 CPU4",
+    "inputs": "DINO+Sig six-view L2 concat/sqrt2, historical train1553 geometry scaler, fixed per-view L2 shaded CLIP2048",
+    "gating": "all four raw/reloads before calibration; zero raw and post-cal binary exact historical replay",
+    "limits": "reused screen, shaded normal-map derivative not new raw data; no standalone CLIP claim or promotion"
+  },
+  "provenance": {
+    "config": "config.json",
+    "command": "command.txt",
+    "source": "scripts/train_shaded_clip_residual_r01.py",
+    "source_sha256": "6902f11ee4de42cb758963e8c2d5276d2d3e38c50e72371edf3a39c73116099d",
+    "config_sha256": "c8eb83332c6f06b2b8b3a2e105a7c20543d3b388228a85ad95cbb54b8b597fa2",
+    "runner_tests": "tests/test_train_shaded_clip_residual_r01.py"
+  },
+  "artifacts": {
+    "config": "config.json",
+    "command": "command.txt",
+    "results": "output/results.json",
+    "predictions": "output/predictions.npz",
+    "report": "REPORT.md",
+    "log": "output/progress.json",
+    "independent_audit": "experiments/dino/reports/20260910_shaded_clip_residual_r01/independent_audit",
+    "models": "/mnt/c/Users/doly2/ai_challenge_artifacts/shaded_clip_residual_r01/models",
+    "transfer_experiment": "experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/experiment.json"
+  },
+  "observations": [
+    "Both prespecified shaded-minus-zero score deltas are positive on the reused screen split (+.501040/+ .181528).",
+    "No seed selection or promotion; a frozen complement evaluation would need separate registration."
+  ],
+  "independent_audit": {
+    "execution_status": "passed",
+    "source_sha256": "5098c2a111cde853b37212765fa552c6927c9afad3d3875fd8c46db7d8405cf1",
+    "config_sha256": "8d0e978027732159881da91b0a0f003d8d20e7eeb4b3b77ef4c8b2412a83428b",
+    "registered_at": "2026-09-10T04:25:08.065763+00:00",
+    "root_review": "Complete verifier read; explicit init tensor/scaler/historyID/delta fixes reviewed beforeexecution.",
+    "results_sha256": "3be7998952ff69d0eb42aa284fd6c1a54706eb5a5bb1160b8a63739a978fd48f",
+    "report": "independent_audit/REPORT.md",
+    "result": "PASS: all four 1521-row CPU raw/binary replays exact; historical zero parity, metrics/AP, and paired intervals verified."
+  },
+  "decision": "Screen4fit positive, frozen5890 full11 mixed; preserve defect improvements, no exactrecipe escalation or promotion."
+}

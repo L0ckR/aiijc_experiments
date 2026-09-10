@@ -2,10 +2,10 @@
   "id": "20260910_dino_duration_large_r02",
   "family": "dino",
   "kind": "single",
-  "state": "active",
-  "execution_status": "running",
+  "state": "historical",
+  "execution_status": "failed",
   "created_at": "2026-09-10T03:57:42.468764+00:00",
-  "updated_at": "2026-09-10T03:59:47.663221+00:00",
+  "updated_at": "2026-09-10T04:34:09.783959+00:00",
   "baseline_id": "20260910_dino_dense_depth_large_r01 depth4 seeds42/43",
   "hypothesis": "Fixed six-image-epoch last4 DINO with cosine6 may improve full11 score versus saved three-epoch/cosine3 controls at identical train5461/cal500/held3003. Duration and LR trajectory both change.",
   "protocol": {
@@ -52,12 +52,16 @@
     "priority_review": "experiments/dino/reports/20260910_dino_duration_large_r01/adversarial_review/PRIORITY_REVIEW.md",
     "log": "experiments/dino/reports/20260910_dino_duration_large_r02/train.log",
     "runtime_snapshot": "experiments/dino/reports/20260910_dino_duration_large_r02/runtime_snapshot.json",
-    "independent_audit": "experiments/dino/reports/20260910_dino_duration_large_r02/independent_audit/INDEPENDENT_PREFLIGHT.md"
+    "independent_audit": "experiments/dino/reports/20260910_dino_duration_large_r02/independent_audit/INDEPENDENT_PREFLIGHT.md",
+    "failure": "experiments/dino/reports/20260910_dino_duration_large_r02/failure.json",
+    "report": "experiments/dino/reports/20260910_dino_duration_large_r02/REPORT.md",
+    "completed_seed42_checkpoint": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_duration_large_r02/models/depth4_seed42.pt"
   },
   "observations": [
     "Seven targeted CPU tests PASS. Root source diff confirms only scalar initial-norm guard and diagnostic persistence changed; six-epoch training/calibration/prediction checks unchanged.",
     "CPU warm/scaler/order probe reused: helpers and input bytes unchanged; runtime repeats exact lineage/order checks. No redundant resource fit.",
-    "Actual execsession44018 live; PID1244073. Completion audit prepared and CPU6testsPASS; no CUDA audit yet."
+    "Historical launch: session44018/PID1244073; now terminal exit1. Prepared completion audit was not executed because the paired fit failed.",
+    "Seed42 completed6epochs/4098updates/rawreload; seed43 initialnorm8delta1.69277e-5 exceedsfixed1.30107e-5. Session44018terminalexit1/PIDabsent. No calibration orheldscore; no wideningguard."
   ],
-  "decision": "Two fixed six-epoch fits running; no score. Completion audit follows after producer exits."
+  "decision": "Seed42 completed6epochs/4098updates/rawreload; seed43 initialnorm8delta1.69277e-5 exceedsfixed1.30107e-5. Session44018terminalexit1/PIDabsent. No calibration orheldscore; no wideningguard."
 }

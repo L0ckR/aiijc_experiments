@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "records": [
+    {
+      "training_seed": 42,
+      "arm": "zero",
+      "all1521_raw_exact": true,
+      "all1521_binary_exact": true
+    },
+    {
+      "training_seed": 42,
+      "arm": "shaded",
+      "all1521_raw_exact": true,
+      "all1521_binary_exact": true
+    },
+    {
+      "training_seed": 43,
+      "arm": "zero",
+      "all1521_raw_exact": true,
+      "all1521_binary_exact": true
+    },
+    {
+      "training_seed": 43,
+      "arm": "shaded",
+      "all1521_raw_exact": true,
+      "all1521_binary_exact": true
+    }
+  ],
+  "comparisons": [
+    {
+      "training_seed": 42,
+      "score_delta": 0.5010401563901006,
+      "quality_f1_delta": 0.04359076433121023,
+      "artefacts_f1_delta": 0.006513251307800227,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260952,
+        "mean": 0.4993304885978325,
+        "ci95": [
+          0.17541615495159585,
+          0.8467457296034793
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    {
+      "training_seed": 43,
+      "score_delta": 0.18152812256534645,
+      "quality_f1_delta": 0.002722219505436274,
+      "artefacts_f1_delta": 0.015430592751098593,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260953,
+        "mean": 0.18112202896513555,
+        "ci95": [
+          -0.11294452299001807,
+          0.4790779668003437
+        ],
+        "conditional_fixed_predictions": true
+      }
+    }
+  ],
+  "limitations": "Reused development screen; fixed-arm evidence only, no promotion claim."
+}

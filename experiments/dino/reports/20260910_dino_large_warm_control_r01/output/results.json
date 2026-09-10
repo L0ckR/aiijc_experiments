@@ -1,0 +1,280 @@
+{
+  "status": "completed",
+  "rows_calibration": 500,
+  "rows_held": 3003,
+  "records": [
+    {
+      "seed": 42,
+      "checkpoint": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/warm_42.pt",
+      "checkpoint_sha256": "c9edd0f417667866bd2c4811103d6251cfe241123eada879bf75afe79590e075",
+      "fit_ids_sha256": "a0cb6051752a4300682ca9f003fc4158aee36864091fbdd92a3106b17fe5f74b",
+      "preprocessing_fit_ids_sha256": "a0cb6051752a4300682ca9f003fc4158aee36864091fbdd92a3106b17fe5f74b",
+      "reload_max_abs": 0.0
+    },
+    {
+      "seed": 43,
+      "checkpoint": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/warm_43.pt",
+      "checkpoint_sha256": "b67195dbd22902dfad527aa74dd7f165ae3758d0ea373e92805dca629cacc866",
+      "fit_ids_sha256": "a0cb6051752a4300682ca9f003fc4158aee36864091fbdd92a3106b17fe5f74b",
+      "preprocessing_fit_ids_sha256": "a0cb6051752a4300682ca9f003fc4158aee36864091fbdd92a3106b17fe5f74b",
+      "reload_max_abs": 0.0
+    }
+  ],
+  "warm_metrics": {
+    "warm_seed42": {
+      "score": {
+        "quality_f1": 0.6455142231947484,
+        "artefacts_f1": 0.6502742483075591,
+        "score": 12.957884715023074
+      },
+      "raw_ap": [
+        0.7705574770494942,
+        0.27639603936040086,
+        0.06640447402358995,
+        0.616524441065304,
+        0.8906700674225589,
+        0.22023617984729124,
+        0.5949504526164138,
+        0.23814712078719427,
+        0.6878013413274476,
+        0.7871523549784861,
+        0.7081422232912471
+      ],
+      "reconciled_ap": [
+        0.7705574770494942,
+        0.27639603936040086,
+        0.06640447402358995,
+        0.616524441065304,
+        0.8906700674225589,
+        0.22023617984729124,
+        0.5949504526164138,
+        0.23814712078719427,
+        0.6878013413274476,
+        0.7871523549784861,
+        0.7025240813415915
+      ],
+      "f1": [
+        0.7244501940491591,
+        0.2575107296137339,
+        0.0880503144654088,
+        0.5809414466130884,
+        0.8197474167623421,
+        0.2507462686567164,
+        0.5411764705882353,
+        0.2222222222222222,
+        0.6443148688046647,
+        0.7002551020408163,
+        0.6455142231947484
+      ],
+      "tp": [
+        280,
+        30,
+        21,
+        253,
+        714,
+        42,
+        69,
+        5,
+        221,
+        549,
+        295
+      ],
+      "fp": [
+        95,
+        58,
+        421,
+        249,
+        179,
+        112,
+        60,
+        4,
+        153,
+        376,
+        162
+      ],
+      "fn": [
+        118,
+        115,
+        14,
+        116,
+        135,
+        139,
+        57,
+        31,
+        91,
+        94,
+        162
+      ]
+    },
+    "warm_seed43": {
+      "score": {
+        "quality_f1": 0.6729857819905213,
+        "artefacts_f1": 0.6453570563712175,
+        "score": 13.183428383617388
+      },
+      "raw_ap": [
+        0.7776207945821544,
+        0.2563656911186532,
+        0.06969321825156187,
+        0.6317489432441172,
+        0.8868486858984111,
+        0.2329866144615626,
+        0.5584370982683561,
+        0.29654359433734,
+        0.6925511294163689,
+        0.78009895661534,
+        0.7131279150672523
+      ],
+      "reconciled_ap": [
+        0.7776207945821544,
+        0.2563656911186532,
+        0.06969321825156187,
+        0.6317489432441172,
+        0.8868486858984111,
+        0.2329866144615626,
+        0.5584370982683561,
+        0.29654359433734,
+        0.6925511294163689,
+        0.78009895661534,
+        0.7047564880606432
+      ],
+      "f1": [
+        0.7233502538071066,
+        0.24,
+        0.0594059405940594,
+        0.563691073219659,
+        0.8139674894641782,
+        0.2463186077643909,
+        0.5171102661596958,
+        0.2571428571428571,
+        0.6288798920377868,
+        0.7118110236220473,
+        0.6729857819905213
+      ],
+      "tp": [
+        285,
+        24,
+        21,
+        281,
+        676,
+        92,
+        68,
+        9,
+        233,
+        452,
+        355
+      ],
+      "fp": [
+        105,
+        31,
+        651,
+        347,
+        136,
+        474,
+        69,
+        25,
+        196,
+        175,
+        243
+      ],
+      "fn": [
+        113,
+        121,
+        14,
+        88,
+        173,
+        89,
+        58,
+        27,
+        79,
+        191,
+        102
+      ]
+    }
+  },
+  "comparisons_saved_source": [
+    {
+      "seed": 42,
+      "comparison": "warm_minus_last4_saved_source_binary",
+      "score_delta": -0.30959333475832906,
+      "quality_f1_delta": -0.021152443471918247,
+      "artefacts_f1_delta": -0.009806890003914437,
+      "saved_source_score": {
+        "quality_f1": 0.6666666666666666,
+        "artefacts_f1": 0.6600811383114735,
+        "score": 13.267478049781403
+      }
+    },
+    {
+      "seed": 42,
+      "comparison": "warm_minus_all12_saved_source_binary",
+      "score_delta": -0.5447557115299677,
+      "quality_f1_delta": -0.033766760721997136,
+      "artefacts_f1_delta": -0.02070881043099948,
+      "saved_source_score": {
+        "quality_f1": 0.6792809839167455,
+        "artefacts_f1": 0.6709830587385586,
+        "score": 13.502640426553041
+      }
+    },
+    {
+      "seed": 43,
+      "comparison": "warm_minus_last4_saved_source_binary",
+      "score_delta": -0.1848002727266156,
+      "quality_f1_delta": -0.005082628472255379,
+      "artefacts_f1_delta": -0.013397398800406135,
+      "saved_source_score": {
+        "quality_f1": 0.6780684104627767,
+        "artefacts_f1": 0.6587544551716237,
+        "score": 13.368228656344003
+      }
+    },
+    {
+      "seed": 43,
+      "comparison": "warm_minus_all12_saved_source_binary",
+      "score_delta": -0.10099781766841609,
+      "quality_f1_delta": 0.009382840814050719,
+      "artefacts_f1_delta": -0.019482622580892284,
+      "saved_source_score": {
+        "quality_f1": 0.6636029411764706,
+        "artefacts_f1": 0.6648396789521098,
+        "score": 13.284426201285804
+      }
+    }
+  ],
+  "raw_sha256": "e56d48de80e9c2e90896caccfdf50cfc5260268c6089881ac4d7825c13d49dae",
+  "binaries_sha256": "3c645eae437dafe497db8bfe2941a9e3df8c1cf55364581bdc0a4311e783ee69",
+  "config_sha256": "8ed307d8d889def0fde3421398e9917540cc8071c5843cd311724ef95aadee59",
+  "input_sha256": {
+    "scripts/evaluate_dino_large_warm_control_r01.py": "30c7c997beea97a1ae88283dc9075f0b6167ac940389d5889ca736b5e55d65a8",
+    "src/frozen_view_head_v2.py": "e2e6768f1509219c7960184d7cdfdecbbcbe4bf591936755e36916b815175625",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "scripts/evaluate_dino_dense_depth_extended.py": "173ac7cb14548e3d35785b8590a2a688b2c98312b34f27c50b5323ff6e6291c7",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/config.json": "f903edf8905b4d13b5a90857ea617bd7abbfb9a73e2ee2ad492b5d990310621d",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/preprocessing.json": "13545b868901400d5daccbcfd19829102cfdbe438626c51082f1ef27ef51252c",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/warm_42.pt": "c9edd0f417667866bd2c4811103d6251cfe241123eada879bf75afe79590e075",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/warm_43.pt": "b67195dbd22902dfad527aa74dd7f165ae3758d0ea373e92805dca629cacc866",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed42_predictions.npz": "829134f5b612a39ab9f3b5f13abbe2b2563f24cd8f762c4f554ebc12f706af39",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed42_predictions.npz": "8f52bd235ce6ca79fe8dad596f5ee7a27bc031ebc545896ab03bef2a5b4db3e2",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed43_predictions.npz": "1ff2869133e54fba58a3353ad21b8cd059a2f5b4bebbef829f0e40c8fdc4ab86",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed43_predictions.npz": "ad84e56b61c33410e718bf46ed48de06c1d994b73b1e2314e3d0c957f07308ca"
+  },
+  "limitations": [
+    "Warm checkpoint is a frozen-head cached-DINO control; comparison with image fine-tuning is not an isolated update effect because numerical paths/cache/backbone provenance differ.",
+    "Same calibration500 fixed block-v2 family, but warm recipes are newly fit once on that fixed calibration set; no seed/threshold selection.",
+    "Held data have development history; no promotion, refit, blend, test inference or submission."
+  ]
+}

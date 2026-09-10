@@ -22,6 +22,8 @@ Keep verified dataset findings, limitations, and prioritized data-driven hypothe
 
 The user requested a dedicated adversarial subagent. Keep this role independent of implementation: ask it to challenge experiment priorities, causal interpretations, control comparisons, leakage, repeated use of validation data, and claims of improvement. Require concrete evidence and actionable objections, not disagreement for its own sake. Review major proposed branches and promotion/submission decisions; continue independent authorized work while review runs. Record how material objections were resolved. This is an internal review role, not an additional user-approval requirement.
 
+Reuse the `adversarial_experiment_critic` agent on GPT-6 Astra when available. Give it a bounded decision to challenge and the primary evidence, including failed or negative results. Record which objections were accepted or rejected and why. An objection is evidence to assess, not an automatic veto or a reason to discard a useful partial result.
+
 ## Build, Test, and Development Commands
 
 Use the existing `.venv` and the relevant `requirements*.txt`. Run commands from the repository root. Read each runner's source or `--help` before choosing output arguments. Follow the experiment's recorded command and targeted validation; do not launch training merely to check documentation or reorganize artifacts.

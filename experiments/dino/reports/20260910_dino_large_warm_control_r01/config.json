@@ -1,0 +1,67 @@
+{
+  "id": "20260910_dino_large_warm_control_r01",
+  "config_path": "experiments/dino/reports/20260910_dino_large_warm_control_r01/config.json",
+  "output": "experiments/dino/reports/20260910_dino_large_warm_control_r01/output",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "data_root": "data/AIC_data",
+  "dino_cache": "data/dinov2_b336/train.npy",
+  "dino_ids": "data/dinov2_b336/train_ids.csv",
+  "source_config": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/config.json",
+  "source_preprocessing": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/preprocessing.json",
+  "expected_precision_contract": {
+    "schema_version": 1,
+    "matmul_allow_tf32": true,
+    "cudnn_allow_tf32": true,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "warm_models": {
+    "42": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/warm_42.pt",
+    "43": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/warm_43.pt"
+  },
+  "source_predictions": {
+    "42": {
+      "last4": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed42_predictions.npz",
+      "all12": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed42_predictions.npz"
+    },
+    "43": {
+      "last4": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed43_predictions.npz",
+      "all12": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed43_predictions.npz"
+    }
+  },
+  "seeds": [
+    42,
+    43
+  ],
+  "threads": 2,
+  "interop_threads": 1,
+  "batch_size": 64,
+  "input_sha256": {
+    "scripts/evaluate_dino_large_warm_control_r01.py": "30c7c997beea97a1ae88283dc9075f0b6167ac940389d5889ca736b5e55d65a8",
+    "src/frozen_view_head_v2.py": "e2e6768f1509219c7960184d7cdfdecbbcbe4bf591936755e36916b815175625",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "scripts/evaluate_dino_dense_depth_extended.py": "173ac7cb14548e3d35785b8590a2a688b2c98312b34f27c50b5323ff6e6291c7",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/config.json": "f903edf8905b4d13b5a90857ea617bd7abbfb9a73e2ee2ad492b5d990310621d",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/preprocessing.json": "13545b868901400d5daccbcfd19829102cfdbe438626c51082f1ef27ef51252c",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/warm_42.pt": "c9edd0f417667866bd2c4811103d6251cfe241123eada879bf75afe79590e075",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/warm_43.pt": "b67195dbd22902dfad527aa74dd7f165ae3758d0ea373e92805dca629cacc866",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed42_predictions.npz": "829134f5b612a39ab9f3b5f13abbe2b2563f24cd8f762c4f554ebc12f706af39",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed42_predictions.npz": "8f52bd235ce6ca79fe8dad596f5ee7a27bc031ebc545896ab03bef2a5b4db3e2",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed43_predictions.npz": "1ff2869133e54fba58a3353ad21b8cd059a2f5b4bebbef829f0e40c8fdc4ab86",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed43_predictions.npz": "ad84e56b61c33410e718bf46ed48de06c1d994b73b1e2314e3d0c957f07308ca"
+  }
+}

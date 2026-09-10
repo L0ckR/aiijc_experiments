@@ -1,0 +1,61 @@
+{
+  "id": "20260910_shaded_clip_frozen5890_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": null,
+  "updated_at": "2026-09-10T04:37:32.522648+00:00",
+  "hypothesis": "Frozen transfer check of all four completed shaded residual checkpoints on canonical remaining5890.",
+  "baseline_id": "20260910_shaded_clip_residual_r01",
+  "protocol": {
+    "models": "four saved checkpoints and saved cal500 recipes exactly",
+    "gate": "first64 calibration raw exact, CPU B64 reload; all frozen raw/binaries manifest before target labels",
+    "limits": "reused development5890, no fit/recalibration/selection",
+    "seeds": [
+      42,
+      43
+    ],
+    "target": "all 11 outputs",
+    "split": "canonical train8964 minus fixed train1553/cal500/screen1021 = 5890; first64cal only exact replay gate",
+    "preprocessing": "Saved train1553 geometry scaler and per-view L2 DINO/SigLIP/shadedCLIP; no refit",
+    "calibration": "Reuse four source cal500 block-v2 recipes unchanged",
+    "metric": "10 * positive quality F1 + 10 * support-weighted defect F1"
+  },
+  "provenance": {
+    "config": "config.json",
+    "command": "command.txt",
+    "source": "scripts/evaluate_shaded_clip_frozen5890_r01.py",
+    "source_sha256": "21731a83018e762424664adbda5c712422a9a4b332e70aec3c198076382aa6ae",
+    "config_sha256": "433f4a194ae32231557ce3623e058a6f1973e63dc5c4d051adba69a801b9c5bc",
+    "tests": "tests/test_evaluate_shaded_clip_frozen5890_r01.py",
+    "commit": "e6098b7",
+    "runtime": "existing .venv CPU4 interop1 float32 deterministic algorithms"
+  },
+  "artifacts": {
+    "config": "config.json",
+    "command": "command.txt",
+    "adversarial_review": "experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/adversarial_review/REVIEW.md",
+    "results": "output/results.json",
+    "predictions": "output/predictions.npz",
+    "report": "REPORT.md",
+    "models": "/mnt/c/Users/doly2/ai_challenge_artifacts/shaded_clip_residual_r01/models",
+    "independent_audit_results": "experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/independent_audit/results.json"
+  },
+  "observations": [
+    "Frozen5890 primary shaded-minus-zero delta is +.251957 for seed42 and \u2212.000769 for seed43.",
+    "Mixed result; no seed selection or promotion."
+  ],
+  "registered_at": "2026-09-10T04:32:33.004435+00:00",
+  "decision": "Do not escalate exact full11 recipe: fixed frozen5890 contrasts +0.251957/-0.000769, second interval includes0. Preserve positive defect point estimates +0.121753/+0.067908 score points; tiny total negative is not proof of uselessness. No seed selection, refit, submission or LB improvement.",
+  "independent_audit": {
+    "execution_status": "passed",
+    "registered_at": "2026-09-10T04:35:25.689970+00:00",
+    "source_sha256": "d44b13c71c4a6eb84281a7e0562b0e6de522d1a0282c2ac1d5ef49cba543bd66",
+    "config_sha256": "fd4095dcce686885e2b357eeebed2d73478d04209342049449b48c17d79a0593",
+    "root_review": "Read complete verifier and final source/order/initial provenance plus manual component deltas. Replays4x(64+5890), frozen recipes, manualmetrics/AP and fixed2kpaired bootstrap.",
+    "results_sha256": "50970616287f4cc84a87f0461f86c0c8de828be9eda48fe30103599f66076f0a",
+    "report": "independent_audit/REPORT.md",
+    "result": "PASS: all four known64 and 5890-row CPU raw/binary replays exact; frozen-recipe metrics/AP and paired intervals verified."
+  }
+}
