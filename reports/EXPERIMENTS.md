@@ -1,5 +1,9 @@
 # Статус single-model кампании
 
+[Личный слепой контроль root на новых train-объектах](../experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/REPORT.md): completed; quality **16 совпадений / 5 ошибок / 3 неизвестных**, Stack7 OOF20/24. Разобраны все17 неполных совпадений по11полям; собственные ошибки отделены от неоднозначных правил. Freeze и точные OOF/ID проверены. Нового score/submission нет.
+
+[Слепой визуальный разбор test](../experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/REPORT.md): completed; **340/669** спорных объектов просмотрены, AI-quality40good/280low/20unknown. На24слепых train-контролях лишние open/simple; авторазметка не продвигается. ГалереяV2 и nullableCSV сохранены;329 ещё не просмотрены.
+
 [KD43: отрицательный LB и разбор калибровки](../experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/LB_POSTMORTEM.md): **14.537282 (−0.056388)**. Новый CSV точно воспроизводится старым Stack7 с новым quality-рецептом; кандидат отклонён, best LB14.59367 сохранён.
 
 [Прямой quality-порог KD](../experiments/ensembles/reports/20260910_stack7_kd_direct_quality_r01/experiment.json): completed: primarymean−.000111, итог почти нулевой; положительныевторичныеконтроли сохранены, productionrecipe не заменён.

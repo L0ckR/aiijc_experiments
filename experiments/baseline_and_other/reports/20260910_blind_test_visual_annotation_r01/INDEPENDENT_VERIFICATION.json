@@ -1,0 +1,275 @@
+{
+  "status": "passed",
+  "kind": "independent_post_unblind_artifact_verification",
+  "freeze_sha256": "c7ed25dc2aed905dd131406efbafc64906fdd7d28629db1000648ec23146da24",
+  "aggregate_source_sha256": "7bd91cf3162d06aa2ea0cd4e2b6e1b9a1dda42630e0d3c43d2552211e64719a9",
+  "frozen_sources": {
+    "annotations_A.json": "3f6978189730064121764a99bd34a443790738862da2edf0a72cfbfd00876bd9",
+    "annotations_B.json": "b6d9f7779f2c024fec90626a177e41cfd3d904469dbb7f0adfdb3955c99b26a8",
+    "annotations_C.json": "296eba3f6f7e1842ad3e835908d7924c7e2290dacd4e10abc2dbd4f00fba51d8",
+    "review_log_A.json": "81c4d21f58d4209f2d83c743f3fd551443de42f19e6165ecb8c71941f8a61e1d",
+    "review_log_B.json": "1342d412c0cb0cdca8d0c4585043e918ddf8546d8805e0bfb92910c59c181ea7",
+    "review_log_C.json": "bf82f9cef09b063523678e54250605754697642bfa8ed1236cb6638f0e98ccdd",
+    "RUBRIC.md": "7c51b20505bc0dbd2e7d4dff871c7a3ed2f2d11c45380457ab07f415966babd7",
+    "blind_assignments/A.json": "df40e1878fae015191663f72153012aaee60e64743df92f15df12d676f36e5d0",
+    "blind_assignments/B.json": "c97008567288278ffb0a8f5e86e88f17a1fda85490e887a905b43a1a9622d255",
+    "blind_assignments/C.json": "fcee77c625fc3eba8e7c13a765abc931528094e1a962ec4675d35b788adc449d"
+  },
+  "checks": {
+    "frozen_source_hashes_exact": true,
+    "mapping_rows": 364,
+    "test_union_unique": 340,
+    "train_controls": 24,
+    "six_changed_in_test_union": true,
+    "assignment_rows_total": 376,
+    "duplicate_review_ids": 12,
+    "evidence_unique_pages": 95,
+    "evidence_unique_full_images": 16,
+    "evidence_paths_exist_and_were_logged": true,
+    "queue_rows": 669,
+    "queue_reviewed": 340,
+    "queue_unreviewed": 329,
+    "unseen_have_no_annotations": true,
+    "csv_null_cells_blank": 141,
+    "csv_null_coerced_to_zero": false,
+    "aggregate_consensus_exact": true,
+    "control_confusions_exact": true,
+    "legacy_queue_probability_bounds_semantics": "global min/max across both sources and all 11 targets per row; valid finite data range, not same-target model disagreement",
+    "legacy_review_html_disagreement_flag_valid": false,
+    "annotation_340_affected_by_queue_display_bug": false,
+    "reviewer_evidence_logged": {
+      "A": {
+        "pages": 32,
+        "full_images": 6
+      },
+      "B": {
+        "pages": 32,
+        "full_images": 0
+      },
+      "C": {
+        "pages": 31,
+        "full_images": 10
+      }
+    }
+  },
+  "test_consensus_quality_counts": {
+    "quality_0": 280,
+    "quality_1": 40,
+    "quality_null": 20
+  },
+  "six_changed_manual_vs_old_prediction_descriptive_only": {
+    "counts": {
+      "old0_manual0": 4,
+      "old0_manual1": 2
+    },
+    "note": "Visual consensus is not hidden test truth and must not be used as inferred per-ID ground truth."
+  },
+  "control_recomputed": {
+    "abstract": {
+      "controls": 24,
+      "answered": 24,
+      "answered_coverage": 1.0,
+      "tp": 1,
+      "fp": 4,
+      "fn": 1,
+      "tn": 18,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "artifacts": {
+      "controls": 24,
+      "answered": 23,
+      "answered_coverage": 0.9583333333333334,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23,
+      "null_positive": 1,
+      "null_negative": 0
+    },
+    "intersection": {
+      "controls": 24,
+      "answered": 24,
+      "answered_coverage": 1.0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "tn": 22,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "lowpoly": {
+      "controls": 24,
+      "answered": 24,
+      "answered_coverage": 1.0,
+      "tp": 2,
+      "fp": 2,
+      "fn": 1,
+      "tn": 19,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "noisy": {
+      "controls": 24,
+      "answered": 23,
+      "answered_coverage": 0.9583333333333334,
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "tn": 20,
+      "null_positive": 1,
+      "null_negative": 0
+    },
+    "open": {
+      "controls": 24,
+      "answered": 22,
+      "answered_coverage": 0.9166666666666666,
+      "tp": 2,
+      "fp": 10,
+      "fn": 0,
+      "tn": 10,
+      "null_positive": 0,
+      "null_negative": 2
+    },
+    "partial": {
+      "controls": 24,
+      "answered": 23,
+      "answered_coverage": 0.9583333333333334,
+      "tp": 2,
+      "fp": 2,
+      "fn": 0,
+      "tn": 19,
+      "null_positive": 0,
+      "null_negative": 1
+    },
+    "scale": {
+      "controls": 24,
+      "answered": 24,
+      "answered_coverage": 1.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "set": {
+      "controls": 24,
+      "answered": 24,
+      "answered_coverage": 1.0,
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "tn": 20,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "simple": {
+      "controls": 24,
+      "answered": 24,
+      "answered_coverage": 1.0,
+      "tp": 1,
+      "fp": 9,
+      "fn": 1,
+      "tn": 13,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "quality": {
+      "controls": 24,
+      "answered": 22,
+      "answered_coverage": 0.9166666666666666,
+      "tp": 5,
+      "fp": 0,
+      "fn": 6,
+      "tn": 11,
+      "null_positive": 1,
+      "null_negative": 1
+    }
+  },
+  "duplicate_pair_categories": {
+    "abstract": {
+      "both_defined_equal": 9,
+      "both_defined_disagree_0_vs_1": 2,
+      "null_vs_binary": 1,
+      "both_null": 0
+    },
+    "artifacts": {
+      "both_defined_equal": 9,
+      "both_defined_disagree_0_vs_1": 0,
+      "null_vs_binary": 3,
+      "both_null": 0
+    },
+    "intersection": {
+      "both_defined_equal": 12,
+      "both_defined_disagree_0_vs_1": 0,
+      "null_vs_binary": 0,
+      "both_null": 0
+    },
+    "lowpoly": {
+      "both_defined_equal": 10,
+      "both_defined_disagree_0_vs_1": 2,
+      "null_vs_binary": 0,
+      "both_null": 0
+    },
+    "noisy": {
+      "both_defined_equal": 10,
+      "both_defined_disagree_0_vs_1": 1,
+      "null_vs_binary": 1,
+      "both_null": 0
+    },
+    "open": {
+      "both_defined_equal": 7,
+      "both_defined_disagree_0_vs_1": 3,
+      "null_vs_binary": 2,
+      "both_null": 0
+    },
+    "partial": {
+      "both_defined_equal": 10,
+      "both_defined_disagree_0_vs_1": 2,
+      "null_vs_binary": 0,
+      "both_null": 0
+    },
+    "scale": {
+      "both_defined_equal": 12,
+      "both_defined_disagree_0_vs_1": 0,
+      "null_vs_binary": 0,
+      "both_null": 0
+    },
+    "set": {
+      "both_defined_equal": 9,
+      "both_defined_disagree_0_vs_1": 3,
+      "null_vs_binary": 0,
+      "both_null": 0
+    },
+    "simple": {
+      "both_defined_equal": 9,
+      "both_defined_disagree_0_vs_1": 2,
+      "null_vs_binary": 1,
+      "both_null": 0
+    },
+    "quality": {
+      "both_defined_equal": 9,
+      "both_defined_disagree_0_vs_1": 3,
+      "null_vs_binary": 0,
+      "both_null": 0
+    }
+  },
+  "duplicate_summary": {
+    "pairs": 12,
+    "fields": 132,
+    "both_defined_equal": 106,
+    "both_defined_disagree_0_vs_1": 18,
+    "null_vs_binary": 8,
+    "both_null": 0,
+    "legacy_exact_including_both_null": 106,
+    "legacy_exact_fraction_including_both_null": 0.803030303030303
+  },
+  "limitations": [
+    "Visual annotations are fallible and are not official hidden test labels.",
+    "Control diagnostics use only 24 selected train controls and do not estimate general test accuracy.",
+    "Duplicate agreement measures two-review consistency on 12 selected test items; both-null agreement is separated because it is not evidence of correct classification.",
+    "Selection targeted strong model disagreement and six prior changed items, so quality counts are not representative of all669 test rows.",
+    "Executed queue_all669.csv and REVIEW.html use a cross-target global range for the displayed model-disagreement proxy. This does not affect selection or frozen annotations; use review_queue_v2.csv/REVIEW_V2.html for same-target disagreement after finalized."
+  ]
+}

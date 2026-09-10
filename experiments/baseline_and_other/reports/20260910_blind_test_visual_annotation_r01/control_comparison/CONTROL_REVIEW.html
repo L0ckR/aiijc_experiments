@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known train control comparison</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#fafafa;color:#202124} header{position:sticky;top:0;background:#fff;padding:1rem;border-bottom:1px solid #bbb;z-index:2}h1{margin:0}p{margin:.35rem 0}.notice{max-width:1000px}.controls{margin-top:.75rem}select{font:inherit;padding:.3rem}main{max-width:1450px;margin:auto;padding:1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(580px,1fr));gap:1rem}.card{background:#fff;border:1px solid #bbb;border-radius:.45rem;padding:.75rem;overflow:hidden}.card h2{margin:0;font-size:1.05rem}img{display:block;width:100%;height:auto;margin:.65rem 0;background:#111}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.78rem}th,td{border:1px solid #ccc;padding:.28rem;text-align:left;vertical-align:top}th{background:#f1f1f1}tr.manual-error td{background:#ffe0d6}tr.stack-error td{box-shadow:inset 0 0 0 9999px #fff6bf}tr.manual-unknown td{background:#ececec}.votes{white-space:nowrap;font-family:ui-monospace,monospace;font-size:.72rem}.muted{color:#555}.hidden{display:none}@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style></head><body><header><h1>Known train control comparison</h1>
+<p class="notice">These are 24 known train controls inspected blind: 12 good and 12 low diagnostic controls, with one frozen manual review each. They are distinct from the official 669-row hidden test set. This page is diagnostic only; it makes no score, ground-truth, or automatic-submission claim.</p>
+<p>Columns compare original train labels, frozen nullable manual labels, Stack7 out-of-fold outputs, and seven source votes. Red marks manual false positives/negatives; yellow marks Stack7 OOF false positives/negatives; gray marks manual uncertainty.</p>
+<div class="controls"><label>Error filter <select id="filter"><option value="all">all 24 controls</option><option value="manual">manual errors</option><option value="stack">Stack7 OOF errors</option><option value="either">manual or Stack7 errors</option></select></label> <span id="count"></span></div>
+</header><main><div id="cards" class="grid"><article id="V0008" class="card  "
+ data-manual-error="false" data-stack-error="false">
+<h2>V0008 · low</h2>
+<p><code>9cbf98be-6af1-4e6f-952b-510aa1cc3483</code> · reviewer B · outer 0</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/9cbf98be-6af1-4e6f-952b-510aa1cc3483.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/9cbf98be-6af1-4e6f-952b-510aa1cc3483.png" loading="lazy" alt="Six source views for 9cbf98be-6af1-4e6f-952b-510aa1cc3483"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0331</td><td>agree</td><td>2/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:1 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0192</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0078</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0577</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0196</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>open</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0191</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>1</td><td>1</td><td>agree</td><td>1</td><td>0.2804</td><td>agree</td><td>2/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0329</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>1</td><td>1</td><td>agree</td><td>1</td><td>0.8109</td><td>agree</td><td>6/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:0 convnext_run_b:1</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0242</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>quality</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0103</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0069" class="card manual-error "
+ data-manual-error="true" data-stack-error="false">
+<h2>V0069 · good</h2>
+<p><code>59940879-bdf2-404e-9462-63279b14d6b8</code> · reviewer C · outer 1</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/59940879-bdf2-404e-9462-63279b14d6b8.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/59940879-bdf2-404e-9462-63279b14d6b8.png" loading="lazy" alt="Six source views for 59940879-bdf2-404e-9462-63279b14d6b8"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0052</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0335</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0027</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0106</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0141</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:1 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>open</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0185</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0087</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0022</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0109</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>simple</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0102</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>quality</th><td>1</td><td>0</td><td>false_negative</td><td>1</td><td>0.9728</td><td>agree</td><td>7/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+</tbody></table></div></article>
+<article id="V0086" class="card manual-error stack-error"
+ data-manual-error="true" data-stack-error="true">
+<h2>V0086 · low</h2>
+<p><code>be630ec4-be49-47c4-8442-f80fb19d7328</code> · reviewer B · outer 2</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/be630ec4-be49-47c4-8442-f80fb19d7328.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/be630ec4-be49-47c4-8442-f80fb19d7328.png" loading="lazy" alt="Six source views for be630ec4-be49-47c4-8442-f80fb19d7328"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class="stack-error"><th>abstract</th><td>1</td><td>1</td><td>agree</td><td>0</td><td>0.0103</td><td>false_negative</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0095</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0026</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0556</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0170</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>open</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0213</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0036</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0015</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0276</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error stack-error"><th>simple</th><td>0</td><td>1</td><td>false_positive</td><td>1</td><td>0.9112</td><td>false_positive</td><td>6/7</td><td class="votes">siglip_current:0 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>quality</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0114</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0101" class="card manual-error "
+ data-manual-error="true" data-stack-error="false">
+<h2>V0101 · low</h2>
+<p><code>dd68485b-5e7b-4d04-bcb4-952024195845</code> · reviewer B · outer 1</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/dd68485b-5e7b-4d04-bcb4-952024195845.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/dd68485b-5e7b-4d04-bcb4-952024195845.png" loading="lazy" alt="Six source views for dd68485b-5e7b-4d04-bcb4-952024195845"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class="manual-error"><th>abstract</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0072</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0085</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0030</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0232</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0225</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>open</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.1378</td><td>agree</td><td>3/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:1 convnext_geometry:0 convnext_run_b:1</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0070</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0022</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0217</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>simple</th><td>1</td><td>1</td><td>agree</td><td>1</td><td>0.8811</td><td>agree</td><td>7/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>quality</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0194</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0112" class="card manual-error stack-error"
+ data-manual-error="true" data-stack-error="true">
+<h2>V0112 · low</h2>
+<p><code>cafdaab6-a8f4-4300-9839-89d0072b9588</code> · reviewer A · outer 0</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/cafdaab6-a8f4-4300-9839-89d0072b9588.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/cafdaab6-a8f4-4300-9839-89d0072b9588.png" loading="lazy" alt="Six source views for cafdaab6-a8f4-4300-9839-89d0072b9588"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class="manual-error stack-error"><th>abstract</th><td>1</td><td>0</td><td>false_negative</td><td>0</td><td>0.0630</td><td>false_negative</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>1</td><td>0.1265</td><td>false_positive</td><td>3/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:1 convnext_geometry:0 convnext_run_b:1</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0391</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>lowpoly</th><td>1</td><td>1</td><td>agree</td><td>0</td><td>0.3974</td><td>false_negative</td><td>3/7</td><td class="votes">siglip_current:1 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:1 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.1571</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>open</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.1022</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>partial</th><td>1</td><td>1</td><td>agree</td><td>0</td><td>0.0890</td><td>false_negative</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>1</td><td>1</td><td>agree</td><td>1</td><td>0.6123</td><td>agree</td><td>7/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class="manual-error"><th>set</th><td>1</td><td>0</td><td>false_negative</td><td>1</td><td>0.2273</td><td>agree</td><td>3/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0716</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>quality</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0064</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0124" class="card manual-error stack-error"
+ data-manual-error="true" data-stack-error="true">
+<h2>V0124 · low</h2>
+<p><code>9c1db5da-eb19-490c-a579-3ae0731cb4cb</code> · reviewer A · outer 0</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/9c1db5da-eb19-490c-a579-3ae0731cb4cb.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/9c1db5da-eb19-490c-a579-3ae0731cb4cb.png" loading="lazy" alt="Six source views for 9c1db5da-eb19-490c-a579-3ae0731cb4cb"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0087</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0193</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0053</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>1</td><td>1</td><td>agree</td><td>1</td><td>0.6223</td><td>agree</td><td>7/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0146</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>open</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0121</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error stack-error"><th>partial</th><td>0</td><td>1</td><td>false_positive</td><td>1</td><td>0.6963</td><td>false_positive</td><td>6/7</td><td class="votes">siglip_current:0 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0051</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>set</th><td>0</td><td>0</td><td>agree</td><td>1</td><td>0.3223</td><td>false_positive</td><td>1/7</td><td class="votes">siglip_current:1 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0087</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>quality</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0052</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0126" class="card  stack-error"
+ data-manual-error="false" data-stack-error="true">
+<h2>V0126 · good</h2>
+<p><code>8ae74414-c469-48dd-b797-4729fd08ba93</code> · reviewer C · outer 0</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/8ae74414-c469-48dd-b797-4729fd08ba93.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/8ae74414-c469-48dd-b797-4729fd08ba93.png" loading="lazy" alt="Six source views for 8ae74414-c469-48dd-b797-4729fd08ba93"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0258</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0158</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0085</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.1271</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0317</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>open</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0232</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0071</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0213</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>set</th><td>0</td><td>0</td><td>agree</td><td>1</td><td>0.2935</td><td>false_positive</td><td>5/7</td><td class="votes">siglip_current:0 dino_current:1 stat_current:0 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0179</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>quality</th><td>1</td><td>1</td><td>agree</td><td>0</td><td>0.1619</td><td>false_negative</td><td>3/7</td><td class="votes">siglip_current:1 dino_current:0 stat_current:1 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0128" class="card manual-error stack-error"
+ data-manual-error="true" data-stack-error="true">
+<h2>V0128 · low</h2>
+<p><code>e84e43a3-ea9e-427b-9f33-7c913fb3a4e0</code> · reviewer B · outer 2</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/e84e43a3-ea9e-427b-9f33-7c913fb3a4e0.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/e84e43a3-ea9e-427b-9f33-7c913fb3a4e0.png" loading="lazy" alt="Six source views for e84e43a3-ea9e-427b-9f33-7c913fb3a4e0"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0041</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0114</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0037</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:1 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0219</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0075</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>open</th><td>1</td><td>1</td><td>agree</td><td>0</td><td>0.0396</td><td>false_negative</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0053</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0019</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0081</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>simple</th><td>1</td><td>0</td><td>false_negative</td><td>1</td><td>0.5612</td><td>agree</td><td>4/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>quality</th><td>0</td><td>0</td><td>agree</td><td>1</td><td>0.4349</td><td>false_positive</td><td>4/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+</tbody></table></div></article>
+<article id="V0144" class="card manual-error "
+ data-manual-error="true" data-stack-error="false">
+<h2>V0144 · good</h2>
+<p><code>4a966ac2-d096-4a75-9121-458d87dddd29</code> · reviewer C · outer 2</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/4a966ac2-d096-4a75-9121-458d87dddd29.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/4a966ac2-d096-4a75-9121-458d87dddd29.png" loading="lazy" alt="Six source views for 4a966ac2-d096-4a75-9121-458d87dddd29"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0738</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0145</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0124</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:1 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.2208</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:1</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0184</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>open</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.1650</td><td>agree</td><td>3/7</td><td class="votes">siglip_current:1 dino_current:0 stat_current:1 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0093</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0018</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0668</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>simple</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0242</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>quality</th><td>1</td><td>0</td><td>false_negative</td><td>1</td><td>0.2905</td><td>agree</td><td>3/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:0 convnext_geometry:1 convnext_run_b:1</td></tr>
+</tbody></table></div></article>
+<article id="V0147" class="card  "
+ data-manual-error="false" data-stack-error="false">
+<h2>V0147 · good</h2>
+<p><code>5183fe57-40e2-49e6-8d01-d6c205841833</code> · reviewer C · outer 1</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/5183fe57-40e2-49e6-8d01-d6c205841833.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/5183fe57-40e2-49e6-8d01-d6c205841833.png" loading="lazy" alt="Six source views for 5183fe57-40e2-49e6-8d01-d6c205841833"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0050</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0167</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0033</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0386</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0079</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>open</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0136</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0076</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0021</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0073</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0840</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:1 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>quality</th><td>1</td><td>1</td><td>agree</td><td>1</td><td>0.8856</td><td>agree</td><td>6/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:0 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+</tbody></table></div></article>
+<article id="V0151" class="card  "
+ data-manual-error="false" data-stack-error="false">
+<h2>V0151 · good</h2>
+<p><code>cd9630e2-ba31-4ec7-89f6-ba371785a089</code> · reviewer A · outer 0</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/cd9630e2-ba31-4ec7-89f6-ba371785a089.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/cd9630e2-ba31-4ec7-89f6-ba371785a089.png" loading="lazy" alt="Six source views for cd9630e2-ba31-4ec7-89f6-ba371785a089"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0059</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0215</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0173</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.1182</td><td>agree</td><td>2/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:1 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0210</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-unknown"><th>open</th><td>0</td><td>?</td><td>unknown</td><td>0</td><td>0.0346</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-unknown"><th>partial</th><td>0</td><td>?</td><td>unknown</td><td>0</td><td>0.0085</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0050</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0126</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0086</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-unknown"><th>quality</th><td>1</td><td>?</td><td>unknown</td><td>1</td><td>0.8565</td><td>agree</td><td>6/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:0 convnext_run_b:1</td></tr>
+</tbody></table></div></article>
+<article id="V0154" class="card manual-error stack-error"
+ data-manual-error="true" data-stack-error="true">
+<h2>V0154 · low</h2>
+<p><code>9c23d0a6-e02b-4954-89a7-a838acbdc4bb</code> · reviewer A · outer 1</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/9c23d0a6-e02b-4954-89a7-a838acbdc4bb.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/9c23d0a6-e02b-4954-89a7-a838acbdc4bb.png" loading="lazy" alt="Six source views for 9c23d0a6-e02b-4954-89a7-a838acbdc4bb"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0101</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0567</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error stack-error"><th>intersection</th><td>0</td><td>1</td><td>false_positive</td><td>1</td><td>0.0414</td><td>false_positive</td><td>3/7</td><td class="votes">siglip_current:0 dino_current:1 stat_current:0 convnext_base:0 convnext_run_a:1 convnext_geometry:0 convnext_run_b:1</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0827</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:1 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>noisy</th><td>1</td><td>0</td><td>false_negative</td><td>1</td><td>0.7279</td><td>agree</td><td>7/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>open</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0233</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0085</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0025</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0231</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0845</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>quality</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0613</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0167" class="card  stack-error"
+ data-manual-error="false" data-stack-error="true">
+<h2>V0167 · good</h2>
+<p><code>9f6db02a-42b4-4812-98ec-faf1461efcd8</code> · reviewer B · outer 1</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/9f6db02a-42b4-4812-98ec-faf1461efcd8.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/9f6db02a-42b4-4812-98ec-faf1461efcd8.png" loading="lazy" alt="Six source views for 9f6db02a-42b4-4812-98ec-faf1461efcd8"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0101</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0242</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0035</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>1</td><td>0.4183</td><td>false_positive</td><td>5/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0098</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>open</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0215</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0198</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0029</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0948</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:1</td></tr>
+<tr class="stack-error"><th>simple</th><td>0</td><td>0</td><td>agree</td><td>1</td><td>0.3726</td><td>false_positive</td><td>5/7</td><td class="votes">siglip_current:0 dino_current:1 stat_current:0 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class="stack-error"><th>quality</th><td>1</td><td>1</td><td>agree</td><td>0</td><td>0.0243</td><td>false_negative</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0175" class="card manual-error "
+ data-manual-error="true" data-stack-error="false">
+<h2>V0175 · low</h2>
+<p><code>6146dde4-0390-4a79-9202-7104c1cf20cf</code> · reviewer A · outer 2</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/6146dde4-0390-4a79-9202-7104c1cf20cf.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/6146dde4-0390-4a79-9202-7104c1cf20cf.png" loading="lazy" alt="Six source views for 6146dde4-0390-4a79-9202-7104c1cf20cf"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0053</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-unknown"><th>artifacts</th><td>1</td><td>?</td><td>unknown</td><td>1</td><td>0.3760</td><td>agree</td><td>5/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0083</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>lowpoly</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0191</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>1</td><td>1</td><td>agree</td><td>1</td><td>0.9560</td><td>agree</td><td>7/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class="manual-error"><th>open</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0112</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>partial</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0203</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0031</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0081</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0154</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>quality</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0072</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0203" class="card  stack-error"
+ data-manual-error="false" data-stack-error="true">
+<h2>V0203 · good</h2>
+<p><code>0c88eafc-97d1-4d7f-b1d5-6468a5b101c5</code> · reviewer B · outer 1</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/0c88eafc-97d1-4d7f-b1d5-6468a5b101c5.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/0c88eafc-97d1-4d7f-b1d5-6468a5b101c5.png" loading="lazy" alt="Six source views for 0c88eafc-97d1-4d7f-b1d5-6468a5b101c5"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0047</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0119</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0029</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0098</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>1</td><td>0.9410</td><td>false_positive</td><td>7/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>open</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0180</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0053</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0021</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0074</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0087</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>quality</th><td>1</td><td>1</td><td>agree</td><td>0</td><td>0.0448</td><td>false_negative</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0218" class="card  stack-error"
+ data-manual-error="false" data-stack-error="true">
+<h2>V0218 · good</h2>
+<p><code>4110c88d-02e8-4031-9d09-dc936072685f</code> · reviewer B · outer 1</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/4110c88d-02e8-4031-9d09-dc936072685f.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/4110c88d-02e8-4031-9d09-dc936072685f.png" loading="lazy" alt="Six source views for 4110c88d-02e8-4031-9d09-dc936072685f"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0053</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0490</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0034</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0100</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>1</td><td>0.8336</td><td>false_positive</td><td>6/7</td><td class="votes">siglip_current:1 dino_current:0 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>open</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0156</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0071</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0021</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0105</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0157</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>quality</th><td>1</td><td>1</td><td>agree</td><td>0</td><td>0.1833</td><td>false_negative</td><td>4/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:0 convnext_run_a:1 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0224" class="card manual-error stack-error"
+ data-manual-error="true" data-stack-error="true">
+<h2>V0224 · low</h2>
+<p><code>207e5dff-b460-45f0-a713-a1b09315b6d1</code> · reviewer B · outer 1</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/207e5dff-b460-45f0-a713-a1b09315b6d1.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/207e5dff-b460-45f0-a713-a1b09315b6d1.png" loading="lazy" alt="Six source views for 207e5dff-b460-45f0-a713-a1b09315b6d1"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0627</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0743</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>intersection</th><td>1</td><td>0</td><td>false_negative</td><td>1</td><td>0.1571</td><td>agree</td><td>6/7</td><td class="votes">siglip_current:1 dino_current:0 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.2322</td><td>agree</td><td>4/7</td><td class="votes">siglip_current:0 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0872</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error stack-error"><th>open</th><td>0</td><td>1</td><td>false_positive</td><td>1</td><td>0.4688</td><td>false_positive</td><td>4/7</td><td class="votes">siglip_current:1 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:1 convnext_geometry:0 convnext_run_b:1</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0462</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0141</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0507</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>simple</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.2375</td><td>agree</td><td>3/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:1 convnext_geometry:0 convnext_run_b:1</td></tr>
+<tr class=""><th>quality</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0658</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:1 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0245" class="card  "
+ data-manual-error="false" data-stack-error="false">
+<h2>V0245 · low</h2>
+<p><code>92b1aca5-58e7-4870-86dd-c50870738a0a</code> · reviewer B · outer 0</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/92b1aca5-58e7-4870-86dd-c50870738a0a.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/92b1aca5-58e7-4870-86dd-c50870738a0a.png" loading="lazy" alt="Six source views for 92b1aca5-58e7-4870-86dd-c50870738a0a"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0051</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0180</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0036</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0127</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-unknown"><th>noisy</th><td>1</td><td>?</td><td>unknown</td><td>1</td><td>0.9767</td><td>agree</td><td>7/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>open</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0179</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0034</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0028</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0057</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0059</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-unknown"><th>quality</th><td>0</td><td>?</td><td>unknown</td><td>0</td><td>0.0074</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0268" class="card manual-error "
+ data-manual-error="true" data-stack-error="false">
+<h2>V0268 · low</h2>
+<p><code>acb759f2-6319-49a4-9593-30ea3ad19426</code> · reviewer A · outer 2</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/acb759f2-6319-49a4-9593-30ea3ad19426.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/acb759f2-6319-49a4-9593-30ea3ad19426.png" loading="lazy" alt="Six source views for acb759f2-6319-49a4-9593-30ea3ad19426"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0047</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0270</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0061</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0084</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>noisy</th><td>1</td><td>0</td><td>false_negative</td><td>1</td><td>0.9086</td><td>agree</td><td>7/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class="manual-error"><th>open</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.1346</td><td>agree</td><td>2/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:1 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0058</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0013</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0079</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>simple</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.2657</td><td>agree</td><td>3/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:1 convnext_base:1 convnext_run_a:0 convnext_geometry:0 convnext_run_b:1</td></tr>
+<tr class=""><th>quality</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0057</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0272" class="card manual-error "
+ data-manual-error="true" data-stack-error="false">
+<h2>V0272 · good</h2>
+<p><code>ec37ad03-a35d-4b8b-b890-bd109812379f</code> · reviewer B · outer 2</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/ec37ad03-a35d-4b8b-b890-bd109812379f.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/ec37ad03-a35d-4b8b-b890-bd109812379f.png" loading="lazy" alt="Six source views for ec37ad03-a35d-4b8b-b890-bd109812379f"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class="manual-error"><th>abstract</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0041</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0133</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0023</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0166</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0266</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>open</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0483</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0042</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0015</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0156</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>simple</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.1800</td><td>agree</td><td>4/7</td><td class="votes">siglip_current:0 dino_current:1 stat_current:1 convnext_base:0 convnext_run_a:1 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>quality</th><td>1</td><td>0</td><td>false_negative</td><td>1</td><td>0.5647</td><td>agree</td><td>4/7</td><td class="votes">siglip_current:1 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:0 convnext_geometry:1 convnext_run_b:1</td></tr>
+</tbody></table></div></article>
+<article id="V0311" class="card manual-error "
+ data-manual-error="true" data-stack-error="false">
+<h2>V0311 · good</h2>
+<p><code>57578cf1-6ed1-4f4b-89c8-c623f5b68397</code> · reviewer B · outer 1</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/57578cf1-6ed1-4f4b-89c8-c623f5b68397.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/57578cf1-6ed1-4f4b-89c8-c623f5b68397.png" loading="lazy" alt="Six source views for 57578cf1-6ed1-4f4b-89c8-c623f5b68397"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class="manual-error"><th>abstract</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0054</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0119</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0037</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:1 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0389</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0350</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>open</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0394</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0648</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0021</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>set</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0095</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>simple</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.1854</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>quality</th><td>1</td><td>0</td><td>false_negative</td><td>1</td><td>0.4802</td><td>agree</td><td>7/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+</tbody></table></div></article>
+<article id="V0315" class="card manual-error stack-error"
+ data-manual-error="true" data-stack-error="true">
+<h2>V0315 · good</h2>
+<p><code>cd405a11-7f1e-42fa-a256-4f91ceb6e8c0</code> · reviewer C · outer 1</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/cd405a11-7f1e-42fa-a256-4f91ceb6e8c0.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/cd405a11-7f1e-42fa-a256-4f91ceb6e8c0.png" loading="lazy" alt="Six source views for cd405a11-7f1e-42fa-a256-4f91ceb6e8c0"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class="manual-error stack-error"><th>abstract</th><td>0</td><td>1</td><td>false_positive</td><td>1</td><td>0.5321</td><td>false_positive</td><td>5/7</td><td class="votes">siglip_current:1 dino_current:0 stat_current:1 convnext_base:0 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0121</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0049</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>lowpoly</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0445</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0124</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>open</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0160</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0111</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0026</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>set</th><td>0</td><td>0</td><td>agree</td><td>1</td><td>0.3099</td><td>false_positive</td><td>2/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class="manual-error"><th>simple</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.2087</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:1 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error stack-error"><th>quality</th><td>1</td><td>0</td><td>false_negative</td><td>0</td><td>0.0493</td><td>false_negative</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:1 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0331" class="card manual-error stack-error"
+ data-manual-error="true" data-stack-error="true">
+<h2>V0331 · low</h2>
+<p><code>e1e578a9-c0ca-4f18-ac41-0972cca096ed</code> · reviewer A · outer 2</p>
+<p class="muted">Selection: low_control_target_stratified</p>
+<a href="../../../../../data/AIC_data/train/e1e578a9-c0ca-4f18-ac41-0972cca096ed.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/e1e578a9-c0ca-4f18-ac41-0972cca096ed.png" loading="lazy" alt="Six source views for e1e578a9-c0ca-4f18-ac41-0972cca096ed"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0069</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0101</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0034</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error stack-error"><th>lowpoly</th><td>1</td><td>0</td><td>false_negative</td><td>0</td><td>0.0298</td><td>false_negative</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0117</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="stack-error"><th>open</th><td>1</td><td>1</td><td>agree</td><td>0</td><td>0.0180</td><td>false_negative</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0140</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0021</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>1</td><td>1</td><td>agree</td><td>1</td><td>0.6404</td><td>agree</td><td>6/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:0 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+<tr class="manual-error"><th>simple</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.1129</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:1 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>quality</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.1014</td><td>agree</td><td>2/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:1 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+</tbody></table></div></article>
+<article id="V0353" class="card manual-error "
+ data-manual-error="true" data-stack-error="false">
+<h2>V0353 · good</h2>
+<p><code>5675a452-2b91-4a73-a3a8-cadfe6d01079</code> · reviewer B · outer 1</p>
+<p class="muted">Selection: good_control</p>
+<a href="../../../../../data/AIC_data/train/5675a452-2b91-4a73-a3a8-cadfe6d01079.png" target="_blank" rel="noopener"><img src="../../../../../data/AIC_data/train/5675a452-2b91-4a73-a3a8-cadfe6d01079.png" loading="lazy" alt="Six source views for 5675a452-2b91-4a73-a3a8-cadfe6d01079"></a>
+<div class="table-wrap"><table><thead><tr><th>target</th><th>original</th><th>manual</th><th>manual diagnostic</th><th>Stack7 OOF</th><th>Stack7 probability</th><th>Stack7 diagnostic</th><th>positive votes</th><th>7 source votes</th></tr></thead><tbody>
+<tr class=""><th>abstract</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0054</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>artifacts</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0149</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>intersection</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0039</td><td>agree</td><td>1/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:1 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>lowpoly</th><td>0</td><td>1</td><td>false_positive</td><td>0</td><td>0.0184</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>noisy</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0093</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-unknown"><th>open</th><td>0</td><td>?</td><td>unknown</td><td>0</td><td>0.0464</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>partial</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0093</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>scale</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0021</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>set</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0197</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class=""><th>simple</th><td>0</td><td>0</td><td>agree</td><td>0</td><td>0.0155</td><td>agree</td><td>0/7</td><td class="votes">siglip_current:0 dino_current:0 stat_current:0 convnext_base:0 convnext_run_a:0 convnext_geometry:0 convnext_run_b:0</td></tr>
+<tr class="manual-error"><th>quality</th><td>1</td><td>0</td><td>false_negative</td><td>1</td><td>0.9732</td><td>agree</td><td>7/7</td><td class="votes">siglip_current:1 dino_current:1 stat_current:1 convnext_base:1 convnext_run_a:1 convnext_geometry:1 convnext_run_b:1</td></tr>
+</tbody></table></div></article></div></main>
+<script>const filter=document.getElementById('filter'),cards=[...document.querySelectorAll('.card')],count=document.getElementById('count');function update(){let shown=0;for(const card of cards){const m=card.dataset.manualError==='true',s=card.dataset.stackError==='true';const keep=filter.value==='all'||filter.value==='manual'&&m||filter.value==='stack'&&s||filter.value==='either'&&(m||s);card.classList.toggle('hidden',!keep);if(keep)shown++;}count.textContent=shown+' controls shown';}filter.addEventListener('change',update);update();</script>
+</body></html>

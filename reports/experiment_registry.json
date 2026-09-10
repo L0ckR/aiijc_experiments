@@ -3866,9 +3866,33 @@
       "updated_at": "2026-09-10T10:49:38.893890+00:00",
       "report": "experiments/ensembles/reports/20260910_stack7_kd_direct_quality_r01/experiment.json",
       "decision": "Primarydirectmeanflat/failed; secondarypositivepointestimates retained, no recipe replacement."
+    },
+    {
+      "id": "20260910_blind_test_visual_annotation_r01",
+      "family": "baseline_and_other",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T14:30:18.183119+00:00",
+      "updated_at": "2026-09-10T15:24:17.109014+00:00",
+      "report": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/experiment.json",
+      "decision": "Retain descriptive annotation audit; no model/submission promotion.",
+      "results": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/visual_review_results.json"
+    },
+    {
+      "id": "20260910_root_blind_train_review_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "updated_at": "2026-09-10T15:24:17.109014+00:00",
+      "registered_at": "2026-09-10T15:02:15.085612+00:00",
+      "report": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/experiment.json",
+      "decision": "Retain descriptive annotation audit; no model/submission promotion.",
+      "results": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/personal_summary.json"
     }
   ],
-  "updated_at": "2026-09-10T13:50:59.014797+00:00",
+  "updated_at": "2026-09-10T15:24:17.109014+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -17906,6 +17930,32 @@
       "leaderboard_metric_source": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/leaderboard_result.json",
       "leaderboard_delta": -0.056387989201899,
       "postmortem": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/LB_POSTMORTEM.md"
+    },
+    {
+      "id": "20260910_blind_test_visual_annotation_r01",
+      "family": "baseline_and_other",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/experiment.json",
+      "metric_source": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/visual_review_results.json",
+      "metric_key": "visually_reviewed_test",
+      "metric_role": "Descriptive visual-review counts; not competition score or validation gain",
+      "score": null,
+      "updated_at": "2026-09-10T15:24:17.109014+00:00"
+    },
+    {
+      "id": "20260910_root_blind_train_review_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/experiment.json",
+      "metric_source": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/personal_summary.json",
+      "metric_key": "confusions.manual_labels.quality",
+      "metric_role": "Descriptive visual-review counts; not competition score or validation gain",
+      "score": null,
+      "updated_at": "2026-09-10T15:24:17.109014+00:00"
     }
   ],
   "model_directories": [

@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/diagnostic.py", line 99, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/diagnostic.py", line 46, in main
+    y=frame.loc[ids,labels].to_numpy(np.int8)
+      ~~~~~~~~~^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/pandas/core/indexing.py", line 1200, in __getitem__
+    return self._getitem_tuple(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/pandas/core/indexing.py", line 1386, in _getitem_tuple
+    return self._getitem_lowerdim(tup)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/pandas/core/indexing.py", line 1093, in _getitem_lowerdim
+    section = self._getitem_axis(key, axis=i)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/pandas/core/indexing.py", line 1438, in _getitem_axis
+    return self._getitem_iterable(key, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/pandas/core/indexing.py", line 1378, in _getitem_iterable
+    keyarr, indexer = self._get_listlike_indexer(key, axis)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/pandas/core/indexing.py", line 1576, in _get_listlike_indexer
+    keyarr, indexer = ax._get_indexer_strict(key, axis_name)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 6302, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/home/lockr/projects/ai_challenge_main_stage/.venv/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 6352, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['abstract', 'artifacts', 'intersection', 'lowpoly', 'noisy', 'open',\n       'partial', 'scale', 'set', 'simple', 'quality'],\n      dtype='str')] are in the [columns]"

@@ -1,0 +1,79 @@
+{
+  "id": "20260910_blind_test_visual_annotation_r01",
+  "family": "baseline_and_other",
+  "kind": "ensemble",
+  "hypothesis": "Visual inspection can identify evidence behind expert disagreements; assess AI annotation reliability using blinded known-label controls and duplicate annotation before proposing any model use.",
+  "baseline_id": "20260909_stack7_full_refit_r01",
+  "created_at": "2026-09-10T14:30:18.183119+00:00",
+  "updated_at": "2026-09-10T15:24:17.109014+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "669 unlabeled test items; selected disagreements plus 24 blinded train controls",
+    "target": "ten defects and logically derived quality",
+    "split": "No fitting/evaluation on unknown test labels; controls descriptive and not representative of test",
+    "seed": 20260910,
+    "preprocessing": "Existing six-view PNGs; contact sheets for review with access to full image",
+    "calibration": "None in this run; reuse prior OOF calibrated binary decisions for descriptive comparison.",
+    "metric": "No new challenge score; descriptive coverage, unknown fraction and control annotation agreement only",
+    "annotation_scope": "AI visual expert hypotheses, not verified human annotation or official labels",
+    "control_model_comparison": "Exact item_id join to existing outer-held Stack7 and seven block-v2-calibrated source predictions; no fitting or threshold selection."
+  },
+  "provenance": {
+    "commit": "fb2b56d1f862a7e4d25fea8c011fd5df15bf445a",
+    "config_sha256": "d1d4a211cd4db738fe602909b64c53783f5834b916c2055da19629f66543c3f8",
+    "hardware": "CPU image preparation; vision reasoning in agent sessions",
+    "runtime": {
+      "python": "3.12.11",
+      "numpy": "2.5.2",
+      "pandas": "3.0.5",
+      "pillow": "12.3.0"
+    },
+    "executed_code_sha256": {
+      "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/aggregate.py": "7bd91cf3162d06aa2ea0cd4e2b6e1b9a1dda42630e0d3c43d2552211e64719a9",
+      "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/build_gallery.py": "597e58797f46500bf27c471499e1ef2ed114c9c97ebbe4cd17dba7d5e1f0cab8",
+      "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/build_gallery.py": "858681b99b37dd6bd748240e1d426e774bd825a00dc1a60ab0b77808fd01afc8",
+      "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/diagnostic.py": "1c12f868e162b17c899596c04cc2a362b8c8c6d0cf3af5a411fce3e8370289fa",
+      "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/diagnostic_r02.py": "754aa3b063ddb1cf11edb22ac075814ff9e6ae8026c86862bd8e56c3203b9418",
+      "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/diagnostic_r03.py": "1c12f868e162b17c899596c04cc2a362b8c8c6d0cf3af5a411fce3e8370289fa",
+      "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/finalize_review.py": "f6974a87a6e5aee48e907e6ef4068033f7e55238c9bcd603898e1af74776ea1f",
+      "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/prepare.py": "d90f4d298be584211c26d434b3c9833b407c956d9369ccbe47301fcf610adaf3"
+    },
+    "pre_unblind_freeze_sha256": "c7ed25dc2aed905dd131406efbafc64906fdd7d28629db1000648ec23146da24"
+  },
+  "artifacts": {
+    "REPORT_md": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/REPORT.md",
+    "config_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/config.json",
+    "command_txt": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/command.txt",
+    "PRE_UNBLIND_FREEZE_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/PRE_UNBLIND_FREEZE.json",
+    "control_comparison__results_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/results.json",
+    "control_comparison__summary_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/summary.json",
+    "control_comparison__cases_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/cases.json",
+    "control_comparison__cases_csv": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/cases.csv",
+    "control_comparison__CONTROL_REVIEW_html": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/CONTROL_REVIEW.html",
+    "visual_review_results_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/visual_review_results.json",
+    "labels_340_csv": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/labels_340.csv",
+    "ai_visual_annotations_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/ai_visual_annotations.json",
+    "ai_visual_annotations_csv": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/ai_visual_annotations.csv",
+    "REVIEW_V2_html": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/REVIEW_V2.html",
+    "control_results_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_results.json",
+    "duplicate_agreement_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/duplicate_agreement.json",
+    "FINAL_ANNOTATION_AUDIT_md": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/FINAL_ANNOTATION_AUDIT.md",
+    "INDEPENDENT_VERIFICATION_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/INDEPENDENT_VERIFICATION.json",
+    "GALLERY_VERIFICATION_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/GALLERY_VERIFICATION.json",
+    "control_comparison__CONTROL_INSIGHTS_md": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/CONTROL_INSIGHTS.md",
+    "control_comparison__config_r03_json": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/config_r03.json",
+    "control_comparison__command_r03_txt": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/control_comparison/command_r03.txt"
+  },
+  "observations": [
+    "340 unique test items personally inspected across three agents, all strong same-target disagreements;329 unreviewed.",
+    "24 blinded train controls,12 duplicated test pairs. Primary376 assignments;95 contact pages plus16 full sheets.",
+    "Visual test quality hypotheses:40good/280low/20unknown. Test truth remains unknown.",
+    "Train control quality TP5 FP0 FN6 TN11,2unknown. open10FP/simple9FP.",
+    "OOF comparison over264fields:197bothcorrect,18manual-onlycorrect,34Stack7-onlycorrect,8bothwrong,7unknown.",
+    "The v1 gallery used cross-target extrema for a display flag; selection and labels unaffected. V2 uses same-target range and was independently verified.",
+    "First control comparison failed on prefixed labels before producing outputs; preserved r01 and canonical r03 success recorded.",
+    "Root subsequently personally reviewed24additional fresh train controls in 20260910_root_blind_train_review_r01."
+  ],
+  "decision": "Retain immutable visual judgments, control diagnostics and failure analysis; no automatic test label replacement, hard pseudo-label training or submission promotion."
+}

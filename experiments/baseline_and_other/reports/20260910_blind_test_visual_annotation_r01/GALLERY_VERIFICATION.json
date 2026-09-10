@@ -1,0 +1,46 @@
+{
+  "artifact": "REVIEW_V2.html",
+  "execution_status": "completed_static_artifact_check",
+  "html_sha256": "cb71fe3cbb7e83de2ba92b5d73ceecc1932ce067dbfaecb48925811bef3f7c80",
+  "checks": {
+    "beautifulsoup_html_parse": true,
+    "embedded_gallery_data_json_parse": true,
+    "embedded_records": 669,
+    "embedded_unique_item_ids": 669,
+    "reviewed_records": 340,
+    "unreviewed_records": 329,
+    "same_target_npz_disagreement_flags_exact": 340,
+    "per_target_range_checks": 669,
+    "per_source_probability_checks": 51513,
+    "reviewed_ids_match_same_target_flags": true,
+    "six_view_pngs_checked": 669,
+    "six_view_png_dimensions": [
+      1536,
+      1024
+    ],
+    "unknown_quality_annotations": 20,
+    "selected_filter_option": "reviewed",
+    "gallery_json_placeholders_replaced": true,
+    "template_markers_absent": true,
+    "lazy_image_loading_present": true,
+    "textcontent_rendering_present": true
+  },
+  "sources": {
+    "review_html": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/REVIEW_V2.html",
+    "prediction_source": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/test_source_package.npz",
+    "prediction_source_sha256": "1e227d940531e00b80280b3c25180a6b8864a724e635cf86efd627abb4231b29",
+    "source_order": [
+      "siglip_current",
+      "dino_current",
+      "stat_current",
+      "convnext_base",
+      "convnext_run_a",
+      "convnext_geometry",
+      "convnext_run_b"
+    ]
+  },
+  "limitations": {
+    "browser_dom_execution": "not run: no Node.js or browser executable was available on PATH; BeautifulSoup static parsing and embedded-data validation were run.",
+    "scope": "Static artifact validation only. It does not assess AI annotation correctness, hidden labels, a competition score, or submission suitability."
+  }
+}

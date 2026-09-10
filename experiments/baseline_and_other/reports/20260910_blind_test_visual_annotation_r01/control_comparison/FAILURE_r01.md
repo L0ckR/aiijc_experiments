@@ -1,0 +1,1 @@
+First diagnostic attempt exited 1 before writing analytical outputs because data/AIC_data/train.csv stores target columns with the OUTPUT: prefix. Source/config/command/run.log are retained unchanged. diagnostic_r02.py fixes only this schema mapping.

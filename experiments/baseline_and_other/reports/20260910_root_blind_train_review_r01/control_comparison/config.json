@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "hidden_mapping": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/hidden_mapping.json",
+  "annotations_root": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/annotations_root.json",
+  "previous_selection_mapping": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/selection_mapping.json",
+  "train_labels": "data/train.csv",
+  "nested_predictions": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/predictions.npz",
+  "overlap_predictions": "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/predictions.npz",
+  "output": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison",
+  "outputs": [
+    "cases.json",
+    "cases.csv",
+    "summary.json",
+    "results.json"
+  ],
+  "labels": [
+    "abstract",
+    "artifacts",
+    "intersection",
+    "lowpoly",
+    "noisy",
+    "open",
+    "partial",
+    "scale",
+    "set",
+    "simple",
+    "quality"
+  ],
+  "source_order": [
+    "siglip_current",
+    "dino_current",
+    "stat_current",
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
+  ],
+  "comparison_categories": [
+    "bothcorrect",
+    "manualcorrect_stackwrong",
+    "manualwrong_stackcorrect",
+    "bothwrong",
+    "manualunknown"
+  ],
+  "input_sha256": {
+    "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/diagnostic.py": "063f10187d5e8336b6f4af7a20d68db2c5edeabfb88c6f08148c204e3a84fcd8",
+    "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/hidden_mapping.json": "6aea86cc1ff4cb2367bff6152d4b06f40ffc0a4765131da609ac4c6f85c3353a",
+    "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/annotations_root.json": "ba1250bcfed7283704af901ff44884e547d64612f84a87ecdc87b990ef941294",
+    "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/PRE_UNBLIND_FREEZE.json": "6a732cbf743d0c2df57589574f116e388273ae88a570a91cab4edc2b90dfaaaa",
+    "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/review_log_root.json": "600c3b31624340323398980e3b7fce8da9a6e29c05e20abf78d98755b3850712",
+    "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/selection_mapping.json": "6b45717490f83589d26b7f583262dabfc20b1c6562441496769478ca3616d533",
+    "data/train.csv": "49b200fc90b008416e2da2b688509266fa55d4e43b0b6a8c862bf348fdc47ac9",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/predictions.npz": "4466a693717b67a9ebb60a9f71caf0fa58739fe24502ad2b37124699368b7beb",
+    "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/predictions.npz": "a4557df5ee20232c30325e266e526ef82140555efb57d46872b8775c26ae51c0",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "scripts/analyze_seven_source_error_overlap.py": "e945b5bdecb2d24c12ffc933e5914df9cb230853924ce787fb818ee885ba4187"
+  },
+  "provenance": {
+    "stack7": "Three-outer-fold OOF; each row scored only by its outer-held Stack7 model.",
+    "sources": "Seven block-v2 decisions calibrated on the matching outer calibration partition and evaluated OOF.",
+    "manual": "Root annotations frozen before hidden mapping was read; nullable judgments preserved.",
+    "model_fits": 0
+  },
+  "limitations": [
+    "Fresh 12-good/12-low stratified controls are not representative validation.",
+    "Manual judgments may disagree with stored labels; nulls remain unknown.",
+    "Counts only; no competition metric or validation-improvement claim."
+  ]
+}

@@ -1,0 +1,5 @@
+set -euo pipefail
+set -o noclobber
+.venv/bin/python experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/prepare.py > experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/preparation.log
+.venv/bin/python experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/mesh_counts.py > experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/mesh_counts.log 2>&1
+.venv/bin/python experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/verify_personal_summary.py

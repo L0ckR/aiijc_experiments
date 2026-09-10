@@ -1,0 +1,98 @@
+{
+  "execution_status": "completed",
+  "test_rows": 669,
+  "visually_reviewed_test": 340,
+  "not_visually_reviewed_test": 329,
+  "control_rows": 24,
+  "primary_review_assignments": 376,
+  "contact_pages_viewed": 95,
+  "full_sheets_viewed": 16,
+  "quality_counts": {
+    "1": 40,
+    "0": 280,
+    "unknown": 20
+  },
+  "per_defect_annotation_counts": {
+    "abstract": {
+      "0": 196,
+      "1": 128,
+      "unknown": 16
+    },
+    "artifacts": {
+      "0": 292,
+      "unknown": 20,
+      "1": 28
+    },
+    "intersection": {
+      "0": 331,
+      "unknown": 7,
+      "1": 2
+    },
+    "lowpoly": {
+      "0": 276,
+      "unknown": 8,
+      "1": 56
+    },
+    "noisy": {
+      "0": 302,
+      "1": 26,
+      "unknown": 12
+    },
+    "open": {
+      "0": 183,
+      "unknown": 36,
+      "1": 121
+    },
+    "partial": {
+      "0": 283,
+      "1": 50,
+      "unknown": 7
+    },
+    "scale": {
+      "0": 321,
+      "1": 18,
+      "unknown": 1
+    },
+    "set": {
+      "0": 275,
+      "1": 54,
+      "unknown": 11
+    },
+    "simple": {
+      "0": 196,
+      "1": 141,
+      "unknown": 3
+    }
+  },
+  "strong_model_disagreement_by_target": {
+    "abstract": 50,
+    "artifacts": 31,
+    "intersection": 2,
+    "lowpoly": 69,
+    "noisy": 65,
+    "open": 44,
+    "partial": 20,
+    "scale": 8,
+    "set": 64,
+    "simple": 77,
+    "quality": 106
+  },
+  "six_changed_visual_quality_counts": {
+    "0": 4,
+    "1": 2
+  },
+  "control_diagnostics_source": "control_results.json",
+  "duplicate_diagnostics_source": "duplicate_agreement.json",
+  "decision": "Do not use these AI labels as official truth, automatic submission overrides, or new supervised training labels. Controls reveal excessive open/simple positives and missed good objects.",
+  "new_submission": null,
+  "test_score": null,
+  "historical_display_bug": "REVIEW.html used cross-target extrema for a disagreement flag. The selected IDs and labels were correct. REVIEW_V2.html/review_queue_v2.csv use same-target extrema; v1 retained for provenance.",
+  "sources_sha256": {
+    "ai_visual_annotations.json": "7c74e9354fe9d5f42e67e2f46b9f856e0957abcba3a7bb0b0f2e6e390bb0dab2",
+    "control_results.json": "672bf8fd1793deef90c39c327441428850c312e0abeb3bc7778091ea32253e4a",
+    "PRE_UNBLIND_FREEZE.json": "c7ed25dc2aed905dd131406efbafc64906fdd7d28629db1000648ec23146da24",
+    "aggregate.py": "7bd91cf3162d06aa2ea0cd4e2b6e1b9a1dda42630e0d3c43d2552211e64719a9",
+    "build_gallery.py": "597e58797f46500bf27c471499e1ef2ed114c9c97ebbe4cd17dba7d5e1f0cab8"
+  },
+  "finalizer_sha256": "f6974a87a6e5aee48e907e6ef4068033f7e55238c9bcd603898e1af74776ea1f"
+}

@@ -1,0 +1,236 @@
+{
+  "role": "Descriptive post-unblind counts only, not independent metric gain or proposed recalibration",
+  "source_sha256": "ee3b8feedaaf4d0bb3036ecc41865b6209ee3b3a9c9795bf1a99634273cc2bde",
+  "confusions": {
+    "manual_labels": {
+      "abstract": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 0,
+        "tn": 16,
+        "unknown_positive": 0,
+        "unknown_negative": 2
+      },
+      "artifacts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "tn": 22,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "intersection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "lowpoly": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 1,
+        "tn": 19,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "noisy": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "tn": 21,
+        "unknown_positive": 0,
+        "unknown_negative": 1
+      },
+      "open": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "tn": 19,
+        "unknown_positive": 0,
+        "unknown_negative": 3
+      },
+      "partial": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 0,
+        "tn": 20,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "scale": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "set": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 20,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "simple": {
+        "tp": 1,
+        "fp": 6,
+        "fn": 1,
+        "tn": 15,
+        "unknown_positive": 0,
+        "unknown_negative": 1
+      },
+      "quality": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 3,
+        "tn": 10,
+        "unknown_positive": 3,
+        "unknown_negative": 0
+      }
+    },
+    "stack7_oof_binary": {
+      "abstract": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "tn": 20,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "artifacts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "tn": 22,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "intersection": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "tn": 21,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "lowpoly": {
+        "tp": 2,
+        "fp": 5,
+        "fn": 0,
+        "tn": 17,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "noisy": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "tn": 21,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "open": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "partial": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 23,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "scale": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "set": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 20,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "simple": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 0,
+        "tn": 19,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      },
+      "quality": {
+        "tp": 9,
+        "fp": 1,
+        "fn": 3,
+        "tn": 11,
+        "unknown_positive": 0,
+        "unknown_negative": 0
+      }
+    }
+  },
+  "full11_exact_objects": 7,
+  "stack_binary_quality_consistency": {
+    "inconsistent_count": 6,
+    "forcing_rule_fixes": 2,
+    "forcing_rule_breaks": 4,
+    "cases": [
+      {
+        "review_id": "R003",
+        "original_quality": 1,
+        "stack7_quality": 1,
+        "quality_from_binary_defects": 0,
+        "effect": "break"
+      },
+      {
+        "review_id": "R008",
+        "original_quality": 1,
+        "stack7_quality": 1,
+        "quality_from_binary_defects": 0,
+        "effect": "break"
+      },
+      {
+        "review_id": "R010",
+        "original_quality": 1,
+        "stack7_quality": 1,
+        "quality_from_binary_defects": 0,
+        "effect": "break"
+      },
+      {
+        "review_id": "R012",
+        "original_quality": 1,
+        "stack7_quality": 0,
+        "quality_from_binary_defects": 1,
+        "effect": "fix"
+      },
+      {
+        "review_id": "R015",
+        "original_quality": 0,
+        "stack7_quality": 1,
+        "quality_from_binary_defects": 0,
+        "effect": "fix"
+      },
+      {
+        "review_id": "R018",
+        "original_quality": 0,
+        "stack7_quality": 0,
+        "quality_from_binary_defects": 1,
+        "effect": "break"
+      }
+    ]
+  }
+}

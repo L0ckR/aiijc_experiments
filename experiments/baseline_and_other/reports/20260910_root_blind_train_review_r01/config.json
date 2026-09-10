@@ -1,0 +1,30 @@
+{
+  "id": "20260910_root_blind_train_review_r01",
+  "seed": 20260911,
+  "train_labels": "data/train.csv",
+  "train_root": "data/AIC_data/train",
+  "exclude_mapping": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/selection_mapping.json",
+  "asset_output": "data/root_blind_train_review_20260910_r01",
+  "sample": {
+    "good": 12,
+    "low": 12,
+    "within_quality": "uniform random without replacement",
+    "exclude": "all train controls from prior blind review",
+    "order": "shuffled after sample selection"
+  },
+  "annotation": {
+    "reviewer": "root personally",
+    "values": [
+      0,
+      1,
+      null
+    ],
+    "quality_rule": "0 if any defect1;1 if all ten0;null otherwise",
+    "freeze_before_unblinding": true,
+    "source_knowledge": "Root saw diagnostic findings from24 previous controls; new24images not yet shown. This is a fresh diagnostic, not untouched model validation."
+  },
+  "input_sha256": {
+    "data/train.csv": "49b200fc90b008416e2da2b688509266fa55d4e43b0b6a8c862bf348fdc47ac9",
+    "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/selection_mapping.json": "6b45717490f83589d26b7f583262dabfc20b1c6562441496769478ca3616d533"
+  }
+}

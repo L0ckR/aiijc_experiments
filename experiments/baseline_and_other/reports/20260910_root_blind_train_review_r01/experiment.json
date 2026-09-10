@@ -1,0 +1,79 @@
+{
+  "id": "20260910_root_blind_train_review_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "hypothesis": "Personally apply user defect instructions to fresh blinded train images; compare frozen root judgments to stored labels and diagnose disagreement mechanisms.",
+  "baseline_id": "20260910_blind_test_visual_annotation_r01",
+  "created_at": "2026-09-10T15:02:15.085612+00:00",
+  "updated_at": "2026-09-10T15:24:17.109014+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "24 new known-label train cases viewed blind",
+    "target": "10defects and derived quality",
+    "split": "12good+12low sampled excluding prior24controls",
+    "seed": 20260911,
+    "preprocessing": "six original views; blind IDs; full sheets available",
+    "calibration": "None in this run; reuse prior OOF calibrated binary decisions for descriptive comparison.",
+    "metric": "descriptive counts and abstention only; no challenge score",
+    "control_model_comparison": "Exact item_id join to existing outer-held Stack7 and seven block-v2-calibrated source predictions; no fitting or threshold selection."
+  },
+  "provenance": {
+    "commit": "fb2b56d1f862a7e4d25fea8c011fd5df15bf445a",
+    "config_sha256": "66e174d88c19ecaa6c1fc0e58054e4cc9e455f0d2ccc3177f89f2f83786702b4",
+    "hardware": "CPU image preparation and root visual inspection",
+    "runtime": {
+      "python": "3.12.11",
+      "numpy": "2.5.2",
+      "pandas": "3.0.5",
+      "pillow": "12.3.0"
+    },
+    "executed_code_sha256": {
+      "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/build_gallery.py": "7d786b0c10919d48e286bd4de02b7937ae1d8f095e220e3970eadd0642073afc",
+      "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/diagnostic.py": "063f10187d5e8336b6f4af7a20d68db2c5edeabfb88c6f08148c204e3a84fcd8",
+      "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/mesh_counts.py": "fc405c849aa322b047f9221e9e5a9895e896b52a0c1e08ef40f319b8a4c3550a",
+      "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/prepare.py": "b9ba3bf5fe3ffdf7faa0194b569662213da4b2e25777fa38e4d6d144770648ff",
+      "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/verify_personal_summary.py": "298771407ac8888b4d88fc5a6546489e4bfbffcad113e60886ff370eaa6a12e0"
+    },
+    "pre_unblind_freeze_sha256": "6a732cbf743d0c2df57589574f116e388273ae88a570a91cab4edc2b90dfaaaa"
+  },
+  "artifacts": {
+    "REPORT_md": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/REPORT.md",
+    "config_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/config.json",
+    "command_txt": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/command.txt",
+    "PRE_UNBLIND_FREEZE_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/PRE_UNBLIND_FREEZE.json",
+    "control_comparison__results_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/results.json",
+    "control_comparison__summary_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/summary.json",
+    "control_comparison__cases_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/cases.json",
+    "control_comparison__cases_csv": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/cases.csv",
+    "control_comparison__CONTROL_REVIEW_html": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/CONTROL_REVIEW.html",
+    "annotations_root_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/annotations_root.json",
+    "RUBRIC_md": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/RUBRIC.md",
+    "INTERPRETATION_md": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/INTERPRETATION.md",
+    "review_log_root_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/review_log_root.json",
+    "personal_summary_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/personal_summary.json",
+    "PERSONAL_SUMMARY_VERIFICATION_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/PERSONAL_SUMMARY_VERIFICATION.json",
+    "POST_UNBLIND_AUDIT_md": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/POST_UNBLIND_AUDIT.md",
+    "POST_UNBLIND_CHECKS_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/POST_UNBLIND_CHECKS.json",
+    "POST_UNBLIND_ROOT_LOG_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/POST_UNBLIND_ROOT_LOG.json",
+    "mesh_counts_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/mesh_counts.json",
+    "mesh_counts_py": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/mesh_counts.py",
+    "mesh_counts_config_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/mesh_counts_config.json",
+    "mesh_counts_log": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/mesh_counts.log",
+    "control_comparison__GALLERY_VERIFICATION_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/GALLERY_VERIFICATION.json",
+    "control_comparison__config_json": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/config.json",
+    "control_comparison__command_txt": "experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/command.txt"
+  },
+  "observations": [
+    "Root personally reviewed24new balanced train cases; no overlap with prior24. Six pages and7 full sheets before unblinding.",
+    "Quality16correct/5incorrect/3unknown;TP6 FP2 FN3 TN10. Full11 exact7objects.",
+    "Across264fields:225correct29wrong10unknown; 12Stack7errors rescued but19correctStack7cells broken on answered fields.",
+    "OOF Stack7 quality20correct/4incorrect; manual quality fixes1Stack7error and breaks3correct answers,2bothwrong,3manualunknown.",
+    "R023 overbroad functional-object exemption is a reviewer error. R019 literal abstract vs storedgood is unresolved; simple description overgeneralized stepped letter geometry.",
+    "Noisy positives R015/R016 missed; source label errors are not established from PNGs.",
+    "Zero positive open/intersection/scale in these controls; sensitivity for these labels not measured.",
+    "Six Stack7 quality/defect logical contradictions; forcedbinaryconsistency wouldfix2qualitycells butbreak4 on this selectedsample.",
+    "Different sample and prior learned findings preclude causal accuracy comparisons to the previous24."
+  ],
+  "decision": "Retain immutable visual judgments, control diagnostics and failure analysis; no automatic test label replacement, hard pseudo-label training or submission promotion."
+}

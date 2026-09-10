@@ -1,0 +1,39 @@
+{
+  "artifact": "CONTROL_REVIEW.html",
+  "execution_status": "completed_verified",
+  "command": ".venv/bin/python experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/build_gallery.py --cases experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/control_comparison/cases.json",
+  "hashes": {
+    "cases.json": "ee3b8feedaaf4d0bb3036ecc41865b6209ee3b3a9c9795bf1a99634273cc2bde",
+    "build_gallery.py": "7d786b0c10919d48e286bd4de02b7937ae1d8f095e220e3970eadd0642073afc",
+    "CONTROL_REVIEW.html": "a52f4ed72705c19a19f9edc5e4007ba51cd08f6706b7741161ac729dfda7ce78",
+    "control_comparison/config.json": "000b1dd826e01678f1b3f3056b658a790f80cec5be8487b8dc553ebf94b0e845",
+    "PRE_UNBLIND_FREEZE.json": "6a732cbf743d0c2df57589574f116e388273ae88a570a91cab4edc2b90dfaaaa"
+  },
+  "checks": {
+    "cases": 24,
+    "root_reviewer_cases": 24,
+    "good_controls": 12,
+    "low_controls": 12,
+    "previous24_overlap": 0,
+    "train_original_exact": 24,
+    "frozen_root_manual_exact": 24,
+    "stack7_oof_exact": 24,
+    "seven_source_exact": 24,
+    "per_target_vote_error_checks": 264,
+    "blind_copy_equals_original_png": 24,
+    "canonical_original_png_1536x1024": 24,
+    "html_cards": 24,
+    "lazy_images": 24,
+    "error_filters": [
+      "all",
+      "manual",
+      "stack",
+      "either"
+    ],
+    "html_scope_notice": true
+  },
+  "limitations": {
+    "scope": "Fresh Root-reviewed balanced train controls. Root had learned from prior controls; this is diagnostic rather than pristine baseline. No official hidden-test score or submission conclusion is computed.",
+    "browser_execution": "not run; static BeautifulSoup validation was used."
+  }
+}

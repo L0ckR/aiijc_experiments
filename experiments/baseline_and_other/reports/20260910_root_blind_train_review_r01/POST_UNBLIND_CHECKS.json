@@ -1,0 +1,226 @@
+{
+  "reviewer": "independent adversarial reviewer C",
+  "checked_at_utc": "2026-09-10T15:19:04.538726+00:00",
+  "scope": "24 frozen fresh train controls; 7 full sheets actually opened after unblinding; no primary answer changes",
+  "label_order": [
+    "abstract",
+    "artifacts",
+    "intersection",
+    "lowpoly",
+    "noisy",
+    "open",
+    "partial",
+    "scale",
+    "set",
+    "simple",
+    "quality"
+  ],
+  "freeze_checks": {
+    "annotations_root.json": {
+      "expected": "ba1250bcfed7283704af901ff44884e547d64612f84a87ecdc87b990ef941294",
+      "actual": "ba1250bcfed7283704af901ff44884e547d64612f84a87ecdc87b990ef941294",
+      "match": true
+    },
+    "review_log_root.json": {
+      "expected": "600c3b31624340323398980e3b7fce8da9a6e29c05e20abf78d98755b3850712",
+      "actual": "600c3b31624340323398980e3b7fce8da9a6e29c05e20abf78d98755b3850712",
+      "match": true
+    },
+    "RUBRIC.md": {
+      "expected": "7c51b20505bc0dbd2e7d4dff871c7a3ed2f2d11c45380457ab07f415966babd7",
+      "actual": "7c51b20505bc0dbd2e7d4dff871c7a3ed2f2d11c45380457ab07f415966babd7",
+      "match": true
+    },
+    "INTERPRETATION.md": {
+      "expected": "f550a0f5e689c4cb2a9af6b0d9133eea00a5e8de41c46a37e766b001eacc2eed",
+      "actual": "f550a0f5e689c4cb2a9af6b0d9133eea00a5e8de41c46a37e766b001eacc2eed",
+      "match": true
+    },
+    "blind_assignments.json": {
+      "expected": "855a121edbdcae52a1b5746b5513d00dfc3c07362760a407f5663bf993bd5dd1",
+      "actual": "855a121edbdcae52a1b5746b5513d00dfc3c07362760a407f5663bf993bd5dd1",
+      "match": true
+    },
+    "config.json": {
+      "expected": "66e174d88c19ecaa6c1fc0e58054e4cc9e455f0d2ccc3177f89f2f83786702b4",
+      "actual": "66e174d88c19ecaa6c1fc0e58054e4cc9e455f0d2ccc3177f89f2f83786702b4",
+      "match": true
+    }
+  },
+  "all24_both_csv_mapping_canonical_labels_and_frozen_manual_match": true,
+  "prior_train_control_overlap": [],
+  "manual_confusion": {
+    "abstract": {
+      "TP": 3,
+      "FP": 3,
+      "FN": 0,
+      "TN": 16,
+      "null_positive": 0,
+      "null_negative": 2
+    },
+    "artifacts": {
+      "TP": 1,
+      "FP": 0,
+      "FN": 1,
+      "TN": 22,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "intersection": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 24,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "lowpoly": {
+      "TP": 1,
+      "FP": 3,
+      "FN": 1,
+      "TN": 19,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "noisy": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 2,
+      "TN": 21,
+      "null_positive": 0,
+      "null_negative": 1
+    },
+    "open": {
+      "TP": 0,
+      "FP": 2,
+      "FN": 0,
+      "TN": 19,
+      "null_positive": 0,
+      "null_negative": 3
+    },
+    "partial": {
+      "TP": 1,
+      "FP": 3,
+      "FN": 0,
+      "TN": 20,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "scale": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 24,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "set": {
+      "TP": 2,
+      "FP": 0,
+      "FN": 2,
+      "TN": 20,
+      "null_positive": 0,
+      "null_negative": 0
+    },
+    "simple": {
+      "TP": 1,
+      "FP": 6,
+      "FN": 1,
+      "TN": 15,
+      "null_positive": 0,
+      "null_negative": 1
+    },
+    "quality": {
+      "TP": 6,
+      "FP": 2,
+      "FN": 3,
+      "TN": 10,
+      "null_positive": 3,
+      "null_negative": 0
+    }
+  },
+  "actually_viewed_full_images": [
+    {
+      "review_id": "R015",
+      "item_id": "24c2aa0a-bf45-4bbf-bd51-4d80568f0b0a",
+      "full_image": "data/root_blind_train_review_20260910_r01/full_images/R015.png",
+      "source_image": "data/AIC_data/train/24c2aa0a-bf45-4bbf-bd51-4d80568f0b0a.png",
+      "sha256": "2ec886e7e9789129d974cfc7975128c14037aae9167bbb4f2142438d985fc31d",
+      "matches_source_and_mapping": true
+    },
+    {
+      "review_id": "R023",
+      "item_id": "ce9a4c26-d7a3-4127-88d9-e5af59913fd7",
+      "full_image": "data/root_blind_train_review_20260910_r01/full_images/R023.png",
+      "source_image": "data/AIC_data/train/ce9a4c26-d7a3-4127-88d9-e5af59913fd7.png",
+      "sha256": "7fd130bf2e43e4d60e3cce68fb3dbeddb716949c4747481da2fb31cfab03ef8a",
+      "matches_source_and_mapping": true
+    },
+    {
+      "review_id": "R019",
+      "item_id": "c278aec1-a0ee-4ec4-b4bc-717f31214c58",
+      "full_image": "data/root_blind_train_review_20260910_r01/full_images/R019.png",
+      "source_image": "data/AIC_data/train/c278aec1-a0ee-4ec4-b4bc-717f31214c58.png",
+      "sha256": "d5726bd690e8b3a772ecef28d9578bed17fa13f9585c87c63eb815da7c64996d",
+      "matches_source_and_mapping": true
+    },
+    {
+      "review_id": "R006",
+      "item_id": "fef9d8ba-692d-45a3-8574-ffe42fea3cc1",
+      "full_image": "data/root_blind_train_review_20260910_r01/full_images/R006.png",
+      "source_image": "data/AIC_data/train/fef9d8ba-692d-45a3-8574-ffe42fea3cc1.png",
+      "sha256": "6dbfd773f711589ee7a845c10b1585a0cc176c2343952abbab1d2b1d4fb9846f",
+      "matches_source_and_mapping": true
+    },
+    {
+      "review_id": "R007",
+      "item_id": "811545a8-543e-4787-93d0-1839db06139b",
+      "full_image": "data/root_blind_train_review_20260910_r01/full_images/R007.png",
+      "source_image": "data/AIC_data/train/811545a8-543e-4787-93d0-1839db06139b.png",
+      "sha256": "7741d1dd3f573e5d9a3a05bbc98fc22ddb10791c10c975b5f920edc8c147dcbc",
+      "matches_source_and_mapping": true
+    },
+    {
+      "review_id": "R009",
+      "item_id": "2154e285-2f1b-4c7f-8e0c-8f5d3044d1ff",
+      "full_image": "data/root_blind_train_review_20260910_r01/full_images/R009.png",
+      "source_image": "data/AIC_data/train/2154e285-2f1b-4c7f-8e0c-8f5d3044d1ff.png",
+      "sha256": "b4c178d4001524e84b96ea7e3f54b76a9b43119e89dba48d1d83f99b4d935897",
+      "matches_source_and_mapping": true
+    },
+    {
+      "review_id": "R016",
+      "item_id": "9bb3f0e1-b953-406e-a893-17b336a1c38f",
+      "full_image": "data/root_blind_train_review_20260910_r01/full_images/R016.png",
+      "source_image": "data/AIC_data/train/9bb3f0e1-b953-406e-a893-17b336a1c38f.png",
+      "sha256": "52c2394719a71ac738a05ee7f0d4fd8e35e9c2ffcbd266b97842a7ef4a5f408c",
+      "matches_source_and_mapping": true
+    }
+  ],
+  "independent_nested_join": {
+    "path": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/predictions.npz",
+    "sha256": "4466a693717b67a9ebb60a9f71caf0fa58739fe24502ad2b37124699368b7beb",
+    "review_ids": [
+      "R015",
+      "R023",
+      "R019",
+      "R006",
+      "R007",
+      "R009",
+      "R016"
+    ],
+    "checks": [
+      "UUID",
+      "all11 labels",
+      "outer_fold",
+      "all11 stack7_binary",
+      "all11 stack7_probability"
+    ],
+    "passed": true
+  },
+  "canonical_hashes": {
+    "cases.json": "ee3b8feedaaf4d0bb3036ecc41865b6209ee3b3a9c9795bf1a99634273cc2bde",
+    "summary.json": "7596526d9d991464e3f921291e476ba80528b7daf46b04aa721c260653d16a4d"
+  },
+  "status": "passed"
+}

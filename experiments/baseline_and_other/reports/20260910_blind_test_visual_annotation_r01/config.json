@@ -1,0 +1,23 @@
+{
+  "id": "20260910_blind_test_visual_annotation_r01",
+  "output": "experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01",
+  "asset_output": "data/manual_visual_review_20260910_r01",
+  "prediction_source": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/test_source_package.npz",
+  "test_ids": "data/test.csv",
+  "train_labels": "data/train.csv",
+  "test_root": "data/AIC_data/test",
+  "train_root": "data/AIC_data/train",
+  "seed": 20260910,
+  "selection": {
+    "strong_disagreement": "min(source_probability)<0.2 and max(source_probability)>0.8 for at least one of 11 targets; ranking proxy, not calibrated expert binary decisions",
+    "add_previous_changed_ids": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/lb_postmortem/six_changed_objects.csv",
+    "blind_train_controls": 24,
+    "blind_duplicate_controls": 12
+  },
+  "input_sha256": {
+    "experiments/ensembles/reports/20260909_stack7_full_refit_r01/test_source_package.npz": "1e227d940531e00b80280b3c25180a6b8864a724e635cf86efd627abb4231b29",
+    "data/test.csv": "6324d4080be33a266cd6d6e1b42e463fcf67712760d1d9cd202fb4c2e32309c2",
+    "data/train.csv": "49b200fc90b008416e2da2b688509266fa55d4e43b0b6a8c862bf348fdc47ac9"
+  },
+  "annotation": "Actual direct image inspection by three agents; predictions/LB/labels hidden from pages and reviewer assignments. 0=no visible defect; 1=visible defect; null=uncertain. quality derived:0 if any defect1,1 if all ten0,else null. No training, CSV override, or inferred test ground truth. No metric gain asserted."
+}
