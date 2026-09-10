@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "audit_source_sha256": "7674a63dc52c5e4abe76e0be2e102edc3778e960aea5e16872f96fa5c23f9837",
+  "audit_config_sha256": "e830aaebce40c8ee5eeef2a5fc0bd6c927ce7bd49424ce89ee2cbc8efb8b0a8c",
+  "producer_source_sha256": "34ab5cfceea76f2ee203bc12ad5005216faca3eb896ad580d305a3be5249c0dd",
+  "producer_config_sha256": "ca7e10fada99b8dd81c875e9da0cf9862aa4d98f71b13786013f262d0589feff",
+  "producer_results_sha256": "756bbec69b5d74b6708d98487697bd3dc3d8aea58cd5732a3737a6c8dbee7fef",
+  "six_checkpoint_raw_replays_exact": true,
+  "six_binary_replays_exact": true,
+  "full_parent_base_replays_exact": 2,
+  "zero_parent_raw_exact": true,
+  "comparisons": [
+    {
+      "training_seed": 42,
+      "comparison": "layered48-first48",
+      "score_delta": 0.050210648512134526,
+      "quality_f1_delta": 0.003593925107238105,
+      "weighted_defect_f1_delta": 0.0014271397439754585,
+      "paired_bootstrap": {
+        "bootstrap_reps": 2000,
+        "bootstrap_seed": 20261330,
+        "score_delta_ci95": [
+          -0.05626910885762637,
+          0.1741348903227748
+        ]
+      }
+    },
+    {
+      "training_seed": 42,
+      "comparison": "layered48-zero48",
+      "score_delta": 0.007701812055488588,
+      "quality_f1_delta": -0.001595749763504073,
+      "weighted_defect_f1_delta": 0.0023659309690531316,
+      "paired_bootstrap": {
+        "bootstrap_reps": 2000,
+        "bootstrap_seed": 20261331,
+        "score_delta_ci95": [
+          -0.04960831201743896,
+          0.06338391453740473
+        ]
+      }
+    },
+    {
+      "training_seed": 43,
+      "comparison": "layered48-first48",
+      "score_delta": -0.149919373106016,
+      "quality_f1_delta": -0.01822308868081679,
+      "weighted_defect_f1_delta": 0.00323115137021468,
+      "paired_bootstrap": {
+        "bootstrap_reps": 2000,
+        "bootstrap_seed": 20261340,
+        "score_delta_ci95": [
+          -0.3475950967623591,
+          0.017077016923893205
+        ]
+      }
+    },
+    {
+      "training_seed": 43,
+      "comparison": "layered48-zero48",
+      "score_delta": -0.07770889287510485,
+      "quality_f1_delta": -0.011635196016974825,
+      "weighted_defect_f1_delta": 0.0038643067294640288,
+      "paired_bootstrap": {
+        "bootstrap_reps": 2000,
+        "bootstrap_seed": 20261341,
+        "score_delta_ci95": [
+          -0.2761731004751594,
+          0.11140454128291984
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Single reused outer-1 intersection screen; conditional inference only.",
+    "The frozen parent teacher/meta model is in-sample on its outer-1 dev."
+  ]
+}

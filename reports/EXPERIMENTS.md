@@ -1641,3 +1641,17 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - Layered-depth observability4case completed4.572s/CPU294MB: all24 nearest masks exact, repeated arrays exact,9synthetic tests PASS. Hidden object visible in second layer; daggeropen still100percent second coverage. No classifier score. [Report](../experiments/geometry/reports/20260910_layered_depth_observability_r01/REPORT.md).
 
 - Raw3D priority review completed with actual artifact inventory and independent criticism. Future fixed first-vs-layered contrast needs matched KD/dev/cal/held;3074cache has no outer0held. [Review](../experiments/baseline_and_other/reports/20260910_raw3d_information_priority_r01/REPORT.md).
+
+- [Layered-depth KD screen](../experiments/siglip/reports/20260910_layered_depth_kd_screen_r01/experiment.json) preparation registered 2026-09-10T08:56:21.032050+00:00: label-free3074 depth summaries then sixmatchedCPUheads onouter1 1030/523/1521; zero/first/layer controls plus currentfullKD reference. No new measurements.
+
+- Layered screen revised beforeexecution after independentcritique: fixedstrongKD4025 + bias-free scalarresidual; zeroarm exactparent, samefirst/layer capacity. Label-free3074 CPUcache registered 2026-09-10T09:02:31.392756+00:00, source714052331450/config5fd199aa8bca,4workers/4summarytestsPASS; classifierstillprepared.
+
+- Layered-depth cache3074 completed 289.462s, maxworkerRSS2220310528B/maxfaces7716438, exec46180terminal0; exactID/row/order/mask-summary checksPASS. Classifier source stillprepared, no score.
+
+- Layered strongKD-residual sixCPUfits registered 2026-09-10T09:16:59.327844+00:00, source34ab5cfc/configca7e10fa. Source audit and actualpreflight PASS; cache complete, zero controlmust exactlyrepeat originalfullKD. No classifier measurement yet.
+
+- [DORA execution path review](../experiments/baseline_and_other/reports/20260910_dora_execution_path_r01/experiment.json) registered 2026-09-10T09:24:23.692759+00:00: bounded actualsource/runtime/FPS/SDPA/weightlicense audit, no download/install/modelrun. Distinct pretrained3D information candidate after mixedscalar depthscreen.
+
+- [Layered-depth residual completed and audited](../experiments/siglip/reports/20260910_layered_depth_kd_screen_r01/REPORT.md): six CPU fits, matched strong KD control; layered-zero Δ +0.007702/−0.077709, layered-first +0.050211/−0.149919 on reused outer1 held1521. All CIs include0. Defect points +0.023659/+0.038643 versus zero, quality down both seeds. Independent six-checkpoint/raw/binary replay PASS; retain partial findings, no full expansion or submission.
+
+- [DORA execution-path review completed](../experiments/baseline_and_other/reports/20260910_dora_execution_path_r01/REPORT.md): existing native FPS runtime verified on CPU, but no DORA forward or weights loaded. Isolated import adapter and bounded source-provenance review remain; Michelangelo caveat unresolved, not an automatic GPL/permissive determination. No metric.

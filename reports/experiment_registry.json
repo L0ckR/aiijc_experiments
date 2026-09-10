@@ -3768,9 +3768,37 @@
       "report": "experiments/geometry/reports/20260910_layered_depth_observability_r01/experiment.json",
       "source_sha256": "883cfdfb5b25f805d6ffd6578a97670fbc87e43bbade8d26d2348964a095572f",
       "config_sha256": "30921cca15be91eb30a3f139b3ac9b7bda7343cde51a0aedca59447b35cfae3f"
+    },
+    {
+      "id": "20260910_layered_depth_kd_screen_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "decision": "Retain partial defect gain (+0.023659/+0.038643 points), but full-score contrasts fail the preregistered two-seed gate; no 8964 expansion, posthoc expert promotion or submission. Independent six-checkpoint replay passed.",
+      "updated_at": "2026-09-10T09:35:03.137448+00:00",
+      "registered_at": "2026-09-10T08:56:21.032050+00:00",
+      "report": "experiments/siglip/reports/20260910_layered_depth_kd_screen_r01/experiment.json",
+      "cache_status": "completed",
+      "source_sha256": "34ab5cfceea76f2ee203bc12ad5005216faca3eb896ad580d305a3be5249c0dd",
+      "config_sha256": "ca7e10fada99b8dd81c875e9da0cf9862aa4d98f71b13786013f262d0589feff",
+      "audit_execution_status": "completed",
+      "independent_audit": "experiments/siglip/reports/20260910_layered_depth_kd_screen_r01/independent_audit/results.json",
+      "independent_audit_sha256": "e9b48a5a86ed99649458abe8f8d6fc1b82e538f0de1f81ce759fa26fbc096a41"
+    },
+    {
+      "id": "20260910_dora_execution_path_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "decision": "Read-only execution-path review completed. Native FPS runtime is available; DORA model execution has not started. Prepare isolated adapter only after bounded source-provenance review; no full import/install/download now.",
+      "updated_at": "2026-09-10T09:35:52.348988+00:00",
+      "registered_at": "2026-09-10T09:24:23.692759+00:00",
+      "report": "experiments/baseline_and_other/reports/20260910_dora_execution_path_r01/experiment.json"
     }
   ],
-  "updated_at": "2026-09-10T08:49:51.752111+00:00",
+  "updated_at": "2026-09-10T09:35:52.348988+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -17636,6 +17664,34 @@
       "cpu_max_rss_bytes": 293834752,
       "decision": "Observability established on4selected cases, all24 nearest masks match. Preserve channel; at most one predeclared matched classifier contrast considered next. No measured classification gain or fullcache/submission promotion.",
       "updated_at": "2026-09-10T08:49:51.752111+00:00"
+    },
+    {
+      "id": "20260910_layered_depth_kd_screen_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260910_layered_depth_kd_screen_r01/experiment.json",
+      "metric_source": "experiments/siglip/reports/20260910_layered_depth_kd_screen_r01/output/results.json",
+      "metric_key": "metrics",
+      "protocol": "Reused outer1 intersection screen; dev1030/cal523/held1521; frozen full KD4025 base; not pooled8964",
+      "scores": {
+        "42": {
+          "zero48": 14.149379626607432,
+          "first48": 14.106870790150786,
+          "layered48": 14.157081438662921
+        },
+        "43": {
+          "zero48": 14.082240975036804,
+          "first48": 14.154451455267715,
+          "layered48": 14.004532082161695
+        }
+      },
+      "comparisons_source_key": "comparisons",
+      "decision": "Retain partial defect gain (+0.023659/+0.038643 points), but full-score contrasts fail the preregistered two-seed gate; no 8964 expansion, posthoc expert promotion or submission. Independent six-checkpoint replay passed.",
+      "updated_at": "2026-09-10T09:35:03.137448+00:00",
+      "independent_audit": "experiments/siglip/reports/20260910_layered_depth_kd_screen_r01/independent_audit/results.json",
+      "independent_audit_sha256": "e9b48a5a86ed99649458abe8f8d6fc1b82e538f0de1f81ce759fa26fbc096a41"
     }
   ],
   "model_directories": [

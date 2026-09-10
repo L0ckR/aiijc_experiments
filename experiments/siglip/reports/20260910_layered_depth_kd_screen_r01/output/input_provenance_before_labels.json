@@ -1,0 +1,60 @@
+{
+  "status": "preflight_passed",
+  "labels_parsed": false,
+  "models_created": false,
+  "rows": {
+    "dev": 1030,
+    "cal": 523,
+    "held": 1521
+  },
+  "depth_shape": [
+    3074,
+    48
+  ],
+  "siglip_shape": [
+    3074,
+    6,
+    2304
+  ],
+  "teacher_shape": [
+    1030,
+    11
+  ],
+  "selected_ids_sha256": "808cf0d6d2905ed18331065faa9365bc9de52fcf44e4bbde1a44084b0a4f531c",
+  "teacher_indices_sha256": "15fc4f7e9b355344e794a55fffd505ae6062c954cf17f85e3318b7d3cc916980",
+  "depth_cache_sha256": "9396d7fb4c8895652747fc19a4935168b889db9c53b3ae9ce5a8818f0934dca1",
+  "config_sha256": "ca7e10fada99b8dd81c875e9da0cf9862aa4d98f71b13786013f262d0589feff",
+  "maps_sha256": "6775484db7fa3cd9ee827a146b8528a24b33ca9cde06af1cbc113ee7167d023f",
+  "input_sha256": {
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models/o1_stack7_kd_seed42.pt": "8903109f9f1a481427a211530241278e7858349dcf9248e9e3813ba8a5114d6c",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models/o1_stack7_kd_seed43.pt": "aa858cccdd5fe9c8f4852fa957ce78a411bbd40526aa14f6d9a40e399c992974",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/intersection_screen/features.npz": "bb8c0bbbb98cdd5a242f78a585b05f85e8de30095cd88b8971d08e25700aa849",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json": "d318973ebeb2fad599e52a3b01f64b727e76f75bc5e79ce73306fd884c0ee9b3",
+    "experiments/siglip/reports/20260910_layered_depth_kd_screen_r01/depth_cache/features.npz": "9396d7fb4c8895652747fc19a4935168b889db9c53b3ae9ce5a8818f0934dca1",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/config.json": "ce6ce5596619f884dc2728432cf92f8f6561c2f8c9860052b87a4beed0e9edb3",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/independent_audit/results.json": "8d037b2765237bf0227d7c2b24ebed525964b4993085edf46018c87b201b6c79",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/raw_all_twelve_before_calibration_labels.npz": "5923e2d588589e85586bb7d049ff9483b9001d633828c3955e4a81f239fc50c9",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/results.json": "70f9598d3fb957ff7e2a4b4b64a096c898354d238e8b27dd15a090f1ff73739d",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/teacher_inputs_before_labels.npz": "0cf1c325c53bd330a2f2cb59a3d0d534c79449721cd711ef481b40902faa0106",
+    "scripts/train_layered_depth_kd_screen_r01.py": "34ab5cfceea76f2ee203bc12ad5005216faca3eb896ad580d305a3be5249c0dd",
+    "scripts/train_nested_stack7_distill_r01.py": "809441d2428cf3ccae90d419441055abd46669eac2be3886d71aa8c7648fd188",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/frozen_view_head_v2.py": "e2e6768f1509219c7960184d7cdfdecbbcbe4bf591936755e36916b815175625",
+    "src/layered_depth_features_r01.py": "05230bd17e103917cebe8cf69acabe334c79b8ce5d501d6c67fd8e737acc2bc4",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "src/stat_features.py": "8bfd1cf6649c8cab0ee3508eb6a5ea510ceed41050ec1ca357aaa111193cabc8",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "tests/test_layered_depth_kd_screen_r01.py": "11e3ca735d0750d159ab95873736d264fab726aaf30c679e03b7f645e5901147"
+  },
+  "base_note": "Frozen full outer-1 Stack7-KD base: 4025 base-dev; residual: selected 1030 dev."
+}
