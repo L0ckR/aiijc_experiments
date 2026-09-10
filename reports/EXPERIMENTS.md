@@ -1,5 +1,7 @@
 # Статус single-model кампании
 
+[Автономный Colab полного Stack7](../experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/RUN.md): **ноутбук готов**, 18 проверок PASS, raw/GPU smoke пройден. Встроен полный цикл raw→84 nested fits→7 full refits→submission. Полное обучение в Colab ещё не выполнено; исторический LB14.59367 относится к прежнему запуску, новой метрики нет.
+
 [Уточнение роли 3D-текста](../experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/TEXT_ATTACHMENT_ADDENDUM.md): posthoc; Daisy совместим с трактовкой встроенного текста, SUPPORTER визуально отделён. Связность, назначение и самостоятельная графика различаются; без новой метрики или изменений первичной разметки.
 
 [Личный слепой контроль root на новых train-объектах](../experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/REPORT.md): completed; quality **16 совпадений / 5 ошибок / 3 неизвестных**, Stack7 OOF20/24. Разобраны все17 неполных совпадений по11полям; собственные ошибки отделены от неоднозначных правил. Freeze и точные OOF/ID проверены. Нового score/submission нет.

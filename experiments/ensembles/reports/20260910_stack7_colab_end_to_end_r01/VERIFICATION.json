@@ -1,0 +1,48 @@
+{
+  "schema": "stack7_colab_artifact_verification_v1",
+  "status": "local_checks_passed",
+  "verified_at": "2026-09-10T20:35:30.474169+00:00",
+  "notebook": "notebooks/stack7_lb1459367_colab.ipynb",
+  "notebook_sha256": "d68f09e9557d94bac96c899b9a18b8a716268f42297f1eadc6860c23004c896c",
+  "notebook_bytes": 2461320,
+  "cells": 21,
+  "source_zip_sha256": "716c2c727275250bab22076a0fdb4e1695bfe16e968123565c19640894de6622",
+  "tests": {
+    "passed": 18,
+    "failed": 0,
+    "commands": [
+      ".venv/bin/python -m unittest discover -s tests -p test_colab_stack7*.py -v",
+      ".venv/bin/python -m unittest discover -s tests -p test_stack7_colab_notebook.py -v"
+    ],
+    "nbformat_schema": "PASS",
+    "all_code_cells_compile": "PASS",
+    "bootstrap_exec_in_empty_temp_directory": "PASS"
+  },
+  "primary_reports": {
+    "preprocess": "PREPROCESS_SMOKE.json",
+    "pipeline": "PIPELINE_SMOKE.json",
+    "dependencies": "DEPENDENCY_PORTABILITY_AUDIT.json",
+    "data_url": "DATA_URL_CHECK.json",
+    "final_bundle": "BUNDLE_AUDIT_FINAL.json"
+  },
+  "scope": {
+    "real_raw_objects_checked": 2,
+    "real_frozen_gpu_backbones_checked": [
+      "DINOv2 Base336",
+      "SigLIP SO400M384"
+    ],
+    "producer_jobs_generated_in_config_smoke": 84,
+    "full_training_executed": false,
+    "full_colab_notebook_executed": false,
+    "new_submission_generated": false,
+    "new_validation_score": null,
+    "new_leaderboard_score": null
+  },
+  "limitations": [
+    "Dependency imports use local installed packages; no clean full Colab install was executed.",
+    "Geometry equality is a two-object control, not exhaustive numerical equivalence.",
+    "Full 84 nested plus7 refit training remains for the notebook user to run.",
+    "Pipeline smoke used existing raw/caches and synthetic arrays as explicit local test fixtures; they are not notebook inputs or shipped artifacts."
+  ],
+  "independent_bundle_audit": "PASS"
+}

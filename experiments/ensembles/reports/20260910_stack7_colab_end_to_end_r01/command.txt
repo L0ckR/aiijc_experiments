@@ -1,0 +1,4 @@
+.venv/bin/python scripts/build_stack7_colab_notebook.py
+.venv/bin/python -m unittest discover -s tests -p "test_colab_stack7*.py" -v
+.venv/bin/python -m unittest discover -s tests -p "test_stack7_colab_notebook.py" -v
+.venv/bin/python scripts/audit_colab_stack7_bundle.py --bundle notebooks/stack7_lb1459367_source.zip --notebook notebooks/stack7_lb1459367_colab.ipynb --output experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/BUNDLE_AUDIT_FINAL.json --import-module scripts.colab_stack7_preprocess --import-module scripts.colab_stack7_pipeline --import-module scripts.refit_seven_gpu_producer --import-module scripts.refit_seven_cpu_producer

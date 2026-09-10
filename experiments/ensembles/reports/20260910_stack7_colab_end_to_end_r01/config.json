@@ -1,0 +1,24 @@
+{
+  "run_id": "20260910_stack7_colab_end_to_end_r01",
+  "baseline_id": "20260909_stack7_full_refit_r01",
+  "validation_baseline_id": "20260908_nested_seven_producers_r02",
+  "scope": "Standalone source-embedded Colab: raw preprocessing, 84 nested producer fits, 7 full-data refits, learned meta/calibration and submission",
+  "seed": 42,
+  "data_rows": {
+    "train": 8964,
+    "test": 669
+  },
+  "source_order": [
+    "siglip_current",
+    "dino_current",
+    "stat_current",
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
+  ],
+  "inputs": "Original train/test PNG and NPZ, train labels, test IDs, public pretrained weights; no task-trained artifacts",
+  "historical_lb": 14.59367,
+  "historical_lb_role": "User-reported existing leader, not a rerun result",
+  "notebook": "notebooks/stack7_lb1459367_colab.ipynb"
+}

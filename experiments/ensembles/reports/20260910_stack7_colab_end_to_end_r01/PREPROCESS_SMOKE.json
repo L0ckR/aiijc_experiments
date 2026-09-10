@@ -1,0 +1,233 @@
+{
+  "schema": "stack7_colab_preprocess_smoke_v1",
+  "status": "PASS",
+  "scope": "two raw objects total (one train and one hidden-test) plus one train/test descriptor each; no full cache, model training, validation, full refit, or submission",
+  "source_sha256": {
+    "scripts/colab_stack7_preprocess.py": "3012e667e182b61e1b3c11d85ed44e7ae88576323978d3ea2ec7d29787bf4525",
+    "tests/test_colab_stack7_preprocess.py": "3298f396b68551f30154db24dcbc1359c428ac2a81cf9dc815ab0375973fcd24",
+    "scripts/build_features.py": "d7d6113d49b68a2f18ac0790941cf8da8e51eea905b4105763fcb9bb2aab550d",
+    "scripts/build_topology.py": "31e09d43274a2614a6e5c52e7f5deffcf7427a3e020090c510f22e3028db0e84",
+    "scripts/build_stat_features.py": "1a6d8aef8d271e9d8ab4043a0b6b95b2b41544b6208c3f4a92b54dc4977f1fa1",
+    "scripts/extract_dinov2_views.py": "5710f7fb02cd0c301387be2d52faccccb91535452d6b4fd7a43c0b1736af2731"
+  },
+  "commands": {
+    "raw_generators": [
+      "scripts/build_features.py --data <safe-extracted-canonical-root> --workers 1",
+      "scripts/build_topology.py --data <safe-extracted-canonical-root> --workers 1",
+      "scripts/build_stat_features.py --data <safe-extracted-canonical-root> --workers 1 --cache-tag stat_v1"
+    ],
+    "dino_descriptor": [
+      ".venv/bin/python",
+      "-c",
+      "import json,runpy,sys; extractor=sys.argv[2]; from src.pretrained_policy import PINNED_REVISIONS; PINNED_REVISIONS.update(json.loads(sys.argv[1])); sys.argv=[extractor,*sys.argv[3:]]; runpy.run_path(extractor,run_name='__main__')",
+      "{\"vit_base_patch14_dinov2.lvd142m\":\"4685c99dabffe5affac90bd99dbffd25801ae58d\"}",
+      "scripts/extract_dinov2_views.py",
+      "--data",
+      "data/AIC_data",
+      "--output",
+      "/tmp/stack7_preprocess_descriptor_smoke_r01/dino",
+      "--size",
+      "336",
+      "--batch-size",
+      "1",
+      "--workers",
+      "0",
+      "--backbone",
+      "vit_base_patch14_dinov2.lvd142m",
+      "--weight-dtype",
+      "float32",
+      "--view-batch-size",
+      "0",
+      "--gpu-memory-fraction",
+      "1",
+      "--last-blocks",
+      "1",
+      "--patch-pooling",
+      "mean",
+      "--limit",
+      "1"
+    ],
+    "siglip_descriptor": [
+      ".venv/bin/python",
+      "-c",
+      "import json,runpy,sys; extractor=sys.argv[2]; from src.pretrained_policy import PINNED_REVISIONS; PINNED_REVISIONS.update(json.loads(sys.argv[1])); sys.argv=[extractor,*sys.argv[3:]]; runpy.run_path(extractor,run_name='__main__')",
+      "{\"vit_so400m_patch16_siglip_384.v2_webli\":\"5269a45a3c4b03a8efae511eac9bcacdf4bf55e9\"}",
+      "scripts/extract_dinov2_views.py",
+      "--data",
+      "data/AIC_data",
+      "--output",
+      "/tmp/stack7_preprocess_descriptor_smoke_r01/siglip",
+      "--size",
+      "384",
+      "--batch-size",
+      "1",
+      "--workers",
+      "0",
+      "--backbone",
+      "vit_so400m_patch16_siglip_384.v2_webli",
+      "--weight-dtype",
+      "float32",
+      "--view-batch-size",
+      "0",
+      "--gpu-memory-fraction",
+      "1",
+      "--last-blocks",
+      "1",
+      "--patch-pooling",
+      "mean",
+      "--limit",
+      "1"
+    ]
+  },
+  "environment": {
+    "HF_HUB_CACHE": "/home/lockr/.cache/huggingface/hub",
+    "HF_HUB_OFFLINE": "1",
+    "descriptor_device": "CUDA, no training"
+  },
+  "raw_generation": {
+    "train_id": "0001be62-bf9c-4c15-8a09-dce209be9715",
+    "test_id": "002f4a73-0a18-40a8-b2bf-5f5e63743850",
+    "scratch": "/tmp/stack7_preprocess_raw_smoke_r01",
+    "canonical_root": "/tmp/stack7_preprocess_raw_smoke_r01/work/raw/AIC_data",
+    "archive_sha256": "b6917182353e15fd4034fac6ef39a99eef10af8644d92a7371b7ea97376e1e5b",
+    "source_hashes": {
+      "train/0001be62-bf9c-4c15-8a09-dce209be9715.png": "6e01d81fbdb00848a553e0f8225265739cfcf05c377c213c1a75168af8a93338",
+      "train/0001be62-bf9c-4c15-8a09-dce209be9715.npz": "784627bf625e6b8564f84253ef9e61f364b465b3c2b17dc1a66e95dd26ba303a",
+      "test/002f4a73-0a18-40a8-b2bf-5f5e63743850.png": "8084cfadf109e21627b6e8f2cc92437bec5893719f5d6fe135ed0cc8595a46af",
+      "test/002f4a73-0a18-40a8-b2bf-5f5e63743850.npz": "509dd6dfd10c4235124d8de47cecb7393107105d6fbb5572e764ba8a6183b7b1"
+    },
+    "generated_outputs_sha256": {
+      "train_features.csv": "b6987043a9b5e3df52033e419be222a9e177dc2a3c8b19e52c6df064177748fa",
+      "test_features.csv": "2c64a7d4f1e39427de0e41fbbc3ab1cb5197d2b17c05330b4dca3af317616364",
+      "train_topology.csv": "6c2fa5b701417fd048ac25b0e8f6a13a9c8d4d813534b0dc3defe160c64a19c0",
+      "test_topology.csv": "e91755cc620c45eb4fdbfd17f4378448fddead2b0fc21c24b017c39858d52435",
+      "train_stat_v1.csv": "ca39aaa8c35476c3988a57129e2f12e27753c35f53a40065ec2cfc772ca21a5e",
+      "test_stat_v1.csv": "9c08e4a15bd3f6360e952fd85df6dae183fb469538a95fa1923cdfe90e83ec38"
+    },
+    "comparison": {
+      "train_features": {
+        "common_columns": 88,
+        "numeric_columns": 87,
+        "different_columns": 0
+      },
+      "test_features": {
+        "common_columns": 88,
+        "numeric_columns": 87,
+        "different_columns": 0
+      },
+      "train_topology": {
+        "common_columns": 12,
+        "numeric_columns": 11,
+        "different_columns": 0
+      },
+      "test_topology": {
+        "common_columns": 12,
+        "numeric_columns": 11,
+        "different_columns": 0
+      },
+      "train_stat_v1": {
+        "common_columns": 690,
+        "numeric_columns": 689,
+        "different_columns": 0
+      },
+      "test_stat_v1": {
+        "common_columns": 690,
+        "numeric_columns": 689,
+        "different_columns": 0
+      }
+    }
+  },
+  "descriptor_generation": {
+    "scratch": "/tmp/stack7_preprocess_descriptor_smoke_r01",
+    "checks": {
+      "dino": {
+        "shape": [
+          1,
+          6,
+          1536
+        ],
+        "dtype": "float16",
+        "finite": true,
+        "weight_revision": "4685c99dabffe5affac90bd99dbffd25801ae58d",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "files_sha256": {
+          "train.npy": "75d86473f43b75638568a6a283cb163ff76597bc8cdd19398d513eb0d037ac58",
+          "test.npy": "1dc012d778b50f2b11b87a588a7671931055ec4a7aa8707fb66f9d49a04f855d"
+        }
+      },
+      "siglip": {
+        "shape": [
+          1,
+          6,
+          2304
+        ],
+        "dtype": "float16",
+        "finite": true,
+        "weight_revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "files_sha256": {
+          "train.npy": "3bde1189da7f80ac7ef655a56ec8c222e3309eb5379e65cc2f7e20565082d36a",
+          "test.npy": "467d4f0723d63736fbbcd87d48dc447cf850ccfa9c48f76a83f1a99c332f6546"
+        }
+      }
+    }
+  },
+  "primary_artifacts": {
+    "raw_log": {
+      "path": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/PREPROCESS_RAW_SMOKE.log",
+      "sha256": "12404b40568940653142868ca3ded4f6afb22a3450ff8a50d82814a079953c84"
+    },
+    "raw_result": {
+      "path": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/PREPROCESS_RAW_SMOKE_RESULT.json",
+      "sha256": "5fec77084b5ebf6175ec078ae86575007e15b389400aaca01353a064b2770f80"
+    },
+    "descriptor_log": {
+      "path": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/PREPROCESS_DESCRIPTOR_SMOKE.log",
+      "sha256": "9414111301b38c9a0b111a4e5082d73a07bc0ef77d45e96c6bc9002deac292e8"
+    },
+    "descriptor_result": {
+      "path": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/PREPROCESS_DESCRIPTOR_SMOKE_RESULT.json",
+      "sha256": "f7f78e90cd14fd7eebfe5bba6e71d33a53aa671c46d8f1ab645fc987985dc403"
+    }
+  },
+  "limitations": [
+    "This proves raw generator and pinned descriptor wrapper mechanics only on bounded samples. It does not establish full-data feature completion, training, validation, refit, calibration, or leaderboard performance.",
+    "Scratch directories are preserved at the paths recorded above for root audit; they are outside the experiment artifact tree."
+  ],
+  "post_smoke_resume_safety": {
+    "current_preprocessor_sha256": "3012e667e182b61e1b3c11d85ed44e7ae88576323978d3ea2ec7d29787bf4525",
+    "previous_smoke_preprocessor_sha256": "d98f5f3ca7818b7c03b8474f9de2686c22b5b2eb18b449276c1b1c360f226348",
+    "changes_after_numerical_smokes": [
+      "unique UUID quarantine paths for repeated owned interruptions",
+      "archive_extract running/complete state with matching-owned partial recovery and re-extraction",
+      "reject plain target names such as quality as well as OUTPUT:* target names in hidden-test ID inputs"
+    ],
+    "math_changed": false,
+    "gpu_descriptor_smoke_repeated": false,
+    "reason_gpu_smoke_not_repeated": "the changes affect only archive/resume/CSV metadata control flow; descriptor command, extractor wrapper, transform, model, precision and cache math are unchanged",
+    "unit_test_command": "./.venv/bin/python tests/test_colab_stack7_preprocess.py",
+    "unit_test_result": "PASS (8 tests, including two owned interrupted archive recoveries and plain target leakage rejection)"
+  },
+  "documentation_corrections": [
+    "Added --limit 1 to dino command, confirmed by saved extractor config.json; executed numeric result unchanged.",
+    "Added --limit 1 to siglip command, confirmed by saved extractor config.json; executed numeric result unchanged."
+  ]
+}

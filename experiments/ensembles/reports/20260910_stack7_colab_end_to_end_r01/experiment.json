@@ -1,0 +1,63 @@
+{
+  "id": "20260910_stack7_colab_end_to_end_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Make the actual current LB leader independently runnable in Colab without saved experiment predictions/checkpoints. No claim of model improvement.",
+  "baseline_id": "20260909_stack7_full_refit_r01",
+  "created_at": "2026-09-10T20:15:37.417564+00:00",
+  "updated_at": "2026-09-10T20:36:25.145583+00:00",
+  "state": "prepared",
+  "execution_status": "prepared",
+  "protocol": {
+    "data": "AIC raw PNG+NPZ, 8964 train/669 test",
+    "target": "10 defects + quality",
+    "split": "frozen original 3 outer folds, development/calibration/held + 3 inner folds",
+    "seed": 42,
+    "preprocessing": "Regenerate raw87, topology, stat_v1 and public frozen DINO/SigLIP descriptors",
+    "calibration": "block_calibration_v2; outer calibration only for held evaluation, deployment crossfit calibration separately labeled",
+    "metric": "10*binary F1(quality=1)+10*support-weighted F1(10 defects), src.metrics.competition_score",
+    "components": [
+      "siglip_current",
+      "dino_current",
+      "stat_current",
+      "convnext_base",
+      "convnext_run_a",
+      "convnext_geometry",
+      "convnext_run_b"
+    ]
+  },
+  "provenance": {
+    "source_commit": "7f6b6a7",
+    "command": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/command.txt",
+    "config": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/config.json",
+    "execution_environment": "Local Python3.12.11; actual raw2-object and GPU frozen-descriptor smoke on RTX4070TiSUPER; Colab full execution not performed",
+    "source_bundle_manifest": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/BUILD_MANIFEST.json",
+    "relevant_changed_code": [
+      "scripts/build_stack7_colab_notebook.py",
+      "scripts/colab_stack7_preprocess.py",
+      "scripts/colab_stack7_pipeline.py",
+      "scripts/audit_colab_stack7_bundle.py"
+    ]
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/config.json",
+    "notebook": "notebooks/stack7_lb1459367_colab.ipynb",
+    "source_zip": "notebooks/stack7_lb1459367_source.zip",
+    "build_manifest": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/BUILD_MANIFEST.json",
+    "verification": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/VERIFICATION.json",
+    "run_guide": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/RUN.md",
+    "preprocess_smoke": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/PREPROCESS_SMOKE.json",
+    "pipeline_smoke": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/PIPELINE_SMOKE.json",
+    "independent_bundle_audit": "experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/BUNDLE_AUDIT_FINAL.json"
+  },
+  "observations": [
+    "Notebook contains complete raw preprocessing, exact nested84-fit validation and7 all-data refits; source-only payload and public pretrained weight download.",
+    "18 focused tests passed; notebook schema, code compilation, empty-directory bootstrap passed.",
+    "Three generated feature families matched historical data on2 real objects; two frozen backbones produced finite descriptors on GPU.",
+    "Actual configuration generation and original refit input validators passed; OOF assembly fixture was synthetic and supplies no model score.",
+    "Historical LB14.59367 and nested14.252818 belong to earlier runs; new ML execution is prepared, not completed.",
+    "Independent final bundle binding, transitive imports and notebook cell review passed."
+  ],
+  "artifact_status": "completed",
+  "decision": "Standalone source-embedded Colab notebook prepared and locally verified. Full91-fit ML reproduction not executed; no new score or submission."
+}

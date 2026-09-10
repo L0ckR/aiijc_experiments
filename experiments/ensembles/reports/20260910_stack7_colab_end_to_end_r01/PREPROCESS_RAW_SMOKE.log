@@ -1,0 +1,65 @@
+features/train:   0%|          | 0/1 [00:00<?, ?it/s]features/train: 100%|██████████| 1/1 [00:00<00:00,  7.81it/s]features/train: 100%|██████████| 1/1 [00:00<00:00,  7.80it/s]
+Wrote /tmp/stack7_preprocess_raw_smoke_r01/work/raw/AIC_data/train_features.csv: (1, 88)
+features/test:   0%|          | 0/1 [00:00<?, ?it/s]features/test: 100%|██████████| 1/1 [00:00<00:00,  9.08it/s]features/test: 100%|██████████| 1/1 [00:00<00:00,  9.07it/s]
+Wrote /tmp/stack7_preprocess_raw_smoke_r01/work/raw/AIC_data/test_features.csv: (1, 88)
+train:   0%|          | 0/1 [00:00<?, ?it/s]train: 100%|██████████| 1/1 [00:00<00:00, 26.83it/s]
+train available 1.0 / 1
+test:   0%|          | 0/1 [00:00<?, ?it/s]test: 100%|██████████| 1/1 [00:00<00:00, 33.52it/s]
+test available 1.0 / 1
+train:   0%|          | 0/1 [00:00<?, ?it/s]train: 100%|██████████| 1/1 [00:00<00:00,  6.72it/s]train: 100%|██████████| 1/1 [00:00<00:00,  6.71it/s]
+train_stat_v1.csv 1
+test:   0%|          | 0/1 [00:00<?, ?it/s]test: 100%|██████████| 1/1 [00:00<00:00,  7.75it/s]test: 100%|██████████| 1/1 [00:00<00:00,  7.74it/s]
+test_stat_v1.csv 1
+{
+  "train_id": "0001be62-bf9c-4c15-8a09-dce209be9715",
+  "test_id": "002f4a73-0a18-40a8-b2bf-5f5e63743850",
+  "scratch": "/tmp/stack7_preprocess_raw_smoke_r01",
+  "canonical_root": "/tmp/stack7_preprocess_raw_smoke_r01/work/raw/AIC_data",
+  "archive_sha256": "b6917182353e15fd4034fac6ef39a99eef10af8644d92a7371b7ea97376e1e5b",
+  "source_hashes": {
+    "train/0001be62-bf9c-4c15-8a09-dce209be9715.png": "6e01d81fbdb00848a553e0f8225265739cfcf05c377c213c1a75168af8a93338",
+    "train/0001be62-bf9c-4c15-8a09-dce209be9715.npz": "784627bf625e6b8564f84253ef9e61f364b465b3c2b17dc1a66e95dd26ba303a",
+    "test/002f4a73-0a18-40a8-b2bf-5f5e63743850.png": "8084cfadf109e21627b6e8f2cc92437bec5893719f5d6fe135ed0cc8595a46af",
+    "test/002f4a73-0a18-40a8-b2bf-5f5e63743850.npz": "509dd6dfd10c4235124d8de47cecb7393107105d6fbb5572e764ba8a6183b7b1"
+  },
+  "generated_outputs_sha256": {
+    "train_features.csv": "b6987043a9b5e3df52033e419be222a9e177dc2a3c8b19e52c6df064177748fa",
+    "test_features.csv": "2c64a7d4f1e39427de0e41fbbc3ab1cb5197d2b17c05330b4dca3af317616364",
+    "train_topology.csv": "6c2fa5b701417fd048ac25b0e8f6a13a9c8d4d813534b0dc3defe160c64a19c0",
+    "test_topology.csv": "e91755cc620c45eb4fdbfd17f4378448fddead2b0fc21c24b017c39858d52435",
+    "train_stat_v1.csv": "ca39aaa8c35476c3988a57129e2f12e27753c35f53a40065ec2cfc772ca21a5e",
+    "test_stat_v1.csv": "9c08e4a15bd3f6360e952fd85df6dae183fb469538a95fa1923cdfe90e83ec38"
+  },
+  "comparison": {
+    "train_features": {
+      "common_columns": 88,
+      "numeric_columns": 87,
+      "different_columns": 0
+    },
+    "test_features": {
+      "common_columns": 88,
+      "numeric_columns": 87,
+      "different_columns": 0
+    },
+    "train_topology": {
+      "common_columns": 12,
+      "numeric_columns": 11,
+      "different_columns": 0
+    },
+    "test_topology": {
+      "common_columns": 12,
+      "numeric_columns": 11,
+      "different_columns": 0
+    },
+    "train_stat_v1": {
+      "common_columns": 690,
+      "numeric_columns": 689,
+      "different_columns": 0
+    },
+    "test_stat_v1": {
+      "common_columns": 690,
+      "numeric_columns": 689,
+      "different_columns": 0
+    }
+  }
+}

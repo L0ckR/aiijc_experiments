@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "scope": "No training and no model forward. Real configure/hash/schema gates plus synthetic prediction-schema OOF/refit preparation.",
+  "orchestrator": {
+    "path": "scripts/colab_stack7_pipeline.py",
+    "sha256": "0139a36eb467f2769a83905421d373f8a69cc231a8e4d7c915eb6d4d7c0c3735"
+  },
+  "tests": {
+    "path": "tests/test_colab_stack7_pipeline.py",
+    "sha256": "dad21af5dfd54cf5c0188ad883ff956faf5097210bccb16186209668c1a5dbb2",
+    "command": ".venv/bin/python -m unittest discover -s tests -p 'test_colab_stack7_pipeline.py' -v",
+    "passed": 6
+  },
+  "temporary_payload": {
+    "zip_path": "notebooks/stack7_lb1459367_source.zip",
+    "zip_sha256_at_test": "75e98da35930154f6041be22a48933e3da30f3d12344ca7c5359935d20c450c0",
+    "extracted_bundle_manifest_sha256": "8ac7e028be15e18b16baa9678a91650987652529ac3d99cb808a5b5bb284be31",
+    "note": "This was the pre-final-rebuild payload candidate. Root must rebuild the zip with the final orchestrator source and repin the final zip separately."
+  },
+  "actual_configure": {
+    "status": "PASS",
+    "commands": [
+      "python scripts/colab_stack7_pipeline.py --config /tmp/stack7_integration_config.json configure",
+      "same command repeated to verify idempotent completion"
+    ],
+    "pipeline_config_sha256": "e74acecc6d512323f7b308e19a3eac42532447267ae2ed32b27ae67e460eb19e",
+    "nested_config_sha256": "3e939eb11e0986a20577d8738a557a9c9ee6233d7d8f494a2c8cb094174d1365",
+    "jobs": 84,
+    "gpu_jobs": 60,
+    "cpu_jobs": 24,
+    "inputs": "Actual canonical 8964 train labels/raw data, folds asset, existing five exact pretrained weights, existing SigLIP/DINO descriptor caches. Existing descriptor caches were borrowed solely for integration; notebook runtime must generate and validate its own caches."
+  },
+  "synthetic_oof_integration": {
+    "status": "PASS",
+    "command": "python scripts/colab_stack7_pipeline.py --config /tmp/stack7_integration_config.json prepare-refit (run twice)",
+    "construction": "For each of the 21 outer-dev producer jobs, deterministic finite float32 arrays with the exact cal+held IDs and [rows,11] shape were written. No labels determined values and no model ran. A schema-only evaluator completion with canonical 8964 IDs and binary placeholder arrays unlocked the preparation gate.",
+    "base_oof_shape": [
+      8964,
+      11,
+      7
+    ],
+    "base_oof_sha256": "a55faa1c04b6b5e5414c0d444f8a39edef33e2ff198de88c1586de051cf6c567",
+    "score_computed": false,
+    "results_interpretation": "Schema/lifecycle test only; arrays and any derived values are not experiment results."
+  },
+  "original_validator_checks": {
+    "status": "PASS",
+    "cpu": "validate_hashes and validate_full_job for stat_current and convnext_geometry",
+    "gpu": "All adapted config input pins, recipe hashes, nested-vs-full per-source recipe equality, and validate_refit_job for five GPU sources",
+    "refit_cpu_config_sha256": "f66df18491f1315d6d92fe2bd013556a6320ac87fb6107f4b61d51193ca3b6fc",
+    "refit_gpu_config_sha256": "712815a5c33ad667798e2db8056e235ff40bd033a259dc00844d57d7183acb89"
+  },
+  "resume_checks": [
+    "Pre-existing work root is allowed; pipeline owns work_root/training.",
+    "Interrupted configure/refit preparation quarantines all stage-owned directories/configs.",
+    "Nested partial outputs/checkpoints and failed evaluator meta are quarantined.",
+    "CPU replay file and GPU replay directory schemas are distinct and validated.",
+    "Partial meta/package/export stages are quarantined and retried; complete artifacts with wrong hashes fail closed.",
+    "Completed submission reuse requires unchanged submission, nested evaluation, and independent submission audit hashes.",
+    "Subprocess output is tee-like: streamed to notebook stdout and flushed to immutable attempt logs."
+  ],
+  "limitations": [
+    "No producer training, checkpoint replay, GPU operation, meta fit, export, or competition metric was executed in this smoke test.",
+    "Temporary paths are diagnostic only and are not release inputs."
+  ]
+}

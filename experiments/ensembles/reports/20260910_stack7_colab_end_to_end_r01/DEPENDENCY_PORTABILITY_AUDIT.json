@@ -1,0 +1,200 @@
+{
+  "checked_at_utc": "2026-09-10T20:24:37.929961+00:00",
+  "bundle_sha256": "4e4c20b5f51f5f1ae45e27ea4bf3e0363703615a81e8aa63ace705d02ad74213",
+  "method": "Independent stdlib urllib.request GET of exact-version PyPI JSON; inspected release files, no install/download of wheels or weights",
+  "dependencies": [
+    {
+      "name": "numpy",
+      "version": "2.5.2",
+      "metadata_source": "https://pypi.org/pypi/numpy/2.5.2/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": ">=3.12",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "pandas",
+      "version": "3.0.5",
+      "metadata_source": "https://pypi.org/pypi/pandas/3.0.5/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": ">=3.11",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "Pillow",
+      "version": "12.3.0",
+      "metadata_source": "https://pypi.org/pypi/Pillow/12.3.0/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": ">=3.10",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.9.0",
+      "metadata_source": "https://pypi.org/pypi/scikit-learn/1.9.0/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": ">=3.11",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "metadata_source": "https://pypi.org/pypi/scipy/1.18.1/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": ">=3.12",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "torch",
+      "version": "2.14.0",
+      "metadata_source": "https://pypi.org/pypi/torch/2.14.0/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": ">=3.10",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "torchvision",
+      "version": "0.29.0",
+      "metadata_source": "https://pypi.org/pypi/torchvision/0.29.0/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": "!=3.14.1,>=3.10",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "timm",
+      "version": "1.0.29",
+      "metadata_source": "https://pypi.org/pypi/timm/1.0.29/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": ">=3.8",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "iterative-stratification",
+      "version": "0.1.9",
+      "metadata_source": "https://pypi.org/pypi/iterative-stratification/0.1.9/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": null,
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "catboost",
+      "version": "1.2.10",
+      "metadata_source": "https://pypi.org/pypi/catboost/1.2.10/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": null,
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.0",
+      "metadata_source": "https://pypi.org/pypi/tqdm/4.70.0/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": ">=3.8",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "joblib",
+      "version": "1.6.0",
+      "metadata_source": "https://pypi.org/pypi/joblib/1.6.0/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": ">=3.10",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "1.30.0",
+      "metadata_source": "https://pypi.org/pypi/huggingface-hub/1.30.0/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": ">=3.10.0",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "safetensors",
+      "version": "0.8.0",
+      "metadata_source": "https://pypi.org/pypi/safetensors/0.8.0/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": ">=3.10",
+      "linux_cp312_or_pure_wheel_seen": true
+    },
+    {
+      "name": "networkx",
+      "version": "3.6.1",
+      "metadata_source": "https://pypi.org/pypi/networkx/3.6.1/json",
+      "metadata_fetch_succeeded": true,
+      "requires_python": "!=3.14.1,>=3.11",
+      "linux_cp312_or_pure_wheel_seen": true
+    }
+  ],
+  "minimum_common_python": "3.12",
+  "actual_historical_environment_source": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/runtime.json",
+  "additional_current_runtime_only_versions": {
+    "torchvision": "0.29.0",
+    "Pillow": "12.3.0",
+    "iterative-stratification": "0.1.9",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.30.0"
+  },
+  "limitations": [
+    "Metadata availability is not dependency resolution or clean environment installation.",
+    "Linux wheels seen, but CUDA driver compatibility and GPU numerical equivalence were not tested.",
+    "Additional current runtime versions are not retrospectively proven historical versions."
+  ],
+  "independent_cli_help_smokes": {
+    "isolated_temporary_directory": true,
+    "PYTHONPATH_removed": true,
+    "replay_refit_seven_cpu.py": 0,
+    "replay_refit_seven_gpu.py": 0,
+    "replay_nested_seven_gpu_producer_r02.py": 0,
+    "replay_nested_seven_cpu_producer.py": 0,
+    "extract_dinov2_views.py": 0
+  },
+  "independent_raw_preflight_negative_controls": {
+    "missing_png": "rejected",
+    "train_test_id_collision": "rejected",
+    "target_column_in_test": "rejected",
+    "near_binary_train_label": "rejected",
+    "limitation": "Placeholder files verify coverage/label contracts only; image and mesh decoding not tested here."
+  },
+  "exact_pretrained_revision_metadata_check": [
+    {
+      "source": "siglip_current",
+      "backbone": "vit_so400m_patch16_siglip_384.v2_webli",
+      "revision": "5269a45a3c4b03a8efae511eac9bcacdf4bf55e9",
+      "observed_api_sha_matches": true,
+      "observed_card_license": "apache-2.0",
+      "primary_metadata_source": "https://huggingface.co/api/models/timm/vit_so400m_patch16_siglip_384.v2_webli/revision/5269a45a3c4b03a8efae511eac9bcacdf4bf55e9"
+    },
+    {
+      "source": "dino_current",
+      "backbone": "vit_base_patch14_dinov2.lvd142m",
+      "revision": "4685c99dabffe5affac90bd99dbffd25801ae58d",
+      "observed_api_sha_matches": true,
+      "observed_card_license": "apache-2.0",
+      "primary_metadata_source": "https://huggingface.co/api/models/timm/vit_base_patch14_dinov2.lvd142m/revision/4685c99dabffe5affac90bd99dbffd25801ae58d"
+    },
+    {
+      "source": "convnext_base",
+      "backbone": "convnext_tiny.fb_in22k_ft_in1k",
+      "revision": "bc48a87f119bae1b06418f5340bfa97ef75d4609",
+      "observed_api_sha_matches": true,
+      "observed_card_license": "apache-2.0",
+      "primary_metadata_source": "https://huggingface.co/api/models/timm/convnext_tiny.fb_in22k_ft_in1k/revision/bc48a87f119bae1b06418f5340bfa97ef75d4609"
+    },
+    {
+      "source": "convnext_run_a",
+      "backbone": "convnext_small.fb_in22k_ft_in1k",
+      "revision": "fe6b358aa409414cdb522ae3d43a2c9922f7cc1b",
+      "observed_api_sha_matches": true,
+      "observed_card_license": "apache-2.0",
+      "primary_metadata_source": "https://huggingface.co/api/models/timm/convnext_small.fb_in22k_ft_in1k/revision/fe6b358aa409414cdb522ae3d43a2c9922f7cc1b"
+    },
+    {
+      "source": "convnext_run_b",
+      "backbone": "convnext_base.fb_in22k",
+      "revision": "9afd4146adabf1b6e861d0f1ac2e7baa7c8dd1b7",
+      "observed_api_sha_matches": true,
+      "observed_card_license": "apache-2.0",
+      "primary_metadata_source": "https://huggingface.co/api/models/timm/convnext_base.fb_in22k/revision/9afd4146adabf1b6e861d0f1ac2e7baa7c8dd1b7"
+    }
+  ],
+  "exact_pretrained_revision_metadata_scope": "Read-only metadata requests for all five exact pinned model revisions; no weights downloaded. Does not relicense code or other checkpoints."
+}
