@@ -1,0 +1,63 @@
+{
+  "id": "20260910_dino_duration_large_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "failed",
+  "created_at": "2026-09-10T03:33:07.069945+00:00",
+  "updated_at": "2026-09-10T03:47:34.466533+00:00",
+  "baseline_id": "20260910_dino_dense_depth_large_r01 depth4 seeds42/43",
+  "hypothesis": "Fixed six-image-epoch last4 DINO with cosine6 may improve full11 score versus saved three-epoch/cosine3 controls at identical train5461/cal500/held3003. Duration and LR trajectory both change.",
+  "protocol": {
+    "train_rows": 5461,
+    "calibration_rows": 500,
+    "held_rows": 3003,
+    "seeds": [
+      42,
+      43
+    ],
+    "depths": [
+      4
+    ],
+    "epochs": 6,
+    "updates_per_model": 4098,
+    "warm": "Reuse exact saved40-epoch warm heads and saved5461 scaler, no warm retraining. Same pretrained backbone.",
+    "orders": "Actual legacy DataLoader with generator=seed/persistentworkers2; predeclare6 orders and require first3 equal historical, actualepochorders equalplan.",
+    "rng": "seed before make_model and again after; preserve backbone.eval/head.train. Initial gradient norms and parameter update must equal old paired record.",
+    "optimization": "AdamW backbone1e-5/head5e-5 wd.01, cosine6, B2/accum4, sampleweightedtail, clip5, gradscale1024, zero skippedupdates, 8GiB cap.",
+    "staging": "Bothfinal models/rawreplays beforecal500 targets; bothrecipes/binaries+SHA beforeheld targets. No intermediate epoch selection.",
+    "metric": "10*quality-positive F1 +10*support-weighted defect F1",
+    "limitation": "Originalfold0 reuseddevelopment, not pristine confirmation; not exact optimizer resume, not isolated duration cause."
+  },
+  "provenance": {
+    "command": "experiments/dino/reports/20260910_dino_duration_large_r01/command.txt",
+    "config": "experiments/dino/reports/20260910_dino_duration_large_r01/config.json",
+    "runner": "scripts/train_dino_duration_large_r01.py",
+    "source_sha256": "cecba3d9819ea0a915da951c76580c539f177a25d13ede9795dc54f4efedf00e",
+    "config_sha256": "5b5111bece3a50051d0beb31c07f265464caa1a258a91e7ed9effc31b2f656dc",
+    "tests": "tests/test_dino_duration_large_r01.py",
+    "commit": "e067605",
+    "runtime": "existing .venv Torch2.14 CUDA13 local4070TiSuper; same precision as source"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_dino_duration_large_r01/config.json",
+    "command": "experiments/dino/reports/20260910_dino_duration_large_r01/command.txt",
+    "planned_models": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_duration_large_r01/models",
+    "planned_results": "experiments/dino/reports/20260910_dino_duration_large_r01/results.json",
+    "preflight_command": "experiments/dino/reports/20260910_dino_duration_large_r01/preflight_command.txt",
+    "preflight_failure": "experiments/dino/reports/20260910_dino_duration_large_r01/preflight_failure_r01/REPORT.md",
+    "preflight_command_r02": "experiments/dino/reports/20260910_dino_duration_large_r01/preflight_command_r02.txt",
+    "preflight_results": "experiments/dino/reports/20260910_dino_duration_large_r01/preflight_r02/results.json",
+    "preflight_log": "experiments/dino/reports/20260910_dino_duration_large_r01/preflight_r02.log",
+    "log": "experiments/dino/reports/20260910_dino_duration_large_r01/train.log",
+    "failure": "experiments/dino/reports/20260910_dino_duration_large_r01/failure.json"
+  },
+  "observations": [
+    "Prepared only; no new GPU training or score. Prior source4fit was audited exactly; architecture/precision unchanged so no redundant resourcefit. TargetedLR/update checks and sourceorder preflight planned.",
+    "Targeted LR and short-accumulation tests PASS2 (correct direct-file invocation). Initial unittest module import was invalid because tests is not a package; no training was involved. CPU-only source warm/scaler/actual sixorder lineage preflight registered next.",
+    "CPUprobe1 failed beforeGPU: direct dict comparison NumPy arrays vs JSON lists; original executedprobe/config/draftsnapshot retained. Corrected UNEXECUTEDtraining scalar comparison with exactfield/array helper; targeted3tests PASS. Registered CPUprobe2, model/training recipe unchanged.",
+    "ActualCPUprobe2 terminal0/PASS: all8964 geometry exactly sourcefit, savedwarm/scaler/checkpointlineage exact, bothfirst3plannedorders exactold and6plans saved.3targetedtestsPASS; independent/adversarialpreflight reviewed. Start GPUtraining afterthis registration; need actualPID/progress verification.",
+    "Authoritative terminal: execsession38568 exit1; PID1240168 absent. Failure at first_update comparison; actual mismatch field not saved by producer. No score or fullsixepochfit."
+  ],
+  "decision": "First-update dictionary exact historical equality failed after first optimizer step; zero completed models/raw/calibration/held metrics. Preserve artifacts and measure same-seed first-update replicas before interpreting cause."
+}

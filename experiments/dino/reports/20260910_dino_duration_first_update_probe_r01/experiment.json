@@ -1,0 +1,36 @@
+{
+  "id": "20260910_dino_duration_first_update_probe_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T03:47:34.466533+00:00",
+  "updated_at": "2026-09-10T03:57:42.468764+00:00",
+  "baseline_id": "20260910_dino_duration_large_r01",
+  "hypothesis": "Measure two fresh same-seed one-update replicas and the exact components differing from saved historical first-update metadata; no tolerance change or score selection.",
+  "protocol": {
+    "rows": "same first8 train5461 objects; seed42; 4microbatches2, sampleweightedaccum4",
+    "replicas": 2,
+    "shared": "same savedwarm/scaler/images/labels/order, precision flags unchanged",
+    "outputs": "initialmodel/input/RNG/logits/gradient/postupdate hashes plus loss/norms/delta",
+    "limits": "diagnostic only, no calibration or held targets, not trained model metric"
+  },
+  "provenance": {
+    "source": "scripts/probe_dino_duration_first_update_r01.py",
+    "source_sha256": "965c9bb220827c89a6bc0c04d8cdc6dfb5eb49a09cf6f621cf0bfd4b95af4c95",
+    "config_sha256": "706ef0a1ae57838bfe59c0fba3d2f974ed56043e39a6bfdd9ef0ecce68601957",
+    "command": "experiments/dino/reports/20260910_dino_duration_first_update_probe_r01/command.txt"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_dino_duration_first_update_probe_r01/config.json",
+    "command": "experiments/dino/reports/20260910_dino_duration_first_update_probe_r01/command.txt",
+    "planned_results": "experiments/dino/reports/20260910_dino_duration_first_update_probe_r01/output/results.json",
+    "results": "experiments/dino/reports/20260910_dino_duration_first_update_probe_r01/output/results.json",
+    "report": "experiments/dino/reports/20260910_dino_duration_first_update_probe_r01/REPORT.md"
+  },
+  "observations": [
+    "Registered prior to execution; previous failed producer preserved unchanged.",
+    "Actual execsession11308 terminal0; two one-update replicas complete. Exact initial model/input/RNG/logits/loss;45/76 gradient hashes differ. Max historical norm difference2.861022949e-6; sampled name/maxupdate exact. No cal/held targets or score."
+  ],
+  "decision": "Observed non-bitwise backward under unchanged runtime; backend cause not isolated. Narrow fixed initial-norm guard is engineering check, not trajectory equivalence."
+}

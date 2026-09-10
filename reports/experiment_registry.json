@@ -3424,9 +3424,53 @@
       "updated_at": "2026-09-10T03:25:35.874837+00:00",
       "independent_audit": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/independent_audit/results.json",
       "independent_audit_sha256": "9ddf3cef0eb84ff3a96a9c400cc965e55ed00c1174e71ec2da719b06c26b059a"
+    },
+    {
+      "id": "20260910_dino_large_error_profiles_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T03:32:13.779657+00:00",
+      "report": "experiments/baseline_and_other/reports/20260910_dino_large_error_profiles_r01/experiment.json",
+      "decision": "Descriptive all4 sameheld pairs complete: quality recall up4/4, precision down3/4; noisy singleton falsegood up4/4. No causal attribution or new fit.",
+      "updated_at": "2026-09-10T03:57:42.468764+00:00"
+    },
+    {
+      "id": "20260910_dino_duration_large_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "failed",
+      "report": "experiments/dino/reports/20260910_dino_duration_large_r01/experiment.json",
+      "registered_at": "2026-09-10T03:33:07.069945+00:00",
+      "decision": "First-update dictionary exact historical equality failed after first optimizer step; zero completed models/raw/calibration/held metrics. Preserve artifacts and measure same-seed first-update replicas before interpreting cause.",
+      "updated_at": "2026-09-10T03:47:34.466533+00:00"
+    },
+    {
+      "id": "20260910_dino_duration_first_update_probe_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T03:47:34.466533+00:00",
+      "report": "experiments/dino/reports/20260910_dino_duration_first_update_probe_r01/experiment.json",
+      "decision": "Observed non-bitwise backward under unchanged runtime; backend cause not isolated. Narrow fixed initial-norm guard is engineering check, not trajectory equivalence.",
+      "updated_at": "2026-09-10T03:57:42.468764+00:00"
+    },
+    {
+      "id": "20260910_dino_duration_large_r02",
+      "family": "dino",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "running",
+      "registered_at": "2026-09-10T03:57:42.468764+00:00",
+      "report": "experiments/dino/reports/20260910_dino_duration_large_r02/experiment.json",
+      "decision": "Two fixed six-epoch fits running; no score. Completion audit follows after producer exits.",
+      "updated_at": "2026-09-10T03:59:47.663221+00:00"
     }
   ],
-  "updated_at": "2026-09-10T03:25:35.874837+00:00",
+  "updated_at": "2026-09-10T03:59:47.663221+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,

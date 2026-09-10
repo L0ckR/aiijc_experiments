@@ -1,0 +1,63 @@
+{
+  "id": "20260910_dino_duration_large_r02",
+  "family": "dino",
+  "kind": "single",
+  "state": "active",
+  "execution_status": "running",
+  "created_at": "2026-09-10T03:57:42.468764+00:00",
+  "updated_at": "2026-09-10T03:59:47.663221+00:00",
+  "baseline_id": "20260910_dino_dense_depth_large_r01 depth4 seeds42/43",
+  "hypothesis": "Fixed six-image-epoch last4 DINO with cosine6 may improve full11 score versus saved three-epoch/cosine3 controls at identical train5461/cal500/held3003. Duration and LR trajectory both change.",
+  "protocol": {
+    "train_rows": 5461,
+    "calibration_rows": 500,
+    "held_rows": 3003,
+    "seeds": [
+      42,
+      43
+    ],
+    "depths": [
+      4
+    ],
+    "epochs": 6,
+    "updates_per_model": 4098,
+    "warm": "Reuse exact saved40-epoch warm heads and saved5461 scaler, no warm retraining. Same pretrained backbone.",
+    "orders": "Actual legacy DataLoader with generator=seed/persistentworkers2; predeclare6 orders and require first3 equal historical, actualepochorders equalplan.",
+    "rng": "Same seeding and precision as source; exact sampled parameter/update. Only four initial scalar norms use fixed rtol1e-5/atol1e-6 from train-only diagnostic; no bound on full gradients or later trajectory.",
+    "optimization": "AdamW backbone1e-5/head5e-5 wd.01, cosine6, B2/accum4, sampleweightedtail, clip5, gradscale1024, zero skippedupdates, 8GiB cap.",
+    "staging": "Bothfinal models/rawreplays beforecal500 targets; bothrecipes/binaries+SHA beforeheld targets. No intermediate epoch selection.",
+    "metric": "10*quality-positive F1 +10*support-weighted defect F1",
+    "limitation": "Originalfold0 reuseddevelopment, not pristine confirmation; not exact optimizer resume, not isolated duration cause.",
+    "decision_rule": "Exactly two fixed six-epoch fits. Mixed/negative full11 contrast in either seed stops duration escalation. Both positive still require independent replay and stronger confirmation before promotion."
+  },
+  "provenance": {
+    "command": "experiments/dino/reports/20260910_dino_duration_large_r02/command.txt",
+    "config": "experiments/dino/reports/20260910_dino_duration_large_r02/config.json",
+    "runner": "scripts/train_dino_duration_large_r02.py",
+    "source_sha256": "0c13c00365f9400f1b334e20c38f9012679a9077b4e5b9e6a7be58481228152d",
+    "config_sha256": "a5b5f5f731b6783e1ca869c275f4110dacb339e7d25c8307862bec740aaaac5c",
+    "tests": "tests/test_dino_duration_large_r02.py",
+    "commit": "e067605",
+    "runtime": "existing .venv Torch2.14 CUDA13 local4070TiSuper; unchanged training precision"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_dino_duration_large_r02/config.json",
+    "command": "experiments/dino/reports/20260910_dino_duration_large_r02/command.txt",
+    "planned_models": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_duration_large_r02/models",
+    "planned_results": "experiments/dino/reports/20260910_dino_duration_large_r02/results.json",
+    "preflight_reused": "experiments/dino/reports/20260910_dino_duration_large_r01/preflight_r02/results.json",
+    "guard_diagnostic": "experiments/dino/reports/20260910_dino_duration_first_update_probe_r01/output/results.json",
+    "failed_predecessor": "experiments/dino/reports/20260910_dino_duration_large_r01/failure.json",
+    "adversarial_diagnosis": "experiments/dino/reports/20260910_dino_duration_large_r01/adversarial_review/GRADIENT_GATE_DIAGNOSIS.md",
+    "priority_review": "experiments/dino/reports/20260910_dino_duration_large_r01/adversarial_review/PRIORITY_REVIEW.md",
+    "log": "experiments/dino/reports/20260910_dino_duration_large_r02/train.log",
+    "runtime_snapshot": "experiments/dino/reports/20260910_dino_duration_large_r02/runtime_snapshot.json",
+    "independent_audit": "experiments/dino/reports/20260910_dino_duration_large_r02/independent_audit/INDEPENDENT_PREFLIGHT.md"
+  },
+  "observations": [
+    "Seven targeted CPU tests PASS. Root source diff confirms only scalar initial-norm guard and diagnostic persistence changed; six-epoch training/calibration/prediction checks unchanged.",
+    "CPU warm/scaler/order probe reused: helpers and input bytes unchanged; runtime repeats exact lineage/order checks. No redundant resource fit.",
+    "Actual execsession44018 live; PID1244073. Completion audit prepared and CPU6testsPASS; no CUDA audit yet."
+  ],
+  "decision": "Two fixed six-epoch fits running; no score. Completion audit follows after producer exits."
+}

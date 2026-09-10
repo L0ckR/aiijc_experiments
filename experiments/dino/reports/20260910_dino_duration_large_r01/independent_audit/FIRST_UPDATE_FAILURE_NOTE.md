@@ -1,0 +1,9 @@
+# Independent read-only note: first-update failure
+
+The registered r01 producer exited before completing the first optimizer step assertion for `depth4_seed42`. `failure.json` records `Initial gradient/update differs from historical paired control`; the recorded PID 1240168 is absent. The only progress record is `warm_reuse_42`. No raw prediction, calibration, held-label metric, or completed-model artifact was produced.
+
+The preflight evidence rules out the obvious order and preprocessing mismatches: both six-epoch plans preserve the historical first three sample orders, and the saved preprocessing transform reproduced the source geometry exactly. The old and new training paths also use the same explicit sequence around the fit: seed, create the DINO model and load the warm head, seed again, then create the seeded loader. The image transform used by this run contains no random augmentation.
+
+One computational-history difference remains by design. In the source run, the first DINO step followed the 40-epoch warm-head fit in the same CUDA process. In r01, the identical saved CPU warm-head state was loaded in a fresh process and no warm fit preceded the DINO step. The source artifact stores the resulting four gradient norms and one maximum parameter update, but it does not demonstrate bitwise reproduction of those floating diagnostics across the fresh-process boundary. Direct dictionary equality requires every stored float to be bitwise equal and therefore cannot distinguish a harmless numerical drift from a material change. The separate diagnostic should report each current/source norm, absolute and relative error, the sampled parameter update error, loss if available, exact batch IDs/tensors, and exact initialized trainable-state equality before deciding whether a revised run is justified.
+
+This note makes no metric or promotion claim and does not authorize changing the executed r01 source, config, or failure artifacts.

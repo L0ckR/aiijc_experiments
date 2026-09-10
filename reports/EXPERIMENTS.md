@@ -1487,3 +1487,15 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - [SupCon четыре обучения](../experiments/dino/reports/20260910_profile_supcon_head_r01/experiment.json): completed133.778s; matchedtwo-forwardBCE→SupCon **13.221843→13.364923 /13.426614→13.335630**. Общая дельта смешанная, вкладдефектов +.089577/+.088546. Независимый аудит фактически PASS: все4×1521 raw/recipes/binaries точны; оба общих CI через0. Seed-метаданные разъяснены отдельным CORRECTION.
 
 - [SupCon frozen5890](../experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/experiment.json): completed; independentauditPASS все4known64+5890 точны. Общаядельта +.092006/−.006033; дефекты +.021191/+.027451, все95%CI через0. Положительное наблюдение сохранено, exactSupCon больше не масштабируем; BCEquality/SupCondefects — только двухмодельное разложение.
+
+- [DINO large: профили ошибок](../experiments/baseline_and_other/reports/20260910_dino_large_error_profiles_r01/experiment.json): CPU-анализ зарегистрирован; все4 старые/новые пары на одинаковых3003 held, частоты FP по истинным профилям и переходы good FN, без нового обучения.
+
+- [DINO last4 6эпох](../experiments/dino/reports/20260910_dino_duration_large_r01/experiment.json): GPU-запуск зарегистрирован после фактическогоCPUprobePASS; seeds42/43, train5461, прежниеwarm40/scaler/cal500/held3003. Сравнение6/cosine6 против сохранённых3/cosine3,4098updates на модель; score пока нет.
+
+- DINOduration r01 остановлен на историческом first_update equality после первого шага; completedмоделей/score нет. [Две диагностические реплики](../experiments/dino/reports/20260910_dino_duration_first_update_probe_r01/experiment.json) зарегистрированы для измерения actual расхождения, без cal/held.
+
+- DINOlarge error-profile analysis completed all4pairs/same3003: quality recall up4/4, precision down3/4; noisy singleton falsegood39→53,26→32,21→44,16→43 on700objects. Descriptive fixed-binary comparison.
+
+- Duration first-update probe completed2 train-only updates: exactforward,45/76 gradienthashes differ, maxnormdifference2.861e-6. Fixed scalar-only guard registered in [duration r02](../experiments/dino/reports/20260910_dino_duration_large_r02/experiment.json);7CPUtestsPASS, no new score.
+
+- Duration r02 live localGPU verified PID1244073/session44018, seed42 initial guardPASS and192successful/0skippedupdates. Source0c13c003…, configa5b5f5f7… fixed; completionauditor e13b0694… prepared,6CPUtestsPASS. No score yet.

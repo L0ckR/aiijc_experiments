@@ -1,0 +1,1 @@
+CPU preflight1 failed before creating its output or running any GPU training: comparing dictionaries containing NumPy arrays against JSON lists raised ValueError. Original probe source and preflight.log retained. This folder preserves the then-executed configuration and pinned draft training/test source snapshots; the still-unexecuted training draft is corrected in place.

@@ -1,0 +1,69 @@
+{
+  "id": "20260910_dino_large_error_profiles_r01",
+  "config_path": "experiments/baseline_and_other/reports/20260910_dino_large_error_profiles_r01/config.json",
+  "output": "experiments/baseline_and_other/reports/20260910_dino_large_error_profiles_r01/output",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "pairs": [
+    "depth4_seed42",
+    "depth4_seed43",
+    "depth12_seed42",
+    "depth12_seed43"
+  ],
+  "pairs_paths": {
+    "depth4_seed42": {
+      "old_small": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_predictions.npz",
+      "old_extended": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth4_seed42_predictions.npz",
+      "large": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed42_predictions.npz"
+    },
+    "depth4_seed43": {
+      "old_small": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_predictions.npz",
+      "old_extended": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth4_seed43_predictions.npz",
+      "large": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed43_predictions.npz"
+    },
+    "depth12_seed42": {
+      "old_small": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed42_predictions.npz",
+      "old_extended": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth12_seed42_predictions.npz",
+      "large": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed42_predictions.npz"
+    },
+    "depth12_seed43": {
+      "old_small": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed43_predictions.npz",
+      "old_extended": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth12_seed43_predictions.npz",
+      "large": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed43_predictions.npz"
+    }
+  },
+  "input_paths": [
+    "experiments/baseline_and_other/reports/20260910_dino_large_error_profiles_r01/analysis.py",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+    "data/AIC_data/train.csv",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_predictions.npz",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth4_seed42_predictions.npz",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed42_predictions.npz",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_predictions.npz",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth4_seed43_predictions.npz",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed43_predictions.npz",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed42_predictions.npz",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth12_seed42_predictions.npz",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed42_predictions.npz",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed43_predictions.npz",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth12_seed43_predictions.npz",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed43_predictions.npz"
+  ],
+  "input_sha256": {
+    "experiments/baseline_and_other/reports/20260910_dino_large_error_profiles_r01/analysis.py": "f033431acb9bacf1a7d6a32e7a795b42abf2f11ce6372175eb17d55de37cf705",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_predictions.npz": "8b7ba59360038f0a0f937900bd555a150b7b79f16c2fa7774d858a6a3141e690",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth4_seed42_predictions.npz": "0550ca3ed7420340af7ceec467adf34cfa28016cf4407630929c0792ff859c96",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed42_predictions.npz": "829134f5b612a39ab9f3b5f13abbe2b2563f24cd8f762c4f554ebc12f706af39",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_predictions.npz": "184741b0c40ead68ed42851693649a98ca9357a999ce087ba614a6bf6ea0157f",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth4_seed43_predictions.npz": "b9237247a3815ec17cb4788632410bf5082e23525de88f904eab3c8a0e8d2442",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed43_predictions.npz": "1ff2869133e54fba58a3353ad21b8cd059a2f5b4bebbef829f0e40c8fdc4ab86",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed42_predictions.npz": "57fbd636774cccf148fe68baa332bdbc156260dfebe41ecad52e733d670c93da",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth12_seed42_predictions.npz": "2da276ba09717c173f009d365200e6f364c994b7a14372b8942a142c4978a69a",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed42_predictions.npz": "8f52bd235ce6ca79fe8dad596f5ee7a27bc031ebc545896ab03bef2a5b4db3e2",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed43_predictions.npz": "06a5fc642ba600ce48d76b6357e8e924691d02002720ec18418ef65ffc42ea73",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth12_seed43_predictions.npz": "4e64c0eab1b38d71b48fae27e878551b4960461e9c1e398548a9de421c04143c",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth12_seed43_predictions.npz": "ad84e56b61c33410e718bf46ed48de06c1d994b73b1e2314e3d0c957f07308ca"
+  }
+}

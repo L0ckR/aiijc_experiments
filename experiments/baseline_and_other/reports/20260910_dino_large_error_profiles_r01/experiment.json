@@ -1,0 +1,33 @@
+{
+  "id": "20260910_dino_large_error_profiles_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "state": "completed",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T03:30:28Z",
+  "updated_at": "2026-09-10T03:32:55Z",
+  "hypothesis": "Read-only same-held error-profile decomposition can show whether the existing old-versus-large DINO differences occur in common singleton or multi-defect profiles, without attributing them causally to train size.",
+  "baseline_id": "20260910_dino_dense_depth_large_r01/data_scaling_analysis",
+  "protocol": {
+    "cohort": "same original fold0 held3003; fixed old1553 and large5461 predictions, depth4/depth12 x seed42/43",
+    "outcomes": "quality false-positive rates by fixed true-defect cardinality; exact profile support/rates; good quality FN rescued/lost transitions",
+    "label_stage": "all eight prediction schema, IDs and hashes validate before held labels",
+    "limits": "descriptive reused development, all four pairs retained, no per-profile selection/thresholds/bootstrap"
+  },
+  "provenance": {
+    "config": "config.json",
+    "command": "command.txt",
+    "source": "analysis.py"
+  },
+  "artifacts": {
+    "config": "config.json",
+    "command": "command.txt",
+    "planned_results": "output/results.json",
+    "results": "output/results.json",
+    "report": "REPORT.md"
+  },
+  "observations": [
+    "Executed read-only. All four fixed comparisons show higher large-model quality false-positive rates in both singleton and multi-defect true-defect strata.",
+    "This is descriptive reused-development evidence, not a causal sample-size result or model-selection basis."
+  ]
+}

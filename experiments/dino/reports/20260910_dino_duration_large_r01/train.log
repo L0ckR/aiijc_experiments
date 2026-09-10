@@ -1,0 +1,9 @@
+{"stage": "warm_reuse_42", "epoch": 0, "loss": 0.0, "elapsed_seconds": 0.0471644569770433, "warm_sha256": "c9edd0f417667866bd2c4811103d6251cfe241123eada879bf75afe79590e075", "warm_refit": false}
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/train_dino_duration_large_r01.py", line 149, in <module>
+    try:run(c,args.config)
+        ^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/train_dino_duration_large_r01.py", line 104, in run
+    delta=float((sampled_parameter.detach()-sampled_before).abs().max());assert math.isfinite(delta) and delta>0,'Earliest trainable block unchanged';first_update={'block_gradient_norms':block_norms,'sampled_parameter':f'backbone.blocks.{12-depth}.{sampled_name}','parameter_max_update':delta};assert first_update==baseline_record['first_update'],'Initial gradient/update differs from historical paired control';del sampled_before,sampled_parameter,grads
+                                                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Initial gradient/update differs from historical paired control
