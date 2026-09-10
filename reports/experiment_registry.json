@@ -3844,12 +3844,17 @@
       "id": "20260910_stack7_kd_quality_refit_seed43_r01",
       "family": "ensembles",
       "kind": "ensemble",
-      "state": "historical",
+      "state": "rejected",
       "execution_status": "completed",
       "registered_at": "2026-09-10T10:43:06.800031+00:00",
-      "updated_at": "2026-09-10T10:49:38.893890+00:00",
+      "updated_at": "2026-09-10T13:50:59.014797+00:00",
       "report": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/experiment.json",
-      "decision": "Deliver new fully refitted KD43 quality-only CSV; six changed quality cells, defects exact; independent audit PASS; LB unknown."
+      "decision": "Reject this KD43 candidate after negative LB. Best confirmed Stack7 remains14.59367. Preserve local results and pre-LB decision history.",
+      "pre_lb_decision": "Deliver new fully refitted KD43 quality-only CSV; six changed quality cells, defects exact; independent audit PASS; LB unknown.",
+      "leaderboard_score": 14.537282010798101,
+      "leaderboard_metric_source": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/leaderboard_result.json",
+      "leaderboard_delta": -0.056387989201899,
+      "postmortem": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/LB_POSTMORTEM.md"
     },
     {
       "id": "20260910_stack7_kd_direct_quality_r01",
@@ -3863,7 +3868,7 @@
       "decision": "Primarydirectmeanflat/failed; secondarypositivepointestimates retained, no recipe replacement."
     }
   ],
-  "updated_at": "2026-09-10T10:49:38.893890+00:00",
+  "updated_at": "2026-09-10T13:50:59.014797+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -4035,6 +4040,21 @@
       "metric_source_sha256": "8e718cfc072579ab27772a17e1e211e2cbf0cf70252d829902b7f37a5c0dcf20",
       "delta_vs_previous_best_lb": 0.010598819720372,
       "kind": "Seven fresh full8964 base producers and learned same-label meta on full8964 outer-held OOF; deployment meta-crossfit calibration"
+    },
+    {
+      "name": "stack7_kd43_quality_refit",
+      "experiment_id": "20260910_stack7_kd_quality_refit_seed43_r01",
+      "submission": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/submission_kd43_quality.csv",
+      "submission_sha256": "0a9625a3ab5294f56684c635abf16021069956f5283a6122a8837b8ada76223f",
+      "leaderboard_score": 14.537282010798101,
+      "reported_score_text": "14.537282010798101",
+      "platform_reported_at": "2026-09-10T14:17:00+03:00",
+      "recorded_at": "2026-09-10T13:41:58.146959+00:00",
+      "metric_source": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/leaderboard_result.json",
+      "metric_source_sha256": "9c6f76701fa15802f2a494f17f9f7abd695bfe918f2ae6bb740621dddfc5c842",
+      "delta_vs_previous_best_lb": -0.056387989201899,
+      "source": "User reported named submission_kd43_quality.csv and result; delivered local CSV hash verified.",
+      "kind": "Full8964 KD43 posthoc quality-only addition, exact Stack7 defects; rejected after LB regression"
     }
   ],
   "recorded_experiments": [
@@ -17868,7 +17888,7 @@
       "id": "20260910_stack7_kd_quality_refit_seed43_r01",
       "family": "ensembles",
       "kind": "ensemble",
-      "state": "historical",
+      "state": "rejected",
       "execution_status": "completed",
       "report": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/experiment.json",
       "metric_source": "experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/output/results.json",
@@ -17879,8 +17899,13 @@
       "submission_sha256": "0a9625a3ab5294f56684c635abf16021069956f5283a6122a8837b8ada76223f",
       "quality_changed_cells": 6,
       "defect_changed_cells": 0,
-      "decision": "Deliver new fully refitted KD43 quality-only CSV; six changed quality cells, defects exact; independent audit PASS; LB unknown.",
-      "updated_at": "2026-09-10T10:49:38.893890+00:00"
+      "decision": "Reject this KD43 candidate after negative LB. Best confirmed Stack7 remains14.59367. Preserve local results and pre-LB decision history.",
+      "updated_at": "2026-09-10T13:50:59.014797+00:00",
+      "pre_lb_decision": "Deliver new fully refitted KD43 quality-only CSV; six changed quality cells, defects exact; independent audit PASS; LB unknown.",
+      "leaderboard_score": 14.537282010798101,
+      "leaderboard_metric_source": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/leaderboard_result.json",
+      "leaderboard_delta": -0.056387989201899,
+      "postmortem": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/LB_POSTMORTEM.md"
     }
   ],
   "model_directories": [

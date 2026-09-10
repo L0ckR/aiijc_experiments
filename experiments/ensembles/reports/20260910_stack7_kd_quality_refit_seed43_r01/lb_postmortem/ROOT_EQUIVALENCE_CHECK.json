@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "rows": 669,
+  "operation": "apply saved NEWquality recipe to OLDStack7raw and compare with actual submittedKD43finalquality",
+  "quality_mismatches": 0,
+  "old_raw_new_recipe_equals_actual_new_submission": true,
+  "baseline_raw_source": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/output/test_outputs.npz",
+  "baseline_raw_key": "stack7_raw",
+  "candidate_binary_key": "final_binary",
+  "input_sha256": {
+    "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/output/test_outputs.npz": "33a267b987803bfcaa25e865adf6b6dc8f44c09f84f5855e09fb5964bfe50bbd",
+    "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/output/quality_recipe.json": "af5e3e09fb1229f6f001b56868d17b723e3809bd15bccbbb95e9766c3669974e",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846"
+  },
+  "limitation": "Binary equivalence on these669rows does not imply identical probabilities, equal generalization, or no influence of KD OOF on recipe selection."
+}

@@ -1,0 +1,257 @@
+{
+  "status": "completed",
+  "inputs": {
+    "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/output/test_outputs.npz": "33a267b987803bfcaa25e865adf6b6dc8f44c09f84f5855e09fb5964bfe50bbd",
+    "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/output/deployment_calibration_inputs.npz": "3fc068271d781971387b6012de1974db4d6c93edcb2eaa1c6c4107c01af5f091",
+    "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/output/quality_recipe.json": "af5e3e09fb1229f6f001b56868d17b723e3809bd15bccbbb95e9766c3669974e",
+    "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/leaderboard_result.json": "9c6f76701fa15802f2a494f17f9f7abd695bfe918f2ae6bb740621dddfc5c842",
+    "experiments/ensembles/reports/20260909_stack7_full_refit_r01/export_metadata.json": "1d39fd87f972eb69ea854d0bb5479d4a9f0a75e0676df4cfed45f2cc48a85a6c",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3"
+  },
+  "source_sha256": "82115ff1ffb6c2c68619c7af8f8a1b4bea0590c4a94a01becfd2bfb5f750a17c",
+  "config_sha256": "eb7552a3626673be1ca3b82e3e4effff56e56d90a0193614f8cb444c813cc294",
+  "old_quality_recipe": {
+    "alpha": 0.6000000000000001,
+    "rule": "product",
+    "threshold": 0.37083124232287634
+  },
+  "new_quality_recipe": {
+    "alpha": 0.7000000000000001,
+    "rule": "product",
+    "threshold": 0.32863199400665377
+  },
+  "four_corners": {
+    "calibration": {
+      "old_raw__old_recipe": {
+        "good": 1536,
+        "changed": 0,
+        "low_to_good": 0,
+        "good_to_low": 0
+      },
+      "old_raw__new_recipe": {
+        "good": 1619,
+        "changed": 87,
+        "low_to_good": 85,
+        "good_to_low": 2
+      },
+      "mixed_raw__old_recipe": {
+        "good": 1551,
+        "changed": 83,
+        "low_to_good": 49,
+        "good_to_low": 34
+      },
+      "mixed_raw__new_recipe": {
+        "good": 1636,
+        "changed": 124,
+        "low_to_good": 112,
+        "good_to_low": 12
+      },
+      "score_quantiles": {
+        "old_raw__old_recipe": [
+          0.013692453027527404,
+          0.02387461861780002,
+          0.05268842986518392,
+          0.19765342669745373,
+          0.6646032853166454
+        ],
+        "old_raw__new_recipe": [
+          0.011996866049723104,
+          0.020046374661186764,
+          0.04397557708705518,
+          0.17990834370390252,
+          0.6636944307513707
+        ],
+        "mixed_raw__old_recipe": [
+          0.013591891751643242,
+          0.023973545225009857,
+          0.053090528608394374,
+          0.19706581070604484,
+          0.660775827915702
+        ],
+        "mixed_raw__new_recipe": [
+          0.011963330158769638,
+          0.020266978394581456,
+          0.0447098587775482,
+          0.1819592330588156,
+          0.6639628522613352
+        ]
+      }
+    },
+    "test": {
+      "old_raw__old_recipe": {
+        "good": 136,
+        "changed": 0,
+        "low_to_good": 0,
+        "good_to_low": 0
+      },
+      "old_raw__new_recipe": {
+        "good": 142,
+        "changed": 6,
+        "low_to_good": 6,
+        "good_to_low": 0
+      },
+      "mixed_raw__old_recipe": {
+        "good": 129,
+        "changed": 9,
+        "low_to_good": 1,
+        "good_to_low": 8
+      },
+      "mixed_raw__new_recipe": {
+        "good": 142,
+        "changed": 6,
+        "low_to_good": 6,
+        "good_to_low": 0
+      },
+      "score_quantiles": {
+        "old_raw__old_recipe": [
+          0.01538822357024784,
+          0.024271192970517955,
+          0.04552862217955045,
+          0.18376028119586965,
+          0.7421253634107069
+        ],
+        "old_raw__new_recipe": [
+          0.013652346829145425,
+          0.02066213537392665,
+          0.03962754836985785,
+          0.17284140603299494,
+          0.7532726409730494
+        ],
+        "mixed_raw__old_recipe": [
+          0.01609192059760857,
+          0.024852921659438962,
+          0.0474910992247102,
+          0.1934322645308424,
+          0.7510925724711125
+        ],
+        "mixed_raw__new_recipe": [
+          0.013939517607019915,
+          0.020929276802784863,
+          0.04039379882523208,
+          0.17655903884910337,
+          0.7578043363655051
+        ]
+      }
+    }
+  },
+  "quality_delta_from_reported_scores": -0.0056387989201898995,
+  "conditional_all669_integer_check": {
+    "assumptions": [
+      "LB evaluates all669 rows, not an unknown public subset",
+      "same evaluation labels and metric; quality weight10 positive class F1",
+      "old reported LB14.59367 is rounded to nearest .00001"
+    ],
+    "solution_count": 16,
+    "possible_true_good_counts_among_six": [
+      0,
+      1
+    ],
+    "solutions": [
+      {
+        "total_good": 97,
+        "old_tp": 65,
+        "true_good_among_six": 1,
+        "implied_score_delta": -0.056386589329645576
+      },
+      {
+        "total_good": 130,
+        "old_tp": 34,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.05639097744360888
+      },
+      {
+        "total_good": 141,
+        "old_tp": 83,
+        "true_good_among_six": 1,
+        "implied_score_delta": -0.056384023676187
+      },
+      {
+        "total_good": 157,
+        "old_tp": 90,
+        "true_good_among_six": 1,
+        "implied_score_delta": -0.05638818815848046
+      },
+      {
+        "total_good": 200,
+        "old_tp": 54,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.056390977443609436
+      },
+      {
+        "total_good": 200,
+        "old_tp": 110,
+        "true_good_among_six": 1,
+        "implied_score_delta": -0.05639097744360888
+      },
+      {
+        "total_good": 313,
+        "old_tp": 96,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.056389045253187886
+      },
+      {
+        "total_good": 320,
+        "old_tp": 99,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.056390977443609436
+      },
+      {
+        "total_good": 360,
+        "old_tp": 117,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.0563873538105647
+      },
+      {
+        "total_good": 387,
+        "old_tp": 130,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.056385474234368904
+      },
+      {
+        "total_good": 389,
+        "old_tp": 131,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.056389561474307626
+      },
+      {
+        "total_good": 391,
+        "old_tp": 132,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.05639198123115419
+      },
+      {
+        "total_good": 393,
+        "old_tp": 133,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.056392770701199635
+      },
+      {
+        "total_good": 395,
+        "old_tp": 134,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.056391966248988123
+      },
+      {
+        "total_good": 397,
+        "old_tp": 135,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.05638960342793098
+      },
+      {
+        "total_good": 399,
+        "old_tp": 136,
+        "true_good_among_six": 0,
+        "implied_score_delta": -0.05638571700036232
+      }
+    ],
+    "individual_hidden_labels_identified": false,
+    "coverage_is_known": false
+  },
+  "limitations": [
+    "These are label-free recipe application diagnostics, not alternative LB results or a new submission.",
+    "Four-corner flips identify sensitivity to frozen probabilities/recipe, not a causal decomposition of hidden score loss.",
+    "Integer inference is conditional on all669 coverage, which is not established.",
+    "No per-ID test label or pseudo-label is produced."
+  ]
+}

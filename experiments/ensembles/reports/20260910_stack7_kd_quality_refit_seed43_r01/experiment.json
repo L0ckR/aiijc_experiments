@@ -2,10 +2,10 @@
   "id": "20260910_stack7_kd_quality_refit_seed43_r01",
   "family": "ensembles",
   "kind": "ensemble",
-  "state": "historical",
+  "state": "rejected",
   "execution_status": "completed",
   "created_at": "2026-09-10T10:43:06.800031+00:00",
-  "updated_at": "2026-09-10T10:49:38.893890+00:00",
+  "updated_at": "2026-09-10T13:50:59.014797+00:00",
   "hypothesis": "Exploratory seed43 quality-only addition after positive development point estimates on all3outers; produce genuinely changed candidate.",
   "baseline_id": "20260909_stack7_full_refit_r01",
   "protocol": {
@@ -40,11 +40,20 @@
     "delivery": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/DELIVERY.json",
     "checkpoint": "/mnt/c/Users/doly2/ai_challenge_artifacts/stack7_kd_quality_refit_seed43_r01/models/kd40_full_seed43.pt",
     "independent_audit": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/independent_audit/results.json",
-    "train_log": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/train.log"
+    "train_log": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/train.log",
+    "leaderboard_result": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/leaderboard_result.json",
+    "lb_postmortem": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/LB_POSTMORTEM.md",
+    "lb_postmortem_results": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/lb_postmortem/results.json",
+    "calibration_transport": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/lb_postmortem/transport_results.json",
+    "recipe_equivalence_check": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/lb_postmortem/ROOT_EQUIVALENCE_CHECK.json",
+    "lb_adversarial_review": "experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/LB_POSTMORTEM_ADVERSARIAL.md"
   },
-  "decision": "Deliver new fully refitted KD43 quality-only CSV; six changed quality cells, defects exact; independent audit PASS; LB unknown.",
+  "decision": "Reject this KD43 candidate after negative LB. Best confirmed Stack7 remains14.59367. Preserve local results and pre-LB decision history.",
   "observations": [
     "Explicit user request authorizes new experimental submission despite uncertainty.",
-    "Positive seed43 point estimate retained; no assertion of confirmed new LB advantage."
-  ]
+    "Positive seed43 point estimate retained; no assertion of confirmed new LB advantage.",
+    "LB14.537282010798101, delta approximately−0.056388 to baseline14.59367. Candidate rejected; historical local+0.051144 does not transfer.",
+    "Label-free counterfactual: oldStack7raw+newqualityrecipe exactly equals actual newCSV on669rows. Same-ID diagnostic reveals nested good1505→1482 versus deploymentcal1536→1636. No hidden per-ID labels inferred."
+  ],
+  "pre_lb_decision": "Deliver new fully refitted KD43 quality-only CSV; six changed quality cells, defects exact; independent audit PASS; LB unknown."
 }

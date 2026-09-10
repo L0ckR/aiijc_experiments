@@ -1,8 +1,10 @@
 # Статус single-model кампании
 
+[KD43: отрицательный LB и разбор калибровки](../experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/LB_POSTMORTEM.md): **14.537282 (−0.056388)**. Новый CSV точно воспроизводится старым Stack7 с новым quality-рецептом; кандидат отклонён, best LB14.59367 сохранён.
+
 [Прямой quality-порог KD](../experiments/ensembles/reports/20260910_stack7_kd_direct_quality_r01/experiment.json): completed: primarymean−.000111, итог почти нулевой; положительныевторичныеконтроли сохранены, productionrecipe не заменён.
 
-[Новый quality-кандидат KD43](../experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/experiment.json): completed: полный8964KD43refit, новыйCSV с6изменениямиquality; дефектыточные, независимыйforward669PASS. Локально14.303962(+.051144), posthocseed43; новыйLBнеизвестен.
+[Новый quality-кандидат KD43](../experiments/ensembles/reports/20260910_stack7_kd_quality_refit_seed43_r01/experiment.json): completed: полный8964KD43refit, новыйCSV с6изменениямиquality; дефектыточные, независимыйforward669PASS. Локально14.303962(+.051144), posthoc seed43; **LB14.537282, −0.056388 к Stack7: кандидат отклонён**.
 
 [Quality-добавка KD с точными дефектами Stack7](../experiments/ensembles/reports/20260910_stack7_kd_quality_nested_r01/experiment.json): completed: mean14.219565 нижеStack7; seed43posthoc14.303962(+.051144) ивсе3outerположительны; независимыйаудитPASS.
 

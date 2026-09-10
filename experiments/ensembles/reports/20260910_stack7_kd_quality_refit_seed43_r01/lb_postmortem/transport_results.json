@@ -1,0 +1,267 @@
+{
+  "status": "completed",
+  "rows": 8964,
+  "same_ids_and_fold_exact": true,
+  "KD_raw_held_fixed_across_all_comparisons": true,
+  "matrix": {
+    "nested_stack__nested_baseline": {
+      "good": 1505,
+      "changed_vs_nested_baseline": 0,
+      "low_to_good_vs_nested": 0,
+      "good_to_low_vs_nested": 0,
+      "good_per_outer": [
+        404,
+        555,
+        546
+      ]
+    },
+    "nested_stack__nested_kd43": {
+      "good": 1501,
+      "changed_vs_nested_baseline": 100,
+      "low_to_good_vs_nested": 48,
+      "good_to_low_vs_nested": 52,
+      "good_per_outer": [
+        451,
+        538,
+        512
+      ]
+    },
+    "nested_stack__deploy_baseline": {
+      "good": 1538,
+      "changed_vs_nested_baseline": 167,
+      "low_to_good_vs_nested": 100,
+      "good_to_low_vs_nested": 67,
+      "good_per_outer": [
+        503,
+        521,
+        514
+      ]
+    },
+    "nested_stack__deploy_kd43": {
+      "good": 1617,
+      "changed_vs_nested_baseline": 154,
+      "low_to_good_vs_nested": 133,
+      "good_to_low_vs_nested": 21,
+      "good_per_outer": [
+        533,
+        545,
+        539
+      ]
+    },
+    "deploy_stack__nested_baseline": {
+      "good": 1522,
+      "changed_vs_nested_baseline": 127,
+      "low_to_good_vs_nested": 72,
+      "good_to_low_vs_nested": 55,
+      "good_per_outer": [
+        400,
+        592,
+        530
+      ]
+    },
+    "deploy_stack__nested_kd43": {
+      "good": 1484,
+      "changed_vs_nested_baseline": 147,
+      "low_to_good_vs_nested": 63,
+      "good_to_low_vs_nested": 84,
+      "good_per_outer": [
+        443,
+        551,
+        490
+      ]
+    },
+    "deploy_stack__deploy_baseline": {
+      "good": 1536,
+      "changed_vs_nested_baseline": 199,
+      "low_to_good_vs_nested": 115,
+      "good_to_low_vs_nested": 84,
+      "good_per_outer": [
+        507,
+        533,
+        496
+      ]
+    },
+    "deploy_stack__deploy_kd43": {
+      "good": 1619,
+      "changed_vs_nested_baseline": 224,
+      "low_to_good_vs_nested": 169,
+      "good_to_low_vs_nested": 55,
+      "good_per_outer": [
+        544,
+        557,
+        518
+      ]
+    },
+    "nested_mix__nested_baseline": {
+      "good": 1517,
+      "changed_vs_nested_baseline": 78,
+      "low_to_good_vs_nested": 45,
+      "good_to_low_vs_nested": 33,
+      "good_per_outer": [
+        397,
+        568,
+        552
+      ]
+    },
+    "nested_mix__nested_kd43": {
+      "good": 1482,
+      "changed_vs_nested_baseline": 111,
+      "low_to_good_vs_nested": 44,
+      "good_to_low_vs_nested": 67,
+      "good_per_outer": [
+        439,
+        536,
+        507
+      ]
+    },
+    "nested_mix__deploy_baseline": {
+      "good": 1547,
+      "changed_vs_nested_baseline": 168,
+      "low_to_good_vs_nested": 105,
+      "good_to_low_vs_nested": 63,
+      "good_per_outer": [
+        504,
+        529,
+        514
+      ]
+    },
+    "nested_mix__deploy_kd43": {
+      "good": 1620,
+      "changed_vs_nested_baseline": 189,
+      "low_to_good_vs_nested": 152,
+      "good_to_low_vs_nested": 37,
+      "good_per_outer": [
+        536,
+        545,
+        539
+      ]
+    },
+    "deploy_mix__nested_baseline": {
+      "good": 1518,
+      "changed_vs_nested_baseline": 139,
+      "low_to_good_vs_nested": 76,
+      "good_to_low_vs_nested": 63,
+      "good_per_outer": [
+        392,
+        585,
+        541
+      ]
+    },
+    "deploy_mix__nested_kd43": {
+      "good": 1481,
+      "changed_vs_nested_baseline": 168,
+      "low_to_good_vs_nested": 72,
+      "good_to_low_vs_nested": 96,
+      "good_per_outer": [
+        433,
+        560,
+        488
+      ]
+    },
+    "deploy_mix__deploy_baseline": {
+      "good": 1551,
+      "changed_vs_nested_baseline": 226,
+      "low_to_good_vs_nested": 136,
+      "good_to_low_vs_nested": 90,
+      "good_per_outer": [
+        509,
+        541,
+        501
+      ]
+    },
+    "deploy_mix__deploy_kd43": {
+      "good": 1636,
+      "changed_vs_nested_baseline": 243,
+      "low_to_good_vs_nested": 187,
+      "good_to_low_vs_nested": 56,
+      "good_per_outer": [
+        542,
+        568,
+        526
+      ]
+    }
+  },
+  "stack_raw_difference": {
+    "quality_mae": 0.014954998069395006,
+    "quality_maxabs": 0.26200505631203147,
+    "all11_mae": 0.009214669502769585,
+    "changed_raw_quality_rows": 8964
+  },
+  "recipes": {
+    "nested_baseline": [
+      {
+        "alpha": 0.45,
+        "rule": "product",
+        "threshold": 0.5072236171719054
+      },
+      {
+        "alpha": 0.65,
+        "rule": "product",
+        "threshold": 0.3041101369678382
+      },
+      {
+        "alpha": 0.8,
+        "rule": "product",
+        "threshold": 0.3046401173930603
+      }
+    ],
+    "nested_kd43": [
+      {
+        "alpha": 0.35000000000000003,
+        "rule": "product",
+        "threshold": 0.4657582323235832
+      },
+      {
+        "alpha": 0.65,
+        "rule": "product",
+        "threshold": 0.34561903341706823
+      },
+      {
+        "alpha": 0.6000000000000001,
+        "rule": "product",
+        "threshold": 0.3799418895684338
+      }
+    ],
+    "deploy_baseline": [
+      {
+        "alpha": 0.6000000000000001,
+        "rule": "product",
+        "threshold": 0.37083124232287634
+      },
+      {
+        "alpha": 0.6000000000000001,
+        "rule": "product",
+        "threshold": 0.37083124232287634
+      },
+      {
+        "alpha": 0.6000000000000001,
+        "rule": "product",
+        "threshold": 0.37083124232287634
+      }
+    ],
+    "deploy_kd43": [
+      {
+        "alpha": 0.7000000000000001,
+        "rule": "product",
+        "threshold": 0.32863199400665377
+      },
+      {
+        "alpha": 0.7000000000000001,
+        "rule": "product",
+        "threshold": 0.32863199400665377
+      },
+      {
+        "alpha": 0.7000000000000001,
+        "rule": "product",
+        "threshold": 0.32863199400665377
+      }
+    ]
+  },
+  "config_sha256": "a92e0829a07c12c1a9d2f4e1c49e2782540aa9ce71593ef295b160c74f656326",
+  "source_sha256": "a5ef23037a2885e6462141250c39b7cd90380d6dd2a2e951ec423a7cbe5690bd",
+  "limitations": [
+    "No new score computed. Deployment recipes used these8964 labels for calibration, so crossing them onto the same rows is not independent validation.",
+    "Raw family changes trained meta state and its training context; it is not a permutation or threshold-only bug.",
+    "The direction of good-count change is descriptive, not evidence of which answers are correct."
+  ]
+}
