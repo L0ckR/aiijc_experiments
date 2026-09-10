@@ -1451,3 +1451,17 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - Component semantic global r02 completed six fits146.69s: zero12.990041/13.005710, whole13.427906/13.304133, part13.046932/13.042166. Part−whole −.380974/−.261967, part−zero +.056891/+.036455. Reject this recipe for promotion, preserve prior DINO-only part positives; audit pending. [Report](../experiments/dino/reports/20260910_component_semantic_global_r01/REPORT.md).
 
 - Semantic component r02 independent audit PASS: all6 raw replays exact; independent NumPy score agrees to1.78e-15. Part−whole conditional CI [−.807665,+.052678]/[−.637531,+.103667], no demonstrated gain. No promotion/refit/submission. [Audit](../experiments/dino/reports/20260910_component_semantic_global_r01/independent_audit_r02/REPORT.md).
+
+- DINO5461 resource r02 pins revalidated after completion of cheap quality/component controls. Two optimizer steps per depth on16 training IDs; no held metric or full launch yet.
+
+- DINO5461 resource16 PASS, four successful optimizer updates, peak1.10/1.98GB, no score. Full four-fit source/config pins reverified; primary endpoint SINGLE full11, fixed defect splice secondary. Launch registered after adversarial review.
+
+- DINO5461 full run active on local GPU, PID1210858: first depth4/seed42 complete2049 updates,0 skipped, exact raw reload; remaining arms running. No metric yet; live snapshot and primary single11 endpoint in [card](../experiments/dino/reports/20260910_dino_dense_depth_large_r01/experiment.json).
+
+- PointNeXt isolated native runtime CPU PASS: strict96 keys,4,528,808 parameters, tiny FPS/radius/scatter checks. No full forward/GPU or classifier score. [Report](../experiments/dino/reports/20260910_pointnext_native_runtime_r01/REPORT.md).
+
+- Bounded review-only inventories registered: [augmentation coverage](../experiments/baseline_and_other/reports/20260910_augmentation_coverage_review_r01/REVIEW.md), [cached3D source/license review](../experiments/baseline_and_other/reports/20260910_new_3d_signal_research_r01/RESEARCH.md), [independent next-priority criticism](../experiments/baseline_and_other/reports/20260910_next_signal_adversarial_r01/REVIEW.md). Historical scores retain their original protocols; no new measurements.
+
+- PointNeXt nativeGPU resource16 completed56.48s: exact repeats, batch max9.54e-6, final64×1024local +1024global, peak0.1544GiB. Critic fixes applied before execution; no classifier or score. [Results](../experiments/dino/reports/20260910_pointnext_native_gpu_resource_r01/REPORT.md).
+
+- PointNeXt local3074 extraction active, PID1215709; first16 all fields/dtypes exact to resource. Batch1 FP32, external cache, no labels/fits/score. [Card](../experiments/dino/reports/20260910_pointnext_native_local3074_r01/experiment.json).

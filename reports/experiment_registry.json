@@ -2288,7 +2288,7 @@
       "report": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/experiment.json",
       "registered_at": "2026-09-08T00:26:47.959024+00:00",
       "config_sha256": "b56c6b4cdf2cdf1e0786dae1bdca6ad9b5f33be01faa45120eeaf5381a10fc98",
-      "note": "Dedicated r03 bootstrap/launch/adapters registered, preflight PASS. New requests T4→503, L4/defaultGPU→400; no runtime or inference. Awaiting available authorized GPU.",
+      "note": "Dedicated r03 bootstrap/launch/adapters registered, preflight PASS. New requests T4\u2192503, L4/defaultGPU\u2192400; no runtime or inference. Awaiting available authorized GPU.",
       "updated_at": "2026-09-08T07:20:15.536592+00:00",
       "dispatch_source_sha256": {
         "launcher": "f2dce9c70dd5e311a6f5b3b930b471768659f806e34f5268cdf0ce73a262e66c",
@@ -2690,7 +2690,7 @@
       "config_r02": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/config_r02.json",
       "config_r02_sha256": "82e97df94d1633ff4bbffaff4f69cb6de0ba765174dbf00ac1ba31539912ad8c",
       "updated_at": "2026-09-09T23:15:43.475466+00:00",
-      "decision": "Positive quality F1 falls although total quality error count drops by4 perseed: TP→FN18/22 vsFN→TP2/3; falsepositives removed24/26 vsintroduced4/3. Descriptive fixedscreen analysis, no tuning/model change.",
+      "decision": "Positive quality F1 falls although total quality error count drops by4 perseed: TP\u2192FN18/22 vsFN\u2192TP2/3; falsepositives removed24/26 vsintroduced4/3. Descriptive fixedscreen analysis, no tuning/model change.",
       "results": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/output/results.json",
       "results_sha256": "d6add7186e2e16f131237c505289dff5ec7d8342e706db4157c14ffdc24aea57"
     },
@@ -3081,13 +3081,23 @@
       "id": "20260910_dino_dense_depth_large_r01",
       "family": "dino",
       "kind": "single",
-      "state": "prepared",
-      "execution_status": "prepared",
+      "state": "active",
+      "execution_status": "running",
       "report": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/experiment.json",
-      "decision": "Secondary prepared branch; no GPU launch. Adversarial review prioritizes quality/component incremental evidence first.",
+      "decision": "Running four preregistered paired fits after cheap quality/component controls and resource PASS. No score or promotion yet.",
       "registered_at": "2026-09-10T00:44:17.556180+00:00",
       "representation_inventory": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/NEW_SIGNAL_INVENTORY.md",
-      "label_free_multilayer_audit": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/multilayer_layout_audit/results.json"
+      "label_free_multilayer_audit": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/multilayer_layout_audit/results.json",
+      "resource_config": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/resource_config_r02.json",
+      "resource_config_sha256": "4eb2f9956d4ac31700ef51b03dbf2516daa26c64b2161637a7931dd4e078884a",
+      "resource_execution_status": "completed",
+      "resource_results": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/resource_r02/results.json",
+      "resource_results_sha256": "3e93e29a0b33a7e5c47f687b1af14a67a137d10ccb575f9b8443ecf7d5dbbaa1",
+      "full_launch_registered_at": "2026-09-10T01:35:15.568767+00:00",
+      "primary_endpoint": "Single model full11 score, paired all12 vs last4; fixed defect-only splice secondary.",
+      "pid": 1210858,
+      "checked_at": "2026-09-10T01:59:18.620105+00:00",
+      "runtime_snapshot": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/runtime_snapshot.json"
     },
     {
       "id": "20260910_quality_expert_stack7_fixed_r01",
@@ -3166,15 +3176,81 @@
       "checked_at": "2026-09-10T01:20:36.284313+00:00",
       "local_pid": 1206489,
       "updated_at": "2026-09-10T01:24:21.763750+00:00",
-      "decision": "Reject this component fusion recipe for promotion or costly extension: part−whole is negative for both seeds; preserve earlier DINO-only evidence and descriptive whole−zero gains.",
+      "decision": "Reject this component fusion recipe for promotion or costly extension: part\u2212whole is negative for both seeds; preserve earlier DINO-only evidence and descriptive whole\u2212zero gains.",
       "results": "experiments/dino/reports/20260910_component_semantic_global_r01/output_r02/results.json",
       "results_sha256": "824abd41d15b7d4882cea9f8d25fafcaaecae333854d6b8343fc2665caeba8df",
       "audit_status": "PASS",
       "independent_audit": "experiments/dino/reports/20260910_component_semantic_global_r01/independent_audit_r02/results.json",
       "independent_audit_sha256": "eb7b9f5b935931b3c5936f13e8525aefe5945f35e88a9675c9f7433c7ca8c03c"
+    },
+    {
+      "id": "20260910_augmentation_coverage_review_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260910_augmentation_coverage_review_r01/experiment.json",
+      "decision": "Bounded inventory of measured augmentation recipes; no new training/metric; SupCon-specific contrast remains untested.",
+      "registered_at": "2026-09-10T01:49:41.721281+00:00"
+    },
+    {
+      "id": "20260910_new_3d_signal_research_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260910_new_3d_signal_research_r01/experiment.json",
+      "decision": "Source and license review chooses cached PointNeXt native local-descriptor feasibility; no new metric.",
+      "registered_at": "2026-09-10T01:49:41.721281+00:00"
+    },
+    {
+      "id": "20260910_next_signal_adversarial_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260910_next_signal_adversarial_r01/experiment.json",
+      "decision": "Independent critique prioritizes paired larger-data DINO; primary must be single full11, not defect splice.",
+      "registered_at": "2026-09-10T01:49:41.721281+00:00"
+    },
+    {
+      "id": "20260910_pointnext_native_runtime_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_pointnext_native_runtime_r01/experiment.json",
+      "decision": "CPU import/native tiny operations and strict96-key weight load pass. Full forward/GPU and classifier not measured.",
+      "registered_at": "2026-09-10T01:49:41.721281+00:00"
+    },
+    {
+      "id": "20260910_pointnext_native_gpu_resource_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_pointnext_native_gpu_resource_r01/experiment.json",
+      "registered_at": "2026-09-10T01:52:24.888925+00:00",
+      "decision": "Native full forward resource gate passed; classifier benefit is unmeasured.",
+      "results": "experiments/dino/reports/20260910_pointnext_native_gpu_resource_r01/output/results.json",
+      "results_sha256": "96bfe1d9ea8c4529f079b84a5302bc8283dafb0d58b5e7d9e7320bd51216711b",
+      "checked_at": "2026-09-10T01:55:54.780976+00:00"
+    },
+    {
+      "id": "20260910_pointnext_native_local3074_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "running",
+      "registered_at": "2026-09-10T01:57:00.989419+00:00",
+      "report": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/experiment.json",
+      "decision": "Launch fixed3074 label-blind cache after16resource and source/AST/input checks; no classifier or metric.",
+      "checked_at": "2026-09-10T01:59:18.620105+00:00",
+      "pid": 1215709,
+      "runtime_snapshot": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/runtime_snapshot.json"
     }
   ],
-  "updated_at": "2026-09-10T01:27:27.942120+00:00",
+  "updated_at": "2026-09-10T01:59:18.620105+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -4759,7 +4835,7 @@
           42,
           43
         ],
-        "preprocessing": "train-only perchannel latent mean/std;clip8;raw8x16³ CNN16/32/128",
+        "preprocessing": "train-only perchannel latent mean/std;clip8;raw8x16\u00b3 CNN16/32/128",
         "calibration": "500rows only; final8epochs",
         "metric": "10qualityF1+10supportweighteddefectF1",
         "selection": "fixed arms"
@@ -12550,7 +12626,7 @@
       "id": "20260907_normal_diffusion_response_screen_r02",
       "source": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/results.json",
       "protocol": {
-        "features": "6 views × [area, valid, log1p(E0), E1/E0, E2/E0, E4/E0, E8/E0, E16/E0] =48; 64px, foreground erosion2, fixed helper.",
+        "features": "6 views \u00d7 [area, valid, log1p(E0), E1/E0, E2/E0, E4/E0, E8/E0, E16/E0] =48; 64px, foreground erosion2, fixed helper.",
         "arms": "zero48, raw18 plus zero response30, full raw+response48; same FrozenViewHead2304/g766+48 width.",
         "training": "fixed8 epochs B64 AdamW5e-4/.01 cosine, BCE sqrt-positive weights, seeds42/43, train1553/cal500/screen1021; train-only feature standardization.",
         "guards": "finite/range and nonincreasing diffusion energy per view; no GPU/PCA/HPO."
@@ -12917,7 +12993,7 @@
         "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
         "fold": null,
         "seed": 123456,
-        "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255→1 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
+        "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255\u21921 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
         "calibration": null,
         "metric": "No challenge score in feature/resource run; downstream 10*F1quality+10*supportweightedF1defects.",
         "limitation": "Pretrained Objaverse pseudo-quality targets; source object overlap unknown. No texture/material available in input meshes. Fixed screen is development data used previously."
@@ -12964,7 +13040,7 @@
       "source": "data/dinov2_lreg336_twelve_native_resource_r01/complete.json",
       "protocol": {
         "data": "First16train meshes,192renders",
-        "target": "12×2048feature resource",
+        "target": "12\u00d72048feature resource",
         "split": null,
         "fold": null,
         "seed": null,
@@ -13023,7 +13099,7 @@
       "source": "data/dinov2_lreg336_twelve_native_screen_r01/complete.json",
       "protocol": {
         "data": "3074fixedscreen meshes,36888renders",
-        "target": "3074×12×2048frozenDINO-Lfeatures",
+        "target": "3074\u00d712\u00d72048frozenDINO-Lfeatures",
         "split": null,
         "fold": null,
         "seed": null,
@@ -13080,7 +13156,7 @@
       "source": "experiments/geometry/reports/20260907_surface_boundary_fast_resource_r02/complete.json",
       "protocol": {
         "data": "3074fixedscreen training/calibration/screen meshes, no labels",
-        "target": "3074×40 surface diagnostics",
+        "target": "3074\u00d740 surface diagnostics",
         "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
         "fold": null,
         "seed": null,
@@ -13114,7 +13190,7 @@
         "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
         "fold": null,
         "seed": 123456,
-        "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255→1 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
+        "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255\u21921 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
         "calibration": null,
         "metric": "No challenge score in feature/resource run; downstream 10*F1quality+10*supportweightedF1defects.",
         "limitation": "Pretrained Objaverse pseudo-quality targets; source object overlap unknown. No texture/material available in input meshes. Fixed screen is development data used previously.",
@@ -13140,7 +13216,7 @@
       "source": "experiments/geometry/reports/20260907_surface_boundary_features_r01/complete.json",
       "protocol": {
         "data": "3074fixedscreen training/calibration/screen meshes, no labels",
-        "target": "3074×40 surface diagnostics",
+        "target": "3074\u00d740 surface diagnostics",
         "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
         "fold": null,
         "seed": null,
@@ -13361,7 +13437,7 @@
           42,
           43
         ],
-        "preprocessing": "FrozenSigLIP6×2304 identicalimages; prestandardizedg766 as-is;40surface train-only float64mean/std clipped10; zero40 versusreal40 within identical806dimgeometry heads.",
+        "preprocessing": "FrozenSigLIP6\u00d72304 identicalimages; prestandardizedg766 as-is;40surface train-only float64mean/std clipped10; zero40 versusreal40 within identical806dimgeometry heads.",
         "calibration": "Choose8epochcheckpoint andcalibration using500cal only; screenfinal, no grid",
         "metric": "10F1quality+10supportweightedF1defects",
         "matched_control": "Within-run zero40 variant, same initial weights/dropoutseed/order/hyperparams,806dimarchitecture. Original SigLIP is context, not the matched control.",
@@ -15554,7 +15630,7 @@
       "id": "20260910_stat_tail_moment_ablation_r01",
       "source": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/r03/results.json",
       "source_sha256": "d9cc72f248136b34b30753d102a5f1d728709b509d70b1ccd4bb2f1f6bb7b058",
-      "protocol": "Four fixed MultiLogloss300 d6 models,2arms×seeds42/43;train1553/cal500/screen1021; actual saved model and preprocessing replay on cal and held.",
+      "protocol": "Four fixed MultiLogloss300 d6 models,2arms\u00d7seeds42/43;train1553/cal500/screen1021; actual saved model and preprocessing replay on cal and held.",
       "decision": "No promotion: negative total-score delta on both seeds.",
       "leaderboard_score": null,
       "runs": [
@@ -16017,7 +16093,7 @@
         ]
       ],
       "protocol": "Exact saved1021screen transition diagnostic; no fitting/calibration, subset loader revisionr02 before any metrics.",
-      "decision": "Positive quality F1 falls although total quality error count drops by4 perseed: TP→FN18/22 vsFN→TP2/3; falsepositives removed24/26 vsintroduced4/3. Descriptive fixedscreen analysis, no tuning/model change.",
+      "decision": "Positive quality F1 falls although total quality error count drops by4 perseed: TP\u2192FN18/22 vsFN\u2192TP2/3; falsepositives removed24/26 vsintroduced4/3. Descriptive fixedscreen analysis, no tuning/model change.",
       "leaderboard_score": null
     },
     {
@@ -16298,7 +16374,7 @@
       "protocol": {
         "data": "Fixed 1553/500/1021 manifest; neighbor references are train1553 only, with self excluded.",
         "target": "quality only (one logit); defects are not trained by this expert.",
-        "visual": "Each encoder is per-view L2-normalized, concatenated DINO1536+SigLIP2304 and divided by sqrt(2). Neighbor descriptor is per-view normalized → mean over six → L2 per encoder → equal concat.",
+        "visual": "Each encoder is per-view L2-normalized, concatenated DINO1536+SigLIP2304 and divided by sqrt(2). Neighbor descriptor is per-view normalized \u2192 mean over six \u2192 L2 per encoder \u2192 equal concat.",
         "arms": {
           "uniform": "all train weights one",
           "good_x2": "good rows weight two, bad one, then normalize all rows to mean one",
@@ -16421,7 +16497,7 @@
       "protocol": {
         "inputs": "Uses the completed r03 encoder artifact. Organizer RGB features, geometry, relation metadata, slot masks and visual-valid masks are retained; only all nine extra component visual tokens are zero.",
         "training": "Exactly 2 fits (zero seed42/43), ComponentContextHead, B64, 40 epochs, AdamW 5e-4 WD.01, cosine schedule and existing r03 fixed 40 orders. The saved existing initial state SHA and control/candidate order equality are asserted before fit.",
-        "calibration": "For each seed, its final raw cal+screen tensor and exact CPU reload are persisted before that seed’s calibration500-only block-v2 recipe and screen evaluation. Seed 43 does not read or use seed 42 metrics; no HPO or between-seed selection occurs.",
+        "calibration": "For each seed, its final raw cal+screen tensor and exact CPU reload are persisted before that seed\u2019s calibration500-only block-v2 recipe and screen evaluation. Seed 43 does not read or use seed 42 metrics; no HPO or between-seed selection occurs.",
         "comparison": "Existing whole and isolated-part r03 results are pinned references; not retrained."
       },
       "score": null,
@@ -16479,7 +16555,7 @@
       "metric_source": "experiments/dino/reports/20260910_component_semantic_global_r01/output_r02/results.json",
       "metric_key": "records and comparisons",
       "execution_status": "completed",
-      "decision": "Reject this component fusion recipe for promotion or costly extension: part−whole is negative for both seeds; preserve earlier DINO-only evidence and descriptive whole−zero gains.",
+      "decision": "Reject this component fusion recipe for promotion or costly extension: part\u2212whole is negative for both seeds; preserve earlier DINO-only evidence and descriptive whole\u2212zero gains.",
       "audit_status": "PASS",
       "independent_audit": "experiments/dino/reports/20260910_component_semantic_global_r01/independent_audit_r02/results.json",
       "independent_audit_sha256": "eb7b9f5b935931b3c5936f13e8525aefe5945f35e88a9675c9f7433c7ca8c03c"

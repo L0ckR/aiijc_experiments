@@ -1,0 +1,5 @@
+{
+  "error": "ModuleNotFoundError(\"No module named 'h5py'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/lockr/projects/ai_challenge_main_stage/scripts/probe_pointnext_native_cpu_r01.py\", line 14, in <module>\n    import torch_pointcloud as tp\n  File \"/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/__init__.py\", line 5, in <module>\n    from . import config, datasets, inferers, layers, losses, models, transforms, utils\n  File \"/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/datasets/__init__.py\", line 6, in <module>\n    from .modelnet import ModelNet10, ModelNet40, ModelNet40Hdf5, ModelNetNormalResampled\n  File \"/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/datasets/modelnet.py\", line 13, in <module>\n    import h5py\nModuleNotFoundError: No module named 'h5py'\n",
+  "seconds": 27.727256470010616
+}

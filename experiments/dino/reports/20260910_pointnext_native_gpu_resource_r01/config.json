@@ -1,0 +1,48 @@
+{
+  "output": "experiments/dino/reports/20260910_pointnext_native_gpu_resource_r01/output",
+  "ids": [
+    "000ad3b9-75cf-4b8f-9786-de63f9a8ffa8",
+    "00799efb-779a-4180-ae4f-bc40adcb5603",
+    "009e4a71-e189-4c9b-be9f-b9b166bb83c6",
+    "00d4f18c-90f1-4cec-aef5-5e79e9443e06",
+    "012fd615-aab8-4e37-81bd-4c6af0f41d18",
+    "01353ea3-fa65-4f7b-bb36-f5e595a8ae58",
+    "01795852-cbdb-48ab-a8b9-1c39fe05c790",
+    "017f5f8b-f3b4-4fe1-82e3-f071f1c3789f",
+    "018fa4b0-1945-4e0c-8539-bd29eca15b55",
+    "023dc7e8-59f9-4340-81a2-3cc95bea6e19",
+    "023e45a2-0fd2-4f75-aaa5-185e34b437c0",
+    "0242c848-4d2d-4a4f-8f7f-51707b050bd5",
+    "026328ab-2e2a-4688-86da-1c4827fbfcc6",
+    "0279fe9e-94ee-4964-b6fd-d54dd3ae90a0",
+    "02843e58-f55a-4b76-b9e3-794cbc0a1280",
+    "02dc776b-201d-4244-9be8-bd2db8840caa"
+  ],
+  "manifest": "reports/single19_metric_rank_control/manifest.json",
+  "point_complete": "data/single19_openshape_points/63c14e5e7534ac1c84d47514d3d985c7fdf67c11884c2441967e2774e317167c/complete.json",
+  "model": "pointnext-sm-c64.modelnet40.openpoints",
+  "weight": "data/pretrained/pointnext_sm_c64/model.safetensors",
+  "native_manifest": "experiments/dino/reports/20260910_pointnext_native_runtime_r01/runtime_binary_manifest.json",
+  "converter_sha256": {
+    "/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/models/pointnext.py": "0140264928f75958f9fc75619e52181487be038bcac10b835bc43e1fdb435f3b",
+    "/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/layers/pointnext_blocks.py": "031936733e141f2bfe7ce8e0a00355187893c085b58eadaf6062c046f1c34956",
+    "/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/layers/pointnet2_blocks.py": "c81991290785b03f74582e990763afa6c94ea5b1d4d0de784c93262b4223811c",
+    "/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/layers/pools.py": "8b0198559162c96cfef0c108c6de73b51e4c6c4632069aed02ee7d66a6537885",
+    "/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/utils/cluster.py": "4013c68bc101d370cdde38ba896c81012d8577e16d303c4bf12996d3c85c9e7e",
+    "/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/models/_registry.py": "f3f47a5705184466e63859dff811b1bfea539108fb716772f7966716527da44e"
+  },
+  "input_sha256": {
+    "reports/single19_metric_rank_control/manifest.json": "944494873b33a826ffb068e0d549c75f17fefd6717bec3471f331305fd9fbccb",
+    "data/single19_openshape_points/63c14e5e7534ac1c84d47514d3d985c7fdf67c11884c2441967e2774e317167c/complete.json": "a89ce0081be65064726675bc26b454d9ffc842ca1bc3520e2fc0343db9551e4a",
+    "scripts/probe_pointnext_native_gpu_r01.py": "331227593fc9acdc301f51dc34b26e30ec33ed8f792eb5cd941ce39a0a5d0e5a",
+    "data/pretrained/pointnext_sm_c64/model.safetensors": "9379baa767b7120e55fe8a7b35228f15a57c1c8a5b392dd951bfbec41a328c7b",
+    "experiments/dino/reports/20260910_pointnext_native_runtime_r01/runtime_binary_manifest.json": "2b072a502f3954e1ced629acfbaad417ce2beb38fab5ac2983b00c2f7297393e",
+    "experiments/dino/reports/20260910_pointnext_native_runtime_r01/cpu_import_results.json": "116edfb2ea5ec18f1092ec0bcb68d9faad0de205ae457ece74aa14d930821ae6"
+  },
+  "seed": 42,
+  "cap_gib": 3.5,
+  "deadline_seconds": 240,
+  "repeat_atol": 1e-05,
+  "batch_atol": 0.0001,
+  "descriptor_control": "final encoder stage pre-global-SA: actual local vs replicated stage arithmetic mean; native global-SA descriptor shared in both future arms; same positions/masks."
+}

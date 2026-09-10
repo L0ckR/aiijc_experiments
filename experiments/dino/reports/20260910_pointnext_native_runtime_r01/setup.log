@@ -1,0 +1,20 @@
+Using Python 3.10.18 environment at: /mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01
+WARN Range requests not supported for torch_cluster-1.6.3+pt21cu118-cp310-cp310-linux_x86_64.whl; streaming wheel
+Resolved 1 package in 1.05s
+Downloading torch-cluster (3.1MiB)
+ Downloading torch-cluster
+Prepared 1 package in 152ms
+Installed 1 package in 265ms
+ + torch-cluster==1.6.3+pt21cu118 (from https://data.pyg.org/whl/torch-2.1.0%2Bcu118/torch_cluster-1.6.3%2Bpt21cu118-cp310-cp310-linux_x86_64.whl)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/__init__.py", line 5, in <module>
+    from . import config, datasets, inferers, layers, losses, models, transforms, utils
+  File "/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/datasets/__init__.py", line 4, in <module>
+    from .kitti import KITTI
+  File "/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/datasets/kitti.py", line 16, in <module>
+    from torch_pointcloud.utils.misc import parallel_map
+  File "/mnt/c/Users/doly2/ai_challenge_runtimes/pointnext_native_r01/lib/python3.10/site-packages/torch_pointcloud/utils/misc.py", line 6, in <module>
+    from joblib import Parallel, delayed
+ModuleNotFoundError: No module named 'joblib'
+2.1.0+cu118 1.6.3+pt21cu118 2.1.2+pt21cu118

@@ -1,0 +1,43 @@
+{
+  "id": "20260910_pointnext_native_local3074_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "active",
+  "execution_status": "running",
+  "created_at": "2026-09-10T01:56:12.848390+00:00",
+  "baseline_id": "20260910_pointnext_native_gpu_resource_r01",
+  "hypothesis": "Extract fixed native local point descriptors with exact resource replay, without labels or fitting.",
+  "protocol": {
+    "split": "1553train+500calibration+1021screen fixed order",
+    "seed": 42,
+    "target": null,
+    "metric": null,
+    "calibration": null,
+    "batch_size": 1,
+    "precision": "FP32 TF32off",
+    "memory_cap_gib": 1,
+    "resume": "forbidden; new version required",
+    "first16": "every resource output field exact equality before proceeding beyond16"
+  },
+  "provenance": {
+    "source_sha256": "477337f128c88c5c512caf467b577b25ce2620d634763845cd55cb381e1a474d",
+    "config_sha256": "b1e07474e7ab3b4d9b6f971f2841688eb1d4e8be68b67268c5e287adb1d202a1",
+    "resource_source_sha256": "331227593fc9acdc301f51dc34b26e30ec33ed8f792eb5cd941ce39a0a5d0e5a"
+  },
+  "artifacts": {
+    "source": "scripts/extract_pointnext_native_local3074_r01.py",
+    "config": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/config.json",
+    "command": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/command.txt",
+    "external_output": "/mnt/c/Users/doly2/ai_challenge_artifacts/pointnext_native_local3074_r01",
+    "runtime": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/runtime_snapshot.json",
+    "log": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/train.log",
+    "known16_replay": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/known16_replay.json"
+  },
+  "observations": [
+    "Exact encode function copied from immutable resource source; per-row cached points hash checked before FPS.",
+    "Raw FP32 local64x1024, positions64x3, boolmask64, nativeglobal1024; same-stage mean derivable without rereading inputs.",
+    "GPU extraction running; known16 all resource outputs/dtypes exactly replayed before further objects. No labels, classifier or score."
+  ],
+  "updated_at": "2026-09-10T01:59:18.620105+00:00",
+  "decision": "Launch fixed3074 label-blind cache after16resource and source/AST/input checks; no classifier or metric."
+}

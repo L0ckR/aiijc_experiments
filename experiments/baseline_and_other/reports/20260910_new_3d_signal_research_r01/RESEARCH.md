@@ -1,0 +1,29 @@
+# One actionable unfinished local-3D branch
+
+**Choose the already downloaded PointNeXt-S C64 checkpoint, exposing local stage descriptors instead of discarding them in global pooling.** This is an unfinished runtime/representation branch, not a newly discovered2026foundation model. No verified newer permissive-weight replacement emerged from this bounded check. No download, training or environment change was performed.
+
+## Why not the apparently newer alternatives
+
+- Sonata genuinely returns multiscale point features, but the authoritative [official repository license](https://github.com/facebookresearch/sonata#license) says Apache2code and **CC-BY-NC4weights**. The conflicting MIT tag on a Pointcept HF card does not override it. Excluded under existing policy.
+- [Uni3D official repository](https://github.com/baaivision/Uni3D) uses pretrained3D image/text alignment; the [official weight host](https://huggingface.co/BAAI/Uni3D) still lacks an explicit model-card weight-license grant. Existing `reports/single19_uni3d_readiness.md` already pins the614.9MB candidate and identifies this blocker. It is not launch-ready.
+- Point-MAE is not wholly untried. `reports/pretrained_licenses.md:102` documents the reviewed MIT `hanx/Mamba3D` checkpoint, whose actual architecture is Mamba rather than ordinary Point-MAE. Only compatible localstem was used; do not mislabel that as a tested/full standard Point-MAE encoder or silently use unreviewed full Mamba code.
+
+## Exact selected artifact and local-descriptor API
+
+Model `torch-pointcloud/pointnext-sm-c64.modelnet40.openpoints`, revision`90cdcfcb5caf9140d423eafa33902d0fcecd334a`, local`data/pretrained/pointnext_sm_c64/model.safetensors`,18,172,424bytes, SHA256`9379baa767b7120e55fe8a7b35228f15a57c1c8a5b392dd951bfbec41a328c7b`. The [publisher's weight card](https://huggingface.co/torch-pointcloud/pointnext-sm-c64.modelnet40.openpoints) explicitly declares MIT,4.54Mparameters, ModelNet40training and conversion from the [original MIT PointNeXt repository](https://github.com/guochengqian/PointNeXt). It is a publisher conversion, not an original-author checkpoint release. Local strict load of96keys already passed identity mapping (`reports/single19_pointnext_pretrained_cpu.json`).
+
+Installed source `.venv/lib/python3.12/site-packages/torch_pointcloud/models/pointnext.py` exposes `forward_features(...,return_intermediates=True)` returning local feature/position/batch tuples and stage intermediates. Its final1024dim embedding additionally requires forward_head(...,pre_logits=True). Preserve pre-global spatial nodes plus coordinates, rather than averaging them away. Exact local node counts depend on the pinned FPS/radius implementation and must be recorded in resource smoke; do not invent a fixed token count before that gate.
+
+Existing input contract: deterministic area-sampled mesh points from the existing10Kpoint cache, fixed-start FPS1024XYZ input, no normals/colors for this checkpoint. Stage widths128/256/512/1024, downsample.5,32neighbors, fixed radius schedule recorded in `reports/single19_pointnext_candidate.md`. Spatial coordinates are needed for local descriptors; normalization must match the reviewed conversion.1024points can miss small holes and no connectivity is supplied, so this is not a topology-complete representation.
+
+## Real remaining blocker and bounded resolution
+
+This branch has strict pretrained **CPU-reference** forward on2real objects, finite2×1024output and nonzero input/stem gradients, but no native GPU equivalence or completed3074cache/training result. `reports/single19_pointnext_readiness.md` states Torch2.14CUDA13/Python3.12 lacks torch_cluster/scatter native wheels and local nvcc major versions disagree. Do not call CPU fallback faithful native inference.
+
+There is now an existing isolated PAQA runtime at `/mnt/c/Users/doly2/ai_challenge_runtimes/3d_paqa/venv`, Torch2.1.0+cu118/Python3.10, with actual torch_scatter2.1.2+pt21cu118 binaries. This changes the engineering options since the old main-runtime blocker: a **separate cloned/reviewed compatible environment** could add a matched torch_cluster wheel and pinned converter implementation, without changing mainvenv or the old PAQA runtime. Compatibility is not yet tested; no installation here. First resource gate must verify native FPS/radius/truncation/tie behavior, strict checkpoint load,16train finite local/global descriptors and repeatability, peakVRAM/time.4.54Mweights are only18MB;16GB plausibility is strong but actual native activation memory remains unmeasured. Cap3.5GiB initially as the prior proposal, no architecture sweep.
+
+## One minimal controlled screen after resource PASS
+
+Fixed1553train/cal500/screen1021, seeds42/43, single learned point-quality/defect head with the same geometry side-input and architecture: baseline repeats the global PointNeXt descriptor across the same local slots; candidate uses actual local descriptors projected to the same width, both receive identical positions/masks. Keep node count/order and train-only normalization, final fixed epoch, cal-only decisions. Alternatively freeze both encoders first; do not simultaneously add fullencoder fine-tuning and local pooling. Local positional content is the new information, not another mixture of image heads. No candidate chosen from held labels.
+
+OpenShape semantic whole-object1024features are already cached/tested (`data/openshape_screen`), TRELLIS8×16³latent+pooled/rawCNN variants alreadytested, and PAQA512+6score extraction/qualitytransfer/fullrefit completed. This proposed PointNeXt local-token use does not repeat those pooled heads or surface scalars. It is also not claimed to deliver19: its small ModelNet40pretraining is a material limitation. If resource compatibility cannot be established cheaply, report that blocker rather than queue another speculative model download.
