@@ -1,0 +1,79 @@
+{
+  "id": "20260910_kd_backbone_continuation_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Continue the audited KD student by adapting the last four SigLIP blocks; compare with the same additional GPU head-only updates.",
+  "baseline_id": "20260910_nested_stack7_distill_r01",
+  "created_at": "2026-09-10T05:59:46.713587+00:00",
+  "updated_at": "2026-09-10T06:12:23.515309+00:00",
+  "registered_at": "2026-09-10T05:59:46.713587+00:00",
+  "state": "active",
+  "execution_status": "running",
+  "decision": "Run four fixed endpoints once; report both seeds and metric blocks. No selection/refit/submission from this reused outer0 contrast alone.",
+  "protocol": {
+    "outer": 0,
+    "dev_rows": 3976,
+    "cal_rows": 1985,
+    "held_rows": 3003,
+    "seeds": [
+      42,
+      43
+    ],
+    "epochs": 3,
+    "arms": [
+      "head",
+      "last4"
+    ],
+    "microbatch": 1,
+    "accumulation": 8,
+    "updates_per_fit": 1491,
+    "preprocessing": "Pinned six-view384 RGB transform; fresh live frozen descriptors float16→float32; exact saved dev-only geometry scaler.",
+    "loss": "Same original half weighted hard BCE + half T² Bernoulli teacher BCE, T2; same teacher targets and head initialization per seed.",
+    "control": "GPU FP32 head, same dropout, new orders, AdamW head5e-5/body1e-5, cosine3, clip5. Global clipping is part of the adaptation treatment.",
+    "calibration": "All four checkpoint-loaded final raw arrays before cal labels; all recipes and binaries before held labels. Block calibration v2 independently fit on1985 cal.",
+    "metric": "10*positive quality F1+10*support-weighted defect F1",
+    "replay": "Discarded8dev cached/live head update parity;16dev checkpoint reload probe permodel; all final cal/held predictions computed from loaded checkpoints, no full double replay claim.",
+    "limits": "Reused development outer0, not cross-fold stability or LB; teacher meta is in-sample only on outer dev."
+  },
+  "provenance": {
+    "source": "scripts/train_siglip_kd_continuation_r01.py",
+    "source_sha256": "cc4c81e2d47fdb4f6d7df7bca7708875dc8440c32c8d3aa948870ca537778ffd",
+    "config_sha256": "0c1e8176c9920542f83896e418968a8d8fff206e7bbce4ff5d05f441b052aafb",
+    "commit": "352c574",
+    "gpu": "local RTX4070TiSUPER16GiB",
+    "torch": "2.14.0+cu130",
+    "cpu_tests": "5 passed",
+    "actual_parent_lineage": "metric_review/FINAL_INPUT_CHECK.json",
+    "runtime": {
+      "pid": 1277011,
+      "exec_session": 44158,
+      "verified_at": "2026-09-10T06:01:17.688647+00:00",
+      "evidence": "ps command/start matched and nvidia-smi compute PID1277011; current stage fixed encoder cache",
+      "process_start_local": "2026-09-10 09:00:04 Europe/Moscow"
+    }
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/config.json",
+    "command": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/command.txt",
+    "source": "scripts/train_siglip_kd_continuation_r01.py",
+    "image_manifest": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/image_hashes.json",
+    "design_review": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/adversarial_review/DESIGN.md",
+    "input_review": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/metric_review/INPUT_CONTRACT.md",
+    "preflight": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/metric_review/FINAL_INPUT_CHECK.json",
+    "output_planned": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output",
+    "models_planned": "/mnt/c/Users/doly2/ai_challenge_artifacts/siglip_kd_backbone_continuation_r01",
+    "log": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/train.log",
+    "progress": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output/progress.json",
+    "cache_check": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output/cache_before_training.json",
+    "update_parity": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output/cached_live_update_parity_before_training.json",
+    "audit_draft": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit/README.md"
+  },
+  "observations": {
+    "source_probe": "20260910_kd_backbone_probe_r01",
+    "estimated_minutes": "roughly60–80 including cache/train/inference; estimate only",
+    "storage_exception": "Weights and generated descriptor cache kept on external artifact disk because project filesystem has6.7GB free; no root aliases.",
+    "full8964_historical_descriptor_max_abs": 0.0,
+    "cached_live_update_parity": "Both seeds loss/gradient/state maxabs0 on discarded8dev update",
+    "cache_seconds": 536.0429463859764
+  }
+}

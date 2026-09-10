@@ -1,0 +1,136 @@
+{
+  "id": "20260910_nested_stack7_kd_good_weights_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "Within the true-good hard-BCE quality term of the existing joint Stack7-KD student, redistributing fixed coefficient mass toward saved teacher-disagreed good rows may change persistent-good-FN behavior without changing explicit defect hard-loss or soft-KD coefficients/targets.",
+  "baseline_id": "20260910_nested_stack7_distill_r01",
+  "created_at": "2026-09-10T05:56:21.702636Z",
+  "updated_at": "2026-09-10T06:17:10.971531+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Audited mixed result: total−.038973/+.112245; raw quality AP decreases6/6 and goodTP decreasesbothseeds. Retain positive defect point estimates and originalKD; no exactweighting escalation, seed selection or splicing.",
+  "protocol": {
+    "student": "joint 11-output FrozenViewHeadV2 with exact original KD init/orders/scaler/teacher/cache/optimizer",
+    "treatment": "only quality hard-BCE: true-good & saved T2 teacher quality<.5 has coefficient2; other true-good compensate; negatives coefficient1",
+    "unchanged_coefficients": "ten defect hard-BCE elements and eleven soft-KD targets/coefficients",
+    "control": "saved original true-KD outputs post-fit; historical hard checkpoint used solely for verified scaler/init/order lineage"
+  },
+  "provenance": {
+    "runner": "scripts/train_nested_stack7_kd_good_weights_r01.py",
+    "runner_sha256": "02a1e78116e3ad2983aae8ec978ec3179bbbb62a999f53738fb975bc1fc34079",
+    "config_sha256": "0904946aa585283301c80145de8c83ceb021063816b150b7a3309dbd96a9c82b",
+    "test": "tests/test_nested_stack7_kd_good_weights_r01.py",
+    "test_sha256": "48a645060f4bea41dda8d112c968d0fcb51179626755ad85e2f6a8ff0ebfa854",
+    "commit": "352c574",
+    "cpu": "4 Torch threads, interop1, deterministic CPU",
+    "actual_history_and_maps_preflight": "passed",
+    "runtime": {
+      "pid": 1278404,
+      "exec_session": 12918,
+      "verified_at": "2026-09-10T06:12:23.515309+00:00",
+      "process_start_local": "2026-09-10 09:06:18 Europe/Moscow",
+      "evidence": "Exact ps command and advancing epoch logs; all six fits reached finalepoch, final evaluation still running."
+    }
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/config.json",
+    "command": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/command.txt",
+    "readme": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/README.md",
+    "output_planned": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/output",
+    "models_planned": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_kd_good_weights_r01/models",
+    "final_preflight": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/metric_review/FINAL_INPUT_CHECK.json",
+    "log": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/train.log",
+    "progress": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/output/progress.json",
+    "results": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/output/results.json",
+    "predictions": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/output/predictions.npz",
+    "audit_config": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/independent_audit/config.json",
+    "report": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/REPORT.md"
+  },
+  "observations": [
+    "Prepared only; no candidate fit, calibration, or held metric has run.",
+    "Prior historical hardcase weighting is weak/mixed rather than absent; this treatment is novel only as current-KD, compensated, true-good quality-hard redistribution.",
+    {
+      "results_sha256": "f87d0d52889bf2388fa3da0bcccc5c3b388ed931553505ef758f3607cdadb1f1",
+      "scores": {
+        "42": 13.8826587094275,
+        "43": 13.977721134751997
+      },
+      "comparisons": [
+        {
+          "pooled_outer_held": true,
+          "seed": 42,
+          "comparison": "hardGoodKD-trueKD",
+          "score_delta": -0.03897309068980448,
+          "quality_f1_delta": -0.0049026881460979554,
+          "weighted_defect_f1_delta": 0.0010053790771175075,
+          "bootstrap_reps": 2000,
+          "bootstrap_seed": 20260952,
+          "score_delta_ci95": [
+            -0.12170897516634223,
+            0.04773244197095482
+          ]
+        },
+        {
+          "pooled_outer_held": true,
+          "seed": 43,
+          "comparison": "hardGoodKD-trueKD",
+          "score_delta": 0.11224533934726288,
+          "quality_f1_delta": 0.005977213302783335,
+          "weighted_defect_f1_delta": 0.005247320631943109,
+          "bootstrap_reps": 2000,
+          "bootstrap_seed": 20260953,
+          "score_delta_ci95": [
+            0.01730069168539705,
+            0.21424620785106496
+          ]
+        }
+      ],
+      "seconds": 325.42026631103363
+    },
+    {
+      "quality_tp": {
+        "42": [
+          1065,
+          1023
+        ],
+        "43": [
+          1024,
+          985
+        ]
+      },
+      "quality_fp": {
+        "42": [
+          591,
+          534
+        ],
+        "43": [
+          525,
+          429
+        ]
+      },
+      "all_six_raw_quality_ap_deltas_negative": true,
+      "independent_total_ci95": {
+        "42": [
+          -0.1217089751663405,
+          0.04773244197095655
+        ],
+        "43": [
+          0.017300691685398783,
+          0.21424620785106666
+        ]
+      }
+    }
+  ],
+  "registered_at": "2026-09-10T06:05:42.327114+00:00",
+  "audit": {
+    "status": "passed",
+    "registered_at": "2026-09-10T06:14:01.207797+00:00",
+    "source": "scripts/audit_kd_good_weights_r01.py",
+    "source_sha256": "d66c00e57a3482346659c1535d2d09c0a1c0289167429f12364fafb49011dea0",
+    "config_sha256": "6e57a62e41d094c3306174343c0ad0ccdd09edf91ce9b5acfae8387d462b1e9b",
+    "tests": "3 passed",
+    "results": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/independent_audit/results.json",
+    "results_sha256": "18622a2a519df1208132e3985ffb5f78a1afc6e051f5c3e4227b56e30ca0c15b",
+    "seconds": 23.003637426998466
+  }
+}

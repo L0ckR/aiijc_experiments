@@ -1,0 +1,47 @@
+{
+  "id": "20260910_kd_good_error_profiles_r02",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "hypothesis": "Recovery of the r01 descriptive KD good-error and outer-dev-only visual-support analysis after its pre-label runner-pin mismatch.",
+  "baseline_id": "20260910_kd_good_error_profiles_r01",
+  "created_at": "2026-09-10T05:38:23.479226Z",
+  "updated_at": "2026-09-10T05:55:41.058995+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Descriptive support association confirmed; KD rescues130/124 and loses28/46 good. No causal scarcity or promotion claim.",
+  "protocol": {
+    "scope": "descriptive only; no training, threshold fitting, or inference",
+    "prediction_comparison": "completed original Stack7-KD versus hard 8964 pooled outer-held binaries, seeds 42 and 43",
+    "good_cohorts": "hardFN→KDTP, hardTP→KDFN, persistent FN, retained TP",
+    "neighbor_reference": "for each outer-held row, mean-six-view SigLIP cosine k=10 into only its matching outer development IDs",
+    "fp_profiles": "quality false positives stratified by actual singleton versus multi-defect and exact defect profiles"
+  },
+  "provenance": {
+    "runner": "scripts/analyze_kd_good_error_profiles_r01.py",
+    "runner_sha256": "edc07dc09c718379dcfe0471c4b732e33a0e2bb332d63999114bdb7c489a08e9",
+    "config_sha256": "79c0585ea36e2a5ed766ca033f044ce314ff607616d781a6e3ad205b82b8d37a",
+    "r01_failure": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r01/failure.json",
+    "r01_failure_sha256": "961284ac319735be78d0c7a9bb3b286b02d26b47e699436350f68f2b717d27c0",
+    "cpu": true,
+    "training": false
+  },
+  "artifacts": {
+    "config": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/config.json",
+    "command": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/command.txt",
+    "output_planned": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/output",
+    "train_log": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/train.log",
+    "results": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/output/results.json",
+    "report": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/REPORT.md",
+    "metric_review": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/metric_review/REVIEW.md"
+  },
+  "observations": [
+    "Completed descriptive analysis only; matching outer-development visual support is lower for KD-rescued and persistent-FN good objects than retained good objects, without causal interpretation.",
+    "KD false-good counts rose in both singleton and multi-defect strata for both fixed seeds.",
+    {
+      "results_sha256": "71749296d7723bc343614631f1830a1a411b95a6d3ba0972ca896770f10f7f8e",
+      "seconds": 3.376376583997626,
+      "metric_review": "PASS with corrected prose median .30/.35"
+    }
+  ],
+  "registered_at": "2026-09-10T05:40:35.210541+00:00"
+}

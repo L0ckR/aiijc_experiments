@@ -1546,3 +1546,25 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - Profile-control terminal results: trueKD−permutedKD **+0.810939/+0.600628**; permutedKD−hard **−0.162443/−0.096321**. All6outer/seed trueKD contrasts positive in both metric blocks and all11rawAP columns. Independent CPU audit registered at 2026-09-10T05:26:51.001884+00:00 (source53eacbac3cbb, config71d7b955f0ad), execution pending.
 
 - Profile-control independent audit **PASS** (28.52s, all6raw/binary/maps exact); trueKD−control95%CI **[+0.658437,+0.966463] / [+0.450932,+0.757210]**. Actual originalgain over hard stays **+0.648496/+0.504307**; do not report control contrast as a new model improvement. Next allocation: bounded matchedstudentbackboneadaptation with existing outer-safe teacher. [Audit](../experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/independent_audit/REPORT.md).
+
+- [KD good-error profiles](../experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r01/experiment.json): read-only actualrescues/losses and held→own-dev k10 frozenvisualsupport registered 2026-09-10T05:37:05.479630+00:00; sourceedc07dc09c71/config1072f8dc0e83. No new fitting or thresholds.
+
+- KD good-error analysis r01 stopped at staleinternalrunnerhash beforelabelread; [r02recovery](../experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/experiment.json) registered 2026-09-10T05:40:35.210541+00:00, allinputhashes actuallyverified. Sameanalysis/source; correctedpinandfreshoutputonly.
+
+- [SigLIP KD continuation probe](../experiments/siglip/reports/20260910_kd_backbone_probe_r01/experiment.json): registered 2026-09-10T05:41:40.692617+00:00; train-only32rows,4updates/arm head-vs-last4 resource/drift check. No score; prepares matched continuation, exactofflineweights and oldstudent pinned.
+
+- KD good-error r02 completed3.376s; independent CPU review PASS, report prose corrected to rescued neighbor medians .30/.35. Good rescues130/124, losses28/46, persistentFN279/302; persistent support .20 vs retained .50. Descriptive only.
+
+- SigLIP KD resource probe exit0: both32-row descriptors exactly historical, both current-GPU initial outputs exact; peak last4 2.872GB,4updates without skips. CPU/GPU head output difference8.106e-5 is execution/batching, not descriptor drift. Fixed four-endpoint matched continuation in preparation.
+
+- [SigLIP KD paired continuation](../experiments/siglip/reports/20260910_kd_backbone_continuation_r01/experiment.json): four fixed GPU fits registered at 2026-09-10T05:59:46.713587+00:00; sourcecc4c81e2d47f, config0c1e8176c992,5CPUtests and both actual parent/report contracts PASS. Outer0 seeds42/43,3epochs B1accum8; sameGPU head control versus last4, all raw/recipes staged before evaluation. No score yet.
+
+- SigLIP KD continuation running locally, verified 2026-09-10T06:01:17.688647+00:00: process1277011/session44158, exact command and CUDA compute PID confirmed. Current stage fixed encoder cache; no model score yet.
+
+- [KD compensated hard-good weights](../experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/experiment.json): six fixed CPU fits registered 2026-09-10T06:05:42.327114+00:00; source02a1e78116e3, config0904946aa585,5tests and actual6historical3map checksPASS. Only quality hard-BCE coefficients redistribute within truegood; unchanged explicit defect/soft coefficients. OriginaltrueKD is control, no new score.
+
+- Matched GPU continuation passed full8964 descriptor equality and both8dev cached/live loss-gradient-state parity exactly. Firsthead endpoint saved after1491successful/0skipped updates; seed42last4 training active. WeightingCPUrun1278404/session12918 has completed all six40epoch fits and is calculating fixed final evaluation.
+
+- KD compensated weights completed325.42s:13.882659/13.977721, trueKD deltas−.038973/+.112245. IndependentCPU audit registered 2026-09-10T06:14:01.207797+00:00, sourced66c00e57a34, config6e57a62e41d0,3testsPASS. Mixedseed result, no automatic escalation.
+
+- Compensated KD weighting independent audit PASS23.00s: six fullraw/binary exact, allmaps/calibration/manualmetrics verified; totalCI[−.121709,+.047732]/[+.017301,+.214246]. Bothseeds lose goodTP; rawqualityAP falls6/6. Keep small defect point gains and originalKD; no further exactweighting sweep.

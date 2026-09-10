@@ -1,0 +1,29 @@
+{
+  "id": "20260910_kd_good_error_profiles_r02",
+  "report": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02",
+  "config_path": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/config.json",
+  "output": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/output",
+  "labels": "data/AIC_data/train.csv",
+  "splits": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json",
+  "predictions": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/predictions.npz",
+  "siglip_cache": "data/siglip2_so400m384/train.npy",
+  "siglip_ids": "data/siglip2_so400m384/train_ids.csv",
+  "neighbors": 10,
+  "input_sha256": {
+    "scripts/analyze_kd_good_error_profiles_r01.py": "edc07dc09c718379dcfe0471c4b732e33a0e2bb332d63999114bdb7c489a08e9",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json": "d318973ebeb2fad599e52a3b01f64b727e76f75bc5e79ce73306fd884c0ee9b3",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/predictions.npz": "b9a390d63ff62170c51542a8c5582969d36ff8d696555bc5daaf7926bf21be0f",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b"
+  },
+  "protocol": {
+    "scope": "descriptive only; no training, threshold fitting, or inference",
+    "prediction_comparison": "completed original Stack7-KD versus hard 8964 pooled outer-held binaries, seeds 42 and 43",
+    "good_cohorts": "hardFN→KDTP, hardTP→KDFN, persistent FN, retained TP",
+    "neighbor_reference": "for each outer-held row, mean-six-view SigLIP cosine k=10 into only its matching outer development IDs",
+    "fp_profiles": "quality false positives stratified by actual singleton versus multi-defect and exact defect profiles"
+  }
+}

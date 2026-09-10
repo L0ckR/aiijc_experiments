@@ -1,0 +1,694 @@
+{
+  "status": "completed",
+  "created_at": "2026-09-10T05:40:50.920286+00:00",
+  "seeds": [
+    42,
+    43
+  ],
+  "neighbors": 10,
+  "splits": {
+    "outer_dev_only": true,
+    "outer_held_union_rows": 8964,
+    "dev_rows": [
+      3976,
+      4025,
+      3974
+    ],
+    "held_rows": [
+      3003,
+      2965,
+      2996
+    ]
+  },
+  "cohort_neighbor_summary": [
+    {
+      "outer": 0,
+      "seed": 42,
+      "cohort": "rescued",
+      "rows": 30,
+      "good_neighbor_fraction": {
+        "rows": 30,
+        "median": 0.30000001192092896,
+        "q25": 0.20000000298023224,
+        "q75": 0.4000000059604645
+      },
+      "nearest_cosine": {
+        "rows": 30,
+        "median": 0.9245103001594543,
+        "q25": 0.9170567989349365,
+        "q75": 0.9409230202436447
+      }
+    },
+    {
+      "outer": 0,
+      "seed": 42,
+      "cohort": "lost",
+      "rows": 17,
+      "good_neighbor_fraction": {
+        "rows": 17,
+        "median": 0.20000000298023224,
+        "q25": 0.20000000298023224,
+        "q75": 0.4000000059604645
+      },
+      "nearest_cosine": {
+        "rows": 17,
+        "median": 0.9274384379386902,
+        "q25": 0.9194382429122925,
+        "q75": 0.9499025344848633
+      }
+    },
+    {
+      "outer": 0,
+      "seed": 42,
+      "cohort": "persistent_fn",
+      "rows": 104,
+      "good_neighbor_fraction": {
+        "rows": 104,
+        "median": 0.20000000298023224,
+        "q25": 0.10000000149011612,
+        "q75": 0.30000001192092896
+      },
+      "nearest_cosine": {
+        "rows": 104,
+        "median": 0.9320125579833984,
+        "q25": 0.9188560843467712,
+        "q75": 0.9467148929834366
+      }
+    },
+    {
+      "outer": 0,
+      "seed": 42,
+      "cohort": "retained_tp",
+      "rows": 306,
+      "good_neighbor_fraction": {
+        "rows": 306,
+        "median": 0.5,
+        "q25": 0.30000001192092896,
+        "q75": 0.6000000238418579
+      },
+      "nearest_cosine": {
+        "rows": 306,
+        "median": 0.9287604093551636,
+        "q25": 0.9112911224365234,
+        "q75": 0.9417461454868317
+      }
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "cohort": "rescued",
+      "rows": 21,
+      "good_neighbor_fraction": {
+        "rows": 21,
+        "median": 0.20000000298023224,
+        "q25": 0.20000000298023224,
+        "q75": 0.4000000059604645
+      },
+      "nearest_cosine": {
+        "rows": 21,
+        "median": 0.9278560876846313,
+        "q25": 0.9106927514076233,
+        "q75": 0.9349499940872192
+      }
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "cohort": "lost",
+      "rows": 32,
+      "good_neighbor_fraction": {
+        "rows": 32,
+        "median": 0.20000000298023224,
+        "q25": 0.10000000149011612,
+        "q75": 0.4000000059604645
+      },
+      "nearest_cosine": {
+        "rows": 32,
+        "median": 0.9171941876411438,
+        "q25": 0.9060819298028946,
+        "q75": 0.9409970492124557
+      }
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "cohort": "persistent_fn",
+      "rows": 116,
+      "good_neighbor_fraction": {
+        "rows": 116,
+        "median": 0.20000000298023224,
+        "q25": 0.10000000149011612,
+        "q75": 0.30000001192092896
+      },
+      "nearest_cosine": {
+        "rows": 116,
+        "median": 0.9309647083282471,
+        "q25": 0.9188560843467712,
+        "q75": 0.9451317638158798
+      }
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "cohort": "retained_tp",
+      "rows": 288,
+      "good_neighbor_fraction": {
+        "rows": 288,
+        "median": 0.5,
+        "q25": 0.30000001192092896,
+        "q75": 0.6000000238418579
+      },
+      "nearest_cosine": {
+        "rows": 288,
+        "median": 0.92928746342659,
+        "q25": 0.9138070344924927,
+        "q75": 0.942521870136261
+      }
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "cohort": "rescued",
+      "rows": 49,
+      "good_neighbor_fraction": {
+        "rows": 49,
+        "median": 0.30000001192092896,
+        "q25": 0.20000000298023224,
+        "q75": 0.4000000059604645
+      },
+      "nearest_cosine": {
+        "rows": 49,
+        "median": 0.9279923439025879,
+        "q25": 0.9167749881744385,
+        "q75": 0.9393689036369324
+      }
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "cohort": "lost",
+      "rows": 5,
+      "good_neighbor_fraction": {
+        "rows": 5,
+        "median": 0.20000000298023224,
+        "q25": 0.10000000149011612,
+        "q75": 0.20000000298023224
+      },
+      "nearest_cosine": {
+        "rows": 5,
+        "median": 0.9247920513153076,
+        "q25": 0.890567421913147,
+        "q75": 0.9270321130752563
+      }
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "cohort": "persistent_fn",
+      "rows": 65,
+      "good_neighbor_fraction": {
+        "rows": 65,
+        "median": 0.10000000149011612,
+        "q25": 0.0,
+        "q75": 0.30000001192092896
+      },
+      "nearest_cosine": {
+        "rows": 65,
+        "median": 0.931206226348877,
+        "q25": 0.9183304309844971,
+        "q75": 0.9400818943977356
+      }
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "cohort": "retained_tp",
+      "rows": 339,
+      "good_neighbor_fraction": {
+        "rows": 339,
+        "median": 0.5,
+        "q25": 0.30000001192092896,
+        "q75": 0.699999988079071
+      },
+      "nearest_cosine": {
+        "rows": 339,
+        "median": 0.9316484928131104,
+        "q25": 0.911323070526123,
+        "q75": 0.9464666545391083
+      }
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "cohort": "rescued",
+      "rows": 50,
+      "good_neighbor_fraction": {
+        "rows": 50,
+        "median": 0.30000001192092896,
+        "q25": 0.22500000521540642,
+        "q75": 0.5
+      },
+      "nearest_cosine": {
+        "rows": 50,
+        "median": 0.9273104071617126,
+        "q25": 0.9158659428358078,
+        "q75": 0.9383213371038437
+      }
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "cohort": "lost",
+      "rows": 6,
+      "good_neighbor_fraction": {
+        "rows": 6,
+        "median": 0.2500000074505806,
+        "q25": 0.12500000186264515,
+        "q75": 0.3750000074505806
+      },
+      "nearest_cosine": {
+        "rows": 6,
+        "median": 0.9287330806255341,
+        "q25": 0.8996835947036743,
+        "q75": 0.9393833726644516
+      }
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "cohort": "persistent_fn",
+      "rows": 72,
+      "good_neighbor_fraction": {
+        "rows": 72,
+        "median": 0.15000000223517418,
+        "q25": 0.0,
+        "q75": 0.30000001192092896
+      },
+      "nearest_cosine": {
+        "rows": 72,
+        "median": 0.9315814971923828,
+        "q25": 0.9158409088850021,
+        "q75": 0.9417508691549301
+      }
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "cohort": "retained_tp",
+      "rows": 330,
+      "good_neighbor_fraction": {
+        "rows": 330,
+        "median": 0.5,
+        "q25": 0.30000001192092896,
+        "q75": 0.699999988079071
+      },
+      "nearest_cosine": {
+        "rows": 330,
+        "median": 0.9313385486602783,
+        "q25": 0.9114257246255875,
+        "q75": 0.9459337443113327
+      }
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "cohort": "rescued",
+      "rows": 51,
+      "good_neighbor_fraction": {
+        "rows": 51,
+        "median": 0.4000000059604645,
+        "q25": 0.20000000298023224,
+        "q75": 0.6000000238418579
+      },
+      "nearest_cosine": {
+        "rows": 51,
+        "median": 0.9273815155029297,
+        "q25": 0.9146026968955994,
+        "q75": 0.9341482520103455
+      }
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "cohort": "lost",
+      "rows": 6,
+      "good_neighbor_fraction": {
+        "rows": 6,
+        "median": 0.10000000149011612,
+        "q25": 0.10000000149011612,
+        "q75": 0.25000000931322575
+      },
+      "nearest_cosine": {
+        "rows": 6,
+        "median": 0.927029013633728,
+        "q25": 0.918412059545517,
+        "q75": 0.9295812249183655
+      }
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "cohort": "persistent_fn",
+      "rows": 110,
+      "good_neighbor_fraction": {
+        "rows": 110,
+        "median": 0.20000000298023224,
+        "q25": 0.10000000149011612,
+        "q75": 0.3750000074505806
+      },
+      "nearest_cosine": {
+        "rows": 110,
+        "median": 0.9300334453582764,
+        "q25": 0.9117785692214966,
+        "q75": 0.9470829516649246
+      }
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "cohort": "retained_tp",
+      "rows": 290,
+      "good_neighbor_fraction": {
+        "rows": 290,
+        "median": 0.5,
+        "q25": 0.30000001192092896,
+        "q75": 0.699999988079071
+      },
+      "nearest_cosine": {
+        "rows": 290,
+        "median": 0.9305204749107361,
+        "q25": 0.9138378500938416,
+        "q75": 0.9439832866191864
+      }
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "cohort": "rescued",
+      "rows": 53,
+      "good_neighbor_fraction": {
+        "rows": 53,
+        "median": 0.5,
+        "q25": 0.20000000298023224,
+        "q75": 0.6000000238418579
+      },
+      "nearest_cosine": {
+        "rows": 53,
+        "median": 0.9324829578399658,
+        "q25": 0.915989875793457,
+        "q75": 0.9433470368385315
+      }
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "cohort": "lost",
+      "rows": 8,
+      "good_neighbor_fraction": {
+        "rows": 8,
+        "median": 0.30000001192092896,
+        "q25": 0.0,
+        "q75": 0.3500000089406967
+      },
+      "nearest_cosine": {
+        "rows": 8,
+        "median": 0.9253704845905304,
+        "q25": 0.9145057797431946,
+        "q75": 0.9340969026088715
+      }
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "cohort": "persistent_fn",
+      "rows": 114,
+      "good_neighbor_fraction": {
+        "rows": 114,
+        "median": 0.20000000298023224,
+        "q25": 0.10000000149011612,
+        "q75": 0.30000001192092896
+      },
+      "nearest_cosine": {
+        "rows": 114,
+        "median": 0.9294412732124329,
+        "q25": 0.9117785692214966,
+        "q75": 0.9463308602571487
+      }
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "cohort": "retained_tp",
+      "rows": 282,
+      "good_neighbor_fraction": {
+        "rows": 282,
+        "median": 0.5,
+        "q25": 0.30000001192092896,
+        "q75": 0.699999988079071
+      },
+      "nearest_cosine": {
+        "rows": 282,
+        "median": 0.9291843175888062,
+        "q25": 0.9130132496356964,
+        "q75": 0.9438892006874084
+      }
+    }
+  ],
+  "quality_fp_strata": [
+    {
+      "outer": 0,
+      "seed": 42,
+      "model": "hard",
+      "stratum": "singleton",
+      "fp": 155,
+      "defect_negative_rows": 2149,
+      "fp_rate": 0.07212657049790601
+    },
+    {
+      "outer": 0,
+      "seed": 42,
+      "model": "hard",
+      "stratum": "multi_defect",
+      "fp": 33,
+      "defect_negative_rows": 397,
+      "fp_rate": 0.08312342569269521
+    },
+    {
+      "outer": 0,
+      "seed": 42,
+      "model": "stack7_kd",
+      "stratum": "singleton",
+      "fp": 135,
+      "defect_negative_rows": 2149,
+      "fp_rate": 0.06281991624011168
+    },
+    {
+      "outer": 0,
+      "seed": 42,
+      "model": "stack7_kd",
+      "stratum": "multi_defect",
+      "fp": 28,
+      "defect_negative_rows": 397,
+      "fp_rate": 0.07052896725440806
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "model": "hard",
+      "stratum": "singleton",
+      "fp": 144,
+      "defect_negative_rows": 2149,
+      "fp_rate": 0.06700791065611912
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "model": "hard",
+      "stratum": "multi_defect",
+      "fp": 29,
+      "defect_negative_rows": 397,
+      "fp_rate": 0.07304785894206549
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "model": "stack7_kd",
+      "stratum": "singleton",
+      "fp": 100,
+      "defect_negative_rows": 2149,
+      "fp_rate": 0.04653327128897161
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "model": "stack7_kd",
+      "stratum": "multi_defect",
+      "fp": 22,
+      "defect_negative_rows": 397,
+      "fp_rate": 0.055415617128463476
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "model": "hard",
+      "stratum": "singleton",
+      "fp": 180,
+      "defect_negative_rows": 2082,
+      "fp_rate": 0.08645533141210375
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "model": "hard",
+      "stratum": "multi_defect",
+      "fp": 49,
+      "defect_negative_rows": 425,
+      "fp_rate": 0.11529411764705882
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "model": "stack7_kd",
+      "stratum": "singleton",
+      "fp": 188,
+      "defect_negative_rows": 2082,
+      "fp_rate": 0.09029779058597502
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "model": "stack7_kd",
+      "stratum": "multi_defect",
+      "fp": 49,
+      "defect_negative_rows": 425,
+      "fp_rate": 0.11529411764705882
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "model": "hard",
+      "stratum": "singleton",
+      "fp": 146,
+      "defect_negative_rows": 2082,
+      "fp_rate": 0.07012487992315082
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "model": "hard",
+      "stratum": "multi_defect",
+      "fp": 41,
+      "defect_negative_rows": 425,
+      "fp_rate": 0.09647058823529411
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "model": "stack7_kd",
+      "stratum": "singleton",
+      "fp": 185,
+      "defect_negative_rows": 2082,
+      "fp_rate": 0.0888568683957733
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "model": "stack7_kd",
+      "stratum": "multi_defect",
+      "fp": 52,
+      "defect_negative_rows": 425,
+      "fp_rate": 0.1223529411764706
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "model": "hard",
+      "stratum": "singleton",
+      "fp": 128,
+      "defect_negative_rows": 2141,
+      "fp_rate": 0.059785147127510506
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "model": "hard",
+      "stratum": "multi_defect",
+      "fp": 25,
+      "defect_negative_rows": 398,
+      "fp_rate": 0.06281407035175879
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "model": "stack7_kd",
+      "stratum": "singleton",
+      "fp": 156,
+      "defect_negative_rows": 2141,
+      "fp_rate": 0.07286314806165343
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "model": "stack7_kd",
+      "stratum": "multi_defect",
+      "fp": 35,
+      "defect_negative_rows": 398,
+      "fp_rate": 0.08793969849246232
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "model": "hard",
+      "stratum": "singleton",
+      "fp": 112,
+      "defect_negative_rows": 2141,
+      "fp_rate": 0.052312003736571695
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "model": "hard",
+      "stratum": "multi_defect",
+      "fp": 23,
+      "defect_negative_rows": 398,
+      "fp_rate": 0.05778894472361809
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "model": "stack7_kd",
+      "stratum": "singleton",
+      "fp": 136,
+      "defect_negative_rows": 2141,
+      "fp_rate": 0.06352171882297991
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "model": "stack7_kd",
+      "stratum": "multi_defect",
+      "fp": 30,
+      "defect_negative_rows": 398,
+      "fp_rate": 0.07537688442211055
+    }
+  ],
+  "exact_profile_file": "quality_fp_exact_profiles.csv",
+  "config_sha256": "79c0585ea36e2a5ed766ca033f044ce314ff607616d781a6e3ad205b82b8d37a",
+  "runner_sha256": "edc07dc09c718379dcfe0471c4b732e33a0e2bb332d63999114bdb7c489a08e9",
+  "input_sha256": {
+    "scripts/analyze_kd_good_error_profiles_r01.py": "edc07dc09c718379dcfe0471c4b732e33a0e2bb332d63999114bdb7c489a08e9",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json": "d318973ebeb2fad599e52a3b01f64b727e76f75bc5e79ce73306fd884c0ee9b3",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/predictions.npz": "b9a390d63ff62170c51542a8c5582969d36ff8d696555bc5daaf7926bf21be0f",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b"
+  },
+  "seconds": 3.376376583997626,
+  "limitations": [
+    "Descriptive reused outer-held analysis; no causal claim about sparse regions.",
+    "Neighbor labels are restricted to the matching outer development split; calibration and held labels are absent from each search.",
+    "Nearest visual similarity is a frozen mean-six-view SigLIP proxy, not an identity or semantic ground truth."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "20260910_kd_good_error_profiles_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "hypothesis": "Descriptively determine whether original Stack7-KD quality-good rescues occur in low visual support regions and how KD changes false-good errors by true defect profile.",
+  "baseline_id": "20260910_nested_stack7_distill_r01",
+  "created_at": "2026-09-10T05:34:36.654000Z",
+  "updated_at": "2026-09-10T05:37:52.915774Z",
+  "state": "failed",
+  "execution_status": "failed",
+  "decision": "preflight_pin_mismatch",
+  "protocol": {
+    "scope": "descriptive only; no training, threshold fitting, or inference",
+    "prediction_comparison": "completed original Stack7-KD versus hard 8964 pooled outer-held binaries, seeds 42 and 43",
+    "good_cohorts": "hardFN→KDTP, hardTP→KDFN, persistent FN, retained TP",
+    "neighbor_reference": "for each outer-held row, mean-six-view SigLIP cosine k=10 into only its matching outer development IDs",
+    "fp_profiles": "quality false positives stratified by actual singleton versus multi-defect and exact defect profiles"
+  },
+  "provenance": {
+    "runner": "scripts/analyze_kd_good_error_profiles_r01.py",
+    "runner_sha256": "edc07dc09c718379dcfe0471c4b732e33a0e2bb332d63999114bdb7c489a08e9",
+    "config_sha256": "1072f8dc0e83d10ec3a030a474bda09f0d8e1f85ebcb10b8ee7d47552036771f",
+    "cpu": true,
+    "training": false,
+    "test": "tests/test_analyze_kd_good_error_profiles_r01.py",
+    "test_sha256": "cb9721d4b8de6b6a66aa3f79ac7621be638965795055dd02a6bd44317d8b521c",
+    "root_review": "Read complete source, corrected vector-vs-scalar fold gate before execution."
+  },
+  "artifacts": {
+    "config": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r01/config.json",
+    "command": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r01/command.txt",
+    "output_planned": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r01/output",
+    "train_log": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r01/train.log",
+    "failure": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r01/failure.json"
+  },
+  "observations": [
+    "Execution reached only input-SHA preflight. The registered config pins the pre-fold-gate runner SHA, while the actual registered runner contains the fold-gate correction; no labels or analysis outputs were read/written."
+  ],
+  "registered_at": "2026-09-10T05:37:05.479630+00:00"
+}

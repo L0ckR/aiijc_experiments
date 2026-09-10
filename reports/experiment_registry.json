@@ -3565,9 +3565,67 @@
       "decision": "Object-specific teacher correspondence matters under this KD loss: trueKD-control +0.810939/+0.600628; all6outer/seed bothblocks andall11rawAP positive. Keep originalKD gain +0.648496/+0.504307 vs hard; shuffled control is not production. Prioritize one bounded matched SigLIP backbone adaptation, not new teacher or hyperparameter sweep.",
       "updated_at": "2026-09-10T05:29:32.900881+00:00",
       "report": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/experiment.json"
+    },
+    {
+      "id": "20260910_kd_good_error_profiles_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "failed",
+      "registered_at": "2026-09-10T05:37:05.479630+00:00",
+      "decision": "Preflight rejected staleinternalrunnerpin beforelabels/output; versionedr02recovery.",
+      "updated_at": "2026-09-10T05:40:35.210541+00:00",
+      "report": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r01/experiment.json"
+    },
+    {
+      "id": "20260910_kd_good_error_profiles_r02",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T05:40:35.210541+00:00",
+      "updated_at": "2026-09-10T05:55:41.058995+00:00",
+      "decision": "Descriptive support association confirmed; KD rescues130/124 and loses28/46 good. No causal scarcity or promotion claim.",
+      "report": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/experiment.json"
+    },
+    {
+      "id": "20260910_kd_backbone_probe_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T05:41:40.692617+00:00",
+      "decision": "Train-only input/resource probe completed;32 historical descriptors exact,4updates/arm no skips. Proceed fixed matched continuation.",
+      "updated_at": "2026-09-10T05:55:41.058995+00:00",
+      "report": "experiments/siglip/reports/20260910_kd_backbone_probe_r01/experiment.json"
+    },
+    {
+      "id": "20260910_kd_backbone_continuation_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "running",
+      "registered_at": "2026-09-10T05:59:46.713587+00:00",
+      "decision": "Run four fixed endpoints once; report both seeds and metric blocks. No selection/refit/submission from this reused outer0 contrast alone.",
+      "updated_at": "2026-09-10T06:01:17.688647+00:00",
+      "report": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/experiment.json"
+    },
+    {
+      "id": "20260910_nested_stack7_kd_good_weights_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T06:05:42.327114+00:00",
+      "updated_at": "2026-09-10T06:17:10.971531+00:00",
+      "decision": "Audited mixed result: total−.038973/+.112245; raw quality AP decreases6/6 and goodTP decreasesbothseeds. Retain positive defect point estimates and originalKD; no exactweighting escalation, seed selection or splicing.",
+      "report": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/experiment.json",
+      "audit_status": "passed",
+      "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/independent_audit/results.json",
+      "independent_audit_sha256": "18622a2a519df1208132e3985ffb5f78a1afc6e051f5c3e4227b56e30ca0c15b"
     }
   ],
-  "updated_at": "2026-09-10T05:29:32.900881+00:00",
+  "updated_at": "2026-09-10T06:17:10.971531+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -17224,6 +17282,60 @@
       "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/independent_audit/results.json",
       "independent_audit_sha256": "29076eb833b77c573550defef7303a9d706845fb0c2081a992c0d229f46075e3",
       "updated_at": "2026-09-10T05:29:32.900881+00:00"
+    },
+    {
+      "id": "20260910_kd_good_error_profiles_r02",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/experiment.json",
+      "metric_source": "experiments/baseline_and_other/reports/20260910_kd_good_error_profiles_r02/output/results.json",
+      "metric_key": "cohort_neighbor_summary",
+      "score": null,
+      "results_sha256": "71749296d7723bc343614631f1830a1a411b95a6d3ba0972ca896770f10f7f8e",
+      "decision": "Descriptive support association confirmed; KD rescues130/124 and loses28/46 good. No causal scarcity or promotion claim.",
+      "updated_at": "2026-09-10T05:55:41.058995+00:00"
+    },
+    {
+      "id": "20260910_kd_backbone_probe_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260910_kd_backbone_probe_r01/experiment.json",
+      "metric_source": "experiments/siglip/reports/20260910_kd_backbone_probe_r01/output/results.json",
+      "metric_key": "records",
+      "score": null,
+      "results_sha256": "9c009a3e70fab8fa324c87473bd4e7b8c0badd2d037fbfcf57ae156ed3fd7dc7",
+      "decision": "Train-only input/resource probe completed;32 historical descriptors exact,4updates/arm no skips. Proceed fixed matched continuation.",
+      "updated_at": "2026-09-10T05:55:41.058995+00:00"
+    },
+    {
+      "id": "20260910_nested_stack7_kd_good_weights_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/experiment.json",
+      "metric_source": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/output/results.json",
+      "metric_key": "pooled_outer_held",
+      "score": null,
+      "scores": {
+        "42": {
+          "stack7_kd": 13.921631800117304,
+          "hard_good_weighted_kd": 13.8826587094275
+        },
+        "43": {
+          "stack7_kd": 13.865475795404734,
+          "hard_good_weighted_kd": 13.977721134751997
+        }
+      },
+      "audit_status": "passed",
+      "decision": "Audited mixed result: total−.038973/+.112245; raw quality AP decreases6/6 and goodTP decreasesbothseeds. Retain positive defect point estimates and originalKD; no exactweighting escalation, seed selection or splicing.",
+      "updated_at": "2026-09-10T06:17:10.971531+00:00",
+      "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/independent_audit/results.json",
+      "independent_audit_sha256": "18622a2a519df1208132e3985ffb5f78a1afc6e051f5c3e4227b56e30ca0c15b"
     }
   ],
   "model_directories": [
