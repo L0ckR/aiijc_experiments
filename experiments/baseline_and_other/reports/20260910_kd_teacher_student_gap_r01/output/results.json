@@ -1,0 +1,2133 @@
+{
+  "status": "completed",
+  "rows": 8964,
+  "seeds": [
+    42,
+    43
+  ],
+  "teacher": "outer-safe Stack7 held predictions with its own outer calibration recipes",
+  "student": "frozen original KD outputs with separate student outer calibration recipes",
+  "comparability": "Both are calibrated/binarized per matching outer cal rows, but teacher is a seven-source meta ensemble while student is a SigLIP+geometry distillation student; deltas are descriptive capacity/modality gap evidence, not an oracle or achievable splice gain.",
+  "outer_records": [
+    {
+      "outer": 0,
+      "seed": 42,
+      "held_ids_sha256": "b9b233b9e842c0fe5e70b4ba06ae95e88beb3ff50d287b64debcee862d5a095c",
+      "teacher_vs_student": [
+        {
+          "target": "OUTPUT:abstract",
+          "support": 398,
+          "teacher": {
+            "tp": 331,
+            "fp": 109,
+            "fn": 67,
+            "f1": 0.7899761336515513
+          },
+          "student": {
+            "tp": 308,
+            "fp": 91,
+            "fn": 90,
+            "f1": 0.7728983688833124
+          },
+          "teacher_correct_student_wrong": 44,
+          "student_correct_teacher_wrong": 39,
+          "both_wrong": 137,
+          "binary_disagreement": 83
+        },
+        {
+          "target": "OUTPUT:artifacts",
+          "support": 145,
+          "teacher": {
+            "tp": 70,
+            "fp": 207,
+            "fn": 75,
+            "f1": 0.33175355450236965
+          },
+          "student": {
+            "tp": 77,
+            "fp": 234,
+            "fn": 68,
+            "f1": 0.33771929824561403
+          },
+          "teacher_correct_student_wrong": 94,
+          "student_correct_teacher_wrong": 74,
+          "both_wrong": 208,
+          "binary_disagreement": 168
+        },
+        {
+          "target": "OUTPUT:intersection",
+          "support": 35,
+          "teacher": {
+            "tp": 6,
+            "fp": 48,
+            "fn": 29,
+            "f1": 0.1348314606741573
+          },
+          "student": {
+            "tp": 5,
+            "fp": 31,
+            "fn": 30,
+            "f1": 0.14084507042253522
+          },
+          "teacher_correct_student_wrong": 11,
+          "student_correct_teacher_wrong": 27,
+          "both_wrong": 50,
+          "binary_disagreement": 38
+        },
+        {
+          "target": "OUTPUT:lowpoly",
+          "support": 369,
+          "teacher": {
+            "tp": 236,
+            "fp": 110,
+            "fn": 133,
+            "f1": 0.6601398601398601
+          },
+          "student": {
+            "tp": 190,
+            "fp": 80,
+            "fn": 179,
+            "f1": 0.594679186228482
+          },
+          "teacher_correct_student_wrong": 73,
+          "student_correct_teacher_wrong": 57,
+          "both_wrong": 186,
+          "binary_disagreement": 130
+        },
+        {
+          "target": "OUTPUT:noisy",
+          "support": 849,
+          "teacher": {
+            "tp": 732,
+            "fp": 133,
+            "fn": 117,
+            "f1": 0.8541423570595099
+          },
+          "student": {
+            "tp": 739,
+            "fp": 162,
+            "fn": 110,
+            "f1": 0.8445714285714285
+          },
+          "teacher_correct_student_wrong": 56,
+          "student_correct_teacher_wrong": 34,
+          "both_wrong": 216,
+          "binary_disagreement": 90
+        },
+        {
+          "target": "OUTPUT:open",
+          "support": 181,
+          "teacher": {
+            "tp": 85,
+            "fp": 242,
+            "fn": 96,
+            "f1": 0.3346456692913386
+          },
+          "student": {
+            "tp": 36,
+            "fp": 69,
+            "fn": 145,
+            "f1": 0.2517482517482518
+          },
+          "teacher_correct_student_wrong": 53,
+          "student_correct_teacher_wrong": 177,
+          "both_wrong": 161,
+          "binary_disagreement": 230
+        },
+        {
+          "target": "OUTPUT:partial",
+          "support": 126,
+          "teacher": {
+            "tp": 76,
+            "fp": 55,
+            "fn": 50,
+            "f1": 0.5914396887159533
+          },
+          "student": {
+            "tp": 73,
+            "fp": 46,
+            "fn": 53,
+            "f1": 0.5959183673469388
+          },
+          "teacher_correct_student_wrong": 20,
+          "student_correct_teacher_wrong": 26,
+          "both_wrong": 79,
+          "binary_disagreement": 46
+        },
+        {
+          "target": "OUTPUT:scale",
+          "support": 36,
+          "teacher": {
+            "tp": 18,
+            "fp": 40,
+            "fn": 18,
+            "f1": 0.3829787234042553
+          },
+          "student": {
+            "tp": 20,
+            "fp": 53,
+            "fn": 16,
+            "f1": 0.3669724770642202
+          },
+          "teacher_correct_student_wrong": 28,
+          "student_correct_teacher_wrong": 17,
+          "both_wrong": 41,
+          "binary_disagreement": 45
+        },
+        {
+          "target": "OUTPUT:set",
+          "support": 312,
+          "teacher": {
+            "tp": 247,
+            "fp": 172,
+            "fn": 65,
+            "f1": 0.6757865937072504
+          },
+          "student": {
+            "tp": 226,
+            "fp": 135,
+            "fn": 86,
+            "f1": 0.6716196136701337
+          },
+          "teacher_correct_student_wrong": 38,
+          "student_correct_teacher_wrong": 54,
+          "both_wrong": 183,
+          "binary_disagreement": 92
+        },
+        {
+          "target": "OUTPUT:simple",
+          "support": 643,
+          "teacher": {
+            "tp": 528,
+            "fp": 221,
+            "fn": 115,
+            "f1": 0.7586206896551724
+          },
+          "student": {
+            "tp": 542,
+            "fp": 281,
+            "fn": 101,
+            "f1": 0.7394270122783083
+          },
+          "teacher_correct_student_wrong": 112,
+          "student_correct_teacher_wrong": 66,
+          "both_wrong": 270,
+          "binary_disagreement": 178
+        },
+        {
+          "target": "OUTPUT:quality",
+          "support": 457,
+          "teacher": {
+            "tp": 298,
+            "fp": 106,
+            "fn": 159,
+            "f1": 0.6922183507549361
+          },
+          "student": {
+            "tp": 336,
+            "fp": 163,
+            "fn": 121,
+            "f1": 0.702928870292887
+          },
+          "teacher_correct_student_wrong": 90,
+          "student_correct_teacher_wrong": 71,
+          "both_wrong": 194,
+          "binary_disagreement": 161
+        }
+      ],
+      "quality_cohorts": {
+        "good_both_tp": 281,
+        "good_teacher_only_tp": 17,
+        "good_student_only_tp": 55,
+        "good_both_fn": 104,
+        "bad_both_tn": 2367,
+        "bad_teacher_only_fp": 16,
+        "bad_student_only_fp": 73,
+        "bad_both_fp": 90
+      },
+      "raw_ap_teacher": [
+        0.8238081763218225,
+        0.25934340331151706,
+        0.09260003126922486,
+        0.7387341039450699,
+        0.9213489027630947,
+        0.27053375387379425,
+        0.6441291965384777,
+        0.27086322169339433,
+        0.7458596807938471,
+        0.8310633535534758,
+        0.7870407609802862
+      ],
+      "raw_ap_student": [
+        0.8037234411349548,
+        0.2968754530875567,
+        0.10375826093792169,
+        0.7014971441013279,
+        0.9171874816358957,
+        0.2592067876518685,
+        0.6530106731326428,
+        0.28805312220933194,
+        0.7445943953495543,
+        0.8231439778038442,
+        0.7741935348399319
+      ]
+    },
+    {
+      "outer": 0,
+      "seed": 43,
+      "held_ids_sha256": "b9b233b9e842c0fe5e70b4ba06ae95e88beb3ff50d287b64debcee862d5a095c",
+      "teacher_vs_student": [
+        {
+          "target": "OUTPUT:abstract",
+          "support": 398,
+          "teacher": {
+            "tp": 331,
+            "fp": 109,
+            "fn": 67,
+            "f1": 0.7899761336515513
+          },
+          "student": {
+            "tp": 291,
+            "fp": 79,
+            "fn": 107,
+            "f1": 0.7578125
+          },
+          "teacher_correct_student_wrong": 47,
+          "student_correct_teacher_wrong": 37,
+          "both_wrong": 139,
+          "binary_disagreement": 84
+        },
+        {
+          "target": "OUTPUT:artifacts",
+          "support": 145,
+          "teacher": {
+            "tp": 70,
+            "fp": 207,
+            "fn": 75,
+            "f1": 0.33175355450236965
+          },
+          "student": {
+            "tp": 49,
+            "fp": 68,
+            "fn": 96,
+            "f1": 0.37404580152671757
+          },
+          "teacher_correct_student_wrong": 29,
+          "student_correct_teacher_wrong": 147,
+          "both_wrong": 135,
+          "binary_disagreement": 176
+        },
+        {
+          "target": "OUTPUT:intersection",
+          "support": 35,
+          "teacher": {
+            "tp": 6,
+            "fp": 48,
+            "fn": 29,
+            "f1": 0.1348314606741573
+          },
+          "student": {
+            "tp": 8,
+            "fp": 59,
+            "fn": 27,
+            "f1": 0.1568627450980392
+          },
+          "teacher_correct_student_wrong": 28,
+          "student_correct_teacher_wrong": 19,
+          "both_wrong": 58,
+          "binary_disagreement": 47
+        },
+        {
+          "target": "OUTPUT:lowpoly",
+          "support": 369,
+          "teacher": {
+            "tp": 236,
+            "fp": 110,
+            "fn": 133,
+            "f1": 0.6601398601398601
+          },
+          "student": {
+            "tp": 200,
+            "fp": 89,
+            "fn": 169,
+            "f1": 0.60790273556231
+          },
+          "teacher_correct_student_wrong": 73,
+          "student_correct_teacher_wrong": 58,
+          "both_wrong": 185,
+          "binary_disagreement": 131
+        },
+        {
+          "target": "OUTPUT:noisy",
+          "support": 849,
+          "teacher": {
+            "tp": 732,
+            "fp": 133,
+            "fn": 117,
+            "f1": 0.8541423570595099
+          },
+          "student": {
+            "tp": 731,
+            "fp": 146,
+            "fn": 118,
+            "f1": 0.847045191193511
+          },
+          "teacher_correct_student_wrong": 45,
+          "student_correct_teacher_wrong": 31,
+          "both_wrong": 219,
+          "binary_disagreement": 76
+        },
+        {
+          "target": "OUTPUT:open",
+          "support": 181,
+          "teacher": {
+            "tp": 85,
+            "fp": 242,
+            "fn": 96,
+            "f1": 0.3346456692913386
+          },
+          "student": {
+            "tp": 36,
+            "fp": 75,
+            "fn": 145,
+            "f1": 0.2465753424657534
+          },
+          "teacher_correct_student_wrong": 55,
+          "student_correct_teacher_wrong": 173,
+          "both_wrong": 165,
+          "binary_disagreement": 228
+        },
+        {
+          "target": "OUTPUT:partial",
+          "support": 126,
+          "teacher": {
+            "tp": 76,
+            "fp": 55,
+            "fn": 50,
+            "f1": 0.5914396887159533
+          },
+          "student": {
+            "tp": 65,
+            "fp": 36,
+            "fn": 61,
+            "f1": 0.5726872246696035
+          },
+          "teacher_correct_student_wrong": 22,
+          "student_correct_teacher_wrong": 30,
+          "both_wrong": 75,
+          "binary_disagreement": 52
+        },
+        {
+          "target": "OUTPUT:scale",
+          "support": 36,
+          "teacher": {
+            "tp": 18,
+            "fp": 40,
+            "fn": 18,
+            "f1": 0.3829787234042553
+          },
+          "student": {
+            "tp": 12,
+            "fp": 31,
+            "fn": 24,
+            "f1": 0.3037974683544304
+          },
+          "teacher_correct_student_wrong": 19,
+          "student_correct_teacher_wrong": 22,
+          "both_wrong": 36,
+          "binary_disagreement": 41
+        },
+        {
+          "target": "OUTPUT:set",
+          "support": 312,
+          "teacher": {
+            "tp": 247,
+            "fp": 172,
+            "fn": 65,
+            "f1": 0.6757865937072504
+          },
+          "student": {
+            "tp": 233,
+            "fp": 144,
+            "fn": 79,
+            "f1": 0.6763425253991292
+          },
+          "teacher_correct_student_wrong": 43,
+          "student_correct_teacher_wrong": 57,
+          "both_wrong": 180,
+          "binary_disagreement": 100
+        },
+        {
+          "target": "OUTPUT:simple",
+          "support": 643,
+          "teacher": {
+            "tp": 528,
+            "fp": 221,
+            "fn": 115,
+            "f1": 0.7586206896551724
+          },
+          "student": {
+            "tp": 487,
+            "fp": 195,
+            "fn": 156,
+            "f1": 0.7350943396226415
+          },
+          "teacher_correct_student_wrong": 91,
+          "student_correct_teacher_wrong": 76,
+          "both_wrong": 260,
+          "binary_disagreement": 167
+        },
+        {
+          "target": "OUTPUT:quality",
+          "support": 457,
+          "teacher": {
+            "tp": 298,
+            "fp": 106,
+            "fn": 159,
+            "f1": 0.6922183507549361
+          },
+          "student": {
+            "tp": 309,
+            "fp": 122,
+            "fn": 148,
+            "f1": 0.6959459459459459
+          },
+          "teacher_correct_student_wrong": 79,
+          "student_correct_teacher_wrong": 74,
+          "both_wrong": 191,
+          "binary_disagreement": 153
+        }
+      ],
+      "quality_cohorts": {
+        "good_both_tp": 271,
+        "good_teacher_only_tp": 27,
+        "good_student_only_tp": 38,
+        "good_both_fn": 121,
+        "bad_both_tn": 2388,
+        "bad_teacher_only_fp": 36,
+        "bad_student_only_fp": 52,
+        "bad_both_fp": 70
+      },
+      "raw_ap_teacher": [
+        0.8238081763218225,
+        0.25934340331151706,
+        0.09260003126922486,
+        0.7387341039450699,
+        0.9213489027630947,
+        0.27053375387379425,
+        0.6441291965384777,
+        0.27086322169339433,
+        0.7458596807938471,
+        0.8310633535534758,
+        0.7870407609802862
+      ],
+      "raw_ap_student": [
+        0.7979131353285571,
+        0.29530555230929084,
+        0.10431533065788247,
+        0.7023311021767199,
+        0.9179514248926466,
+        0.24893698685396182,
+        0.6441569543562959,
+        0.2664803641977695,
+        0.7389252556156453,
+        0.8208837219740455,
+        0.775099081264031
+      ]
+    },
+    {
+      "outer": 1,
+      "seed": 42,
+      "held_ids_sha256": "37247e488cc322ede9c43b6bc3078f307dba89d819979681e7eee4cc6d37e268",
+      "teacher_vs_student": [
+        {
+          "target": "OUTPUT:abstract",
+          "support": 398,
+          "teacher": {
+            "tp": 345,
+            "fp": 117,
+            "fn": 53,
+            "f1": 0.8023255813953488
+          },
+          "student": {
+            "tp": 317,
+            "fp": 114,
+            "fn": 81,
+            "f1": 0.7647768395657418
+          },
+          "teacher_correct_student_wrong": 55,
+          "student_correct_teacher_wrong": 30,
+          "both_wrong": 140,
+          "binary_disagreement": 85
+        },
+        {
+          "target": "OUTPUT:artifacts",
+          "support": 145,
+          "teacher": {
+            "tp": 39,
+            "fp": 65,
+            "fn": 106,
+            "f1": 0.3132530120481928
+          },
+          "student": {
+            "tp": 43,
+            "fp": 54,
+            "fn": 102,
+            "f1": 0.35537190082644626
+          },
+          "teacher_correct_student_wrong": 35,
+          "student_correct_teacher_wrong": 50,
+          "both_wrong": 121,
+          "binary_disagreement": 85
+        },
+        {
+          "target": "OUTPUT:intersection",
+          "support": 36,
+          "teacher": {
+            "tp": 16,
+            "fp": 262,
+            "fn": 20,
+            "f1": 0.10191082802547771
+          },
+          "student": {
+            "tp": 19,
+            "fp": 301,
+            "fn": 17,
+            "f1": 0.10674157303370786
+          },
+          "teacher_correct_student_wrong": 122,
+          "student_correct_teacher_wrong": 86,
+          "both_wrong": 196,
+          "binary_disagreement": 208
+        },
+        {
+          "target": "OUTPUT:lowpoly",
+          "support": 369,
+          "teacher": {
+            "tp": 250,
+            "fp": 144,
+            "fn": 119,
+            "f1": 0.6553079947575361
+          },
+          "student": {
+            "tp": 254,
+            "fp": 184,
+            "fn": 115,
+            "f1": 0.6294919454770755
+          },
+          "teacher_correct_student_wrong": 94,
+          "student_correct_teacher_wrong": 58,
+          "both_wrong": 205,
+          "binary_disagreement": 152
+        },
+        {
+          "target": "OUTPUT:noisy",
+          "support": 850,
+          "teacher": {
+            "tp": 772,
+            "fp": 171,
+            "fn": 78,
+            "f1": 0.8611266034578918
+          },
+          "student": {
+            "tp": 757,
+            "fp": 163,
+            "fn": 93,
+            "f1": 0.8553672316384181
+          },
+          "teacher_correct_student_wrong": 56,
+          "student_correct_teacher_wrong": 49,
+          "both_wrong": 200,
+          "binary_disagreement": 105
+        },
+        {
+          "target": "OUTPUT:open",
+          "support": 182,
+          "teacher": {
+            "tp": 68,
+            "fp": 159,
+            "fn": 114,
+            "f1": 0.33251833740831294
+          },
+          "student": {
+            "tp": 88,
+            "fp": 249,
+            "fn": 94,
+            "f1": 0.33911368015414256
+          },
+          "teacher_correct_student_wrong": 125,
+          "student_correct_teacher_wrong": 55,
+          "both_wrong": 218,
+          "binary_disagreement": 180
+        },
+        {
+          "target": "OUTPUT:partial",
+          "support": 125,
+          "teacher": {
+            "tp": 67,
+            "fp": 31,
+            "fn": 58,
+            "f1": 0.600896860986547
+          },
+          "student": {
+            "tp": 68,
+            "fp": 47,
+            "fn": 57,
+            "f1": 0.5666666666666667
+          },
+          "teacher_correct_student_wrong": 24,
+          "student_correct_teacher_wrong": 9,
+          "both_wrong": 80,
+          "binary_disagreement": 33
+        },
+        {
+          "target": "OUTPUT:scale",
+          "support": 36,
+          "teacher": {
+            "tp": 11,
+            "fp": 25,
+            "fn": 25,
+            "f1": 0.3055555555555556
+          },
+          "student": {
+            "tp": 14,
+            "fp": 46,
+            "fn": 22,
+            "f1": 0.2916666666666667
+          },
+          "teacher_correct_student_wrong": 26,
+          "student_correct_teacher_wrong": 8,
+          "both_wrong": 42,
+          "binary_disagreement": 34
+        },
+        {
+          "target": "OUTPUT:set",
+          "support": 312,
+          "teacher": {
+            "tp": 223,
+            "fp": 140,
+            "fn": 89,
+            "f1": 0.6607407407407407
+          },
+          "student": {
+            "tp": 188,
+            "fp": 93,
+            "fn": 124,
+            "f1": 0.6340640809443507
+          },
+          "teacher_correct_student_wrong": 57,
+          "student_correct_teacher_wrong": 69,
+          "both_wrong": 160,
+          "binary_disagreement": 126
+        },
+        {
+          "target": "OUTPUT:simple",
+          "support": 643,
+          "teacher": {
+            "tp": 509,
+            "fp": 231,
+            "fn": 134,
+            "f1": 0.7360809833694866
+          },
+          "student": {
+            "tp": 488,
+            "fp": 190,
+            "fn": 155,
+            "f1": 0.7388342165026495
+          },
+          "teacher_correct_student_wrong": 74,
+          "student_correct_teacher_wrong": 94,
+          "both_wrong": 271,
+          "binary_disagreement": 168
+        },
+        {
+          "target": "OUTPUT:quality",
+          "support": 458,
+          "teacher": {
+            "tp": 378,
+            "fp": 177,
+            "fn": 80,
+            "f1": 0.7462981243830207
+          },
+          "student": {
+            "tp": 388,
+            "fp": 237,
+            "fn": 70,
+            "f1": 0.716528162511542
+          },
+          "teacher_correct_student_wrong": 95,
+          "student_correct_teacher_wrong": 45,
+          "both_wrong": 212,
+          "binary_disagreement": 140
+        }
+      ],
+      "quality_cohorts": {
+        "good_both_tp": 364,
+        "good_teacher_only_tp": 14,
+        "good_student_only_tp": 24,
+        "good_both_fn": 56,
+        "bad_both_tn": 2249,
+        "bad_teacher_only_fp": 21,
+        "bad_student_only_fp": 81,
+        "bad_both_fp": 156
+      },
+      "raw_ap_teacher": [
+        0.8198442697958108,
+        0.31613184876735123,
+        0.06633007263533264,
+        0.7169224609062461,
+        0.9265239061355116,
+        0.2826861991721613,
+        0.6345201239513634,
+        0.25748703033085346,
+        0.7246475118456145,
+        0.822942722966783,
+        0.8201616749470794
+      ],
+      "raw_ap_student": [
+        0.8083440038312856,
+        0.3172453542257763,
+        0.06818938698224059,
+        0.696282183437618,
+        0.9214445534067963,
+        0.3050524567533582,
+        0.6311405303311544,
+        0.21855398187072783,
+        0.72105952126385,
+        0.8056313833681216,
+        0.7976467229487609
+      ]
+    },
+    {
+      "outer": 1,
+      "seed": 43,
+      "held_ids_sha256": "37247e488cc322ede9c43b6bc3078f307dba89d819979681e7eee4cc6d37e268",
+      "teacher_vs_student": [
+        {
+          "target": "OUTPUT:abstract",
+          "support": 398,
+          "teacher": {
+            "tp": 345,
+            "fp": 117,
+            "fn": 53,
+            "f1": 0.8023255813953488
+          },
+          "student": {
+            "tp": 331,
+            "fp": 135,
+            "fn": 67,
+            "f1": 0.7662037037037037
+          },
+          "teacher_correct_student_wrong": 57,
+          "student_correct_teacher_wrong": 25,
+          "both_wrong": 145,
+          "binary_disagreement": 82
+        },
+        {
+          "target": "OUTPUT:artifacts",
+          "support": 145,
+          "teacher": {
+            "tp": 39,
+            "fp": 65,
+            "fn": 106,
+            "f1": 0.3132530120481928
+          },
+          "student": {
+            "tp": 57,
+            "fp": 120,
+            "fn": 88,
+            "f1": 0.35403726708074534
+          },
+          "teacher_correct_student_wrong": 78,
+          "student_correct_teacher_wrong": 41,
+          "both_wrong": 130,
+          "binary_disagreement": 119
+        },
+        {
+          "target": "OUTPUT:intersection",
+          "support": 36,
+          "teacher": {
+            "tp": 16,
+            "fp": 262,
+            "fn": 20,
+            "f1": 0.10191082802547771
+          },
+          "student": {
+            "tp": 8,
+            "fp": 61,
+            "fn": 28,
+            "f1": 0.1523809523809524
+          },
+          "teacher_correct_student_wrong": 13,
+          "student_correct_teacher_wrong": 206,
+          "both_wrong": 76,
+          "binary_disagreement": 219
+        },
+        {
+          "target": "OUTPUT:lowpoly",
+          "support": 369,
+          "teacher": {
+            "tp": 250,
+            "fp": 144,
+            "fn": 119,
+            "f1": 0.6553079947575361
+          },
+          "student": {
+            "tp": 206,
+            "fp": 104,
+            "fn": 163,
+            "f1": 0.6067746686303387
+          },
+          "teacher_correct_student_wrong": 74,
+          "student_correct_teacher_wrong": 70,
+          "both_wrong": 193,
+          "binary_disagreement": 144
+        },
+        {
+          "target": "OUTPUT:noisy",
+          "support": 850,
+          "teacher": {
+            "tp": 772,
+            "fp": 171,
+            "fn": 78,
+            "f1": 0.8611266034578918
+          },
+          "student": {
+            "tp": 752,
+            "fp": 162,
+            "fn": 98,
+            "f1": 0.8526077097505669
+          },
+          "teacher_correct_student_wrong": 59,
+          "student_correct_teacher_wrong": 48,
+          "both_wrong": 201,
+          "binary_disagreement": 107
+        },
+        {
+          "target": "OUTPUT:open",
+          "support": 182,
+          "teacher": {
+            "tp": 68,
+            "fp": 159,
+            "fn": 114,
+            "f1": 0.33251833740831294
+          },
+          "student": {
+            "tp": 75,
+            "fp": 207,
+            "fn": 107,
+            "f1": 0.3232758620689655
+          },
+          "teacher_correct_student_wrong": 98,
+          "student_correct_teacher_wrong": 57,
+          "both_wrong": 216,
+          "binary_disagreement": 155
+        },
+        {
+          "target": "OUTPUT:partial",
+          "support": 125,
+          "teacher": {
+            "tp": 67,
+            "fp": 31,
+            "fn": 58,
+            "f1": 0.600896860986547
+          },
+          "student": {
+            "tp": 68,
+            "fp": 47,
+            "fn": 57,
+            "f1": 0.5666666666666667
+          },
+          "teacher_correct_student_wrong": 24,
+          "student_correct_teacher_wrong": 9,
+          "both_wrong": 80,
+          "binary_disagreement": 33
+        },
+        {
+          "target": "OUTPUT:scale",
+          "support": 36,
+          "teacher": {
+            "tp": 11,
+            "fp": 25,
+            "fn": 25,
+            "f1": 0.3055555555555556
+          },
+          "student": {
+            "tp": 15,
+            "fp": 41,
+            "fn": 21,
+            "f1": 0.32608695652173914
+          },
+          "teacher_correct_student_wrong": 22,
+          "student_correct_teacher_wrong": 10,
+          "both_wrong": 40,
+          "binary_disagreement": 32
+        },
+        {
+          "target": "OUTPUT:set",
+          "support": 312,
+          "teacher": {
+            "tp": 223,
+            "fp": 140,
+            "fn": 89,
+            "f1": 0.6607407407407407
+          },
+          "student": {
+            "tp": 223,
+            "fp": 144,
+            "fn": 89,
+            "f1": 0.6568483063328424
+          },
+          "teacher_correct_student_wrong": 67,
+          "student_correct_teacher_wrong": 63,
+          "both_wrong": 166,
+          "binary_disagreement": 130
+        },
+        {
+          "target": "OUTPUT:simple",
+          "support": 643,
+          "teacher": {
+            "tp": 509,
+            "fp": 231,
+            "fn": 134,
+            "f1": 0.7360809833694866
+          },
+          "student": {
+            "tp": 451,
+            "fp": 150,
+            "fn": 192,
+            "f1": 0.72508038585209
+          },
+          "teacher_correct_student_wrong": 85,
+          "student_correct_teacher_wrong": 108,
+          "both_wrong": 257,
+          "binary_disagreement": 193
+        },
+        {
+          "target": "OUTPUT:quality",
+          "support": 458,
+          "teacher": {
+            "tp": 378,
+            "fp": 177,
+            "fn": 80,
+            "f1": 0.7462981243830207
+          },
+          "student": {
+            "tp": 380,
+            "fp": 237,
+            "fn": 78,
+            "f1": 0.7069767441860465
+          },
+          "teacher_correct_student_wrong": 100,
+          "student_correct_teacher_wrong": 42,
+          "both_wrong": 215,
+          "binary_disagreement": 142
+        }
+      ],
+      "quality_cohorts": {
+        "good_both_tp": 360,
+        "good_teacher_only_tp": 18,
+        "good_student_only_tp": 20,
+        "good_both_fn": 60,
+        "bad_both_tn": 2248,
+        "bad_teacher_only_fp": 22,
+        "bad_student_only_fp": 82,
+        "bad_both_fp": 155
+      },
+      "raw_ap_teacher": [
+        0.8198442697958108,
+        0.31613184876735123,
+        0.06633007263533264,
+        0.7169224609062461,
+        0.9265239061355116,
+        0.2826861991721613,
+        0.6345201239513634,
+        0.25748703033085346,
+        0.7246475118456145,
+        0.822942722966783,
+        0.8201616749470794
+      ],
+      "raw_ap_student": [
+        0.7940782944839637,
+        0.3156668057943219,
+        0.08287715904621294,
+        0.6892245658170584,
+        0.9227673030525553,
+        0.3050772543365686,
+        0.6386026941711512,
+        0.21017243517503353,
+        0.721286112623672,
+        0.8133996784078638,
+        0.796858094721107
+      ]
+    },
+    {
+      "outer": 2,
+      "seed": 42,
+      "held_ids_sha256": "cfca29821480c40ebb3b3877d1f7a0e8ff84985a4b097947918b99e97adb859e",
+      "teacher_vs_student": [
+        {
+          "target": "OUTPUT:abstract",
+          "support": 398,
+          "teacher": {
+            "tp": 344,
+            "fp": 108,
+            "fn": 54,
+            "f1": 0.8094117647058824
+          },
+          "student": {
+            "tp": 342,
+            "fp": 126,
+            "fn": 56,
+            "f1": 0.789838337182448
+          },
+          "teacher_correct_student_wrong": 52,
+          "student_correct_teacher_wrong": 32,
+          "both_wrong": 130,
+          "binary_disagreement": 84
+        },
+        {
+          "target": "OUTPUT:artifacts",
+          "support": 145,
+          "teacher": {
+            "tp": 68,
+            "fp": 140,
+            "fn": 77,
+            "f1": 0.38526912181303113
+          },
+          "student": {
+            "tp": 81,
+            "fp": 225,
+            "fn": 64,
+            "f1": 0.35920177383592017
+          },
+          "teacher_correct_student_wrong": 120,
+          "student_correct_teacher_wrong": 48,
+          "both_wrong": 169,
+          "binary_disagreement": 168
+        },
+        {
+          "target": "OUTPUT:intersection",
+          "support": 36,
+          "teacher": {
+            "tp": 6,
+            "fp": 40,
+            "fn": 30,
+            "f1": 0.14634146341463414
+          },
+          "student": {
+            "tp": 21,
+            "fp": 267,
+            "fn": 15,
+            "f1": 0.12962962962962962
+          },
+          "teacher_correct_student_wrong": 228,
+          "student_correct_teacher_wrong": 16,
+          "both_wrong": 54,
+          "binary_disagreement": 244
+        },
+        {
+          "target": "OUTPUT:lowpoly",
+          "support": 369,
+          "teacher": {
+            "tp": 271,
+            "fp": 172,
+            "fn": 98,
+            "f1": 0.6674876847290641
+          },
+          "student": {
+            "tp": 251,
+            "fp": 164,
+            "fn": 118,
+            "f1": 0.6403061224489796
+          },
+          "teacher_correct_student_wrong": 79,
+          "student_correct_teacher_wrong": 67,
+          "both_wrong": 203,
+          "binary_disagreement": 146
+        },
+        {
+          "target": "OUTPUT:noisy",
+          "support": 850,
+          "teacher": {
+            "tp": 759,
+            "fp": 170,
+            "fn": 91,
+            "f1": 0.8532883642495784
+          },
+          "student": {
+            "tp": 741,
+            "fp": 156,
+            "fn": 109,
+            "f1": 0.8483113909559244
+          },
+          "teacher_correct_student_wrong": 47,
+          "student_correct_teacher_wrong": 43,
+          "both_wrong": 218,
+          "binary_disagreement": 90
+        },
+        {
+          "target": "OUTPUT:open",
+          "support": 181,
+          "teacher": {
+            "tp": 56,
+            "fp": 109,
+            "fn": 125,
+            "f1": 0.3236994219653179
+          },
+          "student": {
+            "tp": 53,
+            "fp": 143,
+            "fn": 128,
+            "f1": 0.28116710875331563
+          },
+          "teacher_correct_student_wrong": 75,
+          "student_correct_teacher_wrong": 38,
+          "both_wrong": 196,
+          "binary_disagreement": 113
+        },
+        {
+          "target": "OUTPUT:partial",
+          "support": 125,
+          "teacher": {
+            "tp": 73,
+            "fp": 32,
+            "fn": 52,
+            "f1": 0.6347826086956522
+          },
+          "student": {
+            "tp": 80,
+            "fp": 44,
+            "fn": 45,
+            "f1": 0.642570281124498
+          },
+          "teacher_correct_student_wrong": 21,
+          "student_correct_teacher_wrong": 16,
+          "both_wrong": 68,
+          "binary_disagreement": 37
+        },
+        {
+          "target": "OUTPUT:scale",
+          "support": 35,
+          "teacher": {
+            "tp": 11,
+            "fp": 23,
+            "fn": 24,
+            "f1": 0.3188405797101449
+          },
+          "student": {
+            "tp": 13,
+            "fp": 37,
+            "fn": 22,
+            "f1": 0.3058823529411765
+          },
+          "teacher_correct_student_wrong": 18,
+          "student_correct_teacher_wrong": 6,
+          "both_wrong": 41,
+          "binary_disagreement": 24
+        },
+        {
+          "target": "OUTPUT:set",
+          "support": 312,
+          "teacher": {
+            "tp": 192,
+            "fp": 76,
+            "fn": 120,
+            "f1": 0.6620689655172414
+          },
+          "student": {
+            "tp": 175,
+            "fp": 69,
+            "fn": 137,
+            "f1": 0.6294964028776978
+          },
+          "teacher_correct_student_wrong": 40,
+          "student_correct_teacher_wrong": 30,
+          "both_wrong": 166,
+          "binary_disagreement": 70
+        },
+        {
+          "target": "OUTPUT:simple",
+          "support": 643,
+          "teacher": {
+            "tp": 488,
+            "fp": 206,
+            "fn": 155,
+            "f1": 0.7299925205684368
+          },
+          "student": {
+            "tp": 509,
+            "fp": 248,
+            "fn": 134,
+            "f1": 0.7271428571428571
+          },
+          "teacher_correct_student_wrong": 91,
+          "student_correct_teacher_wrong": 70,
+          "both_wrong": 291,
+          "binary_disagreement": 161
+        },
+        {
+          "target": "OUTPUT:quality",
+          "support": 457,
+          "teacher": {
+            "tp": 362,
+            "fp": 184,
+            "fn": 95,
+            "f1": 0.7218344965104686
+          },
+          "student": {
+            "tp": 341,
+            "fp": 191,
+            "fn": 116,
+            "f1": 0.6895854398382204
+          },
+          "teacher_correct_student_wrong": 102,
+          "student_correct_teacher_wrong": 74,
+          "both_wrong": 205,
+          "binary_disagreement": 176
+        }
+      ],
+      "quality_cohorts": {
+        "good_both_tp": 323,
+        "good_teacher_only_tp": 39,
+        "good_student_only_tp": 18,
+        "good_both_fn": 77,
+        "bad_both_tn": 2292,
+        "bad_teacher_only_fp": 56,
+        "bad_student_only_fp": 63,
+        "bad_both_fp": 128
+      },
+      "raw_ap_teacher": [
+        0.8177025933687755,
+        0.3315669806853952,
+        0.12006103911222203,
+        0.7514044810819546,
+        0.9291034214447752,
+        0.25723152443538944,
+        0.643684428040749,
+        0.22440734114570857,
+        0.7368686325402914,
+        0.8251196869079819,
+        0.7820370270746593
+      ],
+      "raw_ap_student": [
+        0.8128693357382533,
+        0.30334458256550934,
+        0.08888174748443488,
+        0.7155579183333869,
+        0.922693430923733,
+        0.2488274678492864,
+        0.6571372995575443,
+        0.22602671389982096,
+        0.7145225513749118,
+        0.8068579947640594,
+        0.7561342090858751
+      ]
+    },
+    {
+      "outer": 2,
+      "seed": 43,
+      "held_ids_sha256": "cfca29821480c40ebb3b3877d1f7a0e8ff84985a4b097947918b99e97adb859e",
+      "teacher_vs_student": [
+        {
+          "target": "OUTPUT:abstract",
+          "support": 398,
+          "teacher": {
+            "tp": 344,
+            "fp": 108,
+            "fn": 54,
+            "f1": 0.8094117647058824
+          },
+          "student": {
+            "tp": 347,
+            "fp": 137,
+            "fn": 51,
+            "f1": 0.7868480725623582
+          },
+          "teacher_correct_student_wrong": 57,
+          "student_correct_teacher_wrong": 31,
+          "both_wrong": 131,
+          "binary_disagreement": 88
+        },
+        {
+          "target": "OUTPUT:artifacts",
+          "support": 145,
+          "teacher": {
+            "tp": 68,
+            "fp": 140,
+            "fn": 77,
+            "f1": 0.38526912181303113
+          },
+          "student": {
+            "tp": 70,
+            "fp": 174,
+            "fn": 75,
+            "f1": 0.35989717223650386
+          },
+          "teacher_correct_student_wrong": 83,
+          "student_correct_teacher_wrong": 51,
+          "both_wrong": 166,
+          "binary_disagreement": 134
+        },
+        {
+          "target": "OUTPUT:intersection",
+          "support": 36,
+          "teacher": {
+            "tp": 6,
+            "fp": 40,
+            "fn": 30,
+            "f1": 0.14634146341463414
+          },
+          "student": {
+            "tp": 10,
+            "fp": 79,
+            "fn": 26,
+            "f1": 0.16
+          },
+          "teacher_correct_student_wrong": 52,
+          "student_correct_teacher_wrong": 17,
+          "both_wrong": 53,
+          "binary_disagreement": 69
+        },
+        {
+          "target": "OUTPUT:lowpoly",
+          "support": 369,
+          "teacher": {
+            "tp": 271,
+            "fp": 172,
+            "fn": 98,
+            "f1": 0.6674876847290641
+          },
+          "student": {
+            "tp": 259,
+            "fp": 171,
+            "fn": 110,
+            "f1": 0.6483103879849812
+          },
+          "teacher_correct_student_wrong": 81,
+          "student_correct_teacher_wrong": 70,
+          "both_wrong": 200,
+          "binary_disagreement": 151
+        },
+        {
+          "target": "OUTPUT:noisy",
+          "support": 850,
+          "teacher": {
+            "tp": 759,
+            "fp": 170,
+            "fn": 91,
+            "f1": 0.8532883642495784
+          },
+          "student": {
+            "tp": 743,
+            "fp": 160,
+            "fn": 107,
+            "f1": 0.8476896748431261
+          },
+          "teacher_correct_student_wrong": 45,
+          "student_correct_teacher_wrong": 39,
+          "both_wrong": 222,
+          "binary_disagreement": 84
+        },
+        {
+          "target": "OUTPUT:open",
+          "support": 181,
+          "teacher": {
+            "tp": 56,
+            "fp": 109,
+            "fn": 125,
+            "f1": 0.3236994219653179
+          },
+          "student": {
+            "tp": 44,
+            "fp": 119,
+            "fn": 137,
+            "f1": 0.2558139534883721
+          },
+          "teacher_correct_student_wrong": 64,
+          "student_correct_teacher_wrong": 42,
+          "both_wrong": 192,
+          "binary_disagreement": 106
+        },
+        {
+          "target": "OUTPUT:partial",
+          "support": 125,
+          "teacher": {
+            "tp": 73,
+            "fp": 32,
+            "fn": 52,
+            "f1": 0.6347826086956522
+          },
+          "student": {
+            "tp": 59,
+            "fp": 15,
+            "fn": 66,
+            "f1": 0.592964824120603
+          },
+          "teacher_correct_student_wrong": 19,
+          "student_correct_teacher_wrong": 22,
+          "both_wrong": 62,
+          "binary_disagreement": 41
+        },
+        {
+          "target": "OUTPUT:scale",
+          "support": 35,
+          "teacher": {
+            "tp": 11,
+            "fp": 23,
+            "fn": 24,
+            "f1": 0.3188405797101449
+          },
+          "student": {
+            "tp": 8,
+            "fp": 17,
+            "fn": 27,
+            "f1": 0.26666666666666666
+          },
+          "teacher_correct_student_wrong": 9,
+          "student_correct_teacher_wrong": 12,
+          "both_wrong": 35,
+          "binary_disagreement": 21
+        },
+        {
+          "target": "OUTPUT:set",
+          "support": 312,
+          "teacher": {
+            "tp": 192,
+            "fp": 76,
+            "fn": 120,
+            "f1": 0.6620689655172414
+          },
+          "student": {
+            "tp": 187,
+            "fp": 80,
+            "fn": 125,
+            "f1": 0.6459412780656304
+          },
+          "teacher_correct_student_wrong": 42,
+          "student_correct_teacher_wrong": 33,
+          "both_wrong": 163,
+          "binary_disagreement": 75
+        },
+        {
+          "target": "OUTPUT:simple",
+          "support": 643,
+          "teacher": {
+            "tp": 488,
+            "fp": 206,
+            "fn": 155,
+            "f1": 0.7299925205684368
+          },
+          "student": {
+            "tp": 533,
+            "fp": 325,
+            "fn": 110,
+            "f1": 0.7101932045303131
+          },
+          "teacher_correct_student_wrong": 146,
+          "student_correct_teacher_wrong": 72,
+          "both_wrong": 289,
+          "binary_disagreement": 218
+        },
+        {
+          "target": "OUTPUT:quality",
+          "support": 457,
+          "teacher": {
+            "tp": 362,
+            "fp": 184,
+            "fn": 95,
+            "f1": 0.7218344965104686
+          },
+          "student": {
+            "tp": 335,
+            "fp": 166,
+            "fn": 122,
+            "f1": 0.6993736951983298
+          },
+          "teacher_correct_student_wrong": 87,
+          "student_correct_teacher_wrong": 78,
+          "both_wrong": 201,
+          "binary_disagreement": 165
+        }
+      ],
+      "quality_cohorts": {
+        "good_both_tp": 320,
+        "good_teacher_only_tp": 42,
+        "good_student_only_tp": 15,
+        "good_both_fn": 80,
+        "bad_both_tn": 2310,
+        "bad_teacher_only_fp": 63,
+        "bad_student_only_fp": 45,
+        "bad_both_fp": 121
+      },
+      "raw_ap_teacher": [
+        0.8177025933687755,
+        0.3315669806853952,
+        0.12006103911222203,
+        0.7514044810819546,
+        0.9291034214447752,
+        0.25723152443538944,
+        0.643684428040749,
+        0.22440734114570857,
+        0.7368686325402914,
+        0.8251196869079819,
+        0.7820370270746593
+      ],
+      "raw_ap_student": [
+        0.8114390413599335,
+        0.29097358939932283,
+        0.08936149586385832,
+        0.7197258752951012,
+        0.922271788479082,
+        0.25474697895354453,
+        0.6797912142166223,
+        0.20865726601910417,
+        0.7169842093695195,
+        0.8109236475630031,
+        0.7614554801025271
+      ]
+    }
+  ],
+  "pooled": {
+    "42": {
+      "teacher_vs_student": [
+        {
+          "target": "OUTPUT:abstract",
+          "support": 1194,
+          "teacher": {
+            "tp": 1020,
+            "fp": 334,
+            "fn": 174,
+            "f1": 0.8006279434850864
+          },
+          "student": {
+            "tp": 967,
+            "fp": 331,
+            "fn": 227,
+            "f1": 0.776083467094703
+          },
+          "teacher_correct_student_wrong": 151,
+          "student_correct_teacher_wrong": 101,
+          "both_wrong": 407,
+          "binary_disagreement": 252
+        },
+        {
+          "target": "OUTPUT:artifacts",
+          "support": 435,
+          "teacher": {
+            "tp": 177,
+            "fp": 412,
+            "fn": 258,
+            "f1": 0.345703125
+          },
+          "student": {
+            "tp": 201,
+            "fp": 513,
+            "fn": 234,
+            "f1": 0.34986945169712796
+          },
+          "teacher_correct_student_wrong": 249,
+          "student_correct_teacher_wrong": 172,
+          "both_wrong": 498,
+          "binary_disagreement": 421
+        },
+        {
+          "target": "OUTPUT:intersection",
+          "support": 107,
+          "teacher": {
+            "tp": 28,
+            "fp": 350,
+            "fn": 79,
+            "f1": 0.1154639175257732
+          },
+          "student": {
+            "tp": 45,
+            "fp": 599,
+            "fn": 62,
+            "f1": 0.11984021304926765
+          },
+          "teacher_correct_student_wrong": 361,
+          "student_correct_teacher_wrong": 129,
+          "both_wrong": 300,
+          "binary_disagreement": 490
+        },
+        {
+          "target": "OUTPUT:lowpoly",
+          "support": 1107,
+          "teacher": {
+            "tp": 757,
+            "fp": 426,
+            "fn": 350,
+            "f1": 0.6611353711790393
+          },
+          "student": {
+            "tp": 695,
+            "fp": 428,
+            "fn": 412,
+            "f1": 0.6233183856502242
+          },
+          "teacher_correct_student_wrong": 246,
+          "student_correct_teacher_wrong": 182,
+          "both_wrong": 594,
+          "binary_disagreement": 428
+        },
+        {
+          "target": "OUTPUT:noisy",
+          "support": 2549,
+          "teacher": {
+            "tp": 2263,
+            "fp": 474,
+            "fn": 286,
+            "f1": 0.8562239878925464
+          },
+          "student": {
+            "tp": 2237,
+            "fp": 481,
+            "fn": 312,
+            "f1": 0.8494399088665274
+          },
+          "teacher_correct_student_wrong": 159,
+          "student_correct_teacher_wrong": 126,
+          "both_wrong": 634,
+          "binary_disagreement": 285
+        },
+        {
+          "target": "OUTPUT:open",
+          "support": 544,
+          "teacher": {
+            "tp": 209,
+            "fp": 510,
+            "fn": 335,
+            "f1": 0.3309580364212193
+          },
+          "student": {
+            "tp": 177,
+            "fp": 461,
+            "fn": 367,
+            "f1": 0.29949238578680204
+          },
+          "teacher_correct_student_wrong": 253,
+          "student_correct_teacher_wrong": 270,
+          "both_wrong": 575,
+          "binary_disagreement": 523
+        },
+        {
+          "target": "OUTPUT:partial",
+          "support": 376,
+          "teacher": {
+            "tp": 216,
+            "fp": 118,
+            "fn": 160,
+            "f1": 0.6084507042253521
+          },
+          "student": {
+            "tp": 221,
+            "fp": 137,
+            "fn": 155,
+            "f1": 0.6021798365122616
+          },
+          "teacher_correct_student_wrong": 65,
+          "student_correct_teacher_wrong": 51,
+          "both_wrong": 227,
+          "binary_disagreement": 116
+        },
+        {
+          "target": "OUTPUT:scale",
+          "support": 107,
+          "teacher": {
+            "tp": 40,
+            "fp": 88,
+            "fn": 67,
+            "f1": 0.3404255319148936
+          },
+          "student": {
+            "tp": 47,
+            "fp": 136,
+            "fn": 60,
+            "f1": 0.32413793103448274
+          },
+          "teacher_correct_student_wrong": 72,
+          "student_correct_teacher_wrong": 31,
+          "both_wrong": 124,
+          "binary_disagreement": 103
+        },
+        {
+          "target": "OUTPUT:set",
+          "support": 936,
+          "teacher": {
+            "tp": 662,
+            "fp": 388,
+            "fn": 274,
+            "f1": 0.6666666666666666
+          },
+          "student": {
+            "tp": 589,
+            "fp": 297,
+            "fn": 347,
+            "f1": 0.6465422612513722
+          },
+          "teacher_correct_student_wrong": 135,
+          "student_correct_teacher_wrong": 153,
+          "both_wrong": 509,
+          "binary_disagreement": 288
+        },
+        {
+          "target": "OUTPUT:simple",
+          "support": 1929,
+          "teacher": {
+            "tp": 1525,
+            "fp": 658,
+            "fn": 404,
+            "f1": 0.7417315175097277
+          },
+          "student": {
+            "tp": 1539,
+            "fp": 719,
+            "fn": 390,
+            "f1": 0.7351325531406735
+          },
+          "teacher_correct_student_wrong": 277,
+          "student_correct_teacher_wrong": 230,
+          "both_wrong": 832,
+          "binary_disagreement": 507
+        },
+        {
+          "target": "OUTPUT:quality",
+          "support": 1372,
+          "teacher": {
+            "tp": 1038,
+            "fp": 467,
+            "fn": 334,
+            "f1": 0.721584984358707
+          },
+          "student": {
+            "tp": 1065,
+            "fp": 591,
+            "fn": 307,
+            "f1": 0.7034346103038309
+          },
+          "teacher_correct_student_wrong": 287,
+          "student_correct_teacher_wrong": 190,
+          "both_wrong": 611,
+          "binary_disagreement": 477
+        }
+      ],
+      "quality_cohorts": {
+        "good_both_tp": 968,
+        "good_teacher_only_tp": 70,
+        "good_student_only_tp": 97,
+        "good_both_fn": 237,
+        "bad_both_tn": 6908,
+        "bad_teacher_only_fp": 93,
+        "bad_student_only_fp": 217,
+        "bad_both_fp": 374
+      },
+      "raw_ap_teacher": [
+        0.8205118482135645,
+        0.29531439724193576,
+        0.0813397252752023,
+        0.7320758323958274,
+        0.9253036662075156,
+        0.26789490847114267,
+        0.6378512671741022,
+        0.23786889257581895,
+        0.7328120405214419,
+        0.8249955814670447,
+        0.7968482488978773
+      ],
+      "raw_ap_student": [
+        0.8063532478008637,
+        0.2991408262724748,
+        0.07891306887068905,
+        0.703760492345158,
+        0.9202614626770883,
+        0.26848976830040333,
+        0.6481908875708835,
+        0.2257844271538571,
+        0.7247650767726457,
+        0.8113961967232215,
+        0.7757285390158704
+      ]
+    },
+    "43": {
+      "teacher_vs_student": [
+        {
+          "target": "OUTPUT:abstract",
+          "support": 1194,
+          "teacher": {
+            "tp": 1020,
+            "fp": 334,
+            "fn": 174,
+            "f1": 0.8006279434850864
+          },
+          "student": {
+            "tp": 969,
+            "fp": 351,
+            "fn": 225,
+            "f1": 0.7708830548926014
+          },
+          "teacher_correct_student_wrong": 161,
+          "student_correct_teacher_wrong": 93,
+          "both_wrong": 415,
+          "binary_disagreement": 254
+        },
+        {
+          "target": "OUTPUT:artifacts",
+          "support": 435,
+          "teacher": {
+            "tp": 177,
+            "fp": 412,
+            "fn": 258,
+            "f1": 0.345703125
+          },
+          "student": {
+            "tp": 176,
+            "fp": 362,
+            "fn": 259,
+            "f1": 0.3617677286742035
+          },
+          "teacher_correct_student_wrong": 190,
+          "student_correct_teacher_wrong": 239,
+          "both_wrong": 431,
+          "binary_disagreement": 429
+        },
+        {
+          "target": "OUTPUT:intersection",
+          "support": 107,
+          "teacher": {
+            "tp": 28,
+            "fp": 350,
+            "fn": 79,
+            "f1": 0.1154639175257732
+          },
+          "student": {
+            "tp": 26,
+            "fp": 199,
+            "fn": 81,
+            "f1": 0.1566265060240964
+          },
+          "teacher_correct_student_wrong": 93,
+          "student_correct_teacher_wrong": 242,
+          "both_wrong": 187,
+          "binary_disagreement": 335
+        },
+        {
+          "target": "OUTPUT:lowpoly",
+          "support": 1107,
+          "teacher": {
+            "tp": 757,
+            "fp": 426,
+            "fn": 350,
+            "f1": 0.6611353711790393
+          },
+          "student": {
+            "tp": 665,
+            "fp": 364,
+            "fn": 442,
+            "f1": 0.6226591760299626
+          },
+          "teacher_correct_student_wrong": 228,
+          "student_correct_teacher_wrong": 198,
+          "both_wrong": 578,
+          "binary_disagreement": 426
+        },
+        {
+          "target": "OUTPUT:noisy",
+          "support": 2549,
+          "teacher": {
+            "tp": 2263,
+            "fp": 474,
+            "fn": 286,
+            "f1": 0.8562239878925464
+          },
+          "student": {
+            "tp": 2226,
+            "fp": 468,
+            "fn": 323,
+            "f1": 0.8491321762349799
+          },
+          "teacher_correct_student_wrong": 149,
+          "student_correct_teacher_wrong": 118,
+          "both_wrong": 642,
+          "binary_disagreement": 267
+        },
+        {
+          "target": "OUTPUT:open",
+          "support": 544,
+          "teacher": {
+            "tp": 209,
+            "fp": 510,
+            "fn": 335,
+            "f1": 0.3309580364212193
+          },
+          "student": {
+            "tp": 155,
+            "fp": 401,
+            "fn": 389,
+            "f1": 0.2818181818181818
+          },
+          "teacher_correct_student_wrong": 217,
+          "student_correct_teacher_wrong": 272,
+          "both_wrong": 573,
+          "binary_disagreement": 489
+        },
+        {
+          "target": "OUTPUT:partial",
+          "support": 376,
+          "teacher": {
+            "tp": 216,
+            "fp": 118,
+            "fn": 160,
+            "f1": 0.6084507042253521
+          },
+          "student": {
+            "tp": 192,
+            "fp": 98,
+            "fn": 184,
+            "f1": 0.5765765765765766
+          },
+          "teacher_correct_student_wrong": 65,
+          "student_correct_teacher_wrong": 61,
+          "both_wrong": 217,
+          "binary_disagreement": 126
+        },
+        {
+          "target": "OUTPUT:scale",
+          "support": 107,
+          "teacher": {
+            "tp": 40,
+            "fp": 88,
+            "fn": 67,
+            "f1": 0.3404255319148936
+          },
+          "student": {
+            "tp": 35,
+            "fp": 89,
+            "fn": 72,
+            "f1": 0.30303030303030304
+          },
+          "teacher_correct_student_wrong": 50,
+          "student_correct_teacher_wrong": 44,
+          "both_wrong": 111,
+          "binary_disagreement": 94
+        },
+        {
+          "target": "OUTPUT:set",
+          "support": 936,
+          "teacher": {
+            "tp": 662,
+            "fp": 388,
+            "fn": 274,
+            "f1": 0.6666666666666666
+          },
+          "student": {
+            "tp": 643,
+            "fp": 368,
+            "fn": 293,
+            "f1": 0.6605033384694402
+          },
+          "teacher_correct_student_wrong": 152,
+          "student_correct_teacher_wrong": 153,
+          "both_wrong": 509,
+          "binary_disagreement": 305
+        },
+        {
+          "target": "OUTPUT:simple",
+          "support": 1929,
+          "teacher": {
+            "tp": 1525,
+            "fp": 658,
+            "fn": 404,
+            "f1": 0.7417315175097277
+          },
+          "student": {
+            "tp": 1471,
+            "fp": 670,
+            "fn": 458,
+            "f1": 0.7228501228501228
+          },
+          "teacher_correct_student_wrong": 322,
+          "student_correct_teacher_wrong": 256,
+          "both_wrong": 806,
+          "binary_disagreement": 578
+        },
+        {
+          "target": "OUTPUT:quality",
+          "support": 1372,
+          "teacher": {
+            "tp": 1038,
+            "fp": 467,
+            "fn": 334,
+            "f1": 0.721584984358707
+          },
+          "student": {
+            "tp": 1024,
+            "fp": 525,
+            "fn": 348,
+            "f1": 0.7011297500855871
+          },
+          "teacher_correct_student_wrong": 266,
+          "student_correct_teacher_wrong": 194,
+          "both_wrong": 607,
+          "binary_disagreement": 460
+        }
+      ],
+      "quality_cohorts": {
+        "good_both_tp": 951,
+        "good_teacher_only_tp": 87,
+        "good_student_only_tp": 73,
+        "good_both_fn": 261,
+        "bad_both_tn": 6946,
+        "bad_teacher_only_fp": 121,
+        "bad_student_only_fp": 179,
+        "bad_both_fp": 346
+      },
+      "raw_ap_teacher": [
+        0.8205118482135645,
+        0.29531439724193576,
+        0.0813397252752023,
+        0.7320758323958274,
+        0.9253036662075156,
+        0.26789490847114267,
+        0.6378512671741022,
+        0.23786889257581895,
+        0.7328120405214419,
+        0.8249955814670447,
+        0.7968482488978773
+      ],
+      "raw_ap_student": [
+        0.8007781938026414,
+        0.2932549180127122,
+        0.08392483714078518,
+        0.7017180930033344,
+        0.9208097011050685,
+        0.2656734887441776,
+        0.6538555557362958,
+        0.21866626347615822,
+        0.7240451421542076,
+        0.8142401507538227,
+        0.7778997804192824
+      ]
+    }
+  },
+  "config_sha256": "bb5bffd388fa7ed9b4ffb6ec056bfee991aa75f7e7a157dc6f8f66634afa2575",
+  "runner_sha256": "29a3b8f5312ebafc0f7daf4b01f7464e496175f505562d884f8b56324b2d7494",
+  "input_sha256": {
+    "scripts/analyze_kd_teacher_student_gap_r01.py": "29a3b8f5312ebafc0f7daf4b01f7464e496175f505562d884f8b56324b2d7494",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json": "d318973ebeb2fad599e52a3b01f64b727e76f75bc5e79ce73306fd884c0ee9b3",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/predictions.npz": "4466a693717b67a9ebb60a9f71caf0fa58739fe24502ad2b37124699368b7beb",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/results.json": "607686e75e3ea27c4a04388c1cdb2c55daf3bc64727e8306cf1fcb42dde1d024",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/COMPLETION_AUDIT.json": "4674b2f2083b8c91be02b6bff78499f75abfe2004dfd789fad1a92df9beed58e",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/predictions.npz": "b9a390d63ff62170c51542a8c5582969d36ff8d696555bc5daaf7926bf21be0f",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/results.json": "70f9598d3fb957ff7e2a4b4b64a096c898354d238e8b27dd15a090f1ff73739d",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/config.json": "ce6ce5596619f884dc2728432cf92f8f6561c2f8c9860052b87a4beed0e9edb3"
+  },
+  "seconds": 0.41911042900756,
+  "limitations": [
+    "No output replacement, blend, threshold refit, or training.",
+    "Teacher versus student differences conflate teacher capacity, seven source modalities, meta architecture, and distillation limits."
+  ]
+}

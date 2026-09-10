@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "producer_results_sha256": "03a9415d4734f2b23acf59a4d31f9fdfc6c1b3062dd1fd16001a40406dda36c3",
+  "canonical_rows": 8964,
+  "outer_seed_records_checked": 6,
+  "teacher_raw_is_saved_stack7_probability": true,
+  "manual_confusion_cohorts_ap_exact": true,
+  "pooled": {
+    "42": {
+      "quality_cohorts": {
+        "good_both_tp": 968,
+        "good_teacher_only_tp": 70,
+        "good_student_only_tp": 97,
+        "good_both_fn": 237,
+        "bad_both_tn": 6908,
+        "bad_teacher_only_fp": 93,
+        "bad_student_only_fp": 217,
+        "bad_both_fp": 374
+      },
+      "quality_teacher": {
+        "tp": 1038,
+        "fp": 467,
+        "fn": 334,
+        "f1": 0.721584984358707
+      },
+      "quality_student": {
+        "tp": 1065,
+        "fp": 591,
+        "fn": 307,
+        "f1": 0.7034346103038309
+      },
+      "mean_raw_ap_teacher": 0.5775287644037703,
+      "mean_raw_ap_student": 0.5693439994093777,
+      "quality_raw_ap_teacher": 0.7968482488978773,
+      "quality_raw_ap_student": 0.7757285390158704,
+      "teacher_correct_student_wrong_all_targets": 2255,
+      "student_correct_teacher_wrong_all_targets": 1635
+    },
+    "43": {
+      "quality_cohorts": {
+        "good_both_tp": 951,
+        "good_teacher_only_tp": 87,
+        "good_student_only_tp": 73,
+        "good_both_fn": 261,
+        "bad_both_tn": 6946,
+        "bad_teacher_only_fp": 121,
+        "bad_student_only_fp": 179,
+        "bad_both_fp": 346
+      },
+      "quality_teacher": {
+        "tp": 1038,
+        "fp": 467,
+        "fn": 334,
+        "f1": 0.721584984358707
+      },
+      "quality_student": {
+        "tp": 1024,
+        "fp": 525,
+        "fn": 348,
+        "f1": 0.7011297500855871
+      },
+      "mean_raw_ap_teacher": 0.5775287644037703,
+      "mean_raw_ap_student": 0.5686241931225896,
+      "quality_raw_ap_teacher": 0.7968482488978773,
+      "quality_raw_ap_student": 0.7778997804192824,
+      "teacher_correct_student_wrong_all_targets": 1893,
+      "student_correct_teacher_wrong_all_targets": 1870
+    }
+  },
+  "limitations": "Descriptive ensemble/student gap; no causal or achievable splice interpretation."
+}

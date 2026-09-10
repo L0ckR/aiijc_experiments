@@ -3623,9 +3623,44 @@
       "audit_status": "passed",
       "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/independent_audit/results.json",
       "independent_audit_sha256": "18622a2a519df1208132e3985ffb5f78a1afc6e051f5c3e4227b56e30ca0c15b"
+    },
+    {
+      "id": "20260910_kd_teacher_student_gap_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T06:30:26.029623+00:00",
+      "updated_at": "2026-09-10T06:36:17.929044+00:00",
+      "decision": "Descriptive teacher/student gap, not a recoverable gain. Teacher reduces false-good errors; original KD and planned matched controls retained.",
+      "report": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/experiment.json",
+      "audit_status": "passed",
+      "independent_audit": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/independent_audit/verification_r02.json",
+      "independent_audit_sha256": "9d932444e6c8eb056e55e04fafa923d1aa0099753f23472119999ca70c214685"
+    },
+    {
+      "id": "20260910_kd_next_capacity_review_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "decision": "Prepare one shaded-CLIP residual on exact current KD; no generic width/loss grid. One joint classifier, two visual encoders.",
+      "updated_at": "2026-09-10T06:34:09.718966+00:00",
+      "report": "experiments/baseline_and_other/reports/20260910_kd_next_capacity_review_r01/experiment.json"
+    },
+    {
+      "id": "20260910_nested_stack7_kd_shaded_residual_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "running",
+      "registered_at": "2026-09-10T06:38:22.040701+00:00",
+      "updated_at": "2026-09-10T06:40:02.831712+00:00",
+      "decision": "One fixed twelve-fit joint-classifier comparison. Both pooled full-score deltas must be positive to retain this recipe for further review; no automatic refit/submission, seed choice or defect splice.",
+      "report": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/experiment.json"
     }
   ],
-  "updated_at": "2026-09-10T06:17:10.971531+00:00",
+  "updated_at": "2026-09-10T06:40:02.831712+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -17336,6 +17371,22 @@
       "updated_at": "2026-09-10T06:17:10.971531+00:00",
       "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_good_weights_r01/independent_audit/results.json",
       "independent_audit_sha256": "18622a2a519df1208132e3985ffb5f78a1afc6e051f5c3e4227b56e30ca0c15b"
+    },
+    {
+      "id": "20260910_kd_teacher_student_gap_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/experiment.json",
+      "metric_source": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/output/results.json",
+      "metric_key": "pooled",
+      "score": null,
+      "decision": "Descriptive teacher/student gap, not a recoverable gain. Teacher reduces false-good errors; original KD and planned matched controls retained.",
+      "updated_at": "2026-09-10T06:36:17.929044+00:00",
+      "audit_status": "passed",
+      "independent_audit": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/independent_audit/verification_r02.json",
+      "independent_audit_sha256": "9d932444e6c8eb056e55e04fafa923d1aa0099753f23472119999ca70c214685"
     }
   ],
   "model_directories": [

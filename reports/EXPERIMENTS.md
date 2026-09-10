@@ -1568,3 +1568,15 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - KD compensated weights completed325.42s:13.882659/13.977721, trueKD deltas−.038973/+.112245. IndependentCPU audit registered 2026-09-10T06:14:01.207797+00:00, sourced66c00e57a34, config6e57a62e41d0,3testsPASS. Mixedseed result, no automatic escalation.
 
 - Compensated KD weighting independent audit PASS23.00s: six fullraw/binary exact, allmaps/calibration/manualmetrics verified; totalCI[−.121709,+.047732]/[+.017301,+.214246]. Bothseeds lose goodTP; rawqualityAP falls6/6. Keep small defect point gains and originalKD; no further exactweighting sweep.
+
+- [KD teacher/student gap](../experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/experiment.json): read-only per-target confusion, raw AP and quality cohorts registered 2026-09-10T06:30:26.029623+00:00; source29a3b8f5312e/configbb5bffd388fa. Same three outer held partitions, frozen predictions; no fits, thresholds or oracle splice.
+
+- Teacher/student gap completed0.419s: teacher−KD +0.331186/+0.387342, quality +0.181504/+0.204552 points. Teacher FP467 vs student591/525; teacher is not a recall or per-object upper bound. Read-only descriptive comparison, independent numerical audit pending.
+
+- [Adversarial CPU allocation](../experiments/baseline_and_other/reports/20260910_kd_next_capacity_review_r01/REVIEW.md): no repeated width512/general fusion sweep; one shaded residual on exact current KD proposed. This joint classifier requires two visual encoders. Design reviewed, no new model score.
+
+- Teacher/student gap numerical audit PASS: saved verifier independently matches all6outer/seed and both pooled counts/cohorts/AP. Initial unsaved-command audit retained separately; root read saved verification_r02 source before acceptance.
+
+- [Nested KD plus shaded residual](../experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/experiment.json): fixed12CPUfits registered 2026-09-10T06:38:22.040701+00:00; source8ecb4594b4eb/configf7f8f987920e. All12actual historical contracts and3CPUtests PASS. Exactzero KD control, one jointclassifier/two frozenencoders for shaded; no score yet.
+
+- KD shaded comparison running on CPU: PID1285457/session22096 verified 2026-09-10T06:40:02.831712+00:00. First zero40epoch endpoint exactly matches originalKD raw; first shaded fit started. GPU continuation1277011 independently runs finalseed43 last4 training.

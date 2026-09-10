@@ -1,0 +1,33 @@
+{
+  "id": "20260910_kd_teacher_student_gap_r01",
+  "report": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01",
+  "config_path": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/config.json",
+  "output": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/output",
+  "labels": "data/AIC_data/train.csv",
+  "splits": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json",
+  "teacher_predictions": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/predictions.npz",
+  "teacher_results": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/results.json",
+  "teacher_completion_audit": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/COMPLETION_AUDIT.json",
+  "student_predictions": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/predictions.npz",
+  "student_results": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/results.json",
+  "student_config": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/config.json",
+  "input_sha256": {
+    "scripts/analyze_kd_teacher_student_gap_r01.py": "29a3b8f5312ebafc0f7daf4b01f7464e496175f505562d884f8b56324b2d7494",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json": "d318973ebeb2fad599e52a3b01f64b727e76f75bc5e79ce73306fd884c0ee9b3",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/predictions.npz": "4466a693717b67a9ebb60a9f71caf0fa58739fe24502ad2b37124699368b7beb",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/results.json": "607686e75e3ea27c4a04388c1cdb2c55daf3bc64727e8306cf1fcb42dde1d024",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/evaluation/COMPLETION_AUDIT.json": "4674b2f2083b8c91be02b6bff78499f75abfe2004dfd789fad1a92df9beed58e",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/predictions.npz": "b9a390d63ff62170c51542a8c5582969d36ff8d696555bc5daaf7926bf21be0f",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/results.json": "70f9598d3fb957ff7e2a4b4b64a096c898354d238e8b27dd15a090f1ff73739d",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/config.json": "ce6ce5596619f884dc2728432cf92f8f6561c2f8c9860052b87a4beed0e9edb3"
+  },
+  "protocol": {
+    "scope": "read-only descriptive per-outer comparison; no fit, output splice, or threshold change",
+    "teacher": "Stack7 seven-source meta ensemble held predictions and its saved outer calibration",
+    "student": "frozen original KD student held predictions and separate saved outer calibration",
+    "comparisons": "target-wise confusion/complementarity, raw AP and quality good/bad cohorts across outer 0/1/2 and seeds42/43"
+  }
+}

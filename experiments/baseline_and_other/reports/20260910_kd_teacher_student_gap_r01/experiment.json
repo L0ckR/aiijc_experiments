@@ -1,0 +1,40 @@
+{
+  "id": "20260910_kd_teacher_student_gap_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "hypothesis": "Describe which targets and quality cohorts account for the frozen outer-safe Stack7 teacher versus current KD student gap, without presenting teacher behavior as an achievable student gain.",
+  "baseline_id": "20260910_nested_stack7_distill_r01",
+  "created_at": "2026-09-10T06:21:37.767223Z",
+  "updated_at": "2026-09-10T06:36:17.929044+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Descriptive teacher/student gap, not a recoverable gain. Teacher reduces false-good errors; original KD and planned matched controls retained.",
+  "protocol": {
+    "scope": "read-only descriptive per-outer comparison; no fit, output splice, or threshold change",
+    "teacher": "Stack7 seven-source meta ensemble held predictions and its saved outer calibration",
+    "student": "frozen original KD student held predictions and separate saved outer calibration",
+    "comparisons": "target-wise confusion/complementarity, raw AP and quality good/bad cohorts across outer 0/1/2 and seeds42/43"
+  },
+  "provenance": {
+    "runner": "scripts/analyze_kd_teacher_student_gap_r01.py",
+    "runner_sha256": "29a3b8f5312ebafc0f7daf4b01f7464e496175f505562d884f8b56324b2d7494",
+    "config_sha256": "bb5bffd388fa7ed9b4ffb6ec056bfee991aa75f7e7a157dc6f8f66634afa2575",
+    "test": "tests/test_analyze_kd_teacher_student_gap_r01.py",
+    "test_sha256": "d7ea599e3c7edc1f54761d89bc2b6b82ef26a4df64de7d2fbcac59a91d1fea7b",
+    "training": false
+  },
+  "artifacts": {
+    "config": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/config.json",
+    "command": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/command.txt",
+    "results": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/output/results.json",
+    "report": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/REPORT.md",
+    "independent_audit": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/independent_audit/verification_r02.json",
+    "independent_audit_source": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/independent_audit/audit.py"
+  },
+  "observations": [
+    "Gap quality points +.181504/+.204552; defects +.149683/+.182790; total +.331186/+.387342, teacher minus student.",
+    "Teacher TP1038 FP467; student42 TP1065 FP591; student43 TP1024 FP525. Independent saved-source numerical audit PASS."
+  ],
+  "registered_at": "2026-09-10T06:30:26.029623+00:00",
+  "audit_status": "passed"
+}

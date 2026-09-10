@@ -1,0 +1,58 @@
+{
+  "id": "20260910_nested_stack7_kd_shaded_residual_r01",
+  "family": "siglip",
+  "kind": "single",
+  "state": "active",
+  "execution_status": "running",
+  "decision": "One fixed twelve-fit joint-classifier comparison. Both pooled full-score deltas must be positive to retain this recipe for further review; no automatic refit/submission, seed choice or defect splice.",
+  "hypothesis": "A zero-initialized residual from frozen shaded-CLIP views adds complementary normal-map-derived signal to the exact current SigLIP Stack7-KD student.",
+  "baseline_id": "20260910_nested_stack7_distill_r01",
+  "created_at": "2026-09-10T06:35:18.991021+00:00",
+  "updated_at": "2026-09-10T06:40:02.831712+00:00",
+  "protocol": "Three original nested outer splits, seeds 42/43, arms zero/shaded, each with the original 40-epoch temperature-two Stack7 KD recipe. The zero arm must reproduce the original KD raw probabilities and binaries exactly. No encoder fitting or threshold/seed selection.",
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/config.json",
+    "command": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/command.txt",
+    "planned_output": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/output",
+    "planned_models": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_kd_shaded_residual_r01/models",
+    "root_preflight": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/root_preflight/results.json",
+    "metric_preflight": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/metric_review/PREFLIGHT.md",
+    "adversarial_design": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/adversarial_review/DESIGN.md",
+    "log": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/train.log"
+  },
+  "observations": [
+    "First o0 seed42 zero40epochs finished and passed exactoriginalKD raw assertion; subsequent shaded fit started.",
+    "All12 fits must finish beforecal/heldevaluation; no new score yet."
+  ],
+  "provenance": {
+    "source_sha256": {
+      "scripts/train_nested_stack7_kd_shaded_residual_r01.py": "8ecb4594b4eb3e0f4cf7fbe347cd2e45f1b11def132e2c794c1b17c6a30aeb5b",
+      "src/shaded_siglip_kd_residual_head.py": "d611bfb6e073bc1f7b66051c1145c36b34d0b59d0650f9b28e72b92784a3ed1e",
+      "tests/test_shaded_siglip_kd_residual_head.py": "0748335070adcfc1798b08e16d81559f72650b56bccb652a4fe835c24b7316b8"
+    },
+    "config_sha256": "f7f8f987920e0939184d3ef7be6a4fec8a2f60ad092437f39b5a8e04bbb90275",
+    "command": "PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/train_nested_stack7_kd_shaded_residual_r01.py --config experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/config.json",
+    "environment": {
+      "python": "3.12.11",
+      "torch": "2.14.0+cu130",
+      "numpy": "2.5.2",
+      "pandas": "3.0.5",
+      "scikit_learn": "1.9.0",
+      "cpu_threads": 4,
+      "gpu": "not used"
+    },
+    "path_exception": "Planned checkpoints use the external artifact directory /mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_kd_shaded_residual_r01/models; no local experiments/siglip/models directory will be created."
+  },
+  "registered_at": "2026-09-10T06:38:22.040701+00:00",
+  "review_resolution": [
+    "Root verified actual all12 original checkpoint contracts, exact sources/config/teacher/initial/orders and original run summary equality.",
+    "Zero bypasses branch; tests preserve RNG and clipped optimizer update. Enabled-branch test now avoids dropout false positives.",
+    "Candidate tests representation plus added capacity and joint optimization, not isolated shading information."
+  ],
+  "process": {
+    "pid": 1285457,
+    "session_id": 22096,
+    "verified_at": "2026-09-10T06:40:02.831712+00:00",
+    "evidence": "PID                  STARTED     ELAPSED COMMAND\n1285457 Thu Sep 10 09:38:21 2026       01:40 .venv/bin/python scripts/train_nested_stack7_kd_shaded_residual_r01.py --config experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/config.json"
+  }
+}
