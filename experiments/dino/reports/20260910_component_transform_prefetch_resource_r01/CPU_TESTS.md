@@ -1,0 +1,1 @@
+Three direct CPU tests PASS: preserved batch sizes [6,1,6,2] and visible-view order; four concurrent exact cache transforms bitwise equal to sequential float32 tensors; descriptor dtype mismatch rejected. Tests: tests/test_component_transform_prefetch.py. No GPU or labels used.

@@ -1,0 +1,30 @@
+{
+  "selection": "First3 lexicographically sorted IDs of lost_both_seeds, selected before opening images. Convenience sample only, no representativeness claim.",
+  "cohort_source": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/output/cohorts.csv",
+  "cohort_source_sha256": "ae4dfc6a5c8f364ed8212f6fcf4b03498bb3ad4365cf8c9a6c9d4b88ce54bcd6",
+  "method": "Direct visual inspection of original organizer six-view PNGs, unedited; no model inference or relabeling.",
+  "items": [
+    {
+      "item_id": "00882625-c1d0-4c07-aa26-0a97076360ee",
+      "image": "data/AIC_data/train/00882625-c1d0-4c07-aa26-0a97076360ee.png",
+      "image_sha256": "27b5d74e8233587c9be93d50802c03358a9e5d9c8fef8cd315cd248580636692",
+      "quality_label": 1,
+      "observation": "Виды показывают композицию из нескольких черепов на общей подставке. Один вид почти полностью занят ровной обратной стороной подставки. Визуальные многокомпонентность и плоскость сами по себе не объясняют метку дефекта; quality в исходной разметке равен1."
+    },
+    {
+      "item_id": "1cb1ae4a-f5bd-469d-8e40-dd598cf6e4c2",
+      "image": "data/AIC_data/train/1cb1ae4a-f5bd-469d-8e40-dd598cf6e4c2.png",
+      "image_sha256": "31c1675fa03e22d5ea922cf00937c95a5202bf23fcbbc81ad46fd05ca3c9f28c",
+      "quality_label": 1,
+      "observation": "Ветвящийся вытянутый объект, похожий на фрагмент рога или ветки; видны закрытые торцы. Малая толщина и низкое заполнение кадра не эквивалентны open/scale. По одним картинкам нельзя проверить топологическую замкнутость."
+    },
+    {
+      "item_id": "22f7343e-9f67-4669-88ae-3a791cbaa624",
+      "image": "data/AIC_data/train/22f7343e-9f67-4669-88ae-3a791cbaa624.png",
+      "image_sha256": "c98709307aa7ab5a684683466a276c46f8edcbc8fb3298053dce0bcd77723fda",
+      "quality_label": 1,
+      "observation": "Объект, похожий на открытый браслет или цилиндрический зажим: повторные стенки, зазор, петля/крепление и рельеф. По разметке good. Функциональные полости/зазоры и геометрические boundary-компоненты нельзя автоматически объявлять дефектом; назначение объекта здесь лишь визуальная гипотеза."
+    }
+  ],
+  "limitations": "Three observations only. Appearance cannot certify mesh topology or annotation correctness; labels remain unchanged."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "20260910_component_context_streaming_r02",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "The successfully smoke-validated r02 streaming descriptors can enter the predeclared matched component-context pipeline without changing the controller or head recipe.",
+  "baseline_id": "20260910_component_context_screen_r01",
+  "state": "active",
+  "execution_status": "running",
+  "created_at": "2026-09-09T23:59:14.471875+00:00",
+  "updated_at": "2026-09-10T00:02:38.548359+00:00",
+  "protocol": "Versioned controller using unchanged Astra controller source. Waits for r02 render and frozen extended-DINO dependency, then runs only r02 full streaming encoder and the matched unchanged head recipe.",
+  "provenance": {
+    "controller": "scripts/run_component_context_pipeline.py",
+    "controller_sha256": "6eaeca43d6a085ed0cd7ed3665c240c07f98e3189cf4eef4c5364aab203d9106",
+    "pipeline_config": "experiments/dino/reports/20260910_component_context_streaming_r02/pipeline_config.json",
+    "pipeline_config_sha256": "911903e668df26a8b0fb2a1ff8ae36a4c54e3490ca7d1ec35dea192f5048d81f",
+    "head_config": "experiments/dino/reports/20260910_component_context_streaming_r02/head_config.json",
+    "head_config_sha256": "0481dea20cff04ebe325c84f41d86d4aca27779b5133bf1664ebf54b249aaabd"
+  },
+  "artifacts": {
+    "resource_smoke_complete": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_streaming_r02_resource/complete.json",
+    "planned_pipeline_output": "experiments/dino/reports/20260910_component_context_streaming_r02/pipeline",
+    "launch": "experiments/dino/reports/20260910_component_context_streaming_r02/launch.json",
+    "pipeline_log": "experiments/dino/reports/20260910_component_context_streaming_r02/pipeline.log",
+    "streaming_config_r03": "experiments/dino/reports/20260910_component_context_streaming_r02/streaming_pipeline_config_r03.json",
+    "streaming_launch_r03": "experiments/dino/reports/20260910_component_context_streaming_r02/streaming_launch_r03.json",
+    "streaming_command_r03": "experiments/dino/reports/20260910_component_context_streaming_r02/streaming_command_r03.txt",
+    "streaming_log_r03": "experiments/dino/reports/20260910_component_context_streaming_r02/streaming_pipeline_r03.log"
+  },
+  "observations": [
+    "Prepared after r02 resource smoke completed. This config only repoints encoder/head inputs to r02; the controller and head source remain unchanged.",
+    "Full-mode controller launched only after prior controller and encoder PIDs were absent; stdin is DEVNULL and it owns a new session.",
+    "Corrected old waiting-controller invocation via separate registered streaming config_r03; no encoding/head fit occurred under the old controller."
+  ]
+}

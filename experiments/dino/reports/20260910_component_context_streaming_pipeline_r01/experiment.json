@@ -1,0 +1,59 @@
+{
+  "id": "20260910_component_context_streaming_pipeline_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "failed",
+  "baseline_id": "20260910_component_context_screen_r01",
+  "hypothesis": "Overlap label-blind streaming encoding with continuing CPU rendering without changing descriptors or head recipe.",
+  "created_at": "2026-09-09T23:50:23.169531+00:00",
+  "updated_at": "2026-09-09T23:59:23.440163+00:00",
+  "protocol": {
+    "seed": [
+      42,
+      43
+    ],
+    "fold": null,
+    "calibration": "unchanged head cal500",
+    "split": "unchanged1553/500/1021",
+    "metric": "unchanged fixed head comparison; controller only",
+    "change": "Wait only for completed extended DINO GPU process; start streaming encoder before full render completion. Require encoder subprocess exit0 + terminal encoder complete + terminal render complete before unchanged fixed head. Root alone stops old waiting controller before launch. No prefetch integration."
+  },
+  "provenance": {
+    "runner": "scripts/run_component_context_streaming_pipeline_r01.py",
+    "runner_sha256": "b1b4f57439cb0d3b649d84950cdd2429d41b214e7a4831af6b2349bf6a871d03",
+    "config_sha256": "4b001ebfcfb2094e69505a18c0f81e744a8a285704051c61ccf91f6a93298263",
+    "head_config_sha256": "8fdfbb035dda12107b330cc8493f10ab06f39bfc95677a8a63df68e72cb98026",
+    "input_sha256": {
+      "tests/test_component_pipeline.py": "812c73c79baff7f68bdfcbdc9160fe5b2bba39c1367730e37eefb1596c3a7549",
+      "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/config.json": "49f28e2275b4b8fcfeb5ff5f8d9c85b79bfb8ea6e1279a0f55f8d53c9b4e9d76",
+      "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/full_config_r02.json": "0bd21f1d7dd76bfa15e686317347c46f6e05caf1820b9c9883cb8fb3301a118d",
+      "scripts/extract_component_embeddings_screen.py": "447c46c9c852f54ecb784d446d104e551b37e53faf832fee4a97eb885e0c173d",
+      "scripts/train_component_context_screen.py": "634dad802314777ce5a0b8b6be26bef4a87c5e937836c6b92ab37793a3dfa2a5",
+      "src/component_context_head.py": "4e30ccfd69a35adc2bafdb96d69419bb78c3c90dcce1351337333a6e3e476dba",
+      "experiments/dino/reports/20260910_component_context_screen_r01/PREFIT_INDEPENDENT_AUDIT.md": "3d5c5472225aa0a760497cc8f96dc46fef1c55f66edd84e01a7b20cc0c0f96ef",
+      "experiments/dino/reports/20260910_component_context_screen_r01/resource/results.json": "bc5e582216d0c08f1e4e32b7520ea325a4d0c512d5a626a4a8cbec0842b83321",
+      "scripts/run_component_context_streaming_pipeline_r01.py": "b1b4f57439cb0d3b649d84950cdd2429d41b214e7a4831af6b2349bf6a871d03",
+      "tests/test_component_streaming_pipeline.py": "abe4d2b3a9a903068eace18757a58483c4022ee95b38b94e83eaf9cc667817b9",
+      "experiments/dino/reports/20260910_component_embedding_streaming_r01/config.json": "4b88e25c837c1bc993c1652ccb31ad30130a775e982b0a1e6d2e13ae4cc38400",
+      "scripts/extract_component_embeddings_streaming_r01.py": "f9727aa77f14723e1d67932dc49f1c464874a2a7c4cd09b630cd7357077767ba",
+      "experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/head_config.json": "8fdfbb035dda12107b330cc8493f10ab06f39bfc95677a8a63df68e72cb98026"
+    },
+    "command": ".venv/bin/python -u scripts/run_component_context_streaming_pipeline_r01.py --config experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/config.json > experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/train.log 2>&1"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/config.json",
+    "head_config": "experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/head_config.json",
+    "command": "experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/command.txt",
+    "readme": "experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/README.md",
+    "launch": "experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/launch.json",
+    "log": "experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/train.log",
+    "failure": "experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/pipeline/failure.json"
+  },
+  "observations": [
+    "Prepared, not launched. Root must stop old waiting controller before starting replacement.",
+    "Same fixed head output/model paths retained; no full head exists yet. Original configs/sources remain unchanged.",
+    "Replace our waiting orchestrator with reviewed streaming controller to overlap CPU and GPU; CPU producer untouched."
+  ],
+  "decision": "Preserved pre-first-item runtime failure: resource_descriptor_output/config schema mismatch. No head fitting or score; recovery is versioned r02."
+}

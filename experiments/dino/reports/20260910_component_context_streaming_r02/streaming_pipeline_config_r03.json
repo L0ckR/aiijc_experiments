@@ -1,0 +1,50 @@
+{
+  "output": "experiments/dino/reports/20260910_component_context_streaming_r02/streaming_pipeline_r03",
+  "render_output": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_own_sphere_screen_r01/full3074_r02",
+  "extended_output": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01",
+  "extended_config": "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/config.json",
+  "extended_pid": 1174549,
+  "extended_pid_start_ticks": "48455718",
+  "input_sha256": {
+    "scripts/run_component_context_pipeline.py": "6eaeca43d6a085ed0cd7ed3665c240c07f98e3189cf4eef4c5364aab203d9106",
+    "tests/test_component_pipeline.py": "812c73c79baff7f68bdfcbdc9160fe5b2bba39c1367730e37eefb1596c3a7549",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/config.json": "49f28e2275b4b8fcfeb5ff5f8d9c85b79bfb8ea6e1279a0f55f8d53c9b4e9d76",
+    "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/full_config_r02.json": "0bd21f1d7dd76bfa15e686317347c46f6e05caf1820b9c9883cb8fb3301a118d",
+    "scripts/extract_component_embeddings_screen.py": "447c46c9c852f54ecb784d446d104e551b37e53faf832fee4a97eb885e0c173d",
+    "scripts/train_component_context_screen.py": "634dad802314777ce5a0b8b6be26bef4a87c5e937836c6b92ab37793a3dfa2a5",
+    "src/component_context_head.py": "4e30ccfd69a35adc2bafdb96d69419bb78c3c90dcce1351337333a6e3e476dba",
+    "experiments/dino/reports/20260910_component_context_screen_r01/PREFIT_INDEPENDENT_AUDIT.md": "3d5c5472225aa0a760497cc8f96dc46fef1c55f66edd84e01a7b20cc0c0f96ef",
+    "experiments/dino/reports/20260910_component_context_screen_r01/resource/results.json": "bc5e582216d0c08f1e4e32b7520ea325a4d0c512d5a626a4a8cbec0842b83321",
+    "experiments/dino/reports/20260910_component_embedding_streaming_r02/full_config.json": "2f8369d75848eb34040da53804f86ad6237955617585e6d6ef330bda76d30aa7",
+    "experiments/dino/reports/20260910_component_context_streaming_r02/head_config.json": "0481dea20cff04ebe325c84f41d86d4aca27779b5133bf1664ebf54b249aaabd",
+    "scripts/extract_component_embeddings_streaming_r02.py": "c0d6454308ea14276b4027f4b9c17c802fd2eea2da6de437db9e6bd90a01d320",
+    "scripts/run_component_context_streaming_pipeline_r01.py": "b1b4f57439cb0d3b649d84950cdd2429d41b214e7a4831af6b2349bf6a871d03"
+  },
+  "stages": [
+    {
+      "name": "encoder",
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/extract_component_embeddings_streaming_r02.py",
+        "--config",
+        "experiments/dino/reports/20260910_component_embedding_streaming_r02/full_config.json"
+      ],
+      "result": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_streaming_r02/complete.json"
+    },
+    {
+      "name": "head",
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/train_component_context_screen.py",
+        "--config",
+        "experiments/dino/reports/20260910_component_context_streaming_r02/head_config.json",
+        "--mode",
+        "full"
+      ],
+      "result": "experiments/dino/reports/20260910_component_context_streaming_r02/full/results.json"
+    }
+  ],
+  "protocol": "Starts streaming encoder before full render completion using the reviewed streaming controller. Full head waits encoder terminal and render terminal. Same frozen r02 encoder and head configurations. Replaces mistakenly launched waiting-only controller; no model settings changed."
+}

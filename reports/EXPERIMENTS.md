@@ -1365,3 +1365,29 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - 20260910_dino_dense_depth_extended_r01: completed5890, all4known16rawreplaysmaxabs0/binariesexact; predictionsfrozenbeforelabels. Wholeall12 Δ−0.104826/−0.228020; all10defect-only Δ**+0.061982/+0.059774**, finalqualityexact; partial+scale Δ−0.006798/−0.001922. No recalibration, newsubset selection, or productionpromotion.
 
 - Extended5890 independent completion audit PASS: exact all8scores/AP/F1, checkpointseed/depth/train1553, calhashes and finalqualityisolation. All10defect CI95 seed42[+.006032,+.117732], seed43[−.004279,+.123313]; conditional on fixedmodels/recipes and reused label history. [Audit](../experiments/dino/reports/20260910_dino_dense_depth_extended_r01/independent_audit/REPORT.md).
+
+- [20260910_component_transform_prefetch_resource_r01](../experiments/dino/reports/20260910_component_transform_prefetch_resource_r01/experiment.json): prepared resource16 AB/BA comparison of ordered CPU transform prefetch; samepergroupGPUbatch boundaries/precision and exactdescriptorvalue/dtype parity. No labels/score. Existingqueuedencoder unchanged.
+
+- [20260910_dino_good_training_coverage_r01](../experiments/dino/reports/20260910_dino_good_training_coverage_r01/experiment.json): prepared fixed descriptive true-good transition cohorts; actualtrain1553-only DINO/SigLIP neighbors and13predeclaredgeometry columns. No model/threshold tuning or scoreclaim.
+
+- [20260910_component_embedding_streaming_r01](../experiments/dino/reports/20260910_component_embedding_streaming_r01/experiment.json): prepared, source/config/input pins verified; independent streaming/controller preflight PASS. Same descriptors and fixed head recipe, overlaps encoder with liveCPU rendering.
+
+- [20260910_component_context_streaming_pipeline_r01](../experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/experiment.json): prepared, source/config/input pins verified; independent streaming/controller preflight PASS. Same descriptors and fixed head recipe, overlaps encoder with liveCPU rendering.
+
+- [20260910_component_embedding_streaming_r02](../experiments/dino/reports/20260910_component_embedding_streaming_r02/experiment.json): prepared, all config/source/input pins checked before execution. Actual16item GPU smoke required before full streaming; preserves failedr01 evidence.
+
+- [20260910_dino_quality_component_diagnostic_r01](../experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/experiment.json): prepared, all config/source/input pins checked before execution. Fixed16 algebraic substitutions of rawquality/rawdefects/consistency/qualitythreshold; no refits, tuning or candidate scores.
+
+- 20260910_dino_good_training_coverage_r01: completed, independent audit PASS. Reference1553/234good; lostboth30/lostunion178/retainedboth452. Combined median goodtop10 fraction .25/.30/.50. Descriptive coverage association, no model gain. [Report](../experiments/dino/reports/20260910_dino_good_training_coverage_r01/REPORT.md).
+
+- [20260910_component_context_streaming_r02](../experiments/dino/reports/20260910_component_context_streaming_r02/experiment.json): prepared, actual r02 resource16 complete and independently audited; same classifier recipe, versioned output/model paths and input pointers. Full3074 streaming and terminal producer gates pinned.
+
+- [20260910_dino_quality_wholecohort_diagnostic_r01](../experiments/dino/reports/20260910_dino_quality_wholecohort_diagnostic_r01/experiment.json): prepared fixed all16 substitutions, whole5890 confusion counts/precision/recall, no score/ranking/selection. Parent artifacts immutable.
+
+- 20260910_component_transform_prefetch_resource_r01: completed; all descriptor values exact; resource16 AB/BA mean runtime8.1582→5.7604s. [Report](../experiments/dino/reports/20260910_component_transform_prefetch_resource_r01/REPORT.md).
+
+- 20260910_dino_quality_component_diagnostic_r01: completed; all16 quality factorial endpoints replay exact, no tuning/candidate selection. [Report](../experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/REPORT.md).
+
+- 20260910_dino_quality_wholecohort_diagnostic_r01: completed; all16 quality factorial endpoints replay exact, no tuning/candidate selection. [Report](../experiments/dino/reports/20260910_dino_quality_wholecohort_diagnostic_r01/REPORT.md).
+
+- Current component execution: failed streamingr01 and mistaken waiting-controller invocation preserved; r02 actual16-item GPU smoke independently passed. Reviewed streaming controller now runs encoder while CPU producer continues; same fixed head starts only after full terminal manifests. Runtime snapshot: experiments/dino/reports/20260910_component_context_streaming_r02/CURRENT_RUNTIME_SNAPSHOT.json.

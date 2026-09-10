@@ -1,0 +1,30 @@
+{
+  "id": "20260910_component_embedding_streaming_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Streaming validated render records into the already fixed component descriptor encoder overlaps GPU inference with ongoing CPU rendering without changing descriptor math or permitting partial publication.",
+  "baseline_id": "20260910_component_embedding_screen_r01",
+  "state": "historical",
+  "execution_status": "failed",
+  "created_at": "2026-09-09T23:50:16.028779+00:00",
+  "updated_at": "2026-09-09T23:59:23.440163+00:00",
+  "protocol": "Streaming label-blind component encoder. It imports unchanged read_render/component_descriptors from the pinned sequential encoder, preserving DINO-B336 math, six-view batching, transform, and precision. In manifest order it waits for each renderer record, retries only partial JSON reads, verifies item/NPZ/artifact SHA/mesh SHA/schema, and aborts on upstream producer failure or unexpected item failure. Final publication requires producer complete status, pins, ordered IDs, and every seen record/NPZ hash to agree. First16 descriptor arrays equal the registered resource; renderer masks are uint8 while the frozen helper converts slot_valid to bool internally.",
+  "provenance": {
+    "runner": "scripts/extract_component_embeddings_streaming_r01.py",
+    "runner_sha256": "f9727aa77f14723e1d67932dc49f1c464874a2a7c4cd09b630cd7357077767ba",
+    "config": "experiments/dino/reports/20260910_component_embedding_streaming_r01/config.json",
+    "config_sha256": "4b88e25c837c1bc993c1652ccb31ad30130a775e982b0a1e6d2e13ae4cc38400",
+    "sequential_math_source": "scripts/extract_component_embeddings_screen.py",
+    "sequential_math_source_sha256": "447c46c9c852f54ecb784d446d104e551b37e53faf832fee4a97eb885e0c173d"
+  },
+  "artifacts": {
+    "planned_output": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_streaming_r01",
+    "command": "experiments/dino/reports/20260910_component_embedding_streaming_r01/command.txt",
+    "render_output": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_own_sphere_screen_r01/full3074_r02",
+    "failure": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_streaming_r01/failure.json"
+  },
+  "observations": [
+    "Prepared only. The existing waiting component pipeline is untouched. No labels, head fit, or descriptor extraction has run."
+  ],
+  "decision": "Preserved pre-first-item runtime failure: resource_descriptor_output/config schema mismatch. No head fitting or score; recovery is versioned r02."
+}

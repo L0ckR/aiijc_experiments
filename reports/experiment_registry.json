@@ -2608,7 +2608,17 @@
       "workers": [
         1173712,
         1173713
-      ]
+      ],
+      "last_runtime_observation": {
+        "id": "20260910_component_own_sphere_screen_r01",
+        "pid": 1173644,
+        "proc_stat": "1173644 (python) S 1112891 1173644 1173644 0 -1 4194304 45097 576 0 0 523 76 0 0 20 0 3 0 48436653 1515380736 38905 18446744073709551615 4333568 29574376 140730444378928 0 0 0 0 16781312 2 0 0 0 17 11 0 0 0 0 0 23068672 29574376 321228800 140730444383740 140730444383907 140730444383907 140730444386279 0\n",
+        "command": ".venv/bin/python scripts/extract_component_own_sphere_screen_v2.py --config experiments/geometry/reports/20260910_component_own_sphere_screen_r01/full_config_r02.json",
+        "records": 2461,
+        "complete": false,
+        "failure": false,
+        "verified_at": "2026-09-10T00:08:50.189277+00:00"
+      }
     },
     {
       "id": "20260910_component_embedding_resource_r01",
@@ -2641,7 +2651,7 @@
       "id": "20260910_component_embedding_screen_r01",
       "family": "dino",
       "kind": "single",
-      "state": "queued",
+      "state": "historical",
       "execution_status": "prepared",
       "report": "experiments/dino/reports/20260910_component_embedding_screen_r01/experiment.json",
       "registered_at": "2026-09-09T23:06:17.825109+00:00",
@@ -2661,7 +2671,7 @@
       "pipeline_config": "experiments/dino/reports/20260910_component_context_screen_r01/pipeline_config.json",
       "pipeline_config_sha256": "d8bce4b481d3b92b0610cfa1425e10b2813fe4edfc9ac1a3b3415c697b777d74",
       "pipeline_source_sha256": "6eaeca43d6a085ed0cd7ed3665c240c07f98e3189cf4eef4c5364aab203d9106",
-      "decision": "Resource and independent preflight passed. Queued exactencoder→CPUheads after terminal fullrender and extendedDINO GPU exit; no score yet."
+      "decision": "Original sequential encoder never launched; superseded by exact-math streaming_r02. Frozen source/config remain valid."
     },
     {
       "id": "20260910_dino_dense_depth_transition_analysis_r01",
@@ -2750,7 +2760,8 @@
       "pipeline_config": "experiments/dino/reports/20260910_component_context_screen_r01/pipeline_config.json",
       "pipeline_config_sha256": "d8bce4b481d3b92b0610cfa1425e10b2813fe4edfc9ac1a3b3415c697b777d74",
       "pipeline_source_sha256": "6eaeca43d6a085ed0cd7ed3665c240c07f98e3189cf4eef4c5364aab203d9106",
-      "decision": "Resource and independent preflight passed. Queued exactencoder→CPUheads after terminal fullrender and extendedDINO GPU exit; no score yet."
+      "decision": "Original resource head passed; full recipe continues unchanged under versioned streaming_r02 output/config.",
+      "continuation": "20260910_component_context_streaming_r02"
     },
     {
       "id": "20260910_component_own_sphere_associations_r01",
@@ -2763,9 +2774,192 @@
       "draft_config": "experiments/geometry/reports/20260910_component_own_sphere_associations_r01/config_draft.json",
       "draft_config_sha256": "fee82a887ba0024a0850003b85a72ce996f98a8f52e0e4ca5a2f6442d23b0f85",
       "protocol": "Predeclared descriptive component geometry/visibility summaries: real groups, overflow, original area fractions, invisible groups, own-frame best-view occupancies, and original slot thinness. Compare label-positive vs negative distributions and fixed independent nested-stack7 outer-held FP/FN cohorts only; no feature thresholds, model fit, score, or causal claim."
+    },
+    {
+      "id": "20260910_component_transform_prefetch_resource_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_component_transform_prefetch_resource_r01/experiment.json",
+      "config": "experiments/dino/reports/20260910_component_transform_prefetch_resource_r01/config.json",
+      "config_sha256": "7d4603a7d411a5b4267f8b9f6eaa2004f0ac0fee3c554d6558fb06fd2eed3675",
+      "source_sha256": "ff93c4fcb9e0eb4ba1fee1515180595ecceefd8690c10b7b293f32e55d2172ba",
+      "registered_at": "2026-09-09T23:43:52.642106+00:00",
+      "protocol": {
+        "target": null,
+        "calibration": null,
+        "fold": null,
+        "seed": 42,
+        "split": "same fixed16 training IDs; no labels",
+        "metric": "resource timing and exact descriptor parity only; no classifier score",
+        "order": [
+          "sequential",
+          "prefetch4",
+          "prefetch4",
+          "sequential"
+        ],
+        "preprocessing": "same cache_transform, all original batch boundaries, frozen external DINO-B336/autocast/FP16 descriptor quantization",
+        "gates": "All descriptor values and dtypes exact vs sequential and original resource, except explicitly normalized slot_valid bool->uint8 and added object_available. Peak CUDA <=8GiB; timed resource <=240s."
+      },
+      "decision": "Resource parity PASS and observed speedup; integration requires separately reviewed version.",
+      "results": "experiments/dino/reports/20260910_component_transform_prefetch_resource_r01/output/results.json",
+      "completed_at": "2026-09-10T00:06:11.217478+00:00"
+    },
+    {
+      "id": "20260910_dino_good_training_coverage_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/experiment.json",
+      "config": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/config.json",
+      "config_sha256": "70d077915d31cccac247364ebef17b0a5cb46f8d018ebc13a26216a3649afe18",
+      "source_sha256": "31a282bdf0749f0a090495e2959bd9ee8155ff097a0007fc3cd6b43365e33c30",
+      "registered_at": "2026-09-09T23:52:47.459999+00:00",
+      "protocol": "Fixed true-good transition cohorts from extended5890 last4/all12 final binaries at seeds42/43. Primary lost-both, lost-either, retained-both; all four transitions per seed retained. References only actual1553 training IDs. Per-view L2 -> mean6 -> L2 separately DINO/SigLIP/equal concatenation. Report top10 good fraction, nearest good/bad cosine and gap, mean5good cosine; median/IQR/missingness for every fixed13geometry feature. No learned thresholds, model fitting, feature/subset selection or score claim.",
+      "results": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/output/results.json",
+      "decision": "Descriptive weaker training-good neighborhood coverage and seed-dependent recall losses; no model or threshold promotion."
+    },
+    {
+      "id": "20260910_component_embedding_streaming_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "failed",
+      "report": "experiments/dino/reports/20260910_component_embedding_streaming_r01/experiment.json",
+      "config": "experiments/dino/reports/20260910_component_embedding_streaming_r01/config.json",
+      "config_sha256": "4b88e25c837c1bc993c1652ccb31ad30130a775e982b0a1e6d2e13ae4cc38400",
+      "source_sha256": "f9727aa77f14723e1d67932dc49f1c464874a2a7c4cd09b630cd7357077767ba",
+      "registered_at": "2026-09-09T23:53:11.482959+00:00",
+      "protocol": "Streaming label-blind component encoder. It imports unchanged read_render/component_descriptors from the pinned sequential encoder, preserving DINO-B336 math, six-view batching, transform, and precision. In manifest order it waits for each renderer record, retries only partial JSON reads, verifies item/NPZ/artifact SHA/mesh SHA/schema, and aborts on upstream producer failure or unexpected item failure. Final publication requires producer complete status, pins, ordered IDs, and every seen record/NPZ hash to agree. First16 descriptor arrays equal the registered resource; renderer masks are uint8 while the frozen helper converts slot_valid to bool internally.",
+      "decision": "Preserved pre-first-item runtime failure: resource_descriptor_output/config schema mismatch. No head fitting or score; recovery is versioned r02."
+    },
+    {
+      "id": "20260910_component_context_streaming_pipeline_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "failed",
+      "report": "experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/experiment.json",
+      "config": "experiments/dino/reports/20260910_component_context_streaming_pipeline_r01/config.json",
+      "config_sha256": "4b001ebfcfb2094e69505a18c0f81e744a8a285704051c61ccf91f6a93298263",
+      "source_sha256": "b1b4f57439cb0d3b649d84950cdd2429d41b214e7a4831af6b2349bf6a871d03",
+      "registered_at": "2026-09-09T23:53:11.482959+00:00",
+      "protocol": "Wait only for completed extended DINO GPU process; start streaming encoder before full render completion. Require encoder subprocess exit0 + terminal encoder complete + terminal render complete before unchanged fixed head. Root alone stops old waiting controller before launch. No prefetch integration.",
+      "decision": "Preserved pre-first-item runtime failure: resource_descriptor_output/config schema mismatch. No head fitting or score; recovery is versioned r02."
+    },
+    {
+      "id": "20260910_component_embedding_streaming_r02",
+      "family": "dino",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "running",
+      "report": "experiments/dino/reports/20260910_component_embedding_streaming_r02/experiment.json",
+      "config_sha256": {
+        "resource_config.json": "a41ba422c29e9d4437b47dd33f906fde6c8e80964b62cc84d278641c76ea3b16",
+        "full_config.json": "2f8369d75848eb34040da53804f86ad6237955617585e6d6ef330bda76d30aa7"
+      },
+      "registered_at": "2026-09-09T23:57:21.033161+00:00",
+      "protocol": "Actual-schema r02 resource smoke: stream the first16 already-rendered full-r02 records with unchanged imported descriptor math, validate all descriptor arrays against registered resource except only resource-absent object_available, which is independently checked from render input. No labels/head fit. Then full r02 preserves the exact same source/config schema and adds terminal producer equality gate.",
+      "status_verified_at": "2026-09-10T00:06:11.217478+00:00",
+      "last_runtime_observation": {
+        "id": "20260910_component_embedding_streaming_r02",
+        "pid": 1184712,
+        "proc_stat": "1184712 (python) R 1184694 1184694 1184694 0 -1 4194304 464346 103 131 0 35620 2547 0 0 20 0 36 0 48778737 97333547008 429414 18446744073709551615 4333568 29574376 140722643859680 0 0 0 0 16781312 2 0 0 0 17 5 0 0 0 0 0 23068672 29574376 475500544 140722643863031 140722643863199 140722643863199 140722643865575 0\n",
+        "command": ".venv/bin/python -u scripts/extract_component_embeddings_streaming_r02.py --config experiments/dino/reports/20260910_component_embedding_streaming_r02/full_config.json",
+        "records": 560,
+        "complete": false,
+        "failure": false,
+        "verified_at": "2026-09-10T00:08:50.189277+00:00"
+      }
+    },
+    {
+      "id": "20260910_dino_quality_component_diagnostic_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/experiment.json",
+      "config_sha256": {
+        "config.json": "c4a52b3f83f27da2db8275c9ea23f2a42ff972231beb809d7d8aeb3a7b7146bd"
+      },
+      "registered_at": "2026-09-09T23:57:21.033161+00:00",
+      "protocol": {
+        "target": "quality lost-good cohorts90/118; all10 defects reported without ranking",
+        "split": "existing5890 extended rows; no new data or fit",
+        "seed": [
+          42,
+          43
+        ],
+        "fold": null,
+        "calibration": "Frozen existing cal500 recipes; no fitting",
+        "metric": null,
+        "estimands": "All16 factorial substitutions over raw quality / raw ten defects / (alpha,rule) / quality threshold. Counts remaining good and continuous margins within outcome-selected lost cohorts. Exact0000/1111 reconstruction required before label read."
+      },
+      "results": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/output/results.json",
+      "decision": null,
+      "completed_at": "2026-09-10T00:06:11.217478+00:00"
+    },
+    {
+      "id": "20260910_component_context_streaming_r02",
+      "family": "dino",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "running",
+      "report": "experiments/dino/reports/20260910_component_context_streaming_r02/experiment.json",
+      "config": "experiments/dino/reports/20260910_component_context_streaming_r02/pipeline_config.json",
+      "config_sha256": "911903e668df26a8b0fb2a1ff8ae36a4c54e3490ca7d1ec35dea192f5048d81f",
+      "head_config_sha256": "0481dea20cff04ebe325c84f41d86d4aca27779b5133bf1664ebf54b249aaabd",
+      "registered_at": "2026-09-10T00:00:37.270056+00:00",
+      "protocol": "Versioned controller using unchanged Astra controller source. Waits for r02 render and frozen extended-DINO dependency, then runs only r02 full streaming encoder and the matched unchanged head recipe.",
+      "streaming_revision": {
+        "config": "experiments/dino/reports/20260910_component_context_streaming_r02/streaming_pipeline_config_r03.json",
+        "config_sha256": "40e3fc2a2f4b3eb6a7dc00f4143454da82c7fda2188ef231078d2d139649f331",
+        "runner": "scripts/run_component_context_streaming_pipeline_r01.py",
+        "runner_sha256": "b1b4f57439cb0d3b649d84950cdd2429d41b214e7a4831af6b2349bf6a871d03",
+        "registered_at": "2026-09-10T00:02:38.548359+00:00"
+      },
+      "status_verified_at": "2026-09-10T00:06:11.217478+00:00"
+    },
+    {
+      "id": "20260910_dino_quality_wholecohort_diagnostic_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_dino_quality_wholecohort_diagnostic_r01/experiment.json",
+      "config": "experiments/dino/reports/20260910_dino_quality_wholecohort_diagnostic_r01/config.json",
+      "config_sha256": "17df7689fc3b223cc14d0878a815c1509335042b0225886788bf419a5725a80b",
+      "registered_at": "2026-09-10T00:03:04.005274+00:00",
+      "protocol": {
+        "seed": [
+          42,
+          43
+        ],
+        "fold": null,
+        "calibration": "frozen parent recipes; no fitting",
+        "split": "all existing5890 extended IDs,901good4989bad",
+        "metric": "TP/FP/FN/TN, precision, recall only; no contest score or ranking",
+        "factors": [
+          "raw_quality",
+          "raw_defects10",
+          "alpha_rule",
+          "quality_threshold"
+        ],
+        "predeclared_comparisons": {
+          "0001": "old adjustedP plus new threshold",
+          "1110": "new adjustedP plus old threshold",
+          "1100": "new rawP plus entire old calibration"
+        },
+        "limits": "All16 retained; no combination selection, causal attribution or new validation claim."
+      },
+      "results": "experiments/dino/reports/20260910_dino_quality_wholecohort_diagnostic_r01/output/results.json",
+      "decision": null,
+      "completed_at": "2026-09-10T00:06:11.217478+00:00"
     }
   ],
-  "updated_at": "2026-09-09T23:37:27.116308+00:00",
+  "updated_at": "2026-09-10T00:08:50.189277+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -15768,6 +15962,119 @@
           ]
         }
       ]
+    },
+    {
+      "id": "20260910_dino_good_training_coverage_r01",
+      "source": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/output/results.json",
+      "source_sha256": "b8255b5bb6ca9daba91d284fe8ca4abce55d9917c3ca86669623693bf4ceb4ce",
+      "protocol": "Fixed true-good transition cohorts from extended5890 last4/all12 final binaries at seeds42/43. Primary lost-both, lost-either, retained-both; all four transitions per seed retained. References only actual1553 training IDs. Per-view L2 -> mean6 -> L2 separately DINO/SigLIP/equal concatenation. Report top10 good fraction, nearest good/bad cosine and gap, mean5good cosine; median/IQR/missingness for every fixed13geometry feature. No learned thresholds, model fitting, feature/subset selection or score claim.",
+      "cohorts": {
+        "all_extended_good": 901,
+        "seed42_lost": 90,
+        "seed42_retained": 551,
+        "seed42_recovered": 26,
+        "seed42_persistent_miss": 234,
+        "seed43_lost": 118,
+        "seed43_retained": 501,
+        "seed43_recovered": 21,
+        "seed43_persistent_miss": 261,
+        "lost_both_seeds": 30,
+        "lost_either_seed": 178,
+        "retained_both_seeds": 452
+      },
+      "reference_rows": 1553,
+      "reference_good": 234,
+      "score": null,
+      "decision": "Descriptive weaker training-good neighborhood coverage and seed-dependent recall losses; no model or threshold promotion.",
+      "independent_audit": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/independent_audit/results.json",
+      "independent_audit_sha256": "129506d11156a5b36be5c4f36889a454d87eab97d2d0859e35d81de158dd4157",
+      "audit_status": "PASS"
+    },
+    {
+      "id": "20260910_component_transform_prefetch_resource_r01",
+      "source": "experiments/dino/reports/20260910_component_transform_prefetch_resource_r01/output/results.json",
+      "source_sha256": "69f4c4695954182533c6ad52e692bd54186a2d4ca603484d02139e062749a844",
+      "protocol": {
+        "target": null,
+        "calibration": null,
+        "fold": null,
+        "seed": 42,
+        "split": "same fixed16 training IDs; no labels",
+        "metric": "resource timing and exact descriptor parity only; no classifier score",
+        "order": [
+          "sequential",
+          "prefetch4",
+          "prefetch4",
+          "sequential"
+        ],
+        "preprocessing": "same cache_transform, all original batch boundaries, frozen external DINO-B336/autocast/FP16 descriptor quantization",
+        "gates": "All descriptor values and dtypes exact vs sequential and original resource, except explicitly normalized slot_valid bool->uint8 and added object_available. Peak CUDA <=8GiB; timed resource <=240s."
+      },
+      "score": null,
+      "decision": "Resource parity PASS and observed speedup; integration requires separately reviewed version.",
+      "metric_source": "experiments/dino/reports/20260910_component_transform_prefetch_resource_r01/output/results.json",
+      "metric_key": "records",
+      "execution_status": "completed"
+    },
+    {
+      "id": "20260910_dino_quality_component_diagnostic_r01",
+      "source": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/output/results.json",
+      "source_sha256": "bde81cbf7f4b4387979dd0c12423dca2a4690cc85a6386cbfcefc411bef2214e",
+      "protocol": {
+        "target": "quality lost-good cohorts90/118; all10 defects reported without ranking",
+        "split": "existing5890 extended rows; no new data or fit",
+        "seed": [
+          42,
+          43
+        ],
+        "fold": null,
+        "calibration": "Frozen existing cal500 recipes; no fitting",
+        "metric": null,
+        "estimands": "All16 factorial substitutions over raw quality / raw ten defects / (alpha,rule) / quality threshold. Counts remaining good and continuous margins within outcome-selected lost cohorts. Exact0000/1111 reconstruction required before label read."
+      },
+      "score": null,
+      "decision": null,
+      "metric_source": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/output/results.json",
+      "metric_key": "records",
+      "execution_status": "completed",
+      "independent_audit": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/independent_audit/results.json",
+      "independent_audit_sha256": "1c3b8be449bb09469597278ca05118c3c4592230b3cc07caa343e9bbaa2e8ab3",
+      "audit_status": "PASS"
+    },
+    {
+      "id": "20260910_dino_quality_wholecohort_diagnostic_r01",
+      "source": "experiments/dino/reports/20260910_dino_quality_wholecohort_diagnostic_r01/output/results.json",
+      "source_sha256": "9a6403c1acaf44b7b7bddea66c283765426b431e54008860d41089287f22bff8",
+      "protocol": {
+        "seed": [
+          42,
+          43
+        ],
+        "fold": null,
+        "calibration": "frozen parent recipes; no fitting",
+        "split": "all existing5890 extended IDs,901good4989bad",
+        "metric": "TP/FP/FN/TN, precision, recall only; no contest score or ranking",
+        "factors": [
+          "raw_quality",
+          "raw_defects10",
+          "alpha_rule",
+          "quality_threshold"
+        ],
+        "predeclared_comparisons": {
+          "0001": "old adjustedP plus new threshold",
+          "1110": "new adjustedP plus old threshold",
+          "1100": "new rawP plus entire old calibration"
+        },
+        "limits": "All16 retained; no combination selection, causal attribution or new validation claim."
+      },
+      "score": null,
+      "decision": null,
+      "metric_source": "experiments/dino/reports/20260910_dino_quality_wholecohort_diagnostic_r01/output/results.json",
+      "metric_key": "records",
+      "execution_status": "completed",
+      "independent_audit": "experiments/dino/reports/20260910_dino_quality_wholecohort_diagnostic_r01/independent_audit/results.json",
+      "independent_audit_sha256": "534302f4179fe768ad8e005351ae505b2715fcb1be1ddfe04d84f8ceb85d0920",
+      "audit_status": "PASS"
     }
   ],
   "model_directories": [

@@ -1,0 +1,63 @@
+{
+  "id": "20260910_dino_quality_component_diagnostic_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-09T23:56:30.265726+00:00",
+  "updated_at": "2026-09-10T00:08:50.189277+00:00",
+  "baseline_id": "20260910_dino_dense_depth_extended_r01",
+  "hypothesis": "Describe whether lost-good decisions follow raw quality changes, raw defect consistency, or saved calibration differences using fixed algebraic substitutions.",
+  "protocol": {
+    "target": "quality lost-good cohorts90/118; all10 defects reported without ranking",
+    "split": "existing5890 extended rows; no new data or fit",
+    "seed": [
+      42,
+      43
+    ],
+    "fold": null,
+    "calibration": "Frozen existing cal500 recipes; no fitting",
+    "metric": null,
+    "estimands": "All16 factorial substitutions over raw quality / raw ten defects / (alpha,rule) / quality threshold. Counts remaining good and continuous margins within outcome-selected lost cohorts. Exact0000/1111 reconstruction required before label read."
+  },
+  "provenance": {
+    "runner": "scripts/diagnose_dino_quality_components.py",
+    "source_sha256": "7b4caaca76e16fdb2126f8c56ee0e65781ee54be973f7d082fd37f3b509d6c07",
+    "config_sha256": "c4a52b3f83f27da2db8275c9ea23f2a42ff972231beb809d7d8aeb3a7b7146bd",
+    "input_sha256": {
+      "scripts/diagnose_dino_quality_components.py": "7b4caaca76e16fdb2126f8c56ee0e65781ee54be973f7d082fd37f3b509d6c07",
+      "tests/test_dino_quality_components.py": "3c901f84c925a90ab242762c7cad1226dbd729d4fac404909f3e21ca691c2325",
+      "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+      "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+      "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+      "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+      "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json": "f8277ba3fa769235ec8545098387bdf6acad295cbcc903c3126b815f363baf16",
+      "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/predictions_complete.json": "6656839ebaacfe478499dc858070902ff24ba9745a778aa61c44e312e72a937f",
+      "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth4_seed42_predictions.npz": "0550ca3ed7420340af7ceec467adf34cfa28016cf4407630929c0792ff859c96",
+      "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_calibration.json": "d9f097d138c05c0fc37505116aed4dce08c34d912188e34dff97d8d55e1c2be5",
+      "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth12_seed42_predictions.npz": "2da276ba09717c173f009d365200e6f364c994b7a14372b8942a142c4978a69a",
+      "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed42_calibration.json": "42e27ccc45d78ab32c3b8f42d3215f42f6bfb0b3c8e1af26a3bd1f25965026ce",
+      "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth4_seed43_predictions.npz": "b9237247a3815ec17cb4788632410bf5082e23525de88f904eab3c8a0e8d2442",
+      "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_calibration.json": "e88e876dc9f2f6099f980cd31f099efa94e24f88497028bcf85544a60ebf1461",
+      "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth12_seed43_predictions.npz": "4e64c0eab1b38d71b48fae27e878551b4960461e9c1e398548a9de421c04143c",
+      "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed43_calibration.json": "c0b2ddd356f0df03e3be431d3182253af4cac458efa18e8938ed0348edfac822"
+    },
+    "command": ".venv/bin/python scripts/diagnose_dino_quality_components.py --config experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/config.json"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/config.json",
+    "command": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/command.txt",
+    "protocol": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/PROTOCOL.md",
+    "tests": "tests/test_dino_quality_components.py",
+    "results": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/output/results.json",
+    "report": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/REPORT.md",
+    "completion_audit": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/completion_audit.json",
+    "independent_audit": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/independent_audit/results.json",
+    "independent_audit_report": "experiments/dino/reports/20260910_dino_quality_component_diagnostic_r01/independent_audit/REPORT.md"
+  },
+  "observations": [
+    "Four full5890 binary reconstructions exact;16fixed factorial combinations on90/118lost-good cohorts.",
+    "Old adjusted probability plus new threshold leaves33/49good; new adjusted probability plus old threshold leaves73/87good.",
+    "Outcome-selected descriptive counterfactuals with interactions; no fitting, score or candidate."
+  ]
+}

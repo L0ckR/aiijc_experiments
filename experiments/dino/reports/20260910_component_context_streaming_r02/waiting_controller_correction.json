@@ -1,0 +1,21 @@
+{
+  "at": "2026-09-10T00:02:38.548359+00:00",
+  "old_pid": 1184341,
+  "old_command": [
+    ".venv/bin/python",
+    "-u",
+    "scripts/run_component_context_pipeline.py",
+    "--config",
+    "experiments/dino/reports/20260910_component_context_streaming_r02/pipeline_config.json"
+  ],
+  "old_progress": {
+    "status": "waiting",
+    "dependencies": [
+      "full3074 render",
+      "extended DINO GPU exit"
+    ],
+    "started_at": "2026-09-10T00:01:13.116184+00:00"
+  },
+  "old_proc_stat": "1184341 (python) S 1112890 1184341 1184341 0 -1 4194304 2130 0 0 0 10 5 0 0 20 0 1 0 48770159 36720640 4441 18446744073709551615 4333568 29574376 140735594209952 0 0 0 0 16781312 2 1 0 0 17 11 0 0 0 0 0 23068672 29574376 276701184 140735594214913 140735594215071 140735594215071 140735594217447 0\n",
+  "reason": "Wrong old waiting-only controller was invoked; replace with already reviewed streaming controller. CPU producer continues; encoder and head not started."
+}

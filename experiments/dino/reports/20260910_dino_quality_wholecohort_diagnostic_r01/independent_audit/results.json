@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "primary_results_sha256": "9a6403c1acaf44b7b7bddea66c283765426b431e54008860d41089287f22bff8",
+  "input_hashes_exact": true,
+  "rows": 5890,
+  "quality_positive": 901,
+  "quality_negative": 4989,
+  "records_replayed": 32,
+  "all16_exact_per_seed": true,
+  "saved_endpoint_binaries_exact": {
+    "seed42_depth4": true,
+    "seed42_depth12": true,
+    "seed43_depth4": true,
+    "seed43_depth12": true
+  },
+  "factor_order": [
+    "raw_quality",
+    "raw_defects10",
+    "alpha_rule",
+    "quality_threshold"
+  ],
+  "bit_semantics": "0 selects depth4; 1 selects depth12",
+  "contrasts": {
+    "42": {
+      "0001_minus_0000": {
+        "tp": -123,
+        "fp": -164,
+        "fn": 123,
+        "tn": 164
+      },
+      "1110_minus_1111": {
+        "tp": 155,
+        "fp": 618,
+        "fn": -155,
+        "tn": -618
+      },
+      "1100_minus_0000": {
+        "tp": 29,
+        "fp": 87,
+        "fn": -29,
+        "tn": -87
+      }
+    },
+    "43": {
+      "0001_minus_0000": {
+        "tp": -109,
+        "fp": -162,
+        "fn": 109,
+        "tn": 162
+      },
+      "1110_minus_1111": {
+        "tp": 128,
+        "fp": 211,
+        "fn": -128,
+        "tn": -211
+      },
+      "1100_minus_0000": {
+        "tp": 20,
+        "fp": 39,
+        "fn": -20,
+        "tn": -39
+      }
+    }
+  },
+  "interpretation": "Fixed algebraic diagnostic on reused labels; no fitting, selection, candidate score, or causal estimate."
+}

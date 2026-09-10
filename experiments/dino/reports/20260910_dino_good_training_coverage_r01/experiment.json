@@ -1,0 +1,58 @@
+{
+  "id": "20260910_dino_good_training_coverage_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Test whether newly lost true-good examples have poorer actual training-good visual coverage and distinct fixed geometry distributions.",
+  "baseline_id": "20260910_dino_dense_depth_extended_r01",
+  "created_at": "2026-09-09T23:52:47.459999+00:00",
+  "updated_at": "2026-09-10T00:08:50.189277+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": "Fixed true-good transition cohorts from extended5890 last4/all12 final binaries at seeds42/43. Primary lost-both, lost-either, retained-both; all four transitions per seed retained. References only actual1553 training IDs. Per-view L2 -> mean6 -> L2 separately DINO/SigLIP/equal concatenation. Report top10 good fraction, nearest good/bad cosine and gap, mean5good cosine; median/IQR/missingness for every fixed13geometry feature. No learned thresholds, model fitting, feature/subset selection or score claim.",
+  "provenance": {
+    "commit": "b3869ffbed65d0595e341868e8cd125d5cd85c98",
+    "runner": "scripts/analyze_dino_good_training_coverage.py",
+    "runner_sha256": "31a282bdf0749f0a090495e2959bd9ee8155ff097a0007fc3cd6b43365e33c30",
+    "config_sha256": "70d077915d31cccac247364ebef17b0a5cb46f8d018ebc13a26216a3649afe18",
+    "command": "PYTHONPATH=. .venv/bin/python scripts/analyze_dino_good_training_coverage.py --config experiments/dino/reports/20260910_dino_good_training_coverage_r01/config.json",
+    "device": "CPU",
+    "targeted_tests": "3/3 unittest PASS"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/config.json",
+    "command": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/command.txt",
+    "results": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/output/results.json",
+    "report": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/REPORT.md",
+    "complete": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/output/complete.json",
+    "log": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/train.log",
+    "independent_audit": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/independent_audit/results.json",
+    "independent_audit_report": "experiments/dino/reports/20260910_dino_good_training_coverage_r01/independent_audit/REPORT.md"
+  },
+  "observations": [
+    "Posthoc descriptive analysis on reused development labels and already observed model failures; associations are not causal evidence or validated gains.",
+    "Frozen mean-view similarity is not geometric identity and can miss local defects. Geometry columns retain their documented old sampling/mesh-processing limitations.",
+    "All query cohorts are true-good; reference labels belong only to model training1553. No calibration/screen/query neighbors.",
+    "Earlier neighbor/KNN/smoothing experiments were already tried with weak or negative results; this diagnostic is not a new proposed KNN classifier.",
+    "Both seeds evaluate the same objects; seed agreement is not independent cohort replication.",
+    {
+      "reference_good": 234,
+      "query_good": 901,
+      "cohorts": {
+        "all_extended_good": 901,
+        "seed42_lost": 90,
+        "seed42_retained": 551,
+        "seed42_recovered": 26,
+        "seed42_persistent_miss": 234,
+        "seed43_lost": 118,
+        "seed43_retained": 501,
+        "seed43_recovered": 21,
+        "seed43_persistent_miss": 261,
+        "lost_both_seeds": 30,
+        "lost_either_seed": 178,
+        "retained_both_seeds": 452
+      },
+      "seconds": 5.899236864002887
+    }
+  ],
+  "decision": "Descriptive weaker training-good neighborhood coverage and seed-dependent recall losses; no model or threshold promotion."
+}

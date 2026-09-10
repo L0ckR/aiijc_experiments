@@ -1,0 +1,3 @@
+Wait only for completed extended DINO GPU process; start streaming encoder before full render completion. Require encoder subprocess exit0 + terminal encoder complete + terminal render complete before unchanged fixed head. Root alone stops old waiting controller before launch. No prefetch integration.
+
+Head config changes are encoder_config, encoder_runner and corresponding input pins only. Output/model paths and all fitting choices remain original. New controller checks terminal GPU dependency, pins every stage, stops on child failure, and requires terminal completed render after encoder before head. Two CPU dependency tests PASS. No process was launched/stopped during preparation.

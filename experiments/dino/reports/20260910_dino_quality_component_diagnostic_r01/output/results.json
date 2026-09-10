@@ -1,0 +1,505 @@
+{
+  "status": "completed",
+  "finished_at": "2026-09-09T23:57:53.316791+00:00",
+  "records": [
+    {
+      "seed": 42,
+      "lost_good_rows": 90,
+      "recipe4": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9500000000000001,
+          "rule": "product",
+          "threshold": 0.07114550341055931
+        },
+        "defects": {
+          "thresholds": [
+            0.77225261926651,
+            0.32998497784137726,
+            0.009609485976397991,
+            0.13345503062009811,
+            0.3350256681442261,
+            0.025428476743400097,
+            0.53848497569561,
+            0.12372637540102005,
+            0.21926530450582504,
+            0.005885351449251175
+          ]
+        }
+      },
+      "recipe12": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.65,
+          "rule": "product",
+          "threshold": 0.35024737461722183
+        },
+        "defects": {
+          "thresholds": [
+            0.7493929862976074,
+            0.46712934970855713,
+            0.0020662834285758436,
+            0.1394272744655609,
+            0.5218656957149506,
+            0.04800906963646412,
+            0.23782432079315186,
+            0.5927004218101501,
+            0.18069849908351898,
+            0.014559377916157246
+          ]
+        }
+      },
+      "factorial_good_counts_on_lost": {
+        "0000": 90,
+        "0001": 33,
+        "0010": 87,
+        "0011": 42,
+        "0100": 86,
+        "0101": 32,
+        "0110": 86,
+        "0111": 34,
+        "1000": 67,
+        "1001": 5,
+        "1010": 80,
+        "1011": 19,
+        "1100": 64,
+        "1101": 5,
+        "1110": 73,
+        "1111": 0
+      },
+      "factorial_mean_margin_on_lost": {
+        "0000": 0.2667594993437324,
+        "0001": -0.012342371862930081,
+        "0010": 0.29201859971946936,
+        "0011": 0.01291672851280681,
+        "0100": 0.25764944136947204,
+        "0101": -0.021452429837190437,
+        "0110": 0.22824819389964685,
+        "0111": -0.050853677307015704,
+        "1000": 0.08912936681413483,
+        "1001": -0.18997250439252772,
+        "1010": 0.17048219325184993,
+        "1011": -0.1086196779548126,
+        "1100": 0.0800193088398745,
+        "1101": -0.199082562366788,
+        "1110": 0.10671178743202739,
+        "1111": -0.1723900837746351
+      },
+      "all10_defects": [
+        {
+          "label": "OUTPUT:abstract",
+          "threshold4": 0.77225261926651,
+          "threshold12": 0.7493929862976074,
+          "mean_p4": 0.018235227093100548,
+          "mean_p12": 0.025688938796520233,
+          "mean_delta": 0.007453713873856296,
+          "negative_to_positive": 1,
+          "positive_to_negative": 0,
+          "positive4": 0,
+          "positive12": 1
+        },
+        {
+          "label": "OUTPUT:artifacts",
+          "threshold4": 0.32998497784137726,
+          "threshold12": 0.46712934970855713,
+          "mean_p4": 0.004078153055161238,
+          "mean_p12": 0.018018139526247978,
+          "mean_delta": 0.013939986762667505,
+          "negative_to_positive": 2,
+          "positive_to_negative": 0,
+          "positive4": 0,
+          "positive12": 2
+        },
+        {
+          "label": "OUTPUT:intersection",
+          "threshold4": 0.009609485976397991,
+          "threshold12": 0.0020662834285758436,
+          "mean_p4": 0.00541444169357419,
+          "mean_p12": 0.0038042524829506874,
+          "mean_delta": -0.0016101891477500235,
+          "negative_to_positive": 7,
+          "positive_to_negative": 0,
+          "positive4": 3,
+          "positive12": 10
+        },
+        {
+          "label": "OUTPUT:lowpoly",
+          "threshold4": 0.13345503062009811,
+          "threshold12": 0.1394272744655609,
+          "mean_p4": 0.246249258518219,
+          "mean_p12": 0.36387455463409424,
+          "mean_delta": 0.11762532743432941,
+          "negative_to_positive": 11,
+          "positive_to_negative": 1,
+          "positive4": 33,
+          "positive12": 43
+        },
+        {
+          "label": "OUTPUT:noisy",
+          "threshold4": 0.3350256681442261,
+          "threshold12": 0.5218656957149506,
+          "mean_p4": 0.2072354406118393,
+          "mean_p12": 0.29634353518486023,
+          "mean_delta": 0.08910808470109007,
+          "negative_to_positive": 7,
+          "positive_to_negative": 4,
+          "positive4": 22,
+          "positive12": 25
+        },
+        {
+          "label": "OUTPUT:open",
+          "threshold4": 0.025428476743400097,
+          "threshold12": 0.04800906963646412,
+          "mean_p4": 0.002324174391105771,
+          "mean_p12": 0.008343922905623913,
+          "mean_delta": 0.006019749325053351,
+          "negative_to_positive": 2,
+          "positive_to_negative": 1,
+          "positive4": 3,
+          "positive12": 4
+        },
+        {
+          "label": "OUTPUT:partial",
+          "threshold4": 0.53848497569561,
+          "threshold12": 0.23782432079315186,
+          "mean_p4": 0.014192887581884861,
+          "mean_p12": 0.028181444853544235,
+          "mean_delta": 0.013988554088537006,
+          "negative_to_positive": 3,
+          "positive_to_negative": 0,
+          "positive4": 1,
+          "positive12": 4
+        },
+        {
+          "label": "OUTPUT:scale",
+          "threshold4": 0.12372637540102005,
+          "threshold12": 0.5927004218101501,
+          "mean_p4": 0.0010589557932689786,
+          "mean_p12": 0.0024348627775907516,
+          "mean_delta": 0.001375906965238955,
+          "negative_to_positive": 0,
+          "positive_to_negative": 0,
+          "positive4": 0,
+          "positive12": 0
+        },
+        {
+          "label": "OUTPUT:set",
+          "threshold4": 0.21926530450582504,
+          "threshold12": 0.18069849908351898,
+          "mean_p4": 0.0282198004424572,
+          "mean_p12": 0.0318596288561821,
+          "mean_delta": 0.0036398269388015604,
+          "negative_to_positive": 0,
+          "positive_to_negative": 1,
+          "positive4": 4,
+          "positive12": 3
+        },
+        {
+          "label": "OUTPUT:simple",
+          "threshold4": 0.005885351449251175,
+          "threshold12": 0.014559377916157246,
+          "mean_p4": 0.08021579682826996,
+          "mean_p12": 0.06467179954051971,
+          "mean_delta": -0.015544009246805632,
+          "negative_to_positive": 1,
+          "positive_to_negative": 2,
+          "positive4": 13,
+          "positive12": 12
+        }
+      ],
+      "raw_quality_mean_delta": -0.18697908687326062,
+      "exact_endpoints": true
+    },
+    {
+      "seed": 43,
+      "lost_good_rows": 118,
+      "recipe4": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.8,
+          "rule": "product",
+          "threshold": 0.22114918637437264
+        },
+        "defects": {
+          "thresholds": [
+            0.4125940501689911,
+            0.2038125917315483,
+            0.0467473603785038,
+            0.014369456097483635,
+            0.09040654078125954,
+            0.018774516880512238,
+            0.40300412476062775,
+            0.011895486619323492,
+            0.7459505200386047,
+            0.27493417263031006
+          ]
+        }
+      },
+      "recipe12": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.75,
+          "rule": "product",
+          "threshold": 0.5874484736243806
+        },
+        "defects": {
+          "thresholds": [
+            0.6972216367721558,
+            0.64347243309021,
+            0.031168158166110516,
+            0.018716453574597836,
+            0.3743831366300583,
+            0.22101087868213654,
+            0.45464007556438446,
+            0.25329238176345825,
+            0.06065600551664829,
+            0.15622277557849884
+          ]
+        }
+      },
+      "factorial_good_counts_on_lost": {
+        "0000": 118,
+        "0001": 49,
+        "0010": 118,
+        "0011": 47,
+        "0100": 109,
+        "0101": 46,
+        "0110": 108,
+        "0111": 42,
+        "1000": 91,
+        "1001": 7,
+        "1010": 95,
+        "1011": 12,
+        "1100": 83,
+        "1101": 2,
+        "1110": 87,
+        "1111": 0
+      },
+      "factorial_mean_margin_on_lost": {
+        "0000": 0.32037951654018665,
+        "0001": -0.045919770709821214,
+        "0010": 0.32544350131110705,
+        "0011": -0.040855785938900865,
+        "0100": 0.28929240331120215,
+        "0101": -0.07700688393880585,
+        "0110": 0.28658460977487626,
+        "0111": -0.07971467747513168,
+        "1000": 0.13879946521820843,
+        "1001": -0.22749982203179947,
+        "1010": 0.15521220319675247,
+        "1011": -0.21108708405325546,
+        "1100": 0.10771235198922378,
+        "1101": -0.25858693526078413,
+        "1110": 0.11635331166052161,
+        "1111": -0.24994597558948628
+      },
+      "all10_defects": [
+        {
+          "label": "OUTPUT:abstract",
+          "threshold4": 0.4125940501689911,
+          "threshold12": 0.6972216367721558,
+          "mean_p4": 0.003839147510007024,
+          "mean_p12": 0.004221715033054352,
+          "mean_delta": 0.0003825677218417778,
+          "negative_to_positive": 0,
+          "positive_to_negative": 0,
+          "positive4": 0,
+          "positive12": 0
+        },
+        {
+          "label": "OUTPUT:artifacts",
+          "threshold4": 0.2038125917315483,
+          "threshold12": 0.64347243309021,
+          "mean_p4": 0.004330032039433718,
+          "mean_p12": 0.010236845351755619,
+          "mean_delta": 0.00590681360975802,
+          "negative_to_positive": 0,
+          "positive_to_negative": 0,
+          "positive4": 1,
+          "positive12": 1
+        },
+        {
+          "label": "OUTPUT:intersection",
+          "threshold4": 0.0467473603785038,
+          "threshold12": 0.031168158166110516,
+          "mean_p4": 0.0012825514422729611,
+          "mean_p12": 0.005425362382084131,
+          "mean_delta": 0.0041428117344628965,
+          "negative_to_positive": 4,
+          "positive_to_negative": 0,
+          "positive4": 1,
+          "positive12": 5
+        },
+        {
+          "label": "OUTPUT:lowpoly",
+          "threshold4": 0.014369456097483635,
+          "threshold12": 0.018716453574597836,
+          "mean_p4": 0.11139155179262161,
+          "mean_p12": 0.18220731616020203,
+          "mean_delta": 0.07081577582251339,
+          "negative_to_positive": 12,
+          "positive_to_negative": 0,
+          "positive4": 33,
+          "positive12": 45
+        },
+        {
+          "label": "OUTPUT:noisy",
+          "threshold4": 0.09040654078125954,
+          "threshold12": 0.3743831366300583,
+          "mean_p4": 0.11582884192466736,
+          "mean_p12": 0.14807745814323425,
+          "mean_delta": 0.03224861040572469,
+          "negative_to_positive": 0,
+          "positive_to_negative": 8,
+          "positive4": 26,
+          "positive12": 18
+        },
+        {
+          "label": "OUTPUT:open",
+          "threshold4": 0.018774516880512238,
+          "threshold12": 0.22101087868213654,
+          "mean_p4": 0.008289380930364132,
+          "mean_p12": 0.02361956611275673,
+          "mean_delta": 0.01533018305483869,
+          "negative_to_positive": 2,
+          "positive_to_negative": 4,
+          "positive4": 5,
+          "positive12": 3
+        },
+        {
+          "label": "OUTPUT:partial",
+          "threshold4": 0.40300412476062775,
+          "threshold12": 0.45464007556438446,
+          "mean_p4": 0.00834322813898325,
+          "mean_p12": 0.02472516894340515,
+          "mean_delta": 0.016381941001414206,
+          "negative_to_positive": 2,
+          "positive_to_negative": 0,
+          "positive4": 1,
+          "positive12": 3
+        },
+        {
+          "label": "OUTPUT:scale",
+          "threshold4": 0.011895486619323492,
+          "threshold12": 0.25329238176345825,
+          "mean_p4": 0.00012460316065698862,
+          "mean_p12": 0.0005505299777723849,
+          "mean_delta": 0.00042592677658194396,
+          "negative_to_positive": 0,
+          "positive_to_negative": 0,
+          "positive4": 0,
+          "positive12": 0
+        },
+        {
+          "label": "OUTPUT:set",
+          "threshold4": 0.7459505200386047,
+          "threshold12": 0.06065600551664829,
+          "mean_p4": 0.012479936704039574,
+          "mean_p12": 0.02414245530962944,
+          "mean_delta": 0.0116625216059,
+          "negative_to_positive": 9,
+          "positive_to_negative": 0,
+          "positive4": 0,
+          "positive12": 9
+        },
+        {
+          "label": "OUTPUT:simple",
+          "threshold4": 0.27493417263031006,
+          "threshold12": 0.15622277557849884,
+          "mean_p4": 0.12125423550605774,
+          "mean_p12": 0.15014506876468658,
+          "mean_delta": 0.02889082186424173,
+          "negative_to_positive": 7,
+          "positive_to_negative": 0,
+          "positive4": 17,
+          "positive12": 24
+        }
+      ],
+      "raw_quality_mean_delta": -0.22697506415247284,
+      "exact_endpoints": true
+    }
+  ],
+  "factors": [
+    "raw_quality",
+    "raw_defects10",
+    "alpha_rule",
+    "quality_threshold"
+  ],
+  "source_sha256": "7b4caaca76e16fdb2126f8c56ee0e65781ee54be973f7d082fd37f3b509d6c07",
+  "config_sha256": "c4a52b3f83f27da2db8275c9ea23f2a42ff972231beb809d7d8aeb3a7b7146bd",
+  "input_sha256": {
+    "scripts/diagnose_dino_quality_components.py": "7b4caaca76e16fdb2126f8c56ee0e65781ee54be973f7d082fd37f3b509d6c07",
+    "tests/test_dino_quality_components.py": "3c901f84c925a90ab242762c7cad1226dbd729d4fac404909f3e21ca691c2325",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/results.json": "f8277ba3fa769235ec8545098387bdf6acad295cbcc903c3126b815f363baf16",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/predictions_complete.json": "6656839ebaacfe478499dc858070902ff24ba9745a778aa61c44e312e72a937f",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth4_seed42_predictions.npz": "0550ca3ed7420340af7ceec467adf34cfa28016cf4407630929c0792ff859c96",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_calibration.json": "d9f097d138c05c0fc37505116aed4dce08c34d912188e34dff97d8d55e1c2be5",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth12_seed42_predictions.npz": "2da276ba09717c173f009d365200e6f364c994b7a14372b8942a142c4978a69a",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed42_calibration.json": "42e27ccc45d78ab32c3b8f42d3215f42f6bfb0b3c8e1af26a3bd1f25965026ce",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth4_seed43_predictions.npz": "b9237247a3815ec17cb4788632410bf5082e23525de88f904eab3c8a0e8d2442",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_calibration.json": "e88e876dc9f2f6099f980cd31f099efa94e24f88497028bcf85544a60ebf1461",
+    "experiments/dino/reports/20260910_dino_dense_depth_extended_r01/depth12_seed43_predictions.npz": "4e64c0eab1b38d71b48fae27e878551b4960461e9c1e398548a9de421c04143c",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth12_seed43_calibration.json": "c0b2ddd356f0df03e3be431d3182253af4cac458efa18e8938ed0348edfac822"
+  },
+  "limitations": "Posthoc outcome-selected lost-good cohorts; substitutions are algebraic, not interventions/refits or causal attribution. All16 combinations fixed in advance; no chosen threshold or candidate. Defect binary thresholds never enter quality consistency; its input is all10 raw probabilities."
+}

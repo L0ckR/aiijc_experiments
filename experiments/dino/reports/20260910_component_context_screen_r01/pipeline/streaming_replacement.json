@@ -1,0 +1,22 @@
+{
+  "at": "2026-09-09T23:53:52.192708+00:00",
+  "old_pid": 1176164,
+  "old_cmdline": [
+    ".venv/bin/python",
+    "-u",
+    "scripts/run_component_context_pipeline.py",
+    "--config",
+    "experiments/dino/reports/20260910_component_context_screen_r01/pipeline_config.json"
+  ],
+  "old_progress": {
+    "status": "waiting",
+    "dependencies": [
+      "full3074 render",
+      "extended DINO GPU exit"
+    ],
+    "started_at": "2026-09-09T23:17:52.544556+00:00"
+  },
+  "old_proc_stat": "1176164 (python) S 1112890 1176164 1176164 0 -1 4194304 2130 0 0 0 15 7 0 0 20 0 1 0 48510109 36716544 4418 18446744073709551615 4333568 29574376 140733318395664 0 0 0 0 16781312 2 1 0 0 17 3 0 0 0 0 0 23068672 29574376 552210432 140733318403601 140733318403756 140733318403756 140733318406119 0\n",
+  "old_children": [],
+  "reason": "Replace our waiting orchestrator with reviewed streaming controller to overlap CPU and GPU; CPU producer untouched."
+}
