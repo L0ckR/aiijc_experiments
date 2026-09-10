@@ -1,0 +1,139 @@
+{
+  "schema": "stack7_native_independent_adversarial_audit_v1",
+  "created_at": "2026-09-10T21:19:32.735872+00:00",
+  "status": "PASS_WITH_EXPLICIT_EXECUTION_LIMITS",
+  "command": ".venv/bin/python tests/test_stack7_native_notebook.py -v",
+  "terminal_exit_code": 0,
+  "tests_passed": 12,
+  "tests_run": [
+    "test_guard_rejects_wrapper_mechanisms_but_allows_raw_archives",
+    "test_notebook_is_visible_code_with_unique_ids_and_no_outputs",
+    "test_notebook_neural_definitions_are_the_numerically_tested_source",
+    "test_imports_definitions_and_configuration_in_empty_offline_directory",
+    "test_vit_descriptor_precision_trainable_blocks_and_pool_match_original",
+    "test_accumulation_tail_divisors_match_original_refit",
+    "test_geometry_fit_statistics_match_original_and_ignore_prediction_values",
+    "test_inference_matches_original_fp32_logit_tta",
+    "test_five_neural_recipes_match_measured_full_refit",
+    "test_frozen_head_seed42_initialization_and_forward_match_original",
+    "test_conv_head_seed42_initialization_and_forward_match_original",
+    "test_legacy_flip_and_six_view_order_match_original"
+  ],
+  "unittest_seconds": 4.12,
+  "notebook_cells": 78,
+  "code_cells": 49,
+  "bindings": {
+    "notebooks/stack7_native_colab.ipynb": "0587c29289a77466d88370e7d3c236a1bed7ef8a240ed1d50942fb4b9da7d76b",
+    "scripts/build_stack7_native_notebook.py": "0c26f41d55b05b2e3a802e680ba0eaeb0a38d3fe79911d97e3ec9b419cce2faf",
+    "tests/test_stack7_native_notebook.py": "42bf03ea59f8a539fd31af63be4961b2e18ea0c6620baac411db7035f63c7daf",
+    "notebooks/_stack7_native_parts/neural.py": "c6496d2e34f94f7e72040df5d1eaeb70fe084ec485531b62ca571be9fea34b93",
+    "notebooks/_stack7_native_parts/neural_training.py": "2b824e4d25f76e1616ef26a31a058608798e9cde00d90b84661420a5929a2609",
+    "notebooks/_stack7_native_parts/pipeline.py": "68f06a57718b52a45a33a75787ba87a0d19267e8d0d1a768d349edb22bbf4cc6",
+    "notebooks/_stack7_native_parts/preprocessing.py": "ef2711e4cd39e61142b500bf9b4248ca8a40501b22466ea201e2cda0653874f5",
+    "notebooks/_stack7_native_parts/validation.py": "93f74a1c43a82cbea77a76bb9aa815c77935b6c257740cd3c01cd9d153a1dd2e"
+  },
+  "isolated_execution": {
+    "python_isolated_flag": "-I",
+    "cwd": "temporary empty directory containing only copied notebook",
+    "network": "socket connections blocked; HF offline",
+    "cuda_visible_devices": "",
+    "executed_tags": [
+      "imports",
+      "definitions",
+      "configuration"
+    ],
+    "excluded_tags": [
+      "setup",
+      "execution"
+    ],
+    "project_imports": false
+  },
+  "measured_scope": [
+    "AST equality between visible notebook neural definitions and independently tested native source parts",
+    "exact synthetic CPU initialization and forward comparison against canonical FrozenViewHead",
+    "exact synthetic CPU ConvNeXt pooling/head comparison using tiny stub backbone",
+    "exact synthetic CPU DINO/SigLIP descriptor and trainable-mask comparison using tiny ViT stub for prefix 0 and 1",
+    "exact legacy reflection including white background, six-view order, FP32 inference and mean-logit TTA",
+    "exact fit-only geometry scaling against original full-refit function, including prediction-only perturbation and overlap rejection",
+    "all valid ConvNeXt/ViT accumulation tail divisors match original full-refit helper and native loop calls it",
+    "five neural recipes match measured leader excluding only local checkpoint/cache paths"
+  ],
+  "accepted_corrections": [
+    "sorted full producer fit IDs, separate from raw-label order used for outer fold reconstruction",
+    "sorted deployment meta alignment reviewed in current validation source",
+    "frozen descriptors batch1/workers2 and standalone extractor numerical flags",
+    "NativeFeatureCleaner symbol corrected to stack7_native_FeatureCleaner",
+    "CPU fit/replay result probability dictionary keys aligned"
+  ],
+  "not_measured": [
+    "fresh Colab dependency installation or kernel restart",
+    "full original-data preprocessing by this reviewer",
+    "public checkpoint download or actual pretrained GPU forward by this reviewer",
+    "new 84 nested plus 7 full producer jobs, training trajectories or final CSV",
+    "new independent score or leaderboard result"
+  ],
+  "claims_boundary": "PASS covers static portability and the listed bounded CPU replay tests; it does not certify end-to-end Colab execution or bitwise reproduction of the historical leader.",
+  "updated_at": "2026-09-10T21:21:06.811922+00:00",
+  "previous_successful_notebook_sha256": "15fd2cbcb9a1187223133282b33bfdfefc6867edbc35bcbc4d1d72597c1294f0",
+  "final_candidate_expected_sha256": "0587c29289a77466d88370e7d3c236a1bed7ef8a240ed1d50942fb4b9da7d76b",
+  "separate_root_gpu_evidence": {
+    "path": "experiments/ensembles/reports/20260911_stack7_native_notebook_r01/NATIVE_GPU_SMOKE.json",
+    "sha256": "15b420186cd0f4bd28e2e38f167071964afb6a776a3dbba0162fd90bb5fee758",
+    "executed_by": "root, not this independent reviewer",
+    "status": "passed",
+    "smoke_notebook_sha256": "15fd2cbcb9a1187223133282b33bfdfefc6867edbc35bcbc4d1d72597c1294f0",
+    "train_rows": 16,
+    "test_rows": 2,
+    "resource_only_overrides": {
+      "warm_epochs": 1,
+      "image_epochs": 1,
+      "batch_size": 2,
+      "workers": 0
+    },
+    "sources": {
+      "dino_current": {
+        "frozen_descriptors_shape": [
+          18,
+          6,
+          1536
+        ],
+        "historical_frozen_cache_max_abs_delta": 0.0,
+        "checkpoint_replay_max_abs_delta": 0.0,
+        "probability_shape": [
+          2,
+          11
+        ]
+      },
+      "siglip_current": {
+        "frozen_descriptors_shape": [
+          18,
+          6,
+          2304
+        ],
+        "historical_frozen_cache_max_abs_delta": 0.0,
+        "checkpoint_replay_max_abs_delta": 0.0,
+        "probability_shape": [
+          2,
+          11
+        ]
+      },
+      "convnext_base": {
+        "checkpoint_replay_max_abs_delta": 0.0,
+        "probability_shape": [
+          2,
+          11
+        ]
+      }
+    },
+    "applicability_to_final_neural_definitions": {
+      "unchanged_source_sha256": {
+        "notebooks/_stack7_native_parts/neural.py": "c6496d2e34f94f7e72040df5d1eaeb70fe084ec485531b62ca571be9fea34b93",
+        "notebooks/_stack7_native_parts/neural_training.py": "2b824e4d25f76e1616ef26a31a058608798e9cde00d90b84661420a5929a2609"
+      },
+      "previous_and_final_neural_ast_binding_tests": "PASS",
+      "scope": "neural definitions only; export/idempotence changed after smoke"
+    },
+    "full_leader_training_executed": false,
+    "new_competition_score": null
+  }
+}

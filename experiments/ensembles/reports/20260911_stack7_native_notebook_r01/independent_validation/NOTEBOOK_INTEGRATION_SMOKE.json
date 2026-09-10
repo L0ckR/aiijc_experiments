@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "scope": "synthetic integration without model fitting or real predictions",
+  "validation_source": "notebooks/_stack7_native_parts/validation.py",
+  "validation_source_sha256": "93f74a1c43a82cbea77a76bb9aa815c77935b6c257740cd3c01cd9d153a1dd2e",
+  "notebook_examined": "notebooks/stack7_native_colab.ipynb",
+  "notebook_examined_sha256": "0587c29289a77466d88370e7d3c236a1bed7ef8a240ed1d50942fb4b9da7d76b",
+  "notebook_embeds_current_validation_source": true,
+  "synthetic_contract": {
+    "train_rows": 90,
+    "test_rows": 13,
+    "targets": 11,
+    "sources": 7,
+    "callback": "deterministic fake classifier reading labels only for fit_ids",
+    "metric_interpretation": "none; synthetic score is not evidence"
+  },
+  "checks": {
+    "nested_jobs": 84,
+    "full_refit_jobs": 7,
+    "train_source_calls_first_run": 91,
+    "cache_reuse_additional_calls": 0,
+    "all_fit_predict_ids_disjoint": true,
+    "nested_ids_sorted_canonical": true,
+    "full_fit_ids_sorted_canonical": true,
+    "staged_source_merging": true,
+    "evaluate_meta_calibration_export_completed": true,
+    "submission_plain_columns_and_test_order": true,
+    "identical_submission_rerun_allowed": true,
+    "different_submission_rerun_rejected": true,
+    "py_compile": true,
+    "diff_check": true,
+    "all_code_cells_python_syntax_valid": true,
+    "no_project_src_or_scripts_imports": true,
+    "no_exec_or_dynamic_module_calls_in_notebook_source": true,
+    "actual_notebook_definition_cells_executed": true
+  },
+  "additional_review_finding": "Dependency installation uses subprocess only for public pip packages in the current kernel; root confirmed this is allowed and it does not launch hidden solution code.",
+  "execution_method": "compiled and executed actual notebook validation definition cells 39-43 in an isolated namespace with synthetic globals and fake train_source; no real model fit",
+  "validation_function_ast_parity": {
+    "matching_functions": 24,
+    "different_functions": [],
+    "intentionally_not_embedded": [
+      "run_native_stack7 (notebook exposes stages as separate cells)"
+    ]
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "status": "passed",
+  "scope": "native geometry parity only; no CPU model fitting, descriptor extraction, or production training",
+  "reference": "NATIVE_GPU_SMOKE.json reported native 16 train + 2 test rows; this audit uses sorted first 16 train IDs and sorted first 2 official test IDs.",
+  "native_preprocessing_sha256": "ef2711e4cd39e61142b500bf9b4248ca8a40501b22466ea201e2cda0653874f5",
+  "canonical_helper_sha256": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+  "canonical_csv_sha256": {
+    "test_features.csv": "aa955158c392dbf66c2b119689e5eef6c0807625ea7a2906ecb1fac974e307a5",
+    "train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "test_topology.csv": "b1219c4a4817c278a840f7e126f8854524de0e79ece2f1499479772107532339",
+    "train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "test_stat_v1.csv": "c5823062a7c663e3292be13defcbba8c9ce01f5f2692377665c65dbfaa93a031",
+    "train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81"
+  },
+  "sample": {
+    "train_count": 16,
+    "test_count": 2,
+    "train_ids": [
+      "0001be62-bf9c-4c15-8a09-dce209be9715",
+      "000ad3b9-75cf-4b8f-9786-de63f9a8ffa8",
+      "0012e069-5caf-44fd-85e4-9a38f6eefd2e",
+      "0024dc8f-a2d7-4556-94dc-6b4b0f46ca0d",
+      "002b097b-4237-4610-952c-6095d48fb7a0",
+      "00345d58-6d89-4bf9-914f-bb797f0130a5",
+      "003f01c8-d5e8-41f7-afdf-12a1bdaa1f83",
+      "003fb77f-53a7-44bd-ac96-25b2cbc47f43",
+      "005699bd-d0bf-4088-8b5f-6ce2bfe7f6a8",
+      "00619608-5415-4c7c-9deb-d87184ce9055",
+      "006351ae-ddd7-4481-a956-e057f12e1862",
+      "0064bdc6-8e3a-4bc8-81e5-d755a4759d63",
+      "0071e389-0a9c-45b1-96a0-acec9d7d584b",
+      "0074bfd6-ccc1-4610-87db-9bffe8a1c0b4",
+      "00799efb-779a-4180-ae4f-bc40adcb5603",
+      "00811de2-8795-43b1-813d-3f5f458a926b"
+    ],
+    "test_ids": [
+      "002f4a73-0a18-40a8-b2bf-5f5e63743850",
+      "0054f4fe-ae32-48b1-bbc4-8e978cd20038"
+    ],
+    "train_ids_sha256": "b3c78f4a8b3ee5c565f3bc267046d4543ab20e992767e1c3dd7b33e4bcff097e",
+    "test_ids_sha256": "0a5fcf72ae879d88655dd6cdd3bd0c01f9f02ee553ad3f881fbbb77c72e6d25d"
+  },
+  "comparisons": [
+    {
+      "name": "train_raw87",
+      "native_shape": [
+        16,
+        87
+      ],
+      "canonical_shape": [
+        16,
+        87
+      ],
+      "index_order_exact": true,
+      "columns_order_exact": true,
+      "native_only_columns": [],
+      "canonical_only_columns": [],
+      "numeric_common_columns": 87,
+      "nonnumeric_common": [],
+      "nonfinite_pattern_mismatches": 0,
+      "max_abs_delta_finite": 2.842170943040401e-14,
+      "max_abs_delta_column": "surface_compactness",
+      "native_dtypes": {
+        "float64": 87
+      },
+      "canonical_dtypes": {
+        "float64": 87
+      }
+    },
+    {
+      "name": "train_topology",
+      "native_shape": [
+        16,
+        11
+      ],
+      "canonical_shape": [
+        16,
+        11
+      ],
+      "index_order_exact": true,
+      "columns_order_exact": true,
+      "native_only_columns": [],
+      "canonical_only_columns": [],
+      "numeric_common_columns": 11,
+      "nonnumeric_common": [],
+      "nonfinite_pattern_mismatches": 0,
+      "max_abs_delta_finite": 1.7763568394002505e-15,
+      "max_abs_delta_column": "weld_log_edges",
+      "native_dtypes": {
+        "float64": 11
+      },
+      "canonical_dtypes": {
+        "float64": 11
+      }
+    },
+    {
+      "name": "train_stat_v1_numeric",
+      "native_shape": [
+        16,
+        687
+      ],
+      "canonical_shape": [
+        16,
+        687
+      ],
+      "index_order_exact": true,
+      "columns_order_exact": true,
+      "native_only_columns": [],
+      "canonical_only_columns": [],
+      "numeric_common_columns": 687,
+      "nonnumeric_common": [],
+      "nonfinite_pattern_mismatches": 0,
+      "max_abs_delta_finite": 1.8189894035458565e-12,
+      "max_abs_delta_column": "tri_long_edge_kurtosis",
+      "native_dtypes": {
+        "float64": 687
+      },
+      "canonical_dtypes": {
+        "float64": 687
+      }
+    },
+    {
+      "name": "train_cleaned_assembled_808",
+      "native_shape": [
+        16,
+        808
+      ],
+      "canonical_shape": [
+        16,
+        808
+      ],
+      "index_order_exact": true,
+      "columns_order_exact": true,
+      "native_only_columns": [],
+      "canonical_only_columns": [],
+      "numeric_common_columns": 808,
+      "nonnumeric_common": [],
+      "nonfinite_pattern_mismatches": 0,
+      "max_abs_delta_finite": 3.637978807091713e-10,
+      "max_abs_delta_column": "ratio_face_area_max_median",
+      "native_dtypes": {
+        "float64": 808
+      },
+      "canonical_dtypes": {
+        "float64": 808
+      }
+    },
+    {
+      "name": "test_raw87",
+      "native_shape": [
+        2,
+        87
+      ],
+      "canonical_shape": [
+        2,
+        87
+      ],
+      "index_order_exact": true,
+      "columns_order_exact": true,
+      "native_only_columns": [],
+      "canonical_only_columns": [],
+      "numeric_common_columns": 87,
+      "nonnumeric_common": [],
+      "nonfinite_pattern_mismatches": 0,
+      "max_abs_delta_finite": 3.552713678800501e-15,
+      "max_abs_delta_column": "surface_compactness",
+      "native_dtypes": {
+        "float64": 87
+      },
+      "canonical_dtypes": {
+        "float64": 87
+      }
+    },
+    {
+      "name": "test_topology",
+      "native_shape": [
+        2,
+        11
+      ],
+      "canonical_shape": [
+        2,
+        11
+      ],
+      "index_order_exact": true,
+      "columns_order_exact": true,
+      "native_only_columns": [],
+      "canonical_only_columns": [],
+      "numeric_common_columns": 11,
+      "nonnumeric_common": [],
+      "nonfinite_pattern_mismatches": 0,
+      "max_abs_delta_finite": 1.1102230246251565e-16,
+      "max_abs_delta_column": "weld_closed_edge_ratio",
+      "native_dtypes": {
+        "float64": 11
+      },
+      "canonical_dtypes": {
+        "float64": 11
+      }
+    },
+    {
+      "name": "test_stat_v1_numeric",
+      "native_shape": [
+        2,
+        687
+      ],
+      "canonical_shape": [
+        2,
+        687
+      ],
+      "index_order_exact": true,
+      "columns_order_exact": true,
+      "native_only_columns": [],
+      "canonical_only_columns": [],
+      "numeric_common_columns": 687,
+      "nonnumeric_common": [],
+      "nonfinite_pattern_mismatches": 0,
+      "max_abs_delta_finite": 1.4210854715202004e-14,
+      "max_abs_delta_column": "tri_long_edge_kurtosis",
+      "native_dtypes": {
+        "float64": 687
+      },
+      "canonical_dtypes": {
+        "float64": 687
+      }
+    },
+    {
+      "name": "test_cleaned_assembled_808",
+      "native_shape": [
+        2,
+        808
+      ],
+      "canonical_shape": [
+        2,
+        808
+      ],
+      "index_order_exact": true,
+      "columns_order_exact": true,
+      "native_only_columns": [],
+      "canonical_only_columns": [],
+      "numeric_common_columns": 808,
+      "nonnumeric_common": [],
+      "nonfinite_pattern_mismatches": 0,
+      "max_abs_delta_finite": 1.0459189070388675e-11,
+      "max_abs_delta_column": "ratio_face_area_max_median",
+      "native_dtypes": {
+        "float64": 808
+      },
+      "canonical_dtypes": {
+        "float64": 808
+      }
+    }
+  ],
+  "feature_cleaner_after_train_fit": {
+    "fit_split": "sorted first 16 train IDs only",
+    "native_kept_columns": 763,
+    "canonical_kept_columns": 763,
+    "kept_columns_order_exact": true,
+    "native_dropped_columns": 45,
+    "canonical_dropped_columns": 45,
+    "dropped_mapping_exact": true,
+    "native_only_kept": [],
+    "canonical_only_kept": [],
+    "native_only_dropped": [],
+    "canonical_only_dropped": []
+  },
+  "interpretation": "CSV canonical numerical tables are read as float64; native cache represents nonfinite values as JSON null and pandas restores them as NaN. Exact schema/order, finite values, and missingness are required by this audit."
+}

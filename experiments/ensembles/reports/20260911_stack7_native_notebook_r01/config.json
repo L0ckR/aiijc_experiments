@@ -1,0 +1,17 @@
+{
+  "sources": [
+    "siglip_current",
+    "dino_current",
+    "stat_current",
+    "convnext_base",
+    "convnext_run_a",
+    "convnext_geometry",
+    "convnext_run_b"
+  ],
+  "validation": "original nested3outer x3inner development/calibration/held; fixed recipes",
+  "refit": "all8964 base train rows; meta trained on all base OOF; test669",
+  "metric": "10*binary quality F1 +10*support-weighted defect F1",
+  "external_user_inputs": "raw data only",
+  "code_form": "ordinary Python definition and execution cells; no source ZIP/base64/project imports or scripts",
+  "historical_lb": 14.59367
+}

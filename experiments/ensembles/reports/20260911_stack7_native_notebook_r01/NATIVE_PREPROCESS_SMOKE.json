@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "bounded native API smoke only; no full preprocessing, descriptors, or production training",
+  "raw_api": {
+    "auto_template": true,
+    "raw87_shape": [
+      1,
+      87
+    ],
+    "cleaned_shape": [
+      1,
+      808
+    ],
+    "archive_resume": true
+  },
+  "submission_template_labels_ignored": true,
+  "json_nonfinite_to_null": true,
+  "fixed_union_order_after_partial_first": true,
+  "cpu_checkpoint_replay": {
+    "source": "convnext_geometry",
+    "shape": [
+      2,
+      11
+    ],
+    "max_abs_delta": 0.0,
+    "ordered_columns_saved": true
+  }
+}

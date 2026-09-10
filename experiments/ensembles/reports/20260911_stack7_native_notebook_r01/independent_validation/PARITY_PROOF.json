@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "scope": "native notebook validation/orchestration functions; no model fit",
+  "source": "notebooks/_stack7_native_parts/validation.py",
+  "source_sha256": "93f74a1c43a82cbea77a76bb9aa815c77935b6c257740cd3c01cd9d153a1dd2e",
+  "historical_reference": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json",
+  "checks": {
+    "derived_outer_dev_cal_held_ids_exact_all_three": true,
+    "derived_inner_fit_val_ids_exact_all_nine": true,
+    "derived_fold_contract_sha256": "14105d05e9c6bdfed1ac189ca4b2deb162c23d5e79792789c2594c908571fadb",
+    "full_refit_fit_ids_sorted_canonical": true,
+    "deployment_oof_labels_and_ids_sorted_canonical": true,
+    "submission_columns_plain_without_OUTPUT_prefix": true,
+    "block_calibration_randomized_exact_reference_parity": true,
+    "competition_metric_randomized_exact_reference_parity": true,
+    "same_label_lr_randomized_probability_max_abs_lt": 2e-16,
+    "py_compile": true,
+    "git_diff_check": true,
+    "source_job_running_manifest_written_before_fit": true,
+    "matching_interrupted_job_archived_then_retried": true,
+    "completed_job_reused_only_after_ids_array_hash_and_spec_validation": true,
+    "foreign_spec_and_corrupt_completed_fail_closed": true,
+    "identical_submission_reexport_allowed": true,
+    "different_submission_reexport_fails_closed": true
+  },
+  "limitations": [
+    "No source model was trained or invoked.",
+    "Outer-fold reproduction requires TRAIN_LABELS to retain the raw train.csv row order until get_nested_plan derives the mapping.",
+    "The notebook dispatcher supplies model-family training and its own numerical contracts."
+  ]
+}

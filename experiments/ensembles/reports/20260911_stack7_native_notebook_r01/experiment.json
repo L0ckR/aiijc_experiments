@@ -1,0 +1,61 @@
+{
+  "id": "20260911_stack7_native_notebook_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Replace rejected script-wrapper notebook with a native all-code-in-cells solution whose only user input is raw data.",
+  "baseline_id": "20260909_stack7_full_refit_r01",
+  "created_at": "2026-09-10T21:01:31.807279+00:00",
+  "updated_at": "2026-09-10T21:23:59.381211+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "sources": [
+      "siglip_current",
+      "dino_current",
+      "stat_current",
+      "convnext_base",
+      "convnext_run_a",
+      "convnext_geometry",
+      "convnext_run_b"
+    ],
+    "validation": "original nested3outer x3inner development/calibration/held; fixed recipes",
+    "refit": "all8964 base train rows; meta trained on all base OOF; test669",
+    "metric": "10*binary quality F1 +10*support-weighted defect F1",
+    "external_user_inputs": "raw data only",
+    "code_form": "ordinary Python definition and execution cells; no source ZIP/base64/project imports or scripts",
+    "historical_lb": 14.59367
+  },
+  "provenance": {
+    "base_commit": "78a4226",
+    "command": "experiments/ensembles/reports/20260911_stack7_native_notebook_r01/command.txt",
+    "config": "experiments/ensembles/reports/20260911_stack7_native_notebook_r01/config.json"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260911_stack7_native_notebook_r01/config.json",
+    "notebook": "notebooks/stack7_native_colab.ipynb",
+    "report": "experiments/ensembles/reports/20260911_stack7_native_notebook_r01/RUN.md",
+    "adversarial_review": "experiments/ensembles/reports/20260911_stack7_native_notebook_r01/ADVERSARIAL_REVIEW.md",
+    "gpu_smoke": "experiments/ensembles/reports/20260911_stack7_native_notebook_r01/NATIVE_GPU_SMOKE.json",
+    "preprocessing_smoke": "experiments/ensembles/reports/20260911_stack7_native_notebook_r01/NATIVE_PREPROCESS_SMOKE.json",
+    "integration": "experiments/ensembles/reports/20260911_stack7_native_notebook_r01/independent_validation/NOTEBOOK_INTEGRATION_SMOKE.json"
+  },
+  "observations": [
+    "Previous notebook rejected by user for wrapping project scripts; new notebook authored natively. No new training score claimed.",
+    "All code is visible in normal cells; sole user input DATA_INPUT with original data. Dependencies and public pretrained checkpoints download automatically.",
+    "12 independent checks passed. Source fitting orchestration completed on synthetic callbacks; real bounded GPU fits and replay passed. Full91-source training not executed in Colab and no new metric claimed.",
+    "Old user-edited wrapper notebook preserved."
+  ],
+  "result": {
+    "artifact_complete": true,
+    "new_score": null,
+    "full_colab_training_executed": false,
+    "notebook": "notebooks/stack7_native_colab.ipynb",
+    "notebook_sha256": "0587c29289a77466d88370e7d3c236a1bed7ef8a240ed1d50942fb4b9da7d76b",
+    "cell_count": 78,
+    "code_cell_count": 49,
+    "independent_tests_passed": 12,
+    "real_gpu_resource_smoke": "16 train +2 test; DINO/SigLIP/ConvNeXt one epoch and checkpoint replay",
+    "historical_leader_lb_reference": 14.59367,
+    "historical_nested_reference": 14.252818
+  }
+}
