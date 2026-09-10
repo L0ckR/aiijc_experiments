@@ -3603,12 +3603,17 @@
       "id": "20260910_kd_backbone_continuation_r01",
       "family": "siglip",
       "kind": "single",
-      "state": "active",
-      "execution_status": "running",
+      "state": "historical",
+      "execution_status": "completed",
       "registered_at": "2026-09-10T05:59:46.713587+00:00",
-      "decision": "Run four fixed endpoints once; report both seeds and metric blocks. No selection/refit/submission from this reused outer0 contrast alone.",
-      "updated_at": "2026-09-10T06:01:17.688647+00:00",
-      "report": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/experiment.json"
+      "decision": "Independent full GPU replay passed. Full-score contrast mixed -.013266/+.127314; both conditional95%CI include0. Preserve both defect-block/raw-quality-AP gains; no promotion or submission.",
+      "updated_at": "2026-09-10T07:19:22.917797+00:00",
+      "report": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/experiment.json",
+      "audit_execution_status": "completed",
+      "audit_registration": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/registration.json",
+      "audit_note": "Fresh r02 after documented startup guard failure; producer completed.",
+      "independent_audit": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/results.json",
+      "independent_audit_sha256": "fe11f75d1cebc3d17a93b957bd285a28d424995b2a95700ebfc4970179df16a9"
     },
     {
       "id": "20260910_nested_stack7_kd_good_weights_r01",
@@ -3671,9 +3676,22 @@
       "updated_at": "2026-09-10T06:51:20.511915+00:00",
       "decision": "Finish current matched GPU KD adaptation before allocating a third speculative single-encoder branch. Modern Qwen3 feature experiments already completed with no tested full-model gain.",
       "report": "experiments/baseline_and_other/reports/20260910_next_single_encoder_signal_review_r01/experiment.json"
+    },
+    {
+      "id": "20260910_kd_adapted_descriptor_refit_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "running",
+      "registered_at": "2026-09-10T07:19:22.917797+00:00",
+      "updated_at": "2026-09-10T07:24:17.129193+00:00",
+      "report": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/experiment.json",
+      "hypothesis": "Measure whether the adapted backbone representation with a fresh originalKD40 head improves same-seed exact oldKD control. Not proof of head undertraining.",
+      "decision": "Only the registered two-seed GPU descriptor extraction is running; matched CPU refit prepared and awaits completed caches.",
+      "runtime": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/extraction_runtime.json"
     }
   ],
-  "updated_at": "2026-09-10T06:54:37.467534+00:00",
+  "updated_at": "2026-09-10T07:24:17.129193+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -17426,6 +17444,34 @@
       "audit_status": "passed",
       "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/independent_audit/results.json",
       "independent_audit_sha256": "88ea2bef2238549c8e842098b3d61573bd68c753478737f5391bb403a78afcb3"
+    },
+    {
+      "id": "20260910_kd_backbone_continuation_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/experiment.json",
+      "metric_source": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output/results.json",
+      "metric_key": "per_seed",
+      "score": null,
+      "scores": {
+        "42": {
+          "head": 13.899142893453163,
+          "last4": 13.885876643502495,
+          "old_kd40_reference": 13.871080023187137
+        },
+        "43": {
+          "head": 13.844084257919643,
+          "last4": 13.97139823947314,
+          "old_kd40_reference": 13.799160989850236
+        }
+      },
+      "updated_at": "2026-09-10T07:19:22.917797+00:00",
+      "decision": "Independent full GPU replay passed. Full-score contrast mixed -.013266/+.127314; both conditional95%CI include0. Preserve both defect-block/raw-quality-AP gains; no promotion or submission.",
+      "audit_execution_status": "completed",
+      "independent_audit": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/results.json",
+      "independent_audit_sha256": "fe11f75d1cebc3d17a93b957bd285a28d424995b2a95700ebfc4970179df16a9"
     }
   ],
   "model_directories": [

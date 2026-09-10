@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "all_four_full_raw_exact": true,
+  "all_four_binary_exact": true,
+  "comparisons": [
+    {
+      "training_seed": 42,
+      "score_delta": -0.013266249950671494,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260952,
+        "mean": -0.009899412809344,
+        "ci95": [
+          -0.16674138650711381,
+          0.1584903801462227
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    {
+      "training_seed": 43,
+      "score_delta": 0.12731398155349716,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260953,
+        "mean": 0.12368149745239904,
+        "ci95": [
+          -0.06023514005067127,
+          0.3079128353353327
+        ],
+        "conditional_fixed_predictions": true
+      }
+    }
+  ],
+  "limitations": [
+    "Reused outer0 held; conditional fixed-prediction intervals."
+  ]
+}

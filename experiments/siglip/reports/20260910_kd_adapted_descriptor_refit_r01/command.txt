@@ -1,0 +1,2 @@
+# CPU stage only; bind both completed extraction manifests before execution.
+PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/train_siglip_adapted_descriptor_refit_r01.py --config experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/config.json

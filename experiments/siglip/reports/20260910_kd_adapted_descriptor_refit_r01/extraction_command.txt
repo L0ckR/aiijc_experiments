@@ -1,0 +1,4 @@
+set -e
+for seed in 42 43; do
+  HF_HUB_OFFLINE=1 PYTHONPATH=. .venv/bin/python scripts/extract_siglip_adapted_descriptors_r01.py --config experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed${seed}_config.json > experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/extract_seed${seed}.log 2>&1
+done

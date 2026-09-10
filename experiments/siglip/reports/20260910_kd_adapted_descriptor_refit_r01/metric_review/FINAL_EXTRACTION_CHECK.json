@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "scope": "CPU-only registered extraction metadata/pin preflight; no CUDA and no full PNG traversal",
+  "registration": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/extraction_registration.json",
+  "registration_sha256": "e58e2622346c011528f2bc0ebfb3acddad32599552d0d6f7011ab657cb65d338",
+  "source": "scripts/extract_siglip_adapted_descriptors_r01.py",
+  "source_sha256": "f303842186cf26d63d88853aed014097b0c634498c00ecf4d3150562dc0bdc0d",
+  "records": [
+    {
+      "seed": 42,
+      "config": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed42_config.json",
+      "config_sha256": "4aa95ff8ab98289c1d93b8e02c106368de6021fc5aed03a1a9a93b4b0805cd54",
+      "source_sha256": "f303842186cf26d63d88853aed014097b0c634498c00ecf4d3150562dc0bdc0d",
+      "declared_input_pins": 24,
+      "continuation_results_sha256": "5773abd07755bb5ae03fb97dd2bfdc0cc38de1fda663646e978cedf5ab511301",
+      "independent_audit_results_sha256": "fe11f75d1cebc3d17a93b957bd285a28d424995b2a95700ebfc4970179df16a9",
+      "independent_audit_status": "passed",
+      "audit_all_four_full_raw_exact": true,
+      "audit_all_four_binary_exact": true,
+      "audit_bound_checkpoint_sha256": "1d308dff8aeb79b164522e01e6847e270d46cb16f95466063cb13c5d0f7a1ff1",
+      "training_run_checkpoint_sha256": "1d308dff8aeb79b164522e01e6847e270d46cb16f95466063cb13c5d0f7a1ff1",
+      "checkpoint_sha256": "1d308dff8aeb79b164522e01e6847e270d46cb16f95466063cb13c5d0f7a1ff1",
+      "checkpoint_identity": {
+        "outer": 0,
+        "seed": 42,
+        "arm": "last4",
+        "epochs": 3,
+        "training_rows": 3976,
+        "calibration_rows": 1985,
+        "held_rows": 3003,
+        "config_sha256": "0c1e8176c9920542f83896e418968a8d8fff206e7bbce4ff5d05f441b052aafb"
+      },
+      "output_absent": true,
+      "png_manifest_sha256": "4f18e343a2ccf5d8cfa25c4af573c0ebe43e5d77c8e0fb5c53537a9636939eaf"
+    },
+    {
+      "seed": 43,
+      "config": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed43_config.json",
+      "config_sha256": "bbc0f247e0f5cbce6244d16374b93fd154a0f8f1a6bb0515544999ed9b606383",
+      "source_sha256": "f303842186cf26d63d88853aed014097b0c634498c00ecf4d3150562dc0bdc0d",
+      "declared_input_pins": 24,
+      "continuation_results_sha256": "5773abd07755bb5ae03fb97dd2bfdc0cc38de1fda663646e978cedf5ab511301",
+      "independent_audit_results_sha256": "fe11f75d1cebc3d17a93b957bd285a28d424995b2a95700ebfc4970179df16a9",
+      "independent_audit_status": "passed",
+      "audit_all_four_full_raw_exact": true,
+      "audit_all_four_binary_exact": true,
+      "audit_bound_checkpoint_sha256": "c64b00e7f3202edc06fd1e0e72afd704e5ab8948ec2732962fbe2b47ca3e0cc0",
+      "training_run_checkpoint_sha256": "c64b00e7f3202edc06fd1e0e72afd704e5ab8948ec2732962fbe2b47ca3e0cc0",
+      "checkpoint_sha256": "c64b00e7f3202edc06fd1e0e72afd704e5ab8948ec2732962fbe2b47ca3e0cc0",
+      "checkpoint_identity": {
+        "outer": 0,
+        "seed": 43,
+        "arm": "last4",
+        "epochs": 3,
+        "training_rows": 3976,
+        "calibration_rows": 1985,
+        "held_rows": 3003,
+        "config_sha256": "0c1e8176c9920542f83896e418968a8d8fff206e7bbce4ff5d05f441b052aafb"
+      },
+      "output_absent": true,
+      "png_manifest_sha256": "4f18e343a2ccf5d8cfa25c4af573c0ebe43e5d77c8e0fb5c53537a9636939eaf"
+    }
+  ],
+  "elapsed_seconds": 49.63268809800502,
+  "limitations": [
+    "PNG manifest file is pinned here; all 8,964 PNG bytes are checked by the registered extractor immediately before and after GPU inference.",
+    "No descriptor cache or model output was computed in this preflight."
+  ]
+}

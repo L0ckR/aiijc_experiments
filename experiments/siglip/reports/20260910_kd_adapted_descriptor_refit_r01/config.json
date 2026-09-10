@@ -1,0 +1,153 @@
+{
+  "id": "20260910_kd_adapted_descriptor_refit_r01",
+  "report": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01",
+  "labels": "data/AIC_data/train.csv",
+  "data_root": "data/AIC_data",
+  "image_root": "data/AIC_data/train",
+  "cache_config": "data/siglip2_so400m384/config.json",
+  "splits": "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json",
+  "teacher": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/teacher_inputs_before_labels.npz",
+  "original_kd_config": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/config.json",
+  "original_kd_results": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/results.json",
+  "gpu_continuation_results": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output/results.json",
+  "gpu_continuation_results_sha256": "5773abd07755bb5ae03fb97dd2bfdc0cc38de1fda663646e978cedf5ab511301",
+  "gpu_independent_audit_results": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/results.json",
+  "gpu_independent_audit_status": "passed",
+  "original_cache": "data/siglip2_so400m384/train.npy",
+  "original_ids": "data/siglip2_so400m384/train_ids.csv",
+  "parents": {
+    "42": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models/o0_stack7_kd_seed42.pt",
+    "43": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models/o0_stack7_kd_seed43.pt"
+  },
+  "last4_checkpoints": {
+    "42": "/mnt/c/Users/doly2/ai_challenge_artifacts/siglip_kd_backbone_continuation_r01/o0_last4_seed42.pt",
+    "43": "/mnt/c/Users/doly2/ai_challenge_artifacts/siglip_kd_backbone_continuation_r01/o0_last4_seed43.pt"
+  },
+  "last4_checkpoint_sha256": {
+    "42": "1d308dff8aeb79b164522e01e6847e270d46cb16f95466063cb13c5d0f7a1ff1",
+    "43": "c64b00e7f3202edc06fd1e0e72afd704e5ab8948ec2732962fbe2b47ca3e0cc0"
+  },
+  "external_models": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/models",
+  "recipe": {
+    "outer": 0,
+    "seeds": [
+      42,
+      43
+    ],
+    "arms": [
+      "unadapted",
+      "adapted"
+    ],
+    "epochs": 40,
+    "batch_size": 64,
+    "threads": 4,
+    "interop_threads": 1,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "temperature": 2.0,
+    "hard_weight": 0.5,
+    "soft_weight": 0.5,
+    "gradient_clip": 5.0,
+    "width": 256,
+    "adapted_descriptor_dtype": "float16",
+    "descriptor_batch_size": 1,
+    "adapted_backbone_blocks": [
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  "config_path": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/config.json",
+  "output": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/output",
+  "models": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/models",
+  "adapted_caches": {
+    "42": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/adapted_cache_seed42/descriptors.npy",
+    "43": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/adapted_cache_seed43/descriptors.npy"
+  },
+  "adapted_ids": {
+    "42": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/adapted_cache_seed42/ids.csv",
+    "43": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/adapted_cache_seed43/ids.csv"
+  },
+  "status": "prepared_waiting_for_two_adapted_caches",
+  "initial": {
+    "o0_seed42": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models/o0_initial_seed42.pt",
+    "o0_seed43": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models/o0_initial_seed43.pt"
+  },
+  "orders": {
+    "o0_seed42": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/o0_seed42_orders.npz",
+    "o0_seed43": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/o0_seed43_orders.npz"
+  },
+  "old_predictions": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/predictions.npz",
+  "input_sha256": {
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models/o0_initial_seed42.pt": "597327d4a39d33f24221cb9271055b8760977927bb7620a77e7a90e922b34152",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models/o0_initial_seed43.pt": "89b08165be0f28b03a283442f5f76042b506b376f116585e21bc7568fafeff3f",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models/o0_stack7_kd_seed42.pt": "009975f11eaf34d5a775f9638c8333f7b296a3c4719e35ec24bf324d47e5ea7c",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models/o0_stack7_kd_seed43.pt": "e3aee602b7626fbed1ac778720204b7f1c70ac90104e86d074f08f3d59e03d3e",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/siglip_kd_backbone_continuation_r01/o0_last4_seed42.pt": "1d308dff8aeb79b164522e01e6847e270d46cb16f95466063cb13c5d0f7a1ff1",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/siglip_kd_backbone_continuation_r01/o0_last4_seed43.pt": "c64b00e7f3202edc06fd1e0e72afd704e5ab8948ec2732962fbe2b47ca3e0cc0",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "experiments/ensembles/reports/20260908_nested_seven_producers_r02/splits.json": "d318973ebeb2fad599e52a3b01f64b727e76f75bc5e79ce73306fd884c0ee9b3",
+    "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output/results.json": "5773abd07755bb5ae03fb97dd2bfdc0cc38de1fda663646e978cedf5ab511301",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/o0_seed42_orders.npz": "c2f8800f09a969d5745533c090048a2ec5c973eb472328c359a2ed2b87c984d1",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/o0_seed43_orders.npz": "6e8de6239be24ebd4cd247de6edba227d2adff25f36cf6014b95d264606405b4",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/predictions.npz": "b9a390d63ff62170c51542a8c5582969d36ff8d696555bc5daaf7926bf21be0f",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/teacher_inputs_before_labels.npz": "0cf1c325c53bd330a2f2cb59a3d0d534c79449721cd711ef481b40902faa0106",
+    "scripts/train_nested_stack7_distill_r01.py": "809441d2428cf3ccae90d419441055abd46669eac2be3886d71aa8c7648fd188",
+    "scripts/train_siglip_adapted_descriptor_refit_r01.py": "b569d7969bb820b9583ef534d745ce0a74e353fd28d9c05e059f8be8d0885816",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/frozen_view_head_v2.py": "e2e6768f1509219c7960184d7cdfdecbbcbe4bf591936755e36916b815175625",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "scripts/train_nested_stack7_kd_good_weights_r01.py": "02a1e78116e3ad2983aae8ec978ec3179bbbb62a999f53738fb975bc1fc34079",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/training_runs_before_calibration.json": "a3d395fcb0cc082336dde8d8b3e40ad5f779dcf855a251b92e8a70bca7054d42",
+    "scripts/evaluate_dino_dense_depth_extended.py": "173ac7cb14548e3d35785b8590a2a688b2c98312b34f27c50b5323ff6e6291c7",
+    "src/precision_contract.py": "869fcf445c416d332e334cd92d0c16583762481088f768d0e5e98d1895308759",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/config.json": "ce6ce5596619f884dc2728432cf92f8f6561c2f8c9860052b87a4beed0e9edb3",
+    "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/results.json": "70f9598d3fb957ff7e2a4b4b64a096c898354d238e8b27dd15a090f1ff73739d",
+    "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/results.json": "fe11f75d1cebc3d17a93b957bd285a28d424995b2a95700ebfc4970179df16a9",
+    "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/config.json": "a87bec7a0671ca24d1cbf3ea108282bd18ad2b2628c147cff3aff9b8906df341",
+    "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed42_config.json": "4aa95ff8ab98289c1d93b8e02c106368de6021fc5aed03a1a9a93b4b0805cd54",
+    "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed43_config.json": "bbc0f247e0f5cbce6244d16374b93fd154a0f8f1a6bb0515544999ed9b606383"
+  },
+  "adapted_cache_completion": {
+    "42": {
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/adapted_cache_seed42/complete.json",
+      "sha256": null
+    },
+    "43": {
+      "path": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/adapted_cache_seed43/complete.json",
+      "sha256": null
+    }
+  },
+  "gpu_independent_audit_config": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/config.json",
+  "bootstrap": {
+    "reps": 2000,
+    "seed": 20260910,
+    "comparison": "adapted-unadapted",
+    "blocks": [
+      "quality",
+      "weighted_defects"
+    ]
+  },
+  "old_runs": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/training_runs_before_calibration.json",
+  "old_config_sha256": "ce6ce5596619f884dc2728432cf92f8f6561c2f8c9860052b87a4beed0e9edb3",
+  "teacher_sha256": "0cf1c325c53bd330a2f2cb59a3d0d534c79449721cd711ef481b40902faa0106",
+  "parent_sha256": {
+    "42": "009975f11eaf34d5a775f9638c8333f7b296a3c4719e35ec24bf324d47e5ea7c",
+    "43": "e3aee602b7626fbed1ac778720204b7f1c70ac90104e86d074f08f3d59e03d3e"
+  },
+  "extraction_configs": {
+    "42": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed42_config.json",
+    "43": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adapted_cache_seed43_config.json"
+  }
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/audit_siglip_kd_continuation_r01.py", line 86, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--config',type=Path,required=True);main(p.parse_args().config)
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/audit_siglip_kd_continuation_r01.py", line 54, in main
+    spec=json.loads(specpath.read_text());cp=ROOT/spec['producer_config'];cfg=json.loads(cp.read_text());out=ROOT/cfg['output'];res=gate(out);assert sha(ROOT/spec['producer_source'])==spec['producer_source_sha256'] and sha(cp)==spec['producer_config_sha256'] and spec['producer_results_sha256'] and sha(out/'results.json')==spec['producer_results_sha256']
+                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

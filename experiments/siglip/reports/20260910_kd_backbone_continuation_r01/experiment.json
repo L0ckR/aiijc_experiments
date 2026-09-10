@@ -5,11 +5,11 @@
   "hypothesis": "Continue the audited KD student by adapting the last four SigLIP blocks; compare with the same additional GPU head-only updates.",
   "baseline_id": "20260910_nested_stack7_distill_r01",
   "created_at": "2026-09-10T05:59:46.713587+00:00",
-  "updated_at": "2026-09-10T06:12:23.515309+00:00",
+  "updated_at": "2026-09-10T07:19:22.917797+00:00",
   "registered_at": "2026-09-10T05:59:46.713587+00:00",
-  "state": "active",
-  "execution_status": "running",
-  "decision": "Run four fixed endpoints once; report both seeds and metric blocks. No selection/refit/submission from this reused outer0 contrast alone.",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Independent full GPU replay passed. Full-score contrast mixed -.013266/+.127314; both conditional95%CI include0. Preserve both defect-block/raw-quality-AP gains; no promotion or submission.",
   "protocol": {
     "outer": 0,
     "dev_rows": 3976,
@@ -60,13 +60,17 @@
     "design_review": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/adversarial_review/DESIGN.md",
     "input_review": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/metric_review/INPUT_CONTRACT.md",
     "preflight": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/metric_review/FINAL_INPUT_CHECK.json",
-    "output_planned": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output",
     "models_planned": "/mnt/c/Users/doly2/ai_challenge_artifacts/siglip_kd_backbone_continuation_r01",
     "log": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/train.log",
     "progress": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output/progress.json",
     "cache_check": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output/cache_before_training.json",
     "update_parity": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output/cached_live_update_parity_before_training.json",
-    "audit_draft": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit/README.md"
+    "audit_draft": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit/README.md",
+    "results": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output/results.json",
+    "output": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/output",
+    "report": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/REPORT.md",
+    "adversarial_outcome": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/adversarial_review/OUTCOME.md",
+    "independent_audit_results": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/results.json"
   },
   "observations": {
     "source_probe": "20260910_kd_backbone_probe_r01",
@@ -74,6 +78,77 @@
     "storage_exception": "Weights and generated descriptor cache kept on external artifact disk because project filesystem has6.7GB free; no root aliases.",
     "full8964_historical_descriptor_max_abs": 0.0,
     "cached_live_update_parity": "Both seeds loss/gradient/state maxabs0 on discarded8dev update",
-    "cache_seconds": 536.0429463859764
+    "cache_seconds": 536.0429463859764,
+    "producer_seconds": 3494.249691870995,
+    "producer_full_score_deltas": [
+      -0.013266249950667941,
+      0.12731398155349716
+    ],
+    "producer_defect_point_deltas": [
+      0.08070104942914713,
+      0.05087718671261676
+    ],
+    "paired_bootstrap": [
+      {
+        "training_seed": 42,
+        "score_delta": -0.013266249950671494,
+        "paired_bootstrap": {
+          "replicates": 2000,
+          "bootstrap_seed": 20260952,
+          "mean": -0.009899412809344,
+          "ci95": [
+            -0.16674138650711381,
+            0.1584903801462227
+          ],
+          "conditional_fixed_predictions": true
+        }
+      },
+      {
+        "training_seed": 43,
+        "score_delta": 0.12731398155349716,
+        "paired_bootstrap": {
+          "replicates": 2000,
+          "bootstrap_seed": 20260953,
+          "mean": 0.12368149745239904,
+          "ci95": [
+            -0.06023514005067127,
+            0.3079128353353327
+          ],
+          "conditional_fixed_predictions": true
+        }
+      }
+    ]
+  },
+  "independent_audit": {
+    "registered_at": "2026-09-10T07:02:07.837742+00:00",
+    "execution_status": "completed",
+    "source": "scripts/audit_siglip_kd_continuation_r01.py",
+    "source_sha256": "0f207b244ad9615cba19d9a27b1829b401e65a3280625dd60084ad3ac8ca9545",
+    "config": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/config.json",
+    "config_sha256": "a87bec7a0671ca24d1cbf3ea108282bd18ad2b2628c147cff3aff9b8906df341",
+    "recovery_of": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit",
+    "reason": "Original verifier exited1 before CUDA while hash-binding preparation was unfinished. Same auditor/models; fresh output and bound spec only.",
+    "pid": 1290480,
+    "session_id": 16597,
+    "verified_at": "2026-09-10T07:19:22.917797+00:00",
+    "evidence": "Exec session16597 terminalexit0 and actual r02 result passed; all four4988-row raw/binary replays exact.",
+    "status": "passed",
+    "exit_code": 0,
+    "results": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/results.json",
+    "results_sha256": "fe11f75d1cebc3d17a93b957bd285a28d424995b2a95700ebfc4970179df16a9"
+  },
+  "independent_audit_first_attempt": {
+    "registered_at": "2026-09-10T07:00:53.218646+00:00",
+    "execution_status": "failed",
+    "source": "scripts/audit_siglip_kd_continuation_r01.py",
+    "source_sha256": "0f207b244ad9615cba19d9a27b1829b401e65a3280625dd60084ad3ac8ca9545",
+    "config": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit/config.json",
+    "config_sha256": "a87bec7a0671ca24d1cbf3ea108282bd18ad2b2628c147cff3aff9b8906df341",
+    "tests": "3 passed",
+    "scope": "all4 full4988 raw/binary replay, manualmetrics/calibration/provenance/pairedCI",
+    "root_review": "Actual saved source and schemas read before execution.",
+    "session_id": 37706,
+    "exit_code": 1,
+    "failure_report": "experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit/FAILURE.md"
   }
 }

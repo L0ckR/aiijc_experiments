@@ -1588,3 +1588,14 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - KD+shaded completed12fits/721.876s:13.918321/13.950573, exactKD deltas−.003311/+.085097; bothconditionalCI cross0. Independent12checkpoint CPU audit registered 2026-09-10T06:52:18.469659+00:00, source187af56119a0/configf7c39a493af2; execution pending.
 
 - KD+shaded independent CPU audit PASS: all12fullraw/binary, sixoriginalzero, geometry/calibration/manualF1/AP and2k pairedCI verified. Keep quality point gains+.006605/+.046287 and rawqualityAP+.002752/+.002711; fullmixed candidate not escalated.
+
+- Matched SigLIP KD continuation completed4fits: head13.899143/13.844084 → last413.885877/13.971398, delta−.013266/+.127314; defects+.080701/+.050877 points. IndependentGPU audit registered 2026-09-10T07:00:53.218646+00:00, source0f207b244ad9/configa87bec7a0671. Full comparison mixed, no automatic escalation.
+
+- GPU audit first launch failed beforeCUDA at unbound-startup-spec guard because root launched before hash-binding command finished; producer unaffected. Same-source [audit r02](../experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/registration.json) registered 2026-09-10T07:02:07.837742+00:00 with fullybound configa87bec7a0671, fresh output only.
+
+- GPU KD continuation independent r02 audit completed: all4 full raw/binary exact, scores/AP/calibration confirmed; both95%CI include0. Mixed full outcome retained; [audit](../experiments/siglip/reports/20260910_kd_backbone_continuation_r01/independent_audit_r02/results.json).
+- [Adapted SigLIP descriptor refit](../experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/experiment.json) registered 2026-09-10T07:19:22.917797+00:00: two B1 frozen last4 cache extractions and four matched originalKD40 heads, outer0 seeds42/43. Exact oldKD raw/binary controls required; preparation only, no measurements.
+
+- Adapted-descriptor extraction started 2026-09-10T07:24:17.129193+00:00, exec76022: seed42 active /43 sequential queue, frozen sourcef303842; configs4aa95ff8/bbc0f247. Actual two-parent hash/schema preflight PASS; CPU refit remains prepared awaiting completed caches and final gates.
+
+- Adapted CPU refit preparation: actual2parent originalKD lineage/scaler/init/all40orders/oldIDs preflight PASS; seven regression checks PASS. Final cache binding still pending; no CPU scores.

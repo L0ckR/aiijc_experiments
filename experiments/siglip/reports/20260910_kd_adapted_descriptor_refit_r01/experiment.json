@@ -1,0 +1,82 @@
+{
+  "id": "20260910_kd_adapted_descriptor_refit_r01",
+  "family": "siglip",
+  "kind": "single",
+  "state": "active",
+  "execution_status": "running",
+  "hypothesis": "A fixed descriptor from the completed seed-specific last4 adapted backbone may support a 40-epoch KD head refit better than the original frozen SigLIP descriptor.",
+  "baseline_id": "20260910_nested_stack7_distill_r01",
+  "protocol": {
+    "data": "8964 original training objects, canonical train.csv IDs",
+    "metric": "10*positive quality F1 +10*support-weighted defect F1",
+    "split": "outer0 dev3976/cal1985/held3003; original nested plan",
+    "split_sha256": "d318973ebeb2fad599e52a3b01f64b727e76f75bc5e79ce73306fd884c0ee9b3",
+    "seeds": [
+      42,
+      43
+    ],
+    "arms": [
+      "unadapted",
+      "adapted"
+    ],
+    "primary_comparison": "adapted minus exact originalKD40 per seed",
+    "training": "Original40epochs/B64/AdamW.0005/wd.01/cos40/clip5/width256; original randominit+orders; same T2 half hard/half softKD teacher",
+    "preprocessing": "six-view384, raw fp16 descriptors tofp32/noL2, dev-only geometry scaler; two same-seed last4 checkpoints freeze to descriptors on GPU B1 eval",
+    "calibration": "All4 full raw/reload records before cal1985; all recipes/binaries before held3003; exactoldKD raw+binary required",
+    "models_at_inference": "One frozen SigLIP visual encoder plus a joint11-output geometry-conditioned head"
+  },
+  "limitations": [
+    "One reused outer0 development evaluation; no pristine external validation.",
+    "The representation/refit comparison cannot establish previous head undertraining.",
+    "No seed selection, calibration rescue or posthoc output splice; mixed/nonpositive totals stop this exact recipe."
+  ],
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/config.json",
+    "command": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/command.txt",
+    "planned_models": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/models",
+    "registration": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/registration.json",
+    "planned_adapted_caches": [
+      "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/adapted_cache_seed42",
+      "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/adapted_cache_seed43"
+    ],
+    "extraction_registration": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/extraction_registration.json",
+    "extraction_runtime": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/extraction_runtime.json",
+    "extraction_command": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/extraction_command.txt",
+    "extraction_preflight": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/metric_review/FINAL_EXTRACTION_CHECK.json",
+    "adversarial_preflight": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/adversarial_review/PREFLIGHT.md",
+    "cpu_preflight": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/metric_review/PREFLIGHT_CPU_RESULT.json",
+    "cpu_preflight_source": "experiments/siglip/reports/20260910_kd_adapted_descriptor_refit_r01/metric_review/preflight_cpu.py"
+  },
+  "provenance": {
+    "runner_sha256": "b569d7969bb820b9583ef534d745ce0a74e353fd28d9c05e059f8be8d0885816",
+    "test_sha256": "a4bc7212b4e3fb5d293e2ad0a577b4d714491766c16d787557d7195abb0b4b12",
+    "config_sha256": "9668d68cbc490557afb8d3fe462318041df3db2dec84c04024bde0b9596f8ccc",
+    "command": "command.txt",
+    "cpu_threads": 4,
+    "gpu": "local RTX4070TiSUPER for extraction only",
+    "external_models_exception": "/mnt/c/Users/doly2/ai_challenge_artifacts/kd_adapted_descriptor_refit_r01/models",
+    "runner": "scripts/train_siglip_adapted_descriptor_refit_r01.py",
+    "test": "tests/test_siglip_adapted_descriptor_refit_r01.py",
+    "config_state": "CPU draft awaiting two completion hashes; execution config will be separately bound/registered",
+    "tests": "7 targeted unittest tests PASS; independent actual two-parent CPU metadata preflight PASS",
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.2",
+    "timm": "1.0.29",
+    "commit": "51cdaf4",
+    "uncommitted_relevant_sources": true,
+    "format_only_after_cpu_preflight": {
+      "from": "233f5c29a795511e30d29efe658bf3f142932966b58a7834ca0b90868a5a02ed",
+      "to": "b569d7969bb820b9583ef534d745ce0a74e353fd28d9c05e059f8be8d0885816",
+      "change": "Removed one trailing space on teacher np.load line; executable tokens unchanged. Preflight result pins preserved."
+    }
+  },
+  "created_at": "2026-09-10T07:19:22.917797+00:00",
+  "updated_at": "2026-09-10T07:32:15.494699+00:00",
+  "decision": "Two registered fixed GPU extractions active sequentially. CPU four-fit stage prepared with completed-cache binding still pending; no score or promotion.",
+  "observations": [
+    "GPU input preflight passed both checkpoint/config pairs; exact extractor f303842 is running.",
+    "CPU actual source/schema preflight passed both originalKD checkpoints, exact randominit/all40orders, scaler, oldpredict IDs and audit binding. Seven targetedtests passed. Future completed-cache hashes remain required before training.",
+    "Future completed-cache hashes are deliberately null until both GPU passes terminate; no CPU fit or held score yet.",
+    "Generated descriptor caches and model weights use external artifact disk because root disk space is limited; no root aliases."
+  ]
+}
