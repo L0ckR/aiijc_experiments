@@ -1,0 +1,42 @@
+{
+  "id": "20260910_quality_weighted_expert_extended_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Evaluate every frozen quality-weighting expert on the historical 5890-row extended complement, with frozen thresholds and exact depth4 defect binaries.",
+  "baseline_id": "20260910_dino_dense_depth_extended_r01/depth4",
+  "created_at": "2026-09-10T00:39:31.202091+00:00",
+  "updated_at": "2026-09-10T00:47:20.833327+00:00",
+  "state": "active",
+  "execution_status": "completed",
+  "protocol": {
+    "models": "All six saved r02 quality expert checkpoints; no training, recalibration, arm choice, or tuning.",
+    "inputs": "DINO+SigLIP six-view frozen caches and saved 766 scaler; first16 known screen IDs replay exactly before extended inference.",
+    "splices": "Use saved extended depth4 binaries for all ten defects and substitute only the expert quality binary.",
+    "labels": "All 5890 raw predictions are frozen before historical extended labels are read.",
+    "evaluation": "Quality AP/F1/TP/FP/FN and full splice score versus depth4; weighted arms also relative to uniform."
+  },
+  "provenance": {
+    "runner": "scripts/evaluate_quality_weighted_expert_extended_r01.py",
+    "runner_sha256": "eddd29b7a284f61cc3fb78ec462840eaec18dffb2c00ad0e6e504843f0d6c6e6",
+    "config": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/config.json",
+    "command": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/command.txt",
+    "actual_config": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/config_r02.json",
+    "actual_config_sha256": "5a022e4404e38c716cd610f957a64f05c025f105b24455e8324ee2c2567021ab"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/config.json",
+    "command": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/command.txt",
+    "runner": "scripts/evaluate_quality_weighted_expert_extended_r01.py",
+    "report": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/REPORT.md",
+    "results": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/output_r02/results.json",
+    "audit": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/independent_audit/results.json"
+  },
+  "planned_artifacts": {
+    "raw": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/output/raw_predictions_before_extended_labels.npz",
+    "results": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/output/results.json"
+  },
+  "observations": [
+    "Prepared only. These extended labels have project history and are not pristine independent validation."
+  ],
+  "decision": "Retain uniform quality expert for production-compatible incremental check; weight treatments not promoted."
+}

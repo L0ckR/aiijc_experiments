@@ -4,10 +4,10 @@
   "kind": "single",
   "hypothesis": "A label-blind full3074 component cache using r03 own-sphere group framing can preserve tiny-component visibility for a later expert while retaining original component relations and actual overflow.",
   "baseline_id": "20260910_component_relations_own_sphere_resource_r03",
-  "state": "active",
-  "execution_status": "running",
+  "state": "historical",
+  "execution_status": "completed",
   "created_at": "2026-09-09T22:48:46.974244+00:00",
-  "updated_at": "2026-09-09T23:15:52.652054+00:00",
+  "updated_at": "2026-09-10T00:31:59.487267+00:00",
   "protocol": {
     "manifest": "train1553/cal500/screen1021 exact",
     "resource": "two largest raw-face meshes, selected label-blind from train_features.log_faces",
@@ -31,12 +31,15 @@
     "full_config_r02": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/full_config_r02.json",
     "full_command_r02": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/full_command_r02.txt",
     "resource_recovery_r02": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/resource_recovery_r02/experiment.json",
-    "run_status_r02": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/run_status_r02.json"
+    "run_status_r02": "experiments/geometry/reports/20260910_component_own_sphere_screen_r01/run_status_r02.json",
+    "terminal_completion": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_own_sphere_screen_r01/full3074_r02/complete.json",
+    "terminal_completion_sha256": "5e7c609c56518b69d8a144294de0caa1c7459421dbc74639f2f36f6d1fcd2f0d"
   },
   "observations": [
     "Prefit failure-contract correction: only explicit empty/zero-positive-area geometry receives a zero payload. Unexpected schema/render/coverage errors write failure evidence then fail the run. Resume is disabled for this fresh cache. Negative tests pass.",
     "r01 worker rendering completed but terminal aggregation failed on failure:null; immutable r01 failure evidence is retained. Separate r02 recovery validated its two saved worker NPZs without rerender.",
-    "Full r02 uses the null-safe aggregation runner. Only explicit empty/zero-positive-area geometry may receive a zero payload; unexpected schema/render/coverage errors write evidence and fail the run. Resume remains disabled."
+    "Full r02 uses the null-safe aggregation runner. Only explicit empty/zero-positive-area geometry may receive a zero payload; unexpected schema/render/coverage errors write evidence and fail the run. Resume remains disabled.",
+    "Terminal completed3074; seconds=4688.163; labels_read=False. Feature preparation only, no classifier score."
   ],
   "decision": null
 }

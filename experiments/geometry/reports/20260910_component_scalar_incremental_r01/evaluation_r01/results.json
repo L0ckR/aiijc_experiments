@@ -1,0 +1,194 @@
+{
+  "status": "completed",
+  "fits": 2,
+  "records": [
+    {
+      "seed": 42,
+      "model_path": "experiments/geometry/models/20260910_component_scalar_incremental_r01/candidate_seed42.cbm",
+      "model_sha256": "b1e5f4d04351f5a48c3f4124e081ca592dea5607fc4dec4cd02757958fc6869d",
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9500000000000001,
+          "rule": "max",
+          "threshold": 0.28380565846181627
+        },
+        "defects": {
+          "thresholds": [
+            0.20230436450685063,
+            0.06646682682406456,
+            0.005863359092796559,
+            0.19079052615159184,
+            0.3220622650251633,
+            0.09949912583372689,
+            0.14426179678494855,
+            0.09413478285421267,
+            0.15373266394234963,
+            0.2551913389576752
+          ]
+        }
+      },
+      "full_metrics": {
+        "quality_f1": 0.5976331360946746,
+        "artefacts_f1": 0.6240170106147509,
+        "score": 12.216501467094254
+      },
+      "defect_only_quality_control_metrics": {
+        "quality_f1": 0.6208791208791209,
+        "artefacts_f1": 0.6240170106147509,
+        "score": 12.448961314938717
+      },
+      "quality_ap_raw": 0.6286087200247494,
+      "quality_ap_reconciled": 0.6316229686406775,
+      "candidate_vs_control_defect_binary_changed": 448
+    },
+    {
+      "seed": 43,
+      "model_path": "experiments/geometry/models/20260910_component_scalar_incremental_r01/candidate_seed43.cbm",
+      "model_sha256": "686ba03ecc665af47d70b77bf8c4e5ea024845581b57838d7e3cb880adbc1bfd",
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.8,
+          "rule": "product",
+          "threshold": 0.2899679618161839
+        },
+        "defects": {
+          "thresholds": [
+            0.2663287494472316,
+            0.05732837579987124,
+            0.010050755945616685,
+            0.13284108089039715,
+            0.3354898926661236,
+            0.09840236545306459,
+            0.14457437644701293,
+            0.022629009050276996,
+            0.19460658862172736,
+            0.2361687579368901
+          ]
+        }
+      },
+      "full_metrics": {
+        "quality_f1": 0.6005665722379604,
+        "artefacts_f1": 0.6051256525794511,
+        "score": 12.056922248174114
+      },
+      "defect_only_quality_control_metrics": {
+        "quality_f1": 0.5962059620596206,
+        "artefacts_f1": 0.6051256525794511,
+        "score": 12.013316146390718
+      },
+      "quality_ap_raw": 0.6242108847680866,
+      "quality_ap_reconciled": 0.6332008024982146,
+      "candidate_vs_control_defect_binary_changed": 670
+    }
+  ],
+  "component_preprocessing": {
+    "all_columns": [
+      "real_group_count",
+      "overflow_present",
+      "largest_group_area_fraction",
+      "overflow_area_fraction",
+      "invisible_group_count",
+      "invisible_group_fraction",
+      "best_view_occupancy_min",
+      "best_view_occupancy_median",
+      "best_view_occupancy_max",
+      "thinness_min_size_over_max_size",
+      "component_object_available"
+    ],
+    "kept_columns": [
+      "real_group_count",
+      "overflow_present",
+      "largest_group_area_fraction",
+      "overflow_area_fraction",
+      "invisible_group_count",
+      "invisible_group_fraction",
+      "best_view_occupancy_min",
+      "best_view_occupancy_median",
+      "best_view_occupancy_max",
+      "thinness_min_size_over_max_size"
+    ],
+    "dropped_constant_train1553": [
+      "component_object_available"
+    ],
+    "medians_train1553": {
+      "real_group_count": 9.0,
+      "overflow_present": 1.0,
+      "largest_group_area_fraction": 0.9381506941756428,
+      "overflow_area_fraction": 1.982251451203099e-05,
+      "invisible_group_count": 0.0,
+      "invisible_group_fraction": 0.0,
+      "best_view_occupancy_min": 0.0944276147959183,
+      "best_view_occupancy_median": 0.2570950255102041,
+      "best_view_occupancy_max": 0.3770727040816326,
+      "thinness_min_size_over_max_size": 0.1046521367963109,
+      "component_object_available": 1.0
+    }
+  },
+  "control_replay": "all 1521 saved raw-v2 cal/screen probabilities and screen binaries exactly replayed before candidate fit",
+  "label_staging": "train labels for fit; all raw outputs frozen before cal labels; all recipes/binaries frozen before screen labels",
+  "config_sha256": "6f9580fa767e43f24255caf79e5feabb62d0ba3e8887b08238175621fa85cee8",
+  "input_sha256": {
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz": "d063dacaab8edafeb402089292e6e68d17ca44fba8137e2263eb14772daf79c2",
+    "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/predictions.npz": "233729ca4be891d1c55345294c646ea2f4f78e454eaaaeabb13176a75c1b3adb",
+    "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/results.json": "1d06ecbc3d2344e9080c9031110f73ca06a4e5946ae03e0e067a438648cb98cb",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_preprocessing.json": "ad377c85cb7c165446d255c68c5307dd4c33d2881696276e9c7b2722137a1372",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_seed42.cbm": "5ce292328ec6c1c3c1b581dba4d22de0e09d249bb9b63edd8724988e7c858e6e",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_seed43.cbm": "6e6d3f25c77f404e54289d43047adc4bb184357f8464404e377590af7b69c406",
+    "scripts/benchmark_canonical_stat_screen.py": "b754a827341ad6a25cb9522c9d53f93da94b7cb3e905aaf526d387acbf9af9d0",
+    "scripts/stat_tail_moment_ablation_r03.py": "9c82ec99019dc6af0844935398bfef4de7deba5bebda4a897e760eb26b748054",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "tests/test_component_scalar_incremental.py": "2df1e45f3cd908864a40c2063ad4f929525cec9bccab28923b0ee25660d864ce",
+    "scripts/benchmark_component_scalar_incremental_r02.py": "4d5dfa9481f1332bc355d1f6773bea5b59b1ec1a0fb7cc6fcf84d3f875405ca7",
+    "tests/test_component_scalar_incremental_r02.py": "9a0ad554a84ce7469dbce972a715a41a031eca9c45152e492bdde74fa33e5baf",
+    "experiments/geometry/reports/20260910_component_own_sphere_associations_r02/output/component_summary.csv": "52e9773a3ff366f9dfaaf4fff8b7b4b6d271ed3ba86775c34c4e07f088529a7f",
+    "experiments/geometry/reports/20260910_component_own_sphere_associations_r02/config.json": "f242658b20bcf1c7fc82981f9e9fe54fcecbaaf5861673ce6c20d00ceeb2858f",
+    "experiments/geometry/reports/20260910_component_own_sphere_associations_r02/output/results.json": "34a2ec5e99bead7af1ea180a8676eb4f577ea98d22f353d5ef7818482649cae2"
+  },
+  "predictions_sha256": "00467e6b26c26f4339260da888572f9b96e0291f56188952c1427214f8f9f4f8",
+  "raw_outputs_sha256": "dfaa6bae41f6c342bbc6a9686b06c2e217e52fc936c5728ef28a3276dbdfcc5c",
+  "frozen_binaries_sha256": "e6b2e749321e5d15318313efea59fc921ffae8ebab9a220aef62ed3dcaade536",
+  "seconds": 139.86310048901942,
+  "limitations": [
+    "Fixed all-ten component scalars plus availability only; no subset choice or HPO.",
+    "Development screen reuse; no production/export decision.",
+    "Defect-only arm freezes each seed\u2019s saved raw-v2 quality binary."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "20260910_component_context_streaming_r03",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Recover component-context head execution after r02 preflight failed solely because resource NPZ input pins omitted the actual items/ directory.",
+  "baseline_id": "20260910_component_context_streaming_r02",
+  "created_at": "2026-09-10T00:30:40.282579+00:00",
+  "updated_at": "2026-09-10T00:46:16.741115+00:00",
+  "state": "active",
+  "execution_status": "completed",
+  "protocol": {
+    "recovery": "Same frozen encoder output, head source, resource recipe and 40-epoch full recipe as r02. The only execution change is the correct resource/items/<id>.npz path in configuration and unique r03 outputs.",
+    "resource_gate": "Preflight must confirm all 16 actual resource item hashes and run resource-mode source input loading before any full mode.",
+    "full_gate": "Full mode requires completed label-free encoder complete.json, exact manifest record order, 3074 item artifacts and source/config lineage."
+  },
+  "provenance": {
+    "head_runner": "scripts/train_component_context_screen.py",
+    "head_runner_sha256": "634dad802314777ce5a0b8b6be26bef4a87c5e937836c6b92ab37793a3dfa2a5",
+    "failed_r02_config": "experiments/dino/reports/20260910_component_context_streaming_r02/head_config.json",
+    "failed_r02_failure": "experiments/dino/reports/20260910_component_context_streaming_r02/full/failure.json",
+    "full_config": "experiments/dino/reports/20260910_component_context_streaming_r02/head_full_config_r03.json",
+    "resource_config": "experiments/dino/reports/20260910_component_context_streaming_r02/head_resource_config_r03.json",
+    "resource_config_sha256": "8edac8eee8f487bac9752ff1d4e752a2d01abb8f85ced0c0a0c215b4457b5760",
+    "full_config_sha256": "9225670d3d5e50b33765055d53bd0eb2db66364d799b40c57b5e9d4c7d92478e",
+    "actual_config": "experiments/dino/reports/20260910_component_context_streaming_r02/head_full_config_r03.json",
+    "actual_config_sha256": "9225670d3d5e50b33765055d53bd0eb2db66364d799b40c57b5e9d4c7d92478e"
+  },
+  "artifacts": {
+    "failed_r02_config": "experiments/dino/reports/20260910_component_context_streaming_r02/head_config.json",
+    "failed_r02_failure": "experiments/dino/reports/20260910_component_context_streaming_r02/full/failure.json",
+    "full_config": "experiments/dino/reports/20260910_component_context_streaming_r02/head_full_config_r03.json",
+    "resource_config": "experiments/dino/reports/20260910_component_context_streaming_r02/head_resource_config_r03.json",
+    "report": "experiments/dino/reports/20260910_component_context_streaming_r02/full_r03/REPORT.md",
+    "results": "experiments/dino/reports/20260910_component_context_streaming_r02/full_r03/full/results.json",
+    "audit": "experiments/dino/reports/20260910_component_context_streaming_r02/independent_audit_v2/results.json",
+    "audit_report_sha256": "a049f0859fc2ac17ac593843ece31d07ceb9bfe700dbc692a77ab5f1ff8a8275"
+  },
+  "planned_artifacts": {
+    "full_log": "experiments/dino/reports/20260910_component_context_streaming_r02/full_r03/full/train.log",
+    "full_results": "experiments/dino/reports/20260910_component_context_streaming_r02/full_r03/full/results.json",
+    "models": "experiments/dino/models/20260910_component_context_streaming_r02/full_r03/full"
+  },
+  "observations": [
+    "Prepared only; source unchanged. r02 failure is retained."
+  ],
+  "decision": "Retain component visual branch for controlled incremental evaluation; point gains both seeds, confidence intervals include zero; no production promotion."
+}

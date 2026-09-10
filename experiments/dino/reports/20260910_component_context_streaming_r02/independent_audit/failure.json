@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "stage": "cpu_probability_replay_before_metrics",
+  "error": "Audit verifier batched all 3074 rows from index 0 and sliced at 1553, unlike the executed runner which batches evaluation indices starting at 1553; bitwise equality assertion was therefore invalid across differing GEMM batch boundaries.",
+  "primary_experiment_changed": false,
+  "metrics_read_or_recomputed": false,
+  "resolution": "Version audit verifier; preserve this registered source/config/failure."
+}

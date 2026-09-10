@@ -1,0 +1,348 @@
+{
+  "status": "completed",
+  "fits": 6,
+  "records": [
+    {
+      "seed": 42,
+      "arm": "uniform",
+      "checkpoint": "experiments/dino/models/20260910_quality_weighted_expert_r01/uniform_seed42.pt",
+      "checkpoint_sha256": "00585367da36afe10ac758f6a9e981a1f6e7492e02390e560fd7ed7874e540e1",
+      "initial_sha256": "46856b738790f3f5049e83cf4daebb73cc1cde4b990fb165aa2ed9f8c2b440e9",
+      "orders_sha256": "53a6266399e52e25f0f237bd9e6d1173d8f5afa511b7413cd77e86b6183ca4ee",
+      "cpu_reload_replay_max_abs": 0.0,
+      "loss_history": [
+        0.5175896286964417,
+        0.32784321665763855,
+        0.23655078679323197,
+        0.15764871805906297,
+        0.10047536447644234,
+        0.06721050933003425,
+        0.03365892622619868,
+        0.025809827484190462
+      ],
+      "weight_summary": {
+        "mean_all": 1.0,
+        "mean_good": 1.0,
+        "mean_bad": 1.0
+      },
+      "threshold_recipe": {
+        "schema": "ai_challenge.quality_threshold",
+        "version": 2,
+        "target_column": "OUTPUT:quality",
+        "threshold": 0.1841677948832512,
+        "fit_rows": 500,
+        "method": "src.calibration_thresholds.optimize_f1_thresholds"
+      },
+      "quality": {
+        "ap_raw": 0.7437747225999966,
+        "f1": 0.7100591715976331,
+        "tp": 120,
+        "fp": 61,
+        "fn": 37,
+        "positives": 157,
+        "binary_positive": 181
+      },
+      "spliced_quality": {
+        "ap_raw": 0.5429779052743842,
+        "f1": 0.7100591715976331,
+        "tp": 120,
+        "fp": 61,
+        "fn": 37,
+        "positives": 157,
+        "binary_positive": 181
+      },
+      "exact_original_ten_defect_binaries": true
+    },
+    {
+      "seed": 42,
+      "arm": "good_x2",
+      "checkpoint": "experiments/dino/models/20260910_quality_weighted_expert_r01/good_x2_seed42.pt",
+      "checkpoint_sha256": "2f54828226addb8b54b9d0ec7a70876bf27a0c4cbf000348512b7612c08bef9e",
+      "initial_sha256": "46856b738790f3f5049e83cf4daebb73cc1cde4b990fb165aa2ed9f8c2b440e9",
+      "orders_sha256": "53a6266399e52e25f0f237bd9e6d1173d8f5afa511b7413cd77e86b6183ca4ee",
+      "cpu_reload_replay_max_abs": 0.0,
+      "loss_history": [
+        0.6623650765419007,
+        0.41134138345718385,
+        0.30473695635795595,
+        0.19606221556663514,
+        0.12961178168654441,
+        0.08878244176506996,
+        0.05131047390401364,
+        0.04471179950982332
+      ],
+      "weight_summary": {
+        "mean_all": 0.9999999403953552,
+        "mean_good": 1.7381082773208618,
+        "mean_bad": 0.8690541982650757
+      },
+      "threshold_recipe": {
+        "schema": "ai_challenge.quality_threshold",
+        "version": 2,
+        "target_column": "OUTPUT:quality",
+        "threshold": 0.6023285984992981,
+        "fit_rows": 500,
+        "method": "src.calibration_thresholds.optimize_f1_thresholds"
+      },
+      "quality": {
+        "ap_raw": 0.7433776666419691,
+        "f1": 0.6941580756013745,
+        "tp": 101,
+        "fp": 33,
+        "fn": 56,
+        "positives": 157,
+        "binary_positive": 134
+      },
+      "spliced_quality": {
+        "ap_raw": 0.5397326827747635,
+        "f1": 0.6941580756013745,
+        "tp": 101,
+        "fp": 33,
+        "fn": 56,
+        "positives": 157,
+        "binary_positive": 134
+      },
+      "exact_original_ten_defect_binaries": true
+    },
+    {
+      "seed": 42,
+      "arm": "rare_good",
+      "checkpoint": "experiments/dino/models/20260910_quality_weighted_expert_r01/rare_good_seed42.pt",
+      "checkpoint_sha256": "de066ae7b2bff103e7e0b780d5b08d15f56873d551fa32d5bb5023bc40a68141",
+      "initial_sha256": "46856b738790f3f5049e83cf4daebb73cc1cde4b990fb165aa2ed9f8c2b440e9",
+      "orders_sha256": "53a6266399e52e25f0f237bd9e6d1173d8f5afa511b7413cd77e86b6183ca4ee",
+      "cpu_reload_replay_max_abs": 0.0,
+      "loss_history": [
+        0.5363160502910614,
+        0.3406303292512894,
+        0.24582376778125764,
+        0.16087713241577148,
+        0.09861601069569588,
+        0.06619125284254551,
+        0.034270990453660485,
+        0.026190965231508018
+      ],
+      "weight_summary": {
+        "mean_all": 1.0,
+        "mean_good": 1.0,
+        "mean_bad": 1.0
+      },
+      "threshold_recipe": {
+        "schema": "ai_challenge.quality_threshold",
+        "version": 2,
+        "target_column": "OUTPUT:quality",
+        "threshold": 0.18323765695095062,
+        "fit_rows": 500,
+        "method": "src.calibration_thresholds.optimize_f1_thresholds"
+      },
+      "quality": {
+        "ap_raw": 0.7437391477361197,
+        "f1": 0.7113702623906706,
+        "tp": 122,
+        "fp": 64,
+        "fn": 35,
+        "positives": 157,
+        "binary_positive": 186
+      },
+      "spliced_quality": {
+        "ap_raw": 0.5439712345786092,
+        "f1": 0.7113702623906706,
+        "tp": 122,
+        "fp": 64,
+        "fn": 35,
+        "positives": 157,
+        "binary_positive": 186
+      },
+      "exact_original_ten_defect_binaries": true
+    },
+    {
+      "seed": 43,
+      "arm": "uniform",
+      "checkpoint": "experiments/dino/models/20260910_quality_weighted_expert_r01/uniform_seed43.pt",
+      "checkpoint_sha256": "5384975bde500a18231ef890dedf3dc50ae42287fa0f58b25e6ccac250d624d1",
+      "initial_sha256": "be6e9e630bf335f24b6279898f5bdfed40a2c0f926df2407f2e88ef1313ed86f",
+      "orders_sha256": "4bd28c26edd2bbde051b540025b0b47cda916a1fff1b06d3f7fd26e484694fd5",
+      "cpu_reload_replay_max_abs": 0.0,
+      "loss_history": [
+        0.5173048055171967,
+        0.3463022094964981,
+        0.2539476285874844,
+        0.14262049734592439,
+        0.10007822990417481,
+        0.050569401383399964,
+        0.031008605565875768,
+        0.026812458895146846
+      ],
+      "weight_summary": {
+        "mean_all": 1.0,
+        "mean_good": 1.0,
+        "mean_bad": 1.0
+      },
+      "threshold_recipe": {
+        "schema": "ai_challenge.quality_threshold",
+        "version": 2,
+        "target_column": "OUTPUT:quality",
+        "threshold": 0.22898148745298386,
+        "fit_rows": 500,
+        "method": "src.calibration_thresholds.optimize_f1_thresholds"
+      },
+      "quality": {
+        "ap_raw": 0.734314717594085,
+        "f1": 0.7108433734939759,
+        "tp": 118,
+        "fp": 57,
+        "fn": 39,
+        "positives": 157,
+        "binary_positive": 175
+      },
+      "spliced_quality": {
+        "ap_raw": 0.5449858343307379,
+        "f1": 0.7108433734939759,
+        "tp": 118,
+        "fp": 57,
+        "fn": 39,
+        "positives": 157,
+        "binary_positive": 175
+      },
+      "exact_original_ten_defect_binaries": true
+    },
+    {
+      "seed": 43,
+      "arm": "good_x2",
+      "checkpoint": "experiments/dino/models/20260910_quality_weighted_expert_r01/good_x2_seed43.pt",
+      "checkpoint_sha256": "9b9b375febc814ce49103e43a10ff007c3896dc4ae5e68decc77890f3e53eee0",
+      "initial_sha256": "be6e9e630bf335f24b6279898f5bdfed40a2c0f926df2407f2e88ef1313ed86f",
+      "orders_sha256": "4bd28c26edd2bbde051b540025b0b47cda916a1fff1b06d3f7fd26e484694fd5",
+      "cpu_reload_replay_max_abs": 0.0,
+      "loss_history": [
+        0.6253487360477448,
+        0.4103889560699463,
+        0.29599015846848487,
+        0.1646524640917778,
+        0.12431683629751206,
+        0.06450424782931805,
+        0.04106258718296885,
+        0.03399967340752483
+      ],
+      "weight_summary": {
+        "mean_all": 0.9999999403953552,
+        "mean_good": 1.7381082773208618,
+        "mean_bad": 0.8690541982650757
+      },
+      "threshold_recipe": {
+        "schema": "ai_challenge.quality_threshold",
+        "version": 2,
+        "target_column": "OUTPUT:quality",
+        "threshold": 0.1986825168132782,
+        "fit_rows": 500,
+        "method": "src.calibration_thresholds.optimize_f1_thresholds"
+      },
+      "quality": {
+        "ap_raw": 0.7294017375098556,
+        "f1": 0.7027027027027027,
+        "tp": 117,
+        "fp": 59,
+        "fn": 40,
+        "positives": 157,
+        "binary_positive": 176
+      },
+      "spliced_quality": {
+        "ap_raw": 0.5345811567391665,
+        "f1": 0.7027027027027027,
+        "tp": 117,
+        "fp": 59,
+        "fn": 40,
+        "positives": 157,
+        "binary_positive": 176
+      },
+      "exact_original_ten_defect_binaries": true
+    },
+    {
+      "seed": 43,
+      "arm": "rare_good",
+      "checkpoint": "experiments/dino/models/20260910_quality_weighted_expert_r01/rare_good_seed43.pt",
+      "checkpoint_sha256": "dd9b5ab517c9165fc74eb119e979c354f3ca10317271e04a20347716d7ce883d",
+      "initial_sha256": "be6e9e630bf335f24b6279898f5bdfed40a2c0f926df2407f2e88ef1313ed86f",
+      "orders_sha256": "4bd28c26edd2bbde051b540025b0b47cda916a1fff1b06d3f7fd26e484694fd5",
+      "cpu_reload_replay_max_abs": 0.0,
+      "loss_history": [
+        0.5336214220523834,
+        0.3599212801456451,
+        0.264333888143301,
+        0.1424549213051796,
+        0.10440286412835122,
+        0.052552656121551994,
+        0.03260010609403253,
+        0.027500288747251033
+      ],
+      "weight_summary": {
+        "mean_all": 1.0,
+        "mean_good": 1.0,
+        "mean_bad": 1.0
+      },
+      "threshold_recipe": {
+        "schema": "ai_challenge.quality_threshold",
+        "version": 2,
+        "target_column": "OUTPUT:quality",
+        "threshold": 0.11740975081920624,
+        "fit_rows": 500,
+        "method": "src.calibration_thresholds.optimize_f1_thresholds"
+      },
+      "quality": {
+        "ap_raw": 0.7360957931952803,
+        "f1": 0.6815642458100558,
+        "tp": 122,
+        "fp": 79,
+        "fn": 35,
+        "positives": 157,
+        "binary_positive": 201
+      },
+      "spliced_quality": {
+        "ap_raw": 0.5059345840527303,
+        "f1": 0.6815642458100558,
+        "tp": 122,
+        "fp": 79,
+        "fn": 35,
+        "positives": 157,
+        "binary_positive": 201
+      },
+      "exact_original_ten_defect_binaries": true
+    }
+  ],
+  "neighbor_artifact": "train_neighbors.npz",
+  "predictions_sha256": "f898412ca512419953b3aa7ebaccfb50a5b3129de8388571ae33a6f4389d378e",
+  "raw_outputs_sha256": "0d1e4f9657c73bb4a57a76dd088c895aa2bd3c02a5026564ba9a801b01a9614b",
+  "frozen_binaries_sha256": "4be2fa6d86fafa20a481d162556e85ff94492007e2afc19e3f1cc49374f72a0e",
+  "config_sha256": "3db76980e6c02349a0609d29b1ac58f7ef9b6e3f942023a544bdf4ff21c7d1b1",
+  "input_sha256": {
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/preprocessing.json": "c682fb1592b1b07e47a4a6c531ca26d312234e821f4e9682b54f9df4c8a7fb37",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_predictions.npz": "8b7ba59360038f0a0f937900bd555a150b7b79f16c2fa7774d858a6a3141e690",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_predictions.npz": "184741b0c40ead68ed42851693649a98ca9357a999ce087ba614a6bf6ea0157f",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "scripts/evaluate_dino_dense_depth_extended.py": "173ac7cb14548e3d35785b8590a2a688b2c98312b34f27c50b5323ff6e6291c7",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "tests/test_quality_weighted_expert.py": "9dda93faac9b491b18460b252183eb438291593257e5fe4dbda4bf45448edadd",
+    "scripts/train_quality_weighted_expert_r02.py": "c0dd0a0d6dcbc41e9b607656a2430e9d0fa1a9d139e4f386a022253427cdb413",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_calibration.json": "d9f097d138c05c0fc37505116aed4dce08c34d912188e34dff97d8d55e1c2be5",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_calibration.json": "e88e876dc9f2f6099f980cd31f099efa94e24f88497028bcf85544a60ebf1461"
+  },
+  "seconds": 14.212352066999301,
+  "protocol": "All six raw outputs frozen before calibration labels; all six recipes/binaries frozen before screen labels. Direct quality threshold uses calibration500 only; exact replayed depth4 ten-defect binaries are preserved.",
+  "limitations": [
+    "All weights and neighbor labels use train1553 only; no calibration/screen IDs are references.",
+    "Uniform is the matched weighting control. The historical DINO depth4 model is an external splice control, not the same architecture.",
+    "Screen is reused development evidence; seeds share the same data and are not independent datasets."
+  ]
+}

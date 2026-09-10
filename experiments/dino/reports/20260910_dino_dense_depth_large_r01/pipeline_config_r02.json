@@ -1,0 +1,41 @@
+{
+  "output": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/pipeline_r02",
+  "component_output": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_streaming_r02",
+  "component_pid": 1184712,
+  "component_start_ticks": "48778737",
+  "input_sha256": {
+    "scripts/run_dino_dense_depth_large_pipeline.py": "a38abc43763bcdf985046c8c31c84373e24cbf0ae0c58b9583e1e3e4888add5d",
+    "scripts/run_component_context_pipeline.py": "6eaeca43d6a085ed0cd7ed3665c240c07f98e3189cf4eef4c5364aab203d9106",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/config.json": "f903edf8905b4d13b5a90857ea617bd7abbfb9a73e2ee2ad492b5d990310621d",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/resource_config.json": "0f57488cd7fb49292182727e432ed04bb126f08969c162ae6c72d6cce290e4bd",
+    "experiments/dino/reports/20260910_component_embedding_streaming_r02/full_config.json": "2f8369d75848eb34040da53804f86ad6237955617585e6d6ef330bda76d30aa7",
+    "scripts/probe_dino_dense_depth_large_r02.py": "7e35453dc46dc1bb4903e08a215071f5a7eb350d3a17714a98e954c1bd91a363",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/resource_config_r02.json": "4eb2f9956d4ac31700ef51b03dbf2516daa26c64b2161637a7931dd4e078884a"
+  },
+  "stages": [
+    {
+      "name": "resource",
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/probe_dino_dense_depth_large_r02.py",
+        "--config",
+        "experiments/dino/reports/20260910_dino_dense_depth_large_r01/resource_config_r02.json"
+      ],
+      "result": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/resource_r02/results.json",
+      "expected_status": "passed"
+    },
+    {
+      "name": "full",
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/train_dino_dense_depth_large.py",
+        "--config",
+        "experiments/dino/reports/20260910_dino_dense_depth_large_r01/config.json"
+      ],
+      "result": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/results.json",
+      "expected_status": "completed"
+    }
+  ]
+}

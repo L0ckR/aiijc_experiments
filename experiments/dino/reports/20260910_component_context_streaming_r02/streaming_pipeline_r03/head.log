@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/train_component_context_screen.py", line 246, in <module>
+    run(configuration, args.config, args.mode)
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/train_component_context_screen.py", line 117, in run
+    if sha(path) != expected:
+       ^^^^^^^^^
+  File "/home/lockr/projects/ai_challenge_main_stage/scripts/train_component_context_screen.py", line 29, in sha
+    with Path(path).open('rb') as stream:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lockr/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_streaming_r02_resource/000ad3b9-75cf-4b8f-9786-de63f9a8ffa8.npz'

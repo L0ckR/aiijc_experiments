@@ -1,0 +1,53 @@
+{
+  "id": "20260910_quality_weighted_expert_r01",
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "data_root": "data/AIC_data",
+  "dino_cache": "data/dinov2_b336/train.npy",
+  "dino_ids": "data/dinov2_b336/train_ids.csv",
+  "siglip_cache": "data/siglip2_so400m384/train.npy",
+  "siglip_ids": "data/siglip2_so400m384/train_ids.csv",
+  "geometry_preprocessing": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/preprocessing.json",
+  "depth4_seed42": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_predictions.npz",
+  "depth4_seed43": "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_predictions.npz",
+  "output": "experiments/dino/reports/20260910_quality_weighted_expert_r01/output",
+  "models": "experiments/dino/models/20260910_quality_weighted_expert_r01",
+  "recipe": {
+    "epochs": 8,
+    "batch_size": 64,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "threads": 4,
+    "width": 128,
+    "seeds": [
+      42,
+      43
+    ],
+    "arms": [
+      "uniform",
+      "good_x2",
+      "rare_good"
+    ]
+  },
+  "input_sha256": {
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/preprocessing.json": "c682fb1592b1b07e47a4a6c531ca26d312234e821f4e9682b54f9df4c8a7fb37",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed42_predictions.npz": "8b7ba59360038f0a0f937900bd555a150b7b79f16c2fa7774d858a6a3141e690",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/depth4_seed43_predictions.npz": "184741b0c40ead68ed42851693649a98ca9357a999ce087ba614a6bf6ea0157f",
+    "scripts/train_quality_weighted_expert_r01.py": "c921afba2514aa532b2320469b804b5fcaf1585979b442bca21a8913f55d4676",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "scripts/evaluate_dino_dense_depth_extended.py": "173ac7cb14548e3d35785b8590a2a688b2c98312b34f27c50b5323ff6e6291c7",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "tests/test_quality_weighted_expert.py": "9dda93faac9b491b18460b252183eb438291593257e5fe4dbda4bf45448edadd"
+  }
+}

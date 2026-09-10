@@ -1,0 +1,55 @@
+{
+  "id": "20260910_component_scalar_incremental_r01",
+  "seeds": [
+    42,
+    43
+  ],
+  "model": {
+    "loss_function": "MultiLogloss",
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10,
+    "thread_count": 4,
+    "verbose": false,
+    "allow_writing_files": false
+  },
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "data_root": "data/AIC_data",
+  "raw_v2": "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz",
+  "base_predictions": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/predictions.npz",
+  "base_results": "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/results.json",
+  "base_models": "experiments/geometry/models/20260910_stat_canonical_screen_r01",
+  "component_summary": "<set only after associations-r02 terminal output; pin its SHA-256 here>",
+  "output": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/evaluation_r01",
+  "models": "experiments/geometry/models/20260910_component_scalar_incremental_r01",
+  "input_sha256": {
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/geometry/reports/20260908_stat_global_area_screen_features_r01/features.npz": "d063dacaab8edafeb402089292e6e68d17ca44fba8137e2263eb14772daf79c2",
+    "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/predictions.npz": "233729ca4be891d1c55345294c646ea2f4f78e454eaaaeabb13176a75c1b3adb",
+    "experiments/geometry/reports/20260910_stat_canonical_screen_r01/evaluation_r01/results.json": "1d06ecbc3d2344e9080c9031110f73ca06a4e5946ae03e0e067a438648cb98cb",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_preprocessing.json": "ad377c85cb7c165446d255c68c5307dd4c33d2881696276e9c7b2722137a1372",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_seed42.cbm": "5ce292328ec6c1c3c1b581dba4d22de0e09d249bb9b63edd8724988e7c858e6e",
+    "experiments/geometry/models/20260910_stat_canonical_screen_r01/raw_v2_seed43.cbm": "6e6d3f25c77f404e54289d43047adc4bb184357f8464404e377590af7b69c406",
+    "scripts/benchmark_canonical_stat_screen.py": "b754a827341ad6a25cb9522c9d53f93da94b7cb3e905aaf526d387acbf9af9d0",
+    "scripts/stat_tail_moment_ablation_r03.py": "9c82ec99019dc6af0844935398bfef4de7deba5bebda4a897e760eb26b748054",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "tests/test_component_scalar_incremental.py": "2df1e45f3cd908864a40c2063ad4f929525cec9bccab28923b0ee25660d864ce",
+    "scripts/benchmark_component_scalar_incremental_r02.py": "4d5dfa9481f1332bc355d1f6773bea5b59b1ec1a0fb7cc6fcf84d3f875405ca7",
+    "tests/test_component_scalar_incremental_r02.py": "9a0ad554a84ce7469dbce972a715a41a031eca9c45152e492bdde74fa33e5baf"
+  },
+  "protocol": {
+    "base": "Exact saved raw_v2 control replay (both seeds; cal500+screen1021 raw probabilities and screen binaries) before candidate fitting. Archived cal/screen labels must equal canonical labels when those partitions are opened.",
+    "candidate": "Append the predeclared ten component summaries and explicit availability flag; impute and remove constants solely from train1553.",
+    "calibration": "Both seeds produce and persist raw cal500+screen1021 tensors before calibration labels are read. Candidate block_calibration_v2 is then fit on cal500 only; both recipes and all screen binaries are persisted before screen labels are read. Full output uses candidate all-11 binaries. Defect-only copies raw-v2 quality exactly and replaces only ten candidate defect binaries.",
+    "selection": "No subsets, CSV blending, parameter tuning, or threshold search outside the specified calibration procedure."
+  }
+}

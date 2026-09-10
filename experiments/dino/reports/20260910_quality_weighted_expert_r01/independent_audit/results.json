@@ -1,0 +1,167 @@
+{
+  "status": "passed",
+  "records": [
+    {
+      "seed": 42,
+      "arm": "uniform",
+      "checkpoint_sha256": "00585367da36afe10ac758f6a9e981a1f6e7492e02390e560fd7ed7874e540e1",
+      "threshold_exact": true,
+      "defect10_exact": true,
+      "quality": {
+        "ap": 0.7437747225999966,
+        "f1": 0.7100591715976331,
+        "tp": 120,
+        "fp": 61,
+        "fn": 37,
+        "tn": 803
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "good_x2",
+      "checkpoint_sha256": "2f54828226addb8b54b9d0ec7a70876bf27a0c4cbf000348512b7612c08bef9e",
+      "threshold_exact": true,
+      "defect10_exact": true,
+      "quality": {
+        "ap": 0.7433776666419691,
+        "f1": 0.6941580756013745,
+        "tp": 101,
+        "fp": 33,
+        "fn": 56,
+        "tn": 831
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "rare_good",
+      "checkpoint_sha256": "de066ae7b2bff103e7e0b780d5b08d15f56873d551fa32d5bb5023bc40a68141",
+      "threshold_exact": true,
+      "defect10_exact": true,
+      "quality": {
+        "ap": 0.7437391477361197,
+        "f1": 0.7113702623906706,
+        "tp": 122,
+        "fp": 64,
+        "fn": 35,
+        "tn": 800
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "uniform",
+      "checkpoint_sha256": "5384975bde500a18231ef890dedf3dc50ae42287fa0f58b25e6ccac250d624d1",
+      "threshold_exact": true,
+      "defect10_exact": true,
+      "quality": {
+        "ap": 0.734314717594085,
+        "f1": 0.7108433734939759,
+        "tp": 118,
+        "fp": 57,
+        "fn": 39,
+        "tn": 807
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "good_x2",
+      "checkpoint_sha256": "9b9b375febc814ce49103e43a10ff007c3896dc4ae5e68decc77890f3e53eee0",
+      "threshold_exact": true,
+      "defect10_exact": true,
+      "quality": {
+        "ap": 0.7294017375098556,
+        "f1": 0.7027027027027027,
+        "tp": 117,
+        "fp": 59,
+        "fn": 40,
+        "tn": 805
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "rare_good",
+      "checkpoint_sha256": "dd9b5ab517c9165fc74eb119e979c354f3ca10317271e04a20347716d7ce883d",
+      "threshold_exact": true,
+      "defect10_exact": true,
+      "quality": {
+        "ap": 0.7360957931952803,
+        "f1": 0.6815642458100558,
+        "tp": 122,
+        "fp": 79,
+        "fn": 35,
+        "tn": 785
+      }
+    }
+  ],
+  "neighbors_train_only_exact": true,
+  "weight_normalization_exact": true,
+  "same_initialization_and_orders_per_seed": true,
+  "contrasts": {
+    "42": {
+      "good_x2_minus_uniform": {
+        "score_delta": -0.15901095996258552,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20260952,
+          "score_delta_mean": -0.15886636785777813,
+          "ci95": [
+            -0.583836992610392,
+            0.24760560111980384
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      },
+      "rare_good_minus_uniform": {
+        "score_delta": 0.013110907930374838,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20261052,
+          "score_delta_mean": 0.014012644450810016,
+          "ci95": [
+            -0.1218796892155215,
+            0.1575540285644829
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      },
+      "uniform_minus_external_dino": {
+        "score_delta": 0.41420118343195256,
+        "descriptive_external_control": true
+      }
+    },
+    "43": {
+      "good_x2_minus_uniform": {
+        "score_delta": -0.08140670791273119,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20260953,
+          "score_delta_mean": -0.07738848390724243,
+          "ci95": [
+            -0.2915235824601868,
+            0.1301276374145967
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      },
+      "rare_good_minus_uniform": {
+        "score_delta": -0.2927912768392005,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20261053,
+          "score_delta_mean": -0.2914032585502401,
+          "ci95": [
+            -0.5383788416948988,
+            -0.058584948038912794
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      },
+      "uniform_minus_external_dino": {
+        "score_delta": 0.3607133701981169,
+        "descriptive_external_control": true
+      }
+    }
+  },
+  "primary_interpretation": "good_x2 and rare_good versus matched uniform; fixed conditional screen estimates.",
+  "secondary_interpretation": "Historical depth4 DINO is external architecture/training control, not the causal weighting baseline.",
+  "limitations": "Reused screen; paired bootstrap is conditional on fixed predictions and does not make seeds independent datasets."
+}

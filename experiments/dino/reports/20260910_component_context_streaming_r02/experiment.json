@@ -5,9 +5,9 @@
   "hypothesis": "The successfully smoke-validated r02 streaming descriptors can enter the predeclared matched component-context pipeline without changing the controller or head recipe.",
   "baseline_id": "20260910_component_context_screen_r01",
   "state": "active",
-  "execution_status": "running",
+  "execution_status": "failed",
   "created_at": "2026-09-09T23:59:14.471875+00:00",
-  "updated_at": "2026-09-10T00:02:38.548359+00:00",
+  "updated_at": "2026-09-10T00:31:59.487267+00:00",
   "protocol": "Versioned controller using unchanged Astra controller source. Waits for r02 render and frozen extended-DINO dependency, then runs only r02 full streaming encoder and the matched unchanged head recipe.",
   "provenance": {
     "controller": "scripts/run_component_context_pipeline.py",
@@ -30,6 +30,7 @@
   "observations": [
     "Prepared after r02 resource smoke completed. This config only repoints encoder/head inputs to r02; the controller and head source remain unchanged.",
     "Full-mode controller launched only after prior controller and encoder PIDs were absent; stdin is DEVNULL and it owns a new session.",
-    "Corrected old waiting-controller invocation via separate registered streaming config_r03; no encoding/head fit occurred under the old controller."
+    "Corrected old waiting-controller invocation via separate registered streaming config_r03; no encoding/head fit occurred under the old controller.",
+    "streaming_pipeline_r03 completed encoder3074 then head failed before fitting: input_sha256 resource paths omitted items/. Recovery uses a new head config/output; renderer/encoder artifacts retained."
   ]
 }

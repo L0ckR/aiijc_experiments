@@ -1,0 +1,16 @@
+{
+  "id": "20260910_quality_weighted_expert_extended_r01",
+  "revision": "r02",
+  "created_at": "2026-09-10T00:40:28.305740+00:00",
+  "state": "prepared",
+  "execution_status": "prepared",
+  "replaces": "config.json / evaluator r01 only",
+  "reason": "r01 used a 16-row replay forward while saved screen probabilities were generated in 64-row batches, causing one-ULP float32 disagreement. r02 replays the first64 screen rows in the identical batch shape and requires array_equal across all64 for every saved head before extended inference.",
+  "source": "scripts/evaluate_quality_weighted_expert_extended_r02.py",
+  "source_sha256": "878326182a97ba14830259d196dda8ff3e0a6a2d200fc70e6d12cc56367681af",
+  "config": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/config_r02.json",
+  "config_sha256": "5a022e4404e38c716cd610f957a64f05c025f105b24455e8324ee2c2567021ab",
+  "command": "experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/command_r02.txt",
+  "command_sha256": "3779b757753b66c1f677c3266646eb1ead7cf68b850f14aae85d3857d49df90d",
+  "protocol_change": "Replay batch framing only; all models, thresholds, extended IDs, defect splices, metrics, and no-fit/no-tuning protocol unchanged."
+}

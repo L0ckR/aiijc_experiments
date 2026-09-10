@@ -1,0 +1,173 @@
+{
+  "status": "passed",
+  "rows": 5890,
+  "quality_positive": 901,
+  "quality_negative": 4989,
+  "all_six_metrics_exact": true,
+  "all_six_defect10_exact": true,
+  "records": [
+    {
+      "seed": 42,
+      "arm": "uniform",
+      "quality": {
+        "ap": 0.7047879461612051,
+        "f1": 0.6690537084398976,
+        "tp": 654,
+        "fp": 400,
+        "fn": 247,
+        "tn": 4589
+      },
+      "defects10_exact": true
+    },
+    {
+      "seed": 42,
+      "arm": "good_x2",
+      "quality": {
+        "ap": 0.7085135463429835,
+        "f1": 0.6467780429594272,
+        "tp": 542,
+        "fp": 233,
+        "fn": 359,
+        "tn": 4756
+      },
+      "defects10_exact": true
+    },
+    {
+      "seed": 42,
+      "arm": "rare_good",
+      "quality": {
+        "ap": 0.7057990627452533,
+        "f1": 0.6659815005138746,
+        "tp": 648,
+        "fp": 397,
+        "fn": 253,
+        "tn": 4592
+      },
+      "defects10_exact": true
+    },
+    {
+      "seed": 43,
+      "arm": "uniform",
+      "quality": {
+        "ap": 0.6999141095480709,
+        "f1": 0.6684155299055614,
+        "tp": 637,
+        "fp": 368,
+        "fn": 264,
+        "tn": 4621
+      },
+      "defects10_exact": true
+    },
+    {
+      "seed": 43,
+      "arm": "good_x2",
+      "quality": {
+        "ap": 0.6943049277058795,
+        "f1": 0.6656534954407295,
+        "tp": 657,
+        "fp": 416,
+        "fn": 244,
+        "tn": 4573
+      },
+      "defects10_exact": true
+    },
+    {
+      "seed": 43,
+      "arm": "rare_good",
+      "quality": {
+        "ap": 0.7002330571917798,
+        "f1": 0.6748768472906403,
+        "tp": 685,
+        "fp": 444,
+        "fn": 216,
+        "tn": 4545
+      },
+      "defects10_exact": true
+    }
+  ],
+  "contrasts": {
+    "42": {
+      "uniform_minus_depth4": {
+        "score_delta": 0.11617811004000167,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20260952,
+          "mean": 0.1173010376057854,
+          "ci95": [
+            -0.07566760528034452,
+            0.3039396895356173
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      },
+      "good_x2_minus_uniform": {
+        "score_delta": -0.2227566548047044,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20261152,
+          "mean": -0.22260046048271317,
+          "ci95": [
+            -0.3989836251934594,
+            -0.04972337621842304
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      },
+      "rare_good_minus_uniform": {
+        "score_delta": -0.030722079260230295,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20261252,
+          "mean": -0.032341160919587456,
+          "ci95": [
+            -0.09768180361977599,
+            0.03697454652809225
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      }
+    },
+    "43": {
+      "uniform_minus_depth4": {
+        "score_delta": 0.22614799597788893,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20260953,
+          "mean": 0.22601317970649842,
+          "ci95": [
+            0.02314904180226393,
+            0.43803606543344603
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      },
+      "good_x2_minus_uniform": {
+        "score_delta": -0.027620344648319195,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20261153,
+          "mean": -0.027095250824990005,
+          "ci95": [
+            -0.11457640703110136,
+            0.06341056084841662
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      },
+      "rare_good_minus_uniform": {
+        "score_delta": 0.06461317385078935,
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 20261253,
+          "mean": 0.06195948473463876,
+          "ci95": [
+            -0.04504467320341829,
+            0.17292781488405432
+          ],
+          "conditional_on_fixed_predictions": true
+        }
+      }
+    }
+  },
+  "limitations": "Fixed saved endpoints on reused 5890 labels; conditional bootstrap, no fitting, recalibration, selection, or LB comparison."
+}

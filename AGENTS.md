@@ -18,6 +18,10 @@ The current `reports/single19_*` and `models_research/` campaign is an explicit 
 
 Keep verified dataset findings, limitations, and prioritized data-driven hypotheses in root `ANALYSIS.md`, as requested by the user. Link primary experiment results and distinguish descriptive/oracle evidence from validated gains. Update it when new findings change conclusions.
 
+## Adversarial Experiment Review
+
+The user requested a dedicated adversarial subagent. Keep this role independent of implementation: ask it to challenge experiment priorities, causal interpretations, control comparisons, leakage, repeated use of validation data, and claims of improvement. Require concrete evidence and actionable objections, not disagreement for its own sake. Review major proposed branches and promotion/submission decisions; continue independent authorized work while review runs. Record how material objections were resolved. This is an internal review role, not an additional user-approval requirement.
+
 ## Build, Test, and Development Commands
 
 Use the existing `.venv` and the relevant `requirements*.txt`. Run commands from the repository root. Read each runner's source or `--help` before choosing output arguments. Follow the experiment's recorded command and targeted validation; do not launch training merely to check documentation or reorganize artifacts.

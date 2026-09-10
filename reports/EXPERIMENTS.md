@@ -1391,3 +1391,39 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - 20260910_dino_quality_wholecohort_diagnostic_r01: completed; all16 quality factorial endpoints replay exact, no tuning/candidate selection. [Report](../experiments/dino/reports/20260910_dino_quality_wholecohort_diagnostic_r01/REPORT.md).
 
 - Current component execution: failed streamingr01 and mistaken waiting-controller invocation preserved; r02 actual16-item GPU smoke independently passed. Reviewed streaming controller now runs encoder while CPU producer continues; same fixed head starts only after full terminal manifests. Runtime snapshot: experiments/dino/reports/20260910_component_context_streaming_r02/CURRENT_RUNTIME_SNAPSHOT.json.
+
+- [20260910_component_own_sphere_associations_r02](../experiments/geometry/reports/20260910_component_own_sphere_associations_r02/experiment.json): prepared; static pins verified. Terminal producer/association hash remains unset and full execution waits exact completion.
+
+- [20260910_component_scalar_incremental_r01](../experiments/geometry/reports/20260910_component_scalar_incremental_r01/experiment.json): prepared; static pins verified. Terminal producer/association hash remains unset and full execution waits exact completion.
+
+- 20260910_component_own_sphere_associations_r02: final config pinned `f242658b20bcf1c7fc82981f9e9fe54fcecbaaf5861673ce6c20d00ceeb2858f` after completed3074 producer `5e7c609c56518b69d8a144294de0caa1c7459421dbc74639f2f36f6d1fcd2f0d`; descriptive analysis ready, no classifier fit.
+
+- Component full3074 render completed in4688.16s and frozen streaming descriptors completed in1360.80s, no score. Head stopped before fit on resource item-path pin mismatch; versioned config recovery in preparation.
+
+- [20260910_quality_weighted_expert_r01](../experiments/dino/reports/20260910_quality_weighted_expert_r01/experiment.json): prepared and exact static pins verified; config `3db76980e6c02349a0609d29b1ac58f7ef9b6e3f942023a544bdf4ff21c7d1b1`. Three quality weighting arms × two seeds, same frozen-view head, cal500-only threshold; no measured gain yet.
+
+- [20260910_component_context_streaming_r03](../experiments/dino/reports/20260910_component_context_streaming_r02/HEAD_RECOVERY_R03.json): prepared and exact static pins verified; config `9225670d3d5e50b33765055d53bd0eb2db66364d799b40c57b5e9d4c7d92478e`. Head recovery after path failure; same fixed four-fit recipe and completed3074 descriptors; no encoder rerun.
+
+- 20260910_component_scalar_incremental_r01: r02 final config `6f9580fa767e43f24255caf79e5feabb62d0ba3e8887b08238175621fa85cee8` registered; fixed10 component summaries appended to exact raw-v2 controls, two seeds, no subset selection.
+
+- 20260910_quality_weighted_expert_r01: six CPU fits completed14.21s; independent audit preregistered config `faf1a2fec77d95d1e5d7843e13be1866b5072bac976b4aa7dc4ebf3ee235d4a4`, verifier `4fcafaeb6e0534d93b7e4f0c74b630270f9bcaad76f1d666c41feadc31b159ac`. No weighting variant promoted.
+
+- Component associations r02 completed3074: quality FN73/TP398, preserved-group medians4/2; all10 features and11labels retained, descriptive only. [Report](../experiments/geometry/reports/20260910_component_own_sphere_associations_r02/REPORT.md).
+
+- Dedicated adversarial role added per user; four decision objections accepted, no MLfit or score. [Review](../experiments/baseline_and_other/reports/20260910_adversarial_decision_review_r01/REPORT.md).
+
+- Component head four fits completed104.65s. Independent audit v1 preserved numerical replay failure caused by different batch boundaries; v2 verifier `ed4cab10de708d715213bc8d5802d9d89e2dfcf9a0a9bcb8c7ecce95eaf99b8c` registered with original eval batching, no model or predictions changed.
+
+- 20260910_quality_weighted_expert_extended_r01: r02 registered `5a022e4404e38c716cd610f957a64f05c025f105b24455e8324ee2c2567021ab`; fixed all6 models, unchanged thresholds, exact known64 batching, frozen5890 raw before label evaluation; no new fit.
+
+- Component scalar metric audit verifier registered `6549fd75ffd4110c0cc2bc51d14e37619f335cdf47f570efa81ab65cb087b80e`; completed two-fit artifacts unchanged.
+
+- Quality weighting6fits completed/auditPASS: x2 quality-score Δ−0.159011/−0.081407, rare Δ+0.013111/−0.292791 versus same uniform. Uniform externalDINO-only quality Δ+0.414201/+0.360713; frozen5890 evaluation registered, no production promotion.
+
+- Component scalar2fits completed/auditPASS: full Δ−0.186705/−0.021553, defect-only +0.045755/−0.065159. Rejected current recipe.
+
+- DenseDINO5461 remains prepared, no GPU launch; adversarial priority review recorded.
+
+- Component visual head r03 completed/auditv2PASS:12.620729→12.767018 and12.314855→12.663415, Δ+.146289/+.348559; both conditionalCI include0. Retain for incremental control, no production/LB claim. [Report](../experiments/dino/reports/20260910_component_context_streaming_r02/full_r03/REPORT.md).
+
+- Frozen quality5890 completed/auditPASS: uniform externalDINO Δ+.116178/+.226148, conditionalCI[-.075668,.303940]/[.023149,.438036]. Weights vsuniform: x2−.222757/−.027620, rare−.030722/+.064613. Retain separateuniformexpert, no weighted or production promotion. [Report](../experiments/dino/reports/20260910_quality_weighted_expert_extended_r01/REPORT.md).

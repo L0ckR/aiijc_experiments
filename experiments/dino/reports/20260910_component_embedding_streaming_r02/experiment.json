@@ -4,10 +4,10 @@
   "kind": "single",
   "hypothesis": "A versioned streaming controller can safely consume renderer records as they arrive while producing exactly the previously registered component descriptors; r02 first proves actual 16-item GPU descriptor parity under the real resource schema.",
   "baseline_id": "20260910_component_embedding_streaming_r01",
-  "state": "prepared",
-  "execution_status": "prepared",
+  "state": "historical",
+  "execution_status": "completed",
   "created_at": "2026-09-09T23:56:39.045201+00:00",
-  "updated_at": "2026-09-09T23:59:22.466884+00:00",
+  "updated_at": "2026-09-10T00:31:59.487267+00:00",
   "protocol": "Actual-schema r02 resource smoke: stream the first16 already-rendered full-r02 records with unchanged imported descriptor math, validate all descriptor arrays against registered resource except only resource-absent object_available, which is independently checked from render input. No labels/head fit. Then full r02 preserves the exact same source/config schema and adds terminal producer equality gate.",
   "provenance": {
     "runner": "scripts/extract_component_embeddings_streaming_r02.py",
@@ -24,10 +24,13 @@
     "resource_command": "experiments/dino/reports/20260910_component_embedding_streaming_r02/resource_command.txt",
     "full_command": "experiments/dino/reports/20260910_component_embedding_streaming_r02/full_command.txt",
     "resource_log": "experiments/dino/reports/20260910_component_embedding_streaming_r02/resource.log",
-    "resource_smoke_complete": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_streaming_r02_resource/complete.json"
+    "resource_smoke_complete": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_streaming_r02_resource/complete.json",
+    "terminal_completion": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_embedding_streaming_r02/complete.json",
+    "terminal_completion_sha256": "e1f78eb3f4c4932181725f58a830fa0c3f88aced04d4699f4d68ab935e4c010f"
   },
   "observations": [
     "r01 was preserved after a pre-output KeyError caused by a nonexistent resource_descriptor_output key. r02 uses the actual resource_output key and explicitly permits only resource-absent object_available; all other descriptor fields/dtypes must equal.",
-    "Actual registered resource smoke passed: 16 descriptor artifacts, label-free, 10.177 seconds, peak CUDA 446228480 bytes. Each descriptor array matched the registered resource, with only resource-absent object_available checked from the r02 renderer input."
+    "Actual registered resource smoke passed: 16 descriptor artifacts, label-free, 10.177 seconds, peak CUDA 446228480 bytes. Each descriptor array matched the registered resource, with only resource-absent object_available checked from the r02 renderer input.",
+    "Terminal completed3074; seconds=1360.800; labels_read=False. Feature preparation only, no classifier score."
   ]
 }

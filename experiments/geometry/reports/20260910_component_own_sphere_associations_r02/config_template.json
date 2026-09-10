@@ -1,0 +1,23 @@
+{
+  "id": "20260910_component_own_sphere_associations_r02",
+  "component_cache": "/mnt/c/Users/doly2/ai_challenge_artifacts/component_own_sphere_screen_r01/full3074_r02",
+  "component_complete_sha256": null,
+  "manifest": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
+  "labels": "data/AIC_data/train.csv",
+  "overlap_predictions": "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/predictions.npz",
+  "output": "experiments/geometry/reports/20260910_component_own_sphere_associations_r02/output",
+  "input_sha256": {
+    "tests/test_component_own_sphere_associations.py": "8adaa58ef0cc226d5a9281f58f1f010f9c6aaf6b221f2e7a5a089c182642f9ad",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/predictions.npz": "a4557df5ee20232c30325e266e526ef82140555efb57d46872b8775c26ae51c0",
+    "experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/output/results.json": "1d66de49ee59f4082386bd6fa7cf1ca351cb77c0bce7f13f0d5855ff62a3bbdb",
+    "scripts/analyze_component_own_sphere_associations_r02.py": "67f11c9b602438e52561974b5978697eee02702cad162fe6078f2fa9f4045068"
+  },
+  "protocol": "Predeclared descriptive component geometry/visibility summaries: real groups, overflow, original area fractions, invisible groups, own-frame best-view occupancies, and original slot thinness. Compare label-positive vs negative distributions and fixed independent nested-stack7 outer-held FP/FN cohorts only; no feature thresholds, model fit, score, or causal claim. r02 additionally fail-closes on the terminal producer record order and each item artifact SHA before labels and fixed outer-held error cohorts are accessed. No HPO, threshold choice, model fit, or source selection is performed.",
+  "limitations": [
+    "Component groups are welded connectivity/render groups, not semantic parts. Own-sphere framing removes within-group scale in images; reported area/size relation metadata remains original-group metadata.",
+    "All 3074 rows were previously used in development elsewhere; these are descriptive cohorts, not independent validation.",
+    "Outer-held errors are fixed stack7 decisions from seven_source_error_overlap_r01; they identify shared error cohorts only and cannot establish a learnable repair."
+  ]
+}

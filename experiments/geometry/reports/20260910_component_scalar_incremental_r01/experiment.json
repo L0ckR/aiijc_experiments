@@ -1,0 +1,57 @@
+{
+  "id": "20260910_component_scalar_incremental_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Test the fixed all-ten own-sphere component scalar summaries and explicit availability flag as an incremental block over the exact raw_v2 matched CatBoost control.",
+  "baseline_id": "20260910_stat_canonical_screen_r01/raw_v2",
+  "created_at": "2026-09-10T00:21:05.198139+00:00",
+  "updated_at": "2026-09-10T00:44:17.556180+00:00",
+  "state": "rejected",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "Fixed manifest: train1553/calibration500/screen1021. The component-summary CSV is not yet available; no labels or candidate model were fit during preparation.",
+    "target": "11 canonical binary targets with CatBoost MultiLogloss.",
+    "seeds": [
+      42,
+      43
+    ],
+    "preprocessing": "Raw-v2 base preprocessing is replayed exactly. Added 10 fixed component summaries plus availability are median-imputed and constant-dropped from train1553 only.",
+    "calibration": "Candidate calibration uses block_calibration_v2 on calibration500 only. A defect-only report keeps the saved control quality binary unchanged.",
+    "metric": "Challenge score, component F1s, and raw/reconciled quality AP will be computed only after root registration and the association CSV terminal artifact exists.",
+    "limitation": "This is reused development screen evidence, not independent validation or a production/export decision."
+  },
+  "provenance": {
+    "runner": "scripts/benchmark_component_scalar_incremental_r01.py",
+    "runner_sha256": "318c22eb13716b95b6dd947dcaeb9de23379572bd727e34853339e8ccc5076d0",
+    "test": "tests/test_component_scalar_incremental.py",
+    "test_sha256": "2df1e45f3cd908864a40c2063ad4f929525cec9bccab28923b0ee25660d864ce",
+    "configuration_template": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/config_template.json",
+    "command_template": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/command_template.txt",
+    "cpu": "CatBoost thread_count=4; no GPU.",
+    "actual_runner": "scripts/benchmark_component_scalar_incremental_r02.py",
+    "actual_runner_sha256": "4d5dfa9481f1332bc355d1f6773bea5b59b1ec1a0fb7cc6fcf84d3f875405ca7",
+    "actual_config": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/config_r02.json",
+    "actual_config_sha256": "6f9580fa767e43f24255caf79e5feabb62d0ba3e8887b08238175621fa85cee8"
+  },
+  "artifacts": {
+    "config_template": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/config_template.json",
+    "command_template": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/command_template.txt",
+    "runner": "scripts/benchmark_component_scalar_incremental_r01.py",
+    "test": "tests/test_component_scalar_incremental.py",
+    "report": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/REPORT.md",
+    "results": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/evaluation_r01/results.json",
+    "audit": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/metric_audit.json"
+  },
+  "planned_artifacts": {
+    "config": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/config.json",
+    "log": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/train.log",
+    "results": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/evaluation_r01/results.json",
+    "predictions": "experiments/geometry/reports/20260910_component_scalar_incremental_r01/evaluation_r01/predictions.npz",
+    "models": "experiments/geometry/models/20260910_component_scalar_incremental_r01"
+  },
+  "observations": [
+    "Prepared only. Final configuration must pin the completed associations-r02 component_summary.csv SHA-256 before any fit.",
+    "Registered r02 exact baseline replay and label-staged two-fit benchmark after terminal3074 association CSV; r01 draft preserved."
+  ],
+  "decision": "Whole-model negative both seeds; defect-only mixed. No promotion."
+}

@@ -1,0 +1,60 @@
+{
+  "id": "20260910_quality_weighted_expert_r01",
+  "family": "dino",
+  "kind": "single",
+  "hypothesis": "Test fixed train-only good-class reweighting and train-neighbor rarity weighting for a quality-only DINO1536+SigLIP2304 FrozenViewHead expert against its uniform same-architecture control.",
+  "baseline_id": "20260910_dino_dense_depth_screen_r01/depth4",
+  "created_at": "2026-09-10T00:25:58.758124+00:00",
+  "updated_at": "2026-09-10T00:44:17.556180+00:00",
+  "state": "active",
+  "execution_status": "completed",
+  "protocol": {
+    "data": "Fixed 1553/500/1021 manifest; neighbor references are train1553 only, with self excluded.",
+    "target": "quality only (one logit); defects are not trained by this expert.",
+    "visual": "Each encoder is per-view L2-normalized, concatenated DINO1536+SigLIP2304 and divided by sqrt(2). Neighbor descriptor is per-view normalized → mean over six → L2 per encoder → equal concat.",
+    "arms": {
+      "uniform": "all train weights one",
+      "good_x2": "good rows weight two, bad one, then normalize all rows to mean one",
+      "rare_good": "good rows weight 2 minus mean quality of their 10 self-excluded train neighbors; good subgroup normalized to mean one while bad weights stay one"
+    },
+    "training": "FrozenViewHead(image_dim=3840, geometry_dim=766, targets=1, width=128), 8 fixed epochs, B64, CPU4, AdamW 5e-4/0.01, sqrt positive class weight clipped [0.75,6]. Same initialization, eight fixed train permutations and dropout RNG per seed across arms.",
+    "geometry": "Exact saved train1553-only preprocessing from dino_dense_depth_screen r01.",
+    "calibration": "Direct quality threshold via v2 calibration threshold optimizer on calibration500 only; no defect-product coupling.",
+    "evaluation": "Quality AP/F1/TP/FP/FN on screen1021. Diagnostic splices replace only final quality in depth4 seed prediction and assert original ten defect binaries exactly unchanged."
+  },
+  "provenance": {
+    "runner": "scripts/train_quality_weighted_expert_r02.py",
+    "runner_sha256": "c0dd0a0d6dcbc41e9b607656a2430e9d0fa1a9d139e4f386a022253427cdb413",
+    "config": "experiments/dino/reports/20260910_quality_weighted_expert_r01/config_r02.json",
+    "command": "experiments/dino/reports/20260910_quality_weighted_expert_r01/command_r02.txt",
+    "tests": "tests/test_quality_weighted_expert.py",
+    "tests_sha256": "9dda93faac9b491b18460b252183eb438291593257e5fe4dbda4bf45448edadd",
+    "cpu": "threads=4, GPU disabled",
+    "actual_config": "experiments/dino/reports/20260910_quality_weighted_expert_r01/config_r02.json",
+    "actual_config_sha256": "3db76980e6c02349a0609d29b1ac58f7ef9b6e3f942023a544bdf4ff21c7d1b1",
+    "prepared_runner": "scripts/train_quality_weighted_expert_r01.py"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_quality_weighted_expert_r01/config_r02.json",
+    "command": "experiments/dino/reports/20260910_quality_weighted_expert_r01/command_r02.txt",
+    "runner": "scripts/train_quality_weighted_expert_r02.py",
+    "results": "experiments/dino/reports/20260910_quality_weighted_expert_r01/output/results.json",
+    "results_sha256": "5c3385edd58e5e3efb837fe025d8c8303ed6e4a37d33b0167841c0d2924600e4",
+    "independent_audit_config": "experiments/dino/reports/20260910_quality_weighted_expert_r01/independent_audit/config.json",
+    "independent_audit_config_sha256": "faf1a2fec77d95d1e5d7843e13be1866b5072bac976b4aa7dc4ebf3ee235d4a4",
+    "independent_audit_verifier_sha256": "4fcafaeb6e0534d93b7e4f0c74b630270f9bcaad76f1d666c41feadc31b159ac",
+    "report": "experiments/dino/reports/20260910_quality_weighted_expert_r01/REPORT.md",
+    "audit": "experiments/dino/reports/20260910_quality_weighted_expert_r01/independent_audit/results.json"
+  },
+  "planned_artifacts": {
+    "log": "experiments/dino/reports/20260910_quality_weighted_expert_r01/train.log",
+    "results": "experiments/dino/reports/20260910_quality_weighted_expert_r01/output/results.json",
+    "predictions": "experiments/dino/reports/20260910_quality_weighted_expert_r01/output/predictions.npz",
+    "neighbor_weights": "experiments/dino/reports/20260910_quality_weighted_expert_r01/output/train_neighbors.npz",
+    "models": "experiments/dino/models/20260910_quality_weighted_expert_r01"
+  },
+  "observations": [
+    "Prepared only. Root preregistration is required before six CPU fits."
+  ],
+  "decision": "No stable weighting gain; uniform quality expert retained for frozen extended comparison."
+}
