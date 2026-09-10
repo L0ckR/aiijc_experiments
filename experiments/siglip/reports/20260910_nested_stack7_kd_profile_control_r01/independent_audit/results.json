@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "all_six_raw_exact": true,
+  "all_six_binary_exact": true,
+  "profile_maps_exact": true,
+  "profile_summary": [
+    {
+      "outer": 0,
+      "singleton_row_fraction": 0.016348088531187122,
+      "deranged_row_fraction": 0.9836519114688129
+    },
+    {
+      "outer": 1,
+      "singleton_row_fraction": 0.017888198757763974,
+      "deranged_row_fraction": 0.9821118012422361
+    },
+    {
+      "outer": 2,
+      "singleton_row_fraction": 0.01987921489682939,
+      "deranged_row_fraction": 0.9801207851031706
+    }
+  ],
+  "comparisons": [
+    {
+      "training_seed": 42,
+      "comparison": "trueKD-permutedKD",
+      "score_delta": 0.8109394142797512,
+      "quality_f1_delta": 0.046738033367971776,
+      "weighted_defect_f1_delta": 0.034355908060003326,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260952,
+        "mean": 0.8119592576410039,
+        "ci95": [
+          0.6584369966357956,
+          0.9664627557772831
+        ],
+        "stratified_by_outer": true,
+        "conditional_fixed_predictions": true
+      }
+    },
+    {
+      "training_seed": 42,
+      "comparison": "permutedKD-hard",
+      "score_delta": -0.16244327273265746,
+      "quality_f1_delta": -0.006298259552953267,
+      "weighted_defect_f1_delta": -0.009946067720312368,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20261052,
+        "mean": -0.1606684835287076,
+        "ci95": [
+          -0.31897359453659335,
+          -0.005501355726317862
+        ],
+        "stratified_by_outer": true,
+        "conditional_fixed_predictions": true
+      }
+    },
+    {
+      "training_seed": 43,
+      "comparison": "trueKD-permutedKD",
+      "score_delta": 0.6006280334790031,
+      "quality_f1_delta": 0.03648328543912249,
+      "weighted_defect_f1_delta": 0.02357951790877777,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260953,
+        "mean": 0.6020308048655608,
+        "ci95": [
+          0.45093228649730027,
+          0.7572098892181673
+        ],
+        "stratified_by_outer": true,
+        "conditional_fixed_predictions": true
+      }
+    },
+    {
+      "training_seed": 43,
+      "comparison": "permutedKD-hard",
+      "score_delta": -0.09632124005703879,
+      "quality_f1_delta": -0.007945074635440807,
+      "weighted_defect_f1_delta": -0.001687049370262872,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20261053,
+        "mean": -0.09687199897869385,
+        "ci95": [
+          -0.24468922944119115,
+          0.05278887811722244
+        ],
+        "stratified_by_outer": true,
+        "conditional_fixed_predictions": true
+      }
+    }
+  ],
+  "limitations": [
+    "The permutation preserves exact full-11 label profiles and therefore retains profile supervision.",
+    "Outer folds are reused development data; fixed predictions only."
+  ]
+}

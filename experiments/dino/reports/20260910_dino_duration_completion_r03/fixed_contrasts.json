@@ -1,0 +1,39 @@
+{
+  "records": [
+    {
+      "training_seed": 42,
+      "source_three_epoch": {
+        "quality_f1": 0.6666666666666666,
+        "artefacts_f1": 0.6600811383114735,
+        "score": 13.267478049781403
+      },
+      "six_epoch": {
+        "quality_f1": 0.6706231454005934,
+        "artefacts_f1": 0.6676540808250048,
+        "score": 13.382772262255981
+      },
+      "score_delta": 0.11529421247457883,
+      "quality_contribution": 0.03956478733926794,
+      "weighted_defect_contribution": 0.07572942513531244
+    },
+    {
+      "training_seed": 43,
+      "source_three_epoch": {
+        "quality_f1": 0.6780684104627767,
+        "artefacts_f1": 0.6587544551716237,
+        "score": 13.368228656344003
+      },
+      "six_epoch": {
+        "quality_f1": 0.6765873015873016,
+        "artefacts_f1": 0.664574524609681,
+        "score": 13.411618261969826
+      },
+      "score_delta": 0.043389605625822725,
+      "quality_contribution": -0.014811088754750346,
+      "weighted_defect_contribution": 0.058200694380573514
+    }
+  ],
+  "no_selection": true,
+  "single_model_primary": true,
+  "scope": "six-epoch duration plus cosine6 schedule versus saved3epoch/cosine3; historical reused development"
+}

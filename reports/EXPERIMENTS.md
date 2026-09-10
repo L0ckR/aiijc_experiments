@@ -1526,3 +1526,23 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - Frozen shaded5890 completed (+0.251957/−0.000769); independent audit registered at2026-09-10T04:35:25.689970+00:00, sourced44b13c71c4a/configfd4095dcce68. No further exact-recipe training selected.
 
 - Frozen shaded5890 independent audit PASS: all4 known64 and5890 raw/binary exact; manual component metrics/AP/provenance verified. Total +0.251957/−0.000769 with conditional95% CI [+0.107811,+0.394577]/[−0.125445,+0.120033]. Defect contributions +0.121753/+0.067908 score points retained. Exact full11 recipe not escalated; tiny negative is insufficient positive evidence, not proof the branch is useless. [Outcome and critic response](../experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/adversarial_review/REVIEW.md).
+
+- [Single-model priority review](../experiments/baseline_and_other/reports/20260910_next_single_model_priority_r01/experiment.json): metric inventory corrected for failed pool-unfreeze fold0 replication; outer-safe stack7 teacher construction feasible. New fixed12CPUfit SigLIP distillation comparison in preparation; no new score.
+
+- [Nested Stack7-to-SigLIP distillation](../experiments/siglip/reports/20260910_nested_stack7_distill_r01/experiment.json): fixed12CPUfits registered at2026-09-10T04:55:05.434618+00:00; source809441d2428c, configce6ce5596619; 3outer×2seed×hard/KD,40epochs, no teacher at inference. Root actual63teacher producer contracts+3meta checks PASS,4targetedtestsPASS. No score yet.
+
+- [DINO duration completion r03](../experiments/dino/reports/20260910_dino_duration_completion_r03/experiment.json): registered at2026-09-10T04:57:18.799344+00:00; onepreservedseed42 +onlynewseed43, originalnondeterministicrecipe. Historicalnorm threshold stillreported, completion nowusesvalidcurrentgradients+sampledupdate/data/order/replaycontracts. r02remainsfailed; no scorespeeked. Sourceed158b2c36be, configa449836c9671;3CPUtestsPASS.
+
+- Nested Stack7 distillation producer completed: pooled scores **13.921632 / 13.865476**, matched deltas **+0.648496 / +0.504307**; all six outer/seed contrasts positive in both blocks. Independent CPU audit registered at 2026-09-10T05:09:27.105486+00:00 (source81bc5304898f, config8959e53ea34e); execution pending.
+
+- Nested Stack7 distillation independent audit **PASS**: all12 raw/binary exact, three teacher reconstructions and manual metrics/calibration verified; 29.82s CPU. Seed42 conditional95%CI **[+0.498774,+0.795922]**, seed43 **[+0.357321,+0.655340]**. Retain recipe gain; critic requests fixed label-profile permuted-teacher control before attributing it specifically to object-level knowledge. [Audit](../experiments/siglip/reports/20260910_nested_stack7_distill_r01/independent_audit/REPORT.md).
+
+- DINO duration completion r03 exit0: six-epoch scores **13.382772 / 13.411618**, matched three-epoch deltas **+0.115294 / +0.043390**. Both defect blocks positive, quality seed43 −0.014811 score points. Independent GPU audit registered at 2026-09-10T05:17:28.053017+00:00; source4fa82c5bdbc2, config3b4e32d09199, primary4f6378dec313.
+
+- [Profile-permuted teacher control](../experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/experiment.json): fixed6CPUfits registered at 2026-09-10T05:19:38.630637+00:00; source3ccf0c8269a3, configc658555113c0. Full11profile permutation only, same original initial/order/geometry/KDloss. All3 actual dev-permutation and6 original checkpoint lineage preflightPASS. No measured control score yet.
+
+- DINO duration completion independent audit **PASS**,181.69s, both3503raw maxabs0 and binaryexact. Conditional95% total intervals **[−0.127059,+0.347684] / [−0.198925,+0.275420]**; defect intervals also cross0. Keep positive point estimates and completed models; no evidence for automatic longer-duration sweep. [Audit](../experiments/dino/reports/20260910_dino_duration_completion_r03/independent_audit/results.json).
+
+- Profile-control terminal results: trueKD−permutedKD **+0.810939/+0.600628**; permutedKD−hard **−0.162443/−0.096321**. All6outer/seed trueKD contrasts positive in both metric blocks and all11rawAP columns. Independent CPU audit registered at 2026-09-10T05:26:51.001884+00:00 (source53eacbac3cbb, config71d7b955f0ad), execution pending.
+
+- Profile-control independent audit **PASS** (28.52s, all6raw/binary/maps exact); trueKD−control95%CI **[+0.658437,+0.966463] / [+0.450932,+0.757210]**. Actual originalgain over hard stays **+0.648496/+0.504307**; do not report control contrast as a new model improvement. Next allocation: bounded matchedstudentbackboneadaptation with existing outer-safe teacher. [Audit](../experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/independent_audit/REPORT.md).

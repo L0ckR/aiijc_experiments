@@ -1,0 +1,89 @@
+{
+  "id": "20260910_nested_stack7_distill_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "A Stack7 train-only probability teacher may improve one fixed SigLIP+geometry joint11 student over identical hard-label BCE without inference blending.",
+  "baseline_id": "20260908_nested_seven_producers_r02",
+  "created_at": "2026-09-10T04:53:50Z",
+  "updated_at": "2026-09-10T05:29:32.900881+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Retain consistent matched improvement across all3outers and2seeds. Independent auditPASS. Next fixed label-profile permutation control separates object-specific teacher information from changed loss mixture; no automatic refit/submission.",
+  "protocol": {
+    "student": "single FrozenViewHeadV2 with frozen six-view SigLIP 2304 and dev-fit cleaned geometry; no ensemble input at inference",
+    "teacher": "Stack7 probabilities reconstructed from inner producer OOF predictions and matching outer meta joblib; meta is in-sample on dev",
+    "label_staging": "dev labels for fits; all twelve raw/reloads before cal labels; all twelve recipes/binaries before held labels",
+    "calibration": "separate v2 block calibration fit on each outer cal only",
+    "evaluation": "outer held only after frozen recipes; reused development folds"
+  },
+  "provenance": {
+    "config_sha256": "ce6ce5596619f884dc2728432cf92f8f6561c2f8c9860052b87a4beed0e9edb3",
+    "runner_sha256": "809441d2428cf3ccae90d419441055abd46669eac2be3886d71aa8c7648fd188",
+    "tests": "tests/test_nested_stack7_distill_r01.py",
+    "external_models": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models",
+    "tests_sha256": "7e25f35745bab8d95ca80ffbe4592f3adc7034ee749c7ce198afd881f1b201b9",
+    "root_review": "Read complete producer and changes. Corrected teacher T2, primary pooled seeds, original CPU/GPU teacher schemas, actual partition rejection tests and staged integrity. Actual63 sourcejobs/predictions/reports +3meta independently verified.",
+    "root_teacher_lineage_check": "experiments/baseline_and_other/reports/20260910_next_single_model_priority_r01/TEACHER_LINEAGE_CHECK.json",
+    "source_sha256": "809441d2428cf3ccae90d419441055abd46669eac2be3886d71aa8c7648fd188"
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/config.json",
+    "command": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/command.txt",
+    "teacher_inputs_planned": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/teacher_inputs_before_labels.npz",
+    "output_planned": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output",
+    "models_planned": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_distill_r01/models",
+    "progress": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/progress.json",
+    "teacher_inputs": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/teacher_inputs_before_labels.npz",
+    "teacher_manifest": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/teacher_inputs_manifest.json",
+    "raw_before_calibration": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/raw_all_twelve_before_calibration_labels.npz",
+    "raw_manifest": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/raw_complete_before_calibration_labels.json",
+    "recipes_binaries_before_held": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/recipes_binaries_before_held_labels.npz",
+    "recipes": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/calibration_recipes.json",
+    "results": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/results.json",
+    "predictions": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/predictions.npz",
+    "report": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/REPORT.md",
+    "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/independent_audit/results.json",
+    "adversarial_review": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/adversarial_review/KD_NEXT_DECISION.md",
+    "profile_control": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/experiment.json",
+    "adversarial_outcome": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/adversarial_review/OUTCOME_ADDENDUM.md"
+  },
+  "observations": [
+    "Teacher target is meta in-sample on outer dev, not per-row cross-fitted.",
+    "Completed 12 fixed outer-fold fits in 456.399s; all checkpoint raw replays maxabs0.",
+    "Pooled KD-hard score deltas: seed42 +0.648496, seed43 +0.504307. Conditional development results pending independent audit.",
+    "Independent 2000 paired outer-stratified fixed-prediction bootstrap95%CI: seed42 [+0.498774,+0.795922], seed43 [+0.357321,+0.655340]. Both quality and defect blocks improve in all6outer/seed contrasts. Loss mixture is confounded with object-specific teacher information."
+  ],
+  "registered_at": "2026-09-10T04:55:05.434618+00:00",
+  "runtime_observation": {
+    "checked_at": "2026-09-10T04:58:27.931354+00:00",
+    "pid": 1260991,
+    "exec_session": 38032,
+    "ps": "1260991       03:05 .venv/bin/python scripts/train_nested_stack7_distill_r01.py --config experiments/siglip/reports/20260910_nested_stack7_distill_r01/config.json",
+    "scope": "Historical live snapshot; producer subsequently completed with exit0, session38032."
+  },
+  "independent_audit": {
+    "state": "historical",
+    "registered_at": "2026-09-10T05:09:27.105486+00:00",
+    "source": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/independent_audit/audit.py",
+    "source_sha256": "81bc5304898f11f0192666cc19f150fda1a1eb4a3ced2e8c5cef7c758ca96e91",
+    "config": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/independent_audit/config.json",
+    "config_sha256": "8959e53ea34eeaf11ab7a9ca0fc45bedc040d1db48a8633197a84bb46071c6b2",
+    "scope": "Root read final source. CPU4 all12 raw replays, teacher and checkpoint lineage, manual metrics, calibration and 2000 paired bootstrap; no model refit.",
+    "execution_status": "completed",
+    "result": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/independent_audit/results.json",
+    "result_sha256": "8d037b2765237bf0227d7c2b24ebed525964b4993085edf46018c87b201b6c79",
+    "runtime_seconds": 29.82,
+    "exit_status": 0
+  },
+  "metric_source": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/results.json",
+  "metric_key": "pooled_outer_held",
+  "adversarial_resolution": {
+    "source": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/adversarial_review/KD_NEXT_DECISION.md",
+    "sha256": "b118f8f3a6d1b3415ae3c6b8f6cc4b7d23f88f3bf6e31f5181587772bf199ed5",
+    "material_objection": "Whole KD recipe changes soft supervision, weighting and regularization simultaneously; object-specific teacher effect not isolated.",
+    "resolution": "Accepted one fixed6fit profile-permutation control. Keep positive original branch; no blind lambda/T sweep or immediate costly teacher rebuild.",
+    "status": "tested: profilecontrol completed with independentPASS",
+    "outcome": "TrueKD better than profile-shuffled by+.810939/+.600628; originalhardcomparison remains+.648496/+.504307. Object-specific alignment useful underfixedloss, not causal attributionofallgain.",
+    "outcome_review_sha256": "f9c984fb296937d6c9174ec42f45f534632146df5221d1120d1de7a2e00a1208"
+  }
+}

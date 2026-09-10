@@ -1,0 +1,62 @@
+{
+  "observed": {
+    "block_gradient_norms": {
+      "8": 1.20107102394104,
+      "9": 1.293438196182251,
+      "10": 1.6243633031845093,
+      "11": 1.322379469871521
+    },
+    "sampled_parameter": "backbone.blocks.8.norm1.weight",
+    "parameter_max_update": 1.049041748046875e-05
+  },
+  "reference": {
+    "block_gradient_norms": {
+      "8": 1.2010701894760132,
+      "9": 1.2934383153915405,
+      "10": 1.6243631839752197,
+      "11": 1.322379469871521
+    },
+    "sampled_parameter": "backbone.blocks.8.norm1.weight",
+    "parameter_max_update": 1.049041748046875e-05
+  },
+  "guard": {
+    "norm_rtol": 1e-05,
+    "norm_atol": 1e-06
+  },
+  "norms": {
+    "8": {
+      "actual": 1.20107102394104,
+      "reference": 1.2010701894760132,
+      "absolute_difference": 8.344650268554688e-07,
+      "limit": 1.3010701894760133e-05,
+      "pass": true
+    },
+    "9": {
+      "actual": 1.293438196182251,
+      "reference": 1.2934383153915405,
+      "absolute_difference": 1.1920928955078125e-07,
+      "limit": 1.3934383153915407e-05,
+      "pass": true
+    },
+    "10": {
+      "actual": 1.6243633031845093,
+      "reference": 1.6243631839752197,
+      "absolute_difference": 1.1920928955078125e-07,
+      "limit": 1.7243631839752198e-05,
+      "pass": true
+    },
+    "11": {
+      "actual": 1.322379469871521,
+      "reference": 1.322379469871521,
+      "absolute_difference": 0.0,
+      "limit": 1.4223794698715211e-05,
+      "pass": true
+    }
+  },
+  "sampled_parameter_exact": true,
+  "parameter_max_update_exact": true,
+  "pass": true,
+  "scope": "Engineering guard on four initial scalar norms; not a bound on component gradients or later trajectory.",
+  "historical_norm_gate_is_diagnostic": true,
+  "completion_gate_pass": true
+}

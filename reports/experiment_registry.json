@@ -3522,25 +3522,95 @@
       "report": "experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/experiment.json",
       "decision": "Do not escalate exact full11 recipe: fixed frozen5890 contrasts +0.251957/-0.000769, second interval includes0. Preserve positive defect point estimates +0.121753/+0.067908 score points; tiny total negative is not proof of uselessness. No seed selection, refit, submission or LB improvement.",
       "updated_at": "2026-09-10T04:37:32.522648+00:00"
+    },
+    {
+      "id": "20260910_next_single_model_priority_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T04:45:43.807663+00:00",
+      "report": "experiments/baseline_and_other/reports/20260910_next_single_model_priority_r01/experiment.json",
+      "decision": "One fixed12CPUfit hard-label vs KD comparison using frozen SigLIP+geometry and original3outer splits; no pool-unfreeze revival or automatic47minuteDINOrefits."
+    },
+    {
+      "id": "20260910_nested_stack7_distill_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T04:55:05.434618+00:00",
+      "report": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/experiment.json",
+      "decision": "Retain consistent matched improvement across all3outers and2seeds. Independent auditPASS. Next fixed label-profile permutation control separates object-specific teacher information from changed loss mixture; no automatic refit/submission.",
+      "updated_at": "2026-09-10T05:12:06.972115+00:00"
+    },
+    {
+      "id": "20260910_dino_duration_completion_r03",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T04:57:18.799344+00:00",
+      "report": "experiments/dino/reports/20260910_dino_duration_completion_r03/experiment.json",
+      "decision": "Audited modest positive total and defect point estimates in bothseeds; all paired95% intervals include0. Retain valid sixepoch models/evidence; no duration sweep or promotion from this alone.",
+      "updated_at": "2026-09-10T05:22:24.545575+00:00"
+    },
+    {
+      "id": "20260910_nested_stack7_kd_profile_control_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T05:19:38.630637+00:00",
+      "decision": "Object-specific teacher correspondence matters under this KD loss: trueKD-control +0.810939/+0.600628; all6outer/seed bothblocks andall11rawAP positive. Keep originalKD gain +0.648496/+0.504307 vs hard; shuffled control is not production. Prioritize one bounded matched SigLIP backbone adaptation, not new teacher or hyperparameter sweep.",
+      "updated_at": "2026-09-10T05:29:32.900881+00:00",
+      "report": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/experiment.json"
     }
   ],
-  "updated_at": "2026-09-10T04:37:32.522648+00:00",
+  "updated_at": "2026-09-10T05:29:32.900881+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
     "note": "Different folds/protocols are not one ranking.",
     "best_recorded_lb": {
-      "name": "full_refit_stat10_defects_only",
-      "experiment_id": "20260907_stat10_defects_only_r01",
-      "submission": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv",
-      "submission_sha256": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
-      "leaderboard_score": 14.583071180279628,
-      "platform_reported_at": "2026-09-07T01:05:00+03:00",
-      "timestamp_note": "User supplied 07.09.2026 01:05; interpreted in project timezone Europe/Moscow",
-      "source": "User-reported platform score; local CSV SHA256 verified",
-      "local_cross_calibrated_score": 14.389712622909837,
-      "delta_vs_previous_best_lb": 0.005461359983696568,
-      "kind": "full-refit ensemble; stat10 defects with unchanged baseline quality"
+      "experiment_id": "20260909_stack7_full_refit_r01",
+      "submission": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/submission.csv",
+      "submission_sha256": "b158856d899c637cff7728d6ef8c53b9941af14b670ada1d134fb4ab3a33dab3",
+      "leaderboard_score": 14.59367,
+      "reported_score_text": "14.59367",
+      "reported_decimal_places": 5,
+      "recorded_at": "2026-09-09T19:36:26.745777+00:00",
+      "platform_reported_at": null,
+      "source": "User reported 14.59367 for the immediately preceding delivered stack7 full-refit submission; local file identity verified by SHA256.",
+      "previous_best": {
+        "experiment_id": "20260907_stat10_defects_only_r01",
+        "submission": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv",
+        "submission_sha256": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+        "leaderboard_score": 14.583071180279628
+      },
+      "delta_vs_previous_best_lb": 0.010598819720372,
+      "delta_exact_from_reported_values": "0.010598819720372",
+      "decision": "New best observed leaderboard submission; retain as reference. Gain is small and does not establish statistical significance.",
+      "limitations": [
+        "Only aggregate LB score supplied; quality and defect contributions cannot be separated.",
+        "The nested +0.581410 is against its matched nested baseline3, not against the historical best-LB submission.",
+        "Single reported score does not establish performance on an unseen additional test set."
+      ],
+      "primary_record": "experiments/ensembles/reports/20260909_stack7_full_refit_r01/leaderboard_result.json",
+      "kind": "full-refit seven-source stack; user-reported LB",
+      "previous_reference": {
+        "name": "full_refit_stat10_defects_only",
+        "experiment_id": "20260907_stat10_defects_only_r01",
+        "submission": "experiments/ensembles/reports/20260907_stat10_defects_only_r01/submission.csv",
+        "submission_sha256": "6f58e5c92515d34205ae47b29b0d06db74fcc832be4e8aea643e46a462498720",
+        "leaderboard_score": 14.583071180279628,
+        "platform_reported_at": "2026-09-07T01:05:00+03:00",
+        "timestamp_note": "User supplied 07.09.2026 01:05; interpreted in project timezone Europe/Moscow",
+        "source": "User-reported platform score; local CSV SHA256 verified",
+        "local_cross_calibrated_score": 14.389712622909837,
+        "delta_vs_previous_best_lb": 0.005461359983696568,
+        "kind": "full-refit ensemble; stat10 defects with unchanged baseline quality"
+      }
     }
   },
   "leaderboard_results": [
@@ -17052,6 +17122,108 @@
       "independent_audit": "experiments/dino/reports/20260910_shaded_clip_frozen5890_r01/independent_audit/results.json",
       "independent_audit_sha256": "50970616287f4cc84a87f0461f86c0c8de828be9eda48fe30103599f66076f0a",
       "updated_at": "2026-09-10T04:37:32.522648+00:00"
+    },
+    {
+      "id": "20260910_nested_stack7_distill_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/experiment.json",
+      "metric_source": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/output/results.json",
+      "metric_key": "pooled_outer_held",
+      "score": null,
+      "scores": {
+        "seed42": {
+          "hard": 13.27313565857021,
+          "stack7_kd": 13.921631800117304
+        },
+        "seed43": {
+          "hard": 13.36116900198277,
+          "stack7_kd": 13.865475795404734
+        }
+      },
+      "protocol": {
+        "student": "single FrozenViewHeadV2 with frozen six-view SigLIP 2304 and dev-fit cleaned geometry; no ensemble input at inference",
+        "teacher": "Stack7 probabilities reconstructed from inner producer OOF predictions and matching outer meta joblib; meta is in-sample on dev",
+        "label_staging": "dev labels for fits; all twelve raw/reloads before cal labels; all twelve recipes/binaries before held labels",
+        "calibration": "separate v2 block calibration fit on each outer cal only",
+        "evaluation": "outer held only after frozen recipes; reused development folds"
+      },
+      "audit_status": "PASS",
+      "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_distill_r01/independent_audit/results.json",
+      "independent_audit_sha256": "8d037b2765237bf0227d7c2b24ebed525964b4993085edf46018c87b201b6c79",
+      "decision": "Retain consistent matched improvement across all3outers and2seeds. Independent auditPASS. Next fixed label-profile permutation control separates object-specific teacher information from changed loss mixture; no automatic refit/submission.",
+      "updated_at": "2026-09-10T05:12:06.972115+00:00"
+    },
+    {
+      "id": "20260910_dino_duration_completion_r03",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_dino_duration_completion_r03/experiment.json",
+      "metric_source": "experiments/dino/reports/20260910_dino_duration_completion_r03/results.json",
+      "metric_key": "records[].held.score",
+      "score": null,
+      "protocol": {
+        "train_rows": 5461,
+        "calibration_rows": 500,
+        "held_rows": 3003,
+        "seeds": [
+          42,
+          43
+        ],
+        "epochs": 6,
+        "new_fits": 1,
+        "reused_fits": 1,
+        "optimizer_updates_per_six_epoch_fit": 4098,
+        "preprocessing": "Original saved5461 scaler andwarm40 heads, original images/order/precision",
+        "historical_norm_guard": "Old thresholds unchanged as diagnostic fields; they no longer determine completion in this new run. All measured first block gradients finite positive, original sampled name and max update exact, no skipped updates, original order and input hashes required.",
+        "staging": "Replay reusedseed42 all3503 raw exactly before newseed43 fit; both checkpoints/raw before cal500; both recipes/binaries beforeheld3003. No priorseed42 metric selection.",
+        "metric": "10*positivequality F1+10*support-weighted defect F1",
+        "limits": "Original r02 staysfailed. No claim of exact training-trajectory replay. Duration andcosine schedule both change. Originaldevelopmentfold reused.",
+        "decision_rule": "Report both fixedfull11 contrasts; no epoch/seed selection or automatic fullrefit. Primaryevidence incomplete untilpair andindependentmetric/replayaudit."
+      },
+      "decision": "Audited modest positive total and defect point estimates in bothseeds; all paired95% intervals include0. Retain valid sixepoch models/evidence; no duration sweep or promotion from this alone.",
+      "audit_status": "PASS",
+      "independent_audit": "experiments/dino/reports/20260910_dino_duration_completion_r03/independent_audit/results.json",
+      "independent_audit_sha256": "9bd52ee98377778d67cbb6dc0cd5e1bcc0c81e9a1d4e401b7531a58782f42e52",
+      "updated_at": "2026-09-10T05:22:24.545575+00:00"
+    },
+    {
+      "id": "20260910_nested_stack7_kd_profile_control_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/experiment.json",
+      "metric_source": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/output/results.json",
+      "metric_key": "pooled_outer_held",
+      "score": null,
+      "scores": {
+        "42": {
+          "hard": 13.27313565857021,
+          "stack7_kd": 13.921631800117304,
+          "profile_permuted_kd": 13.110692385837552
+        },
+        "43": {
+          "hard": 13.36116900198277,
+          "stack7_kd": 13.865475795404734,
+          "profile_permuted_kd": 13.264847761925733
+        }
+      },
+      "protocol": {
+        "student": "single FrozenViewHeadV2 SigLIP+fit-only clean geometry; no teacher inference input",
+        "control": "complete temperature-two teacher vectors cyclically permuted only within exact full 11-label outer-dev profile; singleton profiles unchanged",
+        "reference": "saved true-KD and hard frozen raw/binaries are scored references only after six new control raws and calibration recipes are frozen",
+        "label_staging": "dev profile labels and six fits; all six raw/reloads before cal; all new recipes/binaries before held"
+      },
+      "decision": "Object-specific teacher correspondence matters under this KD loss: trueKD-control +0.810939/+0.600628; all6outer/seed bothblocks andall11rawAP positive. Keep originalKD gain +0.648496/+0.504307 vs hard; shuffled control is not production. Prioritize one bounded matched SigLIP backbone adaptation, not new teacher or hyperparameter sweep.",
+      "audit_status": "PASS",
+      "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/independent_audit/results.json",
+      "independent_audit_sha256": "29076eb833b77c573550defef7303a9d706845fb0c2081a992c0d229f46075e3",
+      "updated_at": "2026-09-10T05:29:32.900881+00:00"
     }
   ],
   "model_directories": [

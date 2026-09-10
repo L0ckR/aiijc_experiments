@@ -1,0 +1,33 @@
+{
+  "id": "20260910_next_single_model_priority_r01",
+  "family": "baseline_and_other",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T04:45:43.807663+00:00",
+  "updated_at": "2026-09-10T05:15:16.610373+00:00",
+  "hypothesis": "Select a nonduplicated next single-model experiment from actual metric evidence and teacher provenance.",
+  "baseline_id": "20260910_shaded_clip_frozen5890_r01",
+  "protocol": {
+    "type": "read-only recorded-experiment and source inspection, no new fits or metrics",
+    "scope": "strongest singles, failed replications, safe supervised distillation feasibility",
+    "limitation": "Historical development selection remains; target >19 has no validated attainment."
+  },
+  "provenance": {
+    "commit": "5a14e69",
+    "reference": "https://arxiv.org/abs/1503.02531",
+    "reference_use": "General ensemble-to-single distillation; independent Bernoulli temperature loss is our multilabel adaptation, not an official task-specific result."
+  },
+  "artifacts": {
+    "ADVERSARIAL_PRIORITY": "experiments/baseline_and_other/reports/20260910_next_single_model_priority_r01/ADVERSARIAL_PRIORITY.md",
+    "METRIC_INVENTORY": "experiments/baseline_and_other/reports/20260910_next_single_model_priority_r01/METRIC_INVENTORY.md",
+    "DISTILLATION_FEASIBILITY": "experiments/baseline_and_other/reports/20260910_next_single_model_priority_r01/DISTILLATION_FEASIBILITY.md",
+    "teacher_lineage_check": "experiments/baseline_and_other/reports/20260910_next_single_model_priority_r01/TEACHER_LINEAGE_CHECK.json"
+  },
+  "decision": "One fixed12CPUfit hard-label vs KD comparison using frozen SigLIP+geometry and original3outer splits; no pool-unfreeze revival or automatic47minuteDINOrefits.",
+  "observations": [
+    "Pool fold1 positive replicated negatively onfold0; incorrect inventory recommendation corrected after adversarial challenge.",
+    "Teacher from originalinnerbaseOOF and dev-only savedmeta is outer-held/cal-isolated, but teacher dev probabilities are meta-in-sample.",
+    "All3outers fixed up front to avoid deciding expansion after a favorable outer0. Same architecture, seeds, initial state and orders; only training target/loss recipe differs."
+  ]
+}

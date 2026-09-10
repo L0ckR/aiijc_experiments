@@ -1,0 +1,68 @@
+{
+  "status": "completed",
+  "records": [
+    {
+      "arm": "depth4_seed42",
+      "seed": 42,
+      "depth": 4,
+      "training_seconds": 899.6834466109867,
+      "peak_allocated_bytes": 1099383808,
+      "updates": {
+        "successful": 4098,
+        "skipped": 0
+      },
+      "first_update": {
+        "block_gradient_norms": {
+          "8": 0.8179408311843872,
+          "9": 0.9185311198234558,
+          "10": 1.1340867280960083,
+          "11": 1.034148097038269
+        },
+        "sampled_parameter": "backbone.blocks.8.norm1.weight",
+        "parameter_max_update": 1.049041748046875e-05
+      },
+      "warm_sha256": "c9edd0f417667866bd2c4811103d6251cfe241123eada879bf75afe79590e075",
+      "checkpoint": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_duration_large_r02/models/depth4_seed42.pt",
+      "checkpoint_sha256": "02fd51cf3d8eaa50a07d2367e1032826c7d0cc26ac537eb2745f81c09c7878d9",
+      "reload_max_abs": 0.0,
+      "fit_origin": "preserved_r02",
+      "fit_config_sha256": "a5b5f5f731b6783e1ca869c275f4110dacb339e7d25c8307862bec740aaaac5c",
+      "completion_inference_replayed": true
+    },
+    {
+      "arm": "depth4_seed43",
+      "seed": 43,
+      "depth": 4,
+      "training_seconds": 907.1657171960105,
+      "peak_allocated_bytes": 1100426240,
+      "updates": {
+        "successful": 4098,
+        "skipped": 0
+      },
+      "first_update": {
+        "block_gradient_norms": {
+          "8": 1.20107102394104,
+          "9": 1.293438196182251,
+          "10": 1.6243633031845093,
+          "11": 1.322379469871521
+        },
+        "sampled_parameter": "backbone.blocks.8.norm1.weight",
+        "parameter_max_update": 1.049041748046875e-05
+      },
+      "warm_sha256": "b67195dbd22902dfad527aa74dd7f165ae3758d0ea373e92805dca629cacc866",
+      "checkpoint": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_duration_completion_r03/models/depth4_seed43.pt",
+      "checkpoint_sha256": "81c203e3a59f893e1be002b5f1d4d4a8525f373c61808abfd587ac562f0452ae",
+      "reload_max_abs": 0.0,
+      "fit_origin": "new_seed43_r03",
+      "fit_config_sha256": "a449836c9671aaaba87b1bf38f2b5e847ba3d80cdfda3c1e6e9d5d8874b38ecf"
+    }
+  ],
+  "held_labels_read": false,
+  "training_rows": 5461,
+  "calibration_rows": 500,
+  "held_rows": 3003,
+  "raw_sha256": {
+    "depth4_seed42": "1df055a8045735b94ed8d3f56a505057a0a94716b009781cb7d2109734f6ce89",
+    "depth4_seed43": "6677a6d52c3f2331cea7da789e2ba59f1cc08e38bc7410bc493b4daf82abbbde"
+  }
+}

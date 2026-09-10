@@ -1,0 +1,78 @@
+{
+  "id": "20260910_nested_stack7_kd_profile_control_r01",
+  "family": "siglip",
+  "kind": "single",
+  "hypothesis": "If Stack7 KD requires object-specific teacher correspondence, its gain over a profile-permuted teacher should remain positive; profile permutation retains label-profile supervision.",
+  "baseline_id": "20260910_nested_stack7_distill_r01",
+  "created_at": "2026-09-10T05:17:46.462141Z",
+  "updated_at": "2026-09-10T05:29:32.900881+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Object-specific teacher correspondence matters under this KD loss: trueKD-control +0.810939/+0.600628; all6outer/seed bothblocks andall11rawAP positive. Keep originalKD gain +0.648496/+0.504307 vs hard; shuffled control is not production. Prioritize one bounded matched SigLIP backbone adaptation, not new teacher or hyperparameter sweep.",
+  "protocol": {
+    "student": "single FrozenViewHeadV2 SigLIP+fit-only clean geometry; no teacher inference input",
+    "control": "complete temperature-two teacher vectors cyclically permuted only within exact full 11-label outer-dev profile; singleton profiles unchanged",
+    "reference": "saved true-KD and hard frozen raw/binaries are scored references only after six new control raws and calibration recipes are frozen",
+    "label_staging": "dev profile labels and six fits; all six raw/reloads before cal; all new recipes/binaries before held"
+  },
+  "provenance": {
+    "config_sha256": "c658555113c024daed642ed1b9f718cb585670857456d05a4ed8d3c6ae72c79a",
+    "runner_sha256": "3ccf0c8269a3bc4203af70c7ca0cd62dfe2187199f91e22d5ade67c876257c57",
+    "test": "tests/test_nested_stack7_kd_profile_control_r01.py",
+    "test_sha256": "250118a42f2e4b1ec953d74dabb7d3e676976e7953c3e80924618b43634959b4",
+    "old_independent_audit_sha256": "8d037b2765237bf0227d7c2b24ebed525964b4993085edf46018c87b201b6c79",
+    "root_review": "Read entire source. Fixed 8-of11-bit grouping and after-fit mapping persistence before launch; actual3dev+6checkpoint preflightPASS."
+  },
+  "artifacts": {
+    "config": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/config.json",
+    "command": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/command.txt",
+    "output_planned": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/output",
+    "models_planned": "/mnt/c/Users/doly2/ai_challenge_artifacts/nested_stack7_kd_profile_control_r01/models",
+    "preflight": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/PREFLIGHT.json",
+    "log": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/train.log",
+    "permutation_manifest": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/output/profile_permutation_manifest.json",
+    "train_log": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/train.log",
+    "results": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/output/results.json",
+    "predictions": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/output/predictions.npz",
+    "report": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/REPORT.md",
+    "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/independent_audit/results.json"
+  },
+  "observations": [
+    "Six fixed profile-permuted KD fits completed once; all checkpoint raw replays were exact.",
+    "Independent auditPASS all6exactraw/binary, seeded profile maps and originalreference metrics. Positive 2000pairCI for trueKD−control in bothseeds; intervals conditional on fixed reused-development predictions."
+  ],
+  "registered_at": "2026-09-10T05:19:38.630637+00:00",
+  "runtime_observation": {
+    "checked_at": "2026-09-10T05:23:11.179192+00:00",
+    "pid": 1268034,
+    "command": ".venv/bin/python scripts/train_nested_stack7_kd_profile_control_r01.py --config experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/config.json ",
+    "scope": "Historical live snapshot; producer subsequently completed once, terminal results statuscompleted and process absent.",
+    "latest": {
+      "pid": 1268034,
+      "outer": 2,
+      "seed": 43,
+      "epoch": 15,
+      "loss": 0.8961740590277172,
+      "updates": 945,
+      "elapsed_seconds": 188.20940106298076,
+      "label_stage": "dev_only"
+    }
+  },
+  "independent_audit": {
+    "registered_at": "2026-09-10T05:26:51.001884+00:00",
+    "execution_status": "completed",
+    "source": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/independent_audit/audit.py",
+    "source_sha256": "53eacbac3cbbb682166403d75d2cb969d52be9410377e7c89ff9e159b1f91638",
+    "config": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/independent_audit/config.json",
+    "config_sha256": "71d7b955f0adffdf44535b46c4690c9f1b297ce01d7de47b0843bcf5d8f25f40",
+    "result_pin": "1b08f63025481bae37c857b201dcecec98375f235a845ebbb88af399935c8a60",
+    "scope": "Rootreadactualsource/schema; all6raw/binaries, exact11-profile mappings, actual originalinitial/order/scaler lineage, oldandnewmanualmetrics/pooledID/cal/AP/2000pairedCI.",
+    "status": "PASS",
+    "results": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/independent_audit/results.json",
+    "results_sha256": "29076eb833b77c573550defef7303a9d706845fb0c2081a992c0d229f46075e3",
+    "runtime_seconds": 28.52,
+    "exit_status": 0
+  },
+  "metric_source": "experiments/siglip/reports/20260910_nested_stack7_kd_profile_control_r01/output/results.json",
+  "metric_key": "pooled_outer_held"
+}

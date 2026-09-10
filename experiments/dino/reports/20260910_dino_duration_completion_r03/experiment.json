@@ -1,0 +1,82 @@
+{
+  "id": "20260910_dino_duration_completion_r03",
+  "family": "dino",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T04:57:18.799344+00:00",
+  "updated_at": "2026-09-10T05:22:24.545575+00:00",
+  "baseline_id": "20260910_dino_dense_depth_large_r01 last4 seeds42/43",
+  "hypothesis": "Finish the prespecified six-epoch/cosine6 versus three-epoch/cosine3 comparison with one preserved complete seed42 and one newseed43. Mathematical optimization and configured nondeterministic runtime retained.",
+  "protocol": {
+    "train_rows": 5461,
+    "calibration_rows": 500,
+    "held_rows": 3003,
+    "seeds": [
+      42,
+      43
+    ],
+    "epochs": 6,
+    "new_fits": 1,
+    "reused_fits": 1,
+    "optimizer_updates_per_six_epoch_fit": 4098,
+    "preprocessing": "Original saved5461 scaler andwarm40 heads, original images/order/precision",
+    "historical_norm_guard": "Old thresholds unchanged as diagnostic fields; they no longer determine completion in this new run. All measured first block gradients finite positive, original sampled name and max update exact, no skipped updates, original order and input hashes required.",
+    "staging": "Replay reusedseed42 all3503 raw exactly before newseed43 fit; both checkpoints/raw before cal500; both recipes/binaries beforeheld3003. No priorseed42 metric selection.",
+    "metric": "10*positivequality F1+10*support-weighted defect F1",
+    "limits": "Original r02 staysfailed. No claim of exact training-trajectory replay. Duration andcosine schedule both change. Originaldevelopmentfold reused.",
+    "decision_rule": "Report both fixedfull11 contrasts; no epoch/seed selection or automatic fullrefit. Primaryevidence incomplete untilpair andindependentmetric/replayaudit."
+  },
+  "provenance": {
+    "commit": "5a14e69",
+    "command": "experiments/dino/reports/20260910_dino_duration_completion_r03/command.txt",
+    "source": "scripts/train_dino_duration_completion_r03.py",
+    "source_sha256": "ed158b2c36becc89200bd65036e6f5c92b54dd51511164bb3051f9a6f2cb1be8",
+    "config_sha256": "a449836c9671aaaba87b1bf38f2b5e847ba3d80cdfda3c1e6e9d5d8874b38ecf",
+    "tests": "tests/test_dino_duration_completion_r03.py",
+    "runtime": "existing .venv Torch2.14 CUDA13 local4070TiSuper,CPUthreads2; deterministic_algorithmsFalse; originalprecisioncontract"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_dino_duration_completion_r03/config.json",
+    "command": "experiments/dino/reports/20260910_dino_duration_completion_r03/command.txt",
+    "reused_checkpoint": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_duration_large_r02/models/depth4_seed42.pt",
+    "reused_raw": "experiments/dino/reports/20260910_dino_duration_large_r02/depth4_seed42_raw.npz",
+    "reused_config": "experiments/dino/reports/20260910_dino_duration_large_r02/config.json",
+    "methodological_review": "experiments/dino/reports/20260910_dino_duration_large_r02/adversarial_review/REPRODUCIBILITY_SCOPE.md",
+    "planned_results": "experiments/dino/reports/20260910_dino_duration_completion_r03/results.json",
+    "planned_models": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_duration_completion_r03/models",
+    "log": "experiments/dino/reports/20260910_dino_duration_completion_r03/train.log",
+    "results": "experiments/dino/reports/20260910_dino_duration_completion_r03/results.json",
+    "fixed_contrasts": "experiments/dino/reports/20260910_dino_duration_completion_r03/fixed_contrasts.json",
+    "report": "experiments/dino/reports/20260910_dino_duration_completion_r03/REPORT.md",
+    "independent_audit": "experiments/dino/reports/20260910_dino_duration_completion_r03/independent_audit/results.json"
+  },
+  "observations": [
+    "Three targetedCPUtestsPASS. Rootcomplete sourcediff confirms original training math/data/orders unchanged; newreusebranch andnewdiagnosticcompletioncontract explicit.",
+    "Critic revised its prior overly broad demand for4newdeterministicfits; one missingfit is sufficient for this newlyregistered completion-analysis, originalfailure status preserved."
+  ],
+  "decision": "Audited modest positive total and defect point estimates in bothseeds; all paired95% intervals include0. Retain valid sixepoch models/evidence; no duration sweep or promotion from this alone.",
+  "runtime_observation": {
+    "checked_at": "2026-09-10T05:17:28.053017+00:00",
+    "exec_session": 99573,
+    "exit_code": 0,
+    "scope": "Observed actual terminal exec result, no live PID inference."
+  },
+  "independent_audit": {
+    "registered_at": "2026-09-10T05:17:28.053017+00:00",
+    "execution_status": "completed",
+    "source": "experiments/dino/reports/20260910_dino_duration_completion_r03/independent_audit/audit.py",
+    "source_sha256": "4fa82c5bdbc2f8117e3a349bbb7209811883ba98357a45bf1459973ac086b8c4",
+    "config": "experiments/dino/reports/20260910_dino_duration_completion_r03/independent_audit/config.json",
+    "config_sha256": "3b4e32d09199fa45978eb7c247debf28b525300d825b521afd9154322e912ff7",
+    "result_pin": "4f6378dec3139eb1d0375a8416a2e4bea08b30360a6a478e07540ce89fb424ea",
+    "scope": "Root source review including actualPNG8964 hashes, original preserved42 provenance, new43 and binary domain; two independentGPU raw replay, manual metrics/calibration/AP/paired2kCI.",
+    "status": "PASS",
+    "results": "experiments/dino/reports/20260910_dino_duration_completion_r03/independent_audit/results.json",
+    "results_sha256": "9bd52ee98377778d67cbb6dc0cd5e1bcc0c81e9a1d4e401b7531a58782f42e52",
+    "runtime_seconds": 181.69,
+    "exit_code": 0
+  },
+  "metric_source": "experiments/dino/reports/20260910_dino_duration_completion_r03/results.json",
+  "metric_key": "records[].held.score"
+}

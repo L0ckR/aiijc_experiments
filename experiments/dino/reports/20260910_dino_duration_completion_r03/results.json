@@ -1,0 +1,331 @@
+{
+  "status": "completed",
+  "records": [
+    {
+      "arm": "depth4_seed42",
+      "seed": 42,
+      "depth": 4,
+      "training_seconds": 899.6834466109867,
+      "peak_allocated_bytes": 1099383808,
+      "updates": {
+        "successful": 4098,
+        "skipped": 0
+      },
+      "first_update": {
+        "block_gradient_norms": {
+          "8": 0.8179408311843872,
+          "9": 0.9185311198234558,
+          "10": 1.1340867280960083,
+          "11": 1.034148097038269
+        },
+        "sampled_parameter": "backbone.blocks.8.norm1.weight",
+        "parameter_max_update": 1.049041748046875e-05
+      },
+      "warm_sha256": "c9edd0f417667866bd2c4811103d6251cfe241123eada879bf75afe79590e075",
+      "checkpoint": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_duration_large_r02/models/depth4_seed42.pt",
+      "checkpoint_sha256": "02fd51cf3d8eaa50a07d2367e1032826c7d0cc26ac537eb2745f81c09c7878d9",
+      "reload_max_abs": 0.0,
+      "fit_origin": "preserved_r02",
+      "fit_config_sha256": "a5b5f5f731b6783e1ca869c275f4110dacb339e7d25c8307862bec740aaaac5c",
+      "completion_inference_replayed": true,
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9500000000000001,
+          "rule": "product",
+          "threshold": 0.065097251316726
+        },
+        "defects": {
+          "thresholds": [
+            0.8913199603557587,
+            0.06800784170627594,
+            0.0003658569185063243,
+            0.26051149517297745,
+            0.13598104566335678,
+            0.0022369802463799715,
+            0.5728290677070618,
+            0.47128796577453613,
+            0.5606858432292938,
+            0.15526001155376434
+          ]
+        }
+      },
+      "reload_binary_exact": true,
+      "held": {
+        "score": {
+          "quality_f1": 0.6706231454005934,
+          "artefacts_f1": 0.6676540808250048,
+          "score": 13.382772262255981
+        },
+        "raw_ap": [
+          0.8005520644735611,
+          0.2638108243560405,
+          0.08302117900760778,
+          0.6462267501601766,
+          0.9038012919448012,
+          0.22443292213006816,
+          0.6212312562157547,
+          0.23948024321102943,
+          0.7107791530940228,
+          0.7919595629376674,
+          0.7212925155547195
+        ],
+        "reconciled_ap": [
+          0.8005520644735611,
+          0.2638108243560405,
+          0.08302117900760778,
+          0.6462267501601766,
+          0.9038012919448012,
+          0.22443292213006816,
+          0.6212312562157547,
+          0.23948024321102943,
+          0.7107791530940228,
+          0.7919595629376674,
+          0.7118840132195648
+        ],
+        "label_f1": [
+          0.7267605633802817,
+          0.3028169014084507,
+          0.1386861313868613,
+          0.6055488540410132,
+          0.8350916157690172,
+          0.24848484848484848,
+          0.5740740740740741,
+          0.2545454545454545,
+          0.6688311688311688,
+          0.7155835080363382,
+          0.6706231454005934
+        ]
+      }
+    },
+    {
+      "arm": "depth4_seed43",
+      "seed": 43,
+      "depth": 4,
+      "training_seconds": 907.1657171960105,
+      "peak_allocated_bytes": 1100426240,
+      "updates": {
+        "successful": 4098,
+        "skipped": 0
+      },
+      "first_update": {
+        "block_gradient_norms": {
+          "8": 1.20107102394104,
+          "9": 1.293438196182251,
+          "10": 1.6243633031845093,
+          "11": 1.322379469871521
+        },
+        "sampled_parameter": "backbone.blocks.8.norm1.weight",
+        "parameter_max_update": 1.049041748046875e-05
+      },
+      "warm_sha256": "b67195dbd22902dfad527aa74dd7f165ae3758d0ea373e92805dca629cacc866",
+      "checkpoint": "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_duration_completion_r03/models/depth4_seed43.pt",
+      "checkpoint_sha256": "81c203e3a59f893e1be002b5f1d4d4a8525f373c61808abfd587ac562f0452ae",
+      "reload_max_abs": 0.0,
+      "fit_origin": "new_seed43_r03",
+      "fit_config_sha256": "a449836c9671aaaba87b1bf38f2b5e847ba3d80cdfda3c1e6e9d5d8874b38ecf",
+      "calibration": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.7000000000000001,
+          "rule": "max",
+          "threshold": 0.27804503594525154
+        },
+        "defects": {
+          "thresholds": [
+            0.1112593337893486,
+            0.7793130278587341,
+            6.589647819055244e-05,
+            0.0621415451169014,
+            0.6156837344169617,
+            0.06498584523797035,
+            0.4607731103897095,
+            0.004854103783145547,
+            0.2928803414106369,
+            0.15309904515743256
+          ]
+        }
+      },
+      "reload_binary_exact": true,
+      "held": {
+        "score": {
+          "quality_f1": 0.6765873015873016,
+          "artefacts_f1": 0.664574524609681,
+          "score": 13.411618261969826
+        },
+        "raw_ap": [
+          0.7980162923747374,
+          0.2370805394673788,
+          0.08364222598079098,
+          0.6666436843658032,
+          0.8950622641948385,
+          0.23712767791771983,
+          0.5728705170970557,
+          0.28205477097120973,
+          0.7028715239213762,
+          0.7817700397330298,
+          0.7209738155471356
+        ],
+        "reconciled_ap": [
+          0.7980162923747374,
+          0.2370805394673788,
+          0.08364222598079098,
+          0.6666436843658032,
+          0.8950622641948385,
+          0.23712767791771983,
+          0.5728705170970557,
+          0.28205477097120973,
+          0.7028715239213762,
+          0.7817700397330298,
+          0.6961415059031741
+        ],
+        "label_f1": [
+          0.764018691588785,
+          0.19387755102040816,
+          0.08762886597938144,
+          0.6206060606060606,
+          0.8266978922716628,
+          0.2857142857142857,
+          0.5414847161572053,
+          0.35772357723577236,
+          0.6377708978328174,
+          0.7126917712691772,
+          0.6765873015873016
+        ]
+      }
+    }
+  ],
+  "seconds": 1114.252423140977,
+  "source_hashes": {
+    "scripts/train_dino_dense_depth_screen.py": "6d806d073ea3c8864658d6a63ece0f43431f8c679a68778d385f6aadb4ca3955",
+    "tests/test_dino_dense_depth_screen.py": "25923b166ff8e76b4591dd10c23460612ea45d451f14a1fe272c1eea8ea39da1",
+    "scripts/refit_seven_gpu_producer.py": "a1cd9b251a3dfd8117e703e4b794510551a9e9bf14220de85256beca50fbb565",
+    "scripts/nested_seven_gpu_producer_v2.py": "5464c1071691493c93b43fda6925db257d04d57dad8878f4bc91c18e3e799ec8",
+    "scripts/finetune_dinov2_v2.py": "04bf71259df0d64d9c5134542d70048a764d9bbc1d6911a688828513fe7412e1",
+    "scripts/train_v2.py": "04dc7f975a81247feb26f63362e8e113feabdeb96196bb5b57f9ce6e261dc8f9",
+    "src/dino_stat_net_v2.py": "52dc8dff60934a2176994c9eaea53bed5923ef76486b565c3d238c3777fc2209",
+    "src/frozen_view_head_v2.py": "e2e6768f1509219c7960184d7cdfdecbbcbe4bf591936755e36916b815175625",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/data_v2.py": "396baeaec83fad0cb45aafe6579ec14af5d89a917e2a422ccbea70b21f116bbb",
+    "src/data.py": "a4e0717bf02d4c6c5e8c2eb8762cbd12a4ed96bf11412c0af7605150601df93b",
+    "src/precision_contract.py": "869fcf445c416d332e334cd92d0c16583762481088f768d0e5e98d1895308759",
+    "src/training_contracts.py": "1a915a3d73232c71e0a0e49ecd509fbcb3f3b6959c0530595921bd55a4039328",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/dinov2_b336/config.json": "a8be79d7b4b929c9ecbacab145f9551e67f6b5701db7dda8e55de5153d0ddf0f",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "/home/lockr/.cache/huggingface/hub/models--timm--vit_base_patch14_dinov2.lvd142m/snapshots/4685c99dabffe5affac90bd99dbffd25801ae58d/model.safetensors": "55cbb5d887b336d430e649c277b85a1429e724871f9d02ac16203235886d8c7b",
+    "scripts/train_dino_dense_depth_large.py": "8b6813ed33811f1f6656dd78e25cb9f80edf7ff6ab1e6ea29339b69f0d11c2ce",
+    "scripts/probe_dino_dense_depth_large.py": "06b09b9d8507e11ce521f60a559b773521fac15594dc5822bae51ebc5a0ea78d",
+    "tests/test_dino_dense_depth_large.py": "bbb97e5deaf10bf4e1776405e217f8b38031b44af0a17180975f007ff8145765",
+    "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/preprocessing.json": "c682fb1592b1b07e47a4a6c531ca26d312234e821f4e9682b54f9df4c8a7fb37",
+    "scripts/train_dino_duration_large_r01.py": "cecba3d9819ea0a915da951c76580c539f177a25d13ede9795dc54f4efedf00e",
+    "scripts/evaluate_dino_dense_depth_extended.py": "173ac7cb14548e3d35785b8590a2a688b2c98312b34f27c50b5323ff6e6291c7",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "tests/test_dino_duration_large_r01.py": "9048b4c6c7063ddf761474ec06294d1ec92c5e656386fad02f1c5dac9d96ebfb",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/config.json": "f903edf8905b4d13b5a90857ea617bd7abbfb9a73e2ee2ad492b5d990310621d",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/results.json": "47279e111a21811b6f033171d16c54bdc9dfa78f4454203d7f95e994c6ef7ad9",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/preprocessing.json": "13545b868901400d5daccbcfd19829102cfdbe438626c51082f1ef27ef51252c",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/image_hashes.json": "a7fffd1ea6179745a5305d8a36d46ed15ddbd6b1bd00d99e06a062ee704ee85a",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/independent_audit/results.json": "57822f5a0d5d802da918e181160a480c30795f0b1ca813c2cb85fb235e2ab492",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/warm_42.pt": "c9edd0f417667866bd2c4811103d6251cfe241123eada879bf75afe79590e075",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/depth4_seed42.pt": "32b877774e59e9a143eb854021513230f4ddcf050b929d2f534d3c9c334e2db3",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed42_orders.json": "2e8192ca294b960f87607968fe50cf21ca6d431e69dc16060e7a1fbbdb506bd6",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed42_predictions.npz": "829134f5b612a39ab9f3b5f13abbe2b2563f24cd8f762c4f554ebc12f706af39",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed42_calibration.json": "c9d32fa46fe4d24665e7c5251e5516354ef0a3e942896b062483eaf4b7a7d795",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/warm_43.pt": "b67195dbd22902dfad527aa74dd7f165ae3758d0ea373e92805dca629cacc866",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_dense_depth_large_r01/models/depth4_seed43.pt": "43675453e86b31861f9fb8dbd541ea52f7a5e75eae6df8bda7bd1581cb5d2814",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed43_orders.json": "34d12f77b7fba677b75ff619887ff94bb18d95060a568e7750311c4d76dcc8dc",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed43_predictions.npz": "1ff2869133e54fba58a3353ad21b8cd059a2f5b4bebbef829f0e40c8fdc4ab86",
+    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/depth4_seed43_calibration.json": "fbcb0f1bd389042c4546f364c17892b01aeea8b219b6b0fb949eb15da9c777f3",
+    "scripts/probe_dino_duration_large_r01.py": "3d8395383d9d37247b782fcf4a1ba7f9e13c6a3e7612fe1bfa6094a0867684c1",
+    "scripts/probe_dino_duration_large_r02.py": "bfc7696ae026c127629f4c294a4378d678387ba3956584e9603f50f4c2f8229c",
+    "scripts/train_dino_duration_large_r02.py": "0c13c00365f9400f1b334e20c38f9012679a9077b4e5b9e6a7be58481228152d",
+    "tests/test_dino_duration_large_r02.py": "04a504fecefb5ff6c65635aa39a140b57b919d594b47a377cdc07655aa726236",
+    "experiments/dino/reports/20260910_dino_duration_large_r01/config.json": "5b5111bece3a50051d0beb31c07f265464caa1a258a91e7ed9effc31b2f656dc",
+    "experiments/dino/reports/20260910_dino_duration_large_r01/preflight_r02/results.json": "f2137f5d1d51c627759d342994b237d036d8ce3de8e6437f0d4ae70e3172f66f",
+    "scripts/probe_dino_duration_first_update_r01.py": "965c9bb220827c89a6bc0c04d8cdc6dfb5eb49a09cf6f621cf0bfd4b95af4c95",
+    "experiments/dino/reports/20260910_dino_duration_first_update_probe_r01/config.json": "706ef0a1ae57838bfe59c0fba3d2f974ed56043e39a6bfdd9ef0ecce68601957",
+    "experiments/dino/reports/20260910_dino_duration_first_update_probe_r01/output/results.json": "34ea37f3120dd03ad676b1e4c0206c7c48d021b4960b3d2be6e37c0f02e443fe",
+    "scripts/train_dino_duration_completion_r03.py": "ed158b2c36becc89200bd65036e6f5c92b54dd51511164bb3051f9a6f2cb1be8",
+    "tests/test_dino_duration_completion_r03.py": "660f2972cdd19f636a08ecd2c3bcb1eb5d0e3b565fd04d3d5a1d2c8ae0823319",
+    "experiments/dino/reports/20260910_dino_duration_large_r02/config.json": "a5b5f5f731b6783e1ca869c275f4110dacb339e7d25c8307862bec740aaaac5c",
+    "experiments/dino/reports/20260910_dino_duration_large_r02/partial_results.json": "6deadd66830f0aa1ef1ff2113415c2677f38b438f90a1c7e3f1cf1229b2028d7",
+    "/mnt/c/Users/doly2/ai_challenge_artifacts/dino_duration_large_r02/models/depth4_seed42.pt": "02fd51cf3d8eaa50a07d2367e1032826c7d0cc26ac537eb2745f81c09c7878d9",
+    "experiments/dino/reports/20260910_dino_duration_large_r02/depth4_seed42_raw.npz": "1df055a8045735b94ed8d3f56a505057a0a94716b009781cb7d2109734f6ce89",
+    "experiments/dino/reports/20260910_dino_duration_large_r02/depth4_seed42_orders.json": "986987de6433ef520b08f7b077783e2e399d0590e9147fa1f0a548dd57921881"
+  },
+  "config_sha256": "a449836c9671aaaba87b1bf38f2b5e847ba3d80cdfda3c1e6e9d5d8874b38ecf",
+  "target_columns": [
+    "OUTPUT:abstract",
+    "OUTPUT:artifacts",
+    "OUTPUT:intersection",
+    "OUTPUT:lowpoly",
+    "OUTPUT:noisy",
+    "OUTPUT:open",
+    "OUTPUT:partial",
+    "OUTPUT:scale",
+    "OUTPUT:set",
+    "OUTPUT:simple",
+    "OUTPUT:quality"
+  ],
+  "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "torch": "2.14.0+cu130",
+  "precision_contract": {
+    "schema_version": 1,
+    "matmul_allow_tf32": true,
+    "cudnn_allow_tf32": true,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "split_sizes": [
+    5461,
+    500,
+    3003
+  ],
+  "completion_provenance": {
+    "seed42": "preserved completed r02 artifact, independently rerun inference",
+    "seed43": "new r03 fit with original nondeterministic mathematical recipe",
+    "r02_status": "failed unchanged",
+    "historical_scalar_norms": "descriptive, not historical equality gate"
+  },
+  "note": "Originalfold0 has prior project history; held for these fits, not pristine. Seeds are not independent datasets. Fixed sixth epoch/cal500. Comparison changes duration plus cosine schedule, not an exact optimizer resume."
+}
