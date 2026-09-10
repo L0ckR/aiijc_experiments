@@ -1,39 +1,16 @@
 {
-  "checked_at": "2026-09-10T01:59:18.620105+00:00",
-  "execution_status": "running",
-  "pid": 1210858,
-  "command": [
-    ".venv/bin/python",
-    "-u",
-    "scripts/train_dino_dense_depth_large.py",
-    "--config",
-    "experiments/dino/reports/20260910_dino_dense_depth_large_r01/config.json"
-  ],
-  "process_start": "Thu Sep 10 04:35:15 2026",
-  "latest_progress": {
-    "stage": "depth12_seed42",
-    "epoch": 3,
-    "loss": 0.045257701367646744,
-    "elapsed_seconds": 1424.5358210839913,
-    "microstep": 2176,
-    "updates": {
-      "successful": 1910,
-      "skipped": 0
-    }
-  },
-  "metric_status": "No challenge score evaluated",
-  "training_rows": 5461,
-  "training_good": 835,
-  "primary_endpoint": "Single11 all12\u2212last4; fixed defect splice secondary",
+  "checked_at": "2026-09-10T02:42:50.139418+00:00",
+  "execution_status": "completed",
+  "producer_pid": 1210858,
+  "producer_process_present": false,
   "completed_raw_arms": [
-    {
-      "arm": "depth4_seed42",
-      "updates": {
-        "successful": 2049,
-        "skipped": 0
-      },
-      "checkpoint_sha256": "32b877774e59e9a143eb854021513230f4ddcf050b929d2f534d3c9c334e2db3",
-      "reload_max_abs": 0.0
-    }
-  ]
+    "depth4_seed42",
+    "depth12_seed42",
+    "depth4_seed43",
+    "depth12_seed43"
+  ],
+  "seconds": 3322.4069336510147,
+  "audit_status": "PASS",
+  "all4_independent_gpu_raw_replays_exact": true,
+  "new_refit_or_submission": false
 }

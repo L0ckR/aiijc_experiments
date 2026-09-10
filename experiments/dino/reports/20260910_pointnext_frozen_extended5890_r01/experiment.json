@@ -1,0 +1,43 @@
+{
+  "id": "20260910_pointnext_frozen_extended5890_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "prepared",
+  "execution_status": "prepared",
+  "created_at": "2026-09-10T02:33:26Z",
+  "updated_at": "2026-09-10T02:40:18.700626+00:00",
+  "baseline_id": "20260910_pointnext_local_head_r01",
+  "hypothesis": "The six completed PointNeXt local-head checkpoints can be evaluated unchanged on the exact 5890-ID canonical-train complement, separating the zero, same-stage mean and local-token controls.",
+  "protocol": {
+    "data": "5890 canonical-train IDs outside fixed train1553/calibration500/screen1021; native cache completion required",
+    "models": "six saved zero/mean/local checkpoints, seeds42/43; no fitting",
+    "preprocessing": "saved train1553 point affine states and saved766 geometry scaler",
+    "replay": "first64 old calibration IDs are the first B64 forward and must be array_equal to saved raw probabilities for every checkpoint",
+    "calibration": "Six saved calibration500 recipes unchanged; all6 raw, binaries and SHA/checkpoint/recipe manifest persisted BEFORE target extraction; output SHA rechecked afterwards.",
+    "metrics": "score, raw/reconciled AP, F1 and TP/FP/FN, plus mean-zero/local-zero/local-mean comparisons",
+    "limitations": "development reuse; not pristine validation; no selection/refit/splice/blend/test export",
+    "control_scope": "Mean retains actual XYZ and native global; local-minus-mean tests node descriptor variation conditional on shared spatial/global inputs."
+  },
+  "provenance": {
+    "runner": "scripts/evaluate_pointnext_frozen_extended5890_r01.py",
+    "source_run": "20260910_pointnext_local_head_r01",
+    "extended_cache_source": "20260910_pointnext_native_extended5890_r01",
+    "extended_cache_completion_sha256": null,
+    "note": "config is intentionally launch-gated until PointNeXt extended complete.json and all artifact SHA256 values are pinned",
+    "source_sha256": "b69efd3ee3ee5a21fe4fd886cefcac8deaa415a33948b20cd8dfcc2ec4bf283e",
+    "config_sha256": "be57eb1de364c6a5fb95c88d6887af03bcb0fd3bda944e570a0909762eacd87c",
+    "test_sha256": "47e11b4317410ce76fdcd1b0c8c4269eb5be321e7eeb264c0f766f577185c07a"
+  },
+  "artifacts": {
+    "config": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/config.json",
+    "command": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/command.txt",
+    "planned_output": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/output",
+    "planned_raw": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/output/raw_all_six_before_labels.npz",
+    "planned_binaries": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/output/binaries_all_six_before_labels.npz"
+  },
+  "observations": [
+    "Prepared only; no extended cache arrays, model inference, target extraction, calibration, or training was run.",
+    "Known replay uses the source calibration rows 0:64 as one B64 batch to avoid smaller-batch floating-point mismatch.",
+    "Root applied critic pre-target hash manifest fix and exact partition cardinalities; replaced tautological64==64 test with actual predict B64 batching129→64,64,1; three targeted tests PASS. No inference yet."
+  ]
+}

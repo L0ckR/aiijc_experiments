@@ -2288,7 +2288,7 @@
       "report": "experiments/ensembles/reports/20260908_stat10_colab_execution_r03/experiment.json",
       "registered_at": "2026-09-08T00:26:47.959024+00:00",
       "config_sha256": "b56c6b4cdf2cdf1e0786dae1bdca6ad9b5f33be01faa45120eeaf5381a10fc98",
-      "note": "Dedicated r03 bootstrap/launch/adapters registered, preflight PASS. New requests T4\u2192503, L4/defaultGPU\u2192400; no runtime or inference. Awaiting available authorized GPU.",
+      "note": "Dedicated r03 bootstrap/launch/adapters registered, preflight PASS. New requests T4→503, L4/defaultGPU→400; no runtime or inference. Awaiting available authorized GPU.",
       "updated_at": "2026-09-08T07:20:15.536592+00:00",
       "dispatch_source_sha256": {
         "launcher": "f2dce9c70dd5e311a6f5b3b930b471768659f806e34f5268cdf0ce73a262e66c",
@@ -2690,7 +2690,7 @@
       "config_r02": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/config_r02.json",
       "config_r02_sha256": "82e97df94d1633ff4bbffaff4f69cb6de0ba765174dbf00ac1ba31539912ad8c",
       "updated_at": "2026-09-09T23:15:43.475466+00:00",
-      "decision": "Positive quality F1 falls although total quality error count drops by4 perseed: TP\u2192FN18/22 vsFN\u2192TP2/3; falsepositives removed24/26 vsintroduced4/3. Descriptive fixedscreen analysis, no tuning/model change.",
+      "decision": "Positive quality F1 falls although total quality error count drops by4 perseed: TP→FN18/22 vsFN→TP2/3; falsepositives removed24/26 vsintroduced4/3. Descriptive fixedscreen analysis, no tuning/model change.",
       "results": "experiments/dino/reports/20260910_dino_dense_depth_transition_analysis_r01/output/results.json",
       "results_sha256": "d6add7186e2e16f131237c505289dff5ec7d8342e706db4157c14ffdc24aea57"
     },
@@ -3082,9 +3082,9 @@
       "family": "dino",
       "kind": "single",
       "state": "active",
-      "execution_status": "running",
+      "execution_status": "completed",
       "report": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/experiment.json",
-      "decision": "Running four preregistered paired fits after cheap quality/component controls and resource PASS. No score or promotion yet.",
+      "decision": "Full11 all12-vs-last4 mixed +0.235162/-0.083802, no standalone promotion or automatic refit. Preserve positive fixed defect10 contribution +0.109019/+0.060852 as two-model diagnostic; no new seed/threshold selection.",
       "registered_at": "2026-09-10T00:44:17.556180+00:00",
       "representation_inventory": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/NEW_SIGNAL_INVENTORY.md",
       "label_free_multilayer_audit": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/multilayer_layout_audit/results.json",
@@ -3096,8 +3096,37 @@
       "full_launch_registered_at": "2026-09-10T01:35:15.568767+00:00",
       "primary_endpoint": "Single model full11 score, paired all12 vs last4; fixed defect-only splice secondary.",
       "pid": 1210858,
-      "checked_at": "2026-09-10T01:59:18.620105+00:00",
-      "runtime_snapshot": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/runtime_snapshot.json"
+      "checked_at": "2026-09-10T02:42:50.139418+00:00",
+      "runtime_snapshot": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/runtime_snapshot.json",
+      "updated_at": "2026-09-10T02:42:50.139418+00:00",
+      "audit_status": "PASS",
+      "metric_source": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/results.json",
+      "metric_key": "records[].held.score",
+      "primary_metrics": {
+        "depth4_seed42": {
+          "quality_f1": 0.6666666666666666,
+          "artefacts_f1": 0.6600811383114735,
+          "score": 13.267478049781403
+        },
+        "depth12_seed42": {
+          "quality_f1": 0.6792809839167455,
+          "artefacts_f1": 0.6709830587385586,
+          "score": 13.502640426553041
+        },
+        "depth4_seed43": {
+          "quality_f1": 0.6780684104627767,
+          "artefacts_f1": 0.6587544551716237,
+          "score": 13.368228656344003
+        },
+        "depth12_seed43": {
+          "quality_f1": 0.6636029411764706,
+          "artefacts_f1": 0.6648396789521098,
+          "score": 13.284426201285804
+        }
+      },
+      "independent_audit": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/independent_audit/results.json",
+      "same_held_scaling_analysis": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/data_scaling_analysis/results.json",
+      "same_held_scaling_verification": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/data_scaling_analysis/root_verification.json"
     },
     {
       "id": "20260910_quality_expert_stack7_fixed_r01",
@@ -3176,7 +3205,7 @@
       "checked_at": "2026-09-10T01:20:36.284313+00:00",
       "local_pid": 1206489,
       "updated_at": "2026-09-10T01:24:21.763750+00:00",
-      "decision": "Reject this component fusion recipe for promotion or costly extension: part\u2212whole is negative for both seeds; preserve earlier DINO-only evidence and descriptive whole\u2212zero gains.",
+      "decision": "Reject this component fusion recipe for promotion or costly extension: part−whole is negative for both seeds; preserve earlier DINO-only evidence and descriptive whole−zero gains.",
       "results": "experiments/dino/reports/20260910_component_semantic_global_r01/output_r02/results.json",
       "results_sha256": "824abd41d15b7d4882cea9f8d25fafcaaecae333854d6b8343fc2665caeba8df",
       "audit_status": "PASS",
@@ -3240,17 +3269,87 @@
       "id": "20260910_pointnext_native_local3074_r01",
       "family": "dino",
       "kind": "single",
-      "state": "active",
-      "execution_status": "running",
+      "state": "historical",
+      "execution_status": "completed",
       "registered_at": "2026-09-10T01:57:00.989419+00:00",
       "report": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/experiment.json",
-      "decision": "Launch fixed3074 label-blind cache after16resource and source/AST/input checks; no classifier or metric.",
-      "checked_at": "2026-09-10T01:59:18.620105+00:00",
-      "pid": 1215709,
-      "runtime_snapshot": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/runtime_snapshot.json"
+      "decision": "Frozen native local cache3074 ready; independent CPU artifact audit PASS. Classifier usefulness remains a separate experiment.",
+      "checked_at": "2026-09-10T02:11:54.439237+00:00",
+      "runtime_snapshot": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/runtime_snapshot.json",
+      "results": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/results.json",
+      "independent_audit": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/independent_audit/results.json"
+    },
+    {
+      "id": "20260910_pointnext_local_head_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_pointnext_local_head_r01/experiment.json",
+      "registered_at": "2026-09-10T02:09:34.391413+00:00",
+      "decision": "Preserve all six checkpoints and frozen recipes for one5890 extension. Native point source improves zero in both seeds; local versus mean is unconfirmed. No refit, blending, or submission.",
+      "config_sha256": "bae76b5626e75eb32c87fd57e1de86b2e5ca5bdeb65789f33a2986be1d8a8a98",
+      "launch_registered_at": "2026-09-10T02:10:25.336972+00:00",
+      "checked_at": "2026-09-10T02:23:14.038210+00:00",
+      "runtime_snapshot": "experiments/dino/reports/20260910_pointnext_local_head_r01/runtime_snapshot.json",
+      "results": "experiments/dino/reports/20260910_pointnext_local_head_r01/output/results.json",
+      "results_sha256": "04d23920f2b0111a1328f090f16e41647139b42b90940bc73b6ad26f7fb6a03a",
+      "audit_status": "PASS",
+      "independent_audit": "experiments/dino/reports/20260910_pointnext_local_head_r01/independent_audit/results.json"
+    },
+    {
+      "id": "20260910_pointnext_extended_points_resource_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_pointnext_extended_points_resource_r01/experiment.json",
+      "registered_at": "2026-09-10T02:24:16.702038+00:00",
+      "decision": "Known16 exact +16new resource passed; full5890 CPU sampling authorized, no labels or fits.",
+      "updated_at": "2026-09-10T02:30:42.839251+00:00"
+    },
+    {
+      "id": "20260910_pointnext_extended_points_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_pointnext_extended_points_r01/experiment.json",
+      "registered_at": "2026-09-10T02:24:16.702038+00:00",
+      "decision": "Completed5890 CPU sampledpoints; independent artifact audit PASS, no labels/fits.",
+      "updated_at": "2026-09-10T02:40:18.700626+00:00"
+    },
+    {
+      "id": "20260910_pointnext_native_extended5890_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "active",
+      "execution_status": "running",
+      "report": "experiments/dino/reports/20260910_pointnext_native_extended5890_r01/experiment.json",
+      "registered_at": "2026-09-10T02:33:12.876155+00:00",
+      "decision": "Fullpoints5890 and artifact audit PASS; final completion pin; native GPU batch1 launch registered after DINO audit releasedGPU. No labels/fits.",
+      "updated_at": "2026-09-10T02:40:18.700626+00:00",
+      "runtime_snapshot": {
+        "pid": 1224967,
+        "rows": 2496,
+        "total": 5890,
+        "seconds": 525.8321173380245
+      },
+      "checked_at": "2026-09-10T02:49:10.231289+00:00",
+      "independent_audit": "experiments/dino/reports/20260910_pointnext_native_extended5890_r01/independent_audit/audit.py"
+    },
+    {
+      "id": "20260910_pointnext_frozen_extended5890_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "prepared",
+      "execution_status": "prepared",
+      "report": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/experiment.json",
+      "registered_at": "2026-09-10T02:37:59.117146+00:00",
+      "decision": "All6 frozen checkpoints/recipes on5890, nofit/retune; saved1553scalers, known64B64exact gate, SHAmanifest before targets. Requires completed native5890cache; no score."
     }
   ],
-  "updated_at": "2026-09-10T01:59:18.620105+00:00",
+  "updated_at": "2026-09-10T02:49:10.231289+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -4835,7 +4934,7 @@
           42,
           43
         ],
-        "preprocessing": "train-only perchannel latent mean/std;clip8;raw8x16\u00b3 CNN16/32/128",
+        "preprocessing": "train-only perchannel latent mean/std;clip8;raw8x16³ CNN16/32/128",
         "calibration": "500rows only; final8epochs",
         "metric": "10qualityF1+10supportweighteddefectF1",
         "selection": "fixed arms"
@@ -12626,7 +12725,7 @@
       "id": "20260907_normal_diffusion_response_screen_r02",
       "source": "experiments/geometry/reports/20260907_normal_diffusion_response_screen_r02/results.json",
       "protocol": {
-        "features": "6 views \u00d7 [area, valid, log1p(E0), E1/E0, E2/E0, E4/E0, E8/E0, E16/E0] =48; 64px, foreground erosion2, fixed helper.",
+        "features": "6 views × [area, valid, log1p(E0), E1/E0, E2/E0, E4/E0, E8/E0, E16/E0] =48; 64px, foreground erosion2, fixed helper.",
         "arms": "zero48, raw18 plus zero response30, full raw+response48; same FrozenViewHead2304/g766+48 width.",
         "training": "fixed8 epochs B64 AdamW5e-4/.01 cosine, BCE sqrt-positive weights, seeds42/43, train1553/cal500/screen1021; train-only feature standardization.",
         "guards": "finite/range and nonincreasing diffusion energy per view; no GPU/PCA/HPO."
@@ -12993,7 +13092,7 @@
         "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
         "fold": null,
         "seed": 123456,
-        "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255\u21921 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
+        "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255→1 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
         "calibration": null,
         "metric": "No challenge score in feature/resource run; downstream 10*F1quality+10*supportweightedF1defects.",
         "limitation": "Pretrained Objaverse pseudo-quality targets; source object overlap unknown. No texture/material available in input meshes. Fixed screen is development data used previously."
@@ -13040,7 +13139,7 @@
       "source": "data/dinov2_lreg336_twelve_native_resource_r01/complete.json",
       "protocol": {
         "data": "First16train meshes,192renders",
-        "target": "12\u00d72048feature resource",
+        "target": "12×2048feature resource",
         "split": null,
         "fold": null,
         "seed": null,
@@ -13099,7 +13198,7 @@
       "source": "data/dinov2_lreg336_twelve_native_screen_r01/complete.json",
       "protocol": {
         "data": "3074fixedscreen meshes,36888renders",
-        "target": "3074\u00d712\u00d72048frozenDINO-Lfeatures",
+        "target": "3074×12×2048frozenDINO-Lfeatures",
         "split": null,
         "fold": null,
         "seed": null,
@@ -13156,7 +13255,7 @@
       "source": "experiments/geometry/reports/20260907_surface_boundary_fast_resource_r02/complete.json",
       "protocol": {
         "data": "3074fixedscreen training/calibration/screen meshes, no labels",
-        "target": "3074\u00d740 surface diagnostics",
+        "target": "3074×40 surface diagnostics",
         "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
         "fold": null,
         "seed": null,
@@ -13190,7 +13289,7 @@
         "split_sha256": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
         "fold": null,
         "seed": 123456,
-        "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255\u21921 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
+        "preprocessing": "150000 area-weighted surface points with sampled face normals; no mesh repair; centroid/max-radius coordinates; missing RGB255→1 and metallic=roughness=1; official GridSample .02 FNV and point shuffle; exact serialization config with seed reset per ID. Initial surface sampler is distribution-equivalent, not pointwise identical to unseeded upstream trimesh; post-sampling normalization/grid must pass exact parity.",
         "calibration": null,
         "metric": "No challenge score in feature/resource run; downstream 10*F1quality+10*supportweightedF1defects.",
         "limitation": "Pretrained Objaverse pseudo-quality targets; source object overlap unknown. No texture/material available in input meshes. Fixed screen is development data used previously.",
@@ -13216,7 +13315,7 @@
       "source": "experiments/geometry/reports/20260907_surface_boundary_features_r01/complete.json",
       "protocol": {
         "data": "3074fixedscreen training/calibration/screen meshes, no labels",
-        "target": "3074\u00d740 surface diagnostics",
+        "target": "3074×40 surface diagnostics",
         "split": "experiments/siglip/reports/siglip_quality_rank_control/manifest.json",
         "fold": null,
         "seed": null,
@@ -13437,7 +13536,7 @@
           42,
           43
         ],
-        "preprocessing": "FrozenSigLIP6\u00d72304 identicalimages; prestandardizedg766 as-is;40surface train-only float64mean/std clipped10; zero40 versusreal40 within identical806dimgeometry heads.",
+        "preprocessing": "FrozenSigLIP6×2304 identicalimages; prestandardizedg766 as-is;40surface train-only float64mean/std clipped10; zero40 versusreal40 within identical806dimgeometry heads.",
         "calibration": "Choose8epochcheckpoint andcalibration using500cal only; screenfinal, no grid",
         "metric": "10F1quality+10supportweightedF1defects",
         "matched_control": "Within-run zero40 variant, same initial weights/dropoutseed/order/hyperparams,806dimarchitecture. Original SigLIP is context, not the matched control.",
@@ -15630,7 +15729,7 @@
       "id": "20260910_stat_tail_moment_ablation_r01",
       "source": "experiments/tabular/reports/20260910_stat_tail_moment_ablation_r01/r03/results.json",
       "source_sha256": "d9cc72f248136b34b30753d102a5f1d728709b509d70b1ccd4bb2f1f6bb7b058",
-      "protocol": "Four fixed MultiLogloss300 d6 models,2arms\u00d7seeds42/43;train1553/cal500/screen1021; actual saved model and preprocessing replay on cal and held.",
+      "protocol": "Four fixed MultiLogloss300 d6 models,2arms×seeds42/43;train1553/cal500/screen1021; actual saved model and preprocessing replay on cal and held.",
       "decision": "No promotion: negative total-score delta on both seeds.",
       "leaderboard_score": null,
       "runs": [
@@ -16093,7 +16192,7 @@
         ]
       ],
       "protocol": "Exact saved1021screen transition diagnostic; no fitting/calibration, subset loader revisionr02 before any metrics.",
-      "decision": "Positive quality F1 falls although total quality error count drops by4 perseed: TP\u2192FN18/22 vsFN\u2192TP2/3; falsepositives removed24/26 vsintroduced4/3. Descriptive fixedscreen analysis, no tuning/model change.",
+      "decision": "Positive quality F1 falls although total quality error count drops by4 perseed: TP→FN18/22 vsFN→TP2/3; falsepositives removed24/26 vsintroduced4/3. Descriptive fixedscreen analysis, no tuning/model change.",
       "leaderboard_score": null
     },
     {
@@ -16374,7 +16473,7 @@
       "protocol": {
         "data": "Fixed 1553/500/1021 manifest; neighbor references are train1553 only, with self excluded.",
         "target": "quality only (one logit); defects are not trained by this expert.",
-        "visual": "Each encoder is per-view L2-normalized, concatenated DINO1536+SigLIP2304 and divided by sqrt(2). Neighbor descriptor is per-view normalized \u2192 mean over six \u2192 L2 per encoder \u2192 equal concat.",
+        "visual": "Each encoder is per-view L2-normalized, concatenated DINO1536+SigLIP2304 and divided by sqrt(2). Neighbor descriptor is per-view normalized → mean over six → L2 per encoder → equal concat.",
         "arms": {
           "uniform": "all train weights one",
           "good_x2": "good rows weight two, bad one, then normalize all rows to mean one",
@@ -16497,7 +16596,7 @@
       "protocol": {
         "inputs": "Uses the completed r03 encoder artifact. Organizer RGB features, geometry, relation metadata, slot masks and visual-valid masks are retained; only all nine extra component visual tokens are zero.",
         "training": "Exactly 2 fits (zero seed42/43), ComponentContextHead, B64, 40 epochs, AdamW 5e-4 WD.01, cosine schedule and existing r03 fixed 40 orders. The saved existing initial state SHA and control/candidate order equality are asserted before fit.",
-        "calibration": "For each seed, its final raw cal+screen tensor and exact CPU reload are persisted before that seed\u2019s calibration500-only block-v2 recipe and screen evaluation. Seed 43 does not read or use seed 42 metrics; no HPO or between-seed selection occurs.",
+        "calibration": "For each seed, its final raw cal+screen tensor and exact CPU reload are persisted before that seed’s calibration500-only block-v2 recipe and screen evaluation. Seed 43 does not read or use seed 42 metrics; no HPO or between-seed selection occurs.",
         "comparison": "Existing whole and isolated-part r03 results are pinned references; not retrained."
       },
       "score": null,
@@ -16555,10 +16654,84 @@
       "metric_source": "experiments/dino/reports/20260910_component_semantic_global_r01/output_r02/results.json",
       "metric_key": "records and comparisons",
       "execution_status": "completed",
-      "decision": "Reject this component fusion recipe for promotion or costly extension: part\u2212whole is negative for both seeds; preserve earlier DINO-only evidence and descriptive whole\u2212zero gains.",
+      "decision": "Reject this component fusion recipe for promotion or costly extension: part−whole is negative for both seeds; preserve earlier DINO-only evidence and descriptive whole−zero gains.",
       "audit_status": "PASS",
       "independent_audit": "experiments/dino/reports/20260910_component_semantic_global_r01/independent_audit_r02/results.json",
       "independent_audit_sha256": "eb7b9f5b935931b3c5936f13e8525aefe5945f35e88a9675c9f7433c7ca8c03c"
+    },
+    {
+      "id": "20260910_pointnext_local_head_r01",
+      "source": "experiments/dino/reports/20260910_pointnext_local_head_r01/output/results.json",
+      "source_sha256": "04d23920f2b0111a1328f090f16e41647139b42b90940bc73b6ad26f7fb6a03a",
+      "protocol": {
+        "data": "fixed manifest train1553/calibration500/screen1021",
+        "arms": {
+          "zero": "base FrozenViewHead logits with exact zero point residual",
+          "mean": "same PointNeXt stage, train-only-normalized local token arithmetic mean repeated across 64 tokens; XYZ and native global shared",
+          "local": "actual train-only-normalized 64 local PointNeXt tokens; XYZ and native global shared"
+        },
+        "visual": "per-view L2 DINO-B1536 plus SigLIP2304, concatenated and divided by sqrt(2)",
+        "point": "local and XYZ independently projected to128 then GELU; masked mean/max/std concatenate with GELU(nativeglobal128), GELU(Linear512→512) residual added before the shared base 512→11 map",
+        "geometry": "fixed train1553-only 766-column scaler",
+        "training": "three arms by two seeds, same initial state/orders/dropout RNG within each seed; 40 epochs B64 AdamW .0005 WD .01 cosine40 BCE sqrt positive weights clipped [.75,6], gradient clip5, CPU4",
+        "calibration": "all six raw outputs and exact CPU replays persist before calibration labels; calibration500 block_calibration_v2 recipes/binaries all persist before screen1021 labels",
+        "primary_comparisons": [
+          "local-minus-mean",
+          "local-minus-zero"
+        ],
+        "selection": "no arm/seed selection, blending, refit, test inference, or submission",
+        "architecture": "FrozenViewHead width256, six normalized DINO1536+SigLIP2304 views and train-only766geometry. GELU(local1024->128 + XYZ3->128) maskedmean/max/std plusGELU(nativeglobal1024->128); GELU(512->512) residual before sharedfinal512->11. Zero residual disabled exactly.",
+        "preprocessing": "All point channels use train1553-only affine mean/std; same-stage mean computed after common affine transform; no point clipping. Geometry is pinned1553fit scaler."
+      },
+      "score": null,
+      "metric_source": "experiments/dino/reports/20260910_pointnext_local_head_r01/output/results.json",
+      "metric_key": "metrics",
+      "execution_status": "completed",
+      "decision": "Preserve all six checkpoints and frozen recipes for one5890 extension. Native point source improves zero in both seeds; local versus mean is unconfirmed. No refit, blending, or submission.",
+      "audit_status": "PASS",
+      "independent_audit": "experiments/dino/reports/20260910_pointnext_local_head_r01/independent_audit/results.json",
+      "independent_audit_sha256": "65bcb050d071b21df022254819df3d17845dd31e00169b65b77c8a8eee7528b7"
+    },
+    {
+      "id": "20260910_dino_dense_depth_large_r01",
+      "source": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/results.json",
+      "source_sha256": "47279e111a21811b6f033171d16c54bdc9dfa78f4454203d7f95e994c6ef7ad9",
+      "protocol": {
+        "train_rows": 5461,
+        "calibration_rows": 500,
+        "held_rows": 3003,
+        "held": "originalfold0, prior project history; not pristine",
+        "seeds": [
+          42,
+          43
+        ],
+        "depths": [
+          4,
+          12
+        ],
+        "warm_epochs": 40,
+        "image_epochs": 3,
+        "microbatch": 2,
+        "accumulation": 4,
+        "grad_scale": 1024,
+        "updates_per_arm": 2049,
+        "geometry": "Original label-blind766column schema; new5461-only cleaner/median/mean/std. Original1553training subset retained.",
+        "calibration": "v2 cal500 only; all4models/rawreplay artifacts saved before held labels",
+        "contrasts": [
+          "last4 vsall12 full",
+          "all10defects fromall12 withlast4 finalquality fixed"
+        ],
+        "resource": "Same16 oldtrain IDs, fresh head,5461fit-only preprocessing, two optimizer updates/depth,8GiBcap; not warmed model performance",
+        "budget": "Fourfits ~1–2h estimate; count of updates intentionally increases with dataset, not matched to1553."
+      },
+      "score": null,
+      "metric_source": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/results.json",
+      "metric_key": "records[].held.score",
+      "execution_status": "completed",
+      "decision": "Full11 all12-vs-last4 mixed +0.235162/-0.083802, no standalone promotion or automatic refit. Preserve positive fixed defect10 contribution +0.109019/+0.060852 as two-model diagnostic; no new seed/threshold selection.",
+      "audit_status": "PASS",
+      "independent_audit": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/independent_audit/results.json",
+      "independent_audit_sha256": "57822f5a0d5d802da918e181160a480c30795f0b1ca813c2cb85fb235e2ab492"
     }
   ],
   "model_directories": [

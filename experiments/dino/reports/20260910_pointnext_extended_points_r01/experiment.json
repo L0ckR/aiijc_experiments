@@ -1,0 +1,47 @@
+{
+  "id": "20260910_pointnext_extended_points_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "active",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T02:21:54.596212+00:00",
+  "baseline_id": "20260910_pointnext_extended_points_resource_r01",
+  "hypothesis": "Extend unchanged deterministic mesh sampling after byte-exact known16 replay; no labels/features/classifier fit.",
+  "protocol": {
+    "stage": "full",
+    "target": null,
+    "metric": null,
+    "calibration": null,
+    "split": "all5890 originaltrain IDs outside3074",
+    "seed": "immutable item SHA-derived seed",
+    "known16_replay": "all60000 float32 values exact +rowSHA",
+    "workers": 1,
+    "cpu_threads": 2,
+    "gpu": false
+  },
+  "provenance": {
+    "source_sha256": "e7ab490bc2b49db2b83e2371d9d328887759c2362b96a6e9f78f974151868a53",
+    "config_sha256": "b5a1abd9725691719181ad3ffe01aa35338cad592144b414ee8336e3c8b86112",
+    "sampler_sha256": "7d121a0761d51c2d47a4bda93d396f077d501c489b323deb663fdaf4e9fb6a23",
+    "independent_artifact_check_sha256": "10b60a08386ea12471df84f6b1bd37b0fcc416f365adb91f4052dad3875c90b0"
+  },
+  "artifacts": {
+    "source": "scripts/extend_pointnext_points_r01.py",
+    "config": "experiments/dino/reports/20260910_pointnext_extended_points_r01/config.json",
+    "command": "experiments/dino/reports/20260910_pointnext_extended_points_r01/command.txt",
+    "mesh_manifest": "experiments/dino/reports/20260910_pointnext_extended_points_resource_r01/mesh_manifest.json",
+    "output": "/mnt/c/Users/doly2/ai_challenge_artifacts/20260910_pointnext_extended_points_r01",
+    "independent_artifact_check": "experiments/dino/reports/20260910_pointnext_extended_points_r01/independent_artifact_check.py",
+    "results": "experiments/dino/reports/20260910_pointnext_extended_points_r01/results.json",
+    "independent_audit": "experiments/dino/reports/20260910_pointnext_extended_points_r01/independent_artifact_check.json"
+  },
+  "observations": [
+    "Fresh output only; NPZ hash before/after every sample; no silent normalization changes.",
+    "Full stage requires completed matching resource config/source PASS; not launched.",
+    "Historical NumPy version unavailable; current2.5.2 must demonstrate exact known16 rows.",
+    "Root verified actual resource result/source/config/cache; full5890 launch registered with unchanged bytes.",
+    "CPU terminal artifact verifier prepared before full completion; fullrowhashes, known16 metadata and exact new16resource replay, geometric invariants; no resampling all meshes.",
+    "Completed5890: 451.655597s, 2493.30MiBRSS; independent array/hash/order/geometry audit PASS; new16 exact to resource."
+  ],
+  "updated_at": "2026-09-10T02:40:18.700626+00:00"
+}

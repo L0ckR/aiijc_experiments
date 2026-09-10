@@ -3,9 +3,9 @@
   "family": "dino",
   "kind": "single",
   "state": "active",
-  "execution_status": "running",
+  "execution_status": "completed",
   "created_at": "2026-09-10T00:18:27.570347+00:00",
-  "updated_at": "2026-09-10T01:59:18.620105+00:00",
+  "updated_at": "2026-09-10T02:49:10.231289+00:00",
   "baseline_id": "20260910_dino_dense_depth_screen_r01",
   "hypothesis": "Test dense last4 versus all12 at a larger fixed training size, preserving paired image/model/optimizer recipe.",
   "protocol": {
@@ -34,7 +34,7 @@
       "all10defects fromall12 withlast4 finalquality fixed"
     ],
     "resource": "Same16 oldtrain IDs, fresh head,5461fit-only preprocessing, two optimizer updates/depth,8GiBcap; not warmed model performance",
-    "budget": "Fourfits ~1\u20132h estimate; count of updates intentionally increases with dataset, not matched to1553."
+    "budget": "Fourfits ~1–2h estimate; count of updates intentionally increases with dataset, not matched to1553."
   },
   "provenance": {
     "runner": "scripts/train_dino_dense_depth_large.py",
@@ -74,7 +74,10 @@
       "experiments/baseline_and_other/models/models/folds.csv": "4c1fcc926386f95858ae1622dbc5af9a4719c5fd03ae167868635e3d97758fae",
       "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/preprocessing.json": "c682fb1592b1b07e47a4a6c531ca26d312234e821f4e9682b54f9df4c8a7fb37"
     },
-    "resource_results_sha256": "3e93e29a0b33a7e5c47f687b1af14a67a137d10ccb575f9b8443ecf7d5dbbaa1"
+    "resource_results_sha256": "3e93e29a0b33a7e5c47f687b1af14a67a137d10ccb575f9b8443ecf7d5dbbaa1",
+    "results_sha256": "47279e111a21811b6f033171d16c54bdc9dfa78f4454203d7f95e994c6ef7ad9",
+    "independent_audit_sha256": "57822f5a0d5d802da918e181160a480c30795f0b1ca813c2cb85fb235e2ab492",
+    "same_held_scaling_analysis_sha256": "4b18937e10f61f74f9b90eca31e440e2a37751c2f6cae401394cbb088559b87e"
   },
   "artifacts": {
     "config": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/config.json",
@@ -87,13 +90,93 @@
     "runtime": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/runtime_snapshot.json",
     "log": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/train.log",
     "preprocessing": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/preprocessing.json",
-    "image_hashes": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/image_hashes.json"
+    "image_hashes": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/image_hashes.json",
+    "results": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/results.json",
+    "independent_audit": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/independent_audit/results.json",
+    "report": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/REPORT.md",
+    "same_held_scaling_analysis": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/data_scaling_analysis/results.json",
+    "same_held_scaling_verification": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/data_scaling_analysis/root_verification.json"
   },
   "observations": [
     "Original executed sources/configs unchanged; larger-data comparison remains historically reused development.",
     "Unexecuted resource r02 adds fresh-directory guard so failed/repeated attempts cannot overwrite resource evidence; prior draft files preserved. Full training source/config unchanged.",
     "Resource16 passed with real GPU updates; last4/all12 peak1.10/1.98GB. Primary endpoint is SINGLE full11 score versus matched last4; fixed defect-only splice is secondary, not a single-model success. No new subset, seed or refit choice from held outcomes.",
-    "Full run started directly after resource PASS; old controller is not used. Actual local process and successful optimizer progress are recorded in runtime_snapshot.json."
+    "Full run started directly after resource PASS; old controller is not used. Actual local process and successful optimizer progress are recorded in runtime_snapshot.json.",
+    "Completed all4fits 3322.407s;2049successful/0skipped each. All4 independentCUDA3503-row replays exact; samecal500/held3003 reused, conditional bootstrap only.",
+    "Read-only same3003held scaling analysis/rootfixedrecipe+manualmetric verification PASS: large-old depth4 +.441373/+.679411, depth12 +.939105/+.769329; samecal500, oldtrain subsetlarge. Combined train+update+preprocessing change, not data-only."
   ],
-  "decision": "Running four preregistered paired fits after cheap quality/component controls and resource PASS. No score or promotion yet."
+  "decision": "Full11 all12-vs-last4 mixed +0.235162/-0.083802, no standalone promotion or automatic refit. Preserve positive fixed defect10 contribution +0.109019/+0.060852 as two-model diagnostic; no new seed/threshold selection.",
+  "audit_status": "PASS",
+  "primary_metrics": {
+    "depth4_seed42": {
+      "quality_f1": 0.6666666666666666,
+      "artefacts_f1": 0.6600811383114735,
+      "score": 13.267478049781403
+    },
+    "depth12_seed42": {
+      "quality_f1": 0.6792809839167455,
+      "artefacts_f1": 0.6709830587385586,
+      "score": 13.502640426553041
+    },
+    "depth4_seed43": {
+      "quality_f1": 0.6780684104627767,
+      "artefacts_f1": 0.6587544551716237,
+      "score": 13.368228656344003
+    },
+    "depth12_seed43": {
+      "quality_f1": 0.6636029411764706,
+      "artefacts_f1": 0.6648396789521098,
+      "score": 13.284426201285804
+    }
+  },
+  "comparisons": {
+    "42": {
+      "full11_delta": 0.23516237677164042,
+      "defect10_splice_delta": 0.10901920427085088,
+      "full11_bootstrap": {
+        "n": 2000,
+        "seed": 20260952,
+        "mean": 0.23070811587778003,
+        "ci95": [
+          -0.007746710927139007,
+          0.4757459619085257
+        ],
+        "conditional_fixed_predictions": true
+      },
+      "defect10_bootstrap": {
+        "n": 2000,
+        "seed": 20261052,
+        "mean": 0.11106254147910045,
+        "ci95": [
+          0.023226279174139285,
+          0.19910399803122014
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "43": {
+      "full11_delta": -0.0838024550581995,
+      "defect10_splice_delta": 0.06085223780486082,
+      "full11_bootstrap": {
+        "n": 2000,
+        "seed": 20260953,
+        "mean": -0.08492819572506836,
+        "ci95": [
+          -0.33393461321281914,
+          0.15147102220453784
+        ],
+        "conditional_fixed_predictions": true
+      },
+      "defect10_bootstrap": {
+        "n": 2000,
+        "seed": 20261053,
+        "mean": 0.05864428224702762,
+        "ci95": [
+          -0.02222546623896857,
+          0.13806734160357148
+        ],
+        "conditional_fixed_predictions": true
+      }
+    }
+  }
 }

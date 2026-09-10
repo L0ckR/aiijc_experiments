@@ -1,0 +1,27 @@
+{
+  "run_config": "experiments/dino/reports/20260910_pointnext_native_extended5890_r01/config.json",
+  "run_config_sha256": "1fa2fc2e379cc8dc91ac7b67e94b0ce04232fc9884578deae25790c0e36b33bb",
+  "runner": "scripts/extract_pointnext_native_extended5890_r01.py",
+  "runner_sha256": "60e0ca391c8a5255691a113e8946519d1472bbb5a2fb5042bed18f779f49d8a1",
+  "resource_config": "experiments/dino/reports/20260910_pointnext_native_gpu_resource_r01/config.json",
+  "canonical_rows": 8964,
+  "known_partition_sizes": [1553, 500, 1021],
+  "known_rows": 3074,
+  "known_replay_rows": 16,
+  "expected_rows": 5890,
+  "point_shape": [5890, 6, 10000],
+  "output_shapes": {
+    "local": [5890, 64, 1024],
+    "global": [5890, 1024],
+    "positions": [5890, 64, 3],
+    "mask": [5890, 64]
+  },
+  "output_dtypes": {
+    "local": "float32",
+    "global": "float32",
+    "positions": "float32",
+    "mask": "bool"
+  },
+  "diagnostic_norm_rtol": 1e-6,
+  "diagnostic_norm_atol": 1e-5
+}

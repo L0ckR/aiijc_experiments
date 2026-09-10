@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "analysis_result_sha256": "4b18937e10f61f74f9b90eca31e440e2a37751c2f6cae401394cbb088559b87e",
+  "source_sha256": "daa7e58ff0f4e1e8fed6550fa0149cfaea4516055464fbfeb928f8d37a38f22b",
+  "records": [
+    {
+      "arm": "depth4_seed42",
+      "all_three_binary_recipe_replays_exact": true,
+      "old_manual_score": 12.82610468556564,
+      "new_manual_score": 13.2674780497814,
+      "delta": 0.44137336421576023,
+      "calibration_order_equal": true
+    },
+    {
+      "arm": "depth12_seed42",
+      "all_three_binary_recipe_replays_exact": true,
+      "old_manual_score": 12.563535745440475,
+      "new_manual_score": 13.50264042655304,
+      "delta": 0.9391046811125641,
+      "calibration_order_equal": true
+    },
+    {
+      "arm": "depth4_seed43",
+      "all_three_binary_recipe_replays_exact": true,
+      "old_manual_score": 12.68881808083121,
+      "new_manual_score": 13.368228656344003,
+      "delta": 0.6794105755127937,
+      "calibration_order_equal": true
+    },
+    {
+      "arm": "depth12_seed43",
+      "all_three_binary_recipe_replays_exact": true,
+      "old_manual_score": 12.515097009896929,
+      "new_manual_score": 13.284426201285804,
+      "delta": 0.7693291913888753,
+      "calibration_order_equal": true
+    }
+  ],
+  "calibration_sets_identical": true,
+  "historical_train_subset_of_larger_train": true,
+  "correction": "The source analysis limitations[0] incorrectly says calibration IDs differ. Actual same500 calibration sets verified here; source artifact retained unchanged.",
+  "scope": "Saved binary/recipe and independent NumPy metric replay. No new model inference or calibration; no independent GPU replay of historical models."
+}

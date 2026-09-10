@@ -1465,3 +1465,17 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - PointNeXt nativeGPU resource16 completed56.48s: exact repeats, batch max9.54e-6, final64×1024local +1024global, peak0.1544GiB. Critic fixes applied before execution; no classifier or score. [Results](../experiments/dino/reports/20260910_pointnext_native_gpu_resource_r01/REPORT.md).
 
 - PointNeXt local3074 extraction active, PID1215709; first16 all fields/dtypes exact to resource. Batch1 FP32, external cache, no labels/fits/score. [Card](../experiments/dino/reports/20260910_pointnext_native_local3074_r01/experiment.json).
+
+- PointNeXt native3074 cache completed701.943s, known16exact, independent all3074CPUartifact audit PASS; no classifier score. [Completion](../experiments/dino/reports/20260910_pointnext_native_local3074_r01/REPORT.md).
+
+- PointNeXt local head fixed6CPUfits launched after source corrections, five tests and cache audit. Zero/mean/local×2seeds40epochs; common512→11, primarylocal−mean/local−zero, all6raw beforecal. [Card](../experiments/dino/reports/20260910_pointnext_local_head_r01/experiment.json).
+
+- PointNeXt local head six fits completed217.413s; zero13.258241/13.246770, mean13.489784/13.552035, local13.806950/13.551656. Source gains positiveboth; local−mean+.317166/−.000379 inconclusive. Independent all6CPUreplays exact. Preserveall6 for frozen5890extension, no promotion/refit/submission. [Report](../experiments/dino/reports/20260910_pointnext_local_head_r01/REPORT.md).
+
+- Point sampling extension resource16 completed5.285s/664.78MiB, historical known16 bytes exact. Full5890 CPU sampling launch registered, immutable sampler and per-mesh hashes; no labels/fits. [Card](../experiments/dino/reports/20260910_pointnext_extended_points_r01/experiment.json).
+
+- Point sampling full5890 completed451.656s/2493.30MiBRSS; CPU artifact audit PASS, new16 exact to resource. Native5890GPU launch registered after critic fresh-report/noclobber fixes and DINO audit release. [Card](../experiments/dino/reports/20260910_pointnext_native_extended5890_r01/experiment.json).
+
+- DINO5461 all4fits completed3322.407s, independent all4GPU3503-row raw replays exact/auditPASS. Last4→all12:13.267478→13.502640,13.368229→13.284426; full11 +.235162/−.083802 mixed. Fixeddefect10splice +.109019/+.060852 preserved as secondary two-model contribution; no promotion/refit/submission. [Report](../experiments/dino/reports/20260910_dino_dense_depth_large_r01/REPORT.md).
+
+- Same3003held DINO scaling analysis/rootverification PASS: large−old last4+.441373/+.679411, all12+.939105/+.769329; samecal500, oldtrain subset5461, no recalibration. Combined larger train/updates/preprocessing benefit, not data-only or new LB. [Report](../experiments/dino/reports/20260910_dino_dense_depth_large_r01/data_scaling_analysis/REPORT.md).

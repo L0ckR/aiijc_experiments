@@ -1,0 +1,7 @@
+# Frozen native PointNeXt local cache: completed
+
+All **3074** objects were processed in **701.943 s** using the fixed1553train/500calibration/1021screen order. Each has64×1024 final encoder-stage local vectors,64XYZ coordinates,64valid masks and a1024-D nativeglobal vector. Raw arrays remain float32 (mask bool) in the external cache. Peak0.154358GiB allocated /0.220703GiB reserved. No challenge labels were extracted and no classifier trained during extraction.
+
+The first16objects reproduced all resource descriptors and dtypes exactly before further objects were processed. The independent CPU audit verified all3074 ordered unique IDs, output file hashes includingids.csv, point-input row hashes against the pinned source, shapes/dtypes/finite/nonzero/masks, and scalar diagnostics. All retained known16arrays and derived same-stage means match exactly. Scalar norms were recomputed in float64 against producer float32 with predetermined rtol1e-6/atol1e-5; maximum absolute diagnostic differences were8.13e-5 local and4.59e-6 global. This tolerance applies only to scalar diagnostics, not raw descriptors or file hashes.
+
+[Primary results](results.json), [independent audit](independent_audit/results.json), [configuration](config.json). Cache complete SHA47ea1d887e3b61e74c389686f22ff412fd9d7d96da6510037376e34078fec83a. The audit is an all3074artifact audit and first16reference comparison; it does not claim independent GPU re-extraction of all3074 objects. There is no new score or submission.

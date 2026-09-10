@@ -2,8 +2,8 @@
   "id": "20260910_pointnext_native_local3074_r01",
   "family": "dino",
   "kind": "single",
-  "state": "active",
-  "execution_status": "running",
+  "state": "historical",
+  "execution_status": "completed",
   "created_at": "2026-09-10T01:56:12.848390+00:00",
   "baseline_id": "20260910_pointnext_native_gpu_resource_r01",
   "hypothesis": "Extract fixed native local point descriptors with exact resource replay, without labels or fitting.",
@@ -22,7 +22,10 @@
   "provenance": {
     "source_sha256": "477337f128c88c5c512caf467b577b25ce2620d634763845cd55cb381e1a474d",
     "config_sha256": "b1e07474e7ab3b4d9b6f971f2841688eb1d4e8be68b67268c5e287adb1d202a1",
-    "resource_source_sha256": "331227593fc9acdc301f51dc34b26e30ec33ed8f792eb5cd941ce39a0a5d0e5a"
+    "resource_source_sha256": "331227593fc9acdc301f51dc34b26e30ec33ed8f792eb5cd941ce39a0a5d0e5a",
+    "results_sha256": "47ea1d887e3b61e74c389686f22ff412fd9d7d96da6510037376e34078fec83a",
+    "independent_audit_sha256": "6880e02179f3cbef15f432dd34d815d0c644f201e3cf8623c0d2a6159794d671",
+    "external_complete_sha256": "47ea1d887e3b61e74c389686f22ff412fd9d7d96da6510037376e34078fec83a"
   },
   "artifacts": {
     "source": "scripts/extract_pointnext_native_local3074_r01.py",
@@ -31,13 +34,17 @@
     "external_output": "/mnt/c/Users/doly2/ai_challenge_artifacts/pointnext_native_local3074_r01",
     "runtime": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/runtime_snapshot.json",
     "log": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/train.log",
-    "known16_replay": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/known16_replay.json"
+    "known16_replay": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/known16_replay.json",
+    "results": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/results.json",
+    "report": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/REPORT.md",
+    "independent_audit": "experiments/dino/reports/20260910_pointnext_native_local3074_r01/independent_audit/results.json"
   },
   "observations": [
     "Exact encode function copied from immutable resource source; per-row cached points hash checked before FPS.",
     "Raw FP32 local64x1024, positions64x3, boolmask64, nativeglobal1024; same-stage mean derivable without rereading inputs.",
-    "GPU extraction running; known16 all resource outputs/dtypes exactly replayed before further objects. No labels, classifier or score."
+    "Completed3074 in701.943s, batch1 FP32; peak0.154358GiB allocated,0.220703GiB reserved; no labels/fits.",
+    "Independent all3074 CPU artifact audit PASS: orderedIDs, exactfile/input-row hashes, shapes/dtypes/finite/masks; known16 retained andderivedmean exact. This is not GPU replayall3074."
   ],
-  "updated_at": "2026-09-10T01:59:18.620105+00:00",
-  "decision": "Launch fixed3074 label-blind cache after16resource and source/AST/input checks; no classifier or metric."
+  "updated_at": "2026-09-10T02:11:54.439237+00:00",
+  "decision": "Frozen native local cache3074 ready; independent CPU artifact audit PASS. Classifier usefulness remains a separate experiment."
 }

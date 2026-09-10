@@ -1,0 +1,42 @@
+{
+  "id": "20260910_pointnext_extended_points_resource_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "active",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T02:21:54.594215+00:00",
+  "baseline_id": "20260910_pointnext_native_local3074_r01",
+  "hypothesis": "Extend unchanged deterministic mesh sampling after byte-exact known16 replay; no labels/features/classifier fit.",
+  "protocol": {
+    "stage": "resource",
+    "target": null,
+    "metric": null,
+    "calibration": null,
+    "split": "first16 remaining IDs",
+    "seed": "immutable item SHA-derived seed",
+    "known16_replay": "all60000 float32 values exact +rowSHA",
+    "workers": 1,
+    "cpu_threads": 2,
+    "gpu": false
+  },
+  "provenance": {
+    "source_sha256": "e7ab490bc2b49db2b83e2371d9d328887759c2362b96a6e9f78f974151868a53",
+    "config_sha256": "6da96ec71f46905a461159c6aa0ad2299666f981e650a70d6f43d1e918fbee97",
+    "sampler_sha256": "7d121a0761d51c2d47a4bda93d396f077d501c489b323deb663fdaf4e9fb6a23"
+  },
+  "artifacts": {
+    "source": "scripts/extend_pointnext_points_r01.py",
+    "config": "experiments/dino/reports/20260910_pointnext_extended_points_resource_r01/config.json",
+    "command": "experiments/dino/reports/20260910_pointnext_extended_points_resource_r01/command.txt",
+    "mesh_manifest": "experiments/dino/reports/20260910_pointnext_extended_points_resource_r01/mesh_manifest.json",
+    "output": "/mnt/c/Users/doly2/ai_challenge_artifacts/20260910_pointnext_extended_points_resource_r01",
+    "results": "experiments/dino/reports/20260910_pointnext_extended_points_resource_r01/results.json"
+  },
+  "observations": [
+    "Fresh output only; NPZ hash before/after every sample; no silent normalization changes.",
+    "Full stage requires completed matching resource config/source PASS; not launched.",
+    "Historical NumPy version unavailable; current2.5.2 must demonstrate exact known16 rows.",
+    "Completed:16newrows, known16exact,5.284754s,664.78125MiBRSS; resource gate passed."
+  ],
+  "updated_at": "2026-09-10T02:30:42.839251+00:00"
+}

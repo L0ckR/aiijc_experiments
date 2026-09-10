@@ -1,0 +1,55 @@
+{
+  "id": "20260910_pointnext_native_extended5890_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "active",
+  "execution_status": "running",
+  "created_at": "2026-09-10T02:26:41.917964+00:00",
+  "baseline_id": "20260910_pointnext_native_local3074_r01",
+  "hypothesis": "Frozen native point descriptors on5890 extra objects after exact known16 replay; no labels or fitting.",
+  "protocol": {
+    "split": "canonical train item_id minus fixed3074 =5890",
+    "seed": 42,
+    "metric": null,
+    "target": null,
+    "calibration": null,
+    "batch_size": 1,
+    "precision": "FP32 TF32off",
+    "memory_cap_gib": 1,
+    "gate": "allresource descriptors first16 exact; newlycompleted points hash must be pinned beforelaunch",
+    "resume": "forbidden"
+  },
+  "provenance": {
+    "source_sha256": "60e0ca391c8a5255691a113e8946519d1472bbb5a2fb5042bed18f779f49d8a1",
+    "config_sha256": "1fa2fc2e379cc8dc91ac7b67e94b0ce04232fc9884578deae25790c0e36b33bb",
+    "encode_ast_equal_to": "scripts/extract_pointnext_native_local3074_r01.py",
+    "pending_input": null,
+    "command_sha256": "f3ef597f5bc9aceeea7cac1653d2f7fe0996858adb1c43fa6ac600c88853a63b",
+    "new_points_complete_sha256": "4ca034d98157de280d31e8ae6ad0085ac3a20bd65103e1de008588a09ced6b9a",
+    "independent_audit_source_sha256": "a749585b51efaa692040eccb53d97724682e2694533186c2f6c001e61a7fa269",
+    "independent_audit_config_sha256": "d741cf51968a5f4a9cc1718200ce6615156d42e77fba4ce4aa9bee48fc902f54"
+  },
+  "artifacts": {
+    "source": "scripts/extract_pointnext_native_extended5890_r01.py",
+    "config": "experiments/dino/reports/20260910_pointnext_native_extended5890_r01/config.json",
+    "command": "experiments/dino/reports/20260910_pointnext_native_extended5890_r01/command.txt",
+    "external_output": "/mnt/c/Users/doly2/ai_challenge_artifacts/pointnext_native_extended5890_r01",
+    "independent_audit": "experiments/dino/reports/20260910_pointnext_native_extended5890_r01/independent_audit/audit.py"
+  },
+  "observations": [
+    "GPU NOT launched.",
+    "Source and encode math fixed; only completionSHA/configSHA require finalprerun pin afterCPUstage.",
+    "Known16 replay completes before5890 outputarrayallocation. Newpointsfullhash and everyrowhash checked, completeorder and finite checks.",
+    "Root AST encode comparison and all existing input/native/converter SHA PASS; waiting actual fullpoint completion and DINO audit GPU release.",
+    "Prelaunch correction: refuse any existing runtime report evidence before try/output creation; shell noclobber protects train.log. Five targeted CPU guards pass.",
+    "Actual full point completion and CPU artifact audit PASS; final config pinned; DINO GPU completion audit PASS and released. Launch registered after critic fixes.",
+    "Known16 allfields exact before target extraction; actual native5890GPU processPID1224967. CPU completion auditor prepared/rootreviewed, including all64masktrue and nonempty exact replay-field coverage; synthetic terminal/happy/missingfield checks PASS. Production audit not yet run."
+  ],
+  "updated_at": "2026-09-10T02:49:10.231289+00:00",
+  "runtime_snapshot": {
+    "pid": 1224967,
+    "rows": 2496,
+    "total": 5890,
+    "seconds": 525.8321173380245
+  }
+}
