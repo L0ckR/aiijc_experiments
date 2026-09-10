@@ -1,5 +1,7 @@
 # Статус single-model кампании
 
+[Уточнение роли 3D-текста](../experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/TEXT_ATTACHMENT_ADDENDUM.md): posthoc; Daisy совместим с трактовкой встроенного текста, SUPPORTER визуально отделён. Связность, назначение и самостоятельная графика различаются; без новой метрики или изменений первичной разметки.
+
 [Личный слепой контроль root на новых train-объектах](../experiments/baseline_and_other/reports/20260910_root_blind_train_review_r01/REPORT.md): completed; quality **16 совпадений / 5 ошибок / 3 неизвестных**, Stack7 OOF20/24. Разобраны все17 неполных совпадений по11полям; собственные ошибки отделены от неоднозначных правил. Freeze и точные OOF/ID проверены. Нового score/submission нет.
 
 [Слепой визуальный разбор test](../experiments/baseline_and_other/reports/20260910_blind_test_visual_annotation_r01/REPORT.md): completed; **340/669** спорных объектов просмотрены, AI-quality40good/280low/20unknown. На24слепых train-контролях лишние open/simple; авторазметка не продвигается. ГалереяV2 и nullableCSV сохранены;329 ещё не просмотрены.
