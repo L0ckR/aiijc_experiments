@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "audit_source_sha256": "6f9cae008bd121d1cef46147354960e7e233de093316fc8a8a9399ff1490b92f",
+  "audit_config_sha256": "713432db6cd024a67d4d90f3df9f3e8fd121802290fd9dd9085e7577858e1cc3",
+  "producer_source_sha256": "cf380a6bab2b61df4493d688b5cccc1eef5367860b3d26d3a1da45285e86e1ec",
+  "producer_config_sha256": "9dde2fe52766318d6439e001f8286060f48bb3de8b10b9edb9f2484ad3463db4",
+  "producer_results_sha256": "aebc114eaf738b838f964b3c1e904c7ed4296cb048816d24554d567742b63dfc",
+  "all_eighteen_checkpoint_replays_exact": true,
+  "all_thirty_six_raw_binary_replays_exact": true,
+  "parent_stack7_score": 14.252818100693684,
+  "comparisons": [
+    {
+      "seed": 42,
+      "comparison": "context_seed42_hard-baseline",
+      "quality_f1_delta": -0.04277587752858436,
+      "score_delta": -0.4277587752858436,
+      "bootstrap_reps": 2000,
+      "bootstrap_seed": 20260952,
+      "quality_f1_delta_ci95": [
+        -0.0587193847713048,
+        -0.027898722720840183
+      ],
+      "score_delta_ci95": [
+        -0.587193847713048,
+        -0.27898722720840186
+      ]
+    },
+    {
+      "seed": 42,
+      "comparison": "context_seed42_hard-score_only_seed42_hard",
+      "quality_f1_delta": 0.017206896885371248,
+      "score_delta": 0.17206896885371248,
+      "bootstrap_reps": 2000,
+      "bootstrap_seed": 20260953,
+      "quality_f1_delta_ci95": [
+        0.0004717396701441698,
+        0.03383466891681655
+      ],
+      "score_delta_ci95": [
+        0.004717396701441698,
+        0.3383466891681655
+      ]
+    },
+    {
+      "seed": 42,
+      "comparison": "score_only_seed42_hard-global_seed42_hard",
+      "quality_f1_delta": 0.051786259024505954,
+      "score_delta": 0.5178625902450595,
+      "bootstrap_reps": 2000,
+      "bootstrap_seed": 20260954,
+      "quality_f1_delta_ci95": [
+        0.03476816082433128,
+        0.06850759692318194
+      ],
+      "score_delta_ci95": [
+        0.34768160824331285,
+        0.6850759692318193
+      ]
+    },
+    {
+      "seed": 42,
+      "comparison": "context_seed42_soft-baseline",
+      "quality_f1_delta": -0.0390074187262488,
+      "score_delta": -0.390074187262488,
+      "bootstrap_reps": 2000,
+      "bootstrap_seed": 20260955,
+      "quality_f1_delta_ci95": [
+        -0.054475587240926694,
+        -0.025035794159545318
+      ],
+      "score_delta_ci95": [
+        -0.5447558724092669,
+        -0.25035794159545316
+      ]
+    },
+    {
+      "seed": 43,
+      "comparison": "context_seed43_hard-baseline",
+      "quality_f1_delta": -0.04541390492897179,
+      "score_delta": -0.45413904928971793,
+      "bootstrap_reps": 2000,
+      "bootstrap_seed": 20260957,
+      "quality_f1_delta_ci95": [
+        -0.05999949925803762,
+        -0.030140533973075003
+      ],
+      "score_delta_ci95": [
+        -0.5999949925803761,
+        -0.30140533973075
+      ]
+    },
+    {
+      "seed": 43,
+      "comparison": "context_seed43_hard-score_only_seed43_hard",
+      "quality_f1_delta": 0.015277418189693637,
+      "score_delta": 0.15277418189693637,
+      "bootstrap_reps": 2000,
+      "bootstrap_seed": 20260958,
+      "quality_f1_delta_ci95": [
+        -0.00032197030797401216,
+        0.0315817811340255
+      ],
+      "score_delta_ci95": [
+        -0.0032197030797401216,
+        0.315817811340255
+      ]
+    },
+    {
+      "seed": 43,
+      "comparison": "score_only_seed43_hard-global_seed43_hard",
+      "quality_f1_delta": 0.05107771031979613,
+      "score_delta": 0.5107771031979613,
+      "bootstrap_reps": 2000,
+      "bootstrap_seed": 20260959,
+      "quality_f1_delta_ci95": [
+        0.0348722468847109,
+        0.06791744478775652
+      ],
+      "score_delta_ci95": [
+        0.348722468847109,
+        0.6791744478775652
+      ]
+    },
+    {
+      "seed": 43,
+      "comparison": "context_seed43_soft-baseline",
+      "quality_f1_delta": -0.04140936801287787,
+      "score_delta": -0.4140936801287787,
+      "bootstrap_reps": 2000,
+      "bootstrap_seed": 20260960,
+      "quality_f1_delta_ci95": [
+        -0.055372914079355594,
+        -0.026909166328302103
+      ],
+      "score_delta_ci95": [
+        -0.553729140793556,
+        -0.26909166328302103
+      ]
+    }
+  ],
+  "limitations": [
+    "Conditional on reused nested development splits and fixed parent experts.",
+    "Only quality is routed; ten parent Stack7 defect bits remain exact."
+  ]
+}

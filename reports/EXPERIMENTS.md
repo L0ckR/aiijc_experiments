@@ -1,5 +1,7 @@
 # Статус single-model кампании
 
+[Выбор эксперта quality](../experiments/ensembles/reports/20260910_conditional_expert_router_r01/REPORT.md):18fits и независимый replay завершены. Context-hard13.825059/13.798679 противStack714.252818; контекст улучшает выбор по прогнозам на+.172069/+.152774, но все шестьouter/seed нижеStack7. Частичный сигнал сохранён, productionнеизменён.
+
 [Кадрирование компонент](../experiments/geometry/reports/20260910_component_relations_own_sphere_resource_r03/REPORT.md): resource16 завершён; почти невидимые группы33→1 из89, общие рендеры и геометрические отношения сохранены точно. Прирост классификации пока не измерен.
 
 [Общие ошибки семи моделей](../experiments/baseline_and_other/reports/20260910_seven_source_error_overlap_r01/REPORT.md): на всех8964 outer-held у638/801 quality-ошибок есть правильный ответ источника, у163 все7 ошибаются. Ограниченный oracle18.369965 использует истинные метки и не является моделью или новым score.
@@ -1655,3 +1657,11 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - [Layered-depth residual completed and audited](../experiments/siglip/reports/20260910_layered_depth_kd_screen_r01/REPORT.md): six CPU fits, matched strong KD control; layered-zero Δ +0.007702/−0.077709, layered-first +0.050211/−0.149919 on reused outer1 held1521. All CIs include0. Defect points +0.023659/+0.038643 versus zero, quality down both seeds. Independent six-checkpoint/raw/binary replay PASS; retain partial findings, no full expansion or submission.
 
 - [DORA execution-path review completed](../experiments/baseline_and_other/reports/20260910_dora_execution_path_r01/REPORT.md): existing native FPS runtime verified on CPU, but no DORA forward or weights loaded. Isolated import adapter and bounded source-provenance review remain; Michelangelo caveat unresolved, not an automatic GPL/permissive determination. No metric.
+
+- [Conditional quality expert routing](../experiments/ensembles/reports/20260910_conditional_expert_router_r01/experiment.json): preparation registered 2026-09-10T09:43:17.815940+00:00; own inner-OOF dev only, frozen Stack7 defects, matched global selection control; design under independent review, no model run yet.
+
+- Conditional router18CPUfits registered 2026-09-10T09:57:21.831247+00:00: sourcecf380a6b/config9dde2fe5, tenunit/regressiontests PASS; all84producer and3Stack7 raw/binary preflightreplays exact. Global/score/context,40epochs2seeds, hardprimary/softsecondary, no heldselection.
+
+- Conditional router18fits completed27.350s, exec5290 terminal0. Contexthard13.825059/13.798679 versusStack714.252818; primarydeltas−.427759/−.454139, bothCIsnegative. Context−scorehard+.172069/+.152774 retained; globalhardexactanalyticstatcontrol. TenStack7defectbits preserved; independentoutcomeaudit pending, no promotion.
+
+- Conditional router independent18checkpoint/36hard-soft replay PASS, exec26737 terminal0. Exactsourceindices, originalfloat64hardprobabilities,39calrecipes, manualfullscores/AP/counts/8stratifiedbootstrapCIs verified. Completed historical record; no newsubmission.

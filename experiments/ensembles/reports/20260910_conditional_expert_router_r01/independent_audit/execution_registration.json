@@ -1,0 +1,9 @@
+{
+  "registered_at": "2026-09-10T10:04:01.131738+00:00",
+  "source_sha256": "6f9cae008bd121d1cef46147354960e7e233de093316fc8a8a9399ff1490b92f",
+  "config_sha256": "713432db6cd024a67d4d90f3df9f3e8fd121802290fd9dd9085e7577858e1cc3",
+  "producer_results_sha256": "aebc114eaf738b838f964b3c1e904c7ed4296cb048816d24554d567742b63dfc",
+  "tests": "3 targeted audit helper tests passed",
+  "root_source_review": "Use actual F.linear addmm arithmetic instead of separate matmul/add for exact replay; preserve documented soft convex-hull roundoff clamp; verify inactive parameter zeros and terminal all-input/checkpoint/order/init hashes. Fixed before first audit execution.",
+  "command": "PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python experiments/ensembles/reports/20260910_conditional_expert_router_r01/independent_audit/audit.py --config experiments/ensembles/reports/20260910_conditional_expert_router_r01/independent_audit/config.json"
+}

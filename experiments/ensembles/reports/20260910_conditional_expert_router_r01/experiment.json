@@ -1,0 +1,75 @@
+{
+  "id": "20260910_conditional_expert_router_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Learn object-dependent selection among seven existing experts for quality using inner-OOF producer predictions and additional context, compared with frozen Stack7 and a matched global selector. User requested actual expert routing after error-overlap analysis.",
+  "baseline_id": "20260908_nested_seven_producers_r02",
+  "created_at": "2026-09-10T09:43:17.815940+00:00",
+  "updated_at": "2026-09-10T10:06:22.460527+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "No promotion: context-hard loses to exact Stack7 at both seeds/all six outer cells, CIs negative. Retain useful context-versus-score-only contrast and all artifacts; independent18checkpoint/36raw-binary audit passed. No refit/submission.",
+  "protocol": {
+    "primary": "context hard selection minus exact Stack7, separately seeds42/43, pooled3outer8964. All other predeclared arms diagnostic; no held choice.",
+    "features": "77 target-major source logits clip1e-5 +87 raw geometry nonfinite fixedzero +2304 original frozen sixview meanfloat32; total2468. Dev-only mediancenter/std, constantstd<1e-6->1, clip10.",
+    "architecture": "Same linear2468->7 and zero initialization allarms; global zeros allinputs, score_only zeros77:, contextfull. No hidden layers, entropy, class weights or scheduling. Seeds change only mini-batch order.",
+    "loss": "Expected seven expert BCE, quality labels own-dev only, original expertprob detached and clipped1e-5 only forloss. Raw selectedprob unchanged.",
+    "training": "40 fixed epochs AdamW lr.003 wd.05 B256 clip5; shared orders byouter/seed acrossarms; finalcheckpoint only.",
+    "calibration": "All18gates/raw/checkpointreplays before cal-fitting; eachhard/soft score and analyticalfixedexpert has own directqualityF1threshold on owncal; allbinariesbefore heldmetric. No additional quality reconciliation.",
+    "reference": "FrozenStack7 baseline14.252818, exacttenfinaldefectbits; globalanalyticreference argmin mean_devexpertBCE plus trainedglobal control.",
+    "limitations": [
+      "Repeated development data; no independent new test.",
+      "InnerOOF and dev-refit producers differ in training size.",
+      "Original638/801oracle uses different calibrated binary actions and is not an attainable-bound for this router.",
+      "No Stack7 training action: its own meta predictions on dev would be in-sample.",
+      "Known raw87 storage-sensitive features are retained as available context; invariance is not claimed."
+    ],
+    "soft_numeric": "Normalize softmax row sums in float64, then weighted original raw probabilities; clamp only float64 summation roundoff to source probability min/max."
+  },
+  "provenance": {
+    "commit": "7b6fdfa",
+    "roles": "Terra CPU implementation; Sol lineage/metric audit; independent Astra adversarial design review; root shared docs/config/orchestration",
+    "execution_registration": {
+      "registered_at": "2026-09-10T09:57:21.831247+00:00",
+      "source_sha256": "cf380a6bab2b61df4493d688b5cccc1eef5367860b3d26d3a1da45285e86e1ec",
+      "config_sha256": "9dde2fe52766318d6439e001f8286060f48bb3de8b10b9edb9f2484ad3463db4",
+      "preflight_sha256": "4c3ac1a90abf4b630d243f6d24fb590f1cfa74807e480bc00b90722e94bc3ffc",
+      "scope": "18 CPU gates, hardprimary andsoftsecondary quality selection; alltenStack7defectbits exact; full8964outerheld evaluation",
+      "tests": "7 module tests and3 runner regression tests PASS; meaningful numerical assertions corrected beforefirstML",
+      "review": "IndependentAstra design; Sol loader/runner source review; rootsource corrections andlabel-free84producerpreflight actualterminal0",
+      "command": "PYTHONPATH=. OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/train_conditional_expert_router_r01.py --config experiments/ensembles/reports/20260910_conditional_expert_router_r01/config.json"
+    },
+    "producer_terminal_exit_code": 0,
+    "producer_exec_session_id": 5290,
+    "producer_seconds": 27.350029312015977,
+    "audit_execution_status": "completed",
+    "audit_exec_session_id": 26737,
+    "audit_terminal_exit_code": 0,
+    "audit_results_sha256": "8612065dea308ab52b4747680c099b7a88db76422178bf58a0157e76df41124e"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/config.json",
+    "command": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/command.txt",
+    "protocol": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/PROTOCOL.md",
+    "source_review": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/SOURCE_REVIEW.md",
+    "input_contract": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/INPUT_CONTRACT.md",
+    "adversarial_review": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/ADVERSARIAL_REVIEW.md",
+    "preflight": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/preflight.log",
+    "execution_registration": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/execution_registration.json",
+    "source": "scripts/train_conditional_expert_router_r01.py",
+    "input_loader": "src/expert_router_inputs_r01.py",
+    "router": "src/conditional_expert_router_r01.py",
+    "results": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/output/results.json",
+    "predictions": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/output/predictions.npz",
+    "models_manifest": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/output/training_runs_before_calibration.json",
+    "report": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/REPORT.md",
+    "independent_audit": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/independent_audit/results.json",
+    "audit_report": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/independent_audit/REPORT.md",
+    "adversarial_outcome": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/ADVERSARIAL_OUTCOME.md"
+  },
+  "observations": [
+    "Registered preparation before implementing/training any new router. Earlier generic quality heads on seven logits plus87geometry were negative; new recipe must make explicit its difference and include matched controls.",
+    "All18 fits completed; conditional hard routing improves over global hard choice but loses exactStack7. Globalhard exactly equals analyticalbestBCE stat_current allouter.",
+    "Independent outcome audit passed; all raw/selectedsource/binary arrays exact. Next Stack7-preserving intervention is a separate unexecuted hypothesis with a new split contract."
+  ]
+}

@@ -3796,9 +3796,25 @@
       "updated_at": "2026-09-10T09:35:52.348988+00:00",
       "registered_at": "2026-09-10T09:24:23.692759+00:00",
       "report": "experiments/baseline_and_other/reports/20260910_dora_execution_path_r01/experiment.json"
+    },
+    {
+      "id": "20260910_conditional_expert_router_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "registered_at": "2026-09-10T09:43:17.815940+00:00",
+      "updated_at": "2026-09-10T10:06:22.460527+00:00",
+      "report": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/experiment.json",
+      "decision": "No promotion: context-hard loses to exact Stack7 at both seeds/all six outer cells, CIs negative. Retain useful context-versus-score-only contrast and all artifacts; independent18checkpoint/36raw-binary audit passed. No refit/submission.",
+      "source_sha256": "cf380a6bab2b61df4493d688b5cccc1eef5367860b3d26d3a1da45285e86e1ec",
+      "config_sha256": "9dde2fe52766318d6439e001f8286060f48bb3de8b10b9edb9f2484ad3463db4",
+      "audit_execution_status": "completed",
+      "independent_audit": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/independent_audit/results.json",
+      "independent_audit_sha256": "8612065dea308ab52b4747680c099b7a88db76422178bf58a0157e76df41124e"
     }
   ],
-  "updated_at": "2026-09-10T09:35:52.348988+00:00",
+  "updated_at": "2026-09-10T10:06:22.460527+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -17692,6 +17708,38 @@
       "updated_at": "2026-09-10T09:35:03.137448+00:00",
       "independent_audit": "experiments/siglip/reports/20260910_layered_depth_kd_screen_r01/independent_audit/results.json",
       "independent_audit_sha256": "e9b48a5a86ed99649458abe8f8d6fc1b82e538f0de1f81ce759fa26fbc096a41"
+    },
+    {
+      "id": "20260910_conditional_expert_router_r01",
+      "family": "ensembles",
+      "kind": "ensemble",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/experiment.json",
+      "metric_source": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/output/results.json",
+      "metric_key": "pooled_quality.<variant>.full_score.score",
+      "scores": {
+        "baseline": 14.252818100693684,
+        "analytic": 13.135127766309068,
+        "global_seed42_hard": 13.135127766309068,
+        "global_seed42_soft": 14.1508188734953,
+        "score_only_seed42_hard": 13.65299035655413,
+        "score_only_seed42_soft": 13.842058679075805,
+        "context_seed42_hard": 13.825059325407842,
+        "context_seed42_soft": 13.862743913431197,
+        "global_seed43_hard": 13.135127766309068,
+        "global_seed43_soft": 14.159558289845792,
+        "score_only_seed43_hard": 13.645904869507032,
+        "score_only_seed43_soft": 13.840274042230583,
+        "context_seed43_hard": 13.798679051403969,
+        "context_seed43_soft": 13.838724420564908
+      },
+      "comparisons_source_key": "comparisons",
+      "protocol": "Canonical8964 ownouterheld,3nestedouters,seeds42/43, own-dev innerOOFrouter training, directqualitycal-onlythresholds; alltenStack7defectbits exact; reuseddevelopment",
+      "decision": "No promotion: context-hard loses to exact Stack7 at both seeds/all six outer cells, CIs negative. Retain useful context-versus-score-only contrast and all artifacts; independent18checkpoint/36raw-binary audit passed. No refit/submission.",
+      "updated_at": "2026-09-10T10:06:22.460527+00:00",
+      "independent_audit": "experiments/ensembles/reports/20260910_conditional_expert_router_r01/independent_audit/results.json",
+      "independent_audit_sha256": "8612065dea308ab52b4747680c099b7a88db76422178bf58a0157e76df41124e"
     }
   ],
   "model_directories": [
