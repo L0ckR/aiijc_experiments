@@ -1,0 +1,83 @@
+{
+  "id": "20260910_trellis_decoder_resource_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "Measure whether an eligible dense TRELLIS decoder can reproducibly expose reconstruction responses relative to raw64cubed surface occupancy; no classifier outcome yet.",
+  "baseline_id": "20260907_trellis_latent_screen_r01",
+  "created_at": "2026-09-10T08:20:12.263093+00:00",
+  "updated_at": "2026-09-10T08:49:51.752111+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Retain verified full decoder and continuous diagnostics. Do not scale binary reconstruction residual: all16 cellwise exact,14low/2good. No classifier or task-score claim; continuous response not excluded.",
+  "protocol": {
+    "input": "16labelblind rank-stratified original3074cache objects by facecount; rawtriangle-surface64cubed, nofilledvolume/repair",
+    "selection": "sort records by(faces,item_id), take16 evenly spaced floor ranks including endpoints; no labels",
+    "encoder": "existingSHA107874eeaa0feb82f51b19db5da7db534fb7e7f19e5a122b9ff1bc2e258bfc6d; frozenmean; samehistoricalvoxelizer",
+    "decoder": "SparseStructureDecoder out1/latent8/channels512,128,32/resblocks2/middle2; mixedprecisiontorso, float32input/output. NoSLATnormalization",
+    "comparisons": "Freshencodermean versus savedfp16latent; deterministic repeateddecoded; mixedprecisiondecoder versus FP32compute using samecheckpoint; recordlogits/probabilities/rawoccupancy separately. No F1 scores.",
+    "numerical_gates": {
+      "max_gpu_allocated_bytes": 4294967296,
+      "minimum_free_gpu_bytes": 6442450944,
+      "finite_and_shape": true,
+      "fresh_quantized_latent_equals_cache": true,
+      "repeat_sameprocess_exact": true,
+      "cached_vs_fresh_probability_mae_max": 0.0001,
+      "cached_vs_fresh_probability_max_error": 0.02,
+      "mixed_vs_fp32_probability_mae_max": 0.0005,
+      "mixed_vs_fp32_probability_max_error": 0.02
+    },
+    "limitations": "64cubed loses subvoxel detail; decoder alone is deterministiclatent transform. Later classifier needs matched raw/smoothing residual control. Cacheouter0haszeroheld; original compactscore cannot be reused."
+  },
+  "provenance": {
+    "commit": "caa0714",
+    "checkpoint_download": {
+      "repo": "microsoft/TRELLIS-image-large",
+      "revision": "2476b8db9c8484a1bbd16772c24ff88890f2b19a",
+      "file": "ckpts/ss_dec_conv3d_16l8_fp16.safetensors",
+      "bytes": 147591972,
+      "sha256": "1c76d4a40519aa2d711cc263a8404105231ac26db31d946bed48b84fee79009a"
+    },
+    "source_revision": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+    "license": "MicrosoftMIT code and specificHFmodelcard MIT; dense imported subset reviewed, no sparse/renderer dependencies",
+    "device": "localRTX4070TiSUPER16GB",
+    "source_sha256": "0690d3855b9ef56ebedf430a8821396c6bc98502b952f08661e9bf5fc21c18c3",
+    "config_sha256": "239b2a10ee2cf6bf716c1d126a20bab7d1001fc260838452f040deda643a45a9",
+    "decoder_source_sha256": "d96626ab15af5dc5669a6235a44fd4983c28b968c8e5a8a29f4fde6c74b6e0c2",
+    "primary_result_sha256": "c33e34fa820371f1593d0d155392aa0fc7bb8927d690e711957c4b490341af25",
+    "primary_terminal_exit_code": 0,
+    "repeat_status": "completed",
+    "repeat_terminal_exit_code": 0,
+    "repeat_result_sha256": "59b7761f9c319ccf580bc60ad1c8049093e315aea643d4fdf0c828bca45ec798",
+    "comparison_sha256": "a60e72f01b2237c44c8a42768624393ebc250fd0f0061be66e9798d5c63f3dcb",
+    "label_context_sha256": "47063ed1f63684afb52a432c7f9d034af626eae0d1616af3ad9d028ba2c7ff27"
+  },
+  "artifacts": {
+    "config": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/config.json",
+    "command": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/command.txt",
+    "source": "scripts/trellis_decoder_resource_r01.py",
+    "decoder": "src/single19_trellis_isolated/decoder.py",
+    "checkpoint": "/mnt/c/Users/doly2/ai_challenge_artifacts/pretrained/trellis/ss_dec_conv3d_16l8_fp16.safetensors",
+    "download_receipt": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/download_receipt.json",
+    "execution_registration": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/execution_registration.json",
+    "results": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/output/results.json",
+    "run_log": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/run.log",
+    "repeat_config": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/repeat_config.json",
+    "repeat_registration": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/repeat_registration.json",
+    "report": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/REPORT.md",
+    "repeat_results": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/repeat_output/results.json",
+    "repeat_log": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/repeat.log",
+    "comparison": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/comparison.json",
+    "comparison_source": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/compare_outputs.py",
+    "comparison_registration": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/comparison_registration.json",
+    "label_context": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/label_context.json",
+    "label_context_registration": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/label_context_registration.json",
+    "adversarial_decision": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/ADVERSARIAL_DECISION.md"
+  },
+  "observations": [
+    "Run preparation registered before resourceexecution or weightdownload. Existingoriginal3074encoder cache checkedphysically; no decoder/residual result existed.",
+    "Externalcheckpoint path exception protects lowWSLdisk; no rootaliases/env/auth changes.",
+    "Resource16completed12.579s/GPU841725952B/CPU2006671360B; allnumericalgatespass. Equal raw/reconstructedoccupiedcounts for16cases motivates cellwisefidelity check beforeclassifier.",
+    "Fresh-process repeat12.818s; every stored array exact for all16. Cellwise binary reconstruction also exact in FP32; false additions/removals zero.",
+    "Post-forward descriptive labels:14low/2good; open/intersection positives absent. Margin/BCE vary; float32 sigmoid saturation does not exclude continuous signal. No full3074 decoder cache or classifier launched."
+  ]
+}

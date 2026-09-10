@@ -1623,3 +1623,21 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - StrongKD allocation independent6checkpointCPUaudit registered2026-09-10T08:09:22.343445+00:00, source923833aa216a/config2ee6d1679e78; rootcorrected2draftschemas beforeexecution, fullybound producerresult andsixcheckpoints.
 
 - StrongKD allocation independentCPUaudit PASS, exec15517 terminal0: all6fullraw/binary, maps/geometry/init/40orders/calibration/manualF1/AP/2kCI agree. Smallpositive pooled result retained, no newsubmission.
+
+- [Raw3D next-information review](../experiments/baseline_and_other/reports/20260910_raw3d_information_priority_r01/experiment.json) registered2026-09-10T08:14:02.084269+00:00: three boundedparallel read-only checks of physicalVAEartifacts/transitivesource eligibility and high-value unmeasuredcontrast. No modelrun or gain.
+
+- [TRELLIS decoder resource16](../experiments/geometry/reports/20260910_trellis_decoder_resource_r01/experiment.json) preparation registered2026-09-10T08:20:12.263093+00:00: sparse-structure fullVAEreconstruction ofsurface64cubed, fixednumerical/resourcegates, no labels/classifier/fullcache. Decoderweightdownload147.6MB authorizedwithingoal, beforeexecutionregistration.
+
+- TRELLIS decoder16GPU execution registered2026-09-10T08:26:19.981072+00:00, source0690d385/config239b2a10, strictdownload74keysverified, source-only independentreview and4CPUtests complete; noGPUresultyet.
+
+- TRELLIS decoder16completed12.579s/GPU841725952B: allnumericgatespass and cachedencoderrepeatsexact. Freshprocess16repeat registered2026-09-10T08:29:07.743943+00:00, samecode/settings/outputnew; cellwiseresidualinformationstillunmeasured. No challenge metric.
+
+- [Layered-depth observability](../experiments/geometry/reports/20260910_layered_depth_observability_r01/experiment.json) registered2026-09-10T08:31:51.231633+00:00: same6cameras nearestdepth vs nextdistinctdepth on4cases+syntheticfixtures; CPUonly, no labels/scores/fullcache. Tests preventcoplanarduplicates/order artifacts.
+
+- Layered-depth CPU4case execution registered 2026-09-10T08:44:59.787966+00:00: nine synthetic tests PASS; Sol source review found config drift risk, fixed before source/config binding. Same6cameras/size256/epsilon1e-5, no labels or score. Source 883cfdfb5b25, config 30921cca15be.
+
+- TRELLIS decoder resource16 completed with fresh-process exact replay: all16 binary grids cellwise exact,14low/2good; continuous margins vary. Do not scale binary anomaly residual; no task score. [Report](../experiments/geometry/reports/20260910_trellis_decoder_resource_r01/REPORT.md).
+
+- Layered-depth observability4case completed4.572s/CPU294MB: all24 nearest masks exact, repeated arrays exact,9synthetic tests PASS. Hidden object visible in second layer; daggeropen still100percent second coverage. No classifier score. [Report](../experiments/geometry/reports/20260910_layered_depth_observability_r01/REPORT.md).
+
+- Raw3D priority review completed with actual artifact inventory and independent criticism. Future fixed first-vs-layered contrast needs matched KD/dev/cal/held;3074cache has no outer0held. [Review](../experiments/baseline_and_other/reports/20260910_raw3d_information_priority_r01/REPORT.md).

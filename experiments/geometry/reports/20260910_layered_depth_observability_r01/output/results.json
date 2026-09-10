@@ -1,0 +1,530 @@
+{
+  "status": "completed",
+  "all_numerical_and_mask_gates_passed": true,
+  "started_at": "2026-09-10T08:45:11.242083+00:00",
+  "completed_at": "2026-09-10T08:45:15.813929+00:00",
+  "config": "experiments/geometry/reports/20260910_layered_depth_observability_r01/config.json",
+  "config_sha256": "30921cca15be91eb30a3f139b3ac9b7bda7343cde51a0aedca59447b35cfae3f",
+  "input_sha256": {
+    "scripts/layered_depth_observability_r01.py": "883cfdfb5b25f805d6ffd6578a97670fbc87e43bbade8d26d2348964a095572f",
+    "src/native_layered_depth.py": "d1714c829c6c0eb71ae4693de4dd6fc12bbfab80b2e29e0b6e2c6b970f4b8096",
+    "src/native_layered_depth.cpp": "81a30584db7e566e232b89721f8b018df60e66c41089f0b376e45bcc5da57d61",
+    "src/native_normal_raster.py": "55740a4cf200bed13cbb4d4c70ca4df3a0ec22ba9eead5200c15de265761b243",
+    "src/native_normal_raster.cpp": "f1b52fb75afa8c65d86b156d6e7e4007df67cf42a673a78fb65da92970907764",
+    "src/flat_smooth_raster.py": "b6e9cfa95332c777f1fff96af38b283dd07437ea38b27cf6f997a56e1096d097",
+    "tests/test_native_layered_depth.py": "899ba13b8adfc5f628db403edce895c832e16c441aeb8cd1c4eec647a5928908",
+    "data/AIC_data/train/fa83b228-46e9-4822-aa1a-6c372add36bf.npz": "79dee630945a7e231ed58c8d48c6e8b01dfd47dd6a1dbad20a0146f0d586154e",
+    "data/AIC_data/train/95c5afb7-b1fc-4511-bce3-534ea4e0fd37.npz": "d7b12d0088370fa6b3a92d614c636c382c0af9f59512c35492c6a5b22d6b64be",
+    "data/AIC_data/train/b22d9f20-a0c2-4b43-9706-d2065c21b186.npz": "ef65a9c7179cb222e06e381216e227c7eb2dad15ef8cf0797fb78a1209066a85",
+    "data/AIC_data/train/fa243935-7115-4bb5-8059-e792e5297d22.npz": "eb4b37b6dbbd28da811d92e8087af53bcab7b0e71fee1d7c4cbe7c2d37e6cb3b"
+  },
+  "binary_sha256": {
+    "/home/lockr/projects/ai_challenge_main_stage/work/native_layered_depth/layered_depth_81a30584db7e566e232b.so": "02f525ae3b0e2f7e2b2aca20c04aeea0a69c4eb3583b6c95c97bbb73d0b66a76",
+    "/home/lockr/projects/ai_challenge_main_stage/work/native_raster/raster_f1b52fb75afa8c65d86b.so": "9116276c6eaf6bc7b9e578eca741d7dd5e6dde2f8e3b29b0c9f5cba94751c1f8"
+  },
+  "runtime_seconds": 4.571844574995339,
+  "cpu_max_rss_bytes": 293834752,
+  "environment": {
+    "python": "3.12.11",
+    "numpy": "2.5.2",
+    "matplotlib": "3.11.1",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "records": [
+    {
+      "item_id": "fa83b228-46e9-4822-aa1a-6c372add36bf",
+      "source": "data/AIC_data/train/fa83b228-46e9-4822-aa1a-6c372add36bf.npz",
+      "source_sha256": "79dee630945a7e231ed58c8d48c6e8b01dfd47dd6a1dbad20a0146f0d586154e",
+      "vertices": 84866,
+      "faces": 169732,
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sphere_radius": 1.0702151061490832,
+      "raw_area_norm_below_1e_minus12_count": 0,
+      "npz": "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/fa83b228-46e9-4822-aa1a-6c372add36bf.npz",
+      "figure": "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/fa83b228-46e9-4822-aa1a-6c372add36bf.png",
+      "views": [
+        {
+          "view": 0,
+          "first_pixels": 17748,
+          "second_pixels": 17748,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.007087240582743237,
+            0.030581406872851935,
+            0.07555625478265038,
+            0.08938029940341458,
+            0.1428451296078831,
+            0.6747853364897733,
+            0.7123518901038453
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 1,
+          "first_pixels": 17748,
+          "second_pixels": 17748,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.007087240582743237,
+            0.030581406872851935,
+            0.07555625478265038,
+            0.08938029940341458,
+            0.1428451296078831,
+            0.6747853364897733,
+            0.7123518901038453
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 2,
+          "first_pixels": 17748,
+          "second_pixels": 17748,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.007087240582743237,
+            0.030581406872851935,
+            0.07555625478265027,
+            0.08938029940341458,
+            0.1428451296078831,
+            0.6747853364897733,
+            0.7123518901038453
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 3,
+          "first_pixels": 17748,
+          "second_pixels": 17748,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.007087240582743237,
+            0.030581406872851935,
+            0.07555625478265027,
+            0.08938029940341458,
+            0.1428451296078831,
+            0.6747853364897733,
+            0.7123518901038453
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 4,
+          "first_pixels": 13976,
+          "second_pixels": 13976,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.0011750537959963614,
+            0.07387342214733245,
+            0.612404502867925,
+            0.6272775425689101,
+            0.6279242208572764,
+            0.6279242208572764,
+            0.6279242208572765
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 5,
+          "first_pixels": 13976,
+          "second_pixels": 13976,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.0011809993197208213,
+            0.02216202664419975,
+            0.612404502867925,
+            0.6272775425689101,
+            0.6279242208572764,
+            0.6279242208572764,
+            0.6279242208572765
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        }
+      ],
+      "runtime_seconds": 1.2718419969896786
+    },
+    {
+      "item_id": "95c5afb7-b1fc-4511-bce3-534ea4e0fd37",
+      "source": "data/AIC_data/train/95c5afb7-b1fc-4511-bce3-534ea4e0fd37.npz",
+      "source_sha256": "d7b12d0088370fa6b3a92d614c636c382c0af9f59512c35492c6a5b22d6b64be",
+      "vertices": 7534,
+      "faces": 15208,
+      "center": [
+        -3.0,
+        2.163501739501953,
+        15.900500297546387
+      ],
+      "sphere_radius": 121.85280748631604,
+      "raw_area_norm_below_1e_minus12_count": 8,
+      "npz": "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/95c5afb7-b1fc-4511-bce3-534ea4e0fd37.npz",
+      "figure": "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/95c5afb7-b1fc-4511-bce3-534ea4e0fd37.png",
+      "views": [
+        {
+          "view": 0,
+          "first_pixels": 1051,
+          "second_pixels": 1051,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.00018710310956215892,
+            0.006187067576610333,
+            0.0861761899020816,
+            0.1588119646750512,
+            0.21084676394979035,
+            0.34020826575689167,
+            0.38263348594841484
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 1,
+          "first_pixels": 1051,
+          "second_pixels": 1051,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.00018710310956226994,
+            0.004236479744191127,
+            0.06220688917546589,
+            0.12204399420532899,
+            0.19643211663139826,
+            0.3369081526931016,
+            0.3826334859484149
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 2,
+          "first_pixels": 1051,
+          "second_pixels": 1051,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.00040546711302402727,
+            0.004460452359771987,
+            0.06281445069478908,
+            0.12065444229598918,
+            0.19640220378243403,
+            0.33344527301246274,
+            0.37656631904135274
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 3,
+          "first_pixels": 1051,
+          "second_pixels": 1051,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            9.663561190509373e-05,
+            0.007281666796300421,
+            0.08798618336194697,
+            0.1588835012761853,
+            0.21208725672817863,
+            0.3360147133576942,
+            0.37656631904135274
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 4,
+          "first_pixels": 4732,
+          "second_pixels": 4732,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            6.915683560137359e-05,
+            0.0016343751229864923,
+            0.028431673472095336,
+            0.04168251188769296,
+            0.04420126262452624,
+            0.08296663487098196,
+            0.08320608139200879
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 5,
+          "first_pixels": 4732,
+          "second_pixels": 4732,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            6.915683560119318e-05,
+            0.001634375122986439,
+            0.02805662322716674,
+            0.04150281182046571,
+            0.041759980895396925,
+            0.08296663487098196,
+            0.08320608139200877
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        }
+      ],
+      "runtime_seconds": 0.8403785210102797
+    },
+    {
+      "item_id": "b22d9f20-a0c2-4b43-9706-d2065c21b186",
+      "source": "data/AIC_data/train/b22d9f20-a0c2-4b43-9706-d2065c21b186.npz",
+      "source_sha256": "ef65a9c7179cb222e06e381216e227c7eb2dad15ef8cf0797fb78a1209066a85",
+      "vertices": 217710,
+      "faces": 230329,
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sphere_radius": 0.6861731593962037,
+      "raw_area_norm_below_1e_minus12_count": 64,
+      "npz": "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/b22d9f20-a0c2-4b43-9706-d2065c21b186.npz",
+      "figure": "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/b22d9f20-a0c2-4b43-9706-d2065c21b186.png",
+      "views": [
+        {
+          "view": 0,
+          "first_pixels": 18868,
+          "second_pixels": 140,
+          "second_fraction_of_first": 0.007419970320118719,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.1914719335620097,
+            0.20081016650510758,
+            0.25370904057070454,
+            0.32638512813296894,
+            0.3832713443899318,
+            0.45056423803829576,
+            0.4598885685060994
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 1,
+          "first_pixels": 18868,
+          "second_pixels": 140,
+          "second_fraction_of_first": 0.007419970320118719,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            9.255212139980262e-05,
+            0.00016750645177364217,
+            0.014082214647440541,
+            0.02797729381533476,
+            0.0555587867317246,
+            0.27787719763079416,
+            0.2815610749790319
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 2,
+          "first_pixels": 226,
+          "second_pixels": 226,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.00011660190126075443,
+            0.0001699943680525933,
+            0.005658361648109725,
+            0.014252819714378214,
+            0.048307271046536135,
+            0.15763753913799078,
+            0.16967177495363295
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 3,
+          "first_pixels": 226,
+          "second_pixels": 226,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            7.500512177063823e-05,
+            0.00015956957898598592,
+            0.005479658816740798,
+            0.014251189145415816,
+            0.04143531069620037,
+            0.1669578655912187,
+            0.1751086118790094
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 4,
+          "first_pixels": 22784,
+          "second_pixels": 597,
+          "second_fraction_of_first": 0.02620259831460674,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            4.0717587323824134e-05,
+            0.00013980322807640943,
+            0.005196259967024164,
+            0.013273804598800953,
+            0.0244025449806492,
+            0.047994864457977425,
+            0.04806558085626067
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 5,
+          "first_pixels": 22784,
+          "second_pixels": 597,
+          "second_fraction_of_first": 0.02620259831460674,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            4.9994028385236255e-05,
+            0.00024235768618135144,
+            0.00714803912423817,
+            0.012859992916078977,
+            0.02022605308520964,
+            0.026435714695083812,
+            0.03664535256825413
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        }
+      ],
+      "runtime_seconds": 1.240141561953351
+    },
+    {
+      "item_id": "fa243935-7115-4bb5-8059-e792e5297d22",
+      "source": "data/AIC_data/train/fa243935-7115-4bb5-8059-e792e5297d22.npz",
+      "source_sha256": "eb4b37b6dbbd28da811d92e8087af53bcab7b0e71fee1d7c4cbe7c2d37e6cb3b",
+      "vertices": 217710,
+      "faces": 230329,
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sphere_radius": 0.6861731593962037,
+      "raw_area_norm_below_1e_minus12_count": 64,
+      "npz": "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/fa243935-7115-4bb5-8059-e792e5297d22.npz",
+      "figure": "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/fa243935-7115-4bb5-8059-e792e5297d22.png",
+      "views": [
+        {
+          "view": 0,
+          "first_pixels": 18868,
+          "second_pixels": 140,
+          "second_fraction_of_first": 0.007419970320118719,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.1914719335620097,
+            0.20081016650510758,
+            0.25370904057070454,
+            0.32638512813296894,
+            0.3832720104527268,
+            0.45056479289921175,
+            0.4598892439946263
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 1,
+          "first_pixels": 18868,
+          "second_pixels": 140,
+          "second_fraction_of_first": 0.007419970320118719,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            9.237998564051719e-05,
+            0.00016778055947667348,
+            0.014082322352441855,
+            0.02797746508631581,
+            0.05555815786113678,
+            0.27787719763079416,
+            0.2815610749790319
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 2,
+          "first_pixels": 226,
+          "second_pixels": 226,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            0.00011666881354892647,
+            0.00017000396946408947,
+            0.005658361648109725,
+            0.014252819714378214,
+            0.04830704530405736,
+            0.15763753913799078,
+            0.16967177495363295
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 3,
+          "first_pixels": 226,
+          "second_pixels": 226,
+          "second_fraction_of_first": 1.0,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            7.24077949116192e-05,
+            0.00015922315185350547,
+            0.005479381212608606,
+            0.014251189145415816,
+            0.04143517625020816,
+            0.16695809128624758,
+            0.17510762621975978
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 4,
+          "first_pixels": 22784,
+          "second_pixels": 597,
+          "second_fraction_of_first": 0.02620259831460674,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            1.0305607087146562e-05,
+            0.00013010958289681575,
+            0.005196086016389823,
+            0.013273804598800953,
+            0.02440252597442344,
+            0.04799490848908733,
+            0.04806557711054049
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        },
+        {
+          "view": 5,
+          "first_pixels": 22784,
+          "second_pixels": 597,
+          "second_fraction_of_first": 0.02620259831460674,
+          "gap_quantiles_0_01_25_50_75_99_100": [
+            5.024183373819602e-05,
+            0.00024235768618135144,
+            0.00714803912423817,
+            0.012859992916078977,
+            0.02022605308520964,
+            0.026435714695083812,
+            0.036645352574989964
+          ],
+          "nearest_mask_equal_baseline": true,
+          "sameprocess_repeat_all_arrays_exact": true
+        }
+      ],
+      "runtime_seconds": 1.214970892004203
+    }
+  ],
+  "artifact_sha256": {
+    "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/fa83b228-46e9-4822-aa1a-6c372add36bf.npz": "a5f43d100b75ca781461619a6f31b8dd0330276d5aa8904862f13cdeed3e16d8",
+    "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/fa83b228-46e9-4822-aa1a-6c372add36bf.png": "7872d985d3ebf5844fafdc3798fd0dd25b37a87a476886dc809457d166ac4580",
+    "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/95c5afb7-b1fc-4511-bce3-534ea4e0fd37.npz": "0a57e16e767eef55ef6824ffcb38f8b08aba2ca145743e6366adfff65e48900c",
+    "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/95c5afb7-b1fc-4511-bce3-534ea4e0fd37.png": "2b713a4c3ded90ef4321f599e6513875f6c5d88d9857bae22dbd8fb857b0d8df",
+    "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/b22d9f20-a0c2-4b43-9706-d2065c21b186.npz": "7a2a42aa544214785ec717eaffe8e656ef5eec440c3e486ef5ee07cf9f215ce8",
+    "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/b22d9f20-a0c2-4b43-9706-d2065c21b186.png": "94449e363adada9e8ea0cb5a2d8cef0608e7d9a3e2ac04b22db5dba98e097b79",
+    "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/fa243935-7115-4bb5-8059-e792e5297d22.npz": "07e60953276a6cfb54ae9fbf01e840c74c07bfa026cad0a0dcdae3d28d2f5564",
+    "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/fa243935-7115-4bb5-8059-e792e5297d22.png": "e2a52f4bebb7f69940d8a3095d49603446f5f3152506e44c288cec16e5760683"
+  },
+  "interpretation_scope": "Four previously selected descriptive cases; no labels read, no classifier, no challenge score. Gap is not material thickness."
+}

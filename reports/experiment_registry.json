@@ -3732,9 +3732,45 @@
       "decision": "Research complete; direct upstream pilot deferred because required transformer source explicitly has Hunyuan Community License, so permissive dependency chain is not established. No weights/runtime/GPU execution.",
       "registered_at": "2026-09-10T07:48:33.057961+00:00",
       "report": "experiments/baseline_and_other/reports/20260910_triposg_surface_response_review_r01/experiment.json"
+    },
+    {
+      "id": "20260910_raw3d_information_priority_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "updated_at": "2026-09-10T08:49:51.752111+00:00",
+      "decision": "Actual artifact/licensing review completed. Separate TRELLIS decoder resource16 closed binary residual expansion; separate layered-depth4case confirms a new observation. Next fixed classifier contrast remains design, no training launched.",
+      "registered_at": "2026-09-10T08:14:02.084269+00:00",
+      "report": "experiments/baseline_and_other/reports/20260910_raw3d_information_priority_r01/experiment.json"
+    },
+    {
+      "id": "20260910_trellis_decoder_resource_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "updated_at": "2026-09-10T08:49:51.752111+00:00",
+      "decision": "Retain verified full decoder and continuous diagnostics. Do not scale binary reconstruction residual: all16 cellwise exact,14low/2good. No classifier or task-score claim; continuous response not excluded.",
+      "registered_at": "2026-09-10T08:20:12.263093+00:00",
+      "report": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/experiment.json",
+      "repeat_status": "completed"
+    },
+    {
+      "id": "20260910_layered_depth_observability_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "updated_at": "2026-09-10T08:49:51.752111+00:00",
+      "decision": "Observability established on4selected cases, all24 nearest masks match. Preserve channel; at most one predeclared matched classifier contrast considered next. No measured classification gain or fullcache/submission promotion.",
+      "registered_at": "2026-09-10T08:31:51.231633+00:00",
+      "report": "experiments/geometry/reports/20260910_layered_depth_observability_r01/experiment.json",
+      "source_sha256": "883cfdfb5b25f805d6ffd6578a97670fbc87e43bbade8d26d2348964a095572f",
+      "config_sha256": "30921cca15be91eb30a3f139b3ac9b7bda7343cde51a0aedca59447b35cfae3f"
     }
   ],
-  "updated_at": "2026-09-10T08:10:35.765994+00:00",
+  "updated_at": "2026-09-10T08:49:51.752111+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -17565,6 +17601,41 @@
       "audit_execution_status": "completed",
       "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_metric_allocation_r01/independent_audit/results.json",
       "independent_audit_sha256": "bb034bed5b2b1b32f9b6db6d366312daa6ed8f6c4d8b71ec08f6b3433eb2ff8e"
+    },
+    {
+      "id": "20260910_trellis_decoder_resource_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/experiment.json",
+      "metric_source": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/output/results.json",
+      "metric_key": "numerical_gates_passed",
+      "measurement_kind": "resource and numerical observability only; no challenge score",
+      "numerical_gates_passed": true,
+      "seconds": 12.579058410017751,
+      "peak_gpu_allocated_bytes": 841725952,
+      "comparison_source": "experiments/geometry/reports/20260910_trellis_decoder_resource_r01/comparison.json",
+      "comparison_key": "all16_binary_reconstructions_exact",
+      "all16_binary_reconstructions_exact": true,
+      "decision": "Retain verified full decoder and continuous diagnostics. Do not scale binary reconstruction residual: all16 cellwise exact,14low/2good. No classifier or task-score claim; continuous response not excluded.",
+      "updated_at": "2026-09-10T08:49:51.752111+00:00"
+    },
+    {
+      "id": "20260910_layered_depth_observability_r01",
+      "family": "geometry",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/geometry/reports/20260910_layered_depth_observability_r01/experiment.json",
+      "metric_source": "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/results.json",
+      "metric_key": "all_numerical_and_mask_gates_passed",
+      "measurement_kind": "four-case geometric observability only; no challenge score",
+      "all_numerical_and_mask_gates_passed": true,
+      "runtime_seconds": 4.571844574995339,
+      "cpu_max_rss_bytes": 293834752,
+      "decision": "Observability established on4selected cases, all24 nearest masks match. Preserve channel; at most one predeclared matched classifier contrast considered next. No measured classification gain or fullcache/submission promotion.",
+      "updated_at": "2026-09-10T08:49:51.752111+00:00"
     }
   ],
   "model_directories": [

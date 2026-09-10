@@ -1,0 +1,54 @@
+{
+  "id": "20260910_layered_depth_observability_r01",
+  "family": "geometry",
+  "kind": "single",
+  "hypothesis": "A second distinct ray intersection exposes hidden raw surfaces discarded by the current nearest-surface renderer; compare observability at fixed cameras, not labels or score.",
+  "baseline_id": "20260907_nested_quality_hardcases_r01",
+  "created_at": "2026-09-10T08:31:51.231633+00:00",
+  "updated_at": "2026-09-10T08:49:51.752111+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Observability established on4selected cases, all24 nearest masks match. Preserve channel; at most one predeclared matched classifier contrast considered next. No measured classification gain or fullcache/submission promotion.",
+  "protocol": {
+    "data": "4existingrawNPZ: fa83b228-46e9-4822-aa1a-6c372add36bf,95c5afb7-b1fc-4511-bce3-534ea4e0fd37,b22d9f20-a0c2-4b43-9706-d2065c21b186,fa243935-7115-4bb5-8059-e792e5297d22",
+    "cameras": "samecanonical6 orthographic bases as existing native raster; spherefitmargin1.05;256pixels; rawfaces unchanged",
+    "treatment": "two-pass: maximumdepth first, then maximumdepth strictly below first−1e−5 in normalized coordinates; masks + positivegap. No culling, filling, geometryrepair, or normalorientationchange.",
+    "controls": "singleplane/duplicatedcoplanartriangles have nosecondlayer; two separatedsheets gap known; threelevels first andnextcorrect underfaceorderpermutations; nearestmaskmatcholdraster onactual4cases.",
+    "metric": "No challenge score; inspect rawdeptharrays, maskfractions, finite/ordering/reproducibility and renderedscientificfigures.",
+    "limitations": "Selected descriptive cases not unbiasederrorpopulation; depthgap is not materialthickness or automaticopen label. Two layers maystillhide furthersurfaces; epsilon removes closer distinctlayers."
+  },
+  "provenance": {
+    "commit": "caa0714",
+    "cpu": "localnativeC++/Python, noGPU",
+    "reviewer": "adversarial_experiment_critic directlyviewed4originalPNGs and nearest-raster source",
+    "prior_search": "No second_hit/depthpeel/nextintersection implementation found in bounded src/scripts/report search; flatnormals andedges alreadyexist.",
+    "registered_at": "2026-09-10T08:44:59.787966+00:00",
+    "source_sha256": "883cfdfb5b25f805d6ffd6578a97670fbc87e43bbade8d26d2348964a095572f",
+    "config_sha256": "30921cca15be91eb30a3f139b3ac9b7bda7343cde51a0aedca59447b35cfae3f",
+    "tests": "9 synthetic controls passed by Terra; no actual four-case runner before this registration",
+    "source_review": "Sol: no renderer math issue; root fixed config TOCTOU before pin by hashing parsed bytes and checking end; no source changed after registration",
+    "scope": "4 cases x 6 canonical cameras; CPU observability, no labels read, no model score",
+    "terminal_exit_code": 0,
+    "primary_result_sha256": "97cd6aea3c83964cbf7a6bac4dcae177b10384813bda3605065d323b684bc2a7",
+    "independent_review": "Sol renderer/driver source review; config drift finding fixed before execution. Nine synthetic tests reported PASS by implementing Terra; root viewed all4 actual PNGs; independent critic then viewed all4."
+  },
+  "artifacts": {
+    "source": "scripts/layered_depth_observability_r01.py",
+    "renderer": "src/native_layered_depth.cpp",
+    "wrapper": "src/native_layered_depth.py",
+    "tests": "tests/test_native_layered_depth.py",
+    "config": "experiments/geometry/reports/20260910_layered_depth_observability_r01/config.json",
+    "command": "experiments/geometry/reports/20260910_layered_depth_observability_r01/command.txt",
+    "execution_registration": "experiments/geometry/reports/20260910_layered_depth_observability_r01/execution_registration.json",
+    "report": "experiments/geometry/reports/20260910_layered_depth_observability_r01/REPORT.md",
+    "results": "experiments/geometry/reports/20260910_layered_depth_observability_r01/output/results.json",
+    "run_log": "experiments/geometry/reports/20260910_layered_depth_observability_r01/run.log"
+  },
+  "observations": [
+    "Registered before new renderer/test execution. No labels changed; true geometry/camera controls required before interpretation.",
+    "Completed4.571844575s,CPU293834752B; every24view nearest mask exact and second mask subset; sameprocess arrays exactly repeat.",
+    "Both occluder scenes second/first fractions .00741997 onX and .02620260 onZ; visually compact hidden object. Pair labels remain unexplained.",
+    "Dagger with officialopen has100percent second coverage on all6views; second intersection presence is not a semanticopen detector. Gap not physical material thickness.",
+    "No classifier, cal/held score, label change, full8964 cache or newsubmission."
+  ]
+}
