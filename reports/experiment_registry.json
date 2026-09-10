@@ -3652,15 +3652,28 @@
       "id": "20260910_nested_stack7_kd_shaded_residual_r01",
       "family": "siglip",
       "kind": "single",
-      "state": "active",
-      "execution_status": "running",
+      "state": "historical",
+      "execution_status": "completed",
       "registered_at": "2026-09-10T06:38:22.040701+00:00",
-      "updated_at": "2026-09-10T06:40:02.831712+00:00",
-      "decision": "One fixed twelve-fit joint-classifier comparison. Both pooled full-score deltas must be positive to retain this recipe for further review; no automatic refit/submission, seed choice or defect splice.",
-      "report": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/experiment.json"
+      "updated_at": "2026-09-10T06:54:37.467534+00:00",
+      "decision": "Audited mixed full-score result: -.003311/+.085097, both conditional intervals cross0. Preserve small positive pooled quality F1/AP observations, no exactrecipe escalation, seed selection, splice, refit or submission.",
+      "report": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/experiment.json",
+      "audit_status": "passed",
+      "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/independent_audit/results.json",
+      "independent_audit_sha256": "88ea2bef2238549c8e842098b3d61573bd68c753478737f5391bb403a78afcb3"
+    },
+    {
+      "id": "20260910_next_single_encoder_signal_review_r01",
+      "family": "baseline_and_other",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "updated_at": "2026-09-10T06:51:20.511915+00:00",
+      "decision": "Finish current matched GPU KD adaptation before allocating a third speculative single-encoder branch. Modern Qwen3 feature experiments already completed with no tested full-model gain.",
+      "report": "experiments/baseline_and_other/reports/20260910_next_single_encoder_signal_review_r01/experiment.json"
     }
   ],
-  "updated_at": "2026-09-10T06:40:02.831712+00:00",
+  "updated_at": "2026-09-10T06:54:37.467534+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -17387,6 +17400,32 @@
       "audit_status": "passed",
       "independent_audit": "experiments/baseline_and_other/reports/20260910_kd_teacher_student_gap_r01/independent_audit/verification_r02.json",
       "independent_audit_sha256": "9d932444e6c8eb056e55e04fafa923d1aa0099753f23472119999ca70c214685"
+    },
+    {
+      "id": "20260910_nested_stack7_kd_shaded_residual_r01",
+      "family": "siglip",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/experiment.json",
+      "metric_source": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/output/results.json",
+      "metric_key": "pooled_outer_held",
+      "scores": {
+        "42": {
+          "zero": 13.921631800117304,
+          "shaded": 13.918320937920807
+        },
+        "43": {
+          "zero": 13.865475795404734,
+          "shaded": 13.950573006809073
+        }
+      },
+      "score": null,
+      "decision": "Audited mixed full-score result: -.003311/+.085097, both conditional intervals cross0. Preserve small positive pooled quality F1/AP observations, no exactrecipe escalation, seed selection, splice, refit or submission.",
+      "updated_at": "2026-09-10T06:54:37.467534+00:00",
+      "audit_status": "passed",
+      "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/independent_audit/results.json",
+      "independent_audit_sha256": "88ea2bef2238549c8e842098b3d61573bd68c753478737f5391bb403a78afcb3"
     }
   ],
   "model_directories": [

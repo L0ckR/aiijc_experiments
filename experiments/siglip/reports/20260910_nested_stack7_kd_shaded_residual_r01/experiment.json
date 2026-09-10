@@ -2,13 +2,13 @@
   "id": "20260910_nested_stack7_kd_shaded_residual_r01",
   "family": "siglip",
   "kind": "single",
-  "state": "active",
-  "execution_status": "running",
-  "decision": "One fixed twelve-fit joint-classifier comparison. Both pooled full-score deltas must be positive to retain this recipe for further review; no automatic refit/submission, seed choice or defect splice.",
+  "state": "historical",
+  "execution_status": "completed",
+  "decision": "Audited mixed full-score result: -.003311/+.085097, both conditional intervals cross0. Preserve small positive pooled quality F1/AP observations, no exactrecipe escalation, seed selection, splice, refit or submission.",
   "hypothesis": "A zero-initialized residual from frozen shaded-CLIP views adds complementary normal-map-derived signal to the exact current SigLIP Stack7-KD student.",
   "baseline_id": "20260910_nested_stack7_distill_r01",
   "created_at": "2026-09-10T06:35:18.991021+00:00",
-  "updated_at": "2026-09-10T06:40:02.831712+00:00",
+  "updated_at": "2026-09-10T06:54:37.467534+00:00",
   "protocol": "Three original nested outer splits, seeds 42/43, arms zero/shaded, each with the original 40-epoch temperature-two Stack7 KD recipe. The zero arm must reproduce the original KD raw probabilities and binaries exactly. No encoder fitting or threshold/seed selection.",
   "artifacts": {
     "config": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/config.json",
@@ -18,11 +18,19 @@
     "root_preflight": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/root_preflight/results.json",
     "metric_preflight": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/metric_review/PREFLIGHT.md",
     "adversarial_design": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/adversarial_review/DESIGN.md",
-    "log": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/train.log"
+    "log": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/train.log",
+    "results": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/output/results.json",
+    "report": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/REPORT.md",
+    "predictions": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/output/predictions.npz",
+    "independent_audit": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/independent_audit/results.json",
+    "adversarial_outcome": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/adversarial_review/OUTCOME.md"
   },
   "observations": [
-    "First o0 seed42 zero40epochs finished and passed exactoriginalKD raw assertion; subsequent shaded fit started.",
-    "All12 fits must finish beforecal/heldevaluation; no new score yet."
+    "Shaded score13.918321/13.950573 versus exactKD13.921632/13.865476.",
+    "Quality point deltas+.006605/+.046287; defect point deltas-.009916/+.038810.",
+    "Raw pooled quality AP improves+.002752/+.002711; seed43TP1024→1005, FP525→471. No consistent recall rescue.",
+    "All12 checkpoint raw/binary replays and independent calibration/manual metric/CI checks pass.",
+    "Raw quality AP improves in all6outer/seed, reconciled quality AP improves3/6; preserve this narrower signal without promoting fullmixed recipe."
   ],
   "provenance": {
     "source_sha256": {
@@ -47,12 +55,30 @@
   "review_resolution": [
     "Root verified actual all12 original checkpoint contracts, exact sources/config/teacher/initial/orders and original run summary equality.",
     "Zero bypasses branch; tests preserve RNG and clipped optimizer update. Enabled-branch test now avoids dropout false positives.",
-    "Candidate tests representation plus added capacity and joint optimization, not isolated shading information."
+    "Candidate tests representation plus added capacity and joint optimization, not isolated shading information.",
+    "Accepted outcome: stop exactfullrecipe escalation, retain quality-ranking evidence; neither missing LayerNorm causality nor CLIP uselessness demonstrated."
   ],
   "process": {
     "pid": 1285457,
     "session_id": 22096,
     "verified_at": "2026-09-10T06:40:02.831712+00:00",
     "evidence": "PID                  STARTED     ELAPSED COMMAND\n1285457 Thu Sep 10 09:38:21 2026       01:40 .venv/bin/python scripts/train_nested_stack7_kd_shaded_residual_r01.py --config experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/config.json"
-  }
+  },
+  "independent_audit": {
+    "state": "historical",
+    "registered_at": "2026-09-10T06:52:18.469659+00:00",
+    "source": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/independent_audit/audit.py",
+    "source_sha256": "187af56119a083f64fb64339f7702230bd825a42966d429d3c03e3d6514d7145",
+    "config": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/independent_audit/config.json",
+    "config_sha256": "f7c39a493af24d4d19e777acc24d0d350f8416bd5b65a7c80350ea80fcc4e667",
+    "tests": "3 passed",
+    "root_review": "Full source read; precedence bug fixed beforeexecution, unconditional per-arm payload and CI checks verified.",
+    "execution_status": "completed",
+    "verified_at": "2026-09-10T06:54:37.467534+00:00",
+    "results": "experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/independent_audit/results.json",
+    "results_sha256": "88ea2bef2238549c8e842098b3d61573bd68c753478737f5391bb403a78afcb3",
+    "session_id": 65990,
+    "exit_code": 0
+  },
+  "audit_status": "passed"
 }

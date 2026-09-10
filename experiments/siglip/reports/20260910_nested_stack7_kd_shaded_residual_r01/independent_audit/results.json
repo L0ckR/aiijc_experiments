@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "teacher_dev_arrays_verified": 3,
+  "original_kd_runs_verified": 12,
+  "zero_raw_binary_exact": true,
+  "all_twelve_raw_exact": true,
+  "all_twelve_binary_exact": true,
+  "comparisons": [
+    {
+      "training_seed": 42,
+      "score_delta": -0.0033108621964963447,
+      "quality_f1_delta": 0.0006605019815059121,
+      "weighted_defect_f1_delta": -0.0009915882011555244,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260952,
+        "mean": -0.0026668302621408744,
+        "ci95": [
+          -0.06293700671680114,
+          0.06071719992064538
+        ],
+        "stratified_by_outer": true,
+        "conditional_fixed_predictions": true
+      }
+    },
+    {
+      "training_seed": 43,
+      "score_delta": 0.08509721140433868,
+      "quality_f1_delta": 0.004628676880705007,
+      "weighted_defect_f1_delta": 0.003881044259728794,
+      "paired_bootstrap": {
+        "replicates": 2000,
+        "bootstrap_seed": 20260953,
+        "mean": 0.08402695440478303,
+        "ci95": [
+          -0.0021963788850975583,
+          0.16821045740740553
+        ],
+        "stratified_by_outer": true,
+        "conditional_fixed_predictions": true
+      }
+    }
+  ],
+  "limitations": [
+    "The pinned original Stack7 teacher is meta-in-sample on each outer dev.",
+    "Outer folds are reused development data; inference was audited without refitting."
+  ]
+}

@@ -1580,3 +1580,11 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - [Nested KD plus shaded residual](../experiments/siglip/reports/20260910_nested_stack7_kd_shaded_residual_r01/experiment.json): fixed12CPUfits registered 2026-09-10T06:38:22.040701+00:00; source8ecb4594b4eb/configf7f8f987920e. All12actual historical contracts and3CPUtests PASS. Exactzero KD control, one jointclassifier/two frozenencoders for shaded; no score yet.
 
 - KD shaded comparison running on CPU: PID1285457/session22096 verified 2026-09-10T06:40:02.831712+00:00. First zero40epoch endpoint exactly matches originalKD raw; first shaded fit started. GPU continuation1277011 independently runs finalseed43 last4 training.
+
+- [Next single-encoder signal review](../experiments/baseline_and_other/reports/20260910_next_single_encoder_signal_review_r01/experiment.json): read-only bounded priority review registered 2026-09-10T06:46:31.126725+00:00; verify actual modernVLM/geometry completion before allocating another large branch. No new model metric.
+
+- Single-encoder priority review completed: actual Qwen3-VL4B feature/head/fold0 experiments verified, old LFM queued prose is historical. No third speculative branch selected before current matched GPU KD result; no new score.
+
+- KD+shaded completed12fits/721.876s:13.918321/13.950573, exactKD deltas−.003311/+.085097; bothconditionalCI cross0. Independent12checkpoint CPU audit registered 2026-09-10T06:52:18.469659+00:00, source187af56119a0/configf7c39a493af2; execution pending.
+
+- KD+shaded independent CPU audit PASS: all12fullraw/binary, sixoriginalzero, geometry/calibration/manualF1/AP and2k pairedCI verified. Keep quality point gains+.006605/+.046287 and rawqualityAP+.002752/+.002711; fullmixed candidate not escalated.
