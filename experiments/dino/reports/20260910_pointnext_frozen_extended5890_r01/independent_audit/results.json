@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "rows": 5890,
+  "records": [
+    {
+      "seed": 42,
+      "arm": "zero",
+      "checkpoint_sha256": "00b0bd8ae3d935d3f8a87ea0dd956f0b21f0478a9f1753833f31be33409a793c",
+      "known64_and_all5890_raw_exact": true,
+      "original_recipe_binary_exact": true
+    },
+    {
+      "seed": 42,
+      "arm": "mean",
+      "checkpoint_sha256": "2f27d57feabac6cea87cfeec51ccc9b1bc665f3c8357d61478e87622b49cb755",
+      "known64_and_all5890_raw_exact": true,
+      "original_recipe_binary_exact": true
+    },
+    {
+      "seed": 42,
+      "arm": "local",
+      "checkpoint_sha256": "1c8031c85f7c1949166c7b764cd8465b6325e03650822705186412c17decc174",
+      "known64_and_all5890_raw_exact": true,
+      "original_recipe_binary_exact": true
+    },
+    {
+      "seed": 43,
+      "arm": "zero",
+      "checkpoint_sha256": "059a90d80165cf256ce7e3b5c1a19285749884c7c713e39aa6228e9aced4483c",
+      "known64_and_all5890_raw_exact": true,
+      "original_recipe_binary_exact": true
+    },
+    {
+      "seed": 43,
+      "arm": "mean",
+      "checkpoint_sha256": "0892053cb0bfe470bc5c07804a2ea3a40f0b5da364d1f04f597f7c3b89728f98",
+      "known64_and_all5890_raw_exact": true,
+      "original_recipe_binary_exact": true
+    },
+    {
+      "seed": 43,
+      "arm": "local",
+      "checkpoint_sha256": "b57d067d1dcd71b341812f2b1f3ee6b728810859494479b11a03ccdf1d409e75",
+      "known64_and_all5890_raw_exact": true,
+      "original_recipe_binary_exact": true
+    }
+  ],
+  "manual_metrics": {
+    "zero_seed42": {
+      "quality_f1": 0.6577181208053692,
+      "artefacts_f1": 0.6437114236150188,
+      "score": 13.01429544420388
+    },
+    "mean_seed42": {
+      "quality_f1": 0.6283987915407855,
+      "artefacts_f1": 0.6442769183467085,
+      "score": 12.726757098874941
+    },
+    "local_seed42": {
+      "quality_f1": 0.6450853443201884,
+      "artefacts_f1": 0.6512832492689604,
+      "score": 12.963685935891487
+    },
+    "zero_seed43": {
+      "quality_f1": 0.6697247706422018,
+      "artefacts_f1": 0.6499448585570832,
+      "score": 13.19669629199285
+    },
+    "mean_seed43": {
+      "quality_f1": 0.65,
+      "artefacts_f1": 0.6423015844783061,
+      "score": 12.92301584478306
+    },
+    "local_seed43": {
+      "quality_f1": 0.6513274336283186,
+      "artefacts_f1": 0.641866357290472,
+      "score": 12.931937909187905
+    }
+  },
+  "comparisons": {
+    "mean-zero_seed42": {
+      "delta": -0.2875383453289384,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20260952,
+        "mean": -0.28404064883605457,
+        "ci95": [
+          -0.48805803825560395,
+          -0.08082434693800425
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "local-zero_seed42": {
+      "delta": -0.05060950831239275,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20261052,
+        "mean": -0.05054846118731551,
+        "ci95": [
+          -0.24532333170174886,
+          0.14260280022703528
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "local-mean_seed42": {
+      "delta": 0.23692883701654566,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20261152,
+        "mean": 0.23537071754472844,
+        "ci95": [
+          0.10298870861288689,
+          0.37065416768234616
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "mean-zero_seed43": {
+      "delta": -0.2736804472097898,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20260953,
+        "mean": -0.2749196913886698,
+        "ci95": [
+          -0.4611462139648168,
+          -0.09680238869572388
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "local-zero_seed43": {
+      "delta": -0.26475838280494557,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20261053,
+        "mean": -0.2675481644426352,
+        "ci95": [
+          -0.4748379536507357,
+          -0.07484465012269675
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "local-mean_seed43": {
+      "delta": 0.008922064404844221,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20261153,
+        "mean": 0.007706395706008995,
+        "ci95": [
+          -0.13233725926608275,
+          0.13392134926046087
+        ],
+        "conditional_fixed_predictions": true
+      }
+    }
+  },
+  "saved_preprocessing_applied_without_refit": true,
+  "normalizer_implementation_scope": "producer helper reused; no independent normalizer implementation claimed",
+  "targets_opened_after_terminal_pins_and_all_six_replays": true
+}

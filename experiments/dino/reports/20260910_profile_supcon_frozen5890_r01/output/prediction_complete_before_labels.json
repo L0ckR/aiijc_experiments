@@ -1,0 +1,196 @@
+{
+  "stage": "all four frozen raw/binaries and two diagnostic binaries before target labels",
+  "rows": 5890,
+  "ordered_ids_sha256": "15eec438884eb8a73ce71025e655b785e3e8d3c4f8ff2406bbb1372d56ed5616",
+  "raw_sha256": "6de263e6a65efe53a7cc26359c1a44133f04e9504c2d9fe8311e4fdbca21ac05",
+  "binaries_sha256": "10015c2d4725656a790c1b8fdd4cb3cf2ec04e6cc7d93eb49823360b66c91620",
+  "records": [
+    {
+      "training_seed": 42,
+      "arm": "bce_two_forward",
+      "checkpoint": "experiments/dino/models/20260910_profile_supcon_head_r01/bce_two_forward_seed42.pt",
+      "checkpoint_sha256": "fff78d9be687183c4f7fc8ed8d12a94af3e0c03352c4a2ef4ba7fd5ba2d5abb0",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9,
+          "rule": "product",
+          "threshold": 0.2374186317506605
+        },
+        "defects": {
+          "thresholds": [
+            0.23938512057065964,
+            0.6610472202301025,
+            0.0006114431598689407,
+            0.005719160428270698,
+            0.4857511520385742,
+            0.10284164175391197,
+            0.02551863342523575,
+            0.0008242581388913095,
+            0.023166284896433353,
+            0.04217560961842537
+          ]
+        }
+      }
+    },
+    {
+      "training_seed": 42,
+      "arm": "supcon_profile",
+      "checkpoint": "experiments/dino/models/20260910_profile_supcon_head_r01/supcon_profile_seed42.pt",
+      "checkpoint_sha256": "675012c5b920828ec607487815a782fb95ecd6b623653efd247382167b8d1426",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.8,
+          "rule": "product",
+          "threshold": 0.26608901725143175
+        },
+        "defects": {
+          "thresholds": [
+            0.8769094049930573,
+            0.5040445625782013,
+            0.0009549216192681342,
+            0.19806920737028122,
+            0.0632187370210886,
+            0.00048274621076416224,
+            0.3337859809398651,
+            0.06822339817881584,
+            0.1933036595582962,
+            0.08066276460886002
+          ]
+        }
+      }
+    },
+    {
+      "training_seed": 43,
+      "arm": "bce_two_forward",
+      "checkpoint": "experiments/dino/models/20260910_profile_supcon_head_r01/bce_two_forward_seed43.pt",
+      "checkpoint_sha256": "cbe2ed888c88656067057c57e0e3dbc12f47cb3d805391cacb36e77fd94efbf8",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9500000000000001,
+          "rule": "product",
+          "threshold": 0.42468287550289885
+        },
+        "defects": {
+          "thresholds": [
+            0.495879203081131,
+            0.619473934173584,
+            0.023356971330940723,
+            0.15432551503181458,
+            0.7975940108299255,
+            0.015673018991947174,
+            0.04742368124425411,
+            0.00613684207201004,
+            0.040115704759955406,
+            0.09619548544287682
+          ]
+        }
+      }
+    },
+    {
+      "training_seed": 43,
+      "arm": "supcon_profile",
+      "checkpoint": "experiments/dino/models/20260910_profile_supcon_head_r01/supcon_profile_seed43.pt",
+      "checkpoint_sha256": "3a66dccc03850369eb426cd9fa1b013b692b377f7413b7dff898109c38b3c113",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 1.0,
+          "rule": "product",
+          "threshold": 0.533482551574707
+        },
+        "defects": {
+          "thresholds": [
+            0.24252019822597504,
+            0.4567037671804428,
+            0.00039355682383757085,
+            0.24751359969377518,
+            0.7217560410499573,
+            0.014526373241096735,
+            0.16047751158475876,
+            0.015919486992061138,
+            0.05393393896520138,
+            0.058087894693017006
+          ]
+        }
+      }
+    }
+  ],
+  "two_model_diagnostics": {
+    "bce_quality_supcon_defects_seed42": {
+      "definition": "BCE-two-forward final quality binary + SupCon-profile final ten defect binaries, same training seed",
+      "binary_sha256": "3a6bd6b80c854ad071602c81fb9e0a6fb5b8c5ecb262a5f0b94992719b0bc430"
+    },
+    "bce_quality_supcon_defects_seed43": {
+      "definition": "BCE-two-forward final quality binary + SupCon-profile final ten defect binaries, same training seed",
+      "binary_sha256": "4768c9cbf2e31293f1713695dbcd245d86928b5d37f17eea259a79c920a25e72"
+    }
+  },
+  "config_sha256": "a4e5d375cb2ac2000e8eaa4e0457bf091a2ff7a5855de87e054a6fa9c4416d8d"
+}

@@ -1,0 +1,1 @@
+bash -o noclobber -c 'exec env PYTHONPATH=. timeout 360 .venv/bin/python scripts/train_profile_supcon_head_r01.py --config experiments/dino/reports/20260910_profile_supcon_head_r01/config.json > experiments/dino/reports/20260910_profile_supcon_head_r01/train.log 2>&1'

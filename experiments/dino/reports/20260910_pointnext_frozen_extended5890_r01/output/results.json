@@ -1,0 +1,869 @@
+{
+  "status": "completed",
+  "rows": 5890,
+  "records": [
+    {
+      "seed": 42,
+      "arm": "zero",
+      "checkpoint": "experiments/dino/models/20260910_pointnext_local_head_r01/zero_seed42.pt",
+      "checkpoint_sha256": "00b0bd8ae3d935d3f8a87ea0dd956f0b21f0478a9f1753833f31be33409a793c",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9500000000000001,
+          "rule": "product",
+          "threshold": 0.36712623680939216
+        },
+        "defects": {
+          "thresholds": [
+            0.8583194017410278,
+            0.9126410484313965,
+            0.007067607482895255,
+            0.5008581131696701,
+            0.5186576545238495,
+            0.002001793822273612,
+            0.04374542646110058,
+            0.004838067339733243,
+            0.018830101005733013,
+            0.09575671702623367
+          ]
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "mean",
+      "checkpoint": "experiments/dino/models/20260910_pointnext_local_head_r01/mean_seed42.pt",
+      "checkpoint_sha256": "2f27d57feabac6cea87cfeec51ccc9b1bc665f3c8357d61478e87622b49cb755",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.8500000000000001,
+          "rule": "product",
+          "threshold": 0.6036105002409882
+        },
+        "defects": {
+          "thresholds": [
+            0.6168940961360931,
+            0.04435456730425358,
+            0.005654267966747284,
+            0.46408964693546295,
+            0.12291856855154037,
+            0.004842651542276144,
+            0.0293126180768013,
+            0.011314810253679752,
+            0.11584118753671646,
+            0.18664274364709854
+          ]
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "local",
+      "checkpoint": "experiments/dino/models/20260910_pointnext_local_head_r01/local_seed42.pt",
+      "checkpoint_sha256": "1c8031c85f7c1949166c7b764cd8465b6325e03650822705186412c17decc174",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.8500000000000001,
+          "rule": "product",
+          "threshold": 0.49082094265157994
+        },
+        "defects": {
+          "thresholds": [
+            0.31435272097587585,
+            0.02303832396864891,
+            0.0008778304036241025,
+            0.10609940811991692,
+            0.1775323450565338,
+            0.007021437166258693,
+            0.5915264189243317,
+            0.044882260262966156,
+            0.02735265251249075,
+            0.18911035358905792
+          ]
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "zero",
+      "checkpoint": "experiments/dino/models/20260910_pointnext_local_head_r01/zero_seed43.pt",
+      "checkpoint_sha256": "059a90d80165cf256ce7e3b5c1a19285749884c7c713e39aa6228e9aced4483c",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9,
+          "rule": "product",
+          "threshold": 0.1639378123173903
+        },
+        "defects": {
+          "thresholds": [
+            0.6346823871135712,
+            0.35386358201503754,
+            0.01744732353836298,
+            0.12723194062709808,
+            0.1378663256764412,
+            0.0035527292639017105,
+            0.09029635787010193,
+            0.005241762148216367,
+            0.021440795622766018,
+            0.1410258337855339
+          ]
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "mean",
+      "checkpoint": "experiments/dino/models/20260910_pointnext_local_head_r01/mean_seed43.pt",
+      "checkpoint_sha256": "0892053cb0bfe470bc5c07804a2ea3a40f0b5da364d1f04f597f7c3b89728f98",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.6000000000000001,
+          "rule": "product",
+          "threshold": 0.467222400998526
+        },
+        "defects": {
+          "thresholds": [
+            0.369030624628067,
+            0.029040741734206676,
+            0.004878012463450432,
+            0.020138057880103588,
+            0.14223945140838623,
+            0.0007582554535474628,
+            0.08605392277240753,
+            0.06923295557498932,
+            0.1740073338150978,
+            0.04493369720876217
+          ]
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "local",
+      "checkpoint": "experiments/dino/models/20260910_pointnext_local_head_r01/local_seed43.pt",
+      "checkpoint_sha256": "b57d067d1dcd71b341812f2b1f3ee6b728810859494479b11a03ccdf1d409e75",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.8,
+          "rule": "product",
+          "threshold": 0.492951100254159
+        },
+        "defects": {
+          "thresholds": [
+            0.5551846921443939,
+            0.2525884062051773,
+            0.0007223428983706981,
+            0.0805978998541832,
+            0.5246658623218536,
+            0.006146799074485898,
+            0.6032369136810303,
+            0.06041409447789192,
+            0.14455758780241013,
+            0.030689341016113758
+          ]
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "zero_seed42": {
+      "score": {
+        "quality_f1": 0.6577181208053692,
+        "artefacts_f1": 0.6437114236150188,
+        "score": 13.014295444203881
+      },
+      "raw_ap": [
+        0.7601162278109741,
+        0.23158206179877977,
+        0.04082944699192099,
+        0.6401422543022277,
+        0.8998170470218155,
+        0.2147215027243791,
+        0.5807822335878399,
+        0.1324428644956122,
+        0.6591114673077737,
+        0.7687922994780279,
+        0.6899752380599324
+      ],
+      "reconciled_ap": [
+        0.7601162278109741,
+        0.23158206179877977,
+        0.04082944699192099,
+        0.6401422543022277,
+        0.8998170470218155,
+        0.2147215027243791,
+        0.5807822335878399,
+        0.1324428644956122,
+        0.6591114673077737,
+        0.7687922994780279,
+        0.689115040879172
+      ],
+      "label_f1": [
+        0.7059649122807018,
+        0.14153846153846153,
+        0.08294930875576037,
+        0.5992619926199262,
+        0.8354876615746181,
+        0.2670191672174488,
+        0.5324459234608985,
+        0.18181818181818182,
+        0.5953134895503484,
+        0.6986496090973703,
+        0.6577181208053692
+      ],
+      "tp": [
+        503,
+        23,
+        9,
+        406,
+        1422,
+        202,
+        160,
+        28,
+        470,
+        983,
+        588
+      ],
+      "fp": [
+        138,
+        16,
+        138,
+        222,
+        309,
+        954,
+        194,
+        210,
+        495,
+        565,
+        299
+      ],
+      "fn": [
+        281,
+        263,
+        61,
+        321,
+        251,
+        155,
+        87,
+        42,
+        144,
+        283,
+        313
+      ]
+    },
+    "mean_seed42": {
+      "score": {
+        "quality_f1": 0.6283987915407855,
+        "artefacts_f1": 0.6442769183467085,
+        "score": 12.726757098874941
+      },
+      "raw_ap": [
+        0.7585560809604649,
+        0.16487957865465463,
+        0.07540132636898372,
+        0.6202087589355059,
+        0.8936391240515118,
+        0.20764086803534143,
+        0.5309090386589771,
+        0.12715396101426282,
+        0.6379081256885231,
+        0.7707248155671962,
+        0.684634737973582
+      ],
+      "reconciled_ap": [
+        0.7585560809604649,
+        0.16487957865465463,
+        0.07540132636898372,
+        0.6202087589355059,
+        0.8936391240515118,
+        0.20764086803534143,
+        0.5309090386589771,
+        0.12715396101426282,
+        0.6379081256885231,
+        0.7707248155671962,
+        0.6736117504935382
+      ],
+      "label_f1": [
+        0.7146739130434783,
+        0.21575342465753425,
+        0.1145374449339207,
+        0.5699708454810496,
+        0.8309423347398031,
+        0.2659846547314578,
+        0.4960254372019078,
+        0.19047619047619047,
+        0.6046511627906976,
+        0.7026831036983321,
+        0.6283987915407855
+      ],
+      "tp": [
+        526,
+        63,
+        13,
+        391,
+        1477,
+        156,
+        156,
+        20,
+        390,
+        969,
+        520
+      ],
+      "fp": [
+        162,
+        235,
+        144,
+        254,
+        405,
+        660,
+        226,
+        120,
+        286,
+        523,
+        234
+      ],
+      "fn": [
+        258,
+        223,
+        57,
+        336,
+        196,
+        201,
+        91,
+        50,
+        224,
+        297,
+        381
+      ]
+    },
+    "local_seed42": {
+      "score": {
+        "quality_f1": 0.6450853443201884,
+        "artefacts_f1": 0.6512832492689605,
+        "score": 12.963685935891489
+      },
+      "raw_ap": [
+        0.7554989581540487,
+        0.16846439951722725,
+        0.059349023728055644,
+        0.6194558469754591,
+        0.892974319133646,
+        0.21369020595842753,
+        0.5348481032697078,
+        0.1301371566305794,
+        0.6491331265926799,
+        0.7732337803372613,
+        0.6793652135801207
+      ],
+      "reconciled_ap": [
+        0.7554989581540487,
+        0.16846439951722725,
+        0.059349023728055644,
+        0.6194558469754591,
+        0.892974319133646,
+        0.21369020595842753,
+        0.5348481032697078,
+        0.1301371566305794,
+        0.6491331265926799,
+        0.7732337803372613,
+        0.669846816355225
+      ],
+      "label_f1": [
+        0.7383831954169319,
+        0.225,
+        0.08235294117647059,
+        0.5849297573435505,
+        0.8302425106990015,
+        0.27502338634237605,
+        0.5062034739454094,
+        0.18032786885245902,
+        0.607095926412615,
+        0.7085923217550274,
+        0.6450853443201884
+      ],
+      "tp": [
+        580,
+        72,
+        21,
+        458,
+        1455,
+        147,
+        102,
+        11,
+        462,
+        969,
+        548
+      ],
+      "fp": [
+        207,
+        282,
+        419,
+        381,
+        377,
+        565,
+        54,
+        41,
+        446,
+        500,
+        250
+      ],
+      "fn": [
+        204,
+        214,
+        49,
+        269,
+        218,
+        210,
+        145,
+        59,
+        152,
+        297,
+        353
+      ]
+    },
+    "zero_seed43": {
+      "score": {
+        "quality_f1": 0.6697247706422018,
+        "artefacts_f1": 0.6499448585570831,
+        "score": 13.196696291992849
+      },
+      "raw_ap": [
+        0.757535598161292,
+        0.23942504565024259,
+        0.04141945698623615,
+        0.6331331796685581,
+        0.9022823222445939,
+        0.1969436374603042,
+        0.5630053675514616,
+        0.13807969187297295,
+        0.6544606200051079,
+        0.7652806292275455,
+        0.6859744505886812
+      ],
+      "reconciled_ap": [
+        0.757535598161292,
+        0.23942504565024259,
+        0.04141945698623615,
+        0.6331331796685581,
+        0.9022823222445939,
+        0.1969436374603042,
+        0.5630053675514616,
+        0.13807969187297295,
+        0.6544606200051079,
+        0.7652806292275455,
+        0.681036238698184
+      ],
+      "label_f1": [
+        0.7054794520547946,
+        0.26229508196721313,
+        0.0736196319018405,
+        0.5928705440900562,
+        0.8350660297836471,
+        0.25906735751295334,
+        0.5471349353049908,
+        0.21245421245421245,
+        0.6003898635477583,
+        0.7016393442622951,
+        0.6697247706422018
+      ],
+      "tp": [
+        515,
+        56,
+        6,
+        474,
+        1486,
+        175,
+        148,
+        29,
+        462,
+        963,
+        657
+      ],
+      "fp": [
+        161,
+        85,
+        87,
+        398,
+        400,
+        819,
+        146,
+        174,
+        463,
+        516,
+        404
+      ],
+      "fn": [
+        269,
+        230,
+        64,
+        253,
+        187,
+        182,
+        99,
+        41,
+        152,
+        303,
+        244
+      ]
+    },
+    "mean_seed43": {
+      "score": {
+        "quality_f1": 0.65,
+        "artefacts_f1": 0.6423015844783061,
+        "score": 12.92301584478306
+      },
+      "raw_ap": [
+        0.7565819067337736,
+        0.18229474046037955,
+        0.06611247522995595,
+        0.6048907681311284,
+        0.8972655138376648,
+        0.2017692417048106,
+        0.5277051983487973,
+        0.13831321450764747,
+        0.639913768215705,
+        0.7712848267290976,
+        0.6863887751793095
+      ],
+      "reconciled_ap": [
+        0.7565819067337736,
+        0.18229474046037955,
+        0.06611247522995595,
+        0.6048907681311284,
+        0.8972655138376648,
+        0.2017692417048106,
+        0.5277051983487973,
+        0.13831321450764747,
+        0.639913768215705,
+        0.7712848267290976,
+        0.6641917391982928
+      ],
+      "label_f1": [
+        0.7241830065359477,
+        0.25736434108527134,
+        0.12396694214876033,
+        0.5550755939524838,
+        0.831733483907397,
+        0.24093697713329615,
+        0.5151515151515151,
+        0.12389380530973451,
+        0.5955056179775281,
+        0.6963210702341137,
+        0.65
+      ],
+      "tp": [
+        554,
+        83,
+        15,
+        514,
+        1473,
+        216,
+        136,
+        7,
+        371,
+        1041,
+        572
+      ],
+      "fp": [
+        192,
+        276,
+        157,
+        611,
+        396,
+        1220,
+        145,
+        36,
+        261,
+        683,
+        287
+      ],
+      "fn": [
+        230,
+        203,
+        55,
+        213,
+        200,
+        141,
+        111,
+        63,
+        243,
+        225,
+        329
+      ]
+    },
+    "local_seed43": {
+      "score": {
+        "quality_f1": 0.6513274336283186,
+        "artefacts_f1": 0.641866357290472,
+        "score": 12.931937909187905
+      },
+      "raw_ap": [
+        0.7572716269988616,
+        0.18337662528279491,
+        0.06134478692110615,
+        0.6018770956588334,
+        0.8956688306895118,
+        0.19901107177999117,
+        0.5210838165238071,
+        0.15632376809188886,
+        0.6517616811765574,
+        0.7751729407853302,
+        0.6818506481729442
+      ],
+      "reconciled_ap": [
+        0.7572716269988616,
+        0.18337662528279491,
+        0.06134478692110615,
+        0.6018770956588334,
+        0.8956688306895118,
+        0.19901107177999117,
+        0.5210838165238071,
+        0.15632376809188886,
+        0.6517616811765574,
+        0.7751729407853302,
+        0.6690237819834957
+      ],
+      "label_f1": [
+        0.7114461960246744,
+        0.18779342723004694,
+        0.08465608465608465,
+        0.5694789081885856,
+        0.8351063829787234,
+        0.26860254083484575,
+        0.4864864864864865,
+        0.16806722689075632,
+        0.6087636932707355,
+        0.6961942257217848,
+        0.6513274336283186
+      ],
+      "tp": [
+        519,
+        40,
+        24,
+        459,
+        1413,
+        148,
+        99,
+        10,
+        389,
+        1061,
+        552
+      ],
+      "fp": [
+        156,
+        100,
+        473,
+        426,
+        298,
+        597,
+        61,
+        39,
+        275,
+        721,
+        242
+      ],
+      "fn": [
+        265,
+        246,
+        46,
+        268,
+        260,
+        209,
+        148,
+        60,
+        225,
+        205,
+        349
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "seed": 42,
+      "comparison": "mean-zero",
+      "score_delta": -0.2875383453289402,
+      "quality_f1_delta": -0.029319329264583693,
+      "artefacts_f1_delta": 0.000565494731689764
+    },
+    {
+      "seed": 42,
+      "comparison": "local-zero",
+      "score_delta": -0.05060950831239275,
+      "quality_f1_delta": -0.012632776485180797,
+      "artefacts_f1_delta": 0.007571825653941766
+    },
+    {
+      "seed": 42,
+      "comparison": "local-mean",
+      "score_delta": 0.23692883701654743,
+      "quality_f1_delta": 0.016686552779402897,
+      "artefacts_f1_delta": 0.007006330922252002
+    },
+    {
+      "seed": 43,
+      "comparison": "mean-zero",
+      "score_delta": -0.273680447209788,
+      "quality_f1_delta": -0.019724770642201794,
+      "artefacts_f1_delta": -0.007643274078776963
+    },
+    {
+      "seed": 43,
+      "comparison": "local-zero",
+      "score_delta": -0.2647583828049438,
+      "quality_f1_delta": -0.01839733701388324,
+      "artefacts_f1_delta": -0.008078501266611027
+    },
+    {
+      "seed": 43,
+      "comparison": "local-mean",
+      "score_delta": 0.008922064404844221,
+      "quality_f1_delta": 0.0013274336283185528,
+      "artefacts_f1_delta": -0.0004352271878340641
+    }
+  ],
+  "raw_sha256": "95be342753a7223d3109aed825bc0486b27bde2cfa10d05c084aff8eb1cf5b0f",
+  "binaries_sha256": "9658e9005c962de98043c50594612731abf1d4b7116b56fd3f634b2924cb6228",
+  "prediction_manifest_sha256": "87a5f8f7b0f511c62d5f98f35efa4b021dacec862fb4a867fdeb35c6d794a719",
+  "config_sha256": "9a04984bb374e1b5e83e1cec861696fc030d054b4eb35f136559af8ad7155465",
+  "input_sha256": {
+    "scripts/evaluate_pointnext_frozen_extended5890_r01.py": "b69efd3ee3ee5a21fe4fd886cefcac8deaa415a33948b20cd8dfcc2ec4bf283e",
+    "src/pointnext_local_residual_head.py": "3e43604260bd052acdf87ab94fb364c140c2d9df978f6663179299f016d04b79",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "scripts/evaluate_dino_dense_depth_extended.py": "173ac7cb14548e3d35785b8590a2a688b2c98312b34f27c50b5323ff6e6291c7",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/dino/reports/20260910_pointnext_local_head_r01/config.json": "bae76b5626e75eb32c87fd57e1de86b2e5ca5bdeb65789f33a2986be1d8a8a98",
+    "experiments/dino/reports/20260910_pointnext_local_head_r01/output/predictions.npz": "3ddad7700352c266ec4f41f0bff1d53a65c7a44c4b00c6e5a9fa53e9fe31e6a4",
+    "experiments/dino/reports/20260910_pointnext_local_head_r01/output/preprocessing.json": "b030c2db298f94abb0695437713193fc2bcbbdc984d12accbc8fe678539e1b87",
+    "experiments/dino/reports/20260910_pointnext_local_head_r01/output/calibration_recipes.json": "5facc381fcf81c3e99fcb04878d867700f512699a7bd6e30ab208135b5aac248",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "experiments/dino/reports/20260910_pointnext_native_extended5890_r01/config.json": "1fa2fc2e379cc8dc91ac7b67e94b0ce04232fc9884578deae25790c0e36b33bb",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "tests/test_pointnext_frozen_extended5890.py": "47e11b4317410ce76fdcd1b0c8c4269eb5be321e7eeb264c0f766f577185c07a",
+    "experiments/dino/models/20260910_pointnext_local_head_r01/zero_seed42.pt": "00b0bd8ae3d935d3f8a87ea0dd956f0b21f0478a9f1753833f31be33409a793c",
+    "experiments/dino/models/20260910_pointnext_local_head_r01/mean_seed42.pt": "2f27d57feabac6cea87cfeec51ccc9b1bc665f3c8357d61478e87622b49cb755",
+    "experiments/dino/models/20260910_pointnext_local_head_r01/local_seed42.pt": "1c8031c85f7c1949166c7b764cd8465b6325e03650822705186412c17decc174",
+    "experiments/dino/models/20260910_pointnext_local_head_r01/zero_seed43.pt": "059a90d80165cf256ce7e3b5c1a19285749884c7c713e39aa6228e9aced4483c",
+    "experiments/dino/models/20260910_pointnext_local_head_r01/mean_seed43.pt": "0892053cb0bfe470bc5c07804a2ea3a40f0b5da364d1f04f597f7c3b89728f98",
+    "experiments/dino/models/20260910_pointnext_local_head_r01/local_seed43.pt": "b57d067d1dcd71b341812f2b1f3ee6b728810859494479b11a03ccdf1d409e75"
+  },
+  "seconds": 5.76980316801928,
+  "protocol": "Six frozen checkpoints and calibration500 recipes; exact first64 calibration raw replay in B64 before all 5890 raw. All raw/binaries and hash manifest persist before target extraction.",
+  "limitations": [
+    "Remaining5890 labels have prior development history and are not pristine validation.",
+    "Mean retains real XYZ and native global; local-minus-mean tests node descriptor variation conditional on those shared inputs.",
+    "No training, recalibration, threshold/seed selection, splice, blend, refit, test inference or submission."
+  ]
+}

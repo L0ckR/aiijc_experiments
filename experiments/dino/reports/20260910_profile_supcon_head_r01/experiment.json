@@ -1,0 +1,63 @@
+{
+  "id": "20260910_profile_supcon_head_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T03:00:46Z",
+  "updated_at": "2026-09-10T03:25:35.874837+00:00",
+  "hypothesis": "A fixed exact-profile SupCon term on the shared dropout-dependent 512-D frozen-head representation may change joint eleven-label generalization relative to an otherwise identical two-forward BCE control.",
+  "baseline_id": "20260910_pointnext_local_head_r01 zero arm (context only; unmatched one-forward/image branch)",
+  "protocol": {
+    "split": "fixed manifest train1553/cal500/screen1021",
+    "arms": [
+      "bce_two_forward lambda=0",
+      "supcon_profile lambda=0.1"
+    ],
+    "seeds": [
+      42,
+      43
+    ],
+    "training": "40 epochs, B64, two stochastic forwards per batch, AdamW 5e-4 WD .01, cosine40, width256, CPU4",
+    "supcon": "all 2B anchors, exact 11-bit profile positives excluding diagonal only, normalized 512-to-128 projection, temperature/base_temperature .07",
+    "staging": "train labels; save all raw/reloaded checkpoints; calibration labels and freeze all recipes/binaries; then screen labels",
+    "limit": "reused screen development; not a rare-defect expert, independent confirmation, promotion, refit, or submission"
+  },
+  "provenance": {
+    "command": "command.txt",
+    "config": "config.json",
+    "source": [
+      "scripts/train_profile_supcon_head_r01.py",
+      "src/profile_supcon_head.py"
+    ],
+    "tests": "tests/test_profile_supcon_head.py",
+    "sha256": {
+      "config.json": "e2eaae60f09b9b2d814e3516aa81a45a44668717b2b60d5ff5a5703b1edca999",
+      "scripts/train_profile_supcon_head_r01.py": "c5376709db152c3777a890417af58696b98cea7484a4298c59dd8ce9c6d09557",
+      "src/profile_supcon_head.py": "1b26c239aa389f0fa546b69f1be9a137cd517b998676616d5c5f59c745f8bf15",
+      "tests/test_profile_supcon_head.py": "c7071d60bc7b3eed5e95624a86caf105cdd6a7ff8f8dfc62e8af0626844c6c66"
+    }
+  },
+  "artifacts": {
+    "config": "config.json",
+    "command": "command.txt",
+    "output": "experiments/dino/reports/20260910_profile_supcon_head_r01/output",
+    "models": "experiments/dino/models/20260910_profile_supcon_head_r01",
+    "results": "experiments/dino/reports/20260910_profile_supcon_head_r01/output/results.json",
+    "independent_audit": "experiments/dino/reports/20260910_profile_supcon_head_r01/independent_audit/audit.py",
+    "independent_audit_results": "experiments/dino/reports/20260910_profile_supcon_head_r01/independent_audit/results.json",
+    "report": "experiments/dino/reports/20260910_profile_supcon_head_r01/REPORT.md",
+    "metadata_correction": "experiments/dino/reports/20260910_profile_supcon_head_r01/CORRECTION.md"
+  },
+  "observations": [
+    "Prepared only. No labels beyond synthetic/unit-test tensors and no fit/metrics have run.",
+    "Historical pair-ranking is not this representation-level SupCon objective.",
+    "Root prefit corrections: temperature/base_temperature factor verified at unequal values; pair diagnostics now actual B64 vs cohortwide counts; raw SHA/checkpoint records manifest beforecal, rechecked aftermetrics. Syntheticmodel3tests and minibatchpair counterexample PASS; staticpins PASS. No fityet.",
+    "Four-fit CPU launch registered; source/config now immutable; all4raw/hashmanifest beforecal, allrecipes/binaries beforeheld. Outer360s/fit300s budget.",
+    "Four actual fits completed in133.777773s, 1000updates each. Independent CPU checkpoint/recipe/metric audit registered after root source/schema read; production audit not yet run. Comparison seed field is bootstrap seed; see CORRECTION.md.",
+    "Independent audit actual terminal0/PASS: all4x1521 raw exact, cal500 recipes/int8 binaries exact, manual score/AP/confusions exact. 2000 conditional bootstrap full delta intervals [-.207277,+.491445]/[-.432415,+.260558].",
+    "Frozen5890 follow-up actualauditPASS: defectpoints+.021191/+.027451, total+.092006/-.006033; all conditional CIs crosszero. Positive observation retained, scale-up not prioritized."
+  ],
+  "decision": "Completed audited original4fit and frozen5890 follow-up; preserve both-seed small defectpositive, no exactrecipe scale-up or promotion.",
+  "audit_status": "PASS"
+}

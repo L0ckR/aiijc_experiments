@@ -1,7 +1,11 @@
-# Wording correction, source/result bytes retained
+# Correction to executed-result limitation
 
-The first limitations entry in the executed analysis source and results incorrectly says that calibration IDs differ. They do not: both runs use exactly the same500 calibration IDs in the same order. Root verification independently confirmed this, the same3003 held IDs, and historical1553 train as a subset of5461. Changed factors are training data, optimizer updates585→2049 and fitted preprocessing. The score comparison remains unchanged.
+`results.json` has an inaccurate phrase in its first limitation saying that
+calibration IDs differ. That phrase is superseded by the executed partition
+checks in the same file and by [REPORT.md](REPORT.md): the historical and large
+runs use the **same 500 calibration IDs**.
 
-The contribution-sum check occurs after target extraction because it requires labels. ID/partition and prediction coverage checks precede extraction; the original report sentence suggesting all metric checks happened before labels has been corrected.
-
-See root_verification.json for exact binary-recipe and independent NumPy metric replay. Original analysis.py and results.json bytes remain unchanged.
+The comparison still changes train rows (1553 to 5461), recorded optimizer
+updates (585 to 2049), and fit-only preprocessing. It remains a combined
+training-regime contrast rather than a causal data-only estimate. Executed
+`analysis.py` and `results.json` are intentionally preserved unchanged.

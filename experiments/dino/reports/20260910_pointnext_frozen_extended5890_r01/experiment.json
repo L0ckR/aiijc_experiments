@@ -2,10 +2,10 @@
   "id": "20260910_pointnext_frozen_extended5890_r01",
   "family": "dino",
   "kind": "single",
-  "state": "prepared",
-  "execution_status": "prepared",
+  "state": "rejected",
+  "execution_status": "completed",
   "created_at": "2026-09-10T02:33:26Z",
-  "updated_at": "2026-09-10T02:40:18.700626+00:00",
+  "updated_at": "2026-09-10T03:10:54.445956+00:00",
   "baseline_id": "20260910_pointnext_local_head_r01",
   "hypothesis": "The six completed PointNeXt local-head checkpoints can be evaluated unchanged on the exact 5890-ID canonical-train complement, separating the zero, same-stage mean and local-token controls.",
   "protocol": {
@@ -22,22 +22,146 @@
     "runner": "scripts/evaluate_pointnext_frozen_extended5890_r01.py",
     "source_run": "20260910_pointnext_local_head_r01",
     "extended_cache_source": "20260910_pointnext_native_extended5890_r01",
-    "extended_cache_completion_sha256": null,
+    "extended_cache_completion_sha256": "451df9351f39e1523219c611fe776e0a9412deccc8a13c0631b89f1469f1d14a",
     "note": "config is intentionally launch-gated until PointNeXt extended complete.json and all artifact SHA256 values are pinned",
     "source_sha256": "b69efd3ee3ee5a21fe4fd886cefcac8deaa415a33948b20cd8dfcc2ec4bf283e",
-    "config_sha256": "be57eb1de364c6a5fb95c88d6887af03bcb0fd3bda944e570a0909762eacd87c",
-    "test_sha256": "47e11b4317410ce76fdcd1b0c8c4269eb5be321e7eeb264c0f766f577185c07a"
+    "config_sha256": "9a04984bb374e1b5e83e1cec861696fc030d054b4eb35f136559af8ad7155465",
+    "test_sha256": "47e11b4317410ce76fdcd1b0c8c4269eb5be321e7eeb264c0f766f577185c07a",
+    "independent_audit_config_sha256": "6e70cb15b288187ad890284f37ec1f6ba3071fe8e65f8e2cd7e38024f2be81a8",
+    "independent_audit_source_sha256": "9e2bc8c1038a771e8b5ac80d0720f66dfd15e2a5fa6d9e94684feaa7836597eb",
+    "results_sha256": "206f2d4b4eac8d40ff7bbf3d8af8db919b2c8e7b488665f4a9aa6de158133267",
+    "independent_audit_sha256": "827cba1a1a7aebe7bc12cf6f3396f00cec083e97173a45d2c2a1f73aa74a755a"
   },
   "artifacts": {
     "config": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/config.json",
     "command": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/command.txt",
     "planned_output": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/output",
     "planned_raw": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/output/raw_all_six_before_labels.npz",
-    "planned_binaries": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/output/binaries_all_six_before_labels.npz"
+    "planned_binaries": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/output/binaries_all_six_before_labels.npz",
+    "results": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/output/results.json",
+    "independent_audit_results": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/independent_audit/results.json",
+    "adversarial_postfit": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/adversarial_review/POSTFIT_REVIEW.md",
+    "report": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/REPORT.md"
   },
   "observations": [
     "Prepared only; no extended cache arrays, model inference, target extraction, calibration, or training was run.",
     "Known replay uses the source calibration rows 0:64 as one B64 batch to avoid smaller-batch floating-point mismatch.",
-    "Root applied critic pre-target hash manifest fix and exact partition cardinalities; replaced tautological64==64 test with actual predict B64 batching129→64,64,1; three targeted tests PASS. No inference yet."
-  ]
+    "Root applied critic pre-target hash manifest fix and exact partition cardinalities; replaced tautological64==64 test with actual predict B64 batching129→64,64,1; three targeted tests PASS. No inference yet.",
+    "Native5890actualcompletion + CPUartifact audit PASS; config finalpinned. Launch registered: all6frozencheckpoints unchanged, no training/calibration.",
+    "Frozen6producer completed; independent all6replay+manualmetric audit launch registered. Root corrected unexecuted auditor bool→actualint8 binary contract; four targeted testsPASS. No producer source/config change."
+  ],
+  "decision": "Reject escalation of this exact PointNeXt recipe after fixed5890 transfer: local-zero -.050610/-.264758 and mean-zero -.287538/-.273680. Preserve early1021 positives and allweights/caches; no refit, rescue thresholds or submission.",
+  "audit_status": "PASS",
+  "primary_metrics": {
+    "zero_seed42": {
+      "quality_f1": 0.6577181208053692,
+      "artefacts_f1": 0.6437114236150188,
+      "score": 13.014295444203881
+    },
+    "mean_seed42": {
+      "quality_f1": 0.6283987915407855,
+      "artefacts_f1": 0.6442769183467085,
+      "score": 12.726757098874941
+    },
+    "local_seed42": {
+      "quality_f1": 0.6450853443201884,
+      "artefacts_f1": 0.6512832492689605,
+      "score": 12.963685935891489
+    },
+    "zero_seed43": {
+      "quality_f1": 0.6697247706422018,
+      "artefacts_f1": 0.6499448585570831,
+      "score": 13.196696291992849
+    },
+    "mean_seed43": {
+      "quality_f1": 0.65,
+      "artefacts_f1": 0.6423015844783061,
+      "score": 12.92301584478306
+    },
+    "local_seed43": {
+      "quality_f1": 0.6513274336283186,
+      "artefacts_f1": 0.641866357290472,
+      "score": 12.931937909187905
+    }
+  },
+  "comparisons": {
+    "mean-zero_seed42": {
+      "delta": -0.2875383453289384,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20260952,
+        "mean": -0.28404064883605457,
+        "ci95": [
+          -0.48805803825560395,
+          -0.08082434693800425
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "local-zero_seed42": {
+      "delta": -0.05060950831239275,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20261052,
+        "mean": -0.05054846118731551,
+        "ci95": [
+          -0.24532333170174886,
+          0.14260280022703528
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "local-mean_seed42": {
+      "delta": 0.23692883701654566,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20261152,
+        "mean": 0.23537071754472844,
+        "ci95": [
+          0.10298870861288689,
+          0.37065416768234616
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "mean-zero_seed43": {
+      "delta": -0.2736804472097898,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20260953,
+        "mean": -0.2749196913886698,
+        "ci95": [
+          -0.4611462139648168,
+          -0.09680238869572388
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "local-zero_seed43": {
+      "delta": -0.26475838280494557,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20261053,
+        "mean": -0.2675481644426352,
+        "ci95": [
+          -0.4748379536507357,
+          -0.07484465012269675
+        ],
+        "conditional_fixed_predictions": true
+      }
+    },
+    "local-mean_seed43": {
+      "delta": 0.008922064404844221,
+      "bootstrap": {
+        "n": 2000,
+        "seed": 20261153,
+        "mean": 0.007706395706008995,
+        "ci95": [
+          -0.13233725926608275,
+          0.13392134926046087
+        ],
+        "conditional_fixed_predictions": true
+      }
+    }
+  }
 }

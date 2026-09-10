@@ -2,10 +2,10 @@
   "id": "20260910_pointnext_local_head_r01",
   "family": "dino",
   "kind": "single",
-  "state": "active",
+  "state": "historical",
   "execution_status": "completed",
   "created_at": "2026-09-10T02:01:27Z",
-  "updated_at": "2026-09-10T02:23:14.038210+00:00",
+  "updated_at": "2026-09-10T03:10:54.445956+00:00",
   "baseline_id": "20260910_component_semantic_global_r01",
   "hypothesis": "Fixed PointNeXt local-token variation provides information beyond the same-stage mean control and a zero residual when added immediately before the FrozenViewHead 512-to-11 output.",
   "protocol": {
@@ -16,7 +16,7 @@
       "local": "actual train-only-normalized 64 local PointNeXt tokens; XYZ and native global shared"
     },
     "visual": "per-view L2 DINO-B1536 plus SigLIP2304, concatenated and divided by sqrt(2)",
-    "point": "local and XYZ independently projected to128 then GELU; masked mean/max/std concatenate with GELU(nativeglobal128), GELU(Linear512\u2192512) residual added before the shared base 512\u219211 map",
+    "point": "local and XYZ independently projected to128 then GELU; masked mean/max/std concatenate with GELU(nativeglobal128), GELU(Linear512→512) residual added before the shared base 512→11 map",
     "geometry": "fixed train1553-only 766-column scaler",
     "training": "three arms by two seeds, same initial state/orders/dropout RNG within each seed; 40 epochs B64 AdamW .0005 WD .01 cosine40 BCE sqrt positive weights clipped [.75,6], gradient clip5, CPU4",
     "calibration": "all six raw outputs and exact CPU replays persist before calibration labels; calibration500 block_calibration_v2 recipes/binaries all persist before screen1021 labels",
@@ -68,8 +68,9 @@
     "The raw PointNeXt cache lacks complete.json at preparation time, so the runner fail-closes before training until root adds its completion and artifact SHA pins.",
     "Root final alignment before any fit: GELU(local_projection + XYZ_projection), GELU(nativeglobal_projection), GELU(512feature_residual), shared base final512->11; previous draft had separate activations.",
     "All6fits completed217.413s,1000actualupdates each, all6 independentCPU4/B64 rawreplays exact.",
-    "local\u2212zero +.548708/+.304886; mean\u2212zero +.231542/+.305265. local\u2212mean +.317166/\u2212.000379, both conditional95%CI include0.",
-    "Local quality gain includes fewer false-good decisions; true-good recall does not improve in both seeds. Remaining5890 need newlabel-blindpoint sampling/cache; no weights or thresholds will change."
+    "local−zero +.548708/+.304886; mean−zero +.231542/+.305265. local−mean +.317166/−.000379, both conditional95%CI include0.",
+    "Local quality gain includes fewer false-good decisions; true-good recall does not improve in both seeds. Remaining5890 need newlabel-blindpoint sampling/cache; no weights or thresholds will change.",
+    "Follow-up frozen5890transfer failed versus samezero onbothseeds; original positive1021 scores retained. No escalation/refit of this recipe. See 20260910_pointnext_frozen_extended5890_r01"
   ],
   "decision": "Preserve all six checkpoints and frozen recipes for one5890 extension. Native point source improves zero in both seeds; local versus mean is unconfirmed. No refit, blending, or submission."
 }

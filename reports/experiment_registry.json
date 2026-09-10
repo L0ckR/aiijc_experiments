@@ -3283,11 +3283,11 @@
       "id": "20260910_pointnext_local_head_r01",
       "family": "dino",
       "kind": "single",
-      "state": "active",
+      "state": "historical",
       "execution_status": "completed",
       "report": "experiments/dino/reports/20260910_pointnext_local_head_r01/experiment.json",
       "registered_at": "2026-09-10T02:09:34.391413+00:00",
-      "decision": "Preserve all six checkpoints and frozen recipes for one5890 extension. Native point source improves zero in both seeds; local versus mean is unconfirmed. No refit, blending, or submission.",
+      "decision": "Originalpositive1021 preserved; fixed5890 transfer negativeboth versus zero. No escalation of current recipe.",
       "config_sha256": "bae76b5626e75eb32c87fd57e1de86b2e5ca5bdeb65789f33a2986be1d8a8a98",
       "launch_registered_at": "2026-09-10T02:10:25.336972+00:00",
       "checked_at": "2026-09-10T02:23:14.038210+00:00",
@@ -3295,7 +3295,8 @@
       "results": "experiments/dino/reports/20260910_pointnext_local_head_r01/output/results.json",
       "results_sha256": "04d23920f2b0111a1328f090f16e41647139b42b90940bc73b6ad26f7fb6a03a",
       "audit_status": "PASS",
-      "independent_audit": "experiments/dino/reports/20260910_pointnext_local_head_r01/independent_audit/results.json"
+      "independent_audit": "experiments/dino/reports/20260910_pointnext_local_head_r01/independent_audit/results.json",
+      "updated_at": "2026-09-10T03:10:54.445956+00:00"
     },
     {
       "id": "20260910_pointnext_extended_points_resource_r01",
@@ -3324,11 +3325,11 @@
       "family": "dino",
       "kind": "single",
       "state": "active",
-      "execution_status": "running",
+      "execution_status": "completed",
       "report": "experiments/dino/reports/20260910_pointnext_native_extended5890_r01/experiment.json",
       "registered_at": "2026-09-10T02:33:12.876155+00:00",
-      "decision": "Fullpoints5890 and artifact audit PASS; final completion pin; native GPU batch1 launch registered after DINO audit releasedGPU. No labels/fits.",
-      "updated_at": "2026-09-10T02:40:18.700626+00:00",
+      "decision": "Native5890completed and independent CPUartifact audit PASS; no target5890 GPUreplay claim.",
+      "updated_at": "2026-09-10T03:02:58.626824+00:00",
       "runtime_snapshot": {
         "pid": 1224967,
         "rows": 2496,
@@ -3336,20 +3337,96 @@
         "seconds": 525.8321173380245
       },
       "checked_at": "2026-09-10T02:49:10.231289+00:00",
-      "independent_audit": "experiments/dino/reports/20260910_pointnext_native_extended5890_r01/independent_audit/audit.py"
+      "independent_audit": "experiments/dino/reports/20260910_pointnext_native_extended5890_r01/independent_audit/audit.py",
+      "audit_status": "PASS"
     },
     {
       "id": "20260910_pointnext_frozen_extended5890_r01",
       "family": "dino",
       "kind": "single",
-      "state": "prepared",
-      "execution_status": "prepared",
+      "state": "rejected",
+      "execution_status": "completed",
       "report": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/experiment.json",
       "registered_at": "2026-09-10T02:37:59.117146+00:00",
-      "decision": "All6 frozen checkpoints/recipes on5890, nofit/retune; saved1553scalers, known64B64exact gate, SHAmanifest before targets. Requires completed native5890cache; no score."
+      "decision": "Reject escalation of this exact PointNeXt recipe after fixed5890 transfer: local-zero -.050610/-.264758 and mean-zero -.287538/-.273680. Preserve early1021 positives and allweights/caches; no refit, rescue thresholds or submission.",
+      "updated_at": "2026-09-10T03:10:54.445956+00:00",
+      "audit_status": "PASS",
+      "metric_source": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/output/results.json",
+      "metric_key": "metrics",
+      "primary_metrics": {
+        "zero_seed42": {
+          "quality_f1": 0.6577181208053692,
+          "artefacts_f1": 0.6437114236150188,
+          "score": 13.014295444203881
+        },
+        "mean_seed42": {
+          "quality_f1": 0.6283987915407855,
+          "artefacts_f1": 0.6442769183467085,
+          "score": 12.726757098874941
+        },
+        "local_seed42": {
+          "quality_f1": 0.6450853443201884,
+          "artefacts_f1": 0.6512832492689605,
+          "score": 12.963685935891489
+        },
+        "zero_seed43": {
+          "quality_f1": 0.6697247706422018,
+          "artefacts_f1": 0.6499448585570831,
+          "score": 13.196696291992849
+        },
+        "mean_seed43": {
+          "quality_f1": 0.65,
+          "artefacts_f1": 0.6423015844783061,
+          "score": 12.92301584478306
+        },
+        "local_seed43": {
+          "quality_f1": 0.6513274336283186,
+          "artefacts_f1": 0.641866357290472,
+          "score": 12.931937909187905
+        }
+      }
+    },
+    {
+      "id": "20260910_supcon_design_review_r01",
+      "family": "baseline_and_other",
+      "kind": "analysis",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/baseline_and_other/reports/20260910_supcon_design_review_r01/experiment.json",
+      "registered_at": "2026-09-10T02:57:59.947241+00:00",
+      "decision": "Primary-source SupCon design and training-only profile-pair analysis completed; one matched4fit CPUtest, no HPO. Rareprofiles often lack crossobjectpositive; no score in this review.",
+      "updated_at": "2026-09-10T02:59:13.879869+00:00"
+    },
+    {
+      "id": "20260910_profile_supcon_head_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_profile_supcon_head_r01/experiment.json",
+      "registered_at": "2026-09-10T03:04:26.364821+00:00",
+      "decision": "Completed audited original4fit and frozen5890 follow-up; preserve both-seed small defectpositive, no exactrecipe scale-up or promotion.",
+      "updated_at": "2026-09-10T03:25:35.874837+00:00",
+      "audit_status": "PASS",
+      "independent_audit": "experiments/dino/reports/20260910_profile_supcon_head_r01/independent_audit/results.json",
+      "independent_audit_sha256": "5d7f8c76e6a2511f19df4a0de345b48ec65dbb80eccd5ef162368622c99c13ae"
+    },
+    {
+      "id": "20260910_profile_supcon_frozen5890_r01",
+      "family": "dino",
+      "kind": "single",
+      "state": "historical",
+      "execution_status": "completed",
+      "report": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/experiment.json",
+      "registered_at": "2026-09-10T03:19:14.534952+00:00",
+      "decision": "Preserve small positive defect transfer +.021191/+.027451; full model +.092006/-.006033 mixed and both defect/total conditional CIs cross zero. No further scale-up/refit of this exact SupCon recipe; next DINO-duration contrast proposed, not executed.",
+      "audit_status": "PASS",
+      "updated_at": "2026-09-10T03:25:35.874837+00:00",
+      "independent_audit": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/independent_audit/results.json",
+      "independent_audit_sha256": "9ddf3cef0eb84ff3a96a9c400cc965e55ed00c1174e71ec2da719b06c26b059a"
     }
   ],
-  "updated_at": "2026-09-10T02:49:10.231289+00:00",
+  "updated_at": "2026-09-10T03:25:35.874837+00:00",
   "references": {
     "siglip_metric_fold0": 14.288069684233648,
     "siglip_normal_reflection_fold0": 14.339099283099511,
@@ -16732,6 +16809,82 @@
       "audit_status": "PASS",
       "independent_audit": "experiments/dino/reports/20260910_dino_dense_depth_large_r01/independent_audit/results.json",
       "independent_audit_sha256": "57822f5a0d5d802da918e181160a480c30795f0b1ca813c2cb85fb235e2ab492"
+    },
+    {
+      "id": "20260910_pointnext_frozen_extended5890_r01",
+      "source": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/output/results.json",
+      "source_sha256": "206f2d4b4eac8d40ff7bbf3d8af8db919b2c8e7b488665f4a9aa6de158133267",
+      "protocol": {
+        "data": "5890 canonical-train IDs outside fixed train1553/calibration500/screen1021; native cache completion required",
+        "models": "six saved zero/mean/local checkpoints, seeds42/43; no fitting",
+        "preprocessing": "saved train1553 point affine states and saved766 geometry scaler",
+        "replay": "first64 old calibration IDs are the first B64 forward and must be array_equal to saved raw probabilities for every checkpoint",
+        "calibration": "Six saved calibration500 recipes unchanged; all6 raw, binaries and SHA/checkpoint/recipe manifest persisted BEFORE target extraction; output SHA rechecked afterwards.",
+        "metrics": "score, raw/reconciled AP, F1 and TP/FP/FN, plus mean-zero/local-zero/local-mean comparisons",
+        "limitations": "development reuse; not pristine validation; no selection/refit/splice/blend/test export",
+        "control_scope": "Mean retains actual XYZ and native global; local-minus-mean tests node descriptor variation conditional on shared spatial/global inputs."
+      },
+      "score": null,
+      "metric_source": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/output/results.json",
+      "metric_key": "metrics",
+      "execution_status": "completed",
+      "decision": "Reject escalation of this exact PointNeXt recipe after fixed5890 transfer: local-zero -.050610/-.264758 and mean-zero -.287538/-.273680. Preserve early1021 positives and allweights/caches; no refit, rescue thresholds or submission.",
+      "audit_status": "PASS",
+      "independent_audit": "experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/independent_audit/results.json",
+      "independent_audit_sha256": "827cba1a1a7aebe7bc12cf6f3396f00cec083e97173a45d2c2a1f73aa74a755a"
+    },
+    {
+      "id": "20260910_profile_supcon_head_r01",
+      "source": "experiments/dino/reports/20260910_profile_supcon_head_r01/output/results.json",
+      "source_sha256": "babf3a1f5a9417d5abdafeb849a06acf1830053e1ee0fa789b2ad9a7a4a01e09",
+      "protocol": {
+        "split": "fixed manifest train1553/cal500/screen1021",
+        "arms": [
+          "bce_two_forward lambda=0",
+          "supcon_profile lambda=0.1"
+        ],
+        "seeds": [
+          42,
+          43
+        ],
+        "training": "40 epochs, B64, two stochastic forwards per batch, AdamW 5e-4 WD .01, cosine40, width256, CPU4",
+        "supcon": "all 2B anchors, exact 11-bit profile positives excluding diagonal only, normalized 512-to-128 projection, temperature/base_temperature .07",
+        "staging": "train labels; save all raw/reloaded checkpoints; calibration labels and freeze all recipes/binaries; then screen labels",
+        "limit": "reused screen development; not a rare-defect expert, independent confirmation, promotion, refit, or submission"
+      },
+      "score": null,
+      "metric_source": "experiments/dino/reports/20260910_profile_supcon_head_r01/output/results.json",
+      "metric_key": "metrics",
+      "execution_status": "completed",
+      "decision": "Completed audited original4fit and frozen5890 follow-up; preserve both-seed small defectpositive, no exactrecipe scale-up or promotion.",
+      "audit_status": "PASS",
+      "metadata_correction": "experiments/dino/reports/20260910_profile_supcon_head_r01/CORRECTION.md",
+      "independent_audit": "experiments/dino/reports/20260910_profile_supcon_head_r01/independent_audit/results.json",
+      "independent_audit_sha256": "5d7f8c76e6a2511f19df4a0de345b48ec65dbb80eccd5ef162368622c99c13ae",
+      "updated_at": "2026-09-10T03:25:35.874837+00:00"
+    },
+    {
+      "id": "20260910_profile_supcon_frozen5890_r01",
+      "source": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/output/results.json",
+      "source_sha256": "d5c8a6e994a4fa4c472c5ea15b8b5e54af943f48623ce08c2aa5a74e990fea8f",
+      "protocol": {
+        "ids": "canonical 8964 minus fixed manifest3074 = 5890",
+        "known_replay": "first 64 calibration IDs, B64, exact raw equality for all four checkpoints before extended predictions",
+        "features": "frozen six-view DINO1536+SigLIP2304 L2-normalized/concat/sqrt2 plus saved train1553 geometry scaler",
+        "calibration": "reuse four saved calibration500 block-v2 recipes exactly",
+        "staging": "all raw/binaries and SHA manifest before opening 5890 target labels",
+        "diagnostic": "fixed two-model diagnostic: retain final BCE-two-forward quality binary and replace only final ten defect binaries with SupCon-profile of the same seed; no raw/reconciled AP claim and not a standalone model",
+        "limitation": "historical development labels, not pristine confirmation"
+      },
+      "score": null,
+      "metric_source": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/output/results.json",
+      "metric_key": "metrics",
+      "execution_status": "completed",
+      "decision": "Preserve small positive defect transfer +.021191/+.027451; full model +.092006/-.006033 mixed and both defect/total conditional CIs cross zero. No further scale-up/refit of this exact SupCon recipe; next DINO-duration contrast proposed, not executed.",
+      "audit_status": "PASS",
+      "updated_at": "2026-09-10T03:25:35.874837+00:00",
+      "independent_audit": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/independent_audit/results.json",
+      "independent_audit_sha256": "9ddf3cef0eb84ff3a96a9c400cc965e55ed00c1174e71ec2da719b06c26b059a"
     }
   ],
   "model_directories": [

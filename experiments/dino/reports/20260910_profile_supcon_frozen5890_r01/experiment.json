@@ -1,0 +1,54 @@
+{
+  "id": "20260910_profile_supcon_frozen5890_r01",
+  "family": "dino",
+  "kind": "single",
+  "state": "historical",
+  "execution_status": "completed",
+  "created_at": "2026-09-10T03:16:52Z",
+  "updated_at": "2026-09-10T03:25:35.874837+00:00",
+  "hypothesis": "Frozen transfer check of every completed SupCon/two-forward BCE checkpoint on the fixed 5890-ID complement; no model, calibration, or threshold changes.",
+  "baseline_id": "20260910_profile_supcon_head_r01",
+  "protocol": {
+    "ids": "canonical 8964 minus fixed manifest3074 = 5890",
+    "known_replay": "first 64 calibration IDs, B64, exact raw equality for all four checkpoints before extended predictions",
+    "features": "frozen six-view DINO1536+SigLIP2304 L2-normalized/concat/sqrt2 plus saved train1553 geometry scaler",
+    "calibration": "reuse four saved calibration500 block-v2 recipes exactly",
+    "staging": "all raw/binaries and SHA manifest before opening 5890 target labels",
+    "diagnostic": "fixed two-model diagnostic: retain final BCE-two-forward quality binary and replace only final ten defect binaries with SupCon-profile of the same seed; no raw/reconciled AP claim and not a standalone model",
+    "limitation": "historical development labels, not pristine confirmation"
+  },
+  "provenance": {
+    "command": "command.txt",
+    "config": "config.json",
+    "source": [
+      "scripts/evaluate_profile_supcon_frozen5890_r01.py",
+      "src/profile_supcon_head.py"
+    ],
+    "sha256": {
+      "config.json": "a4e5d375cb2ac2000e8eaa4e0457bf091a2ff7a5855de87e054a6fa9c4416d8d",
+      "scripts/evaluate_profile_supcon_frozen5890_r01.py": "7e92e0c4cf1ae4ec65f9279b185f42663844c076d0ceece4d55ba84deb1be1bf",
+      "tests/test_profile_supcon_frozen5890.py": "2fc7aacafa3cbb7b2e342ce810b5159f32718ac36f2eac3e14e9bbe12a5944d5"
+    }
+  },
+  "artifacts": {
+    "config": "config.json",
+    "command": "command.txt",
+    "output": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/output",
+    "results": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/output/results.json",
+    "adversarial_review": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/adversarial_review/PREFLIGHT_REVIEW.md",
+    "root_resolution": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/adversarial_review/ROOT_RESOLUTION.md",
+    "independent_auditor": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/independent_audit/audit.py",
+    "independent_audit_results": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/independent_audit/results.json",
+    "report": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/REPORT.md",
+    "postfit_adversarial_review": "experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/adversarial_review/POSTFIT_REVIEW.md"
+  },
+  "observations": [
+    "Prepared only; no extended inference, labels, fit, threshold selection, splice decision, blend, or submission has occurred.",
+    "Root read final producer: removed backwards DINO-quality splice/hybrid AP, corrected diagnostic staging before labels, kept exactB64 replay/full sourceIDs/update lineage; actual predictor batching and mismatch tests PASS. Final source/config now immutable at launch.",
+    "Actual producer terminal0/session2689; recorded post-feature-loading inference+metrics2.296096s. All4known64 raw replay exact; recipes unchanged. Positive diagnostic exactly decomposes same defect block; no new evidence independent from its metric.",
+    "Independent5890 audit registered after root source/schema read. Allfourraw and sixbinaries replay; same-draw2000bootstrap total/quality/defects planned; source4fit already PASS.",
+    "Actual independent auditor terminal0/session30019 PASS: four known64+5890 raw exact; original recipes/binaries and two diagnostic column provenance exact; manualF1/AP/confusions; 2000 paired draws. TotalCI[-.049101,+.238970]/[-.165707,+.145879], defectCI[-.045388,+.084730]/[-.020427,+.075067]."
+  ],
+  "decision": "Preserve small positive defect transfer +.021191/+.027451; full model +.092006/-.006033 mixed and both defect/total conditional CIs cross zero. No further scale-up/refit of this exact SupCon recipe; next DINO-duration contrast proposed, not executed.",
+  "audit_status": "PASS"
+}

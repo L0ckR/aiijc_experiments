@@ -1479,3 +1479,11 @@ Data-structure r01/r02 содержат invalid diagnostics, сохранены 
 - DINO5461 all4fits completed3322.407s, independent all4GPU3503-row raw replays exact/auditPASS. Last4→all12:13.267478→13.502640,13.368229→13.284426; full11 +.235162/−.083802 mixed. Fixeddefect10splice +.109019/+.060852 preserved as secondary two-model contribution; no promotion/refit/submission. [Report](../experiments/dino/reports/20260910_dino_dense_depth_large_r01/REPORT.md).
 
 - Same3003held DINO scaling analysis/rootverification PASS: large−old last4+.441373/+.679411, all12+.939105/+.769329; samecal500, oldtrain subset5461, no recalibration. Combined larger train/updates/preprocessing benefit, not data-only or new LB. [Report](../experiments/dino/reports/20260910_dino_dense_depth_large_r01/data_scaling_analysis/REPORT.md).
+
+- Proper SupCon design review + train-only pair analysis completed:80exactprofiles/40singletons on1553; rare scale/intersection anchors~97%/~86% lack other same-profile objects. One matchedtwo-forwardBCE vs+.1SupCon CPUcontrast prepared, no score. [Review](../experiments/baseline_and_other/reports/20260910_supcon_design_review_r01/RESEARCH.md).
+
+- NativePointNeXt5890 completed1157.571s, CPUartifact auditPASS. All6 frozenhead inference + independent CPU5890 replays exact, metricsauditPASS. Source transfer FAILED: local-zero−.050610/−.264758; mean-zero−.287538/−.273680. Rejectcurrentrecipe escalation, preserve originalpositive1021. [Report](../experiments/dino/reports/20260910_pointnext_frozen_extended5890_r01/REPORT.md).
+
+- [SupCon четыре обучения](../experiments/dino/reports/20260910_profile_supcon_head_r01/experiment.json): completed133.778s; matchedtwo-forwardBCE→SupCon **13.221843→13.364923 /13.426614→13.335630**. Общая дельта смешанная, вкладдефектов +.089577/+.088546. Независимый аудит фактически PASS: все4×1521 raw/recipes/binaries точны; оба общих CI через0. Seed-метаданные разъяснены отдельным CORRECTION.
+
+- [SupCon frozen5890](../experiments/dino/reports/20260910_profile_supcon_frozen5890_r01/experiment.json): completed; independentauditPASS все4known64+5890 точны. Общаядельта +.092006/−.006033; дефекты +.021191/+.027451, все95%CI через0. Положительное наблюдение сохранено, exactSupCon больше не масштабируем; BCEquality/SupCondefects — только двухмодельное разложение.

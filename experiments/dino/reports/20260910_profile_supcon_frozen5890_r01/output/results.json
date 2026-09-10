@@ -1,0 +1,708 @@
+{
+  "status": "completed",
+  "rows": 5890,
+  "records": [
+    {
+      "training_seed": 42,
+      "arm": "bce_two_forward",
+      "checkpoint": "experiments/dino/models/20260910_profile_supcon_head_r01/bce_two_forward_seed42.pt",
+      "checkpoint_sha256": "fff78d9be687183c4f7fc8ed8d12a94af3e0c03352c4a2ef4ba7fd5ba2d5abb0",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9,
+          "rule": "product",
+          "threshold": 0.2374186317506605
+        },
+        "defects": {
+          "thresholds": [
+            0.23938512057065964,
+            0.6610472202301025,
+            0.0006114431598689407,
+            0.005719160428270698,
+            0.4857511520385742,
+            0.10284164175391197,
+            0.02551863342523575,
+            0.0008242581388913095,
+            0.023166284896433353,
+            0.04217560961842537
+          ]
+        }
+      }
+    },
+    {
+      "training_seed": 42,
+      "arm": "supcon_profile",
+      "checkpoint": "experiments/dino/models/20260910_profile_supcon_head_r01/supcon_profile_seed42.pt",
+      "checkpoint_sha256": "675012c5b920828ec607487815a782fb95ecd6b623653efd247382167b8d1426",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.8,
+          "rule": "product",
+          "threshold": 0.26608901725143175
+        },
+        "defects": {
+          "thresholds": [
+            0.8769094049930573,
+            0.5040445625782013,
+            0.0009549216192681342,
+            0.19806920737028122,
+            0.0632187370210886,
+            0.00048274621076416224,
+            0.3337859809398651,
+            0.06822339817881584,
+            0.1933036595582962,
+            0.08066276460886002
+          ]
+        }
+      }
+    },
+    {
+      "training_seed": 43,
+      "arm": "bce_two_forward",
+      "checkpoint": "experiments/dino/models/20260910_profile_supcon_head_r01/bce_two_forward_seed43.pt",
+      "checkpoint_sha256": "cbe2ed888c88656067057c57e0e3dbc12f47cb3d805391cacb36e77fd94efbf8",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 0.9500000000000001,
+          "rule": "product",
+          "threshold": 0.42468287550289885
+        },
+        "defects": {
+          "thresholds": [
+            0.495879203081131,
+            0.619473934173584,
+            0.023356971330940723,
+            0.15432551503181458,
+            0.7975940108299255,
+            0.015673018991947174,
+            0.04742368124425411,
+            0.00613684207201004,
+            0.040115704759955406,
+            0.09619548544287682
+          ]
+        }
+      }
+    },
+    {
+      "training_seed": 43,
+      "arm": "supcon_profile",
+      "checkpoint": "experiments/dino/models/20260910_profile_supcon_head_r01/supcon_profile_seed43.pt",
+      "checkpoint_sha256": "3a66dccc03850369eb426cd9fa1b013b692b377f7413b7dff898109c38b3c113",
+      "known64_replay_exact": true,
+      "known64_replay_max_abs": 0.0,
+      "recipe": {
+        "schema": "ai_challenge.block_calibration",
+        "version": 2,
+        "target_columns": [
+          "OUTPUT:abstract",
+          "OUTPUT:artifacts",
+          "OUTPUT:intersection",
+          "OUTPUT:lowpoly",
+          "OUTPUT:noisy",
+          "OUTPUT:open",
+          "OUTPUT:partial",
+          "OUTPUT:scale",
+          "OUTPUT:set",
+          "OUTPUT:simple",
+          "OUTPUT:quality"
+        ],
+        "quality": {
+          "alpha": 1.0,
+          "rule": "product",
+          "threshold": 0.533482551574707
+        },
+        "defects": {
+          "thresholds": [
+            0.24252019822597504,
+            0.4567037671804428,
+            0.00039355682383757085,
+            0.24751359969377518,
+            0.7217560410499573,
+            0.014526373241096735,
+            0.16047751158475876,
+            0.015919486992061138,
+            0.05393393896520138,
+            0.058087894693017006
+          ]
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "bce_two_forward_seed42": {
+      "score": {
+        "quality_f1": 0.660953401178361,
+        "artefacts_f1": 0.6401236712926857,
+        "score": 13.010770724710468
+      },
+      "raw_ap": [
+        0.7597325410689966,
+        0.23492262975217718,
+        0.0419062136903962,
+        0.643533419096298,
+        0.898268434480232,
+        0.20957669286657102,
+        0.5801379020389252,
+        0.1272738856785476,
+        0.6537078589620393,
+        0.7662615426105465,
+        0.6841549640392584
+      ],
+      "reconciled_ap": [
+        0.7597325410689966,
+        0.23492262975217718,
+        0.0419062136903962,
+        0.643533419096298,
+        0.898268434480232,
+        0.20957669286657102,
+        0.5801379020389252,
+        0.1272738856785476,
+        0.6537078589620393,
+        0.7662615426105465,
+        0.6851204222638951
+      ],
+      "f1": [
+        0.7354596622889306,
+        0.20689655172413793,
+        0.08015267175572519,
+        0.5422740524781341,
+        0.833530106257379,
+        0.23411371237458195,
+        0.5303514376996805,
+        0.14957264957264957,
+        0.598019801980198,
+        0.6939742721733243,
+        0.660953401178361
+      ],
+      "tp": [
+        588,
+        39,
+        21,
+        558,
+        1412,
+        70,
+        166,
+        35,
+        453,
+        1025,
+        617
+      ],
+      "fp": [
+        227,
+        52,
+        433,
+        773,
+        303,
+        171,
+        213,
+        363,
+        448,
+        663,
+        349
+      ],
+      "fn": [
+        196,
+        247,
+        49,
+        169,
+        261,
+        287,
+        81,
+        35,
+        161,
+        241,
+        284
+      ]
+    },
+    "supcon_profile_seed42": {
+      "score": {
+        "quality_f1": 0.668034889687019,
+        "artefacts_f1": 0.6422427564108694,
+        "score": 13.102776460978882
+      },
+      "raw_ap": [
+        0.7572694986757718,
+        0.23495467186600205,
+        0.03896935658277793,
+        0.6438016087672707,
+        0.9018806879051073,
+        0.21325021862863647,
+        0.5763878791666882,
+        0.11404203545840666,
+        0.6562002016825534,
+        0.7705253716841555,
+        0.688070898752239
+      ],
+      "reconciled_ap": [
+        0.7572694986757718,
+        0.23495467186600205,
+        0.03896935658277793,
+        0.6438016087672707,
+        0.9018806879051073,
+        0.21325021862863647,
+        0.5763878791666882,
+        0.11404203545840666,
+        0.6562002016825534,
+        0.7705253716841555,
+        0.6818126775760525
+      ],
+      "f1": [
+        0.6788055353241078,
+        0.20430107526881722,
+        0.08275862068965517,
+        0.5877605917955615,
+        0.8224095730214849,
+        0.2347949080622348,
+        0.579520697167756,
+        0.13559322033898305,
+        0.6250986582478295,
+        0.7061310782241015,
+        0.668034889687019
+      ],
+      "tp": [
+        466,
+        38,
+        24,
+        437,
+        1512,
+        249,
+        133,
+        8,
+        396,
+        1002,
+        651
+      ],
+      "fp": [
+        123,
+        48,
+        486,
+        323,
+        492,
+        1515,
+        79,
+        40,
+        257,
+        570,
+        397
+      ],
+      "fn": [
+        318,
+        248,
+        46,
+        290,
+        161,
+        108,
+        114,
+        62,
+        218,
+        264,
+        250
+      ]
+    },
+    "bce_two_forward_seed43": {
+      "score": {
+        "quality_f1": 0.6529209621993127,
+        "artefacts_f1": 0.6519458085373013,
+        "score": 13.048667707366143
+      },
+      "raw_ap": [
+        0.7481475475043852,
+        0.23311694865532795,
+        0.044026746793074174,
+        0.6321317213192663,
+        0.8993907511049707,
+        0.1965225931123292,
+        0.5661466607578938,
+        0.14733164425740042,
+        0.6548545683279494,
+        0.7690701687405563,
+        0.6850931362619566
+      ],
+      "reconciled_ap": [
+        0.7481475475043852,
+        0.23311694865532795,
+        0.044026746793074174,
+        0.6321317213192663,
+        0.8993907511049707,
+        0.1965225931123292,
+        0.5661466607578938,
+        0.14733164425740042,
+        0.6548545683279494,
+        0.7690701687405563,
+        0.6822267373145507
+      ],
+      "f1": [
+        0.71343481138319,
+        0.2198952879581152,
+        0.06201550387596899,
+        0.5879265091863517,
+        0.8371246587807097,
+        0.2821387940841866,
+        0.5345132743362832,
+        0.2297872340425532,
+        0.6193820224719101,
+        0.7024704618689581,
+        0.6529209621993127
+      ],
+      "tp": [
+        539,
+        42,
+        4,
+        448,
+        1380,
+        124,
+        151,
+        27,
+        441,
+        981,
+        570
+      ],
+      "fp": [
+        188,
+        54,
+        55,
+        349,
+        244,
+        398,
+        167,
+        138,
+        369,
+        546,
+        275
+      ],
+      "fn": [
+        245,
+        244,
+        66,
+        279,
+        293,
+        233,
+        96,
+        43,
+        173,
+        285,
+        331
+      ]
+    },
+    "supcon_profile_seed43": {
+      "score": {
+        "quality_f1": 0.6495726495726496,
+        "artefacts_f1": 0.6546908633968768,
+        "score": 13.042635129695263
+      },
+      "raw_ap": [
+        0.748871920487385,
+        0.22627936157746037,
+        0.04111053544798163,
+        0.6341727472894843,
+        0.8981164857131122,
+        0.1954349551312994,
+        0.555077945790714,
+        0.11871103237762586,
+        0.6585533370606871,
+        0.7614105213140132,
+        0.6856050960606691
+      ],
+      "reconciled_ap": [
+        0.748871920487385,
+        0.22627936157746037,
+        0.04111053544798163,
+        0.6341727472894843,
+        0.8981164857131122,
+        0.1954349551312994,
+        0.555077945790714,
+        0.11871103237762586,
+        0.6585533370606871,
+        0.7614105213140132,
+        0.6856050960606691
+      ],
+      "f1": [
+        0.732051282051282,
+        0.19733333333333333,
+        0.06896551724137931,
+        0.5902777777777778,
+        0.8401553630116523,
+        0.26713947990543735,
+        0.5564853556485355,
+        0.2085889570552147,
+        0.6211267605633802,
+        0.7037815126050421,
+        0.6495726495726496
+      ],
+      "tp": [
+        571,
+        37,
+        30,
+        425,
+        1406,
+        113,
+        133,
+        17,
+        441,
+        1005,
+        570
+      ],
+      "fp": [
+        205,
+        52,
+        770,
+        288,
+        268,
+        376,
+        98,
+        76,
+        365,
+        585,
+        284
+      ],
+      "fn": [
+        213,
+        249,
+        40,
+        302,
+        267,
+        244,
+        114,
+        53,
+        173,
+        261,
+        331
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "training_seed": 42,
+      "comparison": "supcon_profile-bce_two_forward",
+      "score_delta": 0.09200573626841368,
+      "quality_f1_delta": 0.007081488508657974,
+      "weighted_defect_f1_delta": 0.0021190851181837056
+    },
+    {
+      "training_seed": 43,
+      "comparison": "supcon_profile-bce_two_forward",
+      "score_delta": -0.006032577670879391,
+      "quality_f1_delta": -0.0033483126266631302,
+      "weighted_defect_f1_delta": 0.0027450548595754354
+    }
+  ],
+  "fixed_bce_quality_supcon_defect_diagnostic": {
+    "bce_quality_supcon_defects_seed42": {
+      "definition": "BCE-two-forward final quality binary + SupCon-profile final ten defect binaries, same training seed",
+      "binary_sha256": "3a6bd6b80c854ad071602c81fb9e0a6fb5b8c5ecb262a5f0b94992719b0bc430",
+      "metrics": {
+        "score": {
+          "quality_f1": 0.660953401178361,
+          "artefacts_f1": 0.6422427564108694,
+          "score": 13.031961575892304
+        },
+        "f1": [
+          0.6788055353241078,
+          0.20430107526881722,
+          0.08275862068965517,
+          0.5877605917955615,
+          0.8224095730214849,
+          0.2347949080622348,
+          0.579520697167756,
+          0.13559322033898305,
+          0.6250986582478295,
+          0.7061310782241015,
+          0.660953401178361
+        ],
+        "tp": [
+          466,
+          38,
+          24,
+          437,
+          1512,
+          249,
+          133,
+          8,
+          396,
+          1002,
+          617
+        ],
+        "fp": [
+          123,
+          48,
+          486,
+          323,
+          492,
+          1515,
+          79,
+          40,
+          257,
+          570,
+          349
+        ],
+        "fn": [
+          318,
+          248,
+          46,
+          290,
+          161,
+          108,
+          114,
+          62,
+          218,
+          264,
+          284
+        ]
+      }
+    },
+    "bce_quality_supcon_defects_seed43": {
+      "definition": "BCE-two-forward final quality binary + SupCon-profile final ten defect binaries, same training seed",
+      "binary_sha256": "4768c9cbf2e31293f1713695dbcd245d86928b5d37f17eea259a79c920a25e72",
+      "metrics": {
+        "score": {
+          "quality_f1": 0.6529209621993127,
+          "artefacts_f1": 0.6546908633968768,
+          "score": 13.076118255961894
+        },
+        "f1": [
+          0.732051282051282,
+          0.19733333333333333,
+          0.06896551724137931,
+          0.5902777777777778,
+          0.8401553630116523,
+          0.26713947990543735,
+          0.5564853556485355,
+          0.2085889570552147,
+          0.6211267605633802,
+          0.7037815126050421,
+          0.6529209621993127
+        ],
+        "tp": [
+          571,
+          37,
+          30,
+          425,
+          1406,
+          113,
+          133,
+          17,
+          441,
+          1005,
+          570
+        ],
+        "fp": [
+          205,
+          52,
+          770,
+          288,
+          268,
+          376,
+          98,
+          76,
+          365,
+          585,
+          275
+        ],
+        "fn": [
+          213,
+          249,
+          40,
+          302,
+          267,
+          244,
+          114,
+          53,
+          173,
+          261,
+          331
+        ]
+      }
+    }
+  },
+  "raw_sha256": "6de263e6a65efe53a7cc26359c1a44133f04e9504c2d9fe8311e4fdbca21ac05",
+  "binaries_sha256": "10015c2d4725656a790c1b8fdd4cb3cf2ec04e6cc7d93eb49823360b66c91620",
+  "prediction_manifest_sha256": "3bbf5445849e226a8182b58810a6bb67e22c3373c811636b05212c662a165b57",
+  "config_sha256": "a4e5d375cb2ac2000e8eaa4e0457bf091a2ff7a5855de87e054a6fa9c4416d8d",
+  "input_sha256": {
+    "scripts/evaluate_profile_supcon_frozen5890_r01.py": "7e92e0c4cf1ae4ec65f9279b185f42663844c076d0ceece4d55ba84deb1be1bf",
+    "src/profile_supcon_head.py": "1b26c239aa389f0fa546b69f1be9a137cd517b998676616d5c5f59c745f8bf15",
+    "src/frozen_view_head.py": "afa237d8965f468d39ede9f44d819f6d2f0a3ca3b04cf6aa2a3d9d3ce8b2b47a",
+    "src/block_calibration_v2.py": "d5796d7d9c1ca7d24bdb4297abfb70e9fe5bbaeb449277ab3dff2e20d9ea86f3",
+    "src/calibration_thresholds.py": "eb27e6d85bc0c47b016affe2a3713d1278bb9df919bba6a904a123fa6cb082ee",
+    "src/metrics.py": "907579df04d0f159cddf529b2c310f9689de8f1fc9e04e0d16ed022ae4cc6846",
+    "src/config.py": "46b622f6da67b036b3390439616842669d5756e251af960d87a667ee86e81ffc",
+    "src/nested_seven_contract.py": "2925e3885e3bf508f7b9a3d88b8f061f933ddb80ae727d9fd557a6495d86549b",
+    "src/tabular_pipeline.py": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5",
+    "scripts/evaluate_dino_dense_depth_extended.py": "173ac7cb14548e3d35785b8590a2a688b2c98312b34f27c50b5323ff6e6291c7",
+    "experiments/siglip/reports/siglip_quality_rank_control/manifest.json": "6fe57dda079c6d9ac2402a8c9c924f4a1865c394a11fa3787a884bd7d4b8bc4f",
+    "data/AIC_data/train.csv": "19fa571f67a358aa1daa64f911f8974635756c57def74943caedc1dd2d62f4bd",
+    "experiments/dino/reports/20260910_profile_supcon_head_r01/config.json": "e2eaae60f09b9b2d814e3516aa81a45a44668717b2b60d5ff5a5703b1edca999",
+    "experiments/dino/reports/20260910_profile_supcon_head_r01/output/predictions.npz": "a4286287ae60288f021ff1cfc20cd96367e2bead933836e7bd365f757e81e9cc",
+    "experiments/dino/reports/20260910_dino_dense_depth_screen_r01/preprocessing.json": "c682fb1592b1b07e47a4a6c531ca26d312234e821f4e9682b54f9df4c8a7fb37",
+    "experiments/dino/reports/20260910_profile_supcon_head_r01/output/calibration_recipes.json": "bbd529988cece76fc498efbb53e03fe731cf3ce0493d43bedf6543ae5c374d2f",
+    "experiments/dino/reports/20260910_profile_supcon_head_r01/output/training_runs_before_calibration.json": "ab2be33b08d8bae8b571f87799b8148c1580438ce742bc39f279f7ddb7dac522",
+    "data/dinov2_b336/train.npy": "091a58976047324b0b3c932e98803a0653c2a14b57f771cea6a15b8db00e1e35",
+    "data/dinov2_b336/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/siglip2_so400m384/train.npy": "bfa0bd32839e61825980ad4c794e043f04cba4f4eab09dd36f36ecbb5f4daf4e",
+    "data/siglip2_so400m384/train_ids.csv": "3b64d4eb4c988278c1a7be7ac4b957fadd23d283b64a63487a3bd564005f07e7",
+    "data/AIC_data/train_features.csv": "7fd049445327602a910538e45c767f8f07b7d58908f5cc4023b8367a97a29ff3",
+    "data/AIC_data/train_topology.csv": "95d48783096cbad0358d5354d4163441f760ba4dbcb15f838b37cf958dcf90a5",
+    "data/AIC_data/train_stat_v1.csv": "270e812f47df57aadd341f079b92885da8ea97c3d0e5a6e25a11dd508e186e81",
+    "experiments/dino/models/20260910_profile_supcon_head_r01/bce_two_forward_seed42.pt": "fff78d9be687183c4f7fc8ed8d12a94af3e0c03352c4a2ef4ba7fd5ba2d5abb0",
+    "experiments/dino/models/20260910_profile_supcon_head_r01/bce_two_forward_seed43.pt": "cbe2ed888c88656067057c57e0e3dbc12f47cb3d805391cacb36e77fd94efbf8",
+    "experiments/dino/models/20260910_profile_supcon_head_r01/supcon_profile_seed42.pt": "675012c5b920828ec607487815a782fb95ecd6b623653efd247382167b8d1426",
+    "experiments/dino/models/20260910_profile_supcon_head_r01/supcon_profile_seed43.pt": "3a66dccc03850369eb426cd9fa1b013b692b377f7413b7dff898109c38b3c113"
+  },
+  "seconds": 2.296096158970613,
+  "limitations": [
+    "Historical/development remaining5890, not pristine confirmation.",
+    "No fit, recalibration, threshold/seed selection, blending, refit, test inference or submission.",
+    "BCE-quality/SupCon-defect splice is a fixed two-model diagnostic, not a standalone 11-output model."
+  ]
+}
