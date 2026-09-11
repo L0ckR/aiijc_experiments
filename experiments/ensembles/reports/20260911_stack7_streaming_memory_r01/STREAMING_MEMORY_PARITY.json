@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "scope": "synthetic descriptor streaming parity and resident-memory check; no model training or real cache access",
+  "source": "notebooks/_stack7_native_parts/neural_training.py",
+  "source_sha256": "ce6125438ed16c0c3847217ac65a6dc65ae64a5ce9e393bbfffcfb15ac3649e4",
+  "test": "tests/test_stack7_streaming_memory.py",
+  "test_sha256": "24f5444a257f62d603e3c87f8bd91eba0d2381d1620a0b3858b8dab95f0f18f4",
+  "command": ".venv/bin/python -m unittest discover -s tests -p 'test_stack7_streaming_memory.py' -v",
+  "tests": 2,
+  "seconds": 6.04,
+  "parity": {
+    "rows": 83,
+    "views": 6,
+    "descriptor_dim": 13,
+    "batch_size": 64,
+    "shuffle_seed": 42,
+    "batches_exact": true,
+    "batch_dtypes_float32": true,
+    "tiny_head_parameters_after_two_adamw_updates_exact": true,
+    "adamw_state_after_two_updates_exact": true
+  },
+  "memory_probe": {
+    "method": "fresh child process; /proc/self/statm resident pages before Dataset construction and after one sampled row",
+    "small_rows": 128,
+    "small_delta_bytes": 4972544,
+    "large_rows": 50000,
+    "large_delta_bytes": 10121216,
+    "large_minus_small_bytes": 5148672,
+    "sample_bytes_both": 1616,
+    "bound_bytes": 8388608,
+    "passed": true
+  },
+  "analytical_old_materialization": {
+    "formula": "N * 6 * 2304 * sizeof(float32)",
+    "all_8964_bytes": 495673344,
+    "all_8964_mib": 472.7109375,
+    "batch64_float32_mib": 3.375
+  },
+  "limitations": [
+    "The memory probe uses synthetic FP16 .npy caches and does not touch the full real descriptor cache.",
+    "Dataset metadata and the int64 position vector still scale linearly with row count; the N*6*D descriptor tensor is mmap-backed and only sampled rows are copied.",
+    "CPU tiny-head equality checks data-order and optimizer parity; it does not claim GPU kernel bitwise determinism."
+  ]
+}

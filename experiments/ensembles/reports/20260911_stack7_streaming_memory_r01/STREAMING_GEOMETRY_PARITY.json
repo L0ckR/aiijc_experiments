@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "command": ".venv/bin/python - <<'PY' # import native preprocessing; workers=2; extract sorted first16 train + first2 test; compare raw87/topology/stat/cleaned tables to src.tabular_pipeline canonical CSV builders",
+  "scope": "real raw 16 train + 2 test geometry extraction only; no descriptor extraction, CPU fitting, or full training",
+  "source_sha256": "e3a521a113cd773e339d5a53323827a6fda56acebf6e59bf6e5a00e1e67eef24",
+  "sample": {
+    "train_count": 16,
+    "test_count": 2,
+    "train_ids_sha256": "b3c78f4a8b3ee5c565f3bc267046d4543ab20e992767e1c3dd7b33e4bcff097e",
+    "test_ids_sha256": "0a5fcf72ae879d88655dd6cdd3bd0c01f9f02ee553ad3f881fbbb77c72e6d25d"
+  },
+  "workers": 2,
+  "elapsed_seconds": 11.168755566999607,
+  "checks": {
+    "train_raw87": {
+      "shape": [
+        16,
+        87
+      ],
+      "columns_order_exact": true,
+      "nan_pattern_exact": true,
+      "infinity_pattern_exact": true,
+      "max_abs_delta_finite": 2.842170943040401e-14
+    },
+    "test_raw87": {
+      "shape": [
+        2,
+        87
+      ],
+      "columns_order_exact": true,
+      "nan_pattern_exact": true,
+      "infinity_pattern_exact": true,
+      "max_abs_delta_finite": 3.552713678800501e-15
+    },
+    "train_topology": {
+      "shape": [
+        16,
+        11
+      ],
+      "columns_order_exact": true,
+      "nan_pattern_exact": true,
+      "infinity_pattern_exact": true,
+      "max_abs_delta_finite": 1.7763568394002505e-15
+    },
+    "test_topology": {
+      "shape": [
+        2,
+        11
+      ],
+      "columns_order_exact": true,
+      "nan_pattern_exact": true,
+      "infinity_pattern_exact": true,
+      "max_abs_delta_finite": 1.1102230246251565e-16
+    },
+    "train_stat_v1": {
+      "shape": [
+        16,
+        687
+      ],
+      "columns_order_exact": true,
+      "nan_pattern_exact": true,
+      "infinity_pattern_exact": true,
+      "max_abs_delta_finite": 1.8189894035458565e-12
+    },
+    "test_stat_v1": {
+      "shape": [
+        2,
+        687
+      ],
+      "columns_order_exact": true,
+      "nan_pattern_exact": true,
+      "infinity_pattern_exact": true,
+      "max_abs_delta_finite": 1.4210854715202004e-14
+    },
+    "train_cleaned_808": {
+      "shape": [
+        16,
+        808
+      ],
+      "columns_order_exact": true,
+      "nan_pattern_exact": true,
+      "infinity_pattern_exact": true,
+      "max_abs_delta_finite": 3.637978807091713e-10
+    },
+    "test_cleaned_808": {
+      "shape": [
+        2,
+        808
+      ],
+      "columns_order_exact": true,
+      "nan_pattern_exact": true,
+      "infinity_pattern_exact": true,
+      "max_abs_delta_finite": 1.0459189070388675e-11
+    }
+  },
+  "feature_cleaner_train16": {
+    "kept_count": 763,
+    "dropped_count": 45,
+    "kept_order_exact": true,
+    "dropped_mapping_exact": true
+  },
+  "streaming_structure": {
+    "first_pass": "ordered bounded worker queue validates/creates existing per-item JSON and extends schemas; no corpus list[dict]",
+    "max_submitted_raw_jobs": "2 * workers = 4",
+    "second_pass": "reads only first-pass JSON into flat float64 tables; raw PNG/NPZ is not reopened",
+    "raw_mesh_arrays": "per-item task scope only",
+    "remaining_intentional_memory": "flat N\u00d7808 numeric geometry tables plus pandas join/clean copies; this is not a claim of constant RAM"
+  },
+  "notebook_edited": false,
+  "max_rss_kib_process": 759796,
+  "canonical_source_sha256": "35993fa2d0f84bad14dddd233af7b2ad9345a9072afa792f85a192f0f69510d5"
+}

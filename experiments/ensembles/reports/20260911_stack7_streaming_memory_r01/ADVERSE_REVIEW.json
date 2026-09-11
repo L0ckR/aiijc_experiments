@@ -1,0 +1,93 @@
+{
+  "schema": "stack7_streaming_independent_adversarial_review_v1",
+  "created_at": "2026-09-11T00:18:59.549294+00:00",
+  "status": "PASS_WITH_SCOPE_LIMITS",
+  "command": ".venv/bin/python tests/test_stack7_native_notebook.py -v",
+  "terminal_exit_code": 0,
+  "tests_passed": 12,
+  "unittest_seconds": 4.951,
+  "tests": [
+    "test_guard_rejects_wrapper_mechanisms_but_allows_raw_archives",
+    "test_notebook_is_visible_code_with_unique_ids_and_user_execution_preserved",
+    "test_notebook_neural_definitions_are_the_numerically_tested_source",
+    "test_imports_definitions_and_configuration_in_empty_offline_directory",
+    "test_vit_descriptor_precision_trainable_blocks_and_pool_match_original",
+    "test_accumulation_tail_divisors_match_original_refit",
+    "test_geometry_fit_statistics_match_original_and_ignore_prediction_values",
+    "test_inference_matches_original_fp32_logit_tta",
+    "test_five_neural_recipes_match_measured_full_refit",
+    "test_frozen_head_seed42_initialization_and_forward_match_original",
+    "test_conv_head_seed42_initialization_and_forward_match_original",
+    "test_legacy_flip_and_six_view_order_match_original"
+  ],
+  "bindings": {
+    "notebooks/stack7_native_colab.ipynb": "b7b0eb6f16ad437fffd06824b01025a4a78c95ba5650a218a686d17fd7112a84",
+    "tests/test_stack7_native_notebook.py": "78d38ed7255c0d61ee87611e2842c25cf7ba026397e0db687245dd553b9acd41",
+    "notebooks/_stack7_native_parts/neural.py": "c6496d2e34f94f7e72040df5d1eaeb70fe084ec485531b62ca571be9fea34b93",
+    "notebooks/_stack7_native_parts/neural_training.py": "ce6125438ed16c0c3847217ac65a6dc65ae64a5ce9e393bbfffcfb15ac3649e4",
+    "notebooks/_stack7_native_parts/preprocessing.py": "e3a521a113cd773e339d5a53323827a6fda56acebf6e59bf6e5a00e1e67eef24"
+  },
+  "notebook_cells": 78,
+  "guard_change": {
+    "custom_path_exception": "only direct top-level string literal assigned solely to DATA_INPUT, only configuration-tagged cells",
+    "outputs": "working notebook outputs and valid execution_count are accepted and not modified",
+    "still_rejected": [
+      "project imports",
+      "dynamic module loading",
+      "source payloads",
+      "builtin eval/exec",
+      "sys.path manipulation",
+      "Python source paths",
+      "local paths in other assignments or nested functions"
+    ]
+  },
+  "independent_checks": [
+    "offline Python -I imports/definitions/configuration execute from temporary directory without project imports",
+    "updated notebook neural definitions match tested source AST",
+    "8 bounded numerical replay checks against original heads/transforms/inference/geometry/accumulation/recipes",
+    "read-only review confirms scalar lazy FP16-to-FP32 descriptor reads, ordered fit IDs and six views",
+    "warm DataLoader remains batch64 shuffle=True own seeded Generator and num_workers0",
+    "training loader destroyed and gc.collect called before inference; evaluation uses its own previously constructed seeded Generator"
+  ],
+  "primary_evidence_read_not_rerun": {
+    "NOTEBOOK_PATCH.json": {
+      "sha256": "8a1507b5ca3d3399e725211c6ad0c9b6a3cc98823190cfa1e66354087975f5e4",
+      "status": "passed"
+    },
+    "STREAMING_MEMORY_PARITY.json": {
+      "sha256": "27fedc2b88d1acb1570d537e8e0144bfa8bd2a0aae6d4c7d5b818d28bfc7499f",
+      "status": "passed"
+    },
+    "STREAMING_GEOMETRY_PARITY.json": {
+      "sha256": "de7cb425263c25317af518e40ea017a379e35d172a65a02101e0416738212b1f",
+      "status": "passed"
+    }
+  },
+  "memory_findings": {
+    "removed_full_fit_descriptor_buffers_mib": {
+      "siglip_fp32": 472.7109375,
+      "siglip_fp16_fancy_index_plus_fp32": 709.06640625,
+      "dino_fp16_fancy_index_plus_fp32": 472.7109375
+    },
+    "remaining": [
+      "numeric geometry tables and intermediate joins scale with row count",
+      "Dataset ID metadata and positions scale with row count",
+      "mmap file-backed pages may accumulate in RSS when traversing many rows",
+      "one-object mesh temporaries scale with the largest mesh and bounded worker concurrency",
+      "CPU pretrained model/state and checkpoint replay have separate transient memory peaks"
+    ],
+    "no_claim": "not a constant-RAM full pipeline and not proof of no OOM over a full Colab run"
+  },
+  "preservation": {
+    "baseline_user_notebook_sha256": "b7aaaf5ea899b140504a83fbedcab8e29860c7320b07ca8145c80717f8475786",
+    "root_patch_report_records_exact_config_outputs_and_unrelated_cell_preservation": true,
+    "independently_seen_DATA_INPUT_value_preserved": "/home/lockr/projects/ai_challenge_main_stage/data/AIC_data.tar",
+    "this_reviewer_modified_notebook": false
+  },
+  "not_executed_by_reviewer": [
+    "new GPU training",
+    "full dataset extraction",
+    "full cache epoch memory profile",
+    "new submission or competition score"
+  ]
+}

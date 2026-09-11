@@ -43,9 +43,18 @@ def definition(path, name, namespace=None):
     return scope[name]
 
 
-def native_contract_errors(text):
+def native_contract_errors(text, allow_data_input_literal=False):
     errors = []
     tree = ast.parse(text)
+    user_path_nodes = set()
+    if allow_data_input_literal:
+        for statement in tree.body:
+            if (isinstance(statement, ast.Assign) and len(statement.targets) == 1
+                    and isinstance(statement.targets[0], ast.Name)
+                    and statement.targets[0].id == "DATA_INPUT"
+                    and isinstance(statement.value, ast.Constant)
+                    and isinstance(statement.value.value, str)):
+                user_path_nodes.add(id(statement.value))
     banned_imports = {"src", "scripts", "runpy", "importlib", "base64", "marshal", "types"}
     banned_calls = {"exec", "eval", "__import__", "compile", "import_module",
                     "spec_from_file_location", "module_from_spec", "run_path", "run_module"}
@@ -70,7 +79,9 @@ def native_contract_errors(text):
             errors.append("sys.path access")
         if isinstance(node, ast.Constant) and isinstance(node.value, str):
             value = node.value
-            if any(prefix in value for prefix in ("/home/lockr/", "/mnt/c/Users/", "PAYLOAD_B64", "stack7_lb1459367_source.zip")):
+            local_path = any(prefix in value for prefix in ("/home/lockr/", "/mnt/c/Users/"))
+            source_payload = any(prefix in value for prefix in ("PAYLOAD_B64", "stack7_lb1459367_source.zip"))
+            if source_payload or (local_path and id(node) not in user_path_nodes):
                 errors.append("local project or source payload literal")
             if value.endswith(".py"):
                 errors.append("emitted or delegated Python source path")
@@ -86,8 +97,18 @@ class NativeStaticTests(unittest.TestCase):
         self.assertFalse(native_contract_errors("import tarfile\nimport zipfile\narchive='originaldata.tar.gz'"))
         self.assertFalse(native_contract_errors("from importlib.metadata import version, PackageNotFoundError"))
         self.assertFalse(native_contract_errors("model.eval()"))
+        custom_input = "DATA_INPUT = '/home/lockr/user-data/original.tar'"
+        self.assertTrue(native_contract_errors(custom_input))
+        self.assertFalse(native_contract_errors(custom_input, allow_data_input_literal=True))
+        for bad in (custom_input + "\nfrom src.model import Model",
+                    custom_input + "\nexec(source)",
+                    custom_input + "\nother = '/home/lockr/project'",
+                    "def f():\n    DATA_INPUT = '/home/lockr/project'",
+                    "DATA_INPUT = '/home/lockr/train.py'",
+                    "DATA_INPUT = '/home/lockr/stack7_lb1459367_source.zip'"):
+            self.assertTrue(native_contract_errors(bad, allow_data_input_literal=True), bad)
 
-    def test_notebook_is_visible_code_with_unique_ids_and_no_outputs(self):
+    def test_notebook_is_visible_code_with_unique_ids_and_user_execution_preserved(self):
         notebook = json.loads(NOTEBOOK.read_text())
         ids = [c["id"] for c in notebook["cells"]]
         self.assertEqual(len(ids), len(set(ids)))
@@ -96,10 +117,14 @@ class NativeStaticTests(unittest.TestCase):
         for cell in code:
             text = source(cell)
             compile(text, cell["id"], "exec")
-            self.assertEqual(native_contract_errors(text), [], cell["id"])
-            self.assertEqual(cell["outputs"], [])
-            self.assertIsNone(cell["execution_count"])
-            self.assertTrue(set(cell.get("metadata", {}).get("tags", [])) &
+            tags = set(cell.get("metadata", {}).get("tags", []))
+            self.assertEqual(native_contract_errors(text, allow_data_input_literal="configuration" in tags), [], cell["id"])
+            # The working notebook may contain the user's real execution state.
+            # This test never clears outputs or edits their configuration.
+            self.assertIsInstance(cell["outputs"], list)
+            self.assertTrue(cell["execution_count"] is None or
+                            (type(cell["execution_count"]) is int and cell["execution_count"] >= 0))
+            self.assertTrue(tags &
                             {"imports", "definitions", "configuration", "execution", "setup"}, cell["id"])
 
     def test_notebook_neural_definitions_are_the_numerically_tested_source(self):

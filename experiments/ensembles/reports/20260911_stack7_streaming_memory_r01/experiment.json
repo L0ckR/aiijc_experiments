@@ -1,0 +1,37 @@
+{
+  "id": "20260911_stack7_streaming_memory_r01",
+  "family": "ensembles",
+  "kind": "ensemble",
+  "hypothesis": "Lazy descriptor batches and bounded feature extraction reduce RAM without changing data order or numerical results.",
+  "baseline_id": "20260911_stack7_native_notebook_r01",
+  "created_at": "2026-09-11T00:14:13.473482+00:00",
+  "updated_at": "2026-09-11T00:21:03.073515+00:00",
+  "state": "historical",
+  "execution_status": "completed",
+  "protocol": {
+    "validation": "bounded memory and numerical parity tests; no new competition score",
+    "data": "native Stack7 original data and deterministic synthetic fixtures",
+    "metric": null
+  },
+  "provenance": {
+    "base_commit": "8757bdf",
+    "user_notebook_sha256": "b7aaaf5ea899b140504a83fbedcab8e29860c7320b07ca8145c80717f8475786",
+    "user_notebook_edits": "DATA_INPUT and outputs preserved"
+  },
+  "artifacts": {
+    "config": "experiments/ensembles/reports/20260911_stack7_streaming_memory_r01/config.json",
+    "report": "experiments/ensembles/reports/20260911_stack7_streaming_memory_r01/REPORT.md",
+    "notebook": "notebooks/stack7_native_colab.ipynb",
+    "memory_test": "experiments/ensembles/reports/20260911_stack7_streaming_memory_r01/STREAMING_MEMORY_PARITY.json",
+    "gpu_warm_parity": "experiments/ensembles/reports/20260911_stack7_streaming_memory_r01/STREAMING_GPU_WARM_PARITY.json",
+    "geometry_parity": "experiments/ensembles/reports/20260911_stack7_streaming_memory_r01/STREAMING_GEOMETRY_PARITY.json",
+    "review": "experiments/ensembles/reports/20260911_stack7_streaming_memory_r01/ADVERSE_REVIEW.json",
+    "notebook_preservation": "experiments/ensembles/reports/20260911_stack7_streaming_memory_r01/NOTEBOOK_PATCH.json"
+  },
+  "observations": [
+    "Raw PNG already used Dataset; fixed whole-fit descriptor materialization and corpus feature dictionaries.",
+    "2 memory/optimizer tests and12 independent notebook tests passed; GPU SigLIP/DINO warm weights bitwise equal after83objects/2batches.",
+    "User DATA_INPUT and outputs preserved; flat feature tables and model weights still use RAM; no full Colab memory benchmark or score."
+  ],
+  "decision": "Streaming loaders implemented with preserved batch/math parity; no new competition score."
+}

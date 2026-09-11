@@ -1,5 +1,8 @@
 # Статус single-model кампании
 
+[Потоковая загрузка Stack7](../experiments/ensembles/reports/20260911_stack7_streaming_memory_r01/REPORT.md): **готово**; lazy Dataset для дескрипторов, ограниченная очередь мешей и JSON→таблицы. 2 memory/parity +12 independent tests PASS; real GPU warm SigLIP/DINO exact. Убраны лишние SigLIP-буферы до709 МиБ; пользовательские настройки/outputs сохранены. Нового score нет.
+
+
 [Нативный ноутбук Stack7](../experiments/ensembles/reports/20260911_stack7_native_notebook_r01/RUN.md): **готов**, 78 обычных ячеек; извне только исходные данные. 12 независимых проверок PASS, вложенный протокол проверен на synthetic callbacks, реальное короткое GPU-обучение DINO/SigLIP/ConvNeXt и checkpoint replay PASS. Полный Colab91-source запуск и новый score не выполнены. Заменяет отклонённую пользователем обёртку.
 
 [Прежняя Colab-обёртка Stack7 — заменена нативным ноутбуком выше](../experiments/ensembles/reports/20260910_stack7_colab_end_to_end_r01/RUN.md): исторический артефакт, 18 проверок PASS, raw/GPU smoke пройден. Встроен полный цикл raw→84 nested fits→7 full refits→submission. Полное обучение в Colab ещё не выполнено; исторический LB14.59367 относится к прежнему запуску, новой метрики нет.

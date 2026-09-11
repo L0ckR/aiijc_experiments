@@ -213,13 +213,62 @@ def native_geometry_for_fit(tables, source, fit_ids, predict_ids):
                     'mean': mean, 'std': std, 'fit_ids': list(fit_ids)}
 
 
+class NativeFrozenDescriptorDataset(Dataset):
+    """Read one object's six FP16 descriptors on demand; never copy the full cache."""
+
+    def __init__(self, descriptor, geometry, labels, fit_ids):
+        self.path = str(descriptor['path'])
+        ids = list(map(str, descriptor['ids']))
+        fit_ids = list(map(str, fit_ids))
+        if len(ids) != len(set(ids)) or len(fit_ids) != len(set(fit_ids)):
+            raise ValueError('Duplicate descriptor or fit IDs')
+        positions = {item_id: index for index, item_id in enumerate(ids)}
+        if not set(fit_ids).issubset(positions):
+            raise ValueError('Frozen descriptors do not cover all fit IDs')
+        self.positions = np.asarray([positions[item_id] for item_id in fit_ids], dtype=np.int64)
+        self.geometry = np.asarray(geometry, dtype=np.float32)
+        self.labels = np.asarray(labels, dtype=np.float32)
+        if self.geometry.ndim != 2 or len(self.geometry) != len(fit_ids):
+            raise ValueError('Frozen descriptor geometry row mismatch')
+        if self.labels.shape != (len(fit_ids), 11):
+            raise ValueError('Frozen descriptor target shape mismatch')
+        if not np.isfinite(self.geometry).all() or not np.isfinite(self.labels).all():
+            raise ValueError('Nonfinite geometry or labels')
+        cache = np.load(self.path, mmap_mode='r', allow_pickle=False)
+        if cache.ndim != 3 or cache.shape[:2] != (len(ids), 6) or cache.dtype != np.float16:
+            raise ValueError('Expected an aligned N x 6 x D FP16 descriptor file')
+        self.feature_dim = cache.shape[2]
+        self.shape = cache.shape
+        del cache
+        self._cache = None
+
+    def __len__(self):
+        return len(self.positions)
+
+    def __getstate__(self):
+        state = self.__dict__.copy()
+        state['_cache'] = None  # Workers open their own read-only mapping.
+        return state
+
+    def __getitem__(self, index):
+        if self._cache is None:
+            self._cache = np.load(self.path, mmap_mode='r', allow_pickle=False)
+            if self._cache.shape != self.shape or self._cache.dtype != np.float16:
+                raise ValueError('Descriptor file changed after Dataset initialization')
+        views = np.array(self._cache[int(self.positions[index])], dtype=np.float32, copy=True)
+        if not np.isfinite(views).all():
+            raise ValueError('Nonfinite frozen descriptor row')
+        return (torch.from_numpy(views),
+                torch.from_numpy(self.geometry[index].copy()),
+                torch.from_numpy(self.labels[index].copy()))
+
+
 def native_warm_head(source, descriptor, geometry, labels, fit_ids, seed, record):
     recipe = NEURAL_RECIPES[source]
-    positions = {v: i for i, v in enumerate(descriptor['ids'])}
-    cache = np.load(descriptor['path'], mmap_mode='r')
-    x = np.array(cache[[positions[i] for i in fit_ids]], dtype=np.float32)
-    model = FrozenViewHead(x.shape[-1], geometry.shape[1]).cuda()
-    batches = DataLoader(TensorDataset(torch.from_numpy(x), torch.from_numpy(geometry), torch.from_numpy(labels)),
+    dataset = NativeFrozenDescriptorDataset(descriptor, geometry, labels, fit_ids)
+    model = FrozenViewHead(dataset.feature_dim, geometry.shape[1]).cuda()
+    # Keep the original batch size, single-process loader and generator order.
+    batches = DataLoader(dataset,
                          batch_size=64, shuffle=True, generator=torch.Generator().manual_seed(seed))
     optimizer = torch.optim.AdamW(model.parameters(), lr=5e-4, weight_decay=.01)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=recipe['warm_epochs'])
@@ -348,6 +397,9 @@ def fit_neural_source(source, tables, train_labels, image_index, descriptors, we
     batches = native_loader(train_ds, recipe['batch_size'], shuffle=True, seed=seed, workers=workers)
     evaluation = native_loader(predict_ds, recipe['batch_size'], seed=seed, workers=workers)
     audit = native_train_image_epochs(model, batches, labels, recipe, groups, record)
+    # Release training workers and their buffers before starting inference workers.
+    del batches, train_ds
+    gc.collect()
     probability = native_image_inference(model, evaluation, source)
     if recipe['kind'] == 'partial_vit':
         names = {n for n, p in model.named_parameters() if p.requires_grad}
@@ -359,7 +411,7 @@ def fit_neural_source(source, tables, train_labels, image_index, descriptors, we
     torch.save({'model': state, 'state_kind': state_kind, 'source': source, 'recipe': recipe,
                 'preprocessing': preprocessing, 'fit_ids': list(fit_ids), 'predict_ids': list(predict_ids),
                 'seed': seed, 'targets': TARGET_COLUMNS, 'audit': audit}, root/'model.pt')
-    del model, state, batches, evaluation, groups, train_ds, predict_ds
+    del model, state, evaluation, groups, predict_ds
     gc.collect()
     torch.cuda.empty_cache()
     return probability

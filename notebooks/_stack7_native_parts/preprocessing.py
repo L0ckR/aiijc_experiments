@@ -352,12 +352,47 @@ def stack7_native_json_safe(value):
     return value
 
 
-def stack7_native_ordered_columns(rows, field):
-    columns=[];seen=set()
-    for row in rows:
-        for column in row[field]:
-            if column not in seen: seen.add(column);columns.append(column)
-    return columns
+def stack7_native_extend_ordered_columns(columns, seen, row, field):
+    """Add one cached row to a first-seen schema without retaining the row."""
+    for column in row[field]:
+        if column not in seen:
+            seen.add(column);columns.append(column)
+
+
+def stack7_native_cached_item_row(DATA, split, item_id):
+    """Read a row validated in pass one, without reopening raw PNG/NPZ files."""
+    cache=Path(DATA["output_root"])/"per_item"/split/(item_id+".json")
+    if not cache.is_file(): raise FileNotFoundError("missing first-pass geometry cache: "+str(cache))
+    saved=json.loads(cache.read_text())
+    if saved.get("key",{}).get("schema")!=STACK7_NATIVE_SCHEMA or "row" not in saved:
+        raise ValueError("invalid first-pass geometry cache: "+str(cache))
+    return saved["row"]
+
+
+def stack7_native_bounded_rows(DATA, split, ids, workers, phase):
+    """Yield raw extraction rows in ID order with at most ``2 * workers`` jobs live.
+
+    Ordered yielding preserves the historical first-seen feature-column order.
+    In particular, unlike ``executor.map`` this does not submit all 9,633 raw
+    mesh jobs at once or hold all completed row dictionaries in a list.
+    """
+    ids=list(ids);limit=max(1,int(workers))*2
+    if workers==1:
+        for position,item_id in enumerate(ids,1):
+            yield item_id,stack7_native_item(DATA,split,item_id)
+            if position%100==0 or position==len(ids): print(f"geometry {phase} {split}: {position}/{len(ids)}",flush=True)
+        return
+    with ThreadPoolExecutor(max_workers=int(workers)) as pool:
+        pending={};next_submit=0;next_yield=0
+        while next_submit<len(ids) and len(pending)<limit:
+            pending[next_submit]=pool.submit(stack7_native_item,DATA,split,ids[next_submit]);next_submit+=1
+        while next_yield<len(ids):
+            item_id=ids[next_yield];row=pending.pop(next_yield).result()
+            yield item_id,row
+            next_yield+=1
+            if next_yield%100==0 or next_yield==len(ids): print(f"geometry {phase} {split}: {next_yield}/{len(ids)}",flush=True)
+            while next_submit<len(ids) and len(pending)<limit:
+                pending[next_submit]=pool.submit(stack7_native_item,DATA,split,ids[next_submit]);next_submit+=1
 
 
 def stack7_native_interactions(frame):
@@ -374,21 +409,31 @@ def stack7_native_cleaned_geometry(frame):
 
 
 def build_geometry_tables(DATA, workers=1, resume=True):
-    """Compute raw87, welded topology and stat_v1 natively, then align tables."""
+    """Compute raw87/topology/stat_v1 in bounded first and flat-table second passes.
+
+    The first pass validates or creates each existing per-item JSON cache and
+    discovers the complete first-seen schema.  The second pass rereads only
+    those small JSON records into preallocated numeric arrays.  Raw mesh/image
+    arrays and a corpus-sized ``list[dict]`` are therefore never retained.
+    """
     if workers < 1: raise ValueError("workers must be positive")
-    extracted={}
-    for split,ids in (("train",DATA["train_ids"]),("test",DATA["test_ids"])):
-        if resume and workers == 1: rows=[stack7_native_item(DATA,split,item) for item in ids]
-        elif workers == 1: rows=[stack7_native_item(DATA,split,item) for item in ids]
-        else:
-            with ThreadPoolExecutor(max_workers=workers) as pool: rows=list(pool.map(lambda item: stack7_native_item(DATA,split,item),ids))
-        extracted[split]=rows
-    all_rows=extracted["train"]+extracted["test"]
-    schemas={field:stack7_native_ordered_columns(all_rows,field) for field in ("raw87","topology","stat_v1")}
+    split_ids={split:list(map(str,ids)) for split,ids in (("train",DATA["train_ids"]),("test",DATA["test_ids"]))}
+    schemas={field:[] for field in ("raw87","topology","stat_v1")};seen={field:set() for field in schemas}
+    for split in ("train","test"):
+        for _,row in stack7_native_bounded_rows(DATA,split,split_ids[split],workers,"cache"):
+            for field in schemas: stack7_native_extend_ordered_columns(schemas[field],seen[field],row,field)
     outputs={}
-    for split,ids in (("train",DATA["train_ids"]),("test",DATA["test_ids"])):
-        rows=extracted[split]
-        raw=pd.DataFrame([row["raw87"] for row in rows],index=ids).reindex(columns=schemas["raw87"]).replace([np.inf,-np.inf],0).fillna(0);topology=pd.DataFrame([row["topology"] for row in rows],index=ids).reindex(columns=schemas["topology"]);stat=pd.DataFrame([row["stat_v1"] for row in rows],index=ids).reindex(columns=schemas["stat_v1"])
+    for split in ("train","test"):
+        ids=split_ids[split];arrays={field:np.full((len(ids),len(columns)),np.nan,dtype=np.float64) for field,columns in schemas.items()};locations={field:{name:index for index,name in enumerate(columns)} for field,columns in schemas.items()}
+        for position,item_id in enumerate(ids,1):
+            row=stack7_native_cached_item_row(DATA,split,item_id)
+            for field in schemas:
+                values=row[field];target=arrays[field][position-1];index=locations[field]
+                for name,value in values.items(): target[index[name]]=value
+            if position%100==0 or position==len(ids): print(f"geometry table {split}: {position}/{len(ids)}",flush=True)
+        raw=pd.DataFrame(arrays["raw87"],index=ids,columns=schemas["raw87"]).replace([np.inf,-np.inf],0).fillna(0)
+        topology=pd.DataFrame(arrays["topology"],index=ids,columns=schemas["topology"])
+        stat=pd.DataFrame(arrays["stat_v1"],index=ids,columns=schemas["stat_v1"])
         for frame in (raw,topology,stat): frame.index.name="item_id"
         outputs[split]={"raw87":raw,"topology":topology,"stat_v1":stat}
     for kind in ("raw87","topology","stat_v1"):

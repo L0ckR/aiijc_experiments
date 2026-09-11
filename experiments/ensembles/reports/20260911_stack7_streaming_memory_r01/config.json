@@ -1,0 +1,17 @@
+{
+  "intent": "bound transient input memory while preserving model recipe and user notebook edits",
+  "baseline_notebook_sha256": "b7aaaf5ea899b140504a83fbedcab8e29860c7320b07ca8145c80717f8475786",
+  "only_user_input": "original data",
+  "changes": [
+    "lazy per-row frozen descriptor Dataset instead of full fit tensor",
+    "bounded raw feature extraction with streamed dictionaries and numeric tables"
+  ],
+  "unchanged": [
+    "source order",
+    "model recipes",
+    "labels/folds",
+    "warm batch size64 shuffle seed",
+    "inference/submission math"
+  ],
+  "full_training_planned": false
+}
